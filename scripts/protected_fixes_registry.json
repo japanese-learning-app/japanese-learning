@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-23",
-  "min_protected_fixes": 202,
-  "min_regression_checks": 215,
+  "version": "2026-12-24",
+  "min_protected_fixes": 204,
+  "min_regression_checks": 217,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1216,6 +1216,18 @@
       "category": "Stage 6 文法順番の確定並び替え（①辞書形＋趣味/ことができる → ②た形＆経験 → ③可能動詞/見える/しか → ④行動の前後 → ⑤列挙たり＆変化なる → ⑥普通形）＆目次・ポータル・前後ナビ完全同期",
       "requirement": "基礎ステップ Stage 6（06_Stage6/Stage6-Lesson1.html〜Stage6-Lesson6.html、textbooks.html+public/、app.html+public/+📱_日本語学習アプリ.html）の学習順を①辞書形＋趣味は〜ことです/〜ことができます（Lesson 1）→②た形＆経験 〜たことがあります（Lesson 2）→③可能動詞＋見える・聞こえる＋〜しか〜ない（Lesson 3）→④行動の前後 〜前に/〜た後で（Lesson 4）→⑤列挙 〜たり〜たりします＆変化 〜くなります/になります（Lesson 5）→⑥普通形（タメ口）＋〜と思います/と言いました＋N5卒業（Lesson 6）へ完全統一し、各レッスンのタイトル・バッジ・LESSON_DATA(num/lesson_id/hw_id/rel_url/file/prev/next)・前後ナビゲーションおよびStage 5指導ナビ次案内を1文字のズレもなく同期すること",
       "automated_check": "verify_all_regressions.py:G186 (Static textbooks/app Mirror & Stage 6 Lesson 1-6 Metadata/Link-Chain Audit + PC 1280px & Mobile 390px Real Chrome E2E on textbooks.html & Stage 6 Lesson Pagers)"
+    },
+    {
+      "id": "FIX-203",
+      "category": "授業の復習画面リデザイン（案C・淡ブルー1px・ひとこと条件付クリーム黄・案3単語・淡サクラ②Before/After・統一カレンダー）＆ 先生「授業」対象生徒バー削除→生徒管理案1（最上部N4「ログイン」バー言語/宿題バッジ・一覧切替⇔戻る・国言語/通常画面削除・最近使った順デフォルト）",
+      "requirement": "①js/lesson_hub.js & mypage.html(+public/)の授業の復習画面を案Cアンダーラインタブ(一覧まとめ/単語の解説/自然な言い換え/板書/すべて縦に表示)へ刷新し、タイトル枠を淡ブルー(#EBF1FA)・均一1px細線(#B8CAE4・左太線＆件数メタ文字なし)、先生からのひとことを入力がある場合のみ独立クリーム黄ボックス(#FFFDF7/#E8DEC0・空文字時は完全非表示)、VOCABを案3インディゴ(#E2EAF6)・均一1px細線(#C5D4EB・上太線なし)、PHRASEをやわらか②淡サクラ地(#FBEBF0/#A34E67)・均一1px細線(#F1CFD8・上太線なし)＋取り消し線ゼロのBefore/After表示、左サイドバーのカレンダーをマイリスト統一の今日枠なし3状態(#EDF7F9/#3B6E9C)へ統一すること。②app.html(+public/+📱_日本語学習アプリ.html)の先生「授業」タブ(#dp-panel-teacher_lessons)から対象生徒バーを削除し、生徒管理タブ(#dp-panel-teacher_students)最上部へN4「ログイン」バー(#dp-students-login-bar：タグ『ログイン』＋言語白バッジ＋宿題提出クリーム黄バッジ＋復習/カード白ボタン)として移動し、生徒管理を案1エディトリアル純白1px細線＆アンダーラインタブへ刷新して『一覧切替』⇔『戻る』の1ボタン化・国/言語フィルタ削除・『通常画面を見る』削除・デフォルト『最近使った順』(localStorage記録連動)を実装すること",
+      "automated_check": "verify_all_regressions.py:G187 (Static/Mirror/No-Strikethrough/No-Old-Filters Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html Teacher Lessons/Student Manager & mypage.html Lesson Review)"
+    },
+    {
+      "id": "FIX-204",
+      "category": "フラッシュカード＆JLPTテストUI確定デザイン統一（Y1バニラゴールド空白下線穴埋め・案A+B 2段分離&自動サイズ問題文・案AソフトネイビーScopeバー＋JLPT2ドロップダウン＆3行サポートトグル統一）＆ Show Hints単語クイズOFF時バグ修正",
+      "requirement": "①index.html/js/app.jsおよびjs/jlpt_vocab_focus_quiz.js(+public/)の例文穴埋めスロット(.quiz-blank-slot/.jfq-blank-slot)を旧オレンジ破線[？]からY1バニラゴールド下線チップ(背景#FEF9E3・下線2px solid #C59B27・上枠なし・中身は空白のみ・行間2.2でふりがな干渉ゼロ)へ統一すること、②単語クイズ問題文を30px固定太字から案A+B(母語訳と末尾括弧内英語訳の2段分離＋文字数に応じた15〜22px自動サイズ調整・太さ600)へ刷新すること、③テスト設定上部Scopeバーを案A(淡背景#F8FAFC・枠#E2E8F0・13pxソフトネイビー#283655＋右端件数ピル)へ刷新し、JLPTテスト設定(js/jlpt_vocab_focus_quiz.js)へも2ドロップダウン(カテゴリ/マイリスト・絵文字/★0件)と統一3行サポートトグル(ヒント表示/答えの単語→例文自動再生ON-OFF/ふりがな)を完全統一すること、④js/app.js単語クイズでShow HintsをOFFにしても問題文が日本語単語そのものに化けないよう修正し、カテゴリヒント表示のみ切り替えること",
+      "automated_check": "verify_all_regressions.py:G188 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on index.html & jlpt_n2_vocab_cards.html verifying Y1 Vanilla Gold Blank Slot, Plan A+B 2-Tier Adaptive Question Text, Plan A Soft-Navy Scope Bar, JLPT 2-Dropdown + 3-Row Support Toggles & Show Hints OFF Bug Fix)"
     }
   ]
 }

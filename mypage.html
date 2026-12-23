@@ -1503,6 +1503,68 @@
     box-shadow: 0 4px 14px rgba(40,54,85,0.06); display: flex; flex-direction: column;
   }
   .mp-board-card img { width: 100%; height: 190px; object-fit: contain; background: #FFFDF9; border-bottom: 1px solid #DCE3EE; }
+
+  /* ==== Lesson Mode Editorial Pure-White Polish (FIX-203) ==== */
+  body.mp-mode-lesson {
+    background-color: #FFFFFF;
+  }
+  body.mp-mode-lesson .profile-banner {
+    border: 1px solid #DDE2EB !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+  }
+  body.mp-mode-lesson .mp-ln-bar {
+    border-radius: 0;
+    font-weight: 600;
+  }
+  body.mp-mode-lesson .mp-ln-bar.is-hw {
+    background: #FFFDF7; border: 1px solid #E8DEC0; color: #5C4618;
+  }
+  body.mp-mode-lesson .mp-ln-bar.is-hw .mp-ln-btn {
+    background: #FFFFFF; color: #6D5116; border: 1px solid #D9C48A; border-radius: 2px;
+  }
+  body.mp-mode-lesson .mp-ln-bar.is-review {
+    background: #F4FAFC; border: 1px solid #CBE1EC; color: #1F566B;
+  }
+  body.mp-mode-lesson .mp-ln-bar.is-review .mp-ln-btn {
+    background: #FFFFFF; color: #1F566B; border: 1px solid #AED1E0; border-radius: 2px;
+  }
+  body.mp-mode-lesson .lh-date-sidebar {
+    background: #FAFBFD; border: 1px solid #DDE2EB; border-radius: 0; padding: 14px 12px;
+  }
+  body.mp-mode-lesson .lh-sidebar-mode-switch {
+    background: #F4F6F9; border: 1px solid #DDE2EB; border-radius: 2px; padding: 2px; gap: 2px;
+  }
+  body.mp-mode-lesson .lh-sidebar-mode-btn {
+    border-radius: 2px; font-weight: 700; color: #667085; padding: 6px 8px;
+  }
+  body.mp-mode-lesson .lh-sidebar-mode-btn.active {
+    background: #FFFFFF; color: #181D27; box-shadow: 0 1px 2px rgba(15,23,42,0.08);
+  }
+  body.mp-mode-lesson .lh-search-box input {
+    border: 1px solid #DDE2EB; border-radius: 2px; background: #FFFFFF; padding: 7px 10px; font-size: 12.5px;
+  }
+  body.mp-mode-lesson .lh-date-card {
+    background: transparent; border: none; border-bottom: 1px solid #E8EDF4;
+    border-left: 3px solid transparent; border-radius: 0; padding: 9px 10px; box-shadow: none;
+  }
+  body.mp-mode-lesson .lh-date-card:hover { background: #F4F7FC; }
+  body.mp-mode-lesson .lh-date-card.active {
+    background: #FFFFFF; border-left-color: #2F466B; box-shadow: none;
+  }
+  body.mp-mode-lesson .lh-date-pill {
+    background: transparent; color: #667085; padding: 0; border-radius: 0; font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  body.mp-mode-lesson .lh-date-card.active .lh-date-pill { color: #2F466B; }
+  body.mp-mode-lesson .lh-review-main {
+    background: #FFFFFF; border: 1px solid #DDE2EB; border-radius: 0; padding: 20px 24px 28px;
+  }
+  body.mp-mode-lesson .lh-student-context-bar {
+    background: #EBF6F9; border: 1px solid #C3E3EC; border-radius: 0; padding: 10px 14px;
+  }
+  @media (max-width: 640px) {
+    body.mp-mode-lesson .lh-review-main { padding: 14px 12px 22px; }
+  }
 </style>
 </head>
 <body>
@@ -2680,7 +2742,7 @@
     syncMypageUI();
   });
 </script>
-<script src="js/lesson_hub.js?v=6584548456"></script>
+<script src="js/lesson_hub.js?v=5016875582"></script>
 
 </body>
 </html>

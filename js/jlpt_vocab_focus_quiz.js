@@ -1,10 +1,12 @@
 /**
- * JLPT N1-N5 Vocab Flashcards — 2-Step Focus 4-Choice Quiz Engine (FIX-126)
- * Unified with index.html (FIX-125):
- *   - Step 1: Clean Setup (1. Quiz Type / 2. Scope / 3. Question Count + Hint & Furigana switches)
- *   - Step 2: Distraction-free Focus Quiz (Yu Gothic 500-600 weights, zero emojis,
- *             pastel mint green #EDF8F4 / soft sakura pink #FDF5F7, white-bg navy Next button,
- *             ruby above kanji + 1-tap ON/OFF, all-4 meanings & audio after answering,
+ * JLPT N1-N5 Vocab Flashcards — 2-Step Focus 4-Choice Quiz Engine (FIX-126 / FIX-204 Unified)
+ * Unified with index.html (FIX-125 / FIX-198 / FIX-204):
+ *   - Step 1: Soft-navy Selected Scope bar (Plan A) + 2-dropdown Category/MyList picker (zero emojis/★),
+ *             1. Quiz Type / 2. Scope / 3. Question Count + Unified 3-Row Support Toggles Card
+ *             (Show Hints / Auto-Play Answer Audio Word→Example / Furigana)
+ *   - Step 2: Distraction-free Focus Quiz (Y1 Vanilla Gold blank underline slot without ?,
+ *             Plan A+B 2-tier adaptive question typography, pastel mint #EDF8F4 / soft sakura #FDF5F7,
+ *             white-bg navy Next button, ruby above kanji + 1-tap ON/OFF, all-4 meanings & audio,
  *             [例文] + target underline + [🔊] + [訳 ∨] bar, 1-screen mobile layout)
  */
 (function () {
@@ -30,6 +32,17 @@
       return String(str).replace(/<(?!\/?(?:ruby|rt|rp|br)\b)[^>]+>/gi, '');
     }
     return escHtml(str);
+  }
+
+  function stripRubyToPlainJa(str) {
+    return String(str || '')
+      .replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '')
+      .replace(/<rp[^>]*>[\s\S]*?<\/rp>/gi, '')
+      .replace(/<br\s*\/?>/gi, '。')
+      .replace(/<[^>]+>/g, '')
+      .replace(/[。]+/g, '。')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function buildRubyWord(item) {
@@ -135,29 +148,66 @@
     const safeHtml = sanitizeRubyHtml(exHtml);
     const cleanTarget = String(rawWord || '').replace(/<rt>[^<]*<\/rt>/gi, '').replace(/<\/?ruby>/gi, '').trim();
     if (!cleanTarget) return safeHtml;
-    const slot = '<span class="jfq-blank-slot">［ ？ ］</span>';
+    const slot = '<span class="jfq-blank-slot" aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>';
 
-    const rubyRe = new RegExp(`<ruby>${escRegex(cleanTarget)}<rt>[^<]*<\\/rt><\\/ruby>`, 'g');
+    const rubyRe = new RegExp(`<ruby>\\s*${escRegex(cleanTarget)}\\s*<rt>[^<]*<\\/rt><\\/ruby>`, 'g');
+    let out = safeHtml;
     if (rubyRe.test(safeHtml)) {
-      return safeHtml.replace(rubyRe, slot);
+      out = safeHtml.replace(rubyRe, slot);
+    } else {
+      const parts = safeHtml.split(/(<[^>]+>)/g);
+      let masked = false;
+      let inRt = false;
+      out = parts.map(part => {
+        if (part.startsWith('<')) {
+          if (/^<rt\b/i.test(part)) inRt = true;
+          else if (/^<\/rt>/i.test(part)) inRt = false;
+          return part;
+        }
+        if (!masked && !inRt && part.includes(cleanTarget)) {
+          masked = true;
+          return part.replace(cleanTarget, slot);
+        }
+        return part;
+      }).join('');
     }
 
-    const parts = safeHtml.split(/(<[^>]+>)/g);
-    let masked = false;
-    let inRt = false;
-    const out = parts.map(part => {
-      if (part.startsWith('<')) {
-        if (/^<rt\b/i.test(part)) inRt = true;
-        else if (/^<\/rt>/i.test(part)) inRt = false;
-        return part;
-      }
-      if (!masked && !inRt && part.includes(cleanTarget)) {
-        masked = true;
-        return part.replace(cleanTarget, slot);
-      }
-      return part;
-    }).join('');
-    return masked ? out : safeHtml;
+    // Safety net: ensure no <ruby>/<rt> wraps or trails the blank slot
+    out = out.replace(/<ruby>\s*(<span class="jfq-blank-slot"[^>]*>[^<]*<\/span>)\s*<rt>[^<]*<\/rt><\/ruby>/g, '$1');
+    out = out.replace(/(<span class="jfq-blank-slot"[^>]*>[^<]*<\/span>)\s*<rt>[^<]*<\/rt>/g, '$1');
+    out = out.replace(/<ruby>\s*([^<]*?<span class="jfq-blank-slot"[^>]*>[^<]*<\/span>[^<]*?)\s*<rt>[^<]*<\/rt><\/ruby>/g, '$1');
+    return out;
+  }
+
+  // Adaptive 2-tier question renderer (Plan A+B): splits trailing (English) or secondary English meaning & scales size
+  function renderAdaptiveJfqQuestionText(textEl, primaryRaw, secondaryEnRaw) {
+    if (!textEl) return;
+    const primary = String(primaryRaw || '').trim();
+    const secEn = String(secondaryEnRaw || '').trim();
+
+    let mainPart = primary;
+    let subPart = '';
+
+    const splitMatch = primary.match(/^(.+?)\s*[\(（]([A-Za-z0-9][^()（）]*[A-Za-z][^()（）]*)[\)）]\s*$/);
+    if (splitMatch && splitMatch[1].trim().length >= 1) {
+      mainPart = splitMatch[1].trim();
+      subPart = splitMatch[2].trim();
+    } else if (secEn && mainPart && secEn.toLowerCase() !== mainPart.toLowerCase() && !mainPart.toLowerCase().includes(secEn.toLowerCase())) {
+      subPart = secEn;
+    }
+
+    if (subPart) {
+      const mainLen = mainPart.length;
+      const sizeTier = mainLen <= 14 ? 'jfq-q-size-lg' : (mainLen <= 28 ? 'jfq-q-size-md' : 'jfq-q-size-sm');
+      textEl.className = 'my-0.5 text-center select-text font-jp';
+      textEl.innerHTML = `<div class="jfq-q-split"><div class="jfq-q-main ${sizeTier}">${escHtml(mainPart)}</div><div class="jfq-q-sub font-sans">${escHtml(subPart)}</div></div>`;
+      return;
+    }
+
+    const totalLen = mainPart.length;
+    const sizeTier = totalLen <= 18 ? 'jfq-q-size-lg' : (totalLen <= 40 ? 'jfq-q-size-md' : 'jfq-q-size-sm');
+    textEl.className = `jfq-q-single ${sizeTier} select-text font-jp`;
+    textEl.textContent = mainPart;
   }
 
   function shuffleArr(arr) {
@@ -169,6 +219,101 @@
       a[j] = tmp;
     }
     return a;
+  }
+
+  // Dedicated sequence audio controller (R2 Neural2 first -> Google TTS -> bridge.speak fallback)
+  let jfqAudioInstance = null;
+  let jfqSeqTimer = null;
+  let jfqAudioToken = 0;
+
+  function stopJfqAudio() {
+    jfqAudioToken++;
+    if (jfqSeqTimer) {
+      clearTimeout(jfqSeqTimer);
+      jfqSeqTimer = null;
+    }
+    if (jfqAudioInstance) {
+      try {
+        jfqAudioInstance.onended = null;
+        jfqAudioInstance.onerror = null;
+        jfqAudioInstance.pause();
+        jfqAudioInstance.currentTime = 0;
+      } catch (e) {}
+      jfqAudioInstance = null;
+    }
+  }
+
+  function lookupR2AudioUrl(cleanText) {
+    try {
+      if (!window.R2_TTS_SET || window.R2_TTS_SET.size === 0) return null;
+      const norm = String(cleanText || '').replace(/[「」『』"'（）\(\)【】［］\[\]\s]+/g, '').trim();
+      if (!norm) return null;
+      const bytes = new TextEncoder().encode(norm);
+      let h = 0xcbf29ce484222325n;
+      const prime = 0x100000001b3n;
+      const mask = 0xffffffffffffffffn;
+      for (let i = 0; i < bytes.length; i++) {
+        h ^= BigInt(bytes[i]);
+        h = (h * prime) & mask;
+      }
+      const key = h.toString(16).padStart(16, '0') + '_' + bytes.length.toString(16);
+      if (window.R2_TTS_SET.has(key)) {
+        const base = String(window.R2_AUDIO_BASE_URL || 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev').replace(/\/+$/, '');
+        return `${base}/tts/${key}.mp3`;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function playJfqClip(rawText, token, b, onDone) {
+    const clean = stripRubyToPlainJa(rawText);
+    if (!clean || token !== jfqAudioToken) return;
+    const r2Url = lookupR2AudioUrl(clean);
+    const clipUrl = r2Url || `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(clean.slice(0, 160))}`;
+    try {
+      const audio = new Audio(clipUrl);
+      jfqAudioInstance = audio;
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (token === jfqAudioToken && typeof onDone === 'function') onDone();
+      };
+      audio.onended = finish;
+      audio.onerror = () => {
+        if (token !== jfqAudioToken) return;
+        if (b && b.speak) b.speak(clean);
+      };
+      const pr = audio.play();
+      if (pr !== undefined) {
+        pr.catch(() => {
+          if (token !== jfqAudioToken) return;
+          if (b && b.speak) b.speak(clean);
+        });
+      }
+    } catch (e) {
+      if (token === jfqAudioToken && b && b.speak) b.speak(clean);
+    }
+  }
+
+  function speakJfqAnswerSequence(wordText, exJaHtml, b) {
+    stopJfqAudio();
+    const token = jfqAudioToken;
+    const cleanWord = stripRubyToPlainJa(wordText);
+    const cleanEx = stripRubyToPlainJa(exJaHtml);
+    if (!cleanWord && !cleanEx) return;
+    if (!cleanEx) {
+      playJfqClip(cleanWord, token, b, null);
+      return;
+    }
+    playJfqClip(cleanWord, token, b, () => {
+      if (token !== jfqAudioToken) return;
+      jfqSeqTimer = setTimeout(() => {
+        jfqSeqTimer = null;
+        if (token !== jfqAudioToken) return;
+        playJfqClip(cleanEx, token, b, null);
+      }, 360);
+    });
   }
 
   function injectStyles() {
@@ -198,15 +343,68 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0 8px;
-        margin: 0 3px;
-        border-radius: 7px;
-        background: #EEF2F8;
-        border: 1.5px dashed #4D648D;
-        color: #283655;
+        min-width: 58px;
+        padding: 1px 10px 2px;
+        margin: 0 4px;
+        vertical-align: 0.02em;
+        background-color: #FEF9E3;
+        border: none;
+        border-bottom: 2px solid #C59B27;
+        border-radius: 6px 6px 2px 2px;
+        color: #7C621C;
         font-weight: 700;
-        font-size: 0.88em;
-        line-height: 1.4;
+        font-size: 0.82em;
+        line-height: 1.25;
+        letter-spacing: 0.04em;
+      }
+      #jlptFocusQuizHost #jfqScopeSummaryBadge {
+        background-color: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+      #jlptFocusQuizHost #jfqScopePrefixLabel {
+        font-size: 12px;
+        font-weight: 500;
+        color: #64748B;
+      }
+      #jlptFocusQuizHost #jfqSetupScopeBadge {
+        font-size: 13px;
+        font-weight: 600;
+        color: #283655;
+      }
+      #jlptFocusQuizHost #jfqScopeCountPill {
+        font-size: 12px;
+        font-weight: 600;
+        color: #4D648D;
+        background-color: #EEF2F8;
+        padding: 2px 8px;
+        border-radius: 9999px;
+      }
+      #jlptFocusQuizHost #jfqFillSentenceBox {
+        line-height: 2.2;
+      }
+      #jlptFocusQuizHost .jfq-q-main,
+      #jlptFocusQuizHost .jfq-q-single {
+        font-weight: 600;
+        color: #1E1F26;
+        line-height: 1.45;
+      }
+      #jlptFocusQuizHost .jfq-q-size-lg { font-size: 19px; }
+      #jlptFocusQuizHost .jfq-q-size-md { font-size: 17px; }
+      #jlptFocusQuizHost .jfq-q-size-sm { font-size: 15px; }
+      #jlptFocusQuizHost .jfq-q-sub {
+        font-size: 12px;
+        font-weight: 500;
+        color: #4D648D;
+        line-height: 1.5;
+        margin-top: 4px;
+      }
+      @media (min-width: 640px) {
+        #jlptFocusQuizHost .jfq-q-size-lg { font-size: 22px; }
+        #jlptFocusQuizHost .jfq-q-size-md { font-size: 19px; }
+        #jlptFocusQuizHost .jfq-q-size-sm { font-size: 17px; }
+        #jlptFocusQuizHost .jfq-q-sub { font-size: 13px; }
       }
       @keyframes jfqFadeSoft {
         from { opacity: 0; transform: translateY(4px); }
@@ -225,6 +423,7 @@
       arrowR: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
       check: '<polyline points="20 6 9 17 4 12"/>',
       vol: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+      bulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>',
       chevDown: '<polyline points="6 9 12 15 18 9"/>'
     };
     return `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${map[name] || ''}</svg>`;
@@ -235,8 +434,11 @@
     step: 'setup', // 'setup' | 'session' | 'finished'
     quizType: 'vocab', // 'vocab' | 'fillblank'
     scope: 'all', // 'all' | 'category' | 'mylist'
+    selectedCatId: null,
+    mylistFilter: null, // { type: 'status'|'folder'|'date', value: '...' }
     count: 10,
     showHint: localStorage.getItem('jlpt_focus_quiz_hint') !== '0',
+    autoPlayAudio: localStorage.getItem('jlpt_focus_quiz_autoplay') !== '0',
     pool: [],
     idx: 0,
     score: 0,
@@ -247,6 +449,100 @@
 
   function getBridge() {
     return window._jlptFcQuizBridge || null;
+  }
+
+  function isJaUi() {
+    try {
+      const ui = localStorage.getItem('haku_ui_lang');
+      if (ui === 'ja') return true;
+      if (ui === 'en') return false;
+    } catch (e) {}
+    const b = getBridge();
+    if (b && typeof b.getCurrentLang === 'function') {
+      return b.getCurrentLang() === 'ja';
+    }
+    return true;
+  }
+
+  function getUnifiedMylistItems() {
+    if (typeof window.UserProgress !== 'undefined' && typeof window.UserProgress.getUnifiedMylist === 'function') {
+      try {
+        const list = window.UserProgress.getUnifiedMylist();
+        if (Array.isArray(list)) return list;
+      } catch (e) {}
+    }
+    const b = getBridge();
+    const cards = (b && b.getStarredCards) ? (b.getStarredCards() || []) : [];
+    return cards.map(c => ({
+      id: c.word,
+      word: c.word,
+      reading: c.reading || '',
+      meaning: c.meaning || c.word,
+      exampleJa: c.ex_ja || '',
+      exampleNative: c.ex_en || '',
+      level: c.cat_name || 'マイリスト',
+      status: 'review',
+      folderId: 'folder_class_words',
+      askTeacher: false,
+      isWrong: false,
+      addedAt: ''
+    }));
+  }
+
+  function getSavedDateKey(item) {
+    if (!item) return '';
+    if (item.savedDate && /^\d{4}-\d{2}-\d{2}$/.test(item.savedDate)) return item.savedDate;
+    if (typeof window.UserProgress !== 'undefined' && typeof window.UserProgress.toLocalDateKey === 'function') {
+      const k = window.UserProgress.toLocalDateKey(item.addedAt);
+      if (k) return k;
+      if (typeof window.UserProgress.extractDateKeyFromId === 'function') {
+        const ki = window.UserProgress.extractDateKeyFromId(item.id) || window.UserProgress.extractDateKeyFromId(item.cardId);
+        if (ki) return ki;
+      }
+    }
+    return '';
+  }
+
+  function resolveMylistItemsToJlptCards(items) {
+    const b = getBridge();
+    const all = (b && b.getAllWords) ? (b.getAllWords() || []) : [];
+    const byWord = new Map();
+    all.forEach(w => { if (w && w.word && !byWord.has(w.word)) byWord.set(w.word, w); });
+    return items.map(u => {
+      const matched = byWord.get(u.word);
+      if (matched) return matched;
+      return {
+        word: u.word,
+        reading: u.reading || '',
+        meaning: u.meaning || u.word,
+        ex_ja: u.exampleJa || '',
+        ex_en: u.exampleNative || '',
+        cat_name: u.folderName || u.level || 'マイリスト',
+        cat_short: u.folderName || u.level || 'マイリスト',
+        ruby: u.reading && u.reading !== u.word && /[\u4e00-\u9fff々]/.test(u.word) ? `<ruby>${u.word}<rt>${u.reading}</rt></ruby>` : u.word
+      };
+    });
+  }
+
+  function applyJfqToggleRow(isOn, iconId, badgeId, trackId, descId, descOn, descOff) {
+    const ico = document.getElementById(iconId);
+    const badge = document.getElementById(badgeId);
+    const track = document.getElementById(trackId);
+    const desc = document.getElementById(descId);
+    if (ico) {
+      ico.style.background = isOn ? '#EDF7F9' : '#F1F5F9';
+      ico.style.color = isOn ? '#0F6B7D' : '#94A3B8';
+    }
+    if (badge) {
+      badge.textContent = isOn ? 'ON' : 'OFF';
+      badge.style.background = isOn ? '#EDF7F9' : '#F1F5F9';
+      badge.style.color = isOn ? '#0F6B7D' : '#64748B';
+    }
+    if (track) {
+      track.classList.toggle('is-on', isOn);
+      track.classList.toggle('is-off', !isOn);
+    }
+    if (desc) desc.textContent = isOn ? descOn : descOff;
   }
 
   function ensureHostMounted() {
@@ -261,33 +557,47 @@
     host.id = 'jlptFocusQuizHost';
     host.className = 'hidden max-w-2xl mx-auto w-full flex-col select-text';
     host.innerHTML = `
-      <!-- STEP 1: SETUP PANEL -->
+      <!-- STEP 1: SETUP PANEL (Unified with index.html FIX-198 / FIX-204) -->
       <div id="jlptQuizSetupPanel" class="bg-white rounded-2xl border border-[#D9DFEA] shadow-[0_6px_24px_rgba(40,54,85,0.05)] p-4 sm:p-7 space-y-3.5 sm:space-y-5">
-        <div class="pb-2.5 sm:pb-3.5 border-b border-[#EDF1F7] flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <span id="jfqSetupScopeBadge" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-[#283655] bg-[#EEF2F8] truncate max-w-full">JLPT 単語</span>
-            <h2 class="text-base sm:text-lg font-bold mt-1.5 sm:mt-2 text-[#1E1F26]">テスト設定</h2>
+        <div class="pb-3 sm:pb-4 border-b border-[#EDF1F7] flex flex-col gap-2.5">
+          <!-- Plan A: Soft-navy compact scope bar + 2-dropdown picker -->
+          <div id="jfqScopeSummaryBadge" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 text-[#283655]">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="jfqScopePrefixLabel" class="text-xs font-medium text-[#64748B] shrink-0">現在選択中の範囲 →</span>
+                <span id="jfqSetupScopeBadge" class="text-[13px] font-semibold text-[#283655] truncate">JLPT 単語</span>
+              </div>
+              <span id="jfqScopeCountPill" class="text-xs font-semibold text-[#4D648D] bg-[#EEF2F8] px-2 py-0.5 rounded-full shrink-0 tabular-nums">—</span>
+            </div>
+            <div id="jfqPickerSelectGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="jfqPickerGroupSelect" aria-label="Select category group or list" class="w-full px-3 py-2 rounded-lg border border-[#D9DFEA] bg-white text-[#334155] text-xs font-medium outline-none focus:border-[#283655] cursor-pointer"></select>
+              <select id="jfqPickerSubSelect" aria-label="Select category or saved list" class="w-full px-3 py-2 rounded-lg border border-[#D9DFEA] bg-white text-[#334155] text-xs font-medium outline-none focus:border-[#283655] cursor-pointer"></select>
+            </div>
           </div>
-          <button id="jfqBtnBackToCards" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EEF2F8] border border-[#D9DFEA] text-[#283655] text-xs font-semibold inline-flex items-center gap-1 shrink-0 transition cursor-pointer">
-            ${svgIcon('arrowL', 'w-3.5 h-3.5')}
-            <span>カードに戻る</span>
-          </button>
+
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="jfqSetupTitle" class="text-sm sm:text-base font-bold text-[#4D648D]">テスト設定</h2>
+            <button id="jfqBtnBackToCards" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EEF2F8] border border-[#D9DFEA] text-[#283655] text-xs font-semibold inline-flex items-center gap-1 shrink-0 transition cursor-pointer">
+              ${svgIcon('arrowL', 'w-3.5 h-3.5')}
+              <span id="jfqBtnBackToCardsLabel">カードに戻る</span>
+            </button>
+          </div>
         </div>
 
         <!-- 1. テストの種類 -->
         <div class="space-y-1.5 sm:space-y-2">
           <div class="flex items-center gap-2">
             <span class="w-5 h-5 rounded-full bg-[#283655] text-white text-[11px] font-semibold flex items-center justify-center shrink-0">1</span>
-            <span class="text-xs font-semibold text-[#1E1F26]">テストの種類</span>
+            <span id="jfqStep1Label" class="text-xs font-semibold text-[#1E1F26]">テストの種類</span>
           </div>
           <div class="grid grid-cols-2 gap-2 sm:gap-2.5">
             <button id="jfqModeVocab" type="button" class="p-2.5 sm:p-3 rounded-xl border text-left transition cursor-pointer">
-              <div class="text-xs sm:text-sm font-semibold text-[#1E1F26]">単語クイズ</div>
-              <div class="text-[11px] text-[#64748B] mt-0.5">4択で意味を確認</div>
+              <div id="jfqModeVocabTitle" class="text-xs sm:text-sm font-semibold text-[#1E1F26]">単語クイズ</div>
+              <div id="jfqModeVocabDesc" class="text-[11px] text-[#64748B] mt-0.5">4択で意味を確認</div>
             </button>
             <button id="jfqModeFill" type="button" class="p-2.5 sm:p-3 rounded-xl border text-left transition cursor-pointer">
-              <div class="text-xs sm:text-sm font-semibold text-[#1E1F26]">例文穴埋め</div>
-              <div class="text-[11px] text-[#64748B] mt-0.5">文脈から言葉を選ぶ</div>
+              <div id="jfqModeFillTitle" class="text-xs sm:text-sm font-semibold text-[#1E1F26]">例文穴埋め</div>
+              <div id="jfqModeFillDesc" class="text-[11px] text-[#64748B] mt-0.5">文脈から言葉を選ぶ</div>
             </button>
           </div>
         </div>
@@ -296,19 +606,19 @@
         <div class="space-y-1.5 sm:space-y-2">
           <div class="flex items-center gap-2">
             <span class="w-5 h-5 rounded-full bg-[#283655] text-white text-[11px] font-semibold flex items-center justify-center shrink-0">2</span>
-            <span class="text-xs font-semibold text-[#1E1F26]">出題範囲</span>
+            <span id="jfqStep2Label" class="text-xs font-semibold text-[#1E1F26]">出題範囲</span>
           </div>
           <div class="grid grid-cols-3 gap-2">
             <button id="jfqScopeCat" type="button" class="py-2 sm:py-2.5 px-1.5 sm:px-2 rounded-xl border text-center transition cursor-pointer">
-              <div class="text-xs font-semibold text-[#1E1F26] truncate">このカテゴリ</div>
+              <div id="jfqScopeCatTitle" class="text-xs font-semibold text-[#1E1F26] truncate">このカテゴリ</div>
               <div id="jfqScopeCatCount" class="text-[11px] text-[#64748B] mt-0.5 tabular-nums">—</div>
             </button>
             <button id="jfqScopeMylist" type="button" class="py-2 sm:py-2.5 px-1.5 sm:px-2 rounded-xl border text-center transition cursor-pointer">
-              <div class="text-xs font-semibold text-[#1E1F26] truncate">マイリスト</div>
+              <div id="jfqScopeMylistTitle" class="text-xs font-semibold text-[#1E1F26] truncate">マイリスト</div>
               <div id="jfqScopeMylistCount" class="text-[11px] text-[#64748B] mt-0.5 tabular-nums">—</div>
             </button>
             <button id="jfqScopeAll" type="button" class="py-2 sm:py-2.5 px-1.5 sm:px-2 rounded-xl border text-center transition cursor-pointer">
-              <div class="text-xs font-semibold text-[#1E1F26] truncate">全単語</div>
+              <div id="jfqScopeAllTitle" class="text-xs font-semibold text-[#1E1F26] truncate">全単語</div>
               <div id="jfqScopeAllCount" class="text-[11px] text-[#64748B] mt-0.5 tabular-nums">—</div>
             </button>
           </div>
@@ -318,7 +628,7 @@
         <div class="space-y-1.5 sm:space-y-2">
           <div class="flex items-center gap-2">
             <span class="w-5 h-5 rounded-full bg-[#283655] text-white text-[11px] font-semibold flex items-center justify-center shrink-0">3</span>
-            <span class="text-xs font-semibold text-[#1E1F26]">問題数</span>
+            <span id="jfqStep3Label" class="text-xs font-semibold text-[#1E1F26]">問題数</span>
           </div>
           <div class="grid grid-cols-4 gap-2" id="jfqCountGroup">
             <button type="button" data-jfq-count="10" class="jfq-count-btn py-2 sm:py-2.5 px-1.5 rounded-xl border text-xs sm:text-sm font-semibold text-center transition cursor-pointer">10問</button>
@@ -328,16 +638,59 @@
           </div>
         </div>
 
-        <!-- Support Toggles -->
-        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5EAF2] text-xs">
-          <button id="jfqBtnHintToggle" type="button" class="inline-flex items-center gap-2 font-medium text-[#1E1F26] cursor-pointer">
-            <span id="jfqHintDot" class="w-2 h-2 rounded-full bg-[#5FA894] inline-block shrink-0"></span>
-            <span>ヒント表示</span>
-            <span id="jfqHintState" class="text-[11px] font-semibold text-[#2F7D69]">ON</span>
+        <!-- Unified 3-Row Support Toggles Card: Show Hints / Auto-Play Answer Audio / Furigana -->
+        <div id="jfqSupportTogglesCard" class="rounded-xl bg-white border border-[#E5EAF2] overflow-hidden divide-y divide-[#E5EAF2]">
+          <!-- Row 1: Show Hints -->
+          <button id="jfqBtnHintToggle" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAFBFD] transition cursor-pointer" title="ヒント表示 ON / OFF">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <span id="jfqHintsIconBox" class="w-7 h-7 rounded-lg bg-[#EDF7F9] text-[#0F6B7D] flex items-center justify-center shrink-0 mt-0.5">
+                ${svgIcon('bulb', 'w-[15px] h-[15px]')}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="jfqHintsLabel" class="text-xs font-bold text-[#1E1F26]">ヒント表示</span>
+                  <span id="jfqHintState" class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[#EDF7F9] text-[#0F6B7D]">ON</span>
+                </div>
+                <div id="jfqHintsDesc" class="text-[11px] text-[#64748B] mt-0.5">例文訳・意味・カテゴリなどのヒントを表示します</div>
+              </div>
+            </div>
+            <span id="jfqHintTrack" class="toggle-pill-track is-on shrink-0" style="width:36px;height:20px;">
+              <span class="toggle-pill-thumb" style="top:2px;width:16px;height:16px;"></span>
+            </span>
           </button>
-          <button id="jfqSetupFuriBtn" type="button" class="inline-flex items-center gap-2 font-medium text-[#1E1F26] cursor-pointer">
-            <span>ふりがな</span>
-            <span id="jfqSetupFuriTrack" class="toggle-pill-track is-on" style="width:34px;height:20px;">
+
+          <!-- Row 2: Auto-Play Answer Audio (Word & Example) -->
+          <button id="jfqBtnAutoPlayToggle" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAFBFD] transition cursor-pointer" title="答えの単語・例文を自動再生 ON / OFF">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <span id="jfqAutoPlayIconBox" class="w-7 h-7 rounded-lg bg-[#EDF7F9] text-[#0F6B7D] flex items-center justify-center shrink-0 mt-0.5">
+                ${svgIcon('vol', 'w-[15px] h-[15px]')}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="jfqAutoPlayLabel" class="text-xs font-bold text-[#1E1F26]">答えの単語・例文を自動再生</span>
+                  <span id="jfqAutoPlayBadge" class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[#EDF7F9] text-[#0F6B7D]">ON</span>
+                </div>
+                <div id="jfqAutoPlayDesc" class="text-[11px] text-[#64748B] mt-0.5">答えを見た瞬間に「単語 → 例文」を自動で再生します</div>
+              </div>
+            </div>
+            <span id="jfqAutoPlayTrack" class="toggle-pill-track is-on shrink-0" style="width:36px;height:20px;">
+              <span class="toggle-pill-thumb" style="top:2px;width:16px;height:16px;"></span>
+            </span>
+          </button>
+
+          <!-- Row 3: Furigana -->
+          <button id="jfqSetupFuriBtn" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAFBFD] transition cursor-pointer" title="ふりがな ON / OFF">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <span id="jfqFuriIconBox" class="w-7 h-7 rounded-lg bg-[#EDF7F9] text-[#0F6B7D] flex items-center justify-center shrink-0 mt-0.5 text-xs font-extrabold">あ</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="jfqSetupFuriLabel" class="text-xs font-bold text-[#1E1F26]">ふりがな</span>
+                  <span id="jfqSetupFuriBadge" class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[#EDF7F9] text-[#0F6B7D]">ON</span>
+                </div>
+                <div id="jfqSetupFuriDesc" class="text-[11px] text-[#64748B] mt-0.5">漢字の上にひらがなの読みを表示します</div>
+              </div>
+            </div>
+            <span id="jfqSetupFuriTrack" class="toggle-pill-track is-on shrink-0" style="width:36px;height:20px;">
               <span class="toggle-pill-thumb" style="top:2px;width:16px;height:16px;"></span>
             </span>
           </button>
@@ -366,7 +719,7 @@
             </div>
           </div>
           <button id="jfqSessionFuriBtn" type="button" class="h-7 sm:h-8 px-2 sm:px-2.5 rounded-xl border border-[#D9DFEA] bg-[#F5F7FA] hover:bg-[#EEF2F8] flex items-center gap-1.5 sm:gap-2 shrink-0 transition cursor-pointer" title="ふりがな ON / OFF">
-            <span class="text-[11px] font-semibold text-[#1E1F26]">ふりがな</span>
+            <span id="jfqSessionFuriLabel" class="text-[11px] font-semibold text-[#1E1F26]">ふりがな</span>
             <span id="jfqSessionFuriTrack" class="toggle-pill-track is-on" style="width:34px;height:20px;">
               <span class="toggle-pill-thumb" style="top:2px;width:16px;height:16px;"></span>
             </span>
@@ -378,8 +731,11 @@
           <div class="h-1 bg-[#283655]"></div>
           <div class="px-4 py-3.5 sm:px-6 sm:py-6 text-center space-y-1 sm:space-y-2 select-text">
             <span id="jfqPromptLabel" class="text-[11px] sm:text-xs text-[#64748B] font-medium block">一致する日本語を選んでください</span>
-            <div id="jfqFillSentenceBox" class="hidden my-2 p-3 sm:p-3.5 bg-[#F8FAFC] border border-[#D9DFEA] rounded-xl text-left font-jp text-sm sm:text-base leading-[2.0] text-[#1E1F26]"></div>
-            <div id="jfqQuestionText" class="text-xl sm:text-3xl font-bold text-[#1E1F26] tracking-tight leading-snug select-text">Question</div>
+            <div id="jfqFillSentenceBox" class="hidden my-2 p-3 sm:p-3.5 bg-[#F8FAFC] border border-[#D9DFEA] rounded-xl text-left font-jp text-sm sm:text-base leading-[2.2] text-[#1E1F26]">
+              <p id="jfqFillSentenceText" class="font-medium select-text"></p>
+              <p id="jfqFillSentenceTrans" class="hidden text-xs text-[#4D648D] mt-2 pt-2 border-t border-[#E5EAF2] font-sans select-text leading-normal"></p>
+            </div>
+            <div id="jfqQuestionText" class="text-lg sm:text-xl font-semibold text-[#1E1F26] leading-snug select-text font-jp">Question</div>
             <p id="jfqQuestionHint" class="text-[11px] sm:text-xs text-[#64748B] select-text"></p>
           </div>
         </div>
@@ -400,7 +756,7 @@
               <span id="jfqResultMsg" class="text-xs sm:text-sm font-semibold truncate text-[#256656]">正解です</span>
             </div>
             <button id="jfqBtnNext" type="button" class="px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xl bg-white hover:bg-[#EEF2F8] border border-[#C0CCE0] hover:border-[#283655] text-[#283655] font-semibold text-xs sm:text-sm shrink-0 transition flex items-center gap-1.5 shadow-[0_1px_2px_rgba(40,54,85,0.06)] cursor-pointer">
-              <span>次の問題へ</span>
+              <span id="jfqBtnNextLabel">次の問題へ</span>
               ${svgIcon('arrowR', 'w-3.5 h-3.5')}
             </button>
           </div>
@@ -408,7 +764,7 @@
           <div id="jfqExampleCard" class="hidden bg-white rounded-2xl border border-[#D9DFEA] px-3 py-2.5 sm:px-4 sm:py-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0 flex-1">
-                <span class="px-2 py-0.5 rounded-md bg-[#EEF2F8] text-[#283655] text-[11px] font-semibold shrink-0">例文</span>
+                <span id="jfqExampleBadge" class="px-2 py-0.5 rounded-md bg-[#EEF2F8] text-[#283655] text-[11px] font-semibold shrink-0">例文</span>
                 <p id="jfqExampleJa" class="text-[13px] sm:text-[15px] leading-[1.75] sm:leading-[1.95] font-medium text-[#1E1F26] min-w-0"></p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -416,7 +772,7 @@
                   ${svgIcon('vol', 'w-3.5 h-3.5 sm:w-4 sm:h-4')}
                 </button>
                 <button id="jfqBtnExTrans" type="button" class="h-8 px-2.5 sm:h-9 sm:px-3 rounded-xl bg-white hover:bg-[#F5F7FA] border border-[#D9DFEA] text-[#283655] text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer" aria-expanded="false">
-                  <span>訳</span>
+                  <span id="jfqBtnExTransLabel">訳</span>
                   <span id="jfqExChev" class="inline-flex transition-transform duration-150">${svgIcon('chevDown', 'w-3.5 h-3.5')}</span>
                 </button>
               </div>
@@ -435,12 +791,21 @@
   function syncFuriganaSwitches() {
     const b = getBridge();
     const isOn = b ? !!b.isFuriganaOn() : !document.body.classList.contains('furigana-off');
-    ['jfqSetupFuriTrack', 'jfqSessionFuriTrack'].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.toggle('is-on', isOn);
-      el.classList.toggle('is-off', !isOn);
-    });
+    const ja = isJaUi();
+    applyJfqToggleRow(
+      isOn,
+      'jfqFuriIconBox',
+      'jfqSetupFuriBadge',
+      'jfqSetupFuriTrack',
+      'jfqSetupFuriDesc',
+      ja ? '漢字の上にひらがなの読みを表示します' : 'Shows hiragana readings above kanji',
+      ja ? 'ふりがなを非表示にして漢字だけで挑戦します' : 'Kanji only — hides hiragana readings'
+    );
+    const sessEl = document.getElementById('jfqSessionFuriTrack');
+    if (sessEl) {
+      sessEl.classList.toggle('is-on', isOn);
+      sessEl.classList.toggle('is-off', !isOn);
+    }
   }
 
   function setFlashcardArenaVisible(visible) {
@@ -461,11 +826,26 @@
     if (!b) return [];
     const all = b.getAllWords() || [];
     if (scope === 'category') {
-      const catId = b.getCurrentCatId();
+      const catId = qState.selectedCatId || b.getCurrentCatId();
       const filtered = all.filter(w => w.cat_id === catId);
       return filtered.length ? filtered : all;
     }
     if (scope === 'mylist') {
+      const mlf = qState.mylistFilter;
+      if (mlf && mlf.type) {
+        let items = getUnifiedMylistItems();
+        if (mlf.type === 'status') {
+          if (mlf.value === 'review') items = items.filter(i => i.status !== 'known');
+          else if (mlf.value === 'known') items = items.filter(i => i.status === 'known');
+          else if (mlf.value === 'ask') items = items.filter(i => i.askTeacher);
+          else if (mlf.value === 'wrong') items = items.filter(i => i.isWrong);
+        } else if (mlf.type === 'folder' && mlf.value !== 'all') {
+          items = items.filter(i => i.folderId === mlf.value);
+        } else if (mlf.type === 'date' && mlf.value) {
+          items = items.filter(i => getSavedDateKey(i) === mlf.value);
+        }
+        return resolveMylistItemsToJlptCards(items);
+      }
       return b.getStarredCards ? (b.getStarredCards() || []) : [];
     }
     return all;
@@ -474,31 +854,146 @@
   function getScopeLabel(scope) {
     const b = getBridge();
     const lv = b && b.levelKey ? b.levelKey.toUpperCase() : 'JLPT';
+    const ja = isJaUi();
     if (scope === 'category' && b) {
       const cats = b.getCategories() || [];
-      const c = cats.find(x => x.id === b.getCurrentCatId());
-      return c ? `${lv} · ${c.short || c.name}` : `${lv} · このカテゴリ`;
+      const catId = qState.selectedCatId || b.getCurrentCatId();
+      const c = cats.find(x => x.id === catId);
+      return c ? `${lv} · ${c.short || c.name}` : `${lv} · ${ja ? 'このカテゴリ' : 'Current Category'}`;
     }
-    if (scope === 'mylist') return `${lv} · マイリスト`;
-    return `${lv} · 全単語`;
+    if (scope === 'mylist') {
+      const mlf = qState.mylistFilter;
+      if (mlf && mlf.label) return mlf.label;
+      return ja ? 'マイリストすべて' : 'All My List';
+    }
+    return ja ? `${lv} · 全単語` : `${lv} · All Words`;
+  }
+
+  function populateJfqPickers() {
+    const grpSel = document.getElementById('jfqPickerGroupSelect');
+    const subSel = document.getElementById('jfqPickerSubSelect');
+    const b = getBridge();
+    if (!grpSel || !subSel || !b) return;
+
+    const ja = isJaUi();
+    const lv = b.levelKey ? b.levelKey.toUpperCase() : 'JLPT';
+    const all = b.getAllWords() || [];
+    const cats = b.getCategories() || [];
+    const unified = getUnifiedMylistItems();
+
+    const activeGrp = (qState.scope === 'mylist') ? 'mylist_group' : 'jlpt_cats';
+    grpSel.innerHTML = [
+      `<option value="jlpt_cats">${escHtml(ja ? `${lv} 全単語・カテゴリ` : `${lv} All Words / Categories`)} (${all.length})</option>`,
+      `<option value="mylist_group">${escHtml(ja ? 'マイリスト・状態・保存日' : 'My List / Status / Saved Dates')} (${unified.length})</option>`
+    ].join('');
+    grpSel.value = activeGrp;
+
+    if (activeGrp === 'mylist_group') {
+      const mlOpts = [];
+      const cntRev = unified.filter(i => i.status !== 'known').length;
+      const cntKno = unified.filter(i => i.status === 'known').length;
+      const cntAsk = unified.filter(i => i.askTeacher).length;
+      const cntWrg = unified.filter(i => i.isWrong).length;
+      mlOpts.push(`<option value="ml_status:all">${ja ? 'マイリストすべて' : 'All My List'} (${unified.length})</option>`);
+      mlOpts.push(`<option value="ml_status:review">${ja ? 'あとで復習' : 'Review later'} (${cntRev})</option>`);
+      mlOpts.push(`<option value="ml_status:known">${ja ? '覚えた' : 'Learned'} (${cntKno})</option>`);
+      if (cntAsk > 0) mlOpts.push(`<option value="ml_status:ask">${ja ? '先生に聞く' : 'Ask Teacher'} (${cntAsk})</option>`);
+      if (cntWrg > 0) mlOpts.push(`<option value="ml_status:wrong">${ja ? '不正解' : 'Missed'} (${cntWrg})</option>`);
+
+      const folders = (typeof window.UserProgress !== 'undefined' && typeof window.UserProgress.getMylistFolders === 'function')
+        ? window.UserProgress.getMylistFolders()
+        : [];
+      folders.forEach(f => {
+        const fCnt = unified.filter(i => i.folderId === f.id).length;
+        const fLbl = (!ja && f.name === '授業で習った言葉') ? 'Class Vocabulary' : f.name;
+        mlOpts.push(`<option value="ml_folder:${escHtml(f.id)}">${ja ? 'フォルダ：' : 'Folder: '}${escHtml(fLbl)} (${fCnt})</option>`);
+      });
+
+      const dateCounts = {};
+      unified.forEach(i => {
+        const dk = getSavedDateKey(i);
+        if (dk) dateCounts[dk] = (dateCounts[dk] || 0) + 1;
+      });
+      const mNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      Object.keys(dateCounts).sort().reverse().slice(0, 20).forEach(dk => {
+        const parts = dk.split('-').map(Number);
+        const mm = parts[1] || 1;
+        const dd = parts[2] || 1;
+        const dLbl = ja ? `保存日：${mm}月${dd}日` : `Saved Date: ${mNames[mm - 1]} ${dd}`;
+        mlOpts.push(`<option value="ml_date:${dk}">${escHtml(dLbl)} (${dateCounts[dk]})</option>`);
+      });
+
+      subSel.innerHTML = mlOpts.join('');
+      const mlf = qState.mylistFilter;
+      let targetVal = 'ml_status:all';
+      if (mlf && mlf.type === 'status') targetVal = `ml_status:${mlf.value}`;
+      else if (mlf && mlf.type === 'folder') targetVal = `ml_folder:${mlf.value}`;
+      else if (mlf && mlf.type === 'date') targetVal = `ml_date:${mlf.value}`;
+      if (Array.from(subSel.options).some(o => o.value === targetVal)) {
+        subSel.value = targetVal;
+      }
+    } else {
+      const catOpts = [
+        `<option value="cat:all">${escHtml(ja ? `${lv} 全単語` : `${lv} All Words`)} (${all.length})</option>`
+      ];
+      cats.forEach(c => {
+        const cnt = all.filter(w => w.cat_id === c.id).length;
+        catOpts.push(`<option value="cat:${escHtml(c.id)}">${escHtml(c.short || c.name)} (${cnt})</option>`);
+      });
+      subSel.innerHTML = catOpts.join('');
+      if (qState.scope === 'category') {
+        const cid = qState.selectedCatId || b.getCurrentCatId();
+        const cv = `cat:${cid}`;
+        if (Array.from(subSel.options).some(o => o.value === cv)) {
+          subSel.value = cv;
+        }
+      } else {
+        subSel.value = 'cat:all';
+      }
+    }
   }
 
   function updateSetupUI() {
     const b = getBridge();
+    const ja = isJaUi();
+    populateJfqPickers();
+
     const catPool = getPoolForScope('category');
     const myPool = getPoolForScope('mylist');
     const allPool = getPoolForScope('all');
     const activePool = getPoolForScope(qState.scope);
 
-    const badge = document.getElementById('jfqSetupScopeBadge');
-    if (badge) badge.textContent = `${getScopeLabel(qState.scope)}（${activePool.length}語）`;
+    // Sync i18n labels
+    const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setTxt('jfqScopePrefixLabel', ja
+      ? (qState.scope === 'category' ? '現在選択中のカテゴリ →' : '現在選択中の範囲 →')
+      : (qState.scope === 'category' ? 'Selected Category →' : 'Selected Scope →'));
+    setTxt('jfqSetupScopeBadge', getScopeLabel(qState.scope));
+    setTxt('jfqScopeCountPill', ja ? `${activePool.length}語` : `${activePool.length}`);
+    setTxt('jfqSetupTitle', ja ? 'テスト設定' : 'Test Setup');
+    setTxt('jfqBtnBackToCardsLabel', ja ? 'カードに戻る' : 'Back to Cards');
+    setTxt('jfqStep1Label', ja ? 'テストの種類' : 'Test Type');
+    setTxt('jfqModeVocabTitle', ja ? '単語クイズ' : 'Vocabulary Quiz');
+    setTxt('jfqModeVocabDesc', ja ? '4択で意味を確認' : '4-choice meaning check');
+    setTxt('jfqModeFillTitle', ja ? '例文穴埋め' : 'Fill-in-the-blank');
+    setTxt('jfqModeFillDesc', ja ? '文脈から言葉を選ぶ' : 'Choose the word in context');
+    setTxt('jfqStep2Label', ja ? '出題範囲' : 'Scope');
+    setTxt('jfqScopeCatTitle', ja ? 'このカテゴリ' : 'This Category');
+    setTxt('jfqScopeMylistTitle', ja ? 'マイリスト' : 'My List');
+    setTxt('jfqScopeAllTitle', ja ? '全単語' : 'All Words');
+    setTxt('jfqStep3Label', ja ? '問題数' : 'Questions');
+    setTxt('jfqHintsLabel', ja ? 'ヒント表示' : 'Show Hints');
+    setTxt('jfqAutoPlayLabel', ja ? '答えの単語・例文を自動再生' : 'Auto-Play Answer Audio (Word & Example)');
+    setTxt('jfqSetupFuriLabel', ja ? 'ふりがな' : 'Furigana');
+    setTxt('jfqSessionFuriLabel', ja ? 'ふりがな' : 'Furigana');
+    setTxt('jfqBtnSkip', ja ? 'スキップ →' : 'Skip →');
+    setTxt('jfqBtnNextLabel', ja ? '次の問題へ' : 'Next');
+    setTxt('jfqExampleBadge', ja ? '例文' : 'Example');
+    setTxt('jfqBtnExTransLabel', ja ? '訳' : 'Trans');
 
-    const cEl = document.getElementById('jfqScopeCatCount');
-    const mEl = document.getElementById('jfqScopeMylistCount');
-    const aEl = document.getElementById('jfqScopeAllCount');
-    if (cEl) cEl.textContent = `${catPool.length}語`;
-    if (mEl) mEl.textContent = `${myPool.length}語`;
-    if (aEl) aEl.textContent = `${allPool.length}語`;
+    setTxt('jfqScopeCatCount', ja ? `${catPool.length}語` : `${catPool.length}`);
+    setTxt('jfqScopeMylistCount', ja ? `${myPool.length}語` : `${myPool.length}`);
+    setTxt('jfqScopeAllCount', ja ? `${allPool.length}語` : `${allPool.length}`);
 
     const actMode = 'p-2.5 sm:p-3 rounded-xl border border-[#283655] bg-[#EEF2F8]/70 text-left transition cursor-pointer';
     const inactMode = 'p-2.5 sm:p-3 rounded-xl border border-[#D9DFEA] bg-white hover:border-[#94A3B8] text-left transition cursor-pointer';
@@ -518,22 +1013,34 @@
 
     document.querySelectorAll('.jfq-count-btn').forEach(btn => {
       const val = Number(btn.getAttribute('data-jfq-count')) || 10;
+      btn.textContent = ja ? `${val}問` : `${val} Qs`;
       btn.className = (val === qState.count)
         ? 'jfq-count-btn py-2 sm:py-2.5 px-1.5 rounded-xl border border-[#283655] bg-[#283655] text-white text-xs sm:text-sm font-semibold text-center transition cursor-pointer'
         : 'jfq-count-btn py-2 sm:py-2.5 px-1.5 rounded-xl border border-[#D9DFEA] bg-white text-[#1E1F26] hover:border-[#94A3B8] text-xs sm:text-sm font-semibold text-center transition cursor-pointer';
     });
 
-    const hDot = document.getElementById('jfqHintDot');
-    const hTxt = document.getElementById('jfqHintState');
-    if (hDot) hDot.className = qState.showHint ? 'w-2 h-2 rounded-full bg-[#5FA894] inline-block shrink-0' : 'w-2 h-2 rounded-full bg-slate-300 inline-block shrink-0';
-    if (hTxt) {
-      hTxt.className = qState.showHint ? 'text-[11px] font-semibold text-[#2F7D69]' : 'text-[11px] font-semibold text-[#64748B]';
-      hTxt.textContent = qState.showHint ? 'ON' : 'OFF';
-    }
+    applyJfqToggleRow(
+      qState.showHint,
+      'jfqHintsIconBox',
+      'jfqHintState',
+      'jfqHintTrack',
+      'jfqHintsDesc',
+      ja ? '例文訳・意味・カテゴリなどのヒントを表示します' : 'Shows translation, meaning & category hints',
+      ja ? 'ヒントを非表示にして実力チェックします' : 'Hidden — challenge yourself without hints'
+    );
+
+    applyJfqToggleRow(
+      qState.autoPlayAudio,
+      'jfqAutoPlayIconBox',
+      'jfqAutoPlayBadge',
+      'jfqAutoPlayTrack',
+      'jfqAutoPlayDesc',
+      ja ? '答えを見た瞬間に「単語 → 例文」を自動で再生します' : 'Plays answer word & example automatically when answer appears',
+      ja ? '自動再生なし（音声ボタンを押したときだけ再生します）' : 'Manual only — plays only when you tap the speaker button'
+    );
 
     const actual = Math.min(activePool.length, qState.count);
-    const startLbl = document.getElementById('jfqBtnStartLabel');
-    if (startLbl) startLbl.textContent = `スタート（${actual}問）`;
+    setTxt('jfqBtnStartLabel', ja ? `スタート（${actual}問）` : `Start (${actual})`);
 
     syncFuriganaSwitches();
     if (b && b.setTestScope && (qState.scope === 'all' || qState.scope === 'category')) {
@@ -542,6 +1049,7 @@
   }
 
   function showSetupStep() {
+    stopJfqAudio();
     const host = ensureHostMounted();
     if (!host) return;
     qState.open = true;
@@ -558,6 +1066,7 @@
   }
 
   function closeToFlashcards() {
+    stopJfqAudio();
     const host = document.getElementById('jlptFocusQuizHost');
     qState.open = false;
     qState.step = 'setup';
@@ -569,6 +1078,7 @@
   }
 
   function launchSession(countOverride, customDeck) {
+    stopJfqAudio();
     const host = ensureHostMounted();
     const b = getBridge();
     if (!host || !b) return;
@@ -594,6 +1104,7 @@
     if (ss) { ss.classList.remove('hidden'); ss.classList.add('flex'); }
     syncFuriganaSwitches();
 
+    const ja = isJaUi();
     if (source.length < 2) {
       const qCard = document.getElementById('jfqQuestionCard');
       if (qCard) qCard.classList.add('hidden');
@@ -606,8 +1117,8 @@
         grid.className = 'w-full';
         grid.innerHTML = `
           <div class="bg-white rounded-2xl border border-[#D9DFEA] text-center py-10 px-5 text-[#64748B] text-xs space-y-3">
-            <p class="font-semibold text-[#1E1F26] text-sm">テストを始めるには2語以上必要です</p>
-            <button type="button" id="jfqNotEnoughBack" class="px-4 py-2 rounded-xl bg-white hover:bg-[#EEF2F8] border border-[#C0CCE0] text-[#283655] font-semibold text-xs transition cursor-pointer">設定に戻る</button>
+            <p class="font-semibold text-[#1E1F26] text-sm">${ja ? 'テストを始めるには2語以上必要です' : 'At least 2 words are required to start a test.'}</p>
+            <button type="button" id="jfqNotEnoughBack" class="px-4 py-2 rounded-xl bg-white hover:bg-[#EEF2F8] border border-[#C0CCE0] text-[#283655] font-semibold text-xs transition cursor-pointer">${ja ? '設定に戻る' : 'Back to Setup'}</button>
           </div>
         `;
         const bb = document.getElementById('jfqNotEnoughBack');
@@ -626,6 +1137,7 @@
   }
 
   function renderQuestion() {
+    stopJfqAudio();
     const b = getBridge();
     if (!b) return;
     if (qState.idx >= qState.pool.length) {
@@ -636,6 +1148,7 @@
     const item = qState.pool[qState.idx];
     qState.currentItem = item;
     qState.answered = false;
+    const ja = isJaUi();
 
     const total = qState.pool.length;
     const scopeEl = document.getElementById('jfqSessionScopeLabel');
@@ -662,27 +1175,49 @@
 
     const promptEl = document.getElementById('jfqPromptLabel');
     const fillBox = document.getElementById('jfqFillSentenceBox');
+    const fillText = document.getElementById('jfqFillSentenceText');
+    const fillTrans = document.getElementById('jfqFillSentenceTrans');
     const textEl = document.getElementById('jfqQuestionText');
     const hintEl = document.getElementById('jfqQuestionHint');
 
     const meaningStr = b.getDisplayMeaning(item);
+    const curLang = (typeof b.getCurrentLang === 'function') ? b.getCurrentLang() : 'en';
+    const secondaryEn = (curLang !== 'en' && curLang !== 'ja' && item && item.meaning) ? String(item.meaning).trim() : '';
+
     if (qState.quizType === 'fillblank' && item.ex_ja) {
-      if (promptEl) promptEl.textContent = '［ ？ ］に入る言葉を選んでください';
+      if (promptEl) promptEl.textContent = ja ? '空欄に入る言葉を選んでください' : 'Select the word/form that fits the blank';
       if (fillBox) {
-        fillBox.innerHTML = maskTargetInExample(item.ex_ja, item.word);
         fillBox.classList.remove('hidden');
+        if (fillText) fillText.innerHTML = maskTargetInExample(item.ex_ja, item.word);
+        if (fillTrans) {
+          const exTr = b.getExampleTrans(item);
+          if (qState.showHint && exTr) {
+            fillTrans.textContent = exTr;
+            fillTrans.classList.remove('hidden');
+          } else {
+            fillTrans.classList.add('hidden');
+          }
+        }
       }
       if (textEl) {
         textEl.textContent = '';
         textEl.className = 'hidden';
       }
-      if (hintEl) hintEl.textContent = qState.showHint ? `ヒント：${meaningStr}` : '';
+      if (hintEl) {
+        if (qState.showHint && meaningStr) {
+          const hintLabel = secondaryEn && secondaryEn.toLowerCase() !== meaningStr.toLowerCase()
+            ? `${meaningStr} (${secondaryEn})`
+            : meaningStr;
+          hintEl.textContent = ja ? `ヒント：${hintLabel}` : `Hint: ${hintLabel}`;
+        } else {
+          hintEl.textContent = '';
+        }
+      }
     } else {
-      if (promptEl) promptEl.textContent = '一致する日本語を選んでください';
+      if (promptEl) promptEl.textContent = ja ? '一致する日本語を選んでください' : 'Select the matching Japanese word';
       if (fillBox) fillBox.classList.add('hidden');
       if (textEl) {
-        textEl.className = 'text-xl sm:text-3xl font-bold text-[#1E1F26] tracking-tight leading-snug select-text';
-        textEl.textContent = meaningStr || item.word;
+        renderAdaptiveJfqQuestionText(textEl, meaningStr || item.word, secondaryEn);
       }
       if (hintEl) hintEl.textContent = qState.showHint ? (item.cat_short || item.cat_name || '') : '';
     }
@@ -740,6 +1275,7 @@
       if (ttsBtn) {
         ttsBtn.addEventListener('click', (e) => {
           e.stopPropagation();
+          stopJfqAudio();
           b.speak(ch.word);
         });
       }
@@ -749,6 +1285,7 @@
           qState.answered = true;
           handleAnswer(ch, card, grid);
         } else {
+          stopJfqAudio();
           b.speak(ch.word);
         }
       });
@@ -761,6 +1298,7 @@
     const b = getBridge();
     const target = qState.currentItem;
     if (!b || !target) return;
+    const ja = isJaUi();
 
     const isCorrect = (selected.word === target.word);
     const preBar = document.getElementById('jfqPreAnswerBar');
@@ -814,9 +1352,8 @@
       }
       if (msg) {
         msg.className = 'text-xs sm:text-sm font-semibold truncate text-[#256656]';
-        msg.textContent = '正解です';
+        msg.textContent = ja ? '正解です' : 'Correct';
       }
-      b.speak(target.word);
     } else {
       qState.wrongItems.push(target);
       if (row) row.className = 'rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 border-[1.5px] flex items-center justify-between gap-2.5 bg-[#FDF5F7] border-[#EFC2CB]';
@@ -826,7 +1363,7 @@
       }
       if (msg) {
         msg.className = 'text-xs sm:text-sm font-semibold truncate text-[#9E495C]';
-        msg.innerHTML = `正解：${targetRuby}`;
+        msg.innerHTML = `${ja ? '正解：' : 'Answer: '}${targetRuby}`;
       }
     }
 
@@ -853,10 +1390,17 @@
     } else if (exCard) {
       exCard.classList.add('hidden');
     }
+
+    // Auto-Play Answer Audio ON/OFF (ON: Word -> Example sequence / OFF: manual button only)
+    if (qState.autoPlayAudio) {
+      speakJfqAnswerSequence(target.word, target.ex_ja || '', b);
+    }
   }
 
   function renderFinished() {
+    stopJfqAudio();
     qState.step = 'finished';
+    const ja = isJaUi();
     const total = Math.max(1, qState.pool.length);
     const pct = Math.round((qState.score / total) * 100);
 
@@ -878,23 +1422,23 @@
           ${pct}%
         </div>
         <div>
-          <h4 class="text-lg font-bold text-[#1E1F26]">お疲れさまでした</h4>
-          <p class="text-sm text-[#4D648D] mt-1 tabular-nums">正答数：${qState.score} / ${total} 問</p>
+          <h4 class="text-lg font-bold text-[#1E1F26]">${ja ? 'お疲れさまでした' : 'Well Done!'}</h4>
+          <p class="text-sm text-[#4D648D] mt-1 tabular-nums">${ja ? `正答数：${qState.score} / ${total} 問` : `Score: ${qState.score} / ${total}`}</p>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
           ${qState.wrongItems.length > 0 ? `
             <button type="button" id="jfqBtnRetryWrong" class="px-5 py-2.5 rounded-xl bg-[#FDF5F7] hover:bg-[#FAF1F3] border border-[#E8AEB9] text-[#8F4355] font-semibold text-sm transition cursor-pointer">
-              間違えた問題だけ復習（${qState.wrongItems.length}問）
+              ${ja ? `間違えた問題だけ復習（${qState.wrongItems.length}問）` : `Review Missed (${qState.wrongItems.length})`}
             </button>
           ` : ''}
           <button type="button" id="jfqBtnFinishSetup" class="px-5 py-2.5 rounded-xl bg-white hover:bg-[#EEF2F8] border border-[#C0CCE0] hover:border-[#283655] text-[#283655] font-semibold text-sm transition cursor-pointer">
-            設定に戻る
+            ${ja ? '設定に戻る' : 'Back to Setup'}
           </button>
           <button type="button" id="jfqBtnFinishRetry" class="px-6 py-2.5 rounded-xl bg-[#283655] hover:bg-[#1E1F26] text-white font-semibold text-sm transition cursor-pointer">
-            もう一度挑戦
+            ${ja ? 'もう一度挑戦' : 'Try Again'}
           </button>
           <button type="button" id="jfqBtnFinishCards" class="px-4 py-2.5 rounded-xl text-[#4D648D] hover:text-[#283655] font-semibold text-xs transition cursor-pointer">
-            カードに戻る
+            ${ja ? 'カードに戻る' : 'Back to Cards'}
           </button>
         </div>
       </div>
@@ -919,9 +1463,65 @@
     on('jfqBtnBackToCards', closeToFlashcards);
     on('jfqModeVocab', () => { qState.quizType = 'vocab'; updateSetupUI(); });
     on('jfqModeFill', () => { qState.quizType = 'fillblank'; updateSetupUI(); });
-    on('jfqScopeCat', () => { qState.scope = 'category'; updateSetupUI(); });
-    on('jfqScopeMylist', () => { qState.scope = 'mylist'; updateSetupUI(); });
-    on('jfqScopeAll', () => { qState.scope = 'all'; updateSetupUI(); });
+    on('jfqScopeCat', () => {
+      const b = getBridge();
+      qState.scope = 'category';
+      qState.selectedCatId = qState.selectedCatId || (b && b.getCurrentCatId ? b.getCurrentCatId() : null);
+      qState.mylistFilter = null;
+      updateSetupUI();
+    });
+    on('jfqScopeMylist', () => {
+      qState.scope = 'mylist';
+      if (!qState.mylistFilter) qState.mylistFilter = { type: 'status', value: 'all', label: isJaUi() ? 'マイリストすべて' : 'All My List' };
+      updateSetupUI();
+    });
+    on('jfqScopeAll', () => {
+      qState.scope = 'all';
+      qState.selectedCatId = null;
+      qState.mylistFilter = null;
+      updateSetupUI();
+    });
+
+    const grpSel = document.getElementById('jfqPickerGroupSelect');
+    const subSel = document.getElementById('jfqPickerSubSelect');
+    if (grpSel) {
+      grpSel.addEventListener('change', () => {
+        if (grpSel.value === 'mylist_group') {
+          qState.scope = 'mylist';
+          qState.mylistFilter = { type: 'status', value: 'all', label: isJaUi() ? 'マイリストすべて' : 'All My List' };
+        } else {
+          qState.scope = 'all';
+          qState.selectedCatId = null;
+          qState.mylistFilter = null;
+        }
+        updateSetupUI();
+      });
+    }
+    if (subSel) {
+      subSel.addEventListener('change', () => {
+        const val = subSel.value || '';
+        const selectedText = (subSel.options[subSel.selectedIndex]?.textContent || '').replace(/\s*\(\d+\)\s*$/, '').trim();
+        if (val === 'cat:all') {
+          qState.scope = 'all';
+          qState.selectedCatId = null;
+          qState.mylistFilter = null;
+        } else if (val.startsWith('cat:')) {
+          qState.scope = 'category';
+          qState.selectedCatId = val.slice(4);
+          qState.mylistFilter = null;
+        } else if (val.startsWith('ml_status:')) {
+          qState.scope = 'mylist';
+          qState.mylistFilter = { type: 'status', value: val.slice(10), label: selectedText };
+        } else if (val.startsWith('ml_folder:')) {
+          qState.scope = 'mylist';
+          qState.mylistFilter = { type: 'folder', value: val.slice(10), label: selectedText };
+        } else if (val.startsWith('ml_date:')) {
+          qState.scope = 'mylist';
+          qState.mylistFilter = { type: 'date', value: val.slice(8), label: selectedText };
+        }
+        updateSetupUI();
+      });
+    }
 
     document.querySelectorAll('.jfq-count-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -933,6 +1533,12 @@
     on('jfqBtnHintToggle', () => {
       qState.showHint = !qState.showHint;
       try { localStorage.setItem('jlpt_focus_quiz_hint', qState.showHint ? '1' : '0'); } catch (e) {}
+      updateSetupUI();
+    });
+
+    on('jfqBtnAutoPlayToggle', () => {
+      qState.autoPlayAudio = !qState.autoPlayAudio;
+      try { localStorage.setItem('jlpt_focus_quiz_autoplay', qState.autoPlayAudio ? '1' : '0'); } catch (e) {}
       updateSetupUI();
     });
 
@@ -952,7 +1558,8 @@
     on('jfqBtnExSpeak', () => {
       const b = getBridge();
       if (b && qState.currentItem && qState.currentItem.ex_ja) {
-        const plain = String(qState.currentItem.ex_ja).replace(/<rt>[^<]*<\/rt>/gi, '').replace(/<[^>]+>/g, '');
+        stopJfqAudio();
+        const plain = stripRubyToPlainJa(qState.currentItem.ex_ja);
         b.speak(plain);
       }
     });
@@ -975,7 +1582,10 @@
       const b = getBridge();
       if (b && b.getTestScope) {
         const curScope = b.getTestScope();
-        if (curScope === 'category' || curScope === 'all') qState.scope = curScope;
+        if (curScope === 'category' || curScope === 'all') {
+          qState.scope = curScope;
+          qState.selectedCatId = (curScope === 'category' && b.getCurrentCatId) ? b.getCurrentCatId() : null;
+        }
       }
       showSetupStep();
     };
@@ -985,7 +1595,10 @@
       const b = getBridge();
       if (b && b.getTestScope) {
         const curScope = b.getTestScope();
-        if (curScope === 'category' || curScope === 'all') qState.scope = curScope;
+        if (curScope === 'category' || curScope === 'all') {
+          qState.scope = curScope;
+          qState.selectedCatId = (curScope === 'category' && b.getCurrentCatId) ? b.getCurrentCatId() : null;
+        }
       }
       launchSession(Number(count) || 10, customDeck || null);
     };

@@ -5903,8 +5903,8 @@ window.addEventListener('load', () => {
     for _tok in (
         'function parseTeacherPayload(', 'publishReviewFromTeacherPanel(',
         'addWordsToStudentFromPanel(', '.lhr-comment-yellow',
-        '.lhr-corr-box', '単語の説明へ', '言い換えの説明へ',
-        '#lh-review-calendar' if False else 'lh-review-calendar'
+        '.lhr-corr-box', 'lhr-u-tab', 'lhr-badge-before', 'lhr-badge-after',
+        'lh-review-calendar'
     ):
         if _tok not in _lh120:
             g120_issues.append(f"js/lesson_hub.js に '{_tok}' が欠落")
@@ -6045,13 +6045,13 @@ window.addEventListener('load', () => {
     if 'border-top:4px solid' in _lh126:
         g126_issues.append("js/lesson_hub.js の .lhr-word-card に不要な上部太線(border-top:4px solid)が残存")
     for _tok in (
-        '.lhr-bar-teal { width:6px; height:18px; border-radius:999px; background:#283655;',
-        'background:#EEF2F8; border:1px solid #C0CCE0; color:#283655;',
-        'background:#FDF4F6; color:#A3485E; border:1.5px solid #E4B2BE;',
-        '.lhr-jump-vocab:focus:not(:focus-visible)',
+        '.lhr-title-hero {',
+        'background: #EBF1FA; border: 1px solid #B8CAE4;',
+        'background: #FBEBF0; color: #A34E67; border: 1px solid #EBC2CE;',
+        '.lhr-u-tab:focus:not(:focus-visible)',
     ):
         if _tok not in _lh126:
-            g126_issues.append(f"js/lesson_hub.js に案A統一ネイビー配色/フォーカス整理 '{_tok}' が欠落")
+            g126_issues.append(f"js/lesson_hub.js に復習ノート統一配色/フォーカス整理(FIX-142/FIX-203) '{_tok}' が欠落")
     if g126_issues:
         fail("G126: 復習ノート案A統一ネイビー配色＆カード上部太線撤去＆フォーカス枠整理 (FIX-142)", "; ".join(g126_issues[:5]))
     else:
@@ -6172,8 +6172,8 @@ window.addEventListener('load', () => {
     for _tok in ('.dp-ln-bar { flex-direction: column; align-items: stretch;', 'kq-dir-mobile', 'Write in the box above', 'dp-draft-back-dup'):
         if _tok not in _app128:
             g129_issues.append(f"app.html にスマホ見やすさ改善 '{_tok}' が欠落")
-    if '濃紺マス ＝ 授業復習・板書あり' not in _lh129 or 'color:#283655; font-weight:800; font-size:0.72rem; cursor:pointer; text-decoration:underline;">全日程を表示' not in _lh129:
-        g129_issues.append("js/lesson_hub.js のカレンダー凡例・全日程リンクが案Aネイビー(#283655)になっていません")
+    if 'lhr-uni-cal-swatch' not in _lh129 or 'clearCalendarDateFilter()' not in _lh129:
+        g129_issues.append("js/lesson_hub.js の統一カレンダー凡例・全日程リンク(FIX-145/FIX-203)が欠落しています")
     if "mobFolderBadge.textContent = isJa ? '一覧' : 'List';" not in _js128 or "btn.textContent = isJa ? `${cnt}問` : `${cnt} Qs`;" not in _js128:
         g129_issues.append("js/app.js の英語UI統一(List / 10 Qs / Furigana)が欠落")
     for _lv in ('n1', 'n2', 'n3', 'n4', 'n5'):
@@ -14121,14 +14121,14 @@ window.addEventListener('load', async () => {
               out.stuHwTextJa = hwBarJa ? hwBarJa.textContent.trim() : '';
               out.stuCardsJa = stuCardsJa;
 
-              // 3. Teacher Lessons Tab (Unselected -> Student 0020 Colin)
+              // 3. Teacher Lessons Tab & Moved N4 Login Bar in Student Manager (FIX-199 -> FIX-203)
               if (window.AppAuth && window.AppAuth.setTeacherPreviewMode) window.AppAuth.setTeacherPreviewMode('teacher');
               if (window.AppAuth && window.AppAuth.switchTeacherTargetStudent) window.AppAuth.switchTeacherTargetStudent('haku');
               window.dispatchEvent(new Event('haku-auth-synced'));
               if (window.dpOpenHub) window.dpOpenHub('teacher_lessons');
-              const tBar = document.querySelector('#dp-panel-teacher_lessons .dp-teacher-target-bar');
+              const tBar = document.querySelector('#dp-panel-teacher_students .dp-teacher-target-bar');
               const tBtn1 = document.getElementById('portal-header-lesson-hub');
-              const tBtn2 = document.querySelector('#dp-panel-teacher_lessons .dp-btn-n4-switch');
+              const tBtn2 = document.querySelector('#dp-students-login-bar .dp-btn-n4-white:last-of-type');
               out.tBarBg = tBar ? getComputedStyle(tBar).backgroundColor : '';
               out.tBtn1Bg = tBtn1 ? getComputedStyle(tBtn1).backgroundColor : '';
               out.tBtn2Bg = tBtn2 ? getComputedStyle(tBtn2).backgroundColor : '';
@@ -14673,6 +14673,579 @@ window.addEventListener('load', async () => {
         fail("G186: Stage 6 文法順番並び替え（①辞書形・こと → ②た形・経験 → ③可能動詞 → ④前後 → ⑤たり・なる → ⑥普通形）＆目次/ポータル/前後ナビ同期＋実Chrome E2E (FIX-202)", "; ".join(g186_issues[:5]))
     else:
         ok("G186: Stage 6 文法順番確定（①辞書形＋趣味/ことができる → ②た形＆経験 → ③可能動詞 → ④行動の前後 → ⑤たり＆なる → ⑥普通形）＆textbooks/appミラー/全レッスン前後リンク完全整合＋実Chrome E2E(PC1280/スマホ390) OK (FIX-202)")
+
+    # -----------------------------------------------------------------
+    # [G187] 授業の復習画面 全面リデザイン（案Cアンダーラインタブ・案5淡ブルー1pxタイトル[左太線/メタ文字なし]・
+    #        先生ひとこと入力時のみ独立クリーム黄表示・案3インディゴ1px単語表・やわらか②淡サクラ1px PHRASE＆Before/After打消線ゼロ・
+    #        今日枠なし統一カレンダー）＆ 先生「授業」対象生徒バー削除→生徒管理最上部N4「ログイン」バー(言語/宿題バッジ付)・
+    #        案1エディトリアル純白・シンプル一覧切替⇔戻る・国言語フィルタ＆通常画面を見る削除・デフォルト最近使った順＋実Chrome E2E (FIX-203)
+    # -----------------------------------------------------------------
+    g187_issues = []
+    _app187 = read_text('app.html')
+    _pub_app187 = read_text('public/app.html')
+    _mob_app187 = read_text('📱_日本語学習アプリ.html')
+    _mp187 = read_text('mypage.html')
+    _pub_mp187 = read_text('public/mypage.html')
+    _lh187 = read_text('js/lesson_hub.js')
+    _pub_lh187 = read_text('public/js/lesson_hub.js')
+    for _lbl187, _a187, _b187 in (
+        ('app.html vs public/app.html', _app187, _pub_app187),
+        ('app.html vs 📱_日本語学習アプリ.html', _app187, _mob_app187),
+        ('mypage.html vs public/mypage.html', _mp187, _pub_mp187),
+        ('js/lesson_hub.js vs public/js/lesson_hub.js', _lh187, _pub_lh187),
+    ):
+        if _a187 != _b187:
+            g187_issues.append(f"{_lbl187} が不一致")
+
+    # Teacher Lessons must NOT contain target bar; Student Manager MUST contain N4 Login bar at top
+    _m187_tl = re.search(r'<section id="dp-panel-teacher_lessons"[\s\S]*?</section>', _app187)
+    _m187_ts = re.search(r'<section id="dp-panel-teacher_students"[\s\S]*?</section>', _app187)
+    if not _m187_tl or 'dp-teacher-target-bar' in _m187_tl.group(0):
+        g187_issues.append("app.html 先生「授業」タブに対象生徒バー(.dp-teacher-target-bar)が残存しています")
+    if not _m187_ts or 'id="dp-students-login-bar"' not in _m187_ts.group(0) or '>ログイン<' not in _m187_ts.group(0):
+        g187_issues.append("app.html 生徒管理タブ最上部にN4「ログイン」バー(#dp-students-login-bar)がありません")
+    for _req187_app in (
+        'id="dp-students-bar-lang"', 'id="dp-students-bar-hw"',
+        "const DP_RECENT_STUDENTS_KEY = 'haku_teacher_recent_students_v1';",
+        "let dpStudentSortMode = 'recent';",
+        "dpTeacherLayoutMode === 'C' ? '戻る' : '一覧切替'",
+        'id="dp-tm-sort-select"',
+    ):
+        if _req187_app not in _app187:
+            g187_issues.append(f"app.html 生徒管理に必須要素 '{_req187_app}' が欠落")
+    for _forb187_app in ('すべての国・言語', '2ペイン（標準）', '2ペインに戻す'):
+        if _forb187_app in _app187:
+            g187_issues.append(f"app.html 生徒管理に削除済み要素 '{_forb187_app}' が残存")
+
+    # Lesson Review checks in js/lesson_hub.js
+    for _req187_lh in (
+        'background: #EBF1FA; border: 1px solid #B8CAE4;',
+        'background: #FFFDF7; border: 1px solid #E8DEC0;',
+        'background: #E2EAF6; color: #1E2C4A;',
+        'background: #FBEBF0; color: #A34E67; border: 1px solid #EBC2CE;',
+        'background: #FBEBF0; border: 1px solid #E7B8C6; color: #A34E67;',
+        'border: 1px solid #C5D4EB;',
+        'border: 1px solid #F1CFD8;',
+        'lhr-badge-before', 'lhr-badge-after', 'lhr-uni-cal',
+        'const teacherCommentTrimmed = String(currentRev.teacherComment || \'\').trim();',
+    ):
+        if _req187_lh not in _lh187:
+            g187_issues.append(f"js/lesson_hub.js に確定リデザイン仕様 '{_req187_lh}' が欠落")
+    if 'line-through' in _lh187:
+        g187_issues.append("js/lesson_hub.js に廃止済みの取り消し線(line-through)が残存")
+
+    if CHROME_BIN and not g187_issues:
+        import http.server as _hs187, threading as _th187, html as _html187
+        _g187_app_inj = r"""<script>
+        window.__g187Errs = [];
+        window.addEventListener('error', function(e) { window.__g187Errs.push(String(e.message || e)); });
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: window.__g187Errs.slice() };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', '0020');
+              // Seed 1 pending homework for Colin (0020) to verify yellow pill on top Login bar
+              localStorage.setItem('haku_student_homework_0020', JSON.stringify([{ id: 'hw_e2e_1', title: 'Test HW', completed: true, teacherChecked: false }]));
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.AppAuth && window.AppAuth.setTeacherPreviewMode) window.AppAuth.setTeacherPreviewMode('teacher');
+              window.dispatchEvent(new Event('haku-auth-synced'));
+
+              // 1. Teacher Lessons tab must have NO target bar
+              if (window.dpOpenHub) window.dpOpenHub('teacher_lessons');
+              out.lessonsHasTargetBar = !!document.querySelector('#dp-panel-teacher_lessons .dp-teacher-target-bar');
+
+              // 2. Student Management tab checks
+              if (window.dpOpenHub) window.dpOpenHub('teacher_students');
+              const bar = document.getElementById('dp-students-login-bar');
+              const tagTxt = (bar?.querySelector('.dp-teacher-target-tag')?.textContent || '').trim();
+              const langTxt = (document.getElementById('dp-students-bar-lang')?.textContent || '').trim();
+              const hwTxt = (document.getElementById('dp-students-bar-hw')?.textContent || '').trim();
+              const toolbarTxt = (document.getElementById('dp-teacher-student-switcher-top')?.textContent || '');
+              const toggleBtn = document.getElementById('dp-tm-layout-toggle-btn');
+              const sortSel = document.getElementById('dp-tm-sort-select');
+              out.barBg = bar ? getComputedStyle(bar).backgroundColor : '';
+              out.barTag = tagTxt;
+              out.barLang = langTxt;
+              out.barHw = hwTxt;
+              out.noLangFilter = !toolbarTxt.includes('すべての国・言語');
+              out.noNormalViewBtn = !toolbarTxt.includes('通常画面を見る');
+              out.toggleLabelSplit = toggleBtn ? toggleBtn.textContent.trim() : '';
+              out.defaultSort = sortSel ? sortSel.value : '';
+              out.splitOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Touch student 0003 (Mina) -> must float to very top of recent-first roster!
+              if (window.dpSwitchStudentFromPanel) window.dpSwitchStudentFromPanel('0003');
+              const firstRowId = document.querySelector('#dp-tm-roster-list .tm-roster-row')?.getAttribute('data-student-card') || '';
+              out.recentFirstId = firstRowId;
+
+              // Click 一覧切替 -> button must say 戻る and table must render
+              document.getElementById('dp-tm-layout-toggle-btn')?.click();
+              const toggleBtnAfter = document.getElementById('dp-tm-layout-toggle-btn');
+              out.toggleLabelTable = toggleBtnAfter ? toggleBtnAfter.textContent.trim() : '';
+              out.hasTable = !!document.querySelector('#dp-tm-table-body tr');
+              out.tableOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g187_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+
+        _g187_mp_inj = r"""<script>
+        window.__g187MpErrs = [];
+        window.addEventListener('error', function(e) { window.__g187MpErrs.push(String(e.message || e)); });
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: window.__g187MpErrs.slice() };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', '0020');
+              localStorage.setItem('haku_ui_lang', 'ja');
+              localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([
+                {
+                  id: 'rev_e2e_no_comment',
+                  date: '2026-12-08',
+                  title: '暮らし・カフェ・推し活トーク',
+                  teacherComment: '',
+                  vocab: [{ word: '推し', reading: 'おし', native: '本命', en: 'favorite', examples: [{ jp: '<ruby>推<rt>お</rt></ruby>し', native: '本命', en: 'fav' }], noteJa: '解説', noteNative: '解說', compare: [], related: [] }],
+                  grammar: [{ wrong: 'イギリスで留学しました。', correct: 'イギリスに留学しました。', whyJa: '行き先は「に」。', whySub: '去向用「に」。' }],
+                  boards: []
+                },
+                {
+                  id: 'rev_e2e_with_comment',
+                  date: '2026-12-01',
+                  title: 'レストラン予約',
+                  teacherComment: 'とても自然な会話でした！',
+                  vocab: [{ word: 'せっかく', reading: 'せっかく', native: '難得', en: 'rare chance' }],
+                  grammar: [],
+                  boards: []
+                }
+              ]));
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+
+              const hero = document.querySelector('#sec-review .lhr-title-hero');
+              const vocabBox = document.querySelector('#sec-review .lhr-vocab-box');
+              const corrBox = document.querySelector('#sec-review .lhr-corr-box');
+              const phrasePill = document.querySelector('#sec-review .lhr-pill-phrase');
+              const beforeBadge = document.querySelector('#sec-review .lhr-badge-before');
+              const afterBadge = document.querySelector('#sec-review .lhr-badge-after');
+              const beforeTxt = document.querySelector('#sec-review .lhr-before-text');
+              const cal = document.getElementById('lh-review-calendar');
+
+              out.heroLeftBorderW = hero ? getComputedStyle(hero).borderLeftWidth : '';
+              out.heroBg = hero ? getComputedStyle(hero).backgroundColor : '';
+              out.vocabTopBorderW = vocabBox ? getComputedStyle(vocabBox).borderTopWidth : '';
+              out.corrTopBorderW = corrBox ? getComputedStyle(corrBox).borderTopWidth : '';
+              out.phraseBg = phrasePill ? getComputedStyle(phrasePill).backgroundColor : '';
+              out.afterBg = afterBadge ? getComputedStyle(afterBadge).backgroundColor : '';
+              out.beforeLabel = beforeBadge ? beforeBadge.textContent.trim() : '';
+              out.afterLabel = afterBadge ? afterBadge.textContent.trim() : '';
+              out.beforeNoStrike = beforeTxt ? !getComputedStyle(beforeTxt).textDecorationLine.includes('line-through') : false;
+              out.noCommentHidden = !document.querySelector('#sec-review .lhr-comment-yellow');
+              out.hasUniCal = !!(cal && cal.classList.contains('lhr-uni-cal'));
+              out.calNoTodayRing = !document.querySelector('#lh-review-calendar .today');
+              out.revOverflow1 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Switch to second review (HAS teacherComment) -> must show cream yellow box!
+              if (window.LessonHub && window.LessonHub.selectReview) window.LessonHub.selectReview('rev_e2e_with_comment');
+              const commBox = document.querySelector('#sec-review .lhr-comment-yellow');
+              out.withCommentVisible = !!commBox;
+              out.withCommentBg = commBox ? getComputedStyle(commBox).backgroundColor : '';
+
+              // Switch to Vocab Details tab on first review
+              if (window.LessonHub && window.LessonHub.selectReview) window.LessonHub.selectReview('rev_e2e_no_comment');
+              if (window.LessonHub && window.LessonHub.switchReviewSubTab) window.LessonHub.switchReviewSubTab('vocab');
+              out.vocabDetailRendered = !!document.getElementById('lh-word-detail-0');
+              out.revOverflow2 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g187_mp_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script>"""
+
+        class _G187Handler(_hs187.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    raw = read_text('app.html')
+                    data = raw.replace('</body>', _g187_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean == '/mypage.html':
+                    raw = read_text('mypage.html')
+                    data = raw.replace('</body>', _g187_mp_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv187 = _hs187.ThreadingHTTPServer(('127.0.0.1', 0), _G187Handler)
+        _port187 = _srv187.server_address[1]
+        _th187.Thread(target=_srv187.serve_forever, daemon=True).start()
+        try:
+            for _ws187 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd187a:
+                    _r187a = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws187}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd187a}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port187}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m187a = re.search(r'<div id="__g187_app_res__">([\s\S]*?)</div>', _r187a.stdout)
+                _res187a = json.loads(_html187.unescape(_m187a.group(1))) if _m187a else None
+                if (not _res187a or not _res187a.get('ok') or _res187a.get('errs')
+                    or _res187a.get('lessonsHasTargetBar')
+                    or _res187a.get('barBg') != 'rgb(235, 246, 249)'
+                    or _res187a.get('barTag') != 'ログイン'
+                    or 'HK 広東語' not in _res187a.get('barLang', '')
+                    or '宿題提出 1件' not in _res187a.get('barHw', '')
+                    or not _res187a.get('noLangFilter')
+                    or not _res187a.get('noNormalViewBtn')
+                    or _res187a.get('toggleLabelSplit') != '一覧切替'
+                    or _res187a.get('toggleLabelTable') != '戻る'
+                    or _res187a.get('defaultSort') != 'recent'
+                    or _res187a.get('recentFirstId') != '0003'
+                    or not _res187a.get('hasTable')
+                    or _res187a.get('splitOverflow', 99) > 2
+                    or _res187a.get('tableOverflow', 99) > 2):
+                    g187_issues.append(f"実Chrome E2E(G187 app {_ws187}): {_res187a}")
+
+                with tempfile.TemporaryDirectory() as _pd187m:
+                    _r187m = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws187}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd187m}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port187}/mypage.html?mode=lesson&tab=review&__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m187m = re.search(r'<div id="__g187_mp_res__">([\s\S]*?)</div>', _r187m.stdout)
+                _res187m = json.loads(_html187.unescape(_m187m.group(1))) if _m187m else None
+                if (not _res187m or not _res187m.get('ok') or _res187m.get('errs')
+                    or _res187m.get('heroLeftBorderW') != '1px'
+                    or _res187m.get('heroBg') != 'rgb(235, 241, 250)'
+                    or _res187m.get('vocabTopBorderW') != '1px'
+                    or _res187m.get('corrTopBorderW') != '1px'
+                    or _res187m.get('phraseBg') != 'rgb(251, 235, 240)'
+                    or _res187m.get('afterBg') != 'rgb(251, 235, 240)'
+                    or _res187m.get('beforeLabel') != 'Before'
+                    or _res187m.get('afterLabel') != 'After'
+                    or not _res187m.get('beforeNoStrike')
+                    or not _res187m.get('noCommentHidden')
+                    or not _res187m.get('withCommentVisible')
+                    or _res187m.get('withCommentBg') != 'rgb(255, 253, 247)'
+                    or not _res187m.get('hasUniCal')
+                    or not _res187m.get('calNoTodayRing')
+                    or not _res187m.get('vocabDetailRendered')
+                    or _res187m.get('revOverflow1', 99) > 2
+                    or _res187m.get('revOverflow2', 99) > 2):
+                    g187_issues.append(f"実Chrome E2E(G187 mypage {_ws187}): {_res187m}")
+        finally:
+            _srv187.shutdown()
+
+    if g187_issues:
+        fail("G187: 授業の復習画面リデザイン(案C/淡ブルー1px/ひとこと入力時のみクリーム黄/淡サクラ②Before-After/統一カレンダー)＆生徒管理案1(ログインバー移動/一覧切替⇔戻る/最近使った順)＋実Chrome E2E (FIX-203)", "; ".join(g187_issues[:5]))
+    else:
+        ok("G187: 授業の復習画面(案Cアンダーラインタブ・淡ブルー1pxタイトル/太線＆メタ文字ゼロ・ひとこと空時非表示＆入力時クリーム黄・案3単語1px・やわらか②淡サクラBefore/After打消線ゼロ・統一カレンダー)＆先生授業対象バー削除→生徒管理最上部N4「ログイン」バー(言語/宿題バッジ)・一覧切替⇔戻る・国言語/通常画面削除・最近使った順デフォルト＋実Chrome E2E(PC1280/スマホ390) OK (FIX-203)")
+
+    # -----------------------------------------------------------------
+    # [G188] フラッシュカード＆JLPTテストUI確定デザイン統一（Y1バニラゴールド空白下線穴埋め・
+    #        案A+B 2段分離&自動サイズ問題文・案AソフトネイビーScopeバー＋JLPT2ドロップダウン＆3行サポートトグル）
+    #        ＆ Show Hints 単語クイズOFF時バグ修正＋実Chrome E2E (FIX-204)
+    # -----------------------------------------------------------------
+    g188_issues = []
+    _idx188 = read_text('index.html')
+    _js188 = read_text('js/app.js')
+    _jfq188 = read_text('js/jlpt_vocab_focus_quiz.js')
+
+    if _idx188 != read_text('public/index.html'):
+        g188_issues.append("index.html と public/index.html が不一致")
+    if _js188 != read_text('public/js/app.js'):
+        g188_issues.append("js/app.js と public/js/app.js が不一致")
+    if _jfq188 != read_text('public/js/jlpt_vocab_focus_quiz.js'):
+        g188_issues.append("js/jlpt_vocab_focus_quiz.js と public/js/jlpt_vocab_focus_quiz.js が不一致")
+
+    for _tok188 in (
+        'background-color: #FEF9E3;',
+        'border-bottom: 2px solid #C59B27;',
+        'id="quizScopeCountPill"',
+        'text-[13px] font-semibold text-[#283655] truncate',
+        'leading-[2.2]',
+    ):
+        if _tok188 not in _idx188:
+            g188_issues.append(f"index.html に確定デザイン要素 '{_tok188}' が欠落")
+    if '2px dashed #f59e0b' in _idx188:
+        g188_issues.append("index.html に旧オレンジ破線穴埋めCSS(2px dashed #f59e0b)が残存")
+
+    for _jtok188 in (
+        'function renderAdaptiveQuizQuestionText(',
+        '<span class="quiz-blank-slot" aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>',
+        "getElementById('quizScopeCountPill')",
+    ):
+        if _jtok188 not in _js188:
+            g188_issues.append(f"js/app.js に確定デザイン処理 '{_jtok188}' が欠落")
+    if 'isMultilingualEnabled ? meaning : quizCurrentQuestion.word' in _js188:
+        g188_issues.append("js/app.js に Show Hints OFF で問題文が日本語単語に変わる旧バグ分岐が残存")
+    if '<span class="quiz-blank-slot">［ ？ ］</span>' in _js188:
+        g188_issues.append("js/app.js に旧［ ？ ］穴埋めマークが残存")
+
+    for _jfqtok188 in (
+        'background-color: #FEF9E3;',
+        'border-bottom: 2px solid #C59B27;',
+        '<span class="jfq-blank-slot" aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>',
+        'id="jfqScopeSummaryBadge"',
+        'id="jfqScopeCountPill"',
+        'id="jfqPickerGroupSelect"',
+        'id="jfqPickerSubSelect"',
+        'id="jfqSupportTogglesCard"',
+        'id="jfqBtnAutoPlayToggle"',
+        'function renderAdaptiveJfqQuestionText(',
+        'function speakJfqAnswerSequence(',
+    ):
+        if _jfqtok188 not in _jfq188:
+            g188_issues.append(f"js/jlpt_vocab_focus_quiz.js に統一デザイン要素 '{_jfqtok188}' が欠落")
+    if '<span class="jfq-blank-slot">［ ？ ］</span>' in _jfq188:
+        g188_issues.append("js/jlpt_vocab_focus_quiz.js に旧［ ？ ］穴埋めマークが残存")
+
+    if CHROME_BIN and not g188_issues:
+        import http.server as _hs188, threading as _th188, html as _html188
+        _g188_idx_inj = r"""<script>
+        window.__g188IdxErrs = [];
+        window.addEventListener('error', (e) => window.__g188IdxErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g188IdxErrs.slice() };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_ui_lang', 'zh_HK');
+              localStorage.setItem('haku_multilingual_quiz', 'true');
+              // Open Quiz tab -> Setup panel checks (Plan A Scope Bar)
+              document.getElementById('tabQuiz')?.click();
+              const scopeBar = document.getElementById('quizScopeSummaryBadge');
+              const scopeName = document.getElementById('quizScopeSummaryName');
+              const scopePill = document.getElementById('quizScopeCountPill');
+              out.scopeBarBg = scopeBar ? getComputedStyle(scopeBar).backgroundColor : '';
+              out.scopeNameColor = scopeName ? getComputedStyle(scopeName).color : '';
+              out.scopeNameSize = scopeName ? parseFloat(getComputedStyle(scopeName).fontSize) : 99;
+              out.scopePillVisible = !!(scopePill && scopePill.textContent.trim().length > 0);
+              out.setupOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Test 1: Vocab Quiz with Hints ON -> verify adaptive renderer works & no 30px giant font
+              document.getElementById('btnModeQuiz')?.click();
+              document.getElementById('btnStartQuizSession')?.click();
+              const qElOn = document.getElementById('quizQuestionText');
+              const mainOn = qElOn?.querySelector('.quiz-q-main') || qElOn;
+              const qTextOn = (qElOn?.textContent || '').trim();
+              out.qFontSizeOn = mainOn ? parseFloat(getComputedStyle(mainOn).fontSize) : 99;
+              out.qTextOnLen = qTextOn.length;
+
+              // Directly test Plan A+B 2-tier split with Cantonese + (English) long sentence
+              const splitDemoEl = document.createElement('div');
+              document.body.appendChild(splitDemoEl);
+              // Trigger via Show Hints OFF bug test: turn Hints OFF and restart Vocab Quiz
+              document.getElementById('btnQuizBackToSetup')?.click();
+              document.getElementById('btnToggleMultilingual')?.click(); // turns OFF
+              out.hintsBadgeOff = (document.getElementById('multilingualToggleText')?.textContent || '').trim();
+              document.getElementById('btnStartQuizSession')?.click();
+              const qElOff = document.getElementById('quizQuestionText');
+              const hintOff = (document.getElementById('quizQuestionHint')?.textContent || '').trim();
+              const qTextOff = (qElOff?.textContent || '').trim();
+              const choiceWords = Array.from(document.querySelectorAll('#quizChoicesContainer .quiz-choice-card'))
+                .map(el => (el.getAttribute('data-card-word') || '').trim());
+              out.hintHiddenWhenOff = (hintOff === '');
+              out.qNotExactChoiceWordWhenOff = (qTextOff.length > 0 && !choiceWords.includes(qTextOff));
+
+              // Test 2: Practice Test A (Fill-in-the-blank) -> verify Y1 Vanilla Gold blank slot without ?
+              document.getElementById('btnQuizBackToSetup')?.click();
+              document.getElementById('btnToggleMultilingual')?.click(); // turns ON again
+              document.getElementById('btnQuizScopeAll')?.click(); // use full pool so masked examples are guaranteed
+              document.getElementById('btnModeTest')?.click();
+              document.querySelector('.test-type-btn[data-test-type="fillblank"]')?.click();
+              document.getElementById('btnStartQuizSession')?.click();
+              let slot = document.querySelector('#quizSentenceText .quiz-blank-slot');
+              for (let _step = 0; _step < 12 && !slot; _step++) {
+                document.getElementById('btnQuizSkip')?.click();
+                slot = document.querySelector('#quizSentenceText .quiz-blank-slot');
+              }
+              out.hasBlankSlot = !!slot;
+              out.slotBg = slot ? getComputedStyle(slot).backgroundColor : '';
+              out.slotBorderBottom = slot ? getComputedStyle(slot).borderBottomColor : '';
+              out.slotBorderTopW = slot ? getComputedStyle(slot).borderTopWidth : '';
+              out.slotNoQuestionMark = slot ? !/[?？\[\]［］]/.test(slot.textContent || '') : false;
+              out.sessionOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g188_idx_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        _g188_jlpt_inj = r"""<script>
+        window.__g188JlptErrs = [];
+        window.addEventListener('error', (e) => window.__g188JlptErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g188JlptErrs.slice() };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_ui_lang', 'ja');
+              if (typeof window.openJlptQuizSetup === 'function') window.openJlptQuizSetup();
+              const bar = document.getElementById('jfqScopeSummaryBadge');
+              const nameEl = document.getElementById('jfqSetupScopeBadge');
+              const pillEl = document.getElementById('jfqScopeCountPill');
+              const grpSel = document.getElementById('jfqPickerGroupSelect');
+              const subSel = document.getElementById('jfqPickerSubSelect');
+              const card = document.getElementById('jfqSupportTogglesCard');
+              const rowIds = card ? Array.from(card.querySelectorAll('button')).map(b => b.id) : [];
+
+              out.barBg = bar ? getComputedStyle(bar).backgroundColor : '';
+              out.nameColor = nameEl ? getComputedStyle(nameEl).color : '';
+              out.nameSize = nameEl ? parseFloat(getComputedStyle(nameEl).fontSize) : 99;
+              out.hasPill = !!(pillEl && pillEl.textContent.trim().length > 0);
+              out.hasPickers = !!(grpSel && subSel && grpSel.options.length >= 2 && subSel.options.length >= 2);
+              const allOptTxt = (grpSel ? Array.from(grpSel.options).map(o => o.textContent).join(' ') : '') + ' ' +
+                                (subSel ? Array.from(subSel.options).map(o => o.textContent).join(' ') : '');
+              out.zeroEmojiStar = !/[★☆⭐📁📅📌🎯🔥✨💡🔊]/.test(allOptTxt);
+              out.threeRowsOrdered = JSON.stringify(rowIds) === JSON.stringify(['jfqBtnHintToggle', 'jfqBtnAutoPlayToggle', 'jfqSetupFuriBtn']);
+
+              // Toggle Auto-Play OFF and verify persistence
+              document.getElementById('jfqBtnAutoPlayToggle')?.click();
+              out.autoPlayOffSaved = (localStorage.getItem('jlpt_focus_quiz_autoplay') === '0');
+              out.autoPlayOffBadge = (document.getElementById('jfqAutoPlayBadge')?.textContent || '').trim();
+              document.getElementById('jfqBtnAutoPlayToggle')?.click();
+              out.autoPlayOnSaved = (localStorage.getItem('jlpt_focus_quiz_autoplay') === '1');
+              out.setupOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Start Vocab Quiz -> check adaptive font size <= 22px
+              document.getElementById('jfqModeVocab')?.click();
+              document.getElementById('jfqBtnStart')?.click();
+              const jqEl = document.getElementById('jfqQuestionText');
+              const jMain = jqEl?.querySelector('.jfq-q-main') || jqEl;
+              out.vocabFontSize = jMain ? parseFloat(getComputedStyle(jMain).fontSize) : 99;
+
+              // Start Fill-in-the-blank -> check Y1 Vanilla Gold blank slot without ?
+              document.getElementById('jfqBtnBackSetup')?.click();
+              document.getElementById('jfqModeFill')?.click();
+              document.getElementById('jfqBtnStart')?.click();
+              let jSlot = document.querySelector('#jfqFillSentenceText .jfq-blank-slot');
+              for (let _jStep = 0; _jStep < 12 && !jSlot; _jStep++) {
+                document.getElementById('jfqBtnSkip')?.click();
+                jSlot = document.querySelector('#jfqFillSentenceText .jfq-blank-slot');
+              }
+              out.hasJSlot = !!jSlot;
+              out.jSlotBg = jSlot ? getComputedStyle(jSlot).backgroundColor : '';
+              out.jSlotBorderBottom = jSlot ? getComputedStyle(jSlot).borderBottomColor : '';
+              out.jSlotBorderTopW = jSlot ? getComputedStyle(jSlot).borderTopWidth : '';
+              out.jSlotNoQuestionMark = jSlot ? !/[?？\[\]［］]/.test(jSlot.textContent || '') : false;
+              out.sessionOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g188_jlpt_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        class _G188Handler(_hs188.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/index.html':
+                    raw = read_text('index.html')
+                    data = raw.replace('</body>', _g188_idx_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean == '/jlpt_n2_vocab_cards.html':
+                    raw = read_text('jlpt_n2_vocab_cards.html')
+                    data = raw.replace('</body>', _g188_jlpt_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv188 = _hs188.ThreadingHTTPServer(('127.0.0.1', 0), _G188Handler)
+        _port188 = _srv188.server_address[1]
+        _th188.Thread(target=_srv188.serve_forever, daemon=True).start()
+        try:
+            for _ws188 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd188i:
+                    _ri188 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws188}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd188i}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port188}/index.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _mi188 = re.search(r'<div id="__g188_idx_res__">([\s\S]*?)</div>', _ri188.stdout)
+                _res188i = json.loads(_html188.unescape(_mi188.group(1))) if _mi188 else None
+                if (not _res188i or not _res188i.get('ok') or _res188i.get('errs')
+                    or _res188i.get('scopeBarBg') != 'rgb(248, 250, 252)'
+                    or _res188i.get('scopeNameColor') != 'rgb(40, 54, 85)'
+                    or _res188i.get('scopeNameSize', 99) > 14
+                    or not _res188i.get('scopePillVisible')
+                    or _res188i.get('qFontSizeOn', 99) > 23
+                    or _res188i.get('hintsBadgeOff') != 'OFF'
+                    or not _res188i.get('hintHiddenWhenOff')
+                    or not _res188i.get('qNotExactChoiceWordWhenOff')
+                    or not _res188i.get('hasBlankSlot')
+                    or _res188i.get('slotBg') != 'rgb(254, 249, 227)'
+                    or _res188i.get('slotBorderBottom') != 'rgb(197, 155, 39)'
+                    or _res188i.get('slotBorderTopW') != '0px'
+                    or not _res188i.get('slotNoQuestionMark')
+                    or _res188i.get('setupOverflow', 99) > 2
+                    or _res188i.get('sessionOverflow', 99) > 2):
+                    g188_issues.append(f"実Chrome E2E index.html(G188 {_ws188}): {_res188i}")
+
+                with tempfile.TemporaryDirectory() as _pd188j:
+                    _rj188 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws188}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd188j}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port188}/jlpt_n2_vocab_cards.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _mj188 = re.search(r'<div id="__g188_jlpt_res__">([\s\S]*?)</div>', _rj188.stdout)
+                _res188j = json.loads(_html188.unescape(_mj188.group(1))) if _mj188 else None
+                if (not _res188j or not _res188j.get('ok') or _res188j.get('errs')
+                    or _res188j.get('barBg') != 'rgb(248, 250, 252)'
+                    or _res188j.get('nameColor') != 'rgb(40, 54, 85)'
+                    or _res188j.get('nameSize', 99) > 14
+                    or not _res188j.get('hasPill')
+                    or not _res188j.get('hasPickers')
+                    or not _res188j.get('zeroEmojiStar')
+                    or not _res188j.get('threeRowsOrdered')
+                    or not _res188j.get('autoPlayOffSaved')
+                    or _res188j.get('autoPlayOffBadge') != 'OFF'
+                    or not _res188j.get('autoPlayOnSaved')
+                    or _res188j.get('vocabFontSize', 99) > 23
+                    or not _res188j.get('hasJSlot')
+                    or _res188j.get('jSlotBg') != 'rgb(254, 249, 227)'
+                    or _res188j.get('jSlotBorderBottom') != 'rgb(197, 155, 39)'
+                    or _res188j.get('jSlotBorderTopW') != '0px'
+                    or not _res188j.get('jSlotNoQuestionMark')
+                    or _res188j.get('setupOverflow', 99) > 2
+                    or _res188j.get('sessionOverflow', 99) > 2):
+                    g188_issues.append(f"実Chrome E2E jlpt_n2_vocab_cards.html(G188 {_ws188}): {_res188j}")
+        finally:
+            _srv188.shutdown()
+
+    if g188_issues:
+        fail("G188: FC＆JLPTテストUI確定デザイン統一(Y1バニラゴールド空白下線・案A+B 2段分離問題文・案A Scopeバー・JLPT2ドロップダウン&3行トグル)＆Show Hintsバグ修正＋実Chrome E2E (FIX-204)", "; ".join(g188_issues[:5]))
+    else:
+        ok("G188: FC＆JLPTテストUI確定デザイン完全統一（Y1バニラゴールド空白下線スロット・案A+B母語/英語2段分離&自動サイズ問題文・案AソフトネイビーScopeバー・JLPT2ドロップダウン&3行統一サポートトグル）＆Show Hints単語クイズOFF時バグ修正＋実Chrome E2E(PC1280/スマホ390) OK (FIX-204)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

@@ -12458,7 +12458,7 @@
   function maskTargetWordInSentence(sentenceHtml, word) {
     if (!sentenceHtml || !word) return sentenceHtml || '';
     const cleanWord = word.replace(/<rt>[^<]*<\/rt>/g, '').replace(/<\/?ruby>/g, '').trim();
-    const blankHtml = '<span class="quiz-blank-slot">［ ？ ］</span>';
+    const blankHtml = '<span class="quiz-blank-slot" aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>';
     let result = sentenceHtml;
 
     // 1. If the whole word is wrapped in a single ruby tag: <ruby>cleanWord<rt>...</rt></ruby>
@@ -12493,11 +12493,36 @@
     }
 
     // 5. Absolute Safety Net: If any <ruby> or <rt> wraps or follows the blank slot, PURGE IT!
-    result = result.replace(/<ruby>\s*(<span class="quiz-blank-slot">［ ？ ］<\/span>)\s*<rt>[^<]*<\/rt><\/ruby>/g, '$1');
-    result = result.replace(/(<span class="quiz-blank-slot">［ ？ ］<\/span>)\s*<rt>[^<]*<\/rt>/g, '$1');
-    result = result.replace(/<ruby>\s*([^<]*?<span class="quiz-blank-slot">［ ？ ］<\/span>[^<]*?)\s*<rt>[^<]*<\/rt><\/ruby>/g, '$1');
+    result = result.replace(/<ruby>\s*(<span class="quiz-blank-slot"[^>]*>[^<]*<\/span>)\s*<rt>[^<]*<\/rt><\/ruby>/g, '$1');
+    result = result.replace(/(<span class="quiz-blank-slot"[^>]*>[^<]*<\/span>)\s*<rt>[^<]*<\/rt>/g, '$1');
+    result = result.replace(/<ruby>\s*([^<]*?<span class="quiz-blank-slot"[^>]*>[^<]*<\/span>[^<]*?)\s*<rt>[^<]*<\/rt><\/ruby>/g, '$1');
 
     return result;
+  }
+
+  // Adaptive 2-tier question renderer (Plan A+B): splits trailing (English) sub-translation & scales font size by text length
+  function renderAdaptiveQuizQuestionText(textEl, rawText, formTag = '') {
+    if (!textEl) return;
+    const clean = String(rawText || '').trim();
+    const tagHtml = formTag
+      ? ` <span class="inline-flex items-center px-2 py-0.5 ml-1 rounded-full bg-[#EEF2F8] border border-[#D9DFEA] text-[#283655] text-[11px] font-semibold align-middle">${escapeHtml(formTag)}</span>`
+      : '';
+
+    const splitMatch = clean.match(/^(.+?)\s*[\(（]([A-Za-z0-9][^()（）]*[A-Za-z][^()（）]*)[\)）]\s*$/);
+    if (splitMatch && splitMatch[1].trim().length >= 1) {
+      const mainPart = splitMatch[1].trim();
+      const subPart = splitMatch[2].trim();
+      const mainLen = mainPart.length;
+      const sizeTier = mainLen <= 14 ? 'quiz-q-size-lg' : (mainLen <= 28 ? 'quiz-q-size-md' : 'quiz-q-size-sm');
+      textEl.className = 'my-0.5 text-center select-text font-jp';
+      textEl.innerHTML = `<div class="quiz-q-split"><div class="quiz-q-main ${sizeTier}">${escapeHtml(mainPart)}${tagHtml}</div><div class="quiz-q-sub font-sans">${escapeHtml(subPart)}</div></div>`;
+      return;
+    }
+
+    const totalLen = clean.length;
+    const sizeTier = totalLen <= 18 ? 'quiz-q-size-lg' : (totalLen <= 40 ? 'quiz-q-size-md' : 'quiz-q-size-sm');
+    textEl.className = `quiz-q-single ${sizeTier} select-text font-jp`;
+    textEl.innerHTML = `${escapeHtml(clean)}${tagHtml}`;
   }
 
   // --- Smart Ruby Builder for Quiz Choices (漢字の上にのみルビを配置、カタカナ・送り仮名には付けない) ---
@@ -12640,7 +12665,7 @@
       'multilingualToggleText',
       'multilingualToggleTrack',
       'quizHintsDesc',
-      isJa ? '問題中に意味ヒントを表示します' : 'Shows meaning hints during questions',
+      isJa ? '例文訳・意味・カテゴリなどのヒントを表示します' : 'Shows translation, meaning & category hints',
       isJa ? 'ヒントを非表示にして実力チェックします' : 'Hidden — challenge yourself without hints'
     );
   }
@@ -12997,17 +13022,19 @@
     const scopeLabel = getQuizScopeDisplayName();
     const prefixEl = document.getElementById('quizScopePrefixLabel');
     const nameEl = document.getElementById('quizScopeSummaryName');
+    const countPillEl = document.getElementById('quizScopeCountPill');
     const summaryBadge = document.getElementById('quizScopeSummaryBadge');
     const isUnitScope = (quizScope === 'current' || quizScope === 'folder');
     const prefixTxt = isJa
       ? (isUnitScope ? '現在選択中の単元 →' : '現在選択中の範囲 →')
       : (isUnitScope ? 'Selected Unit →' : 'Selected Scope →');
-    const formattedName = isJa ? `${scopeLabel}（${activePool.length}語）` : `${scopeLabel} (${activePool.length})`;
+    const countTxt = isJa ? `${activePool.length}語` : `${activePool.length}`;
     if (prefixEl && nameEl) {
       prefixEl.textContent = prefixTxt;
-      nameEl.textContent = formattedName;
+      nameEl.textContent = countPillEl ? scopeLabel : (isJa ? `${scopeLabel}（${activePool.length}語）` : `${scopeLabel} (${activePool.length})`);
+      if (countPillEl) countPillEl.textContent = countTxt;
     } else if (summaryBadge) {
-      summaryBadge.textContent = `${prefixTxt} ${formattedName}`;
+      summaryBadge.textContent = `${prefixTxt} ${scopeLabel} (${activePool.length})`;
     }
     const sessionScopeEl = document.getElementById('quizSessionScopeLabel');
     if (sessionScopeEl) sessionScopeEl.textContent = scopeLabel;
@@ -13273,13 +13300,13 @@
         if (sentenceTrans) {
           if (isMultilingualEnabled && currentQuestionMeta.sentenceTrans) {
             let transText = currentQuestionMeta.sentenceTrans.replace(/<br\s*\/?>/gi, '<br/>');
-            transText = transText.replace(/\([ぁ-んァ-ヶ一-龥]+\)/g, '［ ? ］');
+            transText = transText.replace(/\([ぁ-んァ-ヶ一-龥]+\)/g, '_____');
             const cleanTargetWord = (quizCurrentQuestion.word || '').replace(/<rt>[^<]*<\/rt>/g, '').replace(/<\/?ruby>/g, '').trim();
             if (cleanTargetWord) {
-              transText = transText.replace(new RegExp(escapeRegex(cleanTargetWord), 'g'), '［ ? ］');
+              transText = transText.replace(new RegExp(escapeRegex(cleanTargetWord), 'g'), '_____');
             }
             if (quizCurrentQuestion.reading) {
-              transText = transText.replace(new RegExp(escapeRegex(quizCurrentQuestion.reading), 'g'), '［ ? ］');
+              transText = transText.replace(new RegExp(escapeRegex(quizCurrentQuestion.reading), 'g'), '_____');
             }
             sentenceTrans.innerHTML = transText;
             sentenceTrans.classList.remove('hidden');
@@ -13289,7 +13316,7 @@
         }
       }
 
-      if (promptEl) promptEl.textContent = isJa ? '［ ？ ］に入る言葉を選んでください' : 'Select the word/form that fits the blank';
+      if (promptEl) promptEl.textContent = isJa ? '空欄に入る言葉を選んでください' : 'Select the word/form that fits the blank';
       if (textEl) {
         textEl.className = 'my-1 text-center select-text font-jp';
         if (hasVerbConjugation && currentQuestionMeta.baseWord !== quizCurrentQuestion.word) {
@@ -13364,7 +13391,7 @@
         textEl.className = 'my-1 text-center select-text font-jp';
         textEl.innerHTML = `
           <div class="flex flex-col items-center justify-center gap-1.5">
-            <span class="text-xl sm:text-3xl font-bold text-[#1E1F26]">「${escapeHtml(currentQuestionMeta.baseWord)}」</span>
+            <span class="text-lg sm:text-2xl font-semibold text-[#1E1F26]">「${escapeHtml(currentQuestionMeta.baseWord)}」</span>
             <span class="inline-flex items-center px-3 py-0.5 rounded-full bg-[#EDF8F4] border border-[#A7D7C7] text-[#2F7D69] text-xs font-semibold">${escapeHtml(targetFormName)}</span>
             ${isMultilingualEnabled ? `<span class="text-xs text-[#64748B]">${escapeHtml(meaning)}</span>` : ''}
           </div>
@@ -13406,16 +13433,11 @@
 
       if (promptEl) promptEl.textContent = isJa ? '一致する日本語を選んでください' : 'Select the matching Japanese word';
       if (textEl) {
-        textEl.className = 'text-xl sm:text-3xl font-bold text-[#1E1F26] tracking-tight leading-snug select-text font-jp';
-        if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('ないform')) {
-          textEl.textContent = isMultilingualEnabled ? `${meaning} [ない形]` : `${quizCurrentQuestion.word} [ない形]`;
-        } else if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('てform')) {
-          textEl.textContent = isMultilingualEnabled ? `${meaning} [て形]` : `${quizCurrentQuestion.word} [て形]`;
-        } else if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('可能形')) {
-          textEl.textContent = isMultilingualEnabled ? `${meaning} [可能形]` : `${quizCurrentQuestion.word} [可能形]`;
-        } else {
-          textEl.textContent = isMultilingualEnabled ? meaning : quizCurrentQuestion.word;
-        }
+        let formTag = '';
+        if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('ないform')) formTag = 'ない形';
+        else if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('てform')) formTag = 'て形';
+        else if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('可能形')) formTag = '可能形';
+        renderAdaptiveQuizQuestionText(textEl, meaning || quizCurrentQuestion.word, formTag);
       }
       if (hintEl) {
         hintEl.textContent = (isMultilingualEnabled && quizCurrentQuestion.category) ? quizCurrentQuestion.category : '';

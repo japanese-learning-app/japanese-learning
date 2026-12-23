@@ -370,25 +370,71 @@
       #viewMylist .fcml-row-detail { padding: 12px 14px; }
     }
 
-    /* Quiz Fill-in-the-blank slot styling */
+    /* Quiz Fill-in-the-blank slot styling (Y1: Vanilla Gold Underline Chip, blank inside) */
     .quiz-blank-slot {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-width: 58px;
-      height: 1.45em;
-      padding: 0 8px;
+      padding: 1px 10px 2px;
       margin: 0 4px;
-      vertical-align: -0.15em;
-      background-color: #fef3c7;
-      border: 2px dashed #f59e0b;
-      border-radius: 8px;
-      color: #92400e;
-      font-weight: 900;
-      font-size: 0.85em;
-      line-height: 1;
-      letter-spacing: 0.05em;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+      vertical-align: 0.02em;
+      background-color: #FEF9E3;
+      border: none;
+      border-bottom: 2px solid #C59B27;
+      border-radius: 6px 6px 2px 2px;
+      color: #7C621C;
+      font-weight: 700;
+      font-size: 0.82em;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+    }
+
+    /* Plan A Scope Bar & Plan A+B Adaptive 2-Tier Quiz Question Typography (CDN-independent) */
+    #quizScopeSummaryBadge {
+      background-color: #F8FAFC;
+      border-color: #E2E8F0;
+    }
+    #quizScopePrefixLabel {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748B;
+    }
+    #quizScopeSummaryName {
+      font-size: 13px;
+      font-weight: 600;
+      color: #283655;
+    }
+    #quizScopeCountPill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4D648D;
+      background-color: #EEF2F8;
+    }
+    #quizSentenceBox {
+      line-height: 2.2;
+    }
+    .quiz-q-main,
+    .quiz-q-single {
+      font-weight: 600;
+      color: #1E1F26;
+      line-height: 1.45;
+    }
+    .quiz-q-size-lg { font-size: 19px; }
+    .quiz-q-size-md { font-size: 17px; }
+    .quiz-q-size-sm { font-size: 15px; }
+    .quiz-q-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: #4D648D;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+    @media (min-width: 640px) {
+      .quiz-q-size-lg { font-size: 22px; }
+      .quiz-q-size-md { font-size: 19px; }
+      .quiz-q-size-sm { font-size: 17px; }
+      .quiz-q-sub { font-size: 13px; }
     }
 
     /* Sleek custom scrollbars for folder list & unit indexes */
@@ -1086,16 +1132,17 @@
       <!-- STEP 1: QUIZ SETUP PANEL -->
       <div id="quizSetupPanel" class="bg-white rounded-2xl border border-[#D9DFEA] shadow-[0_6px_24px_rgba(40,54,85,0.05)] p-4 sm:p-7 space-y-3.5 sm:space-y-5">
         <div class="pb-3 sm:pb-4 border-b border-[#EDF1F7] flex flex-col gap-2">
-          <div id="quizScopeSummaryBadge" class="w-full px-3.5 sm:px-4 py-3 rounded-xl bg-[#EEF2F8] border border-[#C5D2E4] space-y-2 text-[#283655]">
-            <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
-                <span id="quizScopePrefixLabel" class="text-xs sm:text-sm font-semibold text-[#4D648D] shrink-0">現在選択中の単元 →</span>
-                <span id="quizScopeSummaryName" class="text-sm sm:text-base font-extrabold text-[#1E1F26] break-words">現在の単元</span>
+          <div id="quizScopeSummaryBadge" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 text-[#283655]">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="quizScopePrefixLabel" class="text-xs font-medium text-[#64748B] shrink-0">現在選択中の単元 →</span>
+                <span id="quizScopeSummaryName" class="text-[13px] font-semibold text-[#283655] truncate">現在の単元</span>
               </div>
+              <span id="quizScopeCountPill" class="text-xs font-semibold text-[#4D648D] bg-[#EEF2F8] px-2 py-0.5 rounded-full shrink-0 tabular-nums">—</span>
             </div>
             <div id="quizPickerSelectGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <select id="quizPickerCategorySelect" aria-label="Select folder or list" class="w-full px-3 py-2 rounded-lg border border-[#C5D2E4] bg-white text-[#1E1F26] text-xs font-bold outline-none focus:border-[#283655] cursor-pointer"></select>
-              <select id="quizPickerUnitSelect" aria-label="Select unit or saved list" class="w-full px-3 py-2 rounded-lg border border-[#C5D2E4] bg-white text-[#1E1F26] text-xs font-bold outline-none focus:border-[#283655] cursor-pointer"></select>
+              <select id="quizPickerCategorySelect" aria-label="Select folder or list" class="w-full px-3 py-2 rounded-lg border border-[#D9DFEA] bg-white text-[#334155] text-xs font-medium outline-none focus:border-[#283655] cursor-pointer"></select>
+              <select id="quizPickerUnitSelect" aria-label="Select unit or saved list" class="w-full px-3 py-2 rounded-lg border border-[#D9DFEA] bg-white text-[#334155] text-xs font-medium outline-none focus:border-[#283655] cursor-pointer"></select>
             </div>
           </div>
           <div class="flex items-center justify-between gap-2">
@@ -1191,7 +1238,7 @@
                   <span id="multilingualToggleLabel" class="text-xs font-bold text-[#1E1F26]">ヒント表示</span>
                   <span id="multilingualToggleText" class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[#EDF7F9] text-[#0F6B7D]">ON</span>
                 </div>
-                <div id="quizHintsDesc" class="text-[11px] text-[#64748B] mt-0.5">問題中に意味ヒントを表示します</div>
+                <div id="quizHintsDesc" class="text-[11px] text-[#64748B] mt-0.5">例文訳・意味・カテゴリなどのヒントを表示します</div>
               </div>
             </div>
             <span id="multilingualToggleTrack" class="toggle-pill-track is-on shrink-0" style="width:36px;height:20px;">
@@ -1279,13 +1326,13 @@
             <span id="quizQuestionPrompt" class="text-[11px] sm:text-xs text-[#64748B] font-medium block">一致する日本語を選んでください</span>
 
             <!-- Context / Sentence Container (for Fill-in-the-blank Type A) -->
-            <div id="quizSentenceBox" class="hidden my-2 p-3 sm:p-3.5 bg-[#F8FAFC] border border-[#D9DFEA] rounded-xl text-left font-jp text-sm sm:text-base leading-[2.0] text-[#1E1F26]">
+            <div id="quizSentenceBox" class="hidden my-2 p-3 sm:p-3.5 bg-[#F8FAFC] border border-[#D9DFEA] rounded-xl text-left font-jp text-sm sm:text-base leading-[2.2] text-[#1E1F26]">
               <p id="quizSentenceText" class="font-medium select-text"></p>
               <p id="quizSentenceTrans" class="text-xs text-[#4D648D] mt-2 pt-2 border-t border-[#E5EAF2] font-sans select-text leading-normal"></p>
             </div>
 
             <!-- Dynamic Question/Prompt Area -->
-            <div id="quizQuestionText" class="text-xl sm:text-3xl font-bold text-[#1E1F26] tracking-tight leading-snug select-text font-jp">Question</div>
+            <div id="quizQuestionText" class="text-lg sm:text-xl font-semibold text-[#1E1F26] leading-snug select-text font-jp">Question</div>
             <p id="quizQuestionHint" class="text-[11px] sm:text-xs text-[#64748B] select-text"></p>
           </div>
         </div>
@@ -2150,7 +2197,7 @@
   <script src="auth.js?v=5310075490" defer fetchpriority="high"></script>
   <script src="user_progress.js?v=6113859510" defer fetchpriority="high"></script>
   <script src="js/smart_dictionary.js?v=4239060969" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=0903121709" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=7677919061" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
   <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>
