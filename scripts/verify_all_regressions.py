@@ -13689,6 +13689,122 @@ window.addEventListener('load', async () => {
         ok("G180: 全ロール（一般guest・生徒0020・先生haku・先生代理LessonHub授業日指定＆TSV一括インポート）日付別保存＋完全分離＋PC⇄スマホ間mylistMeta非破壊ディープマージ同期＋実Chrome E2E OK (FIX-196)")
 
     # -----------------------------------------------------------------
+    # [G181] マイリストカレンダー未保存『今日』枠(.is-today-unsaved)完全撤去（3状態統一）＆
+    #        最新生徒0029・0030での日付別保存＆分離 実Chrome E2E検証 (FIX-197)
+    # -----------------------------------------------------------------
+    g181_issues = []
+    _app181 = read_text('app.html')
+    if _app181 != read_text('public/app.html') or _app181 != read_text('📱_日本語学習アプリ.html'):
+        g181_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if 'is-today-unsaved' in _app181:
+        g181_issues.append("app.html に削除済みの .is-today-unsaved（未保存の今日枠）が残存しています")
+
+    if CHROME_BIN and not g181_issues:
+        import http.server as _hs181, threading as _th181, html as _html181
+        _g181_inj = """<script>
+        window.__g181Errs = [];
+        window.addEventListener('error', (e) => window.__g181Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g181Errs, ok: false };
+            try {
+              localStorage.clear();
+              const now = new Date();
+              const y = now.getFullYear();
+              const m = String(now.getMonth() + 1).padStart(2, '0');
+              const todayYmd = `${y}-${m}-${String(now.getDate()).padStart(2, '0')}`;
+              const otherDay = now.getDate() === 1 ? '02' : '01';
+              const otherYmd = `${y}-${m}-${otherDay}`;
+              const d15 = `${y}-${m}-15`;
+              const d16 = `${y}-${m}-16`;
+
+              // 1) 未保存の今日セルが他の未保存日と100%同一スタイル（枠なし・影なし・同色）であることを検証
+              window.UserProgress.init();
+              if (typeof openModal === 'function') openModal('mylist');
+              const todayEl = document.querySelector(`.um2-cal-cell[data-um2-date="${todayYmd}"]`);
+              const otherEl = document.querySelector(`.um2-cal-cell[data-um2-date="${otherYmd}"]`);
+              const ts = todayEl ? getComputedStyle(todayEl) : null;
+              const os = otherEl ? getComputedStyle(otherEl) : null;
+              out.todayNoSpecialCls = !!(todayEl && todayEl.classList.contains('unsaved') && !todayEl.classList.contains('is-today-unsaved'));
+              out.todayShadow = ts ? ts.boxShadow : '';
+              out.todayColor = ts ? ts.color : '';
+              out.otherColor = os ? os.color : '';
+              out.todayMatchesOther = !!(ts && os && ts.boxShadow === 'none' && os.boxShadow === 'none' && ts.color === os.color && ts.backgroundColor === os.backgroundColor);
+
+              // 2) 0029 (Chia shin) & 0030 (Kyle) の日付別保存と完全分離を検証
+              localStorage.setItem('haku_current_student_id', '0029');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              window.UserProgress.init();
+              window.UserProgress.addSavedVocab({ word: '生徒29テスト語', reading: 'せいと29てすとご', meaning: 'student 0029 word', addedAt: d15 + 'T10:00:00', savedDate: d15 });
+              if (typeof renderUnifiedMylistModal === 'function') renderUnifiedMylistModal();
+              const c29 = document.querySelector(`.um2-cal-cell[data-um2-date="${d15}"]`);
+              out.s0029Saved = !!(c29 && c29.classList.contains('saved'));
+
+              localStorage.setItem('haku_current_student_id', '0030');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              window.UserProgress.init();
+              window.UserProgress.addSavedVocab({ word: '生徒30テスト語', reading: 'せいと30てすとご', meaning: 'student 0030 word', addedAt: d16 + 'T11:00:00', savedDate: d16 });
+              if (typeof clearUm2DateFilter === 'function') clearUm2DateFilter();
+              if (typeof renderUnifiedMylistModal === 'function') renderUnifiedMylistModal();
+              const c30_16 = document.querySelector(`.um2-cal-cell[data-um2-date="${d16}"]`);
+              const c30_15 = document.querySelector(`.um2-cal-cell[data-um2-date="${d15}"]`);
+              out.s0030Saved = !!(c30_16 && c30_16.classList.contains('saved'));
+              out.s0030No0029Leak = !(c30_15 && c30_15.classList.contains('saved'));
+              if (c30_16) c30_16.click();
+              const titles30 = Array.from(document.querySelectorAll('#unified-mylist-items-container .um2-row-title')).map(e => e.textContent.trim());
+              out.s0030FilterOk = (titles30.length === 1 && titles30[0] === '生徒30テスト語');
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g181_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script>"""
+        class _G181Handler(_hs181.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/app.html':
+                    raw = read_text('app.html')
+                    data = raw.replace('</body>', _g181_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv181 = _hs181.ThreadingHTTPServer(('127.0.0.1', 0), _G181Handler)
+        _port181 = _srv181.server_address[1]
+        _th181.Thread(target=_srv181.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd181:
+                _r181 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd181}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port181}/app.html?__e2e_test=1'],
+                    capture_output=True, text=True, errors='replace', timeout=30
+                )
+            _m181 = re.search(r'<div id="__g181_res__">([\s\S]*?)</div>', _r181.stdout)
+            _res181 = json.loads(_html181.unescape(_m181.group(1))) if _m181 else None
+            if (not _res181 or not _res181.get('ok') or _res181.get('errs')
+                or not _res181.get('todayNoSpecialCls')
+                or not _res181.get('todayMatchesOther')
+                or not _res181.get('s0029Saved')
+                or not _res181.get('s0030Saved')
+                or not _res181.get('s0030No0029Leak')
+                or not _res181.get('s0030FilterOk')):
+                g181_issues.append(f"実Chrome E2E(G181): {_res181}")
+        finally:
+            _srv181.shutdown()
+
+    if g181_issues:
+        fail("G181: マイリストカレンダー未保存『今日』枠撤去(3状態統一)＆0029/0030生徒日付保存検証＋実Chrome E2E (FIX-197)", "; ".join(g181_issues[:5]))
+    else:
+        ok("G181: マイリストカレンダー未保存『今日』枠(.is-today-unsaved)完全撤去(保存あり/選択中/未保存の3状態統一・枠なし＆同色)＆生徒0029(Chia shin)/0030(Kyle)日付保存・完全分離＋実Chrome E2E OK (FIX-197)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

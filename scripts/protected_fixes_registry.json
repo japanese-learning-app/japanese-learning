@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 196,
-  "min_regression_checks": 209,
+  "min_protected_fixes": 197,
+  "min_regression_checks": 210,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1180,6 +1180,12 @@
       "category": "全ロール（一般ゲスト・生徒・先生自身・先生代理LessonHub＆TSV一括インポート）でのマイリスト日付別保存＆PC⇄スマホ間mylistMeta非破壊クラウド同期の完全保証",
       "requirement": "①js/lesson_hub.js(+public/)のaddWordToStudentClassMylistで授業日(explicitDate/rev.date/dateVal、ローカル日付基準)をcustomCards/savedVocab/haku_mylist_meta_{studentId}へ確実に記録＆クラウド同期し、先生が過去授業日の復習を登録してもその授業日に正しく紐づくこと、②js/app.js(+public/)の先生用TSV一括インポート(対象生徒および全員/guest)でhaku_mylist_meta_{stId}へaddedAt/savedDateを記録し、syncStudentToCloud/syncStudentToCloudDirect/syncStudentViaRest/syncStudentFromCloud/applyCloudResetSnapshotForStudentの全クラウド経路でmylistMetaを非破壊マージ(mergeMylistMetaMaps)送受信すること、③user_progress.js(+public/)のクラウド同期でもmylistMetaをディープマージ(mergeMylistMetaDeep)してaddedAt/savedDate消失を防ぎ、一般(guest)・生徒(0020等)・先生(haku)・先生代理LessonHub登録の全ロールで日付別カレンダー表示＆分離が動作すること",
       "automated_check": "verify_all_regressions.py:G180 (Static/Mirror Audit + Real Chrome E2E across Guest, Student 0020, Teacher haku & Teacher-Proxy LessonHub Explicit-Date Save on app.html & mypage.html)"
+    },
+    {
+      "id": "FIX-197",
+      "category": "マイリストカレンダーの未保存『今日』枠線(.is-today-unsaved)完全撤去（保存あり＝Learned色／選択中＝23ブルー／未保存＝統一グレーの3状態統一）＆0029・0030生徒日付保存検証",
+      "requirement": "app.html(+public/・📱_日本語学習アプリ.html)のマイリストカレンダーにおいて、未保存の今日セルだけに濃いティール枠が付く装飾(.is-today-unsaved)を完全に削除し、カレンダー表示を①保存あり(#EDF7F9/枠#8ECDD9/文字#0F6B7D)、②選択中(#3B6E9C/白文字)、③未保存(透明背景/枠なし/統一グレー#94A3B8)の3状態のみへ統一すること。あわせて最新生徒ID(0029 Chia shin / 0030 Kyle)でも日付別保存とカレンダー絞り込みが独立して正常動作することを実Chromeで自動検証すること",
+      "automated_check": "verify_all_regressions.py:G181 (Static No-.is-today-unsaved Guard + Mirror Sync + Real Chrome E2E Verifying Unsaved Today Has Zero Border/Shadow Identical to Other Unsaved Days & Students 0029/0030 Date Save Isolation)"
     }
   ]
 }

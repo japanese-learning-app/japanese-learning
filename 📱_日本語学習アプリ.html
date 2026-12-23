@@ -8899,9 +8899,6 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
     box-shadow: 0 0 0 2px #BFD3E8;
   }
   #modal-mylist .um2-cal-cell.selected:hover { background: #315E87; }
-  #modal-mylist .um2-cal-cell.is-today-unsaved {
-    box-shadow: inset 0 0 0 1.25px #0F6B7D; color: #0F6B7D; font-weight: 700;
-  }
   #modal-mylist .um2-cal-foot {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     padding-top: 6px; border-top: 1px solid #F1F5F9; font-size: 0.7rem;
@@ -23081,7 +23078,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const firstDow = new Date(y, m, 1).getDay();
     const daysInMonth = new Date(y, m + 1, 0).getDate();
     const ymPrefix = `${y}-${String(m + 1).padStart(2, '0')}-`;
-    const todayStr = um2LocalDateStr(new Date());
 
     let savedDaysInMonth = 0;
     let savedWordsInMonth = 0;
@@ -23119,7 +23115,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const key = `${ymPrefix}${String(d).padStart(2, '0')}`;
       const cnt = countsByDate[key] || 0;
       const isSel = um2State.navType === 'date' && um2State.selectedDate === key;
-      const isToday = key === todayStr;
 
       let cls = 'um2-cal-cell ';
       if (isSel) {
@@ -23128,7 +23123,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         cls += 'saved';
       } else {
         cls += 'unsaved';
-        if (isToday) cls += ' is-today-unsaved';
       }
 
       const tip = cnt > 0
