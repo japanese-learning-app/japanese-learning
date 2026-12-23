@@ -6369,13 +6369,10 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   background: #FFFDF7; border: 1px solid #E8DEC0; color: #6D5116;
   border-radius: 2px; padding: 2px 8px; font-size: 12px; font-weight: 700; white-space: nowrap;
 }
-.dp-n4-lang-pill {
-  background: #FFFFFF; border: 1px solid #B3DCE7; color: #0E5A6B;
-  border-radius: 2px; padding: 2px 9px; font-size: 12px; font-weight: 700; white-space: nowrap;
-}
 .dp-n4-hw-pill {
   background: #FFFDF7; border: 1px solid #E8DEC0; color: #6D5116;
-  border-radius: 2px; padding: 2px 9px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  border-radius: 2px; padding: 6px 11px; font-size: 0.75rem; font-weight: 700;
+  align-items: center; white-space: nowrap;
 }
 .tm-split {
   display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: 0; align-items: stretch;
@@ -8647,17 +8644,16 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
     </div>
   </section>
 
-  <!-- ================= TAB 7 (先生専用): 生徒管理（最上部にN4「ログイン」バー＋案1エディトリアル純白 FIX-203） ================= -->
+  <!-- ================= TAB 7 (先生専用): 生徒管理（最上部にN4「ログイン」バー＋案1エディトリアル純白 FIX-203/FIX-205） ================= -->
   <section id="dp-panel-teacher_students" class="dp-tab-panel">
     <div class="dp-teacher-target-bar" id="dp-students-login-bar" style="margin-bottom:14px;">
       <div class="dp-teacher-target-left">
         <span class="dp-teacher-target-tag">ログイン</span>
         <span id="dp-lessons-target-name" class="dp-teacher-target-name">未選択</span>
-        <span id="dp-students-bar-lang" class="dp-n4-lang-pill" style="display:none;"></span>
-        <span id="dp-students-bar-hw" class="dp-n4-hw-pill" style="display:none;"></span>
         <span id="dp-students-bar-hidden" class="tm-hidden-chip" style="display:none;">非表示</span>
       </div>
       <div class="dp-teacher-target-actions">
+        <span id="dp-students-bar-hw" class="dp-n4-hw-pill" style="display:none;"></span>
         <!-- 先生専用復習リンク（生徒・未ログイン・一般プレビュー中は display:none 厳守） -->
         <a href="mypage.html?mode=lesson&tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-n4-white teacher-only-lesson-hub" style="display:none;">授業復習・宿題を開く →</a>
         <button type="button" class="dp-btn-n4-white" onclick="dpOpenCurrentStudentCards()">カードを開く</button>
@@ -25583,25 +25579,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const lesTargetEl = document.getElementById('dp-lessons-target-name');
     if (lesTargetEl) lesTargetEl.textContent = lesTargetTxt;
 
-    const langEl = document.getElementById('dp-students-bar-lang');
     const hwEl = document.getElementById('dp-students-bar-hw');
     const hiddenEl = document.getElementById('dp-students-bar-hidden');
     if (!isTarget) {
-      if (langEl) langEl.style.display = 'none';
       if (hwEl) hwEl.style.display = 'none';
       if (hiddenEl) hiddenEl.style.display = 'none';
       return;
     }
     const allStudents = (typeof auth.getStudents === 'function' ? auth.getStudents() : []);
     const rec = allStudents.find(s => s && String(s.id) === String(cur.id)) || cur;
-    const lm = TM_LANG_META[rec.lang] || TM_LANG_META.en;
     const sub = auth.getStudentSubmissionSummary ? auth.getStudentSubmissionSummary(rec.id) : null;
     const hwItems = dpGetStudentSubmittedItems(rec.id);
     const hwCount = Math.max(sub ? (sub.greenCount || 0) : 0, hwItems.length);
-    if (langEl) {
-      langEl.textContent = lm.label;
-      langEl.style.display = 'inline-flex';
-    }
     if (hwEl) {
       if (hwCount > 0) {
         hwEl.textContent = `宿題提出 ${hwCount}件`;

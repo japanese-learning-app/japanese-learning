@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 204,
-  "min_regression_checks": 217,
+  "min_protected_fixes": 205,
+  "min_regression_checks": 218,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1228,6 +1228,12 @@
       "category": "フラッシュカード＆JLPTテストUI確定デザイン統一（Y1バニラゴールド空白下線穴埋め・案A+B 2段分離&自動サイズ問題文・案AソフトネイビーScopeバー＋JLPT2ドロップダウン＆3行サポートトグル統一）＆ Show Hints単語クイズOFF時バグ修正",
       "requirement": "①index.html/js/app.jsおよびjs/jlpt_vocab_focus_quiz.js(+public/)の例文穴埋めスロット(.quiz-blank-slot/.jfq-blank-slot)を旧オレンジ破線[？]からY1バニラゴールド下線チップ(背景#FEF9E3・下線2px solid #C59B27・上枠なし・中身は空白のみ・行間2.2でふりがな干渉ゼロ)へ統一すること、②単語クイズ問題文を30px固定太字から案A+B(母語訳と末尾括弧内英語訳の2段分離＋文字数に応じた15〜22px自動サイズ調整・太さ600)へ刷新すること、③テスト設定上部Scopeバーを案A(淡背景#F8FAFC・枠#E2E8F0・13pxソフトネイビー#283655＋右端件数ピル)へ刷新し、JLPTテスト設定(js/jlpt_vocab_focus_quiz.js)へも2ドロップダウン(カテゴリ/マイリスト・絵文字/★0件)と統一3行サポートトグル(ヒント表示/答えの単語→例文自動再生ON-OFF/ふりがな)を完全統一すること、④js/app.js単語クイズでShow HintsをOFFにしても問題文が日本語単語そのものに化けないよう修正し、カテゴリヒント表示のみ切り替えること",
       "automated_check": "verify_all_regressions.py:G188 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on index.html & jlpt_n2_vocab_cards.html verifying Y1 Vanilla Gold Blank Slot, Plan A+B 2-Tier Adaptive Question Text, Plan A Soft-Navy Scope Bar, JLPT 2-Dropdown + 3-Row Support Toggles & Show Hints OFF Bug Fix)"
+    },
+    {
+      "id": "FIX-205",
+      "category": "先生ログインバー(#dp-students-login-bar)の言語バッジ完全撤去 ＆ 「宿題提出 N件」バッジを「授業復習・宿題を開く →」の直左へ移動・高さ統一",
+      "requirement": "app.html(+public/+📱_日本語学習アプリ.html)の生徒管理タブ最上部のN4「ログイン」バー(#dp-students-login-bar)から言語バッジ(#dp-students-bar-lang/.dp-n4-lang-pill)を完全削除し、左側(.dp-teacher-target-left)は『ログイン』タグ＋生徒名（および非表示生徒時のみ非表示バッジ）のすっきりした構成にすること。あわせて『宿題提出 N件』クリーム黄バッジ(#dp-students-bar-hw/.dp-n4-hw-pill)を右側アクション列(.dp-teacher-target-actions)の『授業復習・宿題を開く →』(#portal-header-lesson-hub)の直左へ移動し、ボタンと高さを揃えた整列表示（0件時は非表示）を維持すること",
+      "automated_check": "verify_all_regressions.py:G189 (Static/Mirror/No-Lang-Pill Audit + PC 1280px & Mobile 390px Real Chrome E2E Verifying Zero Language Badge, #dp-students-bar-hw Directly Left of #portal-header-lesson-hub with Aligned Height, and Hidden When 0 Homework)"
     }
   ]
 }

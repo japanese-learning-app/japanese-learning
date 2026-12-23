@@ -14705,7 +14705,8 @@ window.addEventListener('load', async () => {
     if not _m187_ts or 'id="dp-students-login-bar"' not in _m187_ts.group(0) or '>ログイン<' not in _m187_ts.group(0):
         g187_issues.append("app.html 生徒管理タブ最上部にN4「ログイン」バー(#dp-students-login-bar)がありません")
     for _req187_app in (
-        'id="dp-students-bar-lang"', 'id="dp-students-bar-hw"',
+        # 'id="dp-students-bar-lang"' はログインバーの言語バッジ撤去(FIX-205)に伴い削除
+        'id="dp-students-bar-hw"',
         "const DP_RECENT_STUDENTS_KEY = 'haku_teacher_recent_students_v1';",
         "let dpStudentSortMode = 'recent';",
         "dpTeacherLayoutMode === 'C' ? '戻る' : '一覧切替'",
@@ -14760,14 +14761,12 @@ window.addEventListener('load', async () => {
               if (window.dpOpenHub) window.dpOpenHub('teacher_students');
               const bar = document.getElementById('dp-students-login-bar');
               const tagTxt = (bar?.querySelector('.dp-teacher-target-tag')?.textContent || '').trim();
-              const langTxt = (document.getElementById('dp-students-bar-lang')?.textContent || '').trim();
               const hwTxt = (document.getElementById('dp-students-bar-hw')?.textContent || '').trim();
               const toolbarTxt = (document.getElementById('dp-teacher-student-switcher-top')?.textContent || '');
               const toggleBtn = document.getElementById('dp-tm-layout-toggle-btn');
               const sortSel = document.getElementById('dp-tm-sort-select');
               out.barBg = bar ? getComputedStyle(bar).backgroundColor : '';
               out.barTag = tagTxt;
-              out.barLang = langTxt;
               out.barHw = hwTxt;
               out.noLangFilter = !toolbarTxt.includes('すべての国・言語');
               out.noNormalViewBtn = !toolbarTxt.includes('通常画面を見る');
@@ -14908,7 +14907,6 @@ window.addEventListener('load', async () => {
                     or _res187a.get('lessonsHasTargetBar')
                     or _res187a.get('barBg') != 'rgb(235, 246, 249)'
                     or _res187a.get('barTag') != 'ログイン'
-                    or 'HK 広東語' not in _res187a.get('barLang', '')
                     or '宿題提出 1件' not in _res187a.get('barHw', '')
                     or not _res187a.get('noLangFilter')
                     or not _res187a.get('noNormalViewBtn')
@@ -15246,6 +15244,142 @@ window.addEventListener('load', async () => {
         fail("G188: FC＆JLPTテストUI確定デザイン統一(Y1バニラゴールド空白下線・案A+B 2段分離問題文・案A Scopeバー・JLPT2ドロップダウン&3行トグル)＆Show Hintsバグ修正＋実Chrome E2E (FIX-204)", "; ".join(g188_issues[:5]))
     else:
         ok("G188: FC＆JLPTテストUI確定デザイン完全統一（Y1バニラゴールド空白下線スロット・案A+B母語/英語2段分離&自動サイズ問題文・案AソフトネイビーScopeバー・JLPT2ドロップダウン&3行統一サポートトグル）＆Show Hints単語クイズOFF時バグ修正＋実Chrome E2E(PC1280/スマホ390) OK (FIX-204)")
+
+    # -----------------------------------------------------------------
+    # [G189] 先生ログインバー(#dp-students-login-bar)の言語バッジ撤去 ＆
+    #        「宿題提出 N件」バッジを「授業復習・宿題を開く →」の直左(.dp-teacher-target-actions内)へ移動＋高さ統一＋実Chrome E2E (FIX-205)
+    # -----------------------------------------------------------------
+    g189_issues = []
+    _app189 = read_text('app.html')
+    _pub_app189 = read_text('public/app.html')
+    _mob_app189 = read_text('📱_日本語学習アプリ.html')
+    if _app189 != _pub_app189:
+        g189_issues.append("app.html と public/app.html が不一致")
+    if _app189 != _mob_app189:
+        g189_issues.append("app.html と 📱_日本語学習アプリ.html が不一致")
+
+    for _forb189 in ('dp-students-bar-lang', 'dp-n4-lang-pill'):
+        if _forb189 in _app189:
+            g189_issues.append(f"app.html に削除済みのログインバー言語バッジ要素 '{_forb189}' が残存")
+
+    _m189_bar = re.search(r'<div class="dp-teacher-target-bar" id="dp-students-login-bar"[\s\S]*?<div id="dp-teacher-students-stage">', _app189)
+    if not _m189_bar:
+        g189_issues.append("app.html に #dp-students-login-bar が見つかりません")
+    else:
+        _bar189_html = _m189_bar.group(0)
+        _m189_left = re.search(r'<div class="dp-teacher-target-left">([\s\S]*?)</div>', _bar189_html)
+        _m189_acts = re.search(r'<div class="dp-teacher-target-actions">([\s\S]*?)</div>', _bar189_html)
+        if not _m189_left or not _m189_acts:
+            g189_issues.append("#dp-students-login-bar 内の左右コンテナ(.dp-teacher-target-left / .dp-teacher-target-actions)が不足")
+        else:
+            if 'dp-students-bar-hw' in _m189_left.group(1):
+                g189_issues.append("宿題提出バッジ(#dp-students-bar-hw)が左側(.dp-teacher-target-left)に残存")
+            _acts_html = _m189_acts.group(1)
+            _pos_hw = _acts_html.find('id="dp-students-bar-hw"')
+            _pos_lh = _acts_html.find('id="portal-header-lesson-hub"')
+            if _pos_hw < 0 or _pos_lh < 0 or not (_pos_hw < _pos_lh):
+                g189_issues.append("宿題提出バッジ(#dp-students-bar-hw)が #portal-header-lesson-hub(授業復習・宿題を開く)の直左に配置されていません")
+
+    if CHROME_BIN and not g189_issues:
+        import http.server as _hs189, threading as _th189, html as _html189
+        _g189_inj = r"""<script>
+        window.__g189Errs = [];
+        window.addEventListener('error', (e) => window.__g189Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g189Errs.slice() };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', '0020');
+              localStorage.setItem('haku_student_homework_0020', JSON.stringify([
+                { id: 'hw1', title: 'HW1', completed: true, teacherChecked: false },
+                { id: 'hw2', title: 'HW2', completed: true, teacherChecked: false },
+                { id: 'hw3', title: 'HW3', completed: true, teacherChecked: false }
+              ]));
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.AppAuth && window.AppAuth.setTeacherPreviewMode) window.AppAuth.setTeacherPreviewMode('teacher');
+              window.dispatchEvent(new Event('haku-auth-synced'));
+              if (window.dpOpenHub) window.dpOpenHub('teacher_students');
+
+              const bar = document.getElementById('dp-students-login-bar');
+              const left = bar?.querySelector('.dp-teacher-target-left');
+              const actions = bar?.querySelector('.dp-teacher-target-actions');
+              const hw = document.getElementById('dp-students-bar-hw');
+              const lh = document.getElementById('portal-header-lesson-hub');
+              const hwR = hw ? hw.getBoundingClientRect() : null;
+              const lhR = lh ? lh.getBoundingClientRect() : null;
+
+              out.noLangEl = !document.getElementById('dp-students-bar-lang');
+              out.barNoLangText = !((bar?.textContent || '').includes('HK 広東語'));
+              out.leftNoHw = !(left && left.contains(hw));
+              out.hwInActions = !!(actions && actions.contains(hw));
+              out.hwDirectlyBeforeLh = !!(hw && hw.nextElementSibling === lh);
+              out.hwText = (hw?.textContent || '').trim();
+              out.hwVisible = !!(hw && getComputedStyle(hw).display !== 'none');
+              out.hwLeftOfLh = !!(hwR && lhR && hwR.right <= lhR.left + 1 && Math.abs(hwR.top - lhR.top) <= 2);
+              out.heightAligned = !!(hwR && lhR && Math.abs(hwR.height - lhR.height) <= 2);
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Switch to student with 0 homework (0003) -> badge must hide cleanly
+              if (window.dpSwitchStudentFromPanel) window.dpSwitchStudentFromPanel('0003');
+              const hwAfter = document.getElementById('dp-students-bar-hw');
+              out.hwHiddenWhenZero = !!(hwAfter && getComputedStyle(hwAfter).display === 'none');
+              out.barNoLangTextAfter = !((bar?.textContent || '').includes('韓国語'));
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g189_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G189Handler(_hs189.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/app.html':
+                    data = read_text('app.html').replace('</body>', _g189_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv189 = _hs189.ThreadingHTTPServer(('127.0.0.1', 0), _G189Handler)
+        _port189 = _srv189.server_address[1]
+        _th189.Thread(target=_srv189.serve_forever, daemon=True).start()
+        try:
+            for _ws189 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd189:
+                    _r189 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws189}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd189}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port189}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m189 = re.search(r'<div id="__g189_res__">([\s\S]*?)</div>', _r189.stdout)
+                _res189 = json.loads(_html189.unescape(_m189.group(1))) if _m189 else None
+                if (not _res189 or not _res189.get('ok') or _res189.get('errs')
+                    or not _res189.get('noLangEl')
+                    or not _res189.get('barNoLangText')
+                    or not _res189.get('leftNoHw')
+                    or not _res189.get('hwInActions')
+                    or not _res189.get('hwDirectlyBeforeLh')
+                    or _res189.get('hwText') != '宿題提出 3件'
+                    or not _res189.get('hwVisible')
+                    or not _res189.get('hwLeftOfLh')
+                    or not _res189.get('heightAligned')
+                    or not _res189.get('hwHiddenWhenZero')
+                    or not _res189.get('barNoLangTextAfter')
+                    or _res189.get('overflow', 99) > 2):
+                    g189_issues.append(f"実Chrome E2E(G189 {_ws189}): {_res189}")
+        finally:
+            _srv189.shutdown()
+
+    if g189_issues:
+        fail("G189: 先生ログインバー(#dp-students-login-bar)言語バッジ撤去＆「宿題提出 N件」を「授業復習・宿題を開く」の直左へ移動＋実Chrome E2E (FIX-205)", "; ".join(g189_issues[:5]))
+    else:
+        ok("G189: 先生ログインバー(#dp-students-login-bar)の言語バッジ完全撤去＆「宿題提出 N件」バッジを「授業復習・宿題を開く →」の直左へ移動・高さ揃え＋0件時非表示＆実Chrome E2E(PC1280/スマホ390) OK (FIX-205)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
