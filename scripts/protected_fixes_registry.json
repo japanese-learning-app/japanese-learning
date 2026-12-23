@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 200,
-  "min_regression_checks": 213,
+  "min_protected_fixes": 201,
+  "min_regression_checks": 214,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1204,6 +1204,12 @@
       "category": "ポータル全タブ(app.html)のセクション見出し右上サブ説明文(.ed-sec-sub)を基礎・実践・JLPT・メディア・先生授業・生徒授業・マイページの全7箇所から完全撤去",
       "requirement": "app.html(+public/・📱_日本語学習アプリ.html)の全7タブパネル（基礎/BASICS・実践/PRACTICE・JLPT・メディア/MEDIA・先生授業/LESSONS · TEACHER・生徒授業/LESSONS・マイページ/MY PAGE）の .ed-sec-intro 右上に表示されていた説明テキスト要素(.ed-sec-sub)および未使用CSS・日英i18nキー(secSubBasics/secSubPractice/secSubJlpt/secSubMedia/secSubLessons/secSubMypage)を完全に削除し、左側の英字ラベル(.ed-sec-label)のみのスッキリした見出しバーに統一すること（日本語・英語両表示およびPC1280/スマホ390pxすべてで右上説明文0件・はみ出し0pxを維持）",
       "automated_check": "verify_all_regressions.py:G184 (Static/Mirror/Zero-.ed-sec-sub & Zero-secSub-i18n Audit + PC 1280px & Mobile 390px Real Chrome E2E across JA/EN verifying all 7 panels show only left .ed-sec-label with zero right-side subtitles)"
+    },
+    {
+      "id": "FIX-201",
+      "category": "Stage 6-3（辞書形＋趣味は〜ことです／〜ことができます）：「〜こと」特大英語比喩（-ing／名詞化）ボックス新設＆「趣味は〜ことです」完結後に「〜ことができます」へ完全分離",
+      "requirement": "06_Stage6/Stage6-Lesson3.html において、①「〜こと」を英語の \"-ing\" / \"to ~\"（動詞を名詞化する仕組み）に例えた大きく見やすい解説ボックス(#koto-magic-box：3種の変換カード＋\"My hobby is take photos ✕\" vs \"taking photos ✓\" 対比)を STEP 1 に配置すること、②STEP 1 前半(#panel-1a)では「辞書形」→「〜こと（名詞化）」→「趣味は〜ことです」だけを完結させ「〜ことができます」を一切混入させないこと、③STEP 1 後半(#panel-1b)で初めて「〜ことができます」(#part-dekiru-section / #dekiru-analogy-box / #formula-koto-dekiru)を説明し、あわせてまとめ図(#vd-zone-koto-desu)の例文混在を修正すること、④STEP 2(例文)および STEP 3(ドリル)も Part 1「趣味は〜ことです」→ Part 2「〜ことができます」に明確分離し、全音声が R2_AUDIO_MAP と100%整合＆PC1280/スマホ390pxで横はみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G185 (Static Separation/Visual-Diagram/R2-Audio Audit + PC 1280px & Mobile 390px Real Chrome E2E Verifying Large -ing/Noun Box, Zero Mixing in panel-1a, Strict 〜ことです → 〜ことができます Order Across Steps 1-3)"
     }
   ]
 }

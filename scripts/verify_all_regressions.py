@@ -14381,7 +14381,148 @@ window.addEventListener('load', async () => {
     if g184_issues:
         fail("G184: 全タブ右上セクション説明文(.ed-sec-sub)の完全撤去（基礎・実践・JLPT・メディア・授業・マイページ全7箇所＆日英i18n削除）＋実Chrome E2E (FIX-200)", "; ".join(g184_issues[:5]))
     else:
-        ok("G184: 全タブ右上セクション説明文(.ed-sec-sub)完全撤去（基礎/実践/JLPT/メディア/先生授業/生徒授業/マイページ全7箇所＆日英secSubキー削除・左ラベル維持）＋実Chrome E2E(JA/EN×PC1280/スマホ390) OK (FIX-200)")
+        ok("G184: 全タブ右上セクション説明文(.ed-sec-sub)完全撤去（基礎/実践/JLPT/メディア/先生授業/生徒授業/マイページ全7箇所＆日英i18n削除・左ラベル維持）＋実Chrome E2E(JA/EN×PC1280/スマホ390) OK (FIX-200)")
+
+    # -----------------------------------------------------------------
+    # [G185] Stage 6-3（辞書形＋趣味は〜ことです／〜ことができます）：「〜こと」特大英語比喩（-ing / 名詞化）＆「〜ことです」完結後に「〜ことができます」へ段階分離＋混在ゼロ＋実Chrome E2E (FIX-201)
+    # -----------------------------------------------------------------
+    g185_issues = []
+    _s63_path = '06_Stage6/Stage6-Lesson3.html'
+    _s63_html = read_text(_s63_path)
+    for _tok185 in (
+        'id="koto-magic-box"', 'id="formula-koto-desu"', 'id="part-dekiru-section"',
+        'id="dekiru-analogy-box"', 'id="formula-koto-dekiru"',
+        'id="vd-zone-koto-desu"', 'id="vd-zone-koto-dekiru"',
+        'id="ex-part-desu"', 'id="ex-part-dekiru"',
+        'id="drill-part-desu"', 'id="drill-part-dekiru"',
+        '-ing', 'NOUN', 'taking photos'
+    ):
+        if _tok185 not in _s63_html:
+            g185_issues.append(f"{_s63_path} に必須要素 '{_tok185}' がありません")
+
+    # panel-1a（辞書形＋〜ことです完結パート）内に「ことができます / できません」が混入していないこと
+    _m185_1a = re.search(r'<section id="panel-1a"[\s\S]*?</section>', _s63_html)
+    if not _m185_1a:
+        g185_issues.append(f"{_s63_path} に panel-1a が見つかりません")
+    else:
+        _p1a_txt = _m185_1a.group(0)
+        if 'ことができます' in _p1a_txt or 'できません' in _p1a_txt or 'Can Do' in _p1a_txt:
+            g185_issues.append(f"{_s63_path} panel-1a に「〜ことができます」が混入しています（〜ことです完結後に分離必須）")
+
+    # Visual Diagram 2列目(② My Hobby)に「ことができます」が誤混入しておらず「読むことです」であること
+    _m185_vd = re.search(r'<div class="vd-zone" id="vd-zone-koto-desu">[\s\S]*?</div>\s*</div>', _s63_html)
+    if not _m185_vd:
+        g185_issues.append(f"{_s63_path} に #vd-zone-koto-desu が見つかりません")
+    else:
+        _vd_txt = _m185_vd.group(0)
+        if 'ことができます' in _vd_txt or 'ことです' not in _vd_txt:
+            g185_issues.append(f"{_s63_path} #vd-zone-koto-desu の例文が〜ことですになっていません")
+
+    # data-speak の全フレーズ（HTML実要素）が R2_AUDIO_MAP に存在すること（音声欠けゼロ）
+    _m185_r2 = re.search(r'const R2_AUDIO_MAP = (\{[^\n]+\});', _s63_html)
+    if _m185_r2:
+        try:
+            _r2_map185 = json.loads(_m185_r2.group(1))
+            _s63_no_js = re.sub(r'<script[\s\S]*?</script>', '', _s63_html)
+            _speaks185 = set(re.findall(r'data-speak="([^"]+)"', _s63_no_js))
+            _miss_r2_185 = [sp for sp in sorted(_speaks185) if sp not in _r2_map185]
+            if _miss_r2_185:
+                g185_issues.append(f"{_s63_path} に R2_AUDIO_MAP 未登録の data-speak あり: {_miss_r2_185[:3]}")
+        except Exception as _e185:
+            g185_issues.append(f"{_s63_path} R2_AUDIO_MAP 解析失敗: {_e185}")
+    else:
+        g185_issues.append(f"{_s63_path} に R2_AUDIO_MAP が見つかりません")
+
+    if CHROME_BIN and not g185_issues:
+        import http.server as _hs185, threading as _th185, html as _html185
+        _g185_inj = r"""<script>
+        window.__g185Errs = [];
+        window.addEventListener('error', function(e) { window.__g185Errs.push(String(e.message || e)); });
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: window.__g185Errs.slice(), steps: {} };
+            try {
+              const p1a = document.getElementById('panel-1a');
+              const kotoBox = document.getElementById('koto-magic-box');
+              const kotoHl = kotoBox ? kotoBox.querySelector('.km-headline') : null;
+              const fDesu = document.getElementById('formula-koto-desu');
+              const pDek = document.getElementById('part-dekiru-section');
+              const fDek = document.getElementById('formula-koto-dekiru');
+              const vdDesu = document.getElementById('vd-zone-koto-desu');
+              out.p1aHasDekiru = p1a ? /ことができます|できません/.test(p1a.textContent || '') : true;
+              out.kotoCards = kotoBox ? kotoBox.querySelectorAll('.km-eq-card').length : 0;
+              out.kotoHlSize = kotoHl ? parseFloat(getComputedStyle(kotoHl).fontSize || '0') : 0;
+              out.kotoHasIng = kotoBox ? /-ing/.test(kotoBox.textContent || '') && /NOUN/i.test(kotoBox.textContent || '') : false;
+              out.desuBeforeDekiru = !!(fDesu && pDek && fDek &&
+                fDesu.getBoundingClientRect().bottom <= pDek.getBoundingClientRect().top + 2 &&
+                pDek.getBoundingClientRect().bottom <= fDek.getBoundingClientRect().top + 2);
+              out.vdDesuClean = !!(vdDesu && /ことです/.test(vdDesu.textContent || '') && !/ことができます/.test(vdDesu.textContent || ''));
+              out.steps.step1Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              if (typeof showStep === 'function') showStep(2);
+              const exDesu = document.getElementById('ex-part-desu');
+              const exDek = document.getElementById('ex-part-dekiru');
+              out.exSeparated = !!(exDesu && exDek && exDesu.getBoundingClientRect().bottom < exDek.getBoundingClientRect().top);
+              out.steps.step2Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              if (typeof showStep === 'function') showStep(3);
+              const drDesu = document.getElementById('drill-part-desu');
+              const drDek = document.getElementById('drill-part-dekiru');
+              out.drillSeparated = !!(drDesu && drDek && drDesu.getBoundingClientRect().bottom < drDek.getBoundingClientRect().top);
+              out.steps.step3Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g185_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G185Handler(_hs185.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/06_Stage6/Stage6-Lesson3.html':
+                    raw = read_text(_s63_path)
+                    data = raw.replace('</body>', _g185_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv185 = _hs185.ThreadingHTTPServer(('127.0.0.1', 0), _G185Handler)
+        _port185 = _srv185.server_address[1]
+        _th185.Thread(target=_srv185.serve_forever, daemon=True).start()
+        try:
+            for _ws185, _min_fs185 in (('1280,800', 20.0), ('390,844', 17.5)):
+                with tempfile.TemporaryDirectory() as _pd185:
+                    _r185 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws185}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd185}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port185}/06_Stage6/Stage6-Lesson3.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m185 = re.search(r'<div id="__g185_res__">([\s\S]*?)</div>', _r185.stdout)
+                _res185 = json.loads(_html185.unescape(_m185.group(1))) if _m185 else None
+                if (not _res185 or not _res185.get('ok') or _res185.get('errs')
+                    or _res185.get('p1aHasDekiru')
+                    or _res185.get('kotoCards', 0) < 3
+                    or _res185.get('kotoHlSize', 0) < _min_fs185
+                    or not _res185.get('kotoHasIng')
+                    or not _res185.get('desuBeforeDekiru')
+                    or not _res185.get('vdDesuClean')
+                    or not _res185.get('exSeparated')
+                    or not _res185.get('drillSeparated')
+                    or any(v > 2 for v in _res185.get('steps', {}).values())):
+                    g185_issues.append(f"実Chrome E2E(G185 {_ws185}): {_res185}")
+        finally:
+            _srv185.shutdown()
+
+    if g185_issues:
+        fail("G185: Stage 6-3「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ段階分離＋実Chrome E2E (FIX-201)", "; ".join(g185_issues[:5]))
+    else:
+        ok("G185: Stage 6-3「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ完全分離（STEP1/2/3＆まとめ図混在ゼロ・R2音声100%整合）＋実Chrome E2E(PC1280/スマホ390) OK (FIX-201)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
