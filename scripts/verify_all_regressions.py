@@ -12501,7 +12501,7 @@ window.addEventListener('load', async () => {
     for _tok173 in (
         'FIX-189',
         'height: clamp(580px, 47vw, 680px);',
-        'font-size: clamp(46px, 4.15vw, 60px);',
+        'font-size: clamp(52px, 4.8vw, 70px);',
         'スクショ・看板・メニューを撮って調べる写真検索',
         '2. 写真検索',
         '<div class="ss-mock-cap"><span>写真検索</span><span>OCR</span></div>',
@@ -12915,6 +12915,138 @@ window.addEventListener('load', async () => {
         fail("G175: フラッシュカード画面(index.html) Lucide全アイコン確実描画(defer維持)＆全21画面ローカルフォールバック＋実Chrome全SVG実寸法検証 (FIX-191)", "; ".join(g175_issues[:5]))
     else:
         ok("G175: フラッシュカード画面(index.html+public/) Lucide全アイコン確実描画(defer維持＋startup/DOMContentLoaded/load)＆全21 Lucide画面js/lucide.min.jsローカル自動フォールバック＋実Chrome(PC1280通常＆スマホ360 unpkg遮断＋JLPT画面)未変換[data-lucide]0件・全主要SVG実寸法>=10px＆タブ切替後0件 OK (FIX-191)")
+
+    # -----------------------------------------------------------------
+    # [G176] ログイン前LP ヒーロー写真右+36px・下+28px調整版同期＆見出しH1拡大/上寄り・リード文＆入力欄若干下寄せ(B調整版①)＋スマホ保護＋実Chrome E2E (FIX-192)
+    # -----------------------------------------------------------------
+    g176_issues = []
+    _pre176 = read_text('prelogin_draft.html')
+    if _pre176 != read_text('public/prelogin_draft.html'):
+        g176_issues.append("prelogin_draft.html と public/prelogin_draft.html が不一致")
+    _himg176_r = os.path.join(REPO_ROOT, 'images/prelogin/shoji_master_final.png')
+    _himg176_p = os.path.join(REPO_ROOT, 'public/images/prelogin/shoji_master_final.png')
+    if not os.path.exists(_himg176_r) or not os.path.exists(_himg176_p):
+        g176_issues.append("images/prelogin/shoji_master_final.png (またはpublic/) が欠落")
+    else:
+        _hb176_r = open(_himg176_r, 'rb').read()
+        _hb176_p = open(_himg176_p, 'rb').read()
+        if _hb176_r != _hb176_p:
+            g176_issues.append("images/prelogin/shoji_master_final.png root↔public 不一致")
+        import hashlib as _hl176
+        if _hl176.sha256(_hb176_r).hexdigest() != 'aebc2dbe41d4114cef2dba147879c8154e8b0a2bc28cd8320691b25222ddc85e':
+            g176_issues.append("shoji_master_final.png がFIX-192調整版(右+36px・下+28px)と不一致")
+    for _tok176 in (
+        'FIX-192',
+        'padding: 10px clamp(26px, 2.5vw, 36px) clamp(98px, 9.2vw, 132px);',
+        'font-size: clamp(52px, 4.8vw, 70px);',
+        'margin-top: clamp(44px, 4.2vw, 60px);',
+        'max-width: min(472px, max(320px, 38.8vw));',
+        'font-size: clamp(11.4px, 0.88vw, 12.6px);',
+        'images/prelogin/shoji_master_final.png?v=192',
+        '.mix-hero-lead { margin-top: 16px; text-shadow: none; font-size: 13.5px; }',
+        '.od-phrase-box { margin-top: 20px; max-width: 100%; }',
+    ):
+        if _tok176 not in _pre176:
+            g176_issues.append(f"prelogin_draft.html にFIX-192必須要素 '{_tok176}' が欠落")
+
+    if CHROME_BIN and not g176_issues:
+        import http.server as _hs176, threading as _th176, html as _html176
+        _g176_inj = """<script>
+        window.__g176Errs = [];
+        window.addEventListener('error', (e) => window.__g176Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g176Errs, ok: false };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', 'haku');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof syncPreloginTeacherAccess === 'function') syncPreloginTeacherAccess();
+
+              const hero = document.querySelector('.mix-hero');
+              const img = document.querySelector('.mix-hero-photo');
+              const h1 = document.querySelector('.od-hero-h1');
+              const lead = document.querySelector('.mix-hero-lead');
+              const box = document.querySelector('.od-phrase-box');
+              const skH2 = document.querySelector('#pickup .sk-h2');
+
+              const hr = hero.getBoundingClientRect();
+              const h1r = h1.getBoundingClientRect();
+              const lr = lead.getBoundingClientRect();
+              const br = box.getBoundingClientRect();
+
+              out.imgW = img ? img.naturalWidth : 0;
+              out.imgH = img ? img.naturalHeight : 0;
+              out.h1Fs = parseFloat(getComputedStyle(h1).fontSize);
+              out.skH2Fs = skH2 ? parseFloat(getComputedStyle(skH2).fontSize) : 0;
+              out.h1TopOffset = Math.round(h1r.top - hr.top);
+              out.leadGap = Math.round(lr.top - h1r.bottom);
+              out.boxW = Math.round(br.width);
+              out.boxBottomInHero = br.bottom <= hr.bottom - 12;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g176_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+        class _G176Handler(_hs176.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/prelogin_draft.html':
+                    raw = read_text('prelogin_draft.html')
+                    data = raw.replace('</body>', _g176_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv176 = _hs176.ThreadingHTTPServer(('127.0.0.1', 0), _G176Handler)
+        _port176 = _srv176.server_address[1]
+        _th176.Thread(target=_srv176.serve_forever, daemon=True).start()
+        try:
+            for _ws176 in ('1440,820', '1280,760', '1200,740', '390,844'):
+                _is_pc176 = not _ws176.startswith('390')
+                with tempfile.TemporaryDirectory() as _pd176:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws176}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd176}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port176}/prelogin_draft.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=30
+                    )
+                _m = re.search(r'<div id="__g176_res__">([\s\S]*?)</div>', _r.stdout)
+                _res176 = json.loads(_html176.unescape(_m.group(1))) if _m else None
+                if (not _res176 or not _res176.get('ok') or _res176.get('errs')
+                    or _res176.get('imgW') != 1536 or _res176.get('imgH') != 671
+                    or _res176.get('overflow', 99) > 2
+                    or (_is_pc176 and (
+                        _res176.get('h1Fs', 0) < 56
+                        or _res176.get('h1Fs', 0) <= _res176.get('skH2Fs', 99) + 12
+                        or not (70 <= _res176.get('h1TopOffset', 0) <= 175)
+                        or not (40 <= _res176.get('leadGap', 0) <= 66)
+                        or not _res176.get('boxBottomInHero')
+                    ))
+                    or (not _is_pc176 and (
+                        not (10 <= _res176.get('leadGap', 0) <= 28)
+                        or _res176.get('boxW', 0) < 300
+                    ))):
+                    g176_issues.append(f"実Chrome E2E(G176 {_ws176}): {_res176}")
+        finally:
+            _srv176.shutdown()
+
+    if g176_issues:
+        fail("G176: ログイン前LP ヒーロー写真右+36px・下+28px＆見出しH1拡大/上寄り・リード文＆入力欄若干下寄せ(B調整版①)＋スマホ保護＋実Chrome E2E (FIX-192)", "; ".join(g176_issues[:5]))
+    else:
+        ok("G176: ログイン前LP ヒーロー写真(1536×671 右+36px・下+28px完全シームレス調整版＆?v=192)・H1拡大(58〜69px > Daily Picks)・上寄り配置・リード文＆入力欄若干下寄せ(44〜60px)・スマホ保護(PC1440/1280/1200＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-192)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)

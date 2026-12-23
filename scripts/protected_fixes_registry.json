@@ -1,7 +1,7 @@
 {
   "version": "2026-12-23",
-  "min_protected_fixes": 191,
-  "min_regression_checks": 204,
+  "min_protected_fixes": 192,
+  "min_regression_checks": 205,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1150,6 +1150,12 @@
       "category": "フラッシュカード画面(index.html) Lucideアイコン全59箇所未描画バグ修正＆全21 Lucide画面のローカル自動フォールバック(js/lucide.min.js)導入＋実Chrome全SVG寸法検証",
       "requirement": "①index.html(+public/)のlucide@latestはFIX-176の高速化(defer非ブロッキング)を維持しつつ、HTMLパース中同期実行でwindow.lucide===undefinedとなり全59個の静的アイコン(ハンバーガー/Home/検索/Cards/Quiz/My List/JLPT/Shuffle/EN⇄JP/Shuffle All Units/前後丸矢印/回転/音声/例文/関連)が消滅していた不具合を根治し、js/app.js(+public/)のstartup()内およびindex.html末尾のDOMContentLoaded+loadハンドラで確実にlucide.createIcons()を実行すること、②CDN(unpkg.com)障害・ブロック時にもアイコンが消滅しないようローカルフォールバックjs/lucide.min.js(+public/)をindex.htmlおよび全20 JLPT Lucide画面へ配備し、js/app.js内の全lucide.createIcons()呼び出しをwindow.lucideガード化すること、③全46HTMLでdefer付きlucideの同期createIcons誤用を禁止し、実Google Chrome(PC1280通常通信＋スマホ360 unpkg遮断フォールバック＋JLPT Lucide画面)で未変換[data-lucide]:not(svg)が0件(初期表示・全タブ切替後とも0件)かつ主要全ボタンのSVGが実寸法(width>=10px, height>=10px)＋図形要素付きで描画されることを自動検証すること",
       "automated_check": "verify_all_regressions.py:G175 (All HTML Deferred-Lucide Guard + Local Fallback Verification + PC 1280px Live & Mobile 360px CDN-Blocked Fallback Real Chrome Zero Unconverted [data-lucide] & Rendered SVG Bounding-Box E2E on index.html & JLPT Lucide Pages)"
+    },
+    {
+      "id": "FIX-192",
+      "category": "ログイン前LP(prelogin_draft.html) ヒーロー写真の右半角分(+36px)＆若干下(+28px)シフト・見出しH1さらに拡大＆上寄り配置・リード文＆入力欄の若干下寄せ（B調整版①確定）",
+      "requirement": "①images/prelogin/shoji_master_final.png(+public/)を1536×671の高画質・4人全員収容を維持しつつ右端黒人男性後ろの余白を詰める右+36px・若干下+28pxのシームレス調整版へ更新し、prelogin_draft.html(+public/)から?v=192キャッシュバスター付きで参照すること、②.od-hero-h1をclamp(52px, 4.8vw, 70px)・.mix-hero-innerの下パディングをclamp(98px, 9.2vw, 132px)へ調整して見出しをさらに大きく上寄りへ配置しつつ、.mix-hero-leadのmargin-topをclamp(44px, 4.2vw, 60px)・.od-phrase-boxをmin(472px, max(320px, 38.8vw))・input文字サイズをclamp(11.4px, 0.88vw, 12.6px)へ整えてPC1200〜1440px全幅で文字と人物の被りゼロ＆プレースホルダー切れゼロにすること、③スマホ版(@media max-width:640px)ではリード文margin-top:16px・入力欄max-width:100%を明示して崩れ・はみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G176 (Static + Hero PNG SHA-256 & 1536x671 Verification + PC 1440/1280/1200px & Mobile 390px Real Chrome Hero H1 Size/Position, Lead Gap, Input Width & Zero Overflow E2E)"
     }
   ]
 }
