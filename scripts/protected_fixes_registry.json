@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 215,
-  "min_regression_checks": 228,
+  "min_protected_fixes": 216,
+  "min_regression_checks": 229,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1294,6 +1294,12 @@
       "category": "復習ノート過去単語アーカイブ自動表示の廃止（全生徒初期0件・過去単語はマイリスト保持）・最新順デフォルト表示・復習ノート画面からの個別/一括マイリスト保存",
       "requirement": "①js/lesson_hub.js(+public/)から過去単語アーカイブ自動生成(buildStudentLegacyClassArchive / '📚 〇〇さんの授業で習った単語アーカイブ')を完全廃止し、本番利用時は全生徒(0001〜0030)が未登録状態では復習ノート0件となること（既存単語リストは全生徒マイリストに100%無傷で保持）。②js/lesson_hub.jsのsortReviewsLatestFirst()およびuser_progress.js(+public/)のmergeStudentReviewArrays()により、過去の授業ノートを後からインポートした場合でも常に日付降順(同日は最新更新順)で整列され、復習ノートを開いた際にいちばん最初に必ず最新ノートがデフォルト選択・カレンダー同期されること。③先生が復習ノート保存時にフラッシュカードへ同時保存(autoSaveCards)できることに加え、復習ノート画面の一覧行(.lhr-save-btn)・単語詳細カード(.lhr-save-pill)・セクション見出し一括保存(.lhr-save-all-btn)から生徒・先生ともワンクリックで重複ゼロ＆既存CLASS_VOCAB_DATAカード重複作成なしでマイリストへ保存＆即時保存済反映できること",
       "automated_check": "verify_all_regressions.py:G199 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html?mode=lesson&tab=review Verifying 0 Initial Reviews Across Students, Intact Arun MyList, Out-of-Order Import Latest-First Default Selection, Cloud Merge Sort, Teacher Auto-Save, Student Single/Batch Save Dedup, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-216",
+      "category": "宿題(Homework)＆板書(Whiteboard)の案A完全統一リデザイン（黄色タイトル帯のみ・全タブ左青カレンダー・2タブ構成・テキスト宿題STEP6直行＆白青枠スリムカード統一・板書大画面スライド＆ライトボックス拡大・テキスト挿入表記）",
+      "requirement": "①js/lesson_hub.jsおよびmypage.html(+public/)において、宿題(Homework)・日記・板書(Whiteboard)すべてにReviewタブと同一の左青カレンダー＆日付リスト・検索サイドバーを配置し、絵文字を全廃して日英UI完全対応とすること。②宿題タブの1行タイトル帯(.lhr-hw-hero『宿題・日記の提出』)のみやさしい黄色(#FEF9E7/枠#EAD69A)とし、カレンダー・カード(.lhr-hw-card白背景＋青枠#CEDEF2)・ボタン・0件時Emptyアイコン(#F2F8FF)はすべてReview/板書と同一の青トーンに統一すること。③宿題サブタブは『出ている宿題・クイズ』『日記・赤ペン添削』の2タブのみ(すべて表示なし)とし、テキスト宿題はSTEP 6 Homework(?step=6&hw=1)直行リンク＆完了切替、復習ミニクイズも同一スリムカードからクリック展開・採点できるようにすること。④板書タブは最新日デフォルトの大画面スライドビューア＋複数枚サムネイル＋クリック拡大ライトボックス(日記赤ペン写真も対応)を備え、先生スタジオのボタン名を『テキスト挿入』とすること（PC1280px・スマホ390px横はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G200 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html?mode=lesson Verifying Yellow-Only Homework Hero, Unified Blue Left Calendars & Empty Icons, 2 Sub-Tabs Only, Direct ?step=6&hw=1 Link, Expandable Mini-Quiz, Diary/Whiteboard Lightbox Zoom, Latest-Date Whiteboard Slides, and Zero Overflow)"
     }
   ]
 }

@@ -18158,6 +18158,228 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G199: 復習ノート過去単語アーカイブ廃止(全生徒初期0件・マイリスト無傷)＆過去ノート後追いインポートでも常に最新順・初回デフォルト最新表示＆先生自動保存＋生徒側個別/一括マイリスト保存(重複ゼロ)＋PC1280/スマホ390実Chrome E2E OK (FIX-215)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G200] 宿題＆板書 案A完全統一リデザイン（黄色ヒーロー帯のみ・左青カレンダー全タブ統一・2タブ構成・テキスト宿題STEP6直行＆クイズ展開カード統一・板書大画面スライド＆拡大ライトボックス・テキスト挿入表記） (FIX-216)
+    # -----------------------------------------------------------------
+    g200_issues = []
+    _lh200 = read_text('js/lesson_hub.js')
+    _plh200 = read_text('public/js/lesson_hub.js')
+    _mp200 = read_text('mypage.html')
+    _pmp200 = read_text('public/mypage.html')
+    if _lh200 != _plh200:
+        g200_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致です")
+    if _mp200 != _pmp200:
+        g200_issues.append("mypage.html と public/mypage.html が不一致です")
+    for _req200 in (
+        '.lhr-hw-hero {',
+        'background: #FEF9E7; border: 1px solid #EAD69A;',
+        'function renderBoardAlbumSection()',
+        'openMediaLightbox(',
+        'toggleQuizExpand(',
+        'toggleHomeworkCompleted(',
+        '>テキスト挿入<',
+    ):
+        if _req200 not in _lh200:
+            g200_issues.append(f"js/lesson_hub.js に必須実装 '{_req200}' が欠落しています")
+    for _forb200 in ('📌 出ている宿題・復習クイズ', '📖 日記の提出 ＆ 先生の赤ペン返却', '🔤 文字スタンプ'):
+        if _forb200 in _lh200:
+            g200_issues.append(f"js/lesson_hub.js に旧デザイン表記 '{_forb200}' が残存しています")
+    if 'window.LessonHub.renderBoardAlbumSection()' not in _mp200:
+        g200_issues.append("mypage.html の renderBoardAlbumSection が LessonHub.renderBoardAlbumSection() へ委譲されていません")
+
+    def _e2e_run_G200():
+        import html as _html200, http.server as _hs200, threading as _th200
+
+        _g200_inj = r"""<script>
+        window.__g200_err = []; window.addEventListener('error', e => window.__g200_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g200_err };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+              localStorage.setItem('haku_teacher_student_view_mode', 'false');
+              localStorage.setItem('haku_current_student_id', '0023');
+              localStorage.setItem('haku_ui_lang', 'ja');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.LessonHub && window.LessonHub.changeTeacherTargetStudent) window.LessonHub.changeTeacherTargetStudent('0023');
+
+              // 1) Empty State on Homework & Whiteboard (Yellow hero only, Blue empty icons match, 2 sub-tabs only, zero pin/party emoji)
+              if (window.switchMypageTab) window.switchMypageTab('homework');
+              const hwSec = document.getElementById('sec-homework');
+              const hwHero = hwSec?.querySelector('.lhr-hw-hero');
+              const hwTabs = hwSec ? Array.from(hwSec.querySelectorAll('.lhr-u-tab')) : [];
+              const hwEmptyIcon = document.querySelector('#lh-hw-empty-box .lhr-empty-icon');
+              out.hwHasLeftCal = !!document.getElementById('lh-hw-calendar');
+              out.hwHeroYellowBg = hwHero ? getComputedStyle(hwHero).backgroundColor : '';
+              out.hwSubTabCount = hwTabs.length;
+              out.hwNoShowAll = !hwTabs.some(b => /すべて表示|Show all/i.test(b.textContent || ''));
+              out.hwEmptyIconBg = hwEmptyIcon ? getComputedStyle(hwEmptyIcon).backgroundColor : '';
+              const pinCh = String.fromCodePoint(0x1F4CC);
+              const partyCh = String.fromCodePoint(0x1F389);
+              out.hwNoLegacyEmoji = !!(hwSec && !hwSec.innerText.includes(pinCh) && !hwSec.innerText.includes(partyCh));
+
+              if (window.switchMypageTab) window.switchMypageTab('board');
+              const wbEmptyIcon = document.querySelector('#lh-wb-empty-box .lhr-empty-icon');
+              out.wbHasLeftCal = !!document.getElementById('lh-wb-calendar');
+              out.wbEmptyIconBg = wbEmptyIcon ? getComputedStyle(wbEmptyIcon).backgroundColor : '';
+              out.emptyIconsMatchBlue = out.hwEmptyIconBg === 'rgb(242, 248, 255)' && out.hwEmptyIconBg === out.wbEmptyIconBg;
+
+              // English UI toggle check on Empty States (via AppAuth.setUiLang live event!)
+              if (window.AppAuth && window.AppAuth.setUiLang) window.AppAuth.setUiLang('en');
+              window.switchMypageTab('homework');
+              out.enHwTitle = (document.querySelector('#sec-homework .lhr-hw-hero-title')?.textContent || '').trim();
+              out.enHwEmpty = (document.querySelector('#lh-hw-empty-box .lhr-empty-title')?.textContent || '').trim();
+              window.switchMypageTab('board');
+              out.enWbEmpty = (document.querySelector('#lh-wb-empty-box .lhr-empty-title')?.textContent || '').trim();
+
+              // Switch back to JA and seed Textbook Homework + Mini Quiz + Photo/Typed Diaries + Multi-Board Lessons
+              if (window.AppAuth && window.AppAuth.setUiLang) window.AppAuth.setUiLang('ja');
+              const svgImg1 = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"><rect width="400" height="220" fill="#FFFDF9"/><text x="20" y="60" font-size="20">Board 1</text></svg>');
+              const svgImg2 = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"><rect width="400" height="220" fill="#FFFDF9"/><text x="20" y="60" font-size="20">Board 2</text></svg>');
+              localStorage.setItem('haku_student_homework_0023', JSON.stringify([
+                {
+                  id: 'hw_tb_s3l2',
+                  type: 'textbook_homework',
+                  lessonId: 's3_l2',
+                  lessonUrl: '03_Stage3/Stage3-Lesson2.html?step=6&hw=1',
+                  title: 'Stage 3 Lesson 2 — カフェで注文する',
+                  prompt: 'STEP 6 Homework を解きましょう。',
+                  date: '2026-12-20',
+                  completed: false
+                },
+                {
+                  id: 'hw_quiz_1220',
+                  type: 'mini_quiz',
+                  date: '2026-12-20',
+                  title: '12/20 授業の復習ミニクイズ（2問）',
+                  completed: false,
+                  questions: [
+                    { q: '前もって準備する表現は？', choices: ['〜てみる', '〜ておく'], answer: 1, explain: '〜ておく を使います。' }
+                  ]
+                }
+              ]));
+              localStorage.setItem('haku_student_diaries_0023', JSON.stringify([
+                {
+                  id: 'diary_g200_1',
+                  date: '2026-12-18',
+                  mode: 'photo',
+                  studentText: '抹茶ケーキを食べてみました。',
+                  photoDataUrl: svgImg1,
+                  teacherAnnotatedDataUrl: svgImg2,
+                  teacherComment: 'とても自然です！',
+                  status: 'reviewed',
+                  stamp: '先生の赤ペン添削済'
+                }
+              ]));
+              localStorage.setItem('haku_lesson_reviews_0023', JSON.stringify([
+                { id: 'rev_wb_old', date: '2026-12-13', title: '場所の助詞に・で', vocab: [], grammar: [], boards: [svgImg1] },
+                { id: 'rev_wb_new', date: '2026-12-20', title: 'カフェ注文＆〜ておく', vocab: [], grammar: [], boards: [svgImg1, svgImg2] }
+              ]));
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              window.LessonHub.onAuthChanged();
+              window.switchMypageTab('homework');
+
+              // 2) Verify unified white/blue card styling, STEP 6 direct href, completion toggle, and expandable quiz
+              const cards = Array.from(document.querySelectorAll('#sec-homework .lhr-hw-card'));
+              out.hwCardCount = cards.length;
+              out.cardsBlueBorder = cards.length === 2 && cards.every(c => getComputedStyle(c).borderLeftColor === 'rgb(206, 222, 242)');
+              const tbLink = document.querySelector('#sec-homework a.lhr-btn-outline[href*="step=6"]');
+              out.tbHrefDirectStep6 = !!(tbLink && (tbLink.getAttribute('href') || '').includes('Stage3-Lesson2.html?step=6&hw=1'));
+              out.quizCollapsedInitially = !document.querySelector('#sec-homework .lhr-quiz-panel');
+              window.LessonHub.toggleQuizExpand('hw_quiz_1220');
+              out.quizExpandedOnClick = !!document.querySelector('#sec-homework .lhr-quiz-panel');
+              window.LessonHub.selectQuizChoice('hw_quiz_1220', 0, 1);
+              window.LessonHub.submitMiniQuiz('hw_quiz_1220');
+              out.quizCompletedAfterSubmit = !!document.querySelector('#sec-homework .lhr-hw-card[data-hw-id="hw_quiz_1220"].is-done');
+              window.LessonHub.toggleHomeworkCompleted('hw_tb_s3l2');
+              out.tbCompletedAfterToggle = !!document.querySelector('#sec-homework .lhr-hw-card[data-hw-id="hw_tb_s3l2"].is-done');
+              out.overflowHw = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // 3) Diary tab keeps left calendar + photo red-pen lightbox zoom works
+              window.LessonHub.switchHomeworkSubTab('diary');
+              out.diaryHasLeftCal = !!document.getElementById('lh-hw-calendar');
+              document.querySelector('#sec-homework .lhr-photo-frame.is-redpen')?.click();
+              const lb1 = document.getElementById('lh-media-lightbox');
+              out.diaryLightboxOpened = !!(lb1 && getComputedStyle(lb1).display === 'flex');
+              window.LessonHub.closeMediaLightbox();
+              out.overflowDiary = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // 4) Whiteboard tab: left calendar, defaults to latest date (2026-12-20), 2 thumbs, slide switch & lightbox zoom
+              window.switchMypageTab('board');
+              out.wbLatestDateDefault = (document.querySelector('#sec-board .lhr-date-badge')?.textContent || '').trim();
+              out.wbThumbCount = document.querySelectorAll('#sec-board .lhr-wb-thumb').length;
+              document.querySelectorAll('#sec-board .lhr-wb-thumb')[1]?.click();
+              out.wbSlideSwitched = (document.querySelector('#sec-board .lhr-wb-stage-bar')?.textContent || '').includes('2 / 2');
+              document.querySelector('#sec-board .lhr-wb-stage-canvas')?.click();
+              const lb2 = document.getElementById('lh-media-lightbox');
+              out.wbLightboxOpened = !!(lb2 && getComputedStyle(lb2).display === 'flex');
+              window.LessonHub.closeMediaLightbox();
+              out.overflowWb = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g200_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script></body>"""
+
+        class _G200Handler(_hs200.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/mypage_g200.html':
+                    data = read_text('mypage.html').replace('</body>', _g200_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv200 = _hs200.ThreadingHTTPServer(('127.0.0.1', 0), _G200Handler)
+        _port200 = _srv200.server_address[1]
+        _th200.Thread(target=_srv200.serve_forever, daemon=True).start()
+        _hrr200 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws200 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd200:
+                    _r200 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws200}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd200}', _hrr200, '--virtual-time-budget=8000', '--dump-dom',
+                         f'http://127.0.0.1:{_port200}/mypage_g200.html?mode=lesson&tab=homework'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m200 = re.search(r'<div id="__g200_res__">([\s\S]*?)</div>', _r200.stdout)
+                _res200 = json.loads(_html200.unescape(_m200.group(1))) if _m200 else None
+                if (not _res200 or not _res200.get('ok') or _res200.get('errs')
+                    or not _res200.get('hwHasLeftCal') or _res200.get('hwHeroYellowBg') != 'rgb(254, 249, 231)'
+                    or _res200.get('hwSubTabCount') != 2 or not _res200.get('hwNoShowAll')
+                    or not _res200.get('hwNoLegacyEmoji') or not _res200.get('wbHasLeftCal')
+                    or not _res200.get('emptyIconsMatchBlue')
+                    or _res200.get('enHwTitle') != 'Homework & Diary'
+                    or _res200.get('enHwEmpty') != 'No homework assigned yet'
+                    or _res200.get('enWbEmpty') != 'No saved whiteboards yet'
+                    or _res200.get('hwCardCount') != 2 or not _res200.get('cardsBlueBorder')
+                    or not _res200.get('tbHrefDirectStep6') or not _res200.get('quizCollapsedInitially')
+                    or not _res200.get('quizExpandedOnClick') or not _res200.get('quizCompletedAfterSubmit')
+                    or not _res200.get('tbCompletedAfterToggle') or not _res200.get('diaryHasLeftCal')
+                    or not _res200.get('diaryLightboxOpened')
+                    or _res200.get('wbLatestDateDefault') != '2026-12-20' or _res200.get('wbThumbCount') != 2
+                    or not _res200.get('wbSlideSwitched') or not _res200.get('wbLightboxOpened')
+                    or _res200.get('overflowHw', 99) > 2 or _res200.get('overflowDiary', 99) > 2 or _res200.get('overflowWb', 99) > 2):
+                    g200_issues.append(f"実Chrome E2E 宿題・板書 案A完全統一(G200 {_ws200}): {_res200}")
+        finally:
+            _srv200.shutdown()
+
+    _register_g_e2e(
+        'G200', tags=('mypage',), hints=(),
+        issues=g200_issues, run_fn=_e2e_run_G200,
+        only_if_static_ok=True,
+        fail_fn=lambda g200_issues=g200_issues: fail("G200: 宿題＆板書 案A完全統一リデザイン＋実Chrome E2E (FIX-216)", "; ".join(g200_issues[:5])),
+        ok_fn=lambda: ok("G200: 宿題＆板書 案A完全統一リデザイン（黄色ヒーロー帯のみ・左青カレンダー全タブ統一・2タブ構成・テキスト宿題STEP6直行＆白青枠スリムクイズ展開・日記/板書ライトボックス拡大・0件同色青統一・テキスト挿入表記）＋PC1280/スマホ390実Chrome E2E OK (FIX-216)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

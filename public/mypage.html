@@ -2186,6 +2186,10 @@
   }
 
   function renderBoardAlbumSection() {
+    if (window.LessonHub && typeof window.LessonHub.renderBoardAlbumSection === 'function') {
+      window.LessonHub.renderBoardAlbumSection();
+      return;
+    }
     const container = document.getElementById('sec-board');
     if (!container) return;
     const user = window.AppAuth ? window.AppAuth.getCurrentUser() : null;
@@ -3148,7 +3152,7 @@
     } catch (e) {}
   });
 </script>
-<script src="js/lesson_hub.js?v=1737592684"></script>
+<script src="js/lesson_hub.js?v=7228647127"></script>
 
 </body>
 </html>
