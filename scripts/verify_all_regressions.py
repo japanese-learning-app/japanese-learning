@@ -17431,6 +17431,276 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G195: 授業復習「カードで復習 →」その日の単語だけ絞り込み連動(#9・戻す/すべて表示バー付)＆登録済み復習ノート「編集」ボタン(#3・ロスレスJSON復元/板書保持上書き更新/生徒切替自動キャンセル)＋PC1280/スマホ390実Chrome E2E OK (FIX-211)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G196] 生徒一覧・モーダル言語表記統一 ＆ 授業画面上部デザイン案A(ロゴ撤去・統合カード) (FIX-212)
+    # -----------------------------------------------------------------
+    g196_issues = []
+    _app196 = read_text('app.html')
+    _papp196 = read_text('public/app.html')
+    _mp196 = read_text('mypage.html')
+    _pmp196 = read_text('public/mypage.html')
+    _lh196 = read_text('js/lesson_hub.js')
+    _plh196 = read_text('public/js/lesson_hub.js')
+
+    if _app196 != _papp196:
+        g196_issues.append("app.html と public/app.html が不一致です")
+    if _mp196 != _pmp196:
+        g196_issues.append("mypage.html と public/mypage.html が不一致です")
+    if _lh196 != _plh196:
+        g196_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致です")
+
+    for _tok196 in ("langName: '英語'", "langName: '広東語'", "langName: '台湾華語'", "langName: '韓国語'", "langName: '中国語（簡体）'", "langName: 'フランス語'", "langName: '日本語'", '<label class="tm-label">言語 *</label>', '<label class="tm-label">言語</label>'):
+        if _tok196 not in _app196:
+            g196_issues.append(f"app.html に言語表記統一トークン '{_tok196}' が欠落")
+    for _forb196 in ("country: '英語圏'", "country: '香港'", '<label class="tm-label">国・言語 *</label>', '<label class="tm-label">国・言語</label>', '${lm.country}'):
+        if _forb196 in _app196:
+            g196_issues.append(f"app.html に旧国名/混在表記 '{_forb196}' が残存")
+    for _tok196_mp in ('body.mp-mode-lesson #prof-avatar', 'id="mp-teacher-lesson-meta"', 'id="mp-teacher-lang-chip"', 'id="mp-teacher-id-text"', 'id="mp-teacher-pub-pill"', 'id="mp-lesson-student-select"', 'id="btn-header-lesson-settings"', 'function syncLessonHeaderBadgeAndMeta()'):
+        if _tok196_mp not in _mp196:
+            g196_issues.append(f"mypage.html に案A統合ヘッダートークン '{_tok196_mp}' が欠落")
+    for _tok196_lh in ('function getShortLangName(', 'getTeacherHeaderMeta()', 'toggleCurrentStudentVisibility()'):
+        if _tok196_lh not in _lh196:
+            g196_issues.append(f"js/lesson_hub.js に案A連携トークン '{_tok196_lh}' が欠落")
+    if '👤 表示中の生徒データ' in _lh196:
+        g196_issues.append("js/lesson_hub.js に旧水色コンテキストバー('👤 表示中の生徒データ')が残存しています")
+
+    def _e2e_run_G196():
+        import html as _html196, http.server as _hs196, threading as _th196
+
+        _g196_app_inj = """<script>
+        window.__g196_err = []; window.addEventListener('error', e => window.__g196_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g196_err };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+              localStorage.setItem('haku_teacher_student_view_mode', 'false');
+              localStorage.setItem('haku_current_student_id', '0023');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              if (window.dpOpenHub) window.dpOpenHub('teacher_students');
+              const rosterChips = Array.from(document.querySelectorAll('#dp-tm-roster-list .tm-lang-chip')).map(el => el.textContent.trim());
+              const allowed = new Set(['英語', '広東語', '台湾華語', '韓国語', '中国語（簡体）', 'フランス語', '日本語']);
+              out.rosterCount = rosterChips.length;
+              out.allUnified = rosterChips.length > 0 && rosterChips.every(c => allowed.has(c));
+              out.hasOldMixed = rosterChips.some(c => ['英語圏', '香港', '台湾', '韓国', '中国', 'フランス', '日本'].includes(c));
+              out.hasCantonese = rosterChips.includes('広東語');
+              out.hasKorean = rosterChips.includes('韓国語');
+              out.hasChineseSimp = rosterChips.includes('中国語（簡体）');
+              out.hasFrench = rosterChips.includes('フランス語');
+              // Search by country name still matches
+              if (window.dpFilterTeacherStudents) window.dpFilterTeacherStudents('香港');
+              const hkRows = Array.from(document.querySelectorAll('#dp-tm-roster-list .tm-roster-row')).map(el => el.textContent.trim());
+              out.countrySearchMatchesHk = hkRows.some(t => t.includes('Eason') && t.includes('広東語'));
+              if (window.dpFilterTeacherStudents) window.dpFilterTeacherStudents('');
+              // Table view chips
+              if (window.dpSetTeacherLayoutMode) window.dpSetTeacherLayoutMode('C');
+              const tableChips = Array.from(document.querySelectorAll('#dp-tm-table-body .tm-lang-chip')).map(el => el.textContent.trim());
+              out.tableAllUnified = tableChips.length > 0 && tableChips.every(c => allowed.has(c));
+              // Add student modal label & options
+              if (window.dpOpenAddStudentModal) window.dpOpenAddStudentModal();
+              const modalEl = document.getElementById('tm-modal-overlay');
+              const modalTxt = modalEl ? modalEl.textContent : '';
+              out.modalHasLangLabel = modalTxt.includes('言語 *') && !modalTxt.includes('国・言語');
+              const modalOpts = Array.from(document.querySelectorAll('#dp-add-student-form select[name="lang"] option')).map(o => o.textContent.trim());
+              out.modalOptsUnified = modalOpts.length === 7 && modalOpts.every(c => allowed.has(c));
+              if (window.dpCloseTmModal) window.dpCloseTmModal();
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g196_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script>"""
+
+        _g196_mp_teacher_inj = """<script>
+        window.__g196_err = []; window.addEventListener('error', e => window.__g196_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g196_err };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+              localStorage.setItem('haku_teacher_student_view_mode', 'false');
+              localStorage.setItem('haku_current_student_id', '0023');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+              const av = document.getElementById('prof-avatar');
+              out.avatarHidden = !!(av && getComputedStyle(av).display === 'none');
+              out.noLegacyContextBar = !document.querySelector('.lh-student-context-bar');
+              out.cardGearHidden = getComputedStyle(document.getElementById('btn-open-student-settings')).display === 'none';
+              out.headerGearHidden = getComputedStyle(document.getElementById('btn-header-lesson-settings')).display === 'none';
+              out.headerBadgeText = (document.querySelector('header .unified-student-badge')?.textContent || '').trim();
+              out.profName = (document.getElementById('prof-name')?.textContent || '').trim();
+              out.langChip = (document.getElementById('mp-teacher-lang-chip')?.textContent || '').trim();
+              out.idText = (document.getElementById('mp-teacher-id-text')?.textContent || '').trim();
+              const pubBtn = document.getElementById('mp-teacher-pub-pill');
+              out.pubBefore = (pubBtn?.textContent || '').trim();
+              pubBtn?.click();
+              out.pubAfter = (document.getElementById('mp-teacher-pub-pill')?.textContent || '').trim();
+              document.getElementById('mp-teacher-pub-pill')?.click();
+              out.pubRestored = (document.getElementById('mp-teacher-pub-pill')?.textContent || '').trim();
+              // Switch student to 0002 (Eason -> 広東語)
+              const sel = document.getElementById('mp-lesson-student-select');
+              if (sel) { sel.value = '0002'; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+              out.afterSwitchName = (document.getElementById('prof-name')?.textContent || '').trim();
+              out.afterSwitchLang = (document.getElementById('mp-teacher-lang-chip')?.textContent || '').trim();
+              out.afterSwitchId = (document.getElementById('mp-teacher-id-text')?.textContent || '').trim();
+              // Tab height stability across review -> homework -> board
+              const banner = document.querySelector('.profile-banner');
+              const hReview = banner ? Math.round(banner.getBoundingClientRect().height) : 0;
+              if (window.switchMypageTab) window.switchMypageTab('homework');
+              const hHw = banner ? Math.round(banner.getBoundingClientRect().height) : 0;
+              out.noLegacyBarInHw = !document.querySelector('.lh-student-context-bar');
+              if (window.switchMypageTab) window.switchMypageTab('board');
+              const hBoard = banner ? Math.round(banner.getBoundingClientRect().height) : 0;
+              out.bannerHeightStable = Math.abs(hReview - hHw) <= 2 && Math.abs(hReview - hBoard) <= 2;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g196_mpt_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script>"""
+
+        _g196_mp_student_inj = """<script>
+        window.__g196_err = []; window.addEventListener('error', e => window.__g196_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g196_err };
+            try {
+              localStorage.removeItem('haku_teacher_session');
+              localStorage.setItem('haku_current_student_id', '0023');
+              localStorage.setItem('haku_ui_lang', 'ja');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+              const av = document.getElementById('prof-avatar');
+              out.avatarHidden = !!(av && getComputedStyle(av).display === 'none');
+              out.teacherMetaHidden = getComputedStyle(document.getElementById('mp-teacher-lesson-meta')).display === 'none';
+              out.teacherSwitchHidden = getComputedStyle(document.getElementById('mp-teacher-student-switch')).display === 'none';
+              out.cardGearHidden = getComputedStyle(document.getElementById('btn-open-student-settings')).display === 'none';
+              out.headerGearVisible = getComputedStyle(document.getElementById('btn-header-lesson-settings')).display !== 'none';
+              out.profNameJa = (document.getElementById('prof-name')?.textContent || '').trim();
+              out.headerBadgeText = (document.querySelector('header .unified-student-badge')?.textContent || '').trim();
+              if (window.AppAuth && window.AppAuth.setUiLang) window.AppAuth.setUiLang('en');
+              out.profNameEn = (document.getElementById('prof-name')?.textContent || '').trim();
+              if (window.AppAuth && window.AppAuth.setUiLang) window.AppAuth.setUiLang('ja');
+              document.getElementById('btn-header-lesson-settings')?.click();
+              out.settingsModalOpened = !!document.getElementById('mp-settings-overlay')?.classList.contains('open');
+              if (window.closeStudentSettingsModal) window.closeStudentSettingsModal();
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g196_mps_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script>"""
+
+        class _G196Handler(_hs196.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/app_g196.html':
+                    data = read_text('app.html').replace('</body>', _g196_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/mypage_g196_teacher.html':
+                    data = read_text('mypage.html').replace('</body>', _g196_mp_teacher_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/mypage_g196_student.html':
+                    data = read_text('mypage.html').replace('</body>', _g196_mp_student_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv196 = _hs196.ThreadingHTTPServer(('127.0.0.1', 0), _G196Handler)
+        _port196 = _srv196.server_address[1]
+        _th196.Thread(target=_srv196.serve_forever, daemon=True).start()
+        _hrr196 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws196 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd196a:
+                    _r196a = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd196a}', _hrr196, '--virtual-time-budget=7000', '--dump-dom',
+                         f'http://127.0.0.1:{_port196}/app_g196.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m196a = re.search(r'<div id="__g196_app_res__">([\s\S]*?)</div>', _r196a.stdout)
+                _res196a = json.loads(_html196.unescape(_m196a.group(1))) if _m196a else None
+                if (not _res196a or not _res196a.get('ok') or _res196a.get('errs')
+                    or not _res196a.get('allUnified') or _res196a.get('hasOldMixed')
+                    or not _res196a.get('hasCantonese') or not _res196a.get('hasKorean')
+                    or not _res196a.get('hasChineseSimp') or not _res196a.get('hasFrench')
+                    or not _res196a.get('countrySearchMatchesHk') or not _res196a.get('tableAllUnified')
+                    or not _res196a.get('modalHasLangLabel') or not _res196a.get('modalOptsUnified')
+                    or _res196a.get('overflow', 99) > 2):
+                    g196_issues.append(f"実Chrome E2E app.html 言語統一(G196 {_ws196}): {_res196a}")
+
+                with tempfile.TemporaryDirectory() as _pd196b:
+                    _r196b = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd196b}', _hrr196, '--virtual-time-budget=7000', '--dump-dom',
+                         f'http://127.0.0.1:{_port196}/mypage_g196_teacher.html?mode=lesson&tab=review&__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m196b = re.search(r'<div id="__g196_mpt_res__">([\s\S]*?)</div>', _r196b.stdout)
+                _res196b = json.loads(_html196.unescape(_m196b.group(1))) if _m196b else None
+                if (not _res196b or not _res196b.get('ok') or _res196b.get('errs')
+                    or not _res196b.get('avatarHidden') or not _res196b.get('noLegacyContextBar')
+                    or not _res196b.get('cardGearHidden') or not _res196b.get('headerGearHidden')
+                    or _res196b.get('headerBadgeText') != 'ハク先生'
+                    or _res196b.get('profName') != 'Arun さん'
+                    or _res196b.get('langChip') != '英語'
+                    or _res196b.get('idText') != 'ID: 0023'
+                    or _res196b.get('pubBefore') != '生徒に公開中'
+                    or _res196b.get('pubAfter') != '生徒から非表示'
+                    or _res196b.get('pubRestored') != '生徒に公開中'
+                    or _res196b.get('afterSwitchName') != 'Eason さん'
+                    or _res196b.get('afterSwitchLang') != '広東語'
+                    or _res196b.get('afterSwitchId') != 'ID: 0002'
+                    or not _res196b.get('noLegacyBarInHw')
+                    or not _res196b.get('bannerHeightStable')
+                    or _res196b.get('overflow', 99) > 2):
+                    g196_issues.append(f"実Chrome E2E mypage 先生案A(G196 {_ws196}): {_res196b}")
+
+                with tempfile.TemporaryDirectory() as _pd196c:
+                    _r196c = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd196c}', _hrr196, '--virtual-time-budget=7000', '--dump-dom',
+                         f'http://127.0.0.1:{_port196}/mypage_g196_student.html?mode=lesson&tab=review&__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m196c = re.search(r'<div id="__g196_mps_res__">([\s\S]*?)</div>', _r196c.stdout)
+                _res196c = json.loads(_html196.unescape(_m196c.group(1))) if _m196c else None
+                if (not _res196c or not _res196c.get('ok') or _res196c.get('errs')
+                    or not _res196c.get('avatarHidden') or not _res196c.get('teacherMetaHidden')
+                    or not _res196c.get('teacherSwitchHidden') or not _res196c.get('cardGearHidden')
+                    or not _res196c.get('headerGearVisible')
+                    or _res196c.get('profNameJa') != 'Arun さんの授業'
+                    or _res196c.get('profNameEn') != "Arun's Lessons"
+                    or _res196c.get('headerBadgeText') != 'Arun'
+                    or not _res196c.get('settingsModalOpened')
+                    or _res196c.get('overflow', 99) > 2):
+                    g196_issues.append(f"実Chrome E2E mypage 生徒案A(G196 {_ws196}): {_res196c}")
+        finally:
+            _srv196.shutdown()
+
+    _register_g_e2e(
+        'G196', tags=('portal', 'mypage'), hints=(),
+        issues=g196_issues, run_fn=_e2e_run_G196,
+        only_if_static_ok=True,
+        fail_fn=lambda g196_issues=g196_issues: fail("G196: 生徒一覧・モーダル言語表記統一＆授業画面上部デザイン案A(ロゴ撤去・統合カード)＋実Chrome E2E (FIX-212)", "; ".join(g196_issues[:5])),
+        ok_fn=lambda: ok("G196: 生徒一覧・テーブル・モーダル全7言語表記統一(国名検索互換維持)＆授業画面上部デザイン案A([A]アバターロゴ完全非表示・先生2行純白統合カード/公開＆生徒切替/重複ゼロ・生徒ロゴなしスリム1行＆ヘッダー設定歯車)＋PC1280/スマホ390実Chrome E2E OK (FIX-212)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

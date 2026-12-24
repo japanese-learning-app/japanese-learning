@@ -1565,6 +1565,193 @@
   @media (max-width: 640px) {
     body.mp-mode-lesson .lh-review-main { padding: 14px 12px 22px; }
   }
+
+  /* ==== Lesson Mode Plan A: Slim Integrated Header & Zero-Avatar Polish (FIX-212) ==== */
+  .mp-lesson-head-bar {
+    display: contents;
+  }
+  .mp-header-gear-btn {
+    padding: 6px 9px !important;
+    color: #4D648D;
+  }
+  body.mp-mode-lesson #prof-avatar {
+    display: none !important;
+  }
+  body.mp-mode-lesson #btn-open-student-settings {
+    display: none !important;
+  }
+  body.mp-mode-lesson .profile-banner {
+    padding: 0 !important;
+    margin-bottom: 16px !important;
+  }
+  /* 先生ビュー：2行統合カード（上段：生徒名・言語・ID・公開状態・生徒切替 / 下段：4タブ） */
+  body.mp-mode-lesson.mp-is-teacher .mp-slim-top-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 0;
+  }
+  body.mp-mode-lesson.mp-is-teacher .mp-lesson-head-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 11px 18px;
+    border-bottom: 1px solid #EEF2F6;
+    min-width: 0;
+  }
+  body.mp-mode-lesson.mp-is-teacher .profile-user-info {
+    gap: 0;
+    min-width: 0;
+  }
+  body.mp-mode-lesson.mp-is-teacher .prof-name-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  body.mp-mode-lesson.mp-is-teacher .mypage-tabs {
+    padding: 0 18px !important;
+    width: 100%;
+  }
+  .mp-teacher-lesson-meta {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  body.mp-mode-lesson.mp-is-teacher .mp-teacher-lesson-meta {
+    display: inline-flex;
+  }
+  .mp-lesson-lang-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid #D5DDE9;
+    background: #F8FAFC;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .mp-lesson-id-text {
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: slashed-zero tabular-nums;
+    color: #667085;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .mp-lesson-pub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  .mp-lesson-pub-pill.is-open {
+    background: #F0FAF6;
+    color: #16654E;
+    border: 1px solid #B7E4D4;
+  }
+  .mp-lesson-pub-pill.is-open:hover {
+    background: #E2F5ED;
+  }
+  .mp-lesson-pub-pill.is-closed {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+  }
+  .mp-lesson-pub-pill.is-closed:hover {
+    background: #FEE2E2;
+  }
+  .mp-teacher-student-switch {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+  body.mp-mode-lesson.mp-is-teacher .mp-teacher-student-switch {
+    display: inline-flex;
+  }
+  .mp-switch-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: #667085;
+    white-space: nowrap;
+  }
+  .mp-switch-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 5px 28px 5px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1E1F26;
+    cursor: pointer;
+    font-family: inherit;
+    max-width: 240px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    transition: border-color 0.14s ease;
+  }
+  .mp-switch-select:hover, .mp-switch-select:focus {
+    border-color: #283655;
+    outline: none;
+  }
+  /* 生徒ビュー：ロゴなしのクリーン1行スリムバー */
+  body.mp-mode-lesson:not(.mp-is-teacher) .mp-slim-top-row {
+    padding: 4px 18px 0;
+    gap: 12px;
+  }
+  body.mp-mode-lesson:not(.mp-is-teacher) .mp-lesson-head-bar {
+    display: flex;
+    align-items: center;
+    padding: 6px 0 8px;
+  }
+  body.mp-mode-lesson:not(.mp-is-teacher) .profile-user-info {
+    gap: 0;
+  }
+  body.mp-mode-lesson:not(.mp-is-teacher) #prof-name {
+    font-size: 0.98rem !important;
+    font-weight: 800;
+    color: #181D27;
+  }
+  @media (max-width: 640px) {
+    body.mp-mode-lesson.mp-is-teacher .mp-lesson-head-bar {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    body.mp-mode-lesson.mp-is-teacher .mp-teacher-student-switch {
+      width: 100%;
+    }
+    body.mp-mode-lesson.mp-is-teacher .mp-switch-select {
+      flex: 1;
+      max-width: 100%;
+      min-width: 0;
+    }
+    body.mp-mode-lesson.mp-is-teacher .mypage-tabs {
+      padding: 0 12px !important;
+    }
+    body.mp-mode-lesson:not(.mp-is-teacher) .mp-slim-top-row {
+      padding: 8px 12px 0;
+      gap: 2px;
+    }
+    body.mp-mode-lesson:not(.mp-is-teacher) .mp-lesson-head-bar {
+      padding: 2px 0 4px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1584,6 +1771,9 @@
       <button type="button" id="btn-toggle-teacher-preview" data-teacher-display="inline-flex" class="nav-btn teacher-only-lesson-hub teacher-strict-only" onclick="window.LessonHub ? window.LessonHub.toggleTeacherPreview() : null" style="display:none;">
         板書・復習を作成
       </button>
+      <button type="button" id="btn-header-lesson-settings" class="nav-btn mp-header-gear-btn" onclick="openStudentSettingsModal()" title="設定" aria-label="設定" style="display:none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
       <button type="button" class="nav-btn unified-student-badge" onclick="window.AppAuth ? window.AppAuth.openUserMenu() : null" title="アカウント切替">
         <span>ログイン</span>
       </button>
@@ -1599,24 +1789,37 @@
   <!-- Slim Top Strip + Integrated Tabs -->
   <div class="profile-banner">
     <div class="mp-slim-top-row">
-      <div class="profile-user-info">
-        <div class="profile-avatar" id="prof-avatar" style="width:40px; height:40px; font-size:1rem;">ユ</div>
-        <div class="profile-details">
-          <div class="prof-name-row" id="prof-name-row">
-            <h2 id="prof-name" style="font-size:1.08rem;">ゲスト学習者</h2>
-            <button type="button" id="btn-open-student-settings" class="mp-gear-btn" onclick="openStudentSettingsModal()" title="設定" aria-label="設定">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            </button>
-            <button type="button" id="btn-edit-prof-name" class="prof-edit-btn" onclick="openProfNameEdit()" title="名前を変更" aria-label="名前を変更" style="display:none;">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            </button>
+      <div class="mp-lesson-head-bar">
+        <div class="profile-user-info">
+          <div class="profile-avatar" id="prof-avatar" style="width:40px; height:40px; font-size:1rem;">ユ</div>
+          <div class="profile-details">
+            <div class="prof-name-row" id="prof-name-row">
+              <h2 id="prof-name" style="font-size:1.08rem;">ゲスト学習者</h2>
+              <div id="mp-teacher-lesson-meta" class="mp-teacher-lesson-meta">
+                <span id="mp-teacher-lang-chip" class="mp-lesson-lang-chip">英語</span>
+                <span id="mp-teacher-id-text" class="mp-lesson-id-text">ID: 0000</span>
+                <button type="button" id="mp-teacher-pub-pill" class="mp-lesson-pub-pill is-open" onclick="window.LessonHub && window.LessonHub.toggleCurrentStudentVisibility()" title="クリックで公開/非表示を切替">
+                  <span>生徒に公開中</span>
+                </button>
+              </div>
+              <button type="button" id="btn-open-student-settings" class="mp-gear-btn" onclick="openStudentSettingsModal()" title="設定" aria-label="設定">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </button>
+              <button type="button" id="btn-edit-prof-name" class="prof-edit-btn" onclick="openProfNameEdit()" title="名前を変更" aria-label="名前を変更" style="display:none;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+            </div>
+            <div class="prof-name-edit-wrap" id="prof-name-edit-wrap">
+              <input type="text" id="prof-name-input" class="prof-name-input" maxlength="40" placeholder="名前を入力" onkeydown="if(event.key==='Enter'){event.preventDefault();saveProfNameEdit();}else if(event.key==='Escape'){cancelProfNameEdit();}">
+              <button type="button" id="prof-edit-save-btn" class="prof-edit-save" onclick="saveProfNameEdit()">保存</button>
+              <button type="button" id="prof-edit-cancel-btn" class="prof-edit-cancel" onclick="cancelProfNameEdit()">キャンセル</button>
+            </div>
+            <p id="prof-status" style="display:none;">学習進捗と保存データを管理</p>
           </div>
-          <div class="prof-name-edit-wrap" id="prof-name-edit-wrap">
-            <input type="text" id="prof-name-input" class="prof-name-input" maxlength="40" placeholder="名前を入力" onkeydown="if(event.key==='Enter'){event.preventDefault();saveProfNameEdit();}else if(event.key==='Escape'){cancelProfNameEdit();}">
-            <button type="button" id="prof-edit-save-btn" class="prof-edit-save" onclick="saveProfNameEdit()">保存</button>
-            <button type="button" id="prof-edit-cancel-btn" class="prof-edit-cancel" onclick="cancelProfNameEdit()">キャンセル</button>
-          </div>
-          <p id="prof-status" style="display:none;">学習進捗と保存データを管理</p>
+        </div>
+        <div id="mp-teacher-student-switch" class="mp-teacher-student-switch">
+          <label for="mp-lesson-student-select" class="mp-switch-lbl">切替</label>
+          <select id="mp-lesson-student-select" class="mp-switch-select" onchange="window.LessonHub && window.LessonHub.changeTeacherTargetStudent(this.value)"></select>
         </div>
       </div>
 
@@ -1993,12 +2196,75 @@
     renderLessonTopNotices();
   }
 
+  const MP_EYE_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const MP_EYE_OFF_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+  function syncLessonHeaderBadgeAndMeta() {
+    const isLesson = mpCurrentPageMode === 'lesson';
+    const isTeacherNow = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
+    const user = window.AppAuth ? window.AppAuth.getCurrentUser() : null;
+    const en = isMpEn();
+    document.body.classList.toggle('mp-is-teacher', isTeacherNow);
+
+    const headerGear = document.getElementById('btn-header-lesson-settings');
+    if (headerGear) {
+      headerGear.style.display = (isLesson && !isTeacherNow) ? 'inline-flex' : 'none';
+      headerGear.title = en ? 'Settings' : '設定';
+      headerGear.setAttribute('aria-label', en ? 'Settings' : '設定');
+    }
+
+    // 授業モードのヘッダー右上アカウント表示を重複排除してスリム化
+    const badgeEl = document.querySelector('header .unified-student-badge');
+    if (badgeEl && isLesson && user) {
+      if (isTeacherNow) {
+        badgeEl.innerHTML = '<span style="font-weight:700; color:#475467;">ハク先生</span>';
+      } else {
+        const safeU = String(user.name || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        badgeEl.innerHTML = `<span style="font-weight:700;">${safeU}</span>`;
+      }
+    }
+
+    // 先生ビュー×授業モード：統合カード内の言語チップ・ID・公開状態・生徒切替を同期
+    if (isLesson && isTeacherNow) {
+      const meta = (window.LessonHub && typeof window.LessonHub.getTeacherHeaderMeta === 'function')
+        ? window.LessonHub.getTeacherHeaderMeta()
+        : null;
+      if (meta) {
+        const nameEl = document.getElementById('prof-name');
+        if (nameEl) nameEl.textContent = meta.name + ' さん';
+        const langEl = document.getElementById('mp-teacher-lang-chip');
+        if (langEl) langEl.textContent = meta.langName;
+        const idEl = document.getElementById('mp-teacher-id-text');
+        if (idEl) idEl.textContent = 'ID: ' + meta.studentId;
+        const pubEl = document.getElementById('mp-teacher-pub-pill');
+        if (pubEl) {
+          pubEl.classList.toggle('is-open', !!meta.isPublished);
+          pubEl.classList.toggle('is-closed', !meta.isPublished);
+          pubEl.innerHTML = meta.isPublished
+            ? `${MP_EYE_ICON}<span>生徒に公開中</span>`
+            : `${MP_EYE_OFF_ICON}<span>生徒から非表示</span>`;
+          pubEl.title = meta.isPublished
+            ? 'クリックして生徒本人から非表示にする'
+            : 'クリックしてこの生徒本人に公開する';
+        }
+        const selEl = document.getElementById('mp-lesson-student-select');
+        if (selEl && Array.isArray(meta.students)) {
+          selEl.innerHTML = meta.students.map(st => {
+            const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            return `<option value="${esc(st.id)}" ${st.id === meta.studentId ? 'selected' : ''}>${esc(st.name)}（${esc(st.langName)} · ${esc(st.id)}）</option>`;
+          }).join('');
+        }
+      }
+    }
+  }
+
   function updateProfileUI() {
     applyMypageStaticUiLang();
     const en = isMpEn();
     const user = window.AppAuth ? window.AppAuth.getCurrentUser() : null;
     const isTeacherNow = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
     const isStudentAfter = !!(window.AppAuth && typeof window.AppAuth.isStudentAfterDraftPreview === 'function' && window.AppAuth.isStudentAfterDraftPreview());
+    document.body.classList.toggle('mp-is-teacher', isTeacherNow);
     const titleEl = document.getElementById('mypage-header-title');
     if (titleEl && !isTeacherNow) {
       titleEl.textContent = mpCurrentPageMode === 'lesson'
@@ -2027,7 +2293,11 @@
     if (nameRow) nameRow.style.display = 'flex';
     if (editWrap) editWrap.style.display = 'none';
     if (user) {
-      document.getElementById('prof-name').textContent = en ? user.name : (user.name + ' さん');
+      if (mpCurrentPageMode === 'lesson' && !isTeacherNow) {
+        document.getElementById('prof-name').textContent = en ? `${user.name}'s Lessons` : `${user.name} さんの授業`;
+      } else {
+        document.getElementById('prof-name').textContent = en ? user.name : (user.name + ' さん');
+      }
       document.getElementById('prof-status').textContent = isTeacherNow ? ('ID: ' + user.id) : (en ? 'Manage your learning progress & saved items' : '学習進捗と保存データを管理');
       document.getElementById('prof-avatar').textContent = (user.name || (en ? 'G' : 'ユ')).charAt(0).toUpperCase();
       if (editBtn) editBtn.style.display = 'inline-flex';
@@ -2037,6 +2307,7 @@
       document.getElementById('prof-avatar').textContent = en ? 'G' : 'ユ';
       if (editBtn) editBtn.style.display = 'none';
     }
+    syncLessonHeaderBadgeAndMeta();
 
     // Stats
     const completedCount = window.UserProgress ? window.UserProgress.getCompletedLessonsCount() : 0;
@@ -2782,6 +3053,9 @@
       renderSavedQuizQuestions();
       renderLessonTopNotices();
     });
+    window.addEventListener('haku-auth-synced', () => {
+      syncLessonHeaderBadgeAndMeta();
+    });
     const allowOnInit = canAccessLessonModeNow();
     const effectiveLessonMode = initLessonMode && allowOnInit;
     applyMypageMode(effectiveLessonMode ? 'lesson' : 'self');
@@ -2792,7 +3066,7 @@
     syncMypageUI();
   });
 </script>
-<script src="js/lesson_hub.js?v=5577321694"></script>
+<script src="js/lesson_hub.js?v=7965919745"></script>
 
 </body>
 </html>

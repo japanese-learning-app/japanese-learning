@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 211,
-  "min_regression_checks": 224,
+  "min_protected_fixes": 212,
+  "min_regression_checks": 225,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1270,6 +1270,12 @@
       "category": "授業復習「カードで復習 →」の授業日単語絞り込み連動（#9）＆ 登録済み復習ノートの「編集」ボタン・ロスレス再読込・上書き更新（#3）",
       "requirement": "①js/lesson_hub.js(+public/)のタイトルバー「カードで復習 →」(.lhr-hero-cta)リンクへ source=lesson_review&lesson_date=YYYY-MM-DD&review_id=... パラメータを付与し、js/app.js(+public/)の launchLessonReviewStudyDeck() で該当授業ノートの単語だけ（既存マイリストカード優先解決＋未登録語フォールバック＋日付ベースフォールバック）に絞り込んだフラッシュカードデッキを即起動し、クリアスカイ色スコープバー(#fc-lesson-review-banner：日付・タイトル・件数・『← 復習ノートへ戻る』『すべて表示』)とマイリストカレンダー日付連動を維持すること。②app.html(+public/+📱_日本語学習アプリ.html)の登録済み復習ノート一覧に『編集』ボタンを追加し（mypage.html先生表示側にも『この復習ノートを編集』ボタンを併設）、クリックすると js/lesson_hub.js の exportReviewAsJson() で全項目(title/teacherComment/vocab/examples/noteJa/noteNative/watchout/compare/related/corrections)をロスレスにフォームへ読み込み、編集中バナー(#dp-tm-editing-banner)と『〇〇さんのノートを上書き更新』ボタンを表示して既存ID・板書画像(boards)を保持したまま重複ゼロで上書き同期し、別生徒切替時は編集モードを自動解除すること",
       "automated_check": "verify_all_regressions.py:G195 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html, index.html?lesson_date&review_id, and app.html Verifying 2-Card Narrowing, Scope Clear Restore, Lossless Edit Reload, In-Place Overwrite Preserving Boards, and Student-Switch Auto-Cancel)"
+    },
+    {
+      "id": "FIX-212",
+      "category": "生徒一覧・モーダルの言語表記完全統一（英語/広東語/台湾華語/韓国語/中国語（簡体）/フランス語/日本語）＆ 授業画面（先生・生徒）上部ヘッダー案Aスリム統合型（[A]アバターロゴ撤去・旧3段重複＆水色バー廃止）",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)のTM_LANG_METAにおいて、国名・地域名・英語圏が混在していた生徒一覧チップ・一覧切替テーブル・右ペイン・新規追加/編集モーダルをすべて言語名（英語/広東語/台湾華語/韓国語/中国語（簡体）/フランス語/日本語）＆見出し「言語」へ統一し、国・地域名（香港/台湾/韓国/中国等）での検索ヒット互換は維持すること。②mypage.htmlおよびjs/lesson_hub.js(+public/)の授業モード(body.mp-mode-lesson)において、四角い頭文字アバターロゴ(#prof-avatar)を先生・生徒ともに完全非表示にし、旧3段目の絵文字入り水色バー(.lh-student-context-bar)を廃止すること。③先生ビュー(body.mp-mode-lesson.mp-is-teacher)は2行純白統合カード（上段：生徒名・統一言語チップ・ID・クリック切替可能な公開状態ピル・右端生徒切替セレクト／下段：4タブ）へ一本化し、ヘッダー右上アカウント表示を「ハク先生」のみにして重複をゼロにすること。④生徒ビュー(body.mp-mode-lesson:not(.mp-is-teacher))はロゴなしのクリーン1行スリムバー（〇〇さんの授業＋4タブ）とし、設定歯車ボタン(#btn-header-lesson-settings)をヘッダー右上に控えめ配置し、PC1280px・スマホ390px全幅で横はみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G196 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html Teacher Roster & Modals and mypage.html?mode=lesson Teacher & Student Views Verifying Unified Language Chips, Country Search Compat, Hidden #prof-avatar Logo, Zero Legacy Context Bar, Live Publish & Student Switch, Tab Height Stability, and Zero Overflow)"
     }
   ]
 }

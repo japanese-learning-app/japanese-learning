@@ -328,6 +328,19 @@
     return map[langCode] || '母国語訳';
   }
 
+  function getShortLangName(langCode) {
+    const map = {
+      en: '英語',
+      zh_HK: '広東語',
+      zh_TW: '台湾華語',
+      ko: '韓国語',
+      zh_CN: '中国語（簡体）',
+      fr: 'フランス語',
+      ja: '日本語'
+    };
+    return map[langCode] || '英語';
+  }
+
   let _isSwitchingHubStudent = false;
 
   function getTargetStudentId() {
@@ -2129,33 +2142,8 @@
   }
 
   function buildStudentContextBarHtml(studentId) {
-    const profile = getStudentProfile(studentId);
-    const students = getAllSelectableStudents();
-    const stuVisible = isStudentHubVisible(studentId);
-    const teacherLoggedIn = isRealTeacher();
-    if (!teacherLoggedIn) return '';
-    return `
-      <div class="lh-student-context-bar">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span style="font-size:0.86rem; font-weight:800; color:#143D5E;">
-            👤 表示中の生徒データ：<strong>${escapeHtml(profile.name)}</strong> さん（ID: ${escapeHtml(profile.id)} · ${escapeHtml(getLangLabel(profile.lang))}）
-          </span>
-          ${teacherLoggedIn ? `
-            <span style="font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:999px; background:${stuVisible ? '#ECFDF5' : '#FEF2F2'}; color:${stuVisible ? '#047857' : '#B91C1C'}; border:1px solid ${stuVisible ? '#A7F3D0' : '#FECACA'};">
-              ${stuVisible ? '🔓 この生徒に公開中' : '🔒 現在：生徒本人からは非表示（先生のみ表示中）'}
-            </span>
-          ` : ''}
-        </div>
-        ${teacherLoggedIn ? `
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <label style="font-size:0.78rem; font-weight:700; color:#475569;">生徒切替：</label>
-            <select onchange="window.LessonHub.changeTeacherTargetStudent(this.value)" style="padding:5px 10px; border-radius:8px; border:1.5px solid #7DD3FC; background:#FFFFFF; font-weight:800; font-size:0.8rem; color:#143D5E; cursor:pointer;">
-              ${students.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === studentId ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.id)})</option>`).join('')}
-            </select>
-          </div>
-        ` : ''}
-      </div>
-    `;
+    // 案A(FIX-212): 先生用の生徒情報・公開状態・生徒切替は mypage.html の上部統合カードへ一本化（重複3段バー＆絵文字水色バー廃止）
+    return '';
   }
 
   function ensureCalendarInitialized(studentId, allReviews) {
@@ -3133,10 +3121,12 @@
     const btn = document.getElementById('btn-toggle-teacher-preview');
     if (!btn) return;
     const active = isTeacherModeActive();
-    btn.textContent = active ? '閲覧画面に戻す' : '板書・復習を作成';
-    btn.style.background = active ? '#283655' : '#FFFFFF';
-    btn.style.color = active ? '#FFFFFF' : '#283655';
-    btn.style.borderColor = active ? '#283655' : '#D9DFEA';
+    btn.innerHTML = active
+      ? '<span>閲覧画面に戻す</span>'
+      : `${LH_LINE_ICONS.edit}<span>板書・復習を作成</span>`;
+    btn.style.background = active ? '#FFFFFF' : '#283655';
+    btn.style.color = active ? '#283655' : '#FFFFFF';
+    btn.style.borderColor = '#283655';
   }
 
   function renderAllHubViews() {
@@ -3261,6 +3251,30 @@
       showHubToast(checked
         ? `🔓 ${p.name} さん本人の画面に『授業復習・宿題』を公開しました`
         : `🔒 ${p.name} さん本人の画面から『授業復習・宿題』を非表示にしました`);
+    },
+
+    getTeacherHeaderMeta() {
+      const stId = getTargetStudentId();
+      const profile = getStudentProfile(stId);
+      const students = getAllSelectableStudents().map(s => ({
+        id: s.id,
+        name: s.name,
+        lang: s.lang || 'en',
+        langName: getShortLangName(s.lang || 'en')
+      }));
+      return {
+        studentId: profile.id,
+        name: profile.name,
+        lang: profile.lang || 'en',
+        langName: getShortLangName(profile.lang || 'en'),
+        isPublished: isStudentHubVisible(profile.id),
+        students
+      };
+    },
+
+    toggleCurrentStudentVisibility() {
+      const stId = getTargetStudentId();
+      this.toggleStudentHubVisibility(!isStudentHubVisible(stId));
     },
 
     toggleStudentAutoMylist(checked) {

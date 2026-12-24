@@ -10710,7 +10710,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=3568673617"></script>
 <script src="user_progress.js?v=5843197373"></script>
-<script src="js/lesson_hub.js?v=5577321694"></script>
+<script src="js/lesson_hub.js?v=7965919745"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -25016,13 +25016,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   };
 
   const TM_LANG_META = {
-    en:    { code: 'EN', country: '英語圏', label: 'EN 英語', search: '英語 en english アメリカ イギリス カナダ オーストラリア' },
-    zh_HK: { code: 'HK', country: '香港',   label: 'HK 広東語', search: '香港 広東語 hk cantonese' },
-    zh_TW: { code: 'TW', country: '台湾',   label: 'TW 台湾華語', search: '台湾 繁体 台湾華語 tw taiwan' },
-    ko:    { code: 'KR', country: '韓国',   label: 'KR 韓国語', search: '韓国 韓国語 kr ko korea' },
-    zh_CN: { code: 'CN', country: '中国',   label: 'CN 簡体字', search: '中国 簡体 cn china' },
-    fr:    { code: 'FR', country: 'フランス', label: 'FR 仏語', search: 'フランス 仏語 fr france' },
-    ja:    { code: 'JA', country: '日本',   label: 'JA 日本語', search: '日本 日本語 ja japan' }
+    en:    { code: 'EN', langName: '英語',           label: '英語',           search: '英語 英語圏 en english アメリカ イギリス カナダ オーストラリア' },
+    zh_HK: { code: 'HK', langName: '広東語',         label: '広東語',         search: '香港 広東語 粵語 hk cantonese' },
+    zh_TW: { code: 'TW', langName: '台湾華語',       label: '台湾華語',       search: '台湾 繁体 台湾華語 tw taiwan' },
+    ko:    { code: 'KR', langName: '韓国語',         label: '韓国語',         search: '韓国 韓国語 kr ko korea' },
+    zh_CN: { code: 'CN', langName: '中国語（簡体）', label: '中国語（簡体）', search: '中国 中国語 簡体 簡体字 cn china' },
+    fr:    { code: 'FR', langName: 'フランス語',     label: 'フランス語',     search: 'フランス フランス語 仏語 fr france' },
+    ja:    { code: 'JA', langName: '日本語',         label: '日本語',         search: '日本 日本語 ja japan' }
   };
 
   let dpStudentFilterMode = 'active'; // active | hw | hidden | all
@@ -25187,7 +25187,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (!q) return true;
       const lm = TM_LANG_META[r.s.lang] || TM_LANG_META.en;
       const hiddenKey = isHidden ? '非表示 hidden 休会' : '表示中 active';
-      const hay = `${r.s.name} ${r.s.id} ${lm.country} ${lm.label} ${lm.search} ${hiddenKey} ${r.memo} ${r.s.profileNote || ''}`.toLowerCase();
+      const hay = `${r.s.name} ${r.s.id} ${lm.langName} ${lm.label} ${lm.search} ${hiddenKey} ${r.memo} ${r.s.profileNote || ''}`.toLowerCase();
       return hay.includes(q);
     }).sort((a, b) => {
       if (dpStudentSortMode === 'recent') {
@@ -25245,9 +25245,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             <input name="name" required class="tm-input" placeholder="例：Alex / ミンジュ" />
           </div>
           <div>
-            <label class="tm-label">国・言語 *</label>
+            <label class="tm-label">言語 *</label>
             <select name="lang" class="tm-select" style="width:100%;">
-              ${Object.entries(TM_LANG_META).map(([k, m]) => `<option value="${k}">${m.label}（${m.country}）</option>`).join('')}
+              ${Object.entries(TM_LANG_META).map(([k, m]) => `<option value="${k}">${m.langName}</option>`).join('')}
             </select>
           </div>
         </div>
@@ -25348,9 +25348,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             <input name="name" value="${dpEscapeHtml(s.name)}" required class="tm-input" />
           </div>
           <div>
-            <label class="tm-label">国・言語</label>
+            <label class="tm-label">言語</label>
             <select name="lang" class="tm-select" style="width:100%;">
-              ${Object.entries(TM_LANG_META).map(([k, m]) => `<option value="${k}" ${(s.lang || 'en') === k ? 'selected' : ''}>${m.label}（${m.country}）</option>`).join('')}
+              ${Object.entries(TM_LANG_META).map(([k, m]) => `<option value="${k}" ${(s.lang || 'en') === k ? 'selected' : ''}>${m.langName}</option>`).join('')}
             </select>
           </div>
         </div>
@@ -25773,7 +25773,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="tm-roster-name">${dpEscapeHtml(s.name)}</span>
-              <span class="tm-lang-chip">${lm.country}</span>
+              <span class="tm-lang-chip">${lm.langName}</span>
               ${s.hidden ? `<span class="tm-hidden-chip">${TM_ICONS.eyeOff}非表示</span>` : ''}
             </div>
             ${lastUsedLabel ? `<div class="tm-roster-recent">${TM_ICONS.clock}<span>${dpEscapeHtml(lastUsedLabel)}</span></div>` : ''}
@@ -25805,7 +25805,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <td>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <strong style="color:#181D27;">${dpEscapeHtml(s.name)}</strong>
-              <span class="tm-lang-chip">${lm.country}</span>
+              <span class="tm-lang-chip">${lm.langName}</span>
               <button type="button" class="tm-icon-btn" onclick="dpOpenEditStudentModal('${dpEscapeHtml(sid)}', event)" title="生徒情報の編集・非表示・削除">${TM_ICONS.pencil}</button>
             </div>
           </td>
