@@ -1127,7 +1127,11 @@ window.addEventListener('load', function() {
         out.details.connorIsolated = (connorTxt.indexOf('髪がボサボサ') === -1 && connorTxt.indexOf('Connor') >= 0);
         window.LessonHub.changeTeacherTargetStudent('0012');
         var midoriTxt = document.getElementById('sec-review').textContent;
-        out.details.midoriOwnWords = (midoriTxt.indexOf('髪がボサボサ') === -1 && midoriTxt.indexOf('ピアノをひく') >= 0);
+        localStorage.setItem('haku_current_student_id', '0012');
+        if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+        if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+        var midoriMl = window.UserProgress ? window.UserProgress.getUnifiedMylist() : [];
+        out.details.midoriOwnWords = (midoriTxt.indexOf('髪がボサボサ') === -1 && midoriTxt.indexOf('授業で習った単語アーカイブ') === -1 && midoriTxt.indexOf('みどり') >= 0 && midoriMl.some(function(v) { return v && v.word === 'ピアノをひく'; }));
       }
     } catch (ex) {
       out.errors.push('Mypage E2E exception: ' + String(ex));
@@ -17968,6 +17972,190 @@ window.addEventListener('load', async () => {
         only_if_static_ok=True,
         fail_fn=lambda g198_issues=g198_issues: fail("G198: テキスト一覧(textbooks.html) 宿題ピン絵文字(📌)削除＆英語対応(Homework/✓ Assigned)＋実Chrome E2E (FIX-214)", "; ".join(g198_issues[:5])),
         ok_fn=lambda: ok("G198: テキスト一覧(textbooks.html) 宿題ボタン・タグ・バナーのピン絵文字(📌)完全削除＆英語対応(Homework/✓ Assigned/CURRENT HOMEWORK)＋日本語切替連動＋PC1280/スマホ390実Chrome E2E OK (FIX-214)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G199] 復習ノート過去単語アーカイブ廃止(初期0件)・最新順デフォルト表示・復習ノートからの個別/一括マイリスト保存 (FIX-215)
+    # -----------------------------------------------------------------
+    g199_issues = []
+    _lh199 = read_text('js/lesson_hub.js')
+    _plh199 = read_text('public/js/lesson_hub.js')
+    _up199 = read_text('user_progress.js')
+    _pup199 = read_text('public/user_progress.js')
+    if _lh199 != _plh199:
+        g199_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致です")
+    if _up199 != _pup199:
+        g199_issues.append("user_progress.js と public/user_progress.js が不一致です")
+    for _forb199 in ('buildStudentLegacyClassArchive', '授業で習った単語アーカイブ'):
+        if _forb199 in _lh199:
+            g199_issues.append(f"js/lesson_hub.js に廃止済みの過去アーカイブ表記 '{_forb199}' が残存しています")
+    for _req199 in ('function sortReviewsLatestFirst(', 'calendarInitializedHasReviews', 'lhr-save-btn', 'lhr-save-pill', 'lhr-save-all-btn'):
+        if _req199 not in _lh199:
+            g199_issues.append(f"js/lesson_hub.js に必須実装 '{_req199}' が欠落しています")
+    if 'const isoRe = /^\\d{4}-\\d{2}-\\d{2}$/;' not in _up199 or 'return order.map(id => map.get(id)).sort(' not in _up199:
+        g199_issues.append("user_progress.js の mergeStudentReviewArrays に最新順ソートが欠落しています")
+
+    def _e2e_run_G199():
+        import html as _html199, http.server as _hs199, threading as _th199
+
+        _g199_inj = r"""<script>
+        window.__g199_err = []; window.addEventListener('error', e => window.__g199_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g199_err };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+              localStorage.setItem('haku_teacher_student_view_mode', 'false');
+              localStorage.setItem('haku_ui_lang', 'ja');
+
+              // 1) Verify every student starts with 0 review notes & NO legacy archive, while Arun's MyList stays intact
+              const zeroIds = ['0023', '0012', '0020', '0022'];
+              out.allStartZero = true;
+              out.noArchiveAnywhere = true;
+              for (const sid of zeroIds) {
+                localStorage.setItem('haku_current_student_id', sid);
+                if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+                if (window.LessonHub && window.LessonHub.changeTeacherTargetStudent) window.LessonHub.changeTeacherTargetStudent(sid);
+                if (window.switchMypageTab) window.switchMypageTab('review');
+                const txt = (document.getElementById('sec-review')?.textContent || '');
+                const cnt = (window.LessonHub?.getStoredReviewsForStudent(sid) || []).length;
+                if (cnt !== 0) out.allStartZero = false;
+                if (txt.includes('単語アーカイブ') || txt.includes('これまでの復習') || txt.includes('髪がボサボサ') || document.querySelector('#sec-review .lhr-title-hero')) {
+                  out.noArchiveAnywhere = false;
+                }
+              }
+
+              // Switch to Arun (0023) and check his MyList still holds his existing vocabulary
+              localStorage.setItem('haku_current_student_id', '0023');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              out.arunMylistIntact = (window.UserProgress ? window.UserProgress.getUnifiedMylist().length : 0) >= 500;
+
+              // 2) Import 3 reviews out of chronological order (mid -> latest -> oldest last!)
+              window.LessonHub.publishReviewFromTeacherPanel('0023', {
+                date: '2026-10-15',
+                title: '10月の復習ノート',
+                rawData: JSON.stringify({ title: '10月の復習ノート', vocab: [{ word: '十月の語', reading: 'じゅうがつのご', native: 'Oct word', en: 'Oct word' }] }),
+                autoSaveCards: false
+              });
+              window.LessonHub.publishReviewFromTeacherPanel('0023', {
+                date: '2026-12-22',
+                title: '最新の12月ノート',
+                rawData: JSON.stringify({
+                  title: '最新の12月ノート',
+                  vocab: [
+                    { word: 'テスト新語A', reading: 'てすとしんごえー', native: 'Test word A', en: 'Test word A', examples: [{ jp: 'テスト新語Aを使う。', native: 'Use A.', en: 'Use A.' }] },
+                    { word: 'テスト新語B', reading: 'てすとしんごびー', native: 'Test word B', en: 'Test word B' }
+                  ]
+                }),
+                autoSaveCards: false
+              });
+              window.LessonHub.publishReviewFromTeacherPanel('0023', {
+                date: '2026-09-01',
+                title: '9月の過去インポート',
+                rawData: JSON.stringify({ title: '9月の過去インポート', vocab: [{ word: '先生保存語C', reading: 'せんせいほぞんごしー', native: 'Teacher saved C', en: 'Teacher saved C' }] }),
+                autoSaveCards: true
+              });
+
+              // Verify stored order is strictly latest-first and mergeStudentReviewArrays also sorts latest-first
+              const storedDates = (window.LessonHub.getStoredReviewsForStudent('0023') || []).map(r => r.date);
+              out.sortedLatestFirst = JSON.stringify(storedDates) === JSON.stringify(['2026-12-22', '2026-10-15', '2026-09-01']);
+              const mergedDates = window.UserProgress.mergeStudentReviewArrays('0023',
+                [{ id: 'r_old', date: '2026-01-10', updatedAt: 100 }],
+                [{ id: 'r_new', date: '2026-12-24', updatedAt: 200 }, { id: 'r_mid', date: '2026-06-05', updatedAt: 150 }],
+                []
+              ).map(r => r.date);
+              out.cloudMergeSorted = JSON.stringify(mergedDates) === JSON.stringify(['2026-12-24', '2026-06-05', '2026-01-10']);
+
+              // Re-open review tab as fresh load -> must default to latest (2026-12-22)!
+              window.LessonHub.onAuthChanged();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+              out.defaultDate = (document.querySelector('#sec-review .lhr-date-badge')?.textContent || '').trim();
+              out.defaultTitle = (document.querySelector('#sec-review .lhr-hero-title')?.textContent || '').trim();
+
+              // 3) Verify teacher autoSaveCards saved 先生保存語C, and student save buttons save & deduplicate テスト新語A/B
+              const mlBefore = window.UserProgress.getUnifiedMylist().map(v => v.word);
+              out.teacherAutoSavedC = mlBefore.includes('先生保存語C');
+              out.unsavedBeforeClick = !mlBefore.includes('テスト新語A') && !mlBefore.includes('テスト新語B');
+
+              const saveBtnsBefore = Array.from(document.querySelectorAll('#sec-review .lhr-save-btn'));
+              out.twoUnsavedBtns = saveBtnsBefore.length === 2 && saveBtnsBefore.every(b => !b.classList.contains('is-saved'));
+              const saveAllBefore = document.querySelector('#sec-review .lhr-save-all-btn');
+              out.saveAllShowsCount2 = !!(saveAllBefore && saveAllBefore.textContent.includes('(2)') && !saveAllBefore.classList.contains('is-saved'));
+
+              // Click first word save button twice -> saved once (zero duplicate)
+              saveBtnsBefore[0]?.click();
+              document.querySelectorAll('#sec-review .lhr-save-btn')[0]?.click();
+              const mlAfterOne = window.UserProgress.getUnifiedMylist().filter(v => v && v.word === 'テスト新語A');
+              out.singleSaveDedup1 = mlAfterOne.length === 1;
+              out.firstBtnNowSaved = !!document.querySelectorAll('#sec-review .lhr-save-btn')[0]?.classList.contains('is-saved');
+
+              // Click Save All button -> saves remaining word B and flips to All saved
+              document.querySelector('#sec-review .lhr-save-all-btn')?.click();
+              const mlAfterAll = window.UserProgress.getUnifiedMylist();
+              out.allSavedNow = mlAfterAll.some(v => v && v.word === 'テスト新語B') && !!document.querySelector('#sec-review .lhr-save-all-btn.is-saved');
+
+              // Check Vocab Details tab save pill renders saved state cleanly
+              window.LessonHub.switchReviewSubTab('vocab');
+              out.detailPillsSaved = document.querySelectorAll('#sec-review .lhr-word-card-head .lhr-save-pill.is-saved').length === 2;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g199_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script></body>"""
+
+        class _G199Handler(_hs199.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/mypage_g199.html':
+                    data = read_text('mypage.html').replace('</body>', _g199_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv199 = _hs199.ThreadingHTTPServer(('127.0.0.1', 0), _G199Handler)
+        _port199 = _srv199.server_address[1]
+        _th199.Thread(target=_srv199.serve_forever, daemon=True).start()
+        _hrr199 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws199 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd199:
+                    _r199 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws199}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd199}', _hrr199, '--virtual-time-budget=8000', '--dump-dom',
+                         f'http://127.0.0.1:{_port199}/mypage_g199.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m199 = re.search(r'<div id="__g199_res__">([\s\S]*?)</div>', _r199.stdout)
+                _res199 = json.loads(_html199.unescape(_m199.group(1))) if _m199 else None
+                if (not _res199 or not _res199.get('ok') or _res199.get('errs')
+                    or not _res199.get('allStartZero') or not _res199.get('noArchiveAnywhere')
+                    or not _res199.get('arunMylistIntact') or not _res199.get('sortedLatestFirst')
+                    or not _res199.get('cloudMergeSorted')
+                    or _res199.get('defaultDate') != '2026-12-22' or _res199.get('defaultTitle') != '最新の12月ノート'
+                    or not _res199.get('teacherAutoSavedC') or not _res199.get('unsavedBeforeClick')
+                    or not _res199.get('twoUnsavedBtns') or not _res199.get('saveAllShowsCount2')
+                    or not _res199.get('singleSaveDedup1') or not _res199.get('firstBtnNowSaved')
+                    or not _res199.get('allSavedNow') or not _res199.get('detailPillsSaved')
+                    or _res199.get('overflow', 99) > 2):
+                    g199_issues.append(f"実Chrome E2E 復習ノート初期0件・最新デフォルト・マイリスト保存(G199 {_ws199}): {_res199}")
+        finally:
+            _srv199.shutdown()
+
+    _register_g_e2e(
+        'G199', tags=('mypage',), hints=(),
+        issues=g199_issues, run_fn=_e2e_run_G199,
+        only_if_static_ok=True,
+        fail_fn=lambda g199_issues=g199_issues: fail("G199: 復習ノート過去アーカイブ廃止(全生徒初期0件)・最新順デフォルト表示・個別/一括マイリスト保存＋実Chrome E2E (FIX-215)", "; ".join(g199_issues[:5])),
+        ok_fn=lambda: ok("G199: 復習ノート過去単語アーカイブ廃止(全生徒初期0件・マイリスト無傷)＆過去ノート後追いインポートでも常に最新順・初回デフォルト最新表示＆先生自動保存＋生徒側個別/一括マイリスト保存(重複ゼロ)＋PC1280/スマホ390実Chrome E2E OK (FIX-215)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

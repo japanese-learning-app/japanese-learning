@@ -357,68 +357,34 @@
     return TEST_DEMO_STUDENT_ID; // 0022 (先生のテスト用アカウント)
   }
 
-  // Build per-student archive from their own existing CLASS_VOCAB_DATA / custom cards (never leaks other students!)
-  function buildStudentLegacyClassArchive(studentId) {
-    if (!studentId) return null;
-    const profile = getStudentProfile(studentId);
-    const lang = profile.lang || 'en';
-    const arunSet = (studentId === '0023' && Array.isArray(window.CLASS_ARUN_IDS)) ? new Set(window.CLASS_ARUN_IDS) : null;
-    const s28Set = (studentId === '0028' && Array.isArray(window.CLASS_0028_IDS)) ? new Set(window.CLASS_0028_IDS) : null;
-
-    const seenWords = new Set();
-    const collected = [];
-
-    const pushCard = (c) => {
-      if (!c || !c.word) return;
-      const cleanW = String(c.word).replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '').replace(/<[^>]+>/g, '').trim();
-      if (!cleanW || seenWords.has(cleanW)) return;
-      seenWords.add(cleanW);
-      const mObj = (c.meaning && typeof c.meaning === 'object') ? c.meaning : {};
-      const exObj = (c.example && typeof c.example === 'object') ? c.example : {};
-      const nativeMeaning = mObj[lang] || mObj.en || mObj.ja || (typeof c.meaning === 'string' ? c.meaning : '');
-      const enMeaning = mObj.en || nativeMeaning || '';
-      const exTrans = exObj[lang] || exObj.en || '';
-      collected.push({
-        word: cleanW,
-        reading: c.reading || cleanW,
-        native: nativeMeaning,
-        en: enMeaning,
-        exampleJa: exObj.ja || '',
-        exampleTrans: exTrans,
-        nuance: c.related || ''
-      });
-    };
-
-    try {
-      const localCustom = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentId}`) || '[]');
-      if (Array.isArray(localCustom)) {
-        localCustom.forEach(c => {
-          if (!c.studentId || c.studentId === studentId) pushCard(c);
-        });
-      }
-    } catch (e) {}
-
-    if (Array.isArray(window.CLASS_VOCAB_DATA)) {
-      for (const c of window.CLASS_VOCAB_DATA) {
-        if (!c) continue;
-        const belongs = (c.studentId === studentId) ||
-                        (arunSet && arunSet.has(c.id)) ||
-                        (s28Set && s28Set.has(c.id));
-        if (belongs) pushCard(c);
-      }
+  function extractReviewSortTimestamp(rev) {
+    if (!rev || typeof rev !== 'object') return 0;
+    const upd = Number(rev.updatedAt || rev.createdAt || 0);
+    if (Number.isFinite(upd) && upd > 0) return upd;
+    const m = String(rev.id || '').match(/(\d{10,13})/);
+    if (m) {
+      const n = Number(m[1]);
+      if (Number.isFinite(n)) return n;
     }
+    return 0;
+  }
 
-    if (collected.length === 0) return null;
-    return {
-      id: `rev_legacy_archive_${studentId}`,
-      date: 'これまでの復習',
-      title: `📚 ${profile.name}さんの授業で習った単語アーカイブ（全${collected.length}語）`,
-      tags: collected.slice(0, 4).map(v => v.word),
-      vocab: collected,
-      grammar: [],
-      boards: [],
-      isLegacyArchive: true
-    };
+  function sortReviewsLatestFirst(list) {
+    const arr = Array.isArray(list) ? list.filter(Boolean).slice() : [];
+    const isoRe = /^\d{4}-\d{2}-\d{2}$/;
+    arr.sort((a, b) => {
+      const da = String((a && a.date) || '').trim();
+      const db = String((b && b.date) || '').trim();
+      const aIso = isoRe.test(da);
+      const bIso = isoRe.test(db);
+      if (aIso && bIso && da !== db) return db.localeCompare(da);
+      if (aIso !== bIso) return aIso ? -1 : 1;
+      const ta = extractReviewSortTimestamp(a);
+      const tb = extractReviewSortTimestamp(b);
+      if (ta !== tb) return tb - ta;
+      return db.localeCompare(da);
+    });
+    return arr;
   }
 
   // ---- Storage Read/Write (Strictly Isolated per studentId!) + Firestore Sync ----
@@ -445,22 +411,20 @@
         }
       } catch (e) {}
     }
-    if (stored.length > 0) return stored;
-    // Demo sample ONLY for 0022 (先生のテスト用アカウント) when not dismissed — OR read-only in-memory preview for teacher's student_after draft mode!
-    if (studentId === TEST_DEMO_STUDENT_ID && !hasRaw && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
-      return getDefaultSampleReviews();
+    if (stored.length > 0) return sortReviewsLatestFirst(stored);
+    // In production, every student starts with 0 review notes until lessons are imported/saved.
+    // Demo sample is limited to E2E test harness on TEST_DEMO_STUDENT_ID (0022) OR teacher's read-only student_after draft preview.
+    if (studentId === TEST_DEMO_STUDENT_ID && isE2ETestMode() && !hasRaw && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
+      return sortReviewsLatestFirst(getDefaultSampleReviews());
     }
     if (allowDraftSample && isStudentAfterDraftPreview()) {
-      return getDefaultSampleReviews();
+      return sortReviewsLatestFirst(getDefaultSampleReviews());
     }
     return [];
   }
 
   function getReviews(studentId) {
-    const list = [...getStoredReviewsOnly(studentId, true)];
-    const legacy = buildStudentLegacyClassArchive(studentId);
-    if (legacy) list.push(legacy);
-    return list;
+    return sortReviewsLatestFirst(getStoredReviewsOnly(studentId, true));
   }
 
   function saveReviews(studentId, list) {
@@ -469,6 +433,7 @@
     if (studentId !== TEST_DEMO_STUDENT_ID) {
       cleanList = cleanList.filter(r => !r.isSample && !isSampleEntryId(r.id));
     }
+    cleanList = sortReviewsLatestFirst(cleanList);
     localStorage.setItem(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(cleanList));
     return pushLessonHubCloud(studentId);
   }
@@ -534,7 +499,7 @@
   }
 
   function isAutoAddClassMylistEnabled(studentId) {
-    return localStorage.getItem(STORAGE_AUTO_MYLIST_PREFIX + studentId) === 'true';
+    return localStorage.getItem(STORAGE_AUTO_MYLIST_PREFIX + studentId) !== 'false';
   }
 
   function setAutoAddClassMylistEnabled(studentId, enabled) {
@@ -624,6 +589,17 @@
     if (!norm) return false;
 
     try {
+      if (window.UserProgress && typeof window.UserProgress.getCurrentStudentId === 'function' && typeof window.UserProgress.getUnifiedMylist === 'function') {
+        if (String(window.UserProgress.getCurrentStudentId()) === String(studentId)) {
+          const unified = window.UserProgress.getUnifiedMylist();
+          if (Array.isArray(unified) && unified.some(v => v && normalizeJpWord(v.word) === norm)) {
+            return true;
+          }
+        }
+      }
+    } catch (e) {}
+
+    try {
       const prog = JSON.parse(localStorage.getItem(`jlpt_progress_${studentId}`) || '{}');
       if (Array.isArray(prog.savedVocab) && prog.savedVocab.some(v => v && normalizeJpWord(v.word) === norm)) {
         return true;
@@ -631,13 +607,29 @@
     } catch (e) {}
 
     try {
+      const remSet = new Set(JSON.parse(localStorage.getItem(`haku_removed_ids_${studentId}`) || '[]'));
       const fcIds = new Set(JSON.parse(localStorage.getItem(`haku_mylist_${studentId}`) || '[]'));
       if (fcIds.size > 0) {
         const customCards = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentId}`) || '[]');
         const allCustom = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
         const pool = [...customCards, ...allCustom, ...(window.CLASS_VOCAB_DATA || []), ...(window.INITIAL_VOCAB_DATA || [])];
         for (const c of pool) {
-          if (c && fcIds.has(c.id) && normalizeJpWord(c.word) === norm) {
+          if (c && fcIds.has(c.id) && !remSet.has(c.id) && normalizeJpWord(c.word) === norm) {
+            return true;
+          }
+        }
+      }
+      // Also check student's owned CLASS_VOCAB_DATA baseline if not removed
+      const arunSet = (studentId === '0023' && Array.isArray(window.CLASS_ARUN_IDS)) ? new Set(window.CLASS_ARUN_IDS) : null;
+      const s28Set = (studentId === '0028' && Array.isArray(window.CLASS_0028_IDS)) ? new Set(window.CLASS_0028_IDS) : null;
+      if (Array.isArray(window.CLASS_VOCAB_DATA)) {
+        for (const c of window.CLASS_VOCAB_DATA) {
+          if (!c || !c.id || remSet.has(c.id) || remSet.has(norm)) continue;
+          const belongs = (c.studentId === studentId) ||
+                          (Array.isArray(c.studentIds) && c.studentIds.includes(studentId)) ||
+                          (arunSet && arunSet.has(c.id)) ||
+                          (s28Set && s28Set.has(c.id));
+          if (belongs && normalizeJpWord(c.word) === norm) {
             return true;
           }
         }
@@ -698,60 +690,85 @@
     const existing = studentCustom.find(c => c && normalizeJpWord(c.word) === cleanWord) ||
                      allCustom.find(c => c && c.studentId === studentId && normalizeJpWord(c.word) === cleanWord);
 
+    // Check if the student already owns an official CLASS_VOCAB_DATA card for the same word to avoid duplicate cards
+    let existingClassCard = null;
+    if (!existing && Array.isArray(window.CLASS_VOCAB_DATA)) {
+      let currentFcSet = new Set();
+      try { currentFcSet = new Set(JSON.parse(localStorage.getItem(`haku_mylist_${studentId}`) || '[]')); } catch (e) {}
+      const arunSet = (studentId === '0023' && Array.isArray(window.CLASS_ARUN_IDS)) ? new Set(window.CLASS_ARUN_IDS) : null;
+      const s28Set = (studentId === '0028' && Array.isArray(window.CLASS_0028_IDS)) ? new Set(window.CLASS_0028_IDS) : null;
+      existingClassCard = window.CLASS_VOCAB_DATA.find(c => {
+        if (!c || !c.id || normalizeJpWord(c.word) !== cleanWord) return false;
+        return currentFcSet.has(c.id) || c.studentId === studentId ||
+               (Array.isArray(c.studentIds) && c.studentIds.includes(studentId)) ||
+               (arunSet && arunSet.has(c.id)) || (s28Set && s28Set.has(c.id));
+      }) || null;
+    }
+
     const cardId = (existing && existing.id)
       ? existing.id
-      : `card_${Date.now()}_${Math.random().toString(36).slice(2, 7)}__${cleanWord}`;
+      : ((existingClassCard && existingClassCard.id)
+          ? existingClassCard.id
+          : `card_${Date.now()}_${Math.random().toString(36).slice(2, 7)}__${cleanWord}`);
+
+    const ex0 = (Array.isArray(vocabEntry.examples) && vocabEntry.examples[0]) ? vocabEntry.examples[0] : null;
+    const resolvedExJa = vocabEntry.exampleJa || (ex0 && ex0.jp) || '';
+    const resolvedExTrans = vocabEntry.exampleTrans || (ex0 && (ex0.native || ex0.en)) || '';
+    const resolvedExEn = (ex0 && ex0.en) || resolvedExTrans;
+    const resolvedNuance = vocabEntry.nuance || [vocabEntry.noteJa || '', vocabEntry.noteNative || ''].filter(Boolean).join('\n') || CLASS_FOLDER_NAME;
 
     const meaningDisplay = vocabEntry.native
       ? (vocabEntry.en && vocabEntry.native !== vocabEntry.en ? `${vocabEntry.native} (${vocabEntry.en})` : vocabEntry.native)
       : (vocabEntry.en || cleanWord);
 
-    const cardObj = {
-      id: cardId,
-      word: cleanWord,
-      reading: vocabEntry.reading || cleanWord,
-      category: CLASS_FOLDER_NAME,
-      studentId: studentId,
-      isCustom: true,
-      meaning: {
-        ja: meaningDisplay,
-        en: vocabEntry.en || meaningDisplay,
-        zh_TW: vocabEntry.native || vocabEntry.en || meaningDisplay,
-        zh_CN: vocabEntry.native || vocabEntry.en || meaningDisplay,
-        zh_HK: vocabEntry.native || vocabEntry.en || meaningDisplay,
-        ko: vocabEntry.native || vocabEntry.en || meaningDisplay,
-        fr: vocabEntry.native || vocabEntry.en || meaningDisplay
-      },
-      example: {
-        ja: vocabEntry.exampleJa || '',
-        en: vocabEntry.exampleTrans || '',
-        zh_TW: vocabEntry.exampleTrans || '',
-        zh_CN: vocabEntry.exampleTrans || '',
-        zh_HK: vocabEntry.exampleTrans || '',
-        ko: vocabEntry.exampleTrans || '',
-        fr: vocabEntry.exampleTrans || ''
-      },
-      related: vocabEntry.nuance || CLASS_FOLDER_NAME,
-      createdAt: existing && existing.createdAt ? existing.createdAt : resolvedCreatedTs
-    };
+    if (!existingClassCard) {
+      const cardObj = {
+        id: cardId,
+        word: cleanWord,
+        reading: vocabEntry.reading || cleanWord,
+        category: CLASS_FOLDER_NAME,
+        studentId: studentId,
+        isCustom: true,
+        meaning: {
+          ja: meaningDisplay,
+          en: vocabEntry.en || meaningDisplay,
+          zh_TW: vocabEntry.native || vocabEntry.en || meaningDisplay,
+          zh_CN: vocabEntry.native || vocabEntry.en || meaningDisplay,
+          zh_HK: vocabEntry.native || vocabEntry.en || meaningDisplay,
+          ko: vocabEntry.native || vocabEntry.en || meaningDisplay,
+          fr: vocabEntry.native || vocabEntry.en || meaningDisplay
+        },
+        example: {
+          ja: resolvedExJa,
+          en: resolvedExEn,
+          zh_TW: resolvedExTrans,
+          zh_CN: resolvedExTrans,
+          zh_HK: resolvedExTrans,
+          ko: resolvedExTrans,
+          fr: resolvedExTrans
+        },
+        related: resolvedNuance,
+        createdAt: existing && existing.createdAt ? existing.createdAt : resolvedCreatedTs
+      };
 
-    const sIdx = studentCustom.findIndex(c => c && (c.id === cardId || normalizeJpWord(c.word) === cleanWord));
-    if (sIdx >= 0) studentCustom[sIdx] = cardObj;
-    else studentCustom.unshift(cardObj);
-    localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(studentCustom));
+      const sIdx = studentCustom.findIndex(c => c && (c.id === cardId || normalizeJpWord(c.word) === cleanWord));
+      if (sIdx >= 0) studentCustom[sIdx] = cardObj;
+      else studentCustom.unshift(cardObj);
+      localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(studentCustom));
 
-    const aIdx = allCustom.findIndex(c => c && c.id === cardId);
-    if (aIdx >= 0) allCustom[aIdx] = cardObj;
-    else allCustom.unshift(cardObj);
-    localStorage.setItem('haku_all_custom_cards', JSON.stringify(allCustom));
+      const aIdx = allCustom.findIndex(c => c && c.id === cardId);
+      if (aIdx >= 0) allCustom[aIdx] = cardObj;
+      else allCustom.unshift(cardObj);
+      localStorage.setItem('haku_all_custom_cards', JSON.stringify(allCustom));
 
-    try {
-      const archive = JSON.parse(localStorage.getItem('haku_permanent_custom_archive') || '[]');
-      const arIdx = archive.findIndex(c => c && c.id === cardId);
-      if (arIdx >= 0) archive[arIdx] = cardObj;
-      else archive.push(cardObj);
-      localStorage.setItem('haku_permanent_custom_archive', JSON.stringify(archive));
-    } catch (e) {}
+      try {
+        const archive = JSON.parse(localStorage.getItem('haku_permanent_custom_archive') || '[]');
+        const arIdx = archive.findIndex(c => c && c.id === cardId);
+        if (arIdx >= 0) archive[arIdx] = cardObj;
+        else archive.push(cardObj);
+        localStorage.setItem('haku_permanent_custom_archive', JSON.stringify(archive));
+      } catch (e) {}
+    }
 
     // 2. Ensure "授業で習った言葉" folder exists & assign cardId to it
     let folders = [];
@@ -810,8 +827,8 @@
         reading: vocabEntry.reading || '',
         meaning: meaningDisplay,
         level: CLASS_FOLDER_NAME,
-        exampleJa: vocabEntry.exampleJa || '',
-        exampleNative: vocabEntry.exampleTrans || '',
+        exampleJa: resolvedExJa,
+        exampleNative: resolvedExTrans,
         source: 'flashcard',
         isFlashcard: true,
         addedAt: (prevSv && prevSv.addedAt) || resolvedAddedAtIso,
@@ -1623,6 +1640,7 @@
   let calendarMonth = new Date().getMonth() + 1; // 1..12
   let calendarSelectedDate = ''; // 'YYYY-MM-DD'
   let calendarInitializedForStudent = null;
+  let calendarInitializedHasReviews = false;
   let studioTextbookUrl = '';
   let activeHomeworkSubTab = 'tasks'; // 'tasks' | 'diary'
   let activeDiaryInputMode = 'photo'; // 'photo' | 'text'
@@ -1654,7 +1672,9 @@
     book: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     edit: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
     arrowDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
-    trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
+    trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
+    starOutline: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    starFilled: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
   };
 
   function ensureReviewV2Styles() {
@@ -1748,6 +1768,7 @@
         flex-wrap: wrap; margin-bottom: 9px;
       }
       .lhr-sec-head-left { display: flex; align-items: center; gap: 8px; }
+      .lhr-sec-head-actions { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
       .lhr-pill-vocab {
         background: #EEF5FF; color: #26548A; border: 1px solid #C5DAF5; font-size: 11.5px; font-weight: 800;
         padding: 1px 8px; border-radius: 2px; letter-spacing: 0.03em;
@@ -1766,7 +1787,7 @@
       .lhr-sec-link.is-pink { color: #A34E67; }
       .lhr-vocab-box { border: 1px solid #CEDEF2; border-radius: 0; overflow: hidden; background: #FAFCFF; }
       .lhr-v1-row {
-        display: grid; grid-template-columns: 205px minmax(0, 1fr) 52px; align-items: stretch;
+        display: grid; grid-template-columns: 205px minmax(0, 1fr) 82px; align-items: stretch;
         border-bottom: 1px solid #E7EFF9; background: #FAFCFF; transition: background-color 0.14s ease;
       }
       .lhr-v1-row:hover { background: #F4F9FF; }
@@ -1779,8 +1800,23 @@
         padding: 13px 16px; display: flex; flex-direction: column; justify-content: center; min-width: 0;
       }
       .lhr-v1-cell-audio {
-        padding: 10px 14px 10px 4px; display: flex; align-items: center; justify-content: flex-end;
+        padding: 10px 14px 10px 4px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
       }
+      .lhr-save-btn {
+        background: #FFFFFF; border: 1px solid #C5DAF5; color: #64748B; width: 28px; height: 28px;
+        border-radius: 2px; display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; flex-shrink: 0; transition: all 0.14s ease; padding: 0;
+      }
+      .lhr-save-btn:hover { background: #EEF5FF; border-color: #26548A; color: #1E5A99; }
+      .lhr-save-btn.is-saved { background: #EBF5FF; border-color: #8BBCEB; color: #1E5A99; }
+      .lhr-save-pill {
+        background: #FFFFFF; border: 1px solid #C5DAF5; color: #26548A; height: 28px;
+        padding: 0 9px; border-radius: 2px; display: inline-flex; align-items: center; gap: 5px;
+        font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap;
+        font-family: inherit; transition: all 0.14s ease;
+      }
+      .lhr-save-pill:hover { background: #EEF5FF; border-color: #26548A; color: #1E5A99; }
+      .lhr-save-pill.is-saved { background: #EBF5FF; border-color: #8BBCEB; color: #1E5A99; }
       .lhr-word-jump-btn {
         background: none; border: none; padding: 0; text-align: left;
         font-size: 16px; font-weight: 800; color: #223A61; line-height: 1.28;
@@ -1905,10 +1941,10 @@
         .lhr-word-card-head { padding: 10px 13px; }
         .lhr-word-card-body { padding: 12px 13px; }
         .lhr-corr-detail-card { padding: 13px 14px; }
-        .lhr-v1-row { grid-template-columns: minmax(0, 1fr) 44px; }
+        .lhr-v1-row { grid-template-columns: minmax(0, 1fr) 74px; }
         .lhr-v1-cell-word { border-right: none; padding: 11px 14px 4px; grid-column: 1; }
         .lhr-v1-cell-mean { padding: 0 14px 11px; grid-column: 1; }
-        .lhr-v1-cell-audio { grid-column: 2; grid-row: 1 / span 2; padding: 10px 12px 10px 0; }
+        .lhr-v1-cell-audio { grid-column: 2; grid-row: 1 / span 2; padding: 10px 10px 10px 0; gap: 5px; }
         .lhr-note-grid, .lhr-cmp-grid, .lhr-corr-why-grid { grid-template-columns: minmax(0, 1fr); }
         .lhr-opt-group { width: 100%; justify-content: flex-end; }
       }
@@ -2147,9 +2183,11 @@
   }
 
   function ensureCalendarInitialized(studentId, allReviews) {
-    if (calendarInitializedForStudent === studentId) return;
-    calendarInitializedForStudent = studentId;
     const dated = (allReviews || []).find(r => /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '')));
+    const hasDated = !!dated;
+    if (calendarInitializedForStudent === studentId && (calendarInitializedHasReviews || !hasDated)) return;
+    calendarInitializedForStudent = studentId;
+    calendarInitializedHasReviews = hasDated;
     if (dated) {
       const parts = dated.date.split('-').map(Number);
       calendarYear = parts[0];
@@ -2340,9 +2378,19 @@
       const showBoard = (subTab === 'board' || subTab === 'all') && boards.length > 0;
       const teacherCommentTrimmed = String(currentRev.teacherComment || '').trim();
 
+      const savedFlags = vList.map(v => isWordInStudentMylist(studentId, v.word));
+      const unsavedCount = savedFlags.filter(f => !f).length;
+      const saveAllBtnHtml = vList.length ? `
+        <button type="button" class="lhr-save-pill lhr-save-all-btn ${unsavedCount === 0 ? 'is-saved' : ''}" onclick="window.LessonHub.addAllCurrentVocabToMylist()" title="${unsavedCount === 0 ? (en ? 'All words are in My List' : 'すべてマイリストに保存済み') : (en ? 'Save all words to My List' : 'この授業の単語をすべてマイリストに保存')}">
+          ${unsavedCount === 0 ? LH_LINE_ICONS.starFilled : LH_LINE_ICONS.starOutline}
+          <span>${unsavedCount === 0 ? (en ? 'All saved' : 'すべて保存済') : (en ? `Save all (${unsavedCount})` : `すべて保存 (${unsavedCount})`)}</span>
+        </button>
+      ` : '';
+
       const vocabRowsHtml = vList.map((v, idx) => {
         const speakTarget = (v.reading || v.word || '').replace(/'/g, "\\'");
         const showEn = v.en && v.en !== v.native;
+        const isSaved = !!savedFlags[idx];
         return `
           <div class="lhr-v1-row">
             <div class="lhr-v1-cell-word">
@@ -2354,6 +2402,7 @@
               ${showEn ? `<div class="lhr-v1-en">${escapeHtml(v.en)}</div>` : ''}
             </div>
             <div class="lhr-v1-cell-audio">
+              <button type="button" class="lhr-save-btn ${isSaved ? 'is-saved' : ''}" onclick="window.LessonHub.addSingleVocabToMylist(${idx})" title="${isSaved ? (en ? 'Saved in My List' : 'マイリスト保存済み') : (en ? 'Save to My List' : 'マイリストに保存')}" aria-label="${isSaved ? (en ? 'Saved in My List' : 'マイリスト保存済み') : (en ? 'Save to My List' : 'マイリストに保存')}">${isSaved ? LH_LINE_ICONS.starFilled : LH_LINE_ICONS.starOutline}</button>
               <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="${en ? 'Listen' : '発音を聞く'}">${LH_LINE_ICONS.volume}</button>
             </div>
           </div>
@@ -2383,6 +2432,7 @@
 
       const vocabDetailCardsHtml = vList.map((v, idx) => {
         const speakTarget = (v.reading || v.word || '').replace(/'/g, "\\'");
+        const isSaved = !!savedFlags[idx];
         const exList = (Array.isArray(v.examples) && v.examples.length)
           ? v.examples
           : (v.exampleJa ? [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }] : []);
@@ -2401,6 +2451,10 @@
                 <span style="font-size:18px; font-weight:800; color:#1E2C4A;">${escapeHtml(v.word)}</span>
                 <span style="font-size:13px; font-weight:700; color:#3E5D8B;">${escapeHtml(v.reading || '')}</span>
                 <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="${en ? 'Listen' : '発音を聞く'}">${LH_LINE_ICONS.volume}</button>
+                <button type="button" class="lhr-save-pill ${isSaved ? 'is-saved' : ''}" onclick="window.LessonHub.addSingleVocabToMylist(${idx})" title="${isSaved ? (en ? 'Saved in My List' : 'マイリスト保存済み') : (en ? 'Save to My List' : 'マイリストに保存')}">
+                  ${isSaved ? LH_LINE_ICONS.starFilled : LH_LINE_ICONS.starOutline}
+                  <span>${isSaved ? (en ? 'Saved' : '保存済') : (en ? 'Save' : 'マイリストに保存')}</span>
+                </button>
               </div>
               <div style="font-size:13.5px; font-weight:800; color:#181D27;">
                 ${escapeHtml(v.native || '')}${v.en && v.en !== v.native ? ` <span style="color:#667085; font-weight:500; font-size:12px;">(${escapeHtml(v.en)})</span>` : ''}
@@ -2602,7 +2656,10 @@
                       <span class="lhr-pill-vocab">VOCAB</span>
                       <h3 class="lhr-sec-h3">${en ? `Today's Vocabulary (${vList.length})` : `今日の単語・表現（${vList.length}語）`}</h3>
                     </div>
-                    ${subTab === 'overview' ? `<button type="button" class="lhr-sec-link" onclick="window.LessonHub.switchReviewSubTab('vocab')"><span>${en ? 'See details' : '詳しい解説へ'}</span>${LH_LINE_ICONS.arrowRight}</button>` : ''}
+                    <div class="lhr-sec-head-actions">
+                      ${saveAllBtnHtml}
+                      ${subTab === 'overview' ? `<button type="button" class="lhr-sec-link" onclick="window.LessonHub.switchReviewSubTab('vocab')"><span>${en ? 'See details' : '詳しい解説へ'}</span>${LH_LINE_ICONS.arrowRight}</button>` : ''}
+                    </div>
                   </div>
                   <div class="lhr-vocab-box">
                     ${vocabRowsHtml}
@@ -2630,14 +2687,15 @@
           <!-- ② 単語の詳しい解説・例文 -->
           ${showVocab ? `
             <div id="lh-section-vocab-detail" class="lhr-detail-stack">
-              ${subTab === 'all' ? `
-                <div class="lhr-sec-head">
-                  <div class="lhr-sec-head-left">
-                    <span class="lhr-pill-vocab">VOCAB</span>
-                    <h3 class="lhr-sec-h3">${en ? 'Vocabulary Details & Examples' : '単語の詳しい解説・例文'}</h3>
-                  </div>
+              <div class="lhr-sec-head">
+                <div class="lhr-sec-head-left">
+                  <span class="lhr-pill-vocab">VOCAB</span>
+                  <h3 class="lhr-sec-h3">${en ? 'Vocabulary Details & Examples' : '単語の詳しい解説・例文'}</h3>
                 </div>
-              ` : ''}
+                <div class="lhr-sec-head-actions">
+                  ${saveAllBtnHtml}
+                </div>
+              </div>
               ${vocabDetailCardsHtml}
             </div>
           ` : ''}
@@ -3211,6 +3269,7 @@
       }
       selectedReviewId = null;
       calendarInitializedForStudent = null;
+      calendarInitializedHasReviews = false;
       renderAllHubViews();
     },
 
@@ -3229,6 +3288,7 @@
       teacherSelectedStudentId = stId;
       selectedReviewId = null;
       calendarInitializedForStudent = null;
+      calendarInitializedHasReviews = false;
       calendarSelectedDate = '';
       if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function' && window.AppAuth.hasTeacherSession()) {
         _isSwitchingHubStudent = true;
@@ -3462,9 +3522,10 @@
       const res = addWordToStudentClassMylist(stId, rev.vocab[idx], rev.date);
       renderLessonReviewSection();
       if (typeof window.updateProfileUI === 'function') window.updateProfileUI();
+      const en = isReviewUiEn();
       showHubToast(res.added
-        ? `★「${rev.vocab[idx].word}」をマイリスト『授業で習った言葉』に追加しました！`
-        : `✓「${rev.vocab[idx].word}」は既に追加済みのため最新情報に更新しました（重複なし）`);
+        ? (en ? `Saved "${rev.vocab[idx].word}" to My List.` : `「${rev.vocab[idx].word}」をマイリスト『授業で習った言葉』に追加しました`)
+        : (en ? `"${rev.vocab[idx].word}" is already saved in My List.` : `「${rev.vocab[idx].word}」はすでにマイリストに保存済みです（重複なし）`));
     },
 
     addAllCurrentVocabToMylist() {
@@ -3473,13 +3534,28 @@
       const rev = revs.find(r => r.id === selectedReviewId);
       if (!rev || !Array.isArray(rev.vocab)) return;
       let addedCount = 0;
-      rev.vocab.forEach(v => {
-        const res = addWordToStudentClassMylist(stId, v, rev.date);
-        if (res.added) addedCount++;
-      });
+      _batchDeferCardCloudSync = true;
+      try {
+        rev.vocab.forEach(v => {
+          const res = addWordToStudentClassMylist(stId, v, rev.date);
+          if (res.added) addedCount++;
+        });
+      } finally {
+        _batchDeferCardCloudSync = false;
+      }
+      if (window.UserProgress) {
+        if (typeof window.UserProgress.init === 'function') window.UserProgress.init();
+        if (typeof window.UserProgress.syncToCloud === 'function') window.UserProgress.syncToCloud(stId);
+        if (typeof window.UserProgress.broadcastMylistChange === 'function') {
+          try { window.UserProgress.broadcastMylistChange(stId, false); } catch (e) {}
+        }
+      }
       renderLessonReviewSection();
       if (typeof window.updateProfileUI === 'function') window.updateProfileUI();
-      showHubToast(`📥 ${addedCount} 語をフラッシュカード『授業で習った言葉』へ重複なしで一括追加しました！`);
+      const en = isReviewUiEn();
+      showHubToast(addedCount > 0
+        ? (en ? `Saved ${addedCount} word(s) to My List.` : `${addedCount} 語をマイリスト『授業で習った言葉』に追加しました`)
+        : (en ? 'All words are already in your My List.' : 'すべての単語はすでにマイリストに保存済みです'));
     },
 
     // ---- Whiteboard Controls ----
@@ -3694,6 +3770,16 @@
       }
 
       selectedReviewId = newRev.id;
+      calendarInitializedForStudent = null;
+      calendarInitializedHasReviews = false;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(dateVal || ''))) {
+        const dp = dateVal.split('-').map(Number);
+        calendarYear = dp[0];
+        calendarMonth = dp[1];
+        calendarSelectedDate = dateVal;
+        calendarInitializedForStudent = stId;
+        calendarInitializedHasReviews = true;
+      }
       activeReviewSubTab = parsedVocab.length > 0 ? 'vocab' : (grammarList.length > 0 ? 'grammar' : 'board');
       renderAllHubViews();
       if (typeof window.switchMypageTab === 'function') {

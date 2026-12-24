@@ -1745,7 +1745,25 @@
       };
       loc.forEach(upsert);
       cld.forEach(upsert);
-      return order.map(id => map.get(id));
+      const isoRe = /^\d{4}-\d{2}-\d{2}$/;
+      const revTs = (r) => {
+        const u = Number((r && (r.updatedAt || r.createdAt)) || 0);
+        if (Number.isFinite(u) && u > 0) return u;
+        const m = String((r && r.id) || '').match(/(\d{10,13})/);
+        return m ? Number(m[1]) || 0 : 0;
+      };
+      return order.map(id => map.get(id)).sort((a, b) => {
+        const da = String((a && a.date) || '').trim();
+        const db = String((b && b.date) || '').trim();
+        const aIso = isoRe.test(da);
+        const bIso = isoRe.test(db);
+        if (aIso && bIso && da !== db) return db.localeCompare(da);
+        if (aIso !== bIso) return aIso ? -1 : 1;
+        const ta = revTs(a);
+        const tb = revTs(b);
+        if (ta !== tb) return tb - ta;
+        return db.localeCompare(da);
+      });
     }
 
     applyLessonHubCloudFields(studentId, cloudData) {

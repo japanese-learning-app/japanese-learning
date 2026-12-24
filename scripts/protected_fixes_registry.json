@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 214,
-  "min_regression_checks": 227,
+  "min_protected_fixes": 215,
+  "min_regression_checks": 228,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1288,6 +1288,12 @@
       "category": "テキスト一覧(textbooks.html) 宿題ボタン・タグ・バナーのピン絵文字(📌)完全削除 ＆ 英語UI完全対応（Homework / ✓ Assigned）",
       "requirement": "textbooks.html(+public/textbooks.html)のテキスト一覧において、①先生用宿題割当ボタン(.btn-assign-hw-mini)、宿題中タグ(.lr-tag.hw)、今回の宿題バナー(.chw-badge)すべてからピン絵文字(📌)を完全削除すること。②.btn-assign-hw-mini の日本語ハードコード('📌 宿題'/'✓ 宿題中')を廃止し、英語UI時は 'Homework' / '✓ Assigned'、日本語UI時は '宿題' / '✓ 宿題中' へ言語連動させ、上部バナーの複数未提出件数も英語/日本語で適切に出し分けること（PC1280px・スマホ390pxで横はみ出し0px）",
       "automated_check": "verify_all_regressions.py:G198 (Static/Mirror/Zero-Pin Audit + PC 1280px & Mobile 390px Real Chrome E2E on textbooks.html Verifying Zero 📌 Emoji, EN 'Homework'/'✓ Assigned'/'CURRENT HOMEWORK' Toggle & JA '宿題'/'✓ 宿題中'/'今回の宿題' Switch)"
+    },
+    {
+      "id": "FIX-215",
+      "category": "復習ノート過去単語アーカイブ自動表示の廃止（全生徒初期0件・過去単語はマイリスト保持）・最新順デフォルト表示・復習ノート画面からの個別/一括マイリスト保存",
+      "requirement": "①js/lesson_hub.js(+public/)から過去単語アーカイブ自動生成(buildStudentLegacyClassArchive / '📚 〇〇さんの授業で習った単語アーカイブ')を完全廃止し、本番利用時は全生徒(0001〜0030)が未登録状態では復習ノート0件となること（既存単語リストは全生徒マイリストに100%無傷で保持）。②js/lesson_hub.jsのsortReviewsLatestFirst()およびuser_progress.js(+public/)のmergeStudentReviewArrays()により、過去の授業ノートを後からインポートした場合でも常に日付降順(同日は最新更新順)で整列され、復習ノートを開いた際にいちばん最初に必ず最新ノートがデフォルト選択・カレンダー同期されること。③先生が復習ノート保存時にフラッシュカードへ同時保存(autoSaveCards)できることに加え、復習ノート画面の一覧行(.lhr-save-btn)・単語詳細カード(.lhr-save-pill)・セクション見出し一括保存(.lhr-save-all-btn)から生徒・先生ともワンクリックで重複ゼロ＆既存CLASS_VOCAB_DATAカード重複作成なしでマイリストへ保存＆即時保存済反映できること",
+      "automated_check": "verify_all_regressions.py:G199 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html?mode=lesson&tab=review Verifying 0 Initial Reviews Across Students, Intact Arun MyList, Out-of-Order Import Latest-First Default Selection, Cloud Merge Sort, Teacher Auto-Save, Student Single/Batch Save Dedup, and Zero Overflow)"
     }
   ]
 }
