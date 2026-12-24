@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 207,
-  "min_regression_checks": 220,
+  "min_protected_fixes": 208,
+  "min_regression_checks": 221,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1246,6 +1246,12 @@
       "category": "授業の復習画面 最終確定デザイン（1行クリアスカイ#EBF5FFタイトルバー[白日付横並び＋白「カードで復習 →」ボタン]・V1辞書ノート風2段リスト極淡ブルー#FAFCFF[表見出し廃止・薄い縦線#E8F0FA・単語下線なし・右端音声揃え]・淡サクラピンク②PHRASE）",
       "requirement": "js/lesson_hub.js(+public/js/lesson_hub.js)の授業の復習画面において、①タイトルバー(.lhr-title-hero)を1行横並びスリムバー(背景#EBF5FF・1px枠#BFDCFA・白日付バッジ#FFFFFF/#B6D7F8/#1E5A99の横にタイトル#1F3B5C・右端に白ベースボタン『カードで復習 →』[EN: Review cards →]、旧『この日のN語をカードで復習』廃止)へ刷新すること、②VOCAB一覧(.lhr-vocab-box)を従来の表ヘッダー付きテーブル(.lhr-vocab-tbl)からV1辞書・ノート風2段リスト(.lhr-v1-row：背景#FAFCFF・1px枠#CEDEF2・単語+読み列と意味+英語列の間に薄い1px縦区切り線#E8F0FA[スマホでは非表示]・単語ボタンは下線なし#223A61でクリックすると単語の解説へジャンプ・右端の音声ボタンがPHRASE行の音声ボタンと縦一直線に揃う構成)へ刷新すること、③淡サクラピンク②PHRASE(#FBEBF0/#A34E67・#FFFCFD・Before/After打消線ゼロ)および先生からのひとこと空欄時非表示/入力時クリーム黄表示・アンダーラインタブ(overflow-y:hidden)をすべて維持し、PC1280px/スマホ390pxで横はみ出し0pxを保証すること",
       "automated_check": "verify_all_regressions.py:G191 (Static/Mirror/No-Legacy-Table Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html Verifying 1-Row Clear Sky #EBF5FF Hero with Inline Date+Title & White 「カードで復習」 CTA, V1 #FAFCFF VOCAB List with 1px Vertical Divider & Right-Aligned Audio & Jump-to-Detail, Soft Sakura ② PHRASE, and Conditional Teacher Comment)"
+    },
+    {
+      "id": "FIX-208",
+      "category": "例文穴埋めテストの穴埋め失敗根本修正（ルビ構造・接頭/接尾/挟み込みチルダ『〜次第』『特に〜じゃない』・括弧/区切り・動詞/形容詞全活用形・読み一致・会話複数出現ネタバレ防止・穴埋め不可カード安全フォールバック）＆ 5択化(A,B,C,D,5)バグ修正",
+      "requirement": "①js/app.jsおよびjs/jlpt_vocab_focus_quiz.js(+public/)の穴埋めマスク＆答え合わせハイライト処理をトークンベースHTML位置マッピング方式(tokenizeQuizRubyHtml/findQuizTargetSpansInTokens, tokenizeJfqRubyHtml/findJfqTargetSpansInTokens)へ刷新し、複数漢字<ruby>結合(満員電車/元気ですか等)・接頭/接尾チルダ(〜次第/〜くらい等)・挟み込みチルダ(特に〜じゃない/〜から〜の間に等)・括弧/中黒/スラッシュ表記(起きる・起きます/背が低い（身長が低い）等)・五段/一段/する/来る/行く/い形容詞/な形容詞/丁寧語の全活用形・漢字↔ひらがな読み一致・会話文の複数出現すべてを壊れた<ruby>/<rt>ゼロで正確に空欄化・ハイライトすること。②startQuiz()/launchSession()で穴埋めモード時は空欄化可能なカードを優先選定し、万が一空欄スロット(.quiz-blank-slot/.jfq-blank-slot)が生成できないカードは絶対に未マスク例文を穴埋め問題として表示せず自動で通常単語クイズへ安全フォールバックすること。③js/app.jsのType A/B選択肢補完バグ(choices.length===0時に4個+正解=5択『A,B,C,D,5』になる不具合)をfillQuizChoicesToFour()で根治し、全テスト形式で常にちょうど4択(A〜Dのみ・重複ゼロ)を保証すること",
+      "automated_check": "verify_all_regressions.py:G192 (Static/Mirror/Anti-5-Choice Audit + PC 1280px & Mobile 390px Real Chrome E2E on index.html with student 0023 〜次第/特に〜じゃない/持ってくる MyList + unmaskable fallback card & jlpt_n2_vocab_cards.html verifying 10/10 100% blank slots, zero broken ruby tags, strictly 4 choices A-D, and post-answer underline highlight)"
     }
   ]
 }

@@ -15871,6 +15871,335 @@ window.addEventListener('load', async () => {
         ok("G191: 授業の復習画面 最終確定デザイン（1行クリアスカイ#EBF5FFタイトルバー[白日付横並び＋白「カードで復習 →」]・V1辞書ノート風2段リスト極淡ブルー#FAFCFF[表見出し廃止・薄い縦線#E8F0FA・単語下線なし・右端音声揃え]・淡サクラピンク②PHRASE・ひとこと条件表示）＋PC1280/スマホ390実Chrome E2E OK (FIX-207)")
 
     # -----------------------------------------------------------------
+    # [G192] 例文穴埋めテストの穴埋め失敗根本修正（ルビ構造・〜次第/特に〜じゃない・
+    #        括弧/中黒・全活用形・複数出現ネタバレ防止・不可時自動フォールバック）
+    #        ＆ 5択化(A,B,C,D,5)バグ修正＋JLPT横展開＋実Chrome E2E (FIX-208)
+    # -----------------------------------------------------------------
+    g192_issues = []
+    _appjs192 = read_text('js/app.js')
+    _pub_appjs192 = read_text('public/js/app.js')
+    _jfq192 = read_text('js/jlpt_vocab_focus_quiz.js')
+    _pub_jfq192 = read_text('public/js/jlpt_vocab_focus_quiz.js')
+
+    if _appjs192 != _pub_appjs192:
+        g192_issues.append("js/app.js と public/js/app.js が不一致")
+    if _jfq192 != _pub_jfq192:
+        g192_issues.append("js/jlpt_vocab_focus_quiz.js と public/js/jlpt_vocab_focus_quiz.js が不一致")
+
+    for _sym192 in (
+        'function tokenizeQuizRubyHtml(',
+        'function findQuizTargetSpansInTokens(',
+        'function generateQuizTargetConjugations(',
+        'function expandQuizTargetVariants(',
+        'function canCardBeFillBlank(',
+        'function fillQuizChoicesToFour(',
+    ):
+        if _sym192 not in _appjs192:
+            g192_issues.append(f"js/app.js に必須関数 '{_sym192}' がありません")
+
+    for _sym192j in (
+        'function tokenizeJfqRubyHtml(',
+        'function findJfqTargetSpansInTokens(',
+        'function generateJfqTargetConjugations(',
+        'function expandJfqTargetVariants(',
+    ):
+        if _sym192j not in _jfq192:
+            g192_issues.append(f"js/jlpt_vocab_focus_quiz.js に必須関数 '{_sym192j}' がありません")
+
+    if 'slice(0, 4 - choices.length);\n        choices = shuffleArray([quizCurrentQuestion, ...distractorCandidates]);' in _appjs192:
+        g192_issues.append("js/app.js に5択化(A,B,C,D,5)の原因だった旧 distractor 補完コードが残存しています")
+
+    if not g192_issues and CHROME_BIN and os.path.exists(CHROME_BIN):
+        import http.server as _hs192, threading as _th192, html as _html192
+
+        _g192_idx_run = r"""<script>
+        window.__g192IdxErrs = [];
+        window.addEventListener('error', (e) => window.__g192IdxErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g192IdxErrs.slice(), questions: [] };
+            try {
+              // Ensure our 5 test cards exist in MyList (seeded on pre-init script)
+              document.getElementById('navQuiz')?.click();
+              document.getElementById('btnQuizScopeMylist')?.click();
+              document.getElementById('btnModeTest')?.click();
+              document.querySelector('.test-type-btn[data-test-type="fillblank"]')?.click();
+              document.getElementById('btnStartQuizSession')?.click();
+
+              for (let step = 0; step < 5; step++) {
+                const sentenceEl = document.getElementById('quizSentenceText');
+                const sentenceBox = document.getElementById('quizSentenceBox');
+                const isFillVisible = !!(sentenceBox && !sentenceBox.classList.contains('hidden'));
+                const slots = sentenceEl ? sentenceEl.querySelectorAll('.quiz-blank-slot').length : 0;
+                const sHtml = sentenceEl ? sentenceEl.innerHTML : '';
+                const choiceEls = Array.from(document.querySelectorAll('#quizChoicesContainer .quiz-choice-card'));
+                const choiceCount = choiceEls.length;
+                const badges = choiceEls.map(el => (el.querySelector('.choice-letter-badge')?.textContent || '').trim());
+                const words = choiceEls.map(el => (el.getAttribute('data-card-word') || '').trim());
+                // Check specific 〜次第 masking quality (次第 must NOT leak in sentence text while 天気 remains)
+                const plainVisibleText = sentenceEl
+                  ? Array.from(sentenceEl.childNodes).map(n => n.nodeType === 1 ? n.cloneNode(true) : n).map(n => {
+                      if (n.nodeType === 1) { n.querySelectorAll('rt').forEach(r => r.remove()); return n.textContent; }
+                      return n.textContent;
+                    }).join('')
+                  : '';
+                const hasBrokenRuby = /<ruby[^>]*>[^<]*quiz-blank-slot/.test(sHtml);
+                const shidaiOk = !words.includes('〜次第') || !plainVisibleText.includes('バーベキュー')
+                  || (slots >= 1 && plainVisibleText.includes('天気') && !plainVisibleText.includes('次第'));
+                const tokuniOk = !plainVisibleText.includes('こだわり') || (slots === 2 && !plainVisibleText.includes('特に') && !plainVisibleText.includes('じゃない'));
+                const mottekuruOk = !plainVisibleText.includes('資料') || (slots === 2 && !plainVisibleText.includes('持ってきて') && !plainVisibleText.includes('持ってきます'));
+
+                // Answer question 0 to also verify post-answer underline highlight
+                let postAnswerHighlight = null;
+                if (step === 0 && choiceEls.length > 0) {
+                  choiceEls[0].click();
+                  const exJa = document.getElementById('quizExampleJa');
+                  postAnswerHighlight = !!(exJa && exJa.querySelector('.quiz-target-underline'));
+                  document.getElementById('btnQuizNext')?.click();
+                } else {
+                  document.getElementById('btnQuizSkip')?.click();
+                }
+
+                out.questions.push({
+                  step, isFillVisible, slots, choiceCount, badges,
+                  hasBrokenRuby, shidaiOk, tokuniOk, mottekuruOk, postAnswerHighlight
+                });
+              }
+
+              // Also test unmaskable-card safety fallback: seed 2 cards whose examples don't contain the words
+              localStorage.setItem('haku_all_custom_cards', JSON.stringify([
+                { id: 'g192_unmask_1', word: '戦争', reading: 'せんそう', category: 'Test', meaning: { en: 'war', ja: '戦争' }, example: { ja: '平和の大切さを学びます。', en: 'Learn peace.' } },
+                { id: 'g192_unmask_2', word: '利益', reading: 'りえき', category: 'Test', meaning: { en: 'profit', ja: '利益' }, example: { ja: '古いタンスを処分しました。', en: 'Disposed old chest.' } }
+              ]));
+              localStorage.setItem('haku_mylist_guest', JSON.stringify(['g192_unmask_1', 'g192_unmask_2']));
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g192_idx_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        _g192_preseed_head = r"""<script>
+        (function(){
+          if (location.search.includes('__g192_mode=masked')) {
+            localStorage.clear();
+            const customCards = [
+              {
+                id: 'g192_shidai', word: '〜次第', reading: '〜しだい', category: '授業で習った言葉',
+                meaning: { en: 'Depending on 〜 / up to 〜 / as soon as', ja: '〜次第' },
+                example: {
+                  ja: 'A: <ruby>明日<rt>あした</rt></ruby>のバーベキューに<ruby>行<rt>い</rt></ruby>くかどうかは<ruby>天気<rt>てんき</rt></ruby><ruby>次第<rt>しだい</rt></ruby>ですね。<br/>B: <ruby>晴<rt>は</rt></ruby>れたら<ruby>参加<rt>さんか</rt></ruby>、<ruby>雨<rt>あめ</rt></ruby>なら<ruby>家<rt>いえ</rt></ruby>で<ruby>過<rt>す</rt></ruby>ごすことにしましょう。',
+                  en: "A: Whether we go to tomorrow's barbecue is dependent on the weather."
+                }
+              },
+              {
+                id: 'g192_tokuni', word: '特に〜じゃない', reading: 'とくに〜じゃない', category: '授業で習った言葉',
+                meaning: { en: 'Not particularly 〜', ja: '特に〜じゃない' },
+                example: {
+                  ja: 'A: <ruby>好<rt>す</rt></ruby>きな<ruby>映画<rt>えいが</rt></ruby>はありますか？<br/>B: <ruby>特<rt>とく</rt></ruby>にこだわりじゃないです。',
+                  en: 'B: Not particularly picky.'
+                }
+              },
+              {
+                id: 'g192_mottekuru', word: '持ってくる', reading: 'もってくる', category: '授業で習った言葉',
+                meaning: { en: 'to bring', ja: '持ってくる' },
+                example: {
+                  ja: 'A: <ruby>資料<rt>しりょう</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきてください。<br/>B: はい、<ruby>忘<rt>わす</rt></ruby>れずに<ruby>持<rt>も</rt></ruby>ってきます。',
+                  en: 'A: Please bring the documents.'
+                }
+              },
+              {
+                id: 'g192_okiru', word: '起きる・起きます', reading: 'おきる・おきます', category: '授業で習った言葉',
+                meaning: { en: 'to wake up', ja: '起きる' },
+                example: {
+                  ja: '<ruby>毎朝<rt>まいあさ</rt></ruby>6<ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きます。',
+                  en: 'I wake up at 6 every morning.'
+                }
+              },
+              {
+                id: 'g192_manin', word: '満員電車', reading: 'まんいんでんしゃ', category: '授業で習った言葉',
+                meaning: { en: 'crowded train', ja: '満員電車' },
+                example: {
+                  ja: '<ruby>毎朝<rt>まいあさ</rt></ruby>の<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>大変<rt>たいへん</rt></ruby>です。',
+                  en: 'The morning crowded train is tough.'
+                }
+              }
+            ];
+            localStorage.setItem('haku_all_custom_cards', JSON.stringify(customCards));
+            localStorage.setItem('haku_mylist_guest', JSON.stringify(customCards.map(c => c.id)));
+            localStorage.setItem('haku_ui_lang', 'en');
+          } else if (location.search.includes('__g192_mode=fallback')) {
+            localStorage.clear();
+            const unm = [
+              { id: 'g192_unmask_1', word: '戦争', reading: 'せんそう', category: 'Test', meaning: { en: 'war', ja: '戦争' }, example: { ja: '平和の大切さを学びます。', en: 'Learn peace.' } },
+              { id: 'g192_unmask_2', word: '利益', reading: 'りえき', category: 'Test', meaning: { en: 'profit', ja: '利益' }, example: { ja: '古いタンスを処分しました。', en: 'Disposed old chest.' } }
+            ];
+            localStorage.setItem('haku_all_custom_cards', JSON.stringify(unm));
+            localStorage.setItem('haku_mylist_guest', JSON.stringify(unm.map(c => c.id)));
+            localStorage.setItem('haku_ui_lang', 'en');
+          }
+        })();
+        </script>"""
+
+        _g192_fallback_run = r"""<script>
+        window.__g192FbErrs = [];
+        window.addEventListener('error', (e) => window.__g192FbErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g192FbErrs.slice() };
+            try {
+              document.getElementById('navQuiz')?.click();
+              document.getElementById('btnQuizScopeMylist')?.click();
+              document.getElementById('btnModeTest')?.click();
+              document.querySelector('.test-type-btn[data-test-type="fillblank"]')?.click();
+              document.getElementById('btnStartQuizSession')?.click();
+              const sBox = document.getElementById('quizSentenceBox');
+              const choiceEls = document.querySelectorAll('#quizChoicesContainer .quiz-choice-card');
+              // Must NOT show unmasked sentence box as Fill-in-the-blank; must fall back cleanly to standard vocab quiz!
+              out.sentenceBoxHidden = !!(sBox && sBox.classList.contains('hidden'));
+              out.choiceCount = choiceEls.length;
+              out.promptText = (document.getElementById('quizQuestionPrompt')?.textContent || '').trim();
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g192_fb_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        _g192_jlpt_inj = r"""<script>
+        window.__g192JlptErrs = [];
+        window.addEventListener('error', (e) => window.__g192JlptErrs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g192JlptErrs.slice(), slotsPerQ: [], choiceCounts: [] };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_ui_lang', 'ja');
+              if (typeof window.openJlptQuizSetup === 'function') window.openJlptQuizSetup();
+              document.getElementById('jfqModeFill')?.click();
+              document.getElementById('jfqScopeAll')?.click();
+              document.getElementById('jfqBtnStart')?.click();
+              let postHighlight = false;
+              for (let q = 0; q < 10; q++) {
+                const fillText = document.getElementById('jfqFillSentenceText');
+                const slots = fillText ? fillText.querySelectorAll('.jfq-blank-slot').length : 0;
+                const choices = document.querySelectorAll('#jfqChoicesGrid .jfq-choice-card');
+                out.slotsPerQ.push(slots);
+                out.choiceCounts.push(choices.length);
+                if (q === 0 && choices.length > 0) {
+                  choices[0].click();
+                  const exJa = document.getElementById('jfqExampleJa');
+                  postHighlight = !!(exJa && exJa.querySelector('.jfq-target-underline'));
+                  document.getElementById('jfqBtnNext')?.click();
+                } else {
+                  document.getElementById('jfqBtnSkip')?.click();
+                }
+              }
+              out.postHighlight = postHighlight;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g192_jlpt_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        class _G192Handler(_hs192.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                rel = path.split('?', 1)[0].lstrip('/')
+                return os.path.join(REPO_ROOT, rel)
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean == '/index.html':
+                    raw = read_text('index.html')
+                    body_inj = _g192_fallback_run if '__g192_mode=fallback' in self.path else _g192_idx_run
+                    patched = raw.replace('<head>', '<head>' + _g192_preseed_head, 1).replace('</body>', body_inj + '</body>', 1)
+                    data = patched.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if clean == '/jlpt_n2_vocab_cards.html':
+                    raw = read_text('jlpt_n2_vocab_cards.html')
+                    data = raw.replace('</body>', _g192_jlpt_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args): pass
+
+        _srv192 = _hs192.ThreadingHTTPServer(('127.0.0.1', 0), _G192Handler)
+        _port192 = _srv192.server_address[1]
+        _th192.Thread(target=_srv192.serve_forever, daemon=True).start()
+        try:
+            _host_block192 = 'MAP *.firebaseio.com 127.0.0.1, MAP *.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+            for _ws192 in ('1280,900', '390,844'):
+                with tempfile.TemporaryDirectory() as _p192a:
+                    _r192a = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192a}',
+                         f'--window-size={_ws192}', f'--host-resolver-rules={_host_block192}',
+                         '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port192}/index.html?__g192_mode=masked'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m192a = re.search(r'<div id="__g192_idx_res__">([\s\S]*?)</div>', _r192a.stdout)
+                _res192a = json.loads(_html192.unescape(_m192a.group(1))) if _m192a else None
+                _qs192 = (_res192a or {}).get('questions') or []
+                _all_q_ok = (
+                    len(_qs192) == 5
+                    and all(
+                        q.get('isFillVisible')
+                        and q.get('slots', 0) >= 1
+                        and q.get('choiceCount') == 4
+                        and q.get('badges') == ['A', 'B', 'C', 'D']
+                        and not q.get('hasBrokenRuby')
+                        and q.get('shidaiOk')
+                        and q.get('tokuniOk')
+                        and q.get('mottekuruOk')
+                        for q in _qs192
+                    )
+                    and bool(_qs192[0].get('postAnswerHighlight'))
+                )
+                if not _res192a or not _res192a.get('ok') or _res192a.get('errs') or not _all_q_ok or _res192a.get('overflow', 99) > 2:
+                    g192_issues.append(f"実Chrome E2E index.html masked(G192 {_ws192}): {_res192a}")
+
+                with tempfile.TemporaryDirectory() as _p192b:
+                    _r192b = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192b}',
+                         f'--window-size={_ws192}', f'--host-resolver-rules={_host_block192}',
+                         '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port192}/index.html?__g192_mode=fallback'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m192b = re.search(r'<div id="__g192_fb_res__">([\s\S]*?)</div>', _r192b.stdout)
+                _res192b = json.loads(_html192.unescape(_m192b.group(1))) if _m192b else None
+                if (not _res192b or not _res192b.get('ok') or _res192b.get('errs')
+                    or not _res192b.get('sentenceBoxHidden')
+                    or _res192b.get('choiceCount') != 4):
+                    g192_issues.append(f"実Chrome E2E index.html fallback(G192 {_ws192}): {_res192b}")
+
+                with tempfile.TemporaryDirectory() as _p192c:
+                    _r192c = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192c}',
+                         f'--window-size={_ws192}', f'--host-resolver-rules={_host_block192}',
+                         '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port192}/jlpt_n2_vocab_cards.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m192c = re.search(r'<div id="__g192_jlpt_res__">([\s\S]*?)</div>', _r192c.stdout)
+                _res192c = json.loads(_html192.unescape(_m192c.group(1))) if _m192c else None
+                _jslots = (_res192c or {}).get('slotsPerQ') or []
+                _jcnts = (_res192c or {}).get('choiceCounts') or []
+                if (not _res192c or not _res192c.get('ok') or _res192c.get('errs')
+                    or len(_jslots) != 10 or not all(s >= 1 for s in _jslots)
+                    or len(_jcnts) != 10 or not all(c == 4 for c in _jcnts)
+                    or not _res192c.get('postHighlight')
+                    or _res192c.get('overflow', 99) > 2):
+                    g192_issues.append(f"実Chrome E2E jlpt_n2_vocab_cards.html(G192 {_ws192}): {_res192c}")
+        finally:
+            _srv192.shutdown()
+
+    if g192_issues:
+        fail("G192: 例文穴埋め失敗根本修正(〜次第/特に〜じゃない/複数ruby/活用形/複数出現/不可時自動フォールバック)＆5択化(A〜D,5)バグ修正＋JLPT横展開＋実Chrome E2E (FIX-208)", "; ".join(g192_issues[:5]))
+    else:
+        ok("G192: 例文穴埋め失敗根本修正（ルビ結合・〜次第/特に〜じゃない・括弧/中黒・全活用形・複数出現ネタバレ防止・不可時自動フォールバック）＆5択化(A〜D,5)バグ修正＋JLPT N2全10問100%空欄確認＆回答後下線ハイライト＋実Chrome E2E(PC1280/スマホ390) OK (FIX-208)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

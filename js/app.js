@@ -12478,50 +12478,532 @@
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
-  // Masks the target word in a ruby-tagged Japanese example sentence
-  function maskTargetWordInSentence(sentenceHtml, word) {
-    if (!sentenceHtml || !word) return sentenceHtml || '';
-    const cleanWord = word.replace(/<rt>[^<]*<\/rt>/g, '').replace(/<\/?ruby>/g, '').trim();
-    const blankHtml = '<span class="quiz-blank-slot" aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>';
-    let result = sentenceHtml;
+  // --- Ruby-Aware Japanese Target Matcher for Fill-in-the-blank & Example Highlight (FIX-208) ---
+  function quizKataToHira(s) {
+    return String(s || '').replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+  }
 
-    // 1. If the whole word is wrapped in a single ruby tag: <ruby>cleanWord<rt>...</rt></ruby>
-    // e.g. <ruby>水泳<rt>すいえい</rt></ruby> or <ruby>確認<rt>かくにん</rt></ruby>
-    const exactRubyRegex = new RegExp('<ruby>\\s*' + escapeRegex(cleanWord) + '\\s*<rt>[^<]*<\\/rt><\\/ruby>', 'g');
-    if (exactRubyRegex.test(sentenceHtml)) {
-      result = sentenceHtml.replace(exactRubyRegex, blankHtml);
-    } else {
-      // 2. Flexible per-character ruby:
-      // e.g. <ruby>作<rt>つく</rt></ruby>らない, <ruby>買<rt>か</rt></ruby>ってきた
-      const patternParts = [];
-      for (const ch of cleanWord) {
-        if (ch >= '\u4e00' && ch <= '\u9fff') {
-          patternParts.push('(?:<ruby>\\s*' + ch + '\\s*<rt>[^<]*<\\/rt><\\/ruby>|' + ch + ')');
-        } else {
-          patternParts.push(escapeRegex(ch));
+  function quizToHalfWidthAlnum(s) {
+    return String(s || '').replace(/[０-９Ａ-Ｚａ-ｚ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+  }
+
+  function tokenizeQuizRubyHtml(html) {
+    const tokens = [];
+    const re = /(<ruby\b[^>]*>[\s\S]*?<\/ruby>)|(<[^>]+>)/gi;
+    let lastIdx = 0;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      if (m.index > lastIdx) {
+        const txt = html.slice(lastIdx, m.index);
+        for (const ch of txt) {
+          tokens.push({ type: 'text', raw: ch, surface: ch, reading: quizKataToHira(ch) });
         }
       }
-      const flexibleRegex = new RegExp(patternParts.join(''), 'g');
-      if (flexibleRegex.test(sentenceHtml)) {
-        result = sentenceHtml.replace(flexibleRegex, blankHtml);
+      if (m[1]) {
+        const raw = m[1];
+        const inner = raw.replace(/^<ruby\b[^>]*>/i, '').replace(/<\/ruby>$/i, '');
+        const rtMatches = [];
+        let rtM;
+        const rtRe = /<rt\b[^>]*>([\s\S]*?)<\/rt>/gi;
+        while ((rtM = rtRe.exec(inner)) !== null) rtMatches.push(rtM[1]);
+        const base = inner
+          .replace(/<rt\b[^>]*>[\s\S]*?<\/rt>/gi, '')
+          .replace(/<rp\b[^>]*>[\s\S]*?<\/rp>/gi, '')
+          .replace(/<[^>]+>/g, '');
+        const read = rtMatches.length > 0 ? rtMatches.join('') : base;
+        tokens.push({ type: 'ruby', raw, surface: base, reading: quizKataToHira(read) });
+      } else if (m[2]) {
+        tokens.push({ type: 'tag', raw: m[2], surface: '', reading: '' });
+      }
+      lastIdx = re.lastIndex;
+    }
+    if (lastIdx < html.length) {
+      const txt = html.slice(lastIdx);
+      for (const ch of txt) {
+        tokens.push({ type: 'text', raw: ch, surface: ch, reading: quizKataToHira(ch) });
+      }
+    }
+    return tokens;
+  }
+
+  function buildQuizTokenCharMaps(tokens) {
+    let plainSurface = '';
+    const surfMap = [];
+    let plainReading = '';
+    const readMap = [];
+    for (let ti = 0; ti < tokens.length; ti++) {
+      const t = tokens[ti];
+      if (t.surface) {
+        const len = t.surface.length;
+        for (let ci = 0; ci < len; ci++) {
+          plainSurface += t.surface[ci];
+          surfMap.push({ tokIdx: ti, charOffset: ci, tokLen: len });
+        }
+      }
+      if (t.reading) {
+        const len = t.reading.length;
+        for (let ci = 0; ci < len; ci++) {
+          plainReading += t.reading[ci];
+          readMap.push({ tokIdx: ti, charOffset: ci, tokLen: len });
+        }
+      }
+    }
+    return { plainSurface, surfMap, plainReading, readMap };
+  }
+
+  function renderQuizTokenSpans(tokens, spans, replacer) {
+    const sorted = spans.slice().sort((a, b) => a.startTok - b.startTok || a.startCharOffset - b.startCharOffset);
+    const nonOverlap = [];
+    for (const sp of sorted) {
+      if (nonOverlap.length === 0) {
+        nonOverlap.push(sp);
       } else {
-        // 3. Fallback: ruby where cleanWord is contained inside the kanji portion
-        const anyRubyRegex = new RegExp('<ruby>\\s*[^<]*?' + escapeRegex(cleanWord) + '[^<]*?<rt>[^<]*<\\/rt><\\/ruby>', 'g');
-        if (anyRubyRegex.test(sentenceHtml)) {
-          result = sentenceHtml.replace(anyRubyRegex, blankHtml);
-        } else if (sentenceHtml.includes(cleanWord)) {
-          // 4. Exact plain text replacement (for words without kanji/ruby, e.g. よっつ, セール)
-          result = sentenceHtml.replace(cleanWord, blankHtml);
+        const prev = nonOverlap[nonOverlap.length - 1];
+        if (sp.startTok > prev.endTok || (sp.startTok === prev.endTok && sp.startCharOffset >= prev.endCharOffset)) {
+          nonOverlap.push(sp);
         }
       }
     }
 
-    // 5. Absolute Safety Net: If any <ruby> or <rt> wraps or follows the blank slot, PURGE IT!
+    let out = '';
+    let ti = 0;
+    let spIdx = 0;
+    while (ti < tokens.length) {
+      const sp = nonOverlap[spIdx];
+      if (!sp || ti < sp.startTok) {
+        out += tokens[ti].raw;
+        ti++;
+        continue;
+      }
+      if (ti === sp.startTok) {
+        const startTok = tokens[sp.startTok];
+        const endTok = tokens[sp.endTok];
+        if (sp.startCharOffset > 0 && startTok.surface) {
+          out += escapeHtml(startTok.surface.slice(0, sp.startCharOffset));
+        }
+        if (typeof replacer === 'function') {
+          let seg = '';
+          if (sp.startTok === sp.endTok) {
+            if (sp.startCharOffset === 0 && sp.endCharOffset === startTok.surface.length) {
+              seg = startTok.raw;
+            } else {
+              seg = escapeHtml(startTok.surface.slice(sp.startCharOffset, sp.endCharOffset));
+            }
+          } else {
+            seg += (sp.startCharOffset === 0) ? startTok.raw : escapeHtml(startTok.surface.slice(sp.startCharOffset));
+            for (let k = sp.startTok + 1; k < sp.endTok; k++) seg += tokens[k].raw;
+            seg += (sp.endCharOffset === endTok.surface.length) ? endTok.raw : escapeHtml(endTok.surface.slice(0, sp.endCharOffset));
+          }
+          out += replacer(seg);
+        } else {
+          out += replacer;
+        }
+
+        if (endTok.surface && sp.endCharOffset < endTok.surface.length) {
+          const nextSp = nonOverlap[spIdx + 1];
+          if (nextSp && nextSp.startTok === sp.endTok) {
+            out += escapeHtml(endTok.surface.slice(sp.endCharOffset, nextSp.startCharOffset));
+            spIdx++;
+            continue;
+          } else {
+            out += escapeHtml(endTok.surface.slice(sp.endCharOffset));
+          }
+        }
+        ti = sp.endTok + 1;
+        spIdx++;
+      }
+    }
+    return out;
+  }
+
+  function collectQuizAllSpans(plain, charMap, needles, requireTokenBoundary) {
+    const occupied = new Uint8Array(plain.length);
+    const spans = [];
+    const sortedNeedles = needles.slice().sort((a, b) => b.length - a.length);
+    const passes = requireTokenBoundary ? [true] : [true, false];
+    for (const alignedOnly of passes) {
+      for (const needle of sortedNeedles) {
+        if (!needle) continue;
+        let idx = 0;
+        while ((idx = plain.indexOf(needle, idx)) !== -1) {
+          const endPos = idx + needle.length;
+          let overlap = false;
+          for (let p = idx; p < endPos; p++) {
+            if (occupied[p]) { overlap = true; break; }
+          }
+          if (!overlap) {
+            const startInfo = charMap[idx];
+            const endInfo = charMap[endPos - 1];
+            if (startInfo && endInfo) {
+              const aligned = (startInfo.charOffset === 0) && (endInfo.charOffset === endInfo.tokLen - 1);
+              if (!alignedOnly || aligned) {
+                for (let p = idx; p < endPos; p++) occupied[p] = 1;
+                spans.push({
+                  startTok: startInfo.tokIdx,
+                  endTok: endInfo.tokIdx,
+                  startCharOffset: startInfo.charOffset,
+                  endCharOffset: endInfo.charOffset + 1
+                });
+              }
+            }
+          }
+          idx += 1;
+        }
+      }
+    }
+    return spans;
+  }
+
+  function generateQuizTargetConjugations(form) {
+    const strong = [];
+    const weak = [];
+    if (!form || form.length < 2) return { strong, weak };
+    const addS = s => { if (s && s !== form && !strong.includes(s)) strong.push(s); };
+    const addW = s => { if (s && s !== form && !strong.includes(s) && !weak.includes(s)) weak.push(s); };
+
+    if (form.endsWith('する')) {
+      const base = form.slice(0, -2);
+      const bases = [base];
+      if (base.endsWith('を') && base.length >= 2) bases.push(base.slice(0, -1));
+      const suruForms = [
+        'しませんでした', 'しなかった', 'しなければ', 'しました', 'しません', 'します', 'しなくて', 'しない',
+        'されて', 'された', 'される', 'されます', 'されました', 'されない', 'され',
+        'させて', 'させた', 'させる', 'させます', 'させない', 'させ',
+        'できる', 'できます', 'できました', 'できた', 'できて', 'できない', 'できなかった',
+        'すれば', 'しよう', 'した', 'して', 'せず', 'しろ', 'せよ', 'する'
+      ];
+      for (const b of bases) {
+        for (const sf of suruForms) addS(b + sf);
+      }
+      if (base.length >= 2 && !base.endsWith('を')) addW(base);
+      return { strong, weak };
+    }
+
+    if (form.endsWith('来る') || form.endsWith('くる')) {
+      const pre = form.slice(0, -2);
+      if (form.endsWith('来る')) {
+        ['来ませんでした', '来なかった', '来なければ', '来ました', '来ません', '来ます', '来なくて', '来ない', '来られる', '来られた', '来られて', '来られない', '来れば', '来よう', '来た', '来て'].forEach(s => addS(pre + s));
+        ['きませんでした', 'こなかった', 'こなければ', 'きました', 'きません', 'きます', 'こなくて', 'こない', 'きた', 'きて'].forEach(s => addS(pre + s));
+      } else {
+        ['きませんでした', 'こなかった', 'こなければ', 'きました', 'きません', 'きます', 'こなくて', 'こない', 'こられる', 'くれば', 'こよう', 'きた', 'きて'].forEach(s => addS(pre + s));
+      }
+      return { strong, weak };
+    }
+
+    if (form.endsWith('行く') || form.endsWith('いく')) {
+      const pre = form.slice(0, -2);
+      const head = form.endsWith('行く') ? '行' : 'い';
+      ['きませんでした', 'かなかった', 'かなければ', 'きました', 'きません', 'きます', 'かなくて', 'かない', 'った', 'って', 'ける', 'けた', 'けて', 'けない', 'けます', 'けば', 'こう'].forEach(s => addS(pre + head + s));
+      addW(pre + head + 'き');
+      return { strong, weak };
+    }
+
+    if (form === 'いい' || form === 'よい' || form === '良い') {
+      ['よくありませんでした', 'よくありません', 'よくなかった', 'よくなければ', 'よくない', 'よかった', 'よくて', 'よければ', 'よく', 'よい', '良かった', '良くない', '良く', '良い'].forEach(addS);
+      return { strong, weak };
+    }
+
+    if (form.endsWith('ですか')) {
+      const b = form.slice(0, -3);
+      ['ですか', 'でしたか', 'でございます', 'です', 'でした', 'じゃないですか', 'ではありませんか'].forEach(s => addS(b + s));
+    } else if (form.endsWith('です')) {
+      const b = form.slice(0, -2);
+      ['でございます', 'でございました', 'ではありませんでした', 'ではありません', 'じゃないです', 'でした', 'ですか'].forEach(s => addS(b + s));
+    } else if (form.endsWith('ますか')) {
+      const b = form.slice(0, -3);
+      ['ますか', 'ましたか', 'ません', 'ませんでした', 'ます', 'ました'].forEach(s => addS(b + s));
+    } else if (form.endsWith('ます')) {
+      const b = form.slice(0, -2);
+      ['ませんでした', 'ました', 'ません', 'ますか', 'ましたか'].forEach(s => addS(b + s));
+    }
+
+    const last = form[form.length - 1];
+    const stem = form.slice(0, -1);
+
+    if (last === 'て') addS(stem + 'た');
+    else if (last === 'た') addS(stem + 'て');
+    else if (last === 'で') addS(stem + 'だ');
+    else if (last === 'だ' && stem.length >= 2) addS(stem + 'で');
+
+    if (last === 'い' && stem.length >= 1) {
+      [
+        'くありませんでした', 'くありません', 'くなかった', 'くなければ', 'くなくて', 'くない',
+        'かったら', 'かった', 'くて', 'ければ', 'すぎる', 'すぎて', 'すぎた', 'そう', 'く', 'さ'
+      ].forEach(e => addS(stem + e));
+    }
+
+    if ((last === 'な' || last === 'だ') && stem.length >= 2) {
+      ['な', 'に', 'だ', 'です', 'だった', 'でした', 'じゃない', 'ではない', 'で'].forEach(e => addS(stem + e));
+      addW(stem);
+    }
+
+    const godanTable = {
+      'う': { i: 'い', a: 'わ', e: 'え', o: 'お', te: 'って', ta: 'った' },
+      'く': { i: 'き', a: 'か', e: 'け', o: 'こ', te: 'いて', ta: 'いた' },
+      'ぐ': { i: 'ぎ', a: 'が', e: 'げ', o: 'ご', te: 'いで', ta: 'いだ' },
+      'す': { i: 'し', a: 'さ', e: 'せ', o: 'そ', te: 'して', ta: 'した' },
+      'つ': { i: 'ち', a: 'た', e: 'て', o: 'と', te: 'って', ta: 'った' },
+      'ぬ': { i: 'に', a: 'な', e: 'ね', o: 'の', te: 'んで', ta: 'んだ' },
+      'ぶ': { i: 'び', a: 'ば', e: 'べ', o: 'ぼ', te: 'んで', ta: 'んだ' },
+      'む': { i: 'み', a: 'ま', e: 'め', o: 'も', te: 'んで', ta: 'んだ' },
+      'る': { i: 'り', a: 'ら', e: 'れ', o: 'ろ', te: 'って', ta: 'った' }
+    };
+
+    if (last === 'る') {
+      [
+        'ませんでした', 'なかった', 'なければ', 'ました', 'ません', 'ます', 'なくて', 'ない',
+        'られました', 'られません', 'られます', 'られなかった', 'られない', 'られて', 'られた', 'られる', 'られ',
+        'させました', 'させます', 'させない', 'させて', 'させた', 'させる', 'させ',
+        'たかった', 'たくない', 'たい', 'ながら', 'すぎる', 'すぎて', 'すぎた', 'やすい', 'にくい',
+        'れば', 'よう', 'ずに', 'ず', 'ぬ', 'たら', 'たり', 'た', 'て', 'ろ', 'よ'
+      ].forEach(e => addS(stem + e));
+    }
+
+    if (godanTable[last]) {
+      const g = godanTable[last];
+      [
+        g.i + 'ませんでした', g.i + 'ました', g.i + 'ません', g.i + 'ます',
+        g.a + 'なかった', g.a + 'なければ', g.a + 'なくて', g.a + 'ない',
+        g.a + 'れました', g.a + 'れます', g.a + 'れない', g.a + 'れて', g.a + 'れた', g.a + 'れる', g.a + 'れ',
+        g.a + 'せました', g.a + 'せます', g.a + 'せない', g.a + 'せて', g.a + 'せた', g.a + 'せる', g.a + 'せ',
+        g.e + 'ませんでした', g.e + 'ました', g.e + 'ません', g.e + 'ます',
+        g.e + 'なかった', g.e + 'ない', g.e + 'て', g.e + 'た', g.e + 'る', g.e + 'ば',
+        g.o + 'う',
+        g.i + 'たかった', g.i + 'たくない', g.i + 'たい', g.i + 'ながら', g.i + 'やすい', g.i + 'にくい', g.i + 'すぎる', g.i + 'すぎた',
+        g.a + 'ずに', g.a + 'ず', g.a + 'ぬ',
+        g.ta + 'ら', g.ta + 'り', g.ta, g.te
+      ].forEach(e => addS(stem + e));
+      if ((stem + g.i).length >= 2) addW(stem + g.i);
+    }
+
+    if (last === 'る' && stem.length >= 2) addW(stem);
+    if (last === 'に' && stem.length >= 2) addW(stem);
+
+    return { strong, weak };
+  }
+
+  function expandQuizTargetVariants(rawWord) {
+    const clean = String(rawWord || '').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '').replace(/<\/?ruby>/gi, '').trim();
+    if (!clean) return { exact: [], splitTilde: [] };
+
+    const kanjiNumMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9', '十': '10', '零': '0' };
+    const rawForms = new Set();
+    const addForm = s => {
+      const t = String(s || '').trim();
+      if (t) {
+        rawForms.add(t);
+        const hw = quizToHalfWidthAlnum(t);
+        if (hw !== t) rawForms.add(hw);
+      }
+    };
+
+    addForm(clean);
+    const noParens = clean.replace(/[（(][^）)]*[）)]/g, '').replace(/[【\[][^】\]]*[】\]]/g, '').trim();
+    if (noParens) addForm(noParens);
+
+    if (/[（(]\s*する\s*[）)]/.test(clean) && noParens) addForm(noParens + 'する');
+
+    const parenRe = /[（(]([^）)]+)[）)]/g;
+    let pm;
+    while ((pm = parenRe.exec(clean)) !== null) {
+      let inner = pm[1].trim();
+      const exMatch = inner.match(/^例[：:]\s*(.+)$/);
+      if (exMatch) inner = exMatch[1].trim();
+      if (inner && inner.length >= 2 && !/^(接続|時間|費用|量|自動詞|他動詞|名詞|動詞|形容詞|副詞|敬語|丁寧|普通|口語|文語|否定|肯定|〜ない|~ない)$/.test(inner) && !/[・\/]/.test(inner)) {
+        if (/[ぁ-んァ-ヶ一-龥]/.test(inner) && !/[A-Za-z]/.test(inner)) addForm(inner);
+      }
+    }
+
+    const expanded = new Set();
+    for (const f of Array.from(rawForms)) {
+      expanded.add(f);
+      if (/[・\/／、,;；]/.test(f)) {
+        for (const part of f.split(/[・\/／、,;；]/)) {
+          const pt = part.trim();
+          if (pt) expanded.add(pt);
+        }
+      }
+    }
+
+    const exact = [];
+    const splitTilde = [];
+    const pushExact = s => {
+      const t = String(s || '').trim();
+      if (t && !exact.includes(t)) exact.push(t);
+    };
+
+    for (const f of Array.from(expanded)) {
+      const strippedPunct = f.replace(/[？?！!。、.,]+$/g, '').trim();
+      const noEdgeTilde = strippedPunct.replace(/^[〜~～…・\s]+|[〜~～…・\s]+$/g, '').trim();
+      if (!noEdgeTilde) continue;
+
+      if (/[〜~～]/.test(noEdgeTilde)) {
+        const segs = noEdgeTilde.split(/[〜~～]+/).map(s => s.trim()).filter(Boolean);
+        if (segs.length >= 2) splitTilde.push(segs);
+        const longest = segs.slice().sort((a, b) => b.length - a.length)[0];
+        if (longest && longest.length >= 2) pushExact(longest);
+      } else {
+        pushExact(noEdgeTilde);
+        if (noEdgeTilde.startsWith('させて') && noEdgeTilde.length >= 5) pushExact(noEdgeTilde.slice(1));
+        if (/[ヶかカ箇]月/.test(noEdgeTilde)) {
+          ['か月', 'ヶ月', 'カ月', '箇月'].forEach(k => pushExact(noEdgeTilde.replace(/[ヶかカ箇]月/g, k)));
+        }
+        if (noEdgeTilde.length === 1 && kanjiNumMap[noEdgeTilde]) pushExact(kanjiNumMap[noEdgeTilde]);
+      }
+    }
+
+    exact.sort((a, b) => b.length - a.length);
+    return { exact, splitTilde };
+  }
+
+  function findQuizTargetSpansInTokens(tokens, rawWord, rawReading) {
+    const { plainSurface, surfMap, plainReading, readMap } = buildQuizTokenCharMaps(tokens);
+    const { exact, splitTilde } = expandQuizTargetVariants(rawWord);
+    const hasEdgeTilde = /[〜~～]/.test(String(rawWord || ''));
+
+    // Pass 1: Middle-tilde split patterns (e.g. 特に〜じゃない, 〜から〜の間に)
+    for (const segs of splitTilde) {
+      if (segs.length === 2) {
+        const [a, b] = segs;
+        const aVariants = [a, ...generateQuizTargetConjugations(a).strong];
+        const bVariants = [b, ...generateQuizTargetConjugations(b).strong];
+        const splitSpans = [];
+        for (const av of aVariants) {
+          for (const bv of bVariants) {
+            const re = new RegExp(`(${escapeRegex(av)})([^。！？!?\\n]{1,14}?)(${escapeRegex(bv)})`, 'g');
+            let m;
+            while ((m = re.exec(plainSurface)) !== null) {
+              const aStart = m.index;
+              const aEnd = aStart + m[1].length - 1;
+              const bStart = aStart + m[1].length + m[2].length;
+              const bEnd = bStart + m[3].length - 1;
+              const s1 = surfMap[aStart], e1 = surfMap[aEnd];
+              const s2 = surfMap[bStart], e2 = surfMap[bEnd];
+              if (s1 && e1 && s2 && e2) {
+                splitSpans.push(
+                  { startTok: s1.tokIdx, endTok: e1.tokIdx, startCharOffset: s1.charOffset, endCharOffset: e1.charOffset + 1 },
+                  { startTok: s2.tokIdx, endTok: e2.tokIdx, startCharOffset: s2.charOffset, endCharOffset: e2.charOffset + 1 }
+                );
+              }
+            }
+          }
+        }
+        if (splitSpans.length > 0) return splitSpans;
+      }
+    }
+
+    // Pass 2: Exact surface + strong conjugations (masks all occurrences in A/B dialogues)
+    const strongSet = [];
+    const weakSet = [];
+    const pushU = (arr, s) => { if (s && !arr.includes(s)) arr.push(s); };
+    for (const cand of exact) {
+      if (cand.length === 1 && /^[ぁ-ん]$/.test(cand) && hasEdgeTilde) continue;
+      pushU(strongSet, cand);
+      if (cand.length >= 2) {
+        const { strong, weak } = generateQuizTargetConjugations(cand);
+        for (const s of strong) if (s.length >= 2) pushU(strongSet, s);
+        for (const w of weak) if (w.length >= 2) pushU(weakSet, w);
+      }
+    }
+    let spans = collectQuizAllSpans(plainSurface, surfMap, strongSet, false);
+    if (spans.length > 0) return spans;
+
+    // Pass 3: Weak conjugations (bare verb stem / adverbial に-drop)
+    if (weakSet.length > 0) {
+      spans = collectQuizAllSpans(plainSurface, surfMap, weakSet, false);
+      if (spans.length > 0) return spans;
+    }
+
+    // Pass 4: Reading-based matching (token-boundary aligned, >=2 chars)
+    const readingBase = [];
+    if (rawReading) {
+      const { exact: rExact } = expandQuizTargetVariants(rawReading);
+      for (const rc of rExact) {
+        const h = quizKataToHira(rc);
+        if (h.length >= 2 && !readingBase.includes(h)) readingBase.push(h);
+      }
+    }
+    for (const cand of exact) {
+      const h = quizKataToHira(cand);
+      if (h.length >= 2 && !/[\u4e00-\u9fff]/.test(h) && !readingBase.includes(h)) readingBase.push(h);
+    }
+    if (readingBase.length > 0) {
+      const readStrong = [];
+      const readWeak = [];
+      for (const rb of readingBase) {
+        pushU(readStrong, rb);
+        const { strong, weak } = generateQuizTargetConjugations(rb);
+        for (const s of strong) if (s.length >= 2) pushU(readStrong, s);
+        for (const w of weak) if (w.length >= 2) pushU(readWeak, w);
+      }
+      spans = collectQuizAllSpans(plainSurface, surfMap, readStrong, true);
+      if (spans.length > 0) return spans;
+      spans = collectQuizAllSpans(plainReading, readMap, readStrong, true);
+      if (spans.length > 0) return spans;
+      if (readWeak.length > 0) {
+        spans = collectQuizAllSpans(plainSurface, surfMap, readWeak, true);
+        if (spans.length > 0) return spans;
+        spans = collectQuizAllSpans(plainReading, readMap, readWeak, true);
+        if (spans.length > 0) return spans;
+      }
+    }
+
+    return [];
+  }
+
+  // Masks the target word (including ruby compounds, tildes, parens, conjugations, multi-occurrences) in a Japanese example sentence
+  function maskTargetWordInSentence(sentenceHtml, word, reading = '') {
+    if (!sentenceHtml || !word) return sentenceHtml || '';
+    const safeHtml = (typeof formatRubyHtml === 'function') ? formatRubyHtml(sentenceHtml) : String(sentenceHtml);
+    const blankHtml = '<span class="quiz-blank-slot" aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>';
+    const tokens = tokenizeQuizRubyHtml(safeHtml);
+    const spans = findQuizTargetSpansInTokens(tokens, word, reading);
+    if (spans.length === 0) return safeHtml;
+
+    let result = renderQuizTokenSpans(tokens, spans, blankHtml);
+    // Absolute Safety Net: ensure no <ruby> or <rt> wraps or follows the blank slot
     result = result.replace(/<ruby>\s*(<span class="quiz-blank-slot"[^>]*>[^<]*<\/span>)\s*<rt>[^<]*<\/rt><\/ruby>/g, '$1');
     result = result.replace(/(<span class="quiz-blank-slot"[^>]*>[^<]*<\/span>)\s*<rt>[^<]*<\/rt>/g, '$1');
     result = result.replace(/<ruby>\s*([^<]*?<span class="quiz-blank-slot"[^>]*>[^<]*<\/span>[^<]*?)\s*<rt>[^<]*<\/rt><\/ruby>/g, '$1');
-
     return result;
+  }
+
+  function canCardBeFillBlank(card) {
+    if (!card || !card.word || !card.example || !card.example.ja) return false;
+    const masked = maskTargetWordInSentence(card.example.ja, card.word, card.reading || '');
+    return masked.includes('quiz-blank-slot');
+  }
+
+  function fillQuizChoicesToFour(existingChoices, targetCard) {
+    const out = [];
+    const usedIds = new Set();
+    const usedWords = new Set();
+    const pushCard = c => {
+      if (!c) return;
+      const w = String(c.word || '').trim();
+      if (!w || usedWords.has(w)) return;
+      if (c.id && usedIds.has(c.id)) return;
+      if (c.id) usedIds.add(c.id);
+      usedWords.add(w);
+      out.push(c);
+    };
+    const seedList = (Array.isArray(existingChoices) && existingChoices.length > 0) ? existingChoices : [targetCard];
+    seedList.forEach(pushCard);
+    if (targetCard && !usedWords.has(String(targetCard.word || '').trim())) {
+      pushCard(targetCard);
+    }
+    const primaryPool = (quizScope === 'all' ? getAllowedQuizCards() : (activeDeck && activeDeck.length >= 4 ? activeDeck : getAllowedQuizCards()));
+    for (const c of shuffleArray(primaryPool)) {
+      if (out.length >= 4) break;
+      if (c && (c.reading || c.word)) pushCard(c);
+    }
+    if (out.length < 4) {
+      for (const c of shuffleArray(getAllowedQuizCards())) {
+        if (out.length >= 4) break;
+        if (c && (c.reading || c.word)) pushCard(c);
+      }
+    }
+    return shuffleArray(out.slice(0, 4));
   }
 
   // Adaptive 2-tier question renderer (Plan A+B): splits trailing (English) sub-translation & scales font size by text length
@@ -12624,36 +13106,14 @@
   }
 
   // Safely highlight target word in example HTML with soft sakura underline without breaking <ruby> tags
-  function highlightQuizTargetInExample(exampleHtml, rawWord) {
+  function highlightQuizTargetInExample(exampleHtml, rawWord, rawReading = '') {
     if (!exampleHtml) return '';
     const safeHtml = formatRubyHtml(exampleHtml);
     if (!rawWord) return safeHtml;
-    const cleanTarget = String(rawWord).replace(/<rt>[^<]*<\/rt>/gi, '').replace(/<\/?ruby>/gi, '').replace(/[？?！!。、]/g, '').trim();
-    if (!cleanTarget || cleanTarget.length < 1) return safeHtml;
-
-    // 1. Try matching a <ruby>TARGET<rt>...</rt></ruby> directly
-    const rubyRe = new RegExp(`(<ruby>${escapeRegex(cleanTarget)}<rt>[^<]*<\\/rt><\\/ruby>)`);
-    if (rubyRe.test(safeHtml)) {
-      return safeHtml.replace(rubyRe, '<span class="quiz-target-underline">$1</span>');
-    }
-
-    // 2. Try matching plain text outside HTML tags
-    const parts = safeHtml.split(/(<[^>]+>)/g);
-    let highlighted = false;
-    let inRt = false;
-    const out = parts.map(part => {
-      if (part.startsWith('<')) {
-        if (/^<rt\b/i.test(part)) inRt = true;
-        else if (/^<\/rt>/i.test(part)) inRt = false;
-        return part;
-      }
-      if (!highlighted && !inRt && part.includes(cleanTarget)) {
-        highlighted = true;
-        return part.replace(cleanTarget, `<span class="quiz-target-underline">${cleanTarget}</span>`);
-      }
-      return part;
-    });
-    return out.join('');
+    const tokens = tokenizeQuizRubyHtml(safeHtml);
+    const spans = findQuizTargetSpansInTokens(tokens, rawWord, rawReading);
+    if (spans.length === 0) return safeHtml;
+    return renderQuizTokenSpans(tokens, spans, seg => `<span class="quiz-target-underline">${seg}</span>`);
   }
 
   let isQuizSessionActive = false;
@@ -13158,7 +13618,11 @@
   function startQuiz() {
     setQuizMode(currentQuizMode);
     updateQuizSetupUI();
-    const sourcePool = getQuizSourcePoolForScope(quizScope);
+    let sourcePool = getQuizSourcePoolForScope(quizScope);
+    if (currentQuizMode === 'test' && currentTestSubtype === 'fillblank') {
+      const fillable = sourcePool.filter(canCardBeFillBlank);
+      if (fillable.length >= 2) sourcePool = fillable;
+    }
 
     if (sourcePool.length < 2) {
       showQuizSession();
@@ -13302,6 +13766,13 @@
     let choices = [];
     const exObj = quizCurrentQuestion.example || {};
     const exTransResolved = exObj[currentLang] || exObj.en || exObj.zh_TW || exObj.ko || '';
+    const maskedFillBlankHtml = (isTestMode && chosenTestType === 'fillblank')
+      ? maskTargetWordInSentence(exObj.ja || '', quizCurrentQuestion.word, quizCurrentQuestion.reading || '')
+      : '';
+    // Absolute safety net: NEVER show an unmasked sentence as a Fill-in-the-blank question
+    if (isTestMode && chosenTestType === 'fillblank' && !maskedFillBlankHtml.includes('quiz-blank-slot')) {
+      chosenTestType = 'quiz';
+    }
     currentQuestionMeta = {
       mode: currentQuizMode,
       type: chosenTestType,
@@ -13320,17 +13791,22 @@
       }
       if (sentenceBox) {
         sentenceBox.classList.remove('hidden');
-        if (sentenceText) sentenceText.innerHTML = maskTargetWordInSentence(exObj.ja || '', quizCurrentQuestion.word);
+        if (sentenceText) sentenceText.innerHTML = maskedFillBlankHtml;
         if (sentenceTrans) {
           if (isMultilingualEnabled && currentQuestionMeta.sentenceTrans) {
             let transText = currentQuestionMeta.sentenceTrans.replace(/<br\s*\/?>/gi, '<br/>');
             transText = transText.replace(/\([ぁ-んァ-ヶ一-龥]+\)/g, '_____');
-            const cleanTargetWord = (quizCurrentQuestion.word || '').replace(/<rt>[^<]*<\/rt>/g, '').replace(/<\/?ruby>/g, '').trim();
-            if (cleanTargetWord) {
-              transText = transText.replace(new RegExp(escapeRegex(cleanTargetWord), 'g'), '_____');
+            const { exact: transTargets } = expandQuizTargetVariants(quizCurrentQuestion.word || '');
+            for (const tw of transTargets) {
+              if (tw.length >= 2) {
+                transText = transText.replace(new RegExp(escapeRegex(tw), 'g'), '_____');
+              }
             }
             if (quizCurrentQuestion.reading) {
-              transText = transText.replace(new RegExp(escapeRegex(quizCurrentQuestion.reading), 'g'), '_____');
+              const cleanRead = String(quizCurrentQuestion.reading).replace(/^[〜~～]+|[〜~～]+$/g, '').trim();
+              if (cleanRead.length >= 2) {
+                transText = transText.replace(new RegExp(escapeRegex(cleanRead), 'g'), '_____');
+              }
             }
             sentenceTrans.innerHTML = transText;
             sentenceTrans.classList.remove('hidden');
@@ -13351,7 +13827,7 @@
           textEl.innerHTML = '';
         }
       }
-      if (hintEl) hintEl.textContent = quizCurrentQuestion.category || '';
+      if (hintEl) hintEl.textContent = isMultilingualEnabled ? (quizCurrentQuestion.category || '') : '';
 
       if (hasVerbConjugation) {
         const conj = conjugateJapaneseVerb(currentQuestionMeta.baseWord, quizCurrentQuestion.reading, quizCurrentQuestion.category);
@@ -13376,11 +13852,7 @@
         }
       }
       if (choices.length < 4) {
-        const candidatePool = (quizScope === 'all' ? getAllowedQuizCards() : (activeDeck && activeDeck.length >= 4 ? activeDeck : getAllowedQuizCards()));
-        const distractorCandidates = shuffleArray(candidatePool
-          .filter(c => c && c.id !== quizCurrentQuestion.id && c.word !== quizCurrentQuestion.word && (c.reading || c.word)))
-          .slice(0, 4 - choices.length);
-        choices = shuffleArray([quizCurrentQuestion, ...distractorCandidates]);
+        choices = fillQuizChoicesToFour(choices, quizCurrentQuestion);
       }
 
     } else if (isTestMode && chosenTestType === 'conjugation') {
@@ -13443,11 +13915,7 @@
         choices = shuffleArray(selectedForms);
       }
       if (choices.length < 4) {
-        const candidatePool = (quizScope === 'all' ? getAllowedQuizCards() : (activeDeck && activeDeck.length >= 4 ? activeDeck : getAllowedQuizCards()));
-        const distractorCandidates = shuffleArray(candidatePool
-          .filter(c => c && c.id !== quizCurrentQuestion.id && c.word !== quizCurrentQuestion.word && (c.reading || c.word)))
-          .slice(0, 4 - choices.length);
-        choices = shuffleArray([quizCurrentQuestion, ...distractorCandidates]);
+        choices = fillQuizChoicesToFour(choices, quizCurrentQuestion);
       }
 
     } else {
@@ -13467,11 +13935,7 @@
         hintEl.textContent = (isMultilingualEnabled && quizCurrentQuestion.category) ? quizCurrentQuestion.category : '';
       }
 
-      const candidatePool = (quizScope === 'all' ? getAllowedQuizCards() : (activeDeck && activeDeck.length >= 4 ? activeDeck : getAllowedQuizCards()));
-      const distractorCandidates = shuffleArray(candidatePool
-        .filter(c => c && c.id !== quizCurrentQuestion.id && (c.reading || c.word)))
-        .slice(0, 3);
-      choices = shuffleArray([quizCurrentQuestion, ...distractorCandidates]);
+      choices = fillQuizChoicesToFour([], quizCurrentQuestion);
     }
 
     const letters = ['A', 'B', 'C', 'D'];
@@ -13650,7 +14114,7 @@
       : '';
 
     if (exampleCard && exampleJaEl && rawExampleJa) {
-      exampleJaEl.innerHTML = highlightQuizTargetInExample(rawExampleJa, quizCurrentQuestion.word);
+      exampleJaEl.innerHTML = highlightQuizTargetInExample(rawExampleJa, quizCurrentQuestion.word, quizCurrentQuestion.reading || '');
       exampleCard.classList.remove('hidden');
       if (exampleTransBox) {
         exampleTransBox.classList.add('hidden');
