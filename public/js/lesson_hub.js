@@ -1592,31 +1592,34 @@
     const st = document.createElement('style');
     st.id = 'lh-review-v2-styles';
     st.textContent = `
-      /* Lesson Review v3 (FIX-203: Plan C Underline Tabs + Soft Blue Title + Plan 3 Vocab + Soft Sakura ② Before/After + Unified No-Today Calendar) */
+      /* Lesson Review v4 (FIX-207: 1-Row Clear Sky Hero #EBF5FF + White Card CTA + V1 Ultra-Sheer Sky #FAFCFF VOCAB w/ Vertical Divider + Soft Sakura ② PHRASE + Unified No-Today Calendar) */
       .lhr-hide-furi ruby rt { display: none !important; }
       .lhr-title-hero {
-        background: #EBF1FA; border: 1px solid #B8CAE4; color: #181D27;
-        padding: 16px 20px; margin-bottom: 10px;
-        display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        background: #EBF5FF; border: 1px solid #BFDCFA; color: #1F3B5C;
+        padding: 12px 16px; margin-bottom: 12px;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      }
+      .lhr-hero-left {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; flex: 1;
       }
       .lhr-date-badge {
-        display: inline-block; background: #283655; color: #FFFFFF; border-radius: 2px;
-        font-size: 12px; font-weight: 800; padding: 2px 9px; font-variant-numeric: tabular-nums;
+        display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #B6D7F8; color: #1E5A99; border-radius: 2px;
+        font-size: 12px; font-weight: 800; padding: 3px 9px; font-variant-numeric: tabular-nums; flex-shrink: 0;
       }
       .lhr-hero-title {
-        font-size: 1.25rem; font-weight: 800; color: #181D27; margin: 7px 0 0;
-        line-height: 1.32; letter-spacing: -0.01em;
+        font-size: 18px; font-weight: 800; color: #1F3B5C; margin: 0;
+        line-height: 1.35; letter-spacing: -0.01em;
       }
       .lhr-hero-cta {
-        background: #283655; color: #FFFFFF; border: 1px solid #283655; border-radius: 2px;
-        padding: 7px 14px; font-size: 12px; font-weight: 800; text-decoration: none;
+        background: #FFFFFF; color: #1E5A99; border: 1px solid #B6D7F8; border-radius: 2px;
+        padding: 7px 14px; font-size: 12.5px; font-weight: 700; text-decoration: none;
         display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
-        transition: background-color 0.14s ease;
+        transition: all 0.14s ease;
       }
-      .lhr-hero-cta:hover { background: #1C2740; border-color: #1C2740; }
+      .lhr-hero-cta:hover { background: #F5FAFF; border-color: #1E5A99; }
       .lhr-comment-yellow {
         background: #FFFDF7; border: 1px solid #E8DEC0; color: #5C4618;
-        border-radius: 0; padding: 11px 16px; margin-bottom: 16px; font-size: 13px; line-height: 1.68;
+        border-radius: 0; padding: 11px 16px; margin-bottom: 14px; font-size: 13px; line-height: 1.68;
       }
       .lhr-comment-badge {
         display: inline-block; background: #FFFFFF; border: 1px solid #E8DEC0; color: #6D5116;
@@ -1627,7 +1630,7 @@
         flex-wrap: wrap; border-bottom: 1px solid #DDE2EB; margin-bottom: 18px;
       }
       .lhr-u-tabs {
-        display: flex; align-items: center; gap: 20px; overflow-x: auto; scrollbar-width: none;
+        display: flex; align-items: center; gap: 20px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
       }
       .lhr-u-tabs::-webkit-scrollbar { display: none; }
       .lhr-u-tab {
@@ -1637,7 +1640,7 @@
         transition: color 0.14s ease, border-color 0.14s ease;
       }
       .lhr-u-tab:hover { color: #181D27; }
-      .lhr-u-tab.active { color: #181D27; font-weight: 700; border-bottom-color: #2F466B; }
+      .lhr-u-tab.active { color: #181D27; font-weight: 700; border-bottom-color: #1E5A99; }
       .lhr-u-tab.is-corr.active { border-bottom-color: #CC7D93; }
       .lhr-u-tab:focus:not(:focus-visible), .lhr-audio-btn:focus:not(:focus-visible), .lhr-lang-btn:focus:not(:focus-visible), .lhr-flat-switch:focus:not(:focus-visible) {
         outline: none; box-shadow: none;
@@ -1676,38 +1679,53 @@
       }
       .lhr-sec-head-left { display: flex; align-items: center; gap: 8px; }
       .lhr-pill-vocab {
-        background: #355078; color: #FFFFFF; font-size: 12px; font-weight: 800;
-        padding: 2px 8px; border-radius: 2px; letter-spacing: 0.03em;
-      }
-      .lhr-pill-phrase {
-        background: #FBEBF0; color: #A34E67; border: 1px solid #EBC2CE; font-size: 12px; font-weight: 800;
+        background: #EEF5FF; color: #26548A; border: 1px solid #C5DAF5; font-size: 11.5px; font-weight: 800;
         padding: 1px 8px; border-radius: 2px; letter-spacing: 0.03em;
       }
-      .lhr-sec-h3 { font-size: 15px; font-weight: 800; color: #2D4368; margin: 0; }
+      .lhr-pill-phrase {
+        background: #FBEBF0; color: #A34E67; border: 1px solid #EBC2CE; font-size: 11.5px; font-weight: 800;
+        padding: 1px 8px; border-radius: 2px; letter-spacing: 0.03em;
+      }
+      .lhr-sec-h3 { font-size: 14.5px; font-weight: 800; color: #283655; margin: 0; }
       .lhr-sec-h3.is-phrase { color: #283655; }
       .lhr-sec-link {
-        background: none; border: none; color: #2D4368; font-size: 12px; font-weight: 700;
+        background: none; border: none; color: #26548A; font-size: 12px; font-weight: 700;
         cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; padding: 0;
       }
       .lhr-sec-link:hover { text-decoration: underline; }
-      .lhr-vocab-box { border: 1px solid #C5D4EB; border-radius: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; background: #FFFFFF; }
-      .lhr-vocab-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
-      .lhr-vocab-tbl th { background: #E2EAF6; color: #1E2C4A; padding: 10px 13px; font-weight: 800; font-size: 12px; white-space: nowrap; }
-      .lhr-vocab-tbl td { padding: 11px 13px; border-bottom: 1px solid #E5EBF3; vertical-align: middle; }
-      .lhr-vocab-tbl tr:last-child td { border-bottom: none; }
-      .lhr-vocab-tbl td.lhr-word-col { background: #F7FAFE; white-space: nowrap; font-weight: 800; }
-      .lhr-word-jump-btn {
-        background: none; border: none; padding: 0; font-size: 15px; font-weight: 800; color: #1E3A63;
-        text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(45,67,104,0.32);
-        cursor: pointer; font-family: inherit;
+      .lhr-sec-link.is-pink { color: #A34E67; }
+      .lhr-vocab-box { border: 1px solid #CEDEF2; border-radius: 0; overflow: hidden; background: #FAFCFF; }
+      .lhr-v1-row {
+        display: grid; grid-template-columns: 205px minmax(0, 1fr) 52px; align-items: stretch;
+        border-bottom: 1px solid #E7EFF9; background: #FAFCFF; transition: background-color 0.14s ease;
       }
-      .lhr-word-jump-btn:hover { color: #283655; }
+      .lhr-v1-row:hover { background: #F4F9FF; }
+      .lhr-v1-row:last-child { border-bottom: none; }
+      .lhr-v1-cell-word {
+        padding: 13px 16px; border-right: 1px solid #E8F0FA;
+        display: flex; flex-direction: column; justify-content: center; min-width: 0;
+      }
+      .lhr-v1-cell-mean {
+        padding: 13px 16px; display: flex; flex-direction: column; justify-content: center; min-width: 0;
+      }
+      .lhr-v1-cell-audio {
+        padding: 10px 14px 10px 4px; display: flex; align-items: center; justify-content: flex-end;
+      }
+      .lhr-word-jump-btn {
+        background: none; border: none; padding: 0; text-align: left;
+        font-size: 16px; font-weight: 800; color: #223A61; line-height: 1.28;
+        text-decoration: none; cursor: pointer; font-family: inherit;
+      }
+      .lhr-word-jump-btn:hover { color: #1E5A99; }
+      .lhr-v1-read { font-size: 12px; font-weight: 600; color: #677E9E; margin-top: 2px; }
+      .lhr-v1-native { font-size: 14px; font-weight: 700; color: #181D27; line-height: 1.35; overflow-wrap: anywhere; }
+      .lhr-v1-en { font-size: 12px; font-weight: 500; color: #667085; margin-top: 2px; overflow-wrap: anywhere; }
       .lhr-audio-btn {
-        background: #FFFFFF; border: 1px solid #BACCE6; color: #2D4368; width: 28px; height: 28px;
+        background: #FFFFFF; border: 1px solid #C5DAF5; color: #26548A; width: 28px; height: 28px;
         border-radius: 2px; display: inline-flex; align-items: center; justify-content: center;
         cursor: pointer; flex-shrink: 0; transition: all 0.14s ease;
       }
-      .lhr-audio-btn:hover { background: #EBF1FA; border-color: #283655; color: #283655; }
+      .lhr-audio-btn:hover { background: #EEF5FF; border-color: #26548A; color: #1E5A99; }
       .lhr-audio-btn.is-pink { border-color: #EBC5D0; color: #A34E67; }
       .lhr-audio-btn.is-pink:hover { background: #FBEBF0; border-color: #A34E67; }
       .lhr-corr-box { border: 1px solid #F1CFD8; border-radius: 0; overflow: hidden; background: #FFFCFD; }
@@ -1732,14 +1750,14 @@
       .lhr-after-text { font-size: 15px; font-weight: 800; color: #181D27; line-height: 1.55; }
       .lhr-detail-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
       .lhr-word-card {
-        background: #FFFFFF; border: 1px solid #C5D4EB; border-radius: 0; overflow: hidden; box-shadow: none;
+        background: #FFFFFF; border: 1px solid #CEDEF2; border-radius: 0; overflow: hidden; box-shadow: none;
       }
       .lhr-word-card-head {
-        background: #EBF1FA; border-bottom: 1px solid #C5D4EB; padding: 12px 16px;
+        background: #F2F8FF; border-bottom: 1px solid #DCE9F9; padding: 12px 16px;
         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       }
       .lhr-word-num {
-        background: #355078; color: #FFFFFF; font-size: 12px; font-weight: 800;
+        background: #FFFFFF; border: 1px solid #C5DAF5; color: #26548A; font-size: 12px; font-weight: 800;
         padding: 1px 7px; border-radius: 2px; font-variant-numeric: tabular-nums;
       }
       .lhr-word-card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; font-size: 13px; }
@@ -1810,14 +1828,17 @@
         max-width: 100%; box-sizing: border-box;
       }
       @media (max-width: 640px) {
-        .lhr-title-hero { padding: 13px 14px; }
-        .lhr-hero-title { font-size: 1.1rem; }
+        .lhr-title-hero { padding: 11px 13px; gap: 9px; }
+        .lhr-hero-left { gap: 8px; }
+        .lhr-hero-title { font-size: 1rem; }
         .lhr-comment-yellow { padding: 10px 13px; }
         .lhr-word-card-head { padding: 10px 13px; }
         .lhr-word-card-body { padding: 12px 13px; }
         .lhr-corr-detail-card { padding: 13px 14px; }
-        .lhr-vocab-tbl th, .lhr-vocab-tbl td { padding: 9px 10px; font-size: 12.5px; }
-        .lhr-col-en { display: none; }
+        .lhr-v1-row { grid-template-columns: minmax(0, 1fr) 44px; }
+        .lhr-v1-cell-word { border-right: none; padding: 11px 14px 4px; grid-column: 1; }
+        .lhr-v1-cell-mean { padding: 0 14px 11px; grid-column: 1; }
+        .lhr-v1-cell-audio { grid-column: 2; grid-row: 1 / span 2; padding: 10px 12px 10px 0; }
         .lhr-note-grid, .lhr-cmp-grid, .lhr-corr-why-grid { grid-template-columns: minmax(0, 1fr); }
         .lhr-opt-group { width: 100%; justify-content: flex-end; }
       }
@@ -2181,18 +2202,21 @@
 
       const vocabRowsHtml = vList.map((v, idx) => {
         const speakTarget = (v.reading || v.word || '').replace(/'/g, "\\'");
+        const showEn = v.en && v.en !== v.native;
         return `
-          <tr>
-            <td class="lhr-word-col">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <button type="button" class="lhr-word-jump-btn" onclick="window.LessonHub.jumpToReviewWord(${idx})">${escapeHtml(v.word)}</button>
-                <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="${en ? 'Listen' : '発音を聞く'}">${LH_LINE_ICONS.volume}</button>
-              </div>
-            </td>
-            <td style="white-space:nowrap; color:#3E5D8B; font-weight:700;">${escapeHtml(v.reading || '')}</td>
-            <td style="color:#181D27; font-weight:600;">${escapeHtml(v.native || '')}</td>
-            <td class="lhr-col-en" style="color:#667085; font-size:12.5px;">${escapeHtml(v.en || '')}</td>
-          </tr>
+          <div class="lhr-v1-row">
+            <div class="lhr-v1-cell-word">
+              <button type="button" class="lhr-word-jump-btn" onclick="window.LessonHub.jumpToReviewWord(${idx})">${escapeHtml(v.word)}</button>
+              ${v.reading ? `<div class="lhr-v1-read">${escapeHtml(v.reading)}</div>` : ''}
+            </div>
+            <div class="lhr-v1-cell-mean">
+              <div class="lhr-v1-native">${escapeHtml(v.native || v.en || '')}</div>
+              ${showEn ? `<div class="lhr-v1-en">${escapeHtml(v.en)}</div>` : ''}
+            </div>
+            <div class="lhr-v1-cell-audio">
+              <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="${en ? 'Listen' : '発音を聞く'}">${LH_LINE_ICONS.volume}</button>
+            </div>
+          </div>
         `;
       }).join('');
 
@@ -2303,7 +2327,7 @@
               ${relList.length ? `
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px;">
                   <span style="font-weight:700; color:#667085;">${en ? 'Related:' : '関連語：'}</span>
-                  ${relList.map(r => `<span style="background:#EBF1FA; border:1px solid #C5D4EB; border-radius:2px; padding:1px 8px; color:#2D4368; font-weight:600;">${escapeHtml(r)}</span>`).join('')}
+                  ${relList.map(r => `<span style="background:#EEF5FF; border:1px solid #C5DAF5; border-radius:2px; padding:1px 8px; color:#26548A; font-weight:600;">${escapeHtml(r)}</span>`).join('')}
                 </div>
               ` : ''}
             </div>
@@ -2367,18 +2391,16 @@
             </div>
           ` : ''}
 
-          <!-- タイトル枠（淡ブルー #EBF1FA・均一1px細線・左太線なし・メタ文字なし） -->
+          <!-- タイトル枠（1行クリアスカイ #EBF5FF・白日付バッジ横並び・白ボタン「カードで復習 →」） -->
           <div class="lhr-title-hero">
-            <div style="min-width:0;">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span class="lhr-date-badge">${escapeHtml(currentRev.date)}</span>
-                ${currentRev.isSample ? `<span style="background:#FFFDF7; border:1px solid #E8DEC0; color:#6D5116; padding:1px 8px; border-radius:2px; font-size:11.5px; font-weight:700;">${en ? 'Sample' : '見本サンプル'}</span>` : ''}
-              </div>
+            <div class="lhr-hero-left">
+              <span class="lhr-date-badge">${escapeHtml(currentRev.date)}</span>
               <h3 class="lhr-hero-title">${escapeHtml(currentRev.title)}</h3>
+              ${currentRev.isSample ? `<span style="background:#FFFDF7; border:1px solid #E8DEC0; color:#6D5116; padding:1px 8px; border-radius:2px; font-size:11.5px; font-weight:700;">${en ? 'Sample' : '見本サンプル'}</span>` : ''}
             </div>
             ${vList.length ? `
               <a href="index.html" class="lhr-hero-cta">
-                ${LH_LINE_ICONS.layers}<span>${en ? `Study ${vList.length} words as Flashcards` : `この日の ${vList.length}語 をカードで復習`}</span>${LH_LINE_ICONS.arrowRight}
+                ${LH_LINE_ICONS.layers}<span>${en ? 'Review cards' : 'カードで復習'}</span>${LH_LINE_ICONS.arrowRight}
               </a>
             ` : ''}
           </div>
@@ -2428,17 +2450,7 @@
                     ${subTab === 'overview' ? `<button type="button" class="lhr-sec-link" onclick="window.LessonHub.switchReviewSubTab('vocab')"><span>${en ? 'See details' : '詳しい解説へ'}</span>${LH_LINE_ICONS.arrowRight}</button>` : ''}
                   </div>
                   <div class="lhr-vocab-box">
-                    <table class="lhr-vocab-tbl">
-                      <thead>
-                        <tr>
-                          <th>${en ? 'Word' : '単語'}</th>
-                          <th>${en ? 'Reading' : '読み'}</th>
-                          <th>${escapeHtml(nativeHeader)}</th>
-                          <th class="lhr-col-en">English</th>
-                        </tr>
-                      </thead>
-                      <tbody>${vocabRowsHtml}</tbody>
-                    </table>
+                    ${vocabRowsHtml}
                   </div>
                 </section>
               ` : ''}
@@ -2450,7 +2462,7 @@
                       <span class="lhr-pill-phrase">PHRASE</span>
                       <h3 class="lhr-sec-h3 is-phrase">${en ? `Natural Rephrasing (${gList.length})` : `今日の自然な言い換え・添削（${gList.length}件）`}</h3>
                     </div>
-                    ${subTab === 'overview' ? `<button type="button" class="lhr-sec-link" style="color:#283655;" onclick="window.LessonHub.switchReviewSubTab('corr')"><span>${en ? 'Why?' : '詳しい理由を見る'}</span>${LH_LINE_ICONS.arrowRight}</button>` : ''}
+                    ${subTab === 'overview' ? `<button type="button" class="lhr-sec-link is-pink" onclick="window.LessonHub.switchReviewSubTab('corr')"><span>${en ? 'Why?' : '詳しい理由を見る'}</span>${LH_LINE_ICONS.arrowRight}</button>` : ''}
                   </div>
                   <div class="lhr-corr-box">
                     ${corrSummaryRowsHtml}

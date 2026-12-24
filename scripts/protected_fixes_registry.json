@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 206,
-  "min_regression_checks": 219,
+  "min_protected_fixes": 207,
+  "min_regression_checks": 220,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1240,6 +1240,12 @@
       "category": "新規生徒の追加・編集バグ根本修正（生徒本人RESTトークンによるFirestoreプロフィール確実保存・先生名簿teacherRosterのFirestore LWWクラウド自動同期/復元・生徒端末プロフィール自動反映・js/app.js追加編集一本化）",
       "requirement": "①auth.js(+public/)のaddStudent/updateStudentProfile/renameStudentで権限エラー(PERMISSION_DENIED)の原因だった共有fbDb直接setを廃止し、Firebase Auth作成/パスワード更新で得た生徒本人(studentId@haku.local)のREST idTokenを用いてwriteStudentProfileToFirestoreRest()でFirestore students/{studentId}へid/name/lang/profileNote/hidden/profileUpdatedAtをupdateMask付き安全PATCHすること（生徒スマホで「生徒0031/英語」へ化けるバグを根治）。②先生セッション中のみhaku@haku.localのRESTトークンでstudents/hakuのteacherRosterフィールドへpre-merge LWW非破壊同期(syncTeacherRosterToCloud/syncTeacherRosterFromCloud/mergeTeacherRosterMaps)し、別PC・iPad・キャッシュ削除後でも新規追加/編集/削除済み生徒名簿を自動復元しID重複採番(getNextStudentIdは削除記録も含む)を完全防止すること。③生徒端末ログイン時(verifyCloudLoginRest)および既存ログイン中(syncOwnProfileFromCloud)にクラウドの名前・言語を自動反映し、app.html(+public/+📱_日本語学習アプリ.html)のモーダル二重送信防止＆詳細ステータス通知、js/app.js(+public/)の新規追加・編集のAppAuth一本化、teacher_dashboard.html(+public/)のhaku-roster-synced自動再描画を維持すること",
       "automated_check": "verify_all_regressions.py:G190 (Static/Mirror/Zero-Direct-fbDb-Profile-Write Audit + PC 1280px & Mobile 390px Real Chrome Strict-Rule Mock Auth/Firestore E2E Verifying Add/Edit/Delete, Student Phone Correct Name+Lang Login, Cross-Device Teacher Roster Recovery & Next-ID Non-Collision, and Student Own-Profile Cloud Refresh)"
+    },
+    {
+      "id": "FIX-207",
+      "category": "授業の復習画面 最終確定デザイン（1行クリアスカイ#EBF5FFタイトルバー[白日付横並び＋白「カードで復習 →」ボタン]・V1辞書ノート風2段リスト極淡ブルー#FAFCFF[表見出し廃止・薄い縦線#E8F0FA・単語下線なし・右端音声揃え]・淡サクラピンク②PHRASE）",
+      "requirement": "js/lesson_hub.js(+public/js/lesson_hub.js)の授業の復習画面において、①タイトルバー(.lhr-title-hero)を1行横並びスリムバー(背景#EBF5FF・1px枠#BFDCFA・白日付バッジ#FFFFFF/#B6D7F8/#1E5A99の横にタイトル#1F3B5C・右端に白ベースボタン『カードで復習 →』[EN: Review cards →]、旧『この日のN語をカードで復習』廃止)へ刷新すること、②VOCAB一覧(.lhr-vocab-box)を従来の表ヘッダー付きテーブル(.lhr-vocab-tbl)からV1辞書・ノート風2段リスト(.lhr-v1-row：背景#FAFCFF・1px枠#CEDEF2・単語+読み列と意味+英語列の間に薄い1px縦区切り線#E8F0FA[スマホでは非表示]・単語ボタンは下線なし#223A61でクリックすると単語の解説へジャンプ・右端の音声ボタンがPHRASE行の音声ボタンと縦一直線に揃う構成)へ刷新すること、③淡サクラピンク②PHRASE(#FBEBF0/#A34E67・#FFFCFD・Before/After打消線ゼロ)および先生からのひとこと空欄時非表示/入力時クリーム黄表示・アンダーラインタブ(overflow-y:hidden)をすべて維持し、PC1280px/スマホ390pxで横はみ出し0pxを保証すること",
+      "automated_check": "verify_all_regressions.py:G191 (Static/Mirror/No-Legacy-Table Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html Verifying 1-Row Clear Sky #EBF5FF Hero with Inline Date+Title & White 「カードで復習」 CTA, V1 #FAFCFF VOCAB List with 1px Vertical Divider & Right-Aligned Audio & Jump-to-Detail, Soft Sakura ② PHRASE, and Conditional Teacher Comment)"
     }
   ]
 }

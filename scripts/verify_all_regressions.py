@@ -6046,12 +6046,12 @@ window.addEventListener('load', () => {
         g126_issues.append("js/lesson_hub.js の .lhr-word-card に不要な上部太線(border-top:4px solid)が残存")
     for _tok in (
         '.lhr-title-hero {',
-        'background: #EBF1FA; border: 1px solid #B8CAE4;',
+        'background: #EBF5FF; border: 1px solid #BFDCFA;',
         'background: #FBEBF0; color: #A34E67; border: 1px solid #EBC2CE;',
         '.lhr-u-tab:focus:not(:focus-visible)',
     ):
         if _tok not in _lh126:
-            g126_issues.append(f"js/lesson_hub.js に復習ノート統一配色/フォーカス整理(FIX-142/FIX-203) '{_tok}' が欠落")
+            g126_issues.append(f"js/lesson_hub.js に復習ノート統一配色/フォーカス整理(FIX-142/FIX-207) '{_tok}' が欠落")
     if g126_issues:
         fail("G126: 復習ノート案A統一ネイビー配色＆カード上部太線撤去＆フォーカス枠整理 (FIX-142)", "; ".join(g126_issues[:5]))
     else:
@@ -14718,14 +14718,14 @@ window.addEventListener('load', async () => {
         if _forb187_app in _app187:
             g187_issues.append(f"app.html 生徒管理に削除済み要素 '{_forb187_app}' が残存")
 
-    # Lesson Review checks in js/lesson_hub.js
+    # Lesson Review checks in js/lesson_hub.js (hero & vocab palette refined in FIX-207)
     for _req187_lh in (
-        'background: #EBF1FA; border: 1px solid #B8CAE4;',
+        'background: #EBF5FF; border: 1px solid #BFDCFA;',
         'background: #FFFDF7; border: 1px solid #E8DEC0;',
-        'background: #E2EAF6; color: #1E2C4A;',
+        'background: #FAFCFF;',
         'background: #FBEBF0; color: #A34E67; border: 1px solid #EBC2CE;',
         'background: #FBEBF0; border: 1px solid #E7B8C6; color: #A34E67;',
-        'border: 1px solid #C5D4EB;',
+        'border: 1px solid #CEDEF2;',
         'border: 1px solid #F1CFD8;',
         'lhr-badge-before', 'lhr-badge-after', 'lhr-uni-cal',
         'const teacherCommentTrimmed = String(currentRev.teacherComment || \'\').trim();',
@@ -14931,7 +14931,7 @@ window.addEventListener('load', async () => {
                 _res187m = json.loads(_html187.unescape(_m187m.group(1))) if _m187m else None
                 if (not _res187m or not _res187m.get('ok') or _res187m.get('errs')
                     or _res187m.get('heroLeftBorderW') != '1px'
-                    or _res187m.get('heroBg') != 'rgb(235, 241, 250)'
+                    or _res187m.get('heroBg') != 'rgb(235, 245, 255)'
                     or _res187m.get('vocabTopBorderW') != '1px'
                     or _res187m.get('corrTopBorderW') != '1px'
                     or _res187m.get('phraseBg') != 'rgb(251, 235, 240)'
@@ -15688,6 +15688,187 @@ window.addEventListener('load', async () => {
         fail("G190: 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィール保存・先生名簿teacherRoster自動同期/復元・生徒端末自動反映）＋実Chrome E2E (FIX-206)", "; ".join(g190_issues[:5]))
     else:
         ok("G190: 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィールPATCH権限エラー0件・生徒スマホ正確な名前/言語反映・先生名簿teacherRoster別端末/キャッシュ消去復元＆ID衝突ゼロ・編集後生徒端末自動更新・削除伝播）＋PC1280/スマホ390実Chrome E2E OK (FIX-206)")
+
+    # -----------------------------------------------------------------
+    # [G191] 授業の復習画面 最終確定ブラッシュアップ（1行クリアスカイ#EBF5FFタイトルバー[白日付横並び＋白「カードで復習 →」ボタン]・
+    #        V1辞書ノート風2段リスト極淡ブルー#FAFCFF[表見出し廃止・薄い縦線#E8F0FA・単語下線なし・右端音声揃え]・
+    #        淡サクラピンク②PHRASE・先生ひとこと空時非表示）＋実Chrome E2E (FIX-207)
+    # -----------------------------------------------------------------
+    g191_issues = []
+    _lh191 = read_text('js/lesson_hub.js')
+    _pub_lh191 = read_text('public/js/lesson_hub.js')
+    if _lh191 != _pub_lh191:
+        g191_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+
+    for _req191 in (
+        'background: #EBF5FF; border: 1px solid #BFDCFA; color: #1F3B5C;',
+        '.lhr-hero-left {',
+        'background: #FFFFFF; border: 1px solid #B6D7F8; color: #1E5A99;',
+        "en ? 'Review cards' : 'カードで復習'",
+        'overflow-x: auto; overflow-y: hidden;',
+        'background: #EEF5FF; color: #26548A; border: 1px solid #C5DAF5;',
+        '.lhr-vocab-box { border: 1px solid #CEDEF2; border-radius: 0; overflow: hidden; background: #FAFCFF; }',
+        '.lhr-v1-row {',
+        'border-right: 1px solid #E8F0FA;',
+        'text-decoration: none; cursor: pointer;',
+        'background: #F2F8FF; border-bottom: 1px solid #DCE9F9;',
+    ):
+        if _req191 not in _lh191:
+            g191_issues.append(f"js/lesson_hub.js に確定仕様 '{_req191}' が欠落")
+
+    for _forb191 in ('lhr-vocab-tbl', 'をカードで復習'):
+        if _forb191 in _lh191:
+            g191_issues.append(f"js/lesson_hub.js に廃止済み要素 '{_forb191}' が残存")
+
+    if CHROME_BIN and not g191_issues:
+        import http.server as _hs191, threading as _th191, html as _html191
+        _g191_inj = r"""<script>
+        window.__g191Errs = [];
+        window.addEventListener('error', (e) => window.__g191Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g191Errs.slice() };
+            try {
+              localStorage.clear();
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_current_student_id', '0020');
+              localStorage.setItem('haku_ui_lang', 'ja');
+              localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([
+                {
+                  id: 'rev_g191_main',
+                  date: '2026-12-08',
+                  title: '暮らし・カフェ・推し活トーク',
+                  teacherComment: '',
+                  vocab: [
+                    { word: '推し', reading: 'おし', native: '本命 / 最鍾意嘅推', en: 'favorite (idol/character), bias', examples: [{ jp: '<ruby>推<rt>お</rt></ruby>し', native: '本命', en: 'fav' }], noteJa: '解説', noteNative: '解說', compare: [], related: ['ファン'] },
+                    { word: '割り勘', reading: 'わりかん', native: 'AA制', en: 'splitting the bill' }
+                  ],
+                  grammar: [{ wrong: '四年前、日本のドラマを見ましたから。', correct: '四年前、日本のドラマを見たのをきっかけに。', whyJa: '理由。', whySub: '原因。' }],
+                  boards: []
+                },
+                {
+                  id: 'rev_g191_comment',
+                  date: '2026-12-01',
+                  title: 'カフェ会話',
+                  teacherComment: 'とても自然な会話でした！',
+                  vocab: [{ word: 'せっかく', reading: 'せっかく', native: '難得', en: 'rare chance' }],
+                  grammar: [],
+                  boards: []
+                }
+              ]));
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+
+              const hero = document.querySelector('#sec-review .lhr-title-hero');
+              const dateEl = document.querySelector('#sec-review .lhr-date-badge');
+              const titleEl = document.querySelector('#sec-review .lhr-hero-title');
+              const ctaEl = document.querySelector('#sec-review .lhr-hero-cta');
+              const vocabBox = document.querySelector('#sec-review .lhr-vocab-box');
+              const v1Row = document.querySelector('#sec-review .lhr-v1-row');
+              const wordCell = document.querySelector('#sec-review .lhr-v1-cell-word');
+              const wordBtn = document.querySelector('#sec-review .lhr-word-jump-btn');
+              const vAudio = document.querySelector('#sec-review .lhr-v1-cell-audio .lhr-audio-btn');
+              const pAudio = document.querySelector('#sec-review .lhr-corr-row .lhr-audio-btn');
+              const corrBox = document.querySelector('#sec-review .lhr-corr-box');
+              const phrasePill = document.querySelector('#sec-review .lhr-pill-phrase');
+
+              const dR = dateEl ? dateEl.getBoundingClientRect() : null;
+              const tR = titleEl ? titleEl.getBoundingClientRect() : null;
+              const vaR = vAudio ? vAudio.getBoundingClientRect() : null;
+              const paR = pAudio ? pAudio.getBoundingClientRect() : null;
+
+              out.heroBg = hero ? getComputedStyle(hero).backgroundColor : '';
+              out.heroBorderW = hero ? getComputedStyle(hero).borderLeftWidth : '';
+              out.dateBg = dateEl ? getComputedStyle(dateEl).backgroundColor : '';
+              out.titleInlineWithDate = !!(dR && tR && tR.left >= dR.right - 1 && Math.abs((dR.top + dR.height / 2) - (tR.top + tR.height / 2)) <= 14);
+              out.ctaBg = ctaEl ? getComputedStyle(ctaEl).backgroundColor : '';
+              out.ctaText = ctaEl ? ctaEl.textContent.trim() : '';
+              out.vocabBg = vocabBox ? getComputedStyle(vocabBox).backgroundColor : '';
+              out.hasV1Row = !!v1Row;
+              out.noLegacyTable = !vocabBox?.querySelector('table');
+              out.wordColDividerW = wordCell ? getComputedStyle(wordCell).borderRightWidth : '';
+              out.wordColDividerCol = wordCell ? getComputedStyle(wordCell).borderRightColor : '';
+              out.wordNoUnderline = wordBtn ? !getComputedStyle(wordBtn).textDecorationLine.includes('underline') : false;
+              out.audioRightAligned = !!(vaR && paR && Math.abs(vaR.right - paR.right) <= 4);
+              out.phraseBg = phrasePill ? getComputedStyle(phrasePill).backgroundColor : '';
+              out.corrBg = corrBox ? getComputedStyle(corrBox).backgroundColor : '';
+              out.noCommentHidden = !document.querySelector('#sec-review .lhr-comment-yellow');
+              out.overflow1 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Clicking word jumps to Vocab Details
+              wordBtn?.click();
+              out.jumpedToDetail = !!document.getElementById('lh-word-detail-0');
+              out.overflow2 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Selecting review with comment displays cream-yellow teacherComment box
+              window.LessonHub?.selectReview('rev_g191_comment');
+              const commEl = document.querySelector('#sec-review .lhr-comment-yellow');
+              out.commentVisible = !!commEl;
+              out.commentBg = commEl ? getComputedStyle(commEl).backgroundColor : '';
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g191_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script>"""
+        class _G191Handler(_hs191.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/mypage.html':
+                    data = read_text('mypage.html').replace('</body>', _g191_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv191 = _hs191.ThreadingHTTPServer(('127.0.0.1', 0), _G191Handler)
+        _port191 = _srv191.server_address[1]
+        _th191.Thread(target=_srv191.serve_forever, daemon=True).start()
+        try:
+            for _ws191 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd191:
+                    _r191 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws191}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd191}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port191}/mypage.html?mode=lesson&tab=review&__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m191 = re.search(r'<div id="__g191_res__">([\s\S]*?)</div>', _r191.stdout)
+                _res191 = json.loads(_html191.unescape(_m191.group(1))) if _m191 else None
+                _is_pc191 = _ws191.startswith('1280')
+                if (not _res191 or not _res191.get('ok') or _res191.get('errs')
+                    or _res191.get('heroBg') != 'rgb(235, 245, 255)'
+                    or _res191.get('heroBorderW') != '1px'
+                    or _res191.get('dateBg') != 'rgb(255, 255, 255)'
+                    or (_is_pc191 and not _res191.get('titleInlineWithDate'))
+                    or _res191.get('ctaBg') != 'rgb(255, 255, 255)'
+                    or _res191.get('ctaText') != 'カードで復習'
+                    or _res191.get('vocabBg') != 'rgb(250, 252, 255)'
+                    or not _res191.get('hasV1Row')
+                    or not _res191.get('noLegacyTable')
+                    or (_is_pc191 and _res191.get('wordColDividerW') != '1px')
+                    or (not _is_pc191 and _res191.get('wordColDividerW') != '0px')
+                    or not _res191.get('wordNoUnderline')
+                    or (_is_pc191 and not _res191.get('audioRightAligned'))
+                    or _res191.get('phraseBg') != 'rgb(251, 235, 240)'
+                    or _res191.get('corrBg') != 'rgb(255, 252, 253)'
+                    or not _res191.get('noCommentHidden')
+                    or not _res191.get('jumpedToDetail')
+                    or not _res191.get('commentVisible')
+                    or _res191.get('commentBg') != 'rgb(255, 253, 247)'
+                    or _res191.get('overflow1', 99) > 2
+                    or _res191.get('overflow2', 99) > 2):
+                    g191_issues.append(f"実Chrome E2E(G191 {_ws191}): {_res191}")
+        finally:
+            _srv191.shutdown()
+
+    if g191_issues:
+        fail("G191: 授業の復習画面 最終確定デザイン(1行クリアスカイ#EBF5FFタイトル＋白「カードで復習→」・V1極淡ブルー#FAFCFF＋薄い縦線VOCAB・淡サクラ②PHRASE)＋実Chrome E2E (FIX-207)", "; ".join(g191_issues[:5]))
+    else:
+        ok("G191: 授業の復習画面 最終確定デザイン（1行クリアスカイ#EBF5FFタイトルバー[白日付横並び＋白「カードで復習 →」]・V1辞書ノート風2段リスト極淡ブルー#FAFCFF[表見出し廃止・薄い縦線#E8F0FA・単語下線なし・右端音声揃え]・淡サクラピンク②PHRASE・ひとこと条件表示）＋PC1280/スマホ390実Chrome E2E OK (FIX-207)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
