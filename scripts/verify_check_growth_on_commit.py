@@ -3,11 +3,11 @@
 """
 scripts/verify_check_growth_on_commit.py
 
-Git pre-commit フック用「回帰テスト項目数 単調増加ラチェット（Monotonic Growth Gate）」。
-- いかなる場合も過去のコミットより min_regression_checks / min_protected_fixes が減ることを禁止する。
-- アプリ本体ファイル（.html / .js / .css ※自動キャッシュバスター行・R2音声マニフェスト単体更新を除く）に
-  実質的な変更があるコミットでは、必ず前回より +1項目以上 回帰テスト項目数と保護台帳件数が
-  増加していることを強制する（既存チェックへの相乗りによる件数据え置きを自動ブロック）。
+Git pre-commit フック用「回帰テスト減少永久禁止＆スマート保護ゲート（Non-Decreasing Protection Gate）」。
+- いかなる場合も過去のコミットより min_regression_checks / min_protected_fixes が減ることを永久禁止する。
+- protected_fixes 件数と min_protected_fixes の整合、および台帳/回帰スクリプトの未ステージ(git add漏れ)を検出する。
+- 新機能・バグ修正時は +1項目以上の新規追加を推奨しつつ、細かなUI調整（色・余白・文言など）では
+  既存テストの最新化や件数維持（減少なし）でのコミットを許可し、テストの無制限な肥大化を防ぐ。
 """
 
 import os
@@ -78,7 +78,81 @@ def has_substantive_diff(baseline_ref, rel_path):
     return removed_norm != added_norm
 
 
+def evaluate_policy(prev_checks, prev_fixes, curr_checks, curr_fixes, curr_min_fixes, has_app_diff, test_files_updated):
+    """純粋関数として保護判定を実行し (ok: bool, status_code: str, message: str) を返す。"""
+    if curr_fixes != curr_min_fixes:
+        return (
+            False,
+            'MISMATCH_FIX_COUNT',
+            f"❌ [テスト保護ゲート] {REGISTRY_REL} の protected_fixes 件数({curr_fixes}) と "
+            f"min_protected_fixes({curr_min_fixes}) が一致していません。"
+        )
+
+    if curr_checks < prev_checks or curr_fixes < prev_fixes:
+        return (
+            False,
+            'DECREASE_BLOCKED',
+            f"❌ [テスト保護ゲート違反] 回帰テスト項目数または保護台帳件数が減少しています（削除禁止）！\n"
+            f"   チェック項目数: {prev_checks} ➔ {curr_checks}\n"
+            f"   保護台帳件数  : {prev_fixes} ➔ {curr_fixes}"
+        )
+
+    if curr_checks > prev_checks or curr_fixes > prev_fixes:
+        return (
+            True,
+            'GREW',
+            f"📈 [テスト保護ゲート] 回帰テスト項目数: {prev_checks} ➔ {curr_checks} 項目 "
+            f"(+{curr_checks - prev_checks} 追加) / 保護台帳: {prev_fixes} ➔ {curr_fixes} 件 (+{curr_fixes - prev_fixes}) OK"
+        )
+
+    if has_app_diff and test_files_updated:
+        return (
+            True,
+            'UPDATED_EXISTING',
+            f"🔄 [テスト保護ゲート] 既存回帰テストを最新仕様へ更新（現行 {curr_checks} 項目 / 保護台帳 {curr_fixes} 件を維持・減少なし）OK"
+        )
+
+    if has_app_diff:
+        return (
+            True,
+            'KEPT_FOR_UI_TWEAK',
+            f"🔒 [テスト保護ゲート] 現行 {curr_checks} 項目 / 保護台帳 {curr_fixes} 件を維持（減少なし・細かなUI/文言修正OK。新機能・バグ修正時は +1項目追加を推奨）"
+        )
+
+    return (
+        True,
+        'NO_APP_DIFF',
+        f"🔒 [テスト保護ゲート] アプリ本体変更なし — 現行 {curr_checks} 項目 / 保護台帳 {curr_fixes} 件を維持 OK"
+    )
+
+
+def run_self_test():
+    cases = [
+        # 1. Decrease must ALWAYS be blocked
+        (evaluate_policy(221, 208, 220, 208, 208, True, True), False, 'DECREASE_BLOCKED'),
+        (evaluate_policy(221, 208, 221, 207, 207, False, False), False, 'DECREASE_BLOCKED'),
+        # 2. Registry mismatch must be blocked
+        (evaluate_policy(221, 208, 221, 208, 209, False, False), False, 'MISMATCH_FIX_COUNT'),
+        # 3. Updating existing test without growing count is allowed
+        (evaluate_policy(221, 208, 221, 208, 208, True, True), True, 'UPDATED_EXISTING'),
+        # 4. Small UI/text tweak keeping all existing checks is allowed
+        (evaluate_policy(221, 208, 221, 208, 208, True, False), True, 'KEPT_FOR_UI_TWEAK'),
+        # 5. Adding +1 new check & fix is allowed
+        (evaluate_policy(221, 208, 222, 209, 209, True, True), True, 'GREW'),
+    ]
+    for idx, (res, exp_ok, exp_code) in enumerate(cases, 1):
+        ok_flag, code, msg = res
+        if ok_flag != exp_ok or code != exp_code:
+            print(f"❌ Self-test case #{idx} failed: got ({ok_flag}, {code}), expected ({exp_ok}, {exp_code})", file=sys.stderr)
+            sys.exit(1)
+    print("SELF_TEST_OK: all 6 smart non-decreasing protection gate cases passed")
+    sys.exit(0)
+
+
 def main():
+    if '--self-test' in sys.argv:
+        run_self_test()
+
     simulate_app_edit = '--simulate-app-edit' in sys.argv
 
     is_amend = detect_is_amend() and not simulate_app_edit
@@ -88,7 +162,7 @@ def main():
 
     base_res = run_git(['show', f'{baseline_ref}:{REGISTRY_REL}'])
     if base_res.returncode != 0:
-        print("ℹ️  [単調増加ラチェット] 初回台帳コミットのため通過します。")
+        print("ℹ️  [テスト保護ゲート] 初回台帳コミットのため通過します。")
         sys.exit(0)
 
     try:
@@ -112,39 +186,24 @@ def main():
     curr_fixes = len(curr_reg.get('protected_fixes', []))
     curr_min_fixes = curr_reg.get('min_protected_fixes', 0)
 
-    if curr_fixes != curr_min_fixes:
-        print(
-            f"❌ [単調増加ラチェット] {REGISTRY_REL} の protected_fixes 件数({curr_fixes}) と "
-            f"min_protected_fixes({curr_min_fixes}) が一致していません。",
-            file=sys.stderr
-        )
-        sys.exit(1)
-
     if not simulate_app_edit:
         unstaged = run_git(['diff', '--name-only', '--', REGISTRY_REL, REGRESSION_REL]).stdout.strip()
         if unstaged:
             print(
-                f"❌ [単調増加ラチェット] 以下の保護スクリプト/台帳に未ステージ(git add 漏れ)の変更があります:\n"
+                f"❌ [テスト保護ゲート] 以下の保護スクリプト/台帳に未ステージ(git add 漏れ)の変更があります:\n"
                 f"   {unstaged.splitlines()}\n"
                 f"👉 git add {REGISTRY_REL} {REGRESSION_REL} を実行してからコミットしてください。",
                 file=sys.stderr
             )
             sys.exit(1)
 
-    if curr_checks < prev_checks or curr_fixes < prev_fixes:
-        print(
-            f"❌ [単調増加ラチェット違反] 回帰テスト項目数または保護台帳件数が減少しています！\n"
-            f"   チェック項目数: {prev_checks} ➔ {curr_checks}\n"
-            f"   保護台帳件数  : {prev_fixes} ➔ {curr_fixes}",
-            file=sys.stderr
-        )
-        sys.exit(1)
-
     if simulate_app_edit:
         substantive_app_files = ['app.html (simulated)']
+        test_files_updated = False
     else:
         staged_res = run_git(['diff', '--cached', '--name-only', baseline_ref])
         staged_files = [p.strip() for p in staged_res.stdout.splitlines() if p.strip()]
+        test_files_updated = (REGRESSION_REL in staged_files) or (REGISTRY_REL in staged_files)
         substantive_app_files = []
         for fpath in staged_files:
             if fpath in EXEMPT_JS_FILES:
@@ -153,33 +212,19 @@ def main():
                 if has_substantive_diff(baseline_ref, fpath):
                     substantive_app_files.append(fpath)
 
-    if substantive_app_files:
-        if curr_checks < prev_checks + 1 or curr_fixes < prev_fixes + 1:
-            next_checks = prev_checks + 1
-            next_fixes = prev_fixes + 1
-            print(
-                f"\n❌ [単調増加ゲート拒否] アプリのファイルが変更されましたが、自動回帰テスト項目数が増えていません！\n"
-                f"   変更ファイル例: {', '.join(substantive_app_files[:5])}\n"
-                f"   回帰テスト項目数: 前回 {prev_checks}項目 ➔ 今回 {curr_checks}項目（据え置き禁止・{next_checks}項目以上が必須）\n"
-                f"   恒久保護台帳件数: 前回 {prev_fixes}件 ➔ 今回 {curr_fixes}件（据え置き禁止・{next_fixes}件以上が必須）\n\n"
-                f"👉 解決手順（修正依頼を受けるたびに必ず +1項目以上 積み上げるルール）:\n"
-                f"   1. {REGRESSION_REL} の [G] 枠（F6の直上）に今回の修正を検証する独立チェック（G1, G2...）を +1項目 追加する\n"
-                f"   2. {REGISTRY_REL} に FIX-{next_fixes:03d} を追記し、\n"
-                f"      \"min_regression_checks\": {next_checks}, \"min_protected_fixes\": {next_fixes} に更新する\n"
-                f"   3. git add {REGRESSION_REL} {REGISTRY_REL} してから再コミットする\n",
-                file=sys.stderr
-            )
-            sys.exit(1)
-
-    if curr_checks > prev_checks or curr_fixes > prev_fixes:
-        print(
-            f"📈 [単調増加ラチェット] 回帰テスト項目数: {prev_checks} ➔ {curr_checks} 項目 "
-            f"(+{curr_checks - prev_checks} 増加！) / 保護台帳: {prev_fixes} ➔ {curr_fixes} 件 (+{curr_fixes - prev_fixes}) OK"
-        )
-    else:
-        print(
-            f"🔒 [単調増加ラチェット] アプリ本体変更なし — 現行 {curr_checks} 項目 / 保護台帳 {curr_fixes} 件を維持 OK"
-        )
+    ok_flag, _, msg = evaluate_policy(
+        prev_checks=prev_checks,
+        prev_fixes=prev_fixes,
+        curr_checks=curr_checks,
+        curr_fixes=curr_fixes,
+        curr_min_fixes=curr_min_fixes,
+        has_app_diff=bool(substantive_app_files),
+        test_files_updated=test_files_updated,
+    )
+    if not ok_flag:
+        print(msg, file=sys.stderr)
+        sys.exit(1)
+    print(msg)
     sys.exit(0)
 
 

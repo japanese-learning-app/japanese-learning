@@ -1764,8 +1764,8 @@
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=4239060969"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=0969526477"></script>
-<script src="user_progress.js?v=6113859510"></script>
+<script src="auth.js?v=3568673617"></script>
+<script src="user_progress.js?v=5843197373"></script>
 
 <script>
   // STAGES METADATA
@@ -2707,7 +2707,53 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const urlMode = params.get('mode');
+    const urlTab = params.get('tab');
+    const initLessonMode = (urlMode === 'lesson' || urlTab === 'review' || urlTab === 'homework' || urlTab === 'board');
+
+    const canAccessLessonModeNow = () => {
+      if (window.location.search.indexOf('__e2e_test=1') >= 0) return true;
+      return !!(window.AppAuth && typeof window.AppAuth.isLessonHubVisibleForCurrentUser === 'function' && window.AppAuth.isLessonHubVisibleForCurrentUser());
+    };
+
+    const syncGuestLessonNotice = () => {
+      let el = document.getElementById('mp-guest-lesson-notice');
+      const needsLogin = initLessonMode && !canAccessLessonModeNow();
+      if (!needsLogin) {
+        if (el) el.style.display = 'none';
+        return;
+      }
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'mp-guest-lesson-notice';
+        el.style.cssText = 'max-width:1060px; margin:0 auto 14px; background:#FFFDF7; border:1px solid #E8DEC0; color:#5C4618; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; font-weight:700;';
+        const firstSection = document.getElementById('sec-vocab');
+        if (firstSection && firstSection.parentNode) {
+          firstSection.parentNode.insertBefore(el, firstSection);
+        } else {
+          const targetParent = document.querySelector('.page-wrap') || document.body;
+          targetParent.insertBefore(el, targetParent.firstChild);
+        }
+      }
+      const en = isMpEn();
+      el.style.display = 'flex';
+      el.innerHTML = `
+        <span>${en ? 'Please log in to view your lesson review notes and homework.' : '授業の復習ノートを見るにはログインしてください。'}</span>
+        <button type="button" onclick="window.AppAuth && window.AppAuth.openLoginModal && window.AppAuth.openLoginModal()" style="background:#283655; color:#FFFFFF; border:none; border-radius:2px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer;">${en ? 'Log in' : 'ログイン'}</button>
+      `;
+    };
+
     const syncMypageUI = () => {
+      const allowLesson = canAccessLessonModeNow();
+      if (initLessonMode && allowLesson && mpCurrentPageMode !== 'lesson') {
+        applyMypageMode('lesson');
+        switchMypageTab(urlTab && ['review', 'homework', 'board'].includes(urlTab) ? urlTab : 'review');
+      } else if (!allowLesson && mpCurrentPageMode === 'lesson') {
+        applyMypageMode('self');
+        switchMypageTab('vocab');
+      }
+      syncGuestLessonNotice();
       updateProfileUI();
       const secVocab = document.getElementById('sec-vocab');
       if (secVocab && secVocab.style.display !== 'none') {
@@ -2723,6 +2769,12 @@
     if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
       window.AppAuth.onAuthStateChanged(() => {
         syncMypageUI();
+        if (canAccessLessonModeNow()) {
+          const u = window.AppAuth.getCurrentUser ? window.AppAuth.getCurrentUser() : null;
+          if (u && u.id && u.id !== 'haku' && u.id !== 'admin' && u.id !== 'guest' && window.UserProgress && typeof window.UserProgress.pullLessonHubForStudent === 'function') {
+            window.UserProgress.pullLessonHubForStudent(u.id, { force: true });
+          }
+        }
       });
     }
     window.addEventListener('haku-ui-lang-changed', () => {
@@ -2730,19 +2782,17 @@
       renderSavedQuizQuestions();
       renderLessonTopNotices();
     });
-    const params = new URLSearchParams(window.location.search);
-    const urlMode = params.get('mode');
-    const urlTab = params.get('tab');
-    const initLessonMode = (urlMode === 'lesson' || urlTab === 'review' || urlTab === 'homework' || urlTab === 'board');
-    applyMypageMode(initLessonMode ? 'lesson' : 'self');
-    const initialTab = urlTab
-      ? (urlTab === 'quiz' ? 'progress' : urlTab)
-      : (initLessonMode ? 'review' : 'vocab');
+    const allowOnInit = canAccessLessonModeNow();
+    const effectiveLessonMode = initLessonMode && allowOnInit;
+    applyMypageMode(effectiveLessonMode ? 'lesson' : 'self');
+    const initialTab = effectiveLessonMode
+      ? ((urlTab && ['review', 'homework', 'board'].includes(urlTab)) ? urlTab : 'review')
+      : ((urlTab && ['vocab', 'smart', 'progress', 'quiz'].includes(urlTab)) ? (urlTab === 'quiz' ? 'progress' : urlTab) : 'vocab');
     switchMypageTab(initialTab);
     syncMypageUI();
   });
 </script>
-<script src="js/lesson_hub.js?v=1972170729"></script>
+<script src="js/lesson_hub.js?v=5164358561"></script>
 
 </body>
 </html>

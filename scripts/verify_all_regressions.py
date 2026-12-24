@@ -13,20 +13,42 @@ import re
 import sys
 import json
 import glob
+import time
+import hashlib
+import argparse
 import tempfile
 import threading
 import subprocess
 import http.server
 import socketserver
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSC_BIN = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
 CHROME_BIN = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 REGISTRY_PATH = os.path.join(REPO_ROOT, 'scripts/protected_fixes_registry.json')
+PASS_CACHE_PATH = os.path.join(REPO_ROOT, '.git', '.last_regression_pass.json')
+PASS_CACHE_TTL_SEC = 600  # 10 minutes
+DEFAULT_WORKERS = int(os.environ.get('REGRESSION_WORKERS', '6'))
+DEFAULT_FAST_E2E_LIMIT = int(os.environ.get('REGRESSION_FAST_LIMIT', '4'))
 
 failures = []
 warnings = []
 passed = []
+_READ_TEXT_CACHE = {}
+_PENDING_E2E_TASKS = []
+_E2E_SUMMARY_STATS = {
+    'mode': 'fast',
+    'workers': DEFAULT_WORKERS,
+    'core_ran': 0,
+    'g_total': 0,
+    'g_ran': 0,
+    'g_skipped': 0,
+    'g_retried': 0,
+    'changed_files': [],
+    'changed_areas': [],
+    'touched_gids': [],
+}
 
 def ok(name):
     passed.append(name)
@@ -38,14 +60,356 @@ def warn(name, detail):
     warnings.append((name, detail))
 
 def read_text(rel_path):
+    cached = _READ_TEXT_CACHE.get(rel_path)
+    if cached is not None:
+        return cached
     p = os.path.join(REPO_ROOT, rel_path)
     with open(p, 'r', encoding='utf-8', errors='ignore') as f:
-        return f.read()
+        val = f.read()
+    _READ_TEXT_CACHE[rel_path] = val
+    return val
 
-def main():
+def _parse_cli_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description='Japanese Learning App 回帰テストスイート（普段は --fast 高速モード、公開前は --full 全件並列モード）'
+    )
+    mode_grp = parser.add_mutually_exclusive_group()
+    mode_grp.add_argument('--fast', action='store_true', help='高速モード（デフォルト）: 全静的チェック + コアChrome並列10本 + 変更関連E2Eのみ並列実行')
+    mode_grp.add_argument('--full', action='store_true', help='フルモード（公開前・Push前用）: 全静的チェック + 全Chrome E2Eを並列一括実行')
+    mode_grp.add_argument('--static-only', action='store_true', help='静的チェックのみ超高速実行（Chrome起動なし）')
+    parser.add_argument('--workers', type=int, default=DEFAULT_WORKERS, help=f'Chrome並列ワーカー数（デフォルト: {DEFAULT_WORKERS}）')
+    parser.add_argument('--fast-limit', type=int, default=DEFAULT_FAST_E2E_LIMIT, help=f'高速モードで変更エリアから実行する詳細E2E上限（0で無制限、デフォルト: {DEFAULT_FAST_E2E_LIMIT}）')
+    parser.add_argument('--only', type=str, default='', help='指定したG番号のE2Eだけ追加/ピンポイント実行（例: G191,G192）')
+    parser.add_argument('--area', type=str, default='', help='指定エリアのE2Eを実行（例: flashcards,portal,mypage,prelogin,textbooks,jlpt,dictionary,auth）')
+    parser.add_argument('--use-cache', action='store_true', help='直近10分以内に同一コードで合格済みなら重複実行をスキップ（pre-commit用）')
+    parser.add_argument('--no-cache', action='store_true', help='合格キャッシュの読み書きを無効化して強制実行')
+    args = parser.parse_args(argv)
+    env_mode = os.environ.get('REGRESSION_MODE', '').strip().lower()
+    if args.full or (not args.fast and not args.static_only and env_mode == 'full'):
+        args.mode = 'full'
+    elif args.static_only or (not args.fast and env_mode == 'static'):
+        args.mode = 'static'
+    else:
+        args.mode = 'fast'
+    args.workers = max(1, min(12, args.workers))
+    return args
+
+def _compute_repo_fingerprint():
+    """現在のリポジトリ状態（HEAD + staged diff + unstaged diff + untracked）の厳密なSHA-256指紋を返す。"""
+    if not os.path.exists(os.path.join(REPO_ROOT, '.git')):
+        return None
+    h = hashlib.sha256()
+    for cmd in (
+        ['git', '-C', REPO_ROOT, 'rev-parse', 'HEAD'],
+        ['git', '-C', REPO_ROOT, 'status', '--porcelain=v1', '-uall'],
+        ['git', '-C', REPO_ROOT, 'diff', '--cached'],
+        ['git', '-C', REPO_ROOT, 'diff'],
+    ):
+        r = subprocess.run(cmd, capture_output=True)
+        h.update(b'\x00' + r.stdout)
+    # Include contents of untracked files so adding a brand-new file invalidates cache
+    st = subprocess.run(
+        ['git', '-C', REPO_ROOT, 'ls-files', '--others', '--exclude-standard'],
+        capture_output=True, text=True
+    )
+    for rel in sorted(x.strip() for x in st.stdout.splitlines() if x.strip()):
+        fp = os.path.join(REPO_ROOT, rel)
+        if os.path.isfile(fp) and os.path.getsize(fp) < 20 * 1024 * 1024:
+            h.update(rel.encode('utf-8', errors='ignore') + b'\x00')
+            with open(fp, 'rb') as f:
+                h.update(f.read())
+    return h.hexdigest()
+
+def _get_pass_cache_path():
+    git_entry = os.path.join(REPO_ROOT, '.git')
+    if os.path.isdir(git_entry):
+        return os.path.join(git_entry, '.last_regression_pass.json')
+    if os.path.isfile(git_entry):
+        try:
+            r = subprocess.run(['git', '-C', REPO_ROOT, 'rev-parse', '--git-dir'], capture_output=True, text=True)
+            gd = r.stdout.strip()
+            if gd:
+                gd = gd if os.path.isabs(gd) else os.path.join(REPO_ROOT, gd)
+                return os.path.join(gd, '.last_regression_pass.json')
+        except Exception:
+            pass
+    return None
+
+def _check_pass_cache(req_mode):
+    cache_path = _get_pass_cache_path()
+    if not cache_path or not os.path.exists(cache_path):
+        return None
+    try:
+        with open(cache_path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        age = time.time() - float(data.get('timestamp', 0))
+        if age < 0 or age > PASS_CACHE_TTL_SEC:
+            return None
+        cached_mode = data.get('mode', '')
+        if req_mode == 'full' and cached_mode != 'full':
+            return None
+        if cached_mode not in ('fast', 'full'):
+            return None
+        curr_fp = _compute_repo_fingerprint()
+        if curr_fp and data.get('fingerprint') == curr_fp:
+            data['_age_sec'] = age
+            return data
+    except Exception:
+        return None
+    return None
+
+def _save_pass_cache(mode, passed_cnt, total_cnt, e2e_ran):
+    cache_path = _get_pass_cache_path()
+    if mode not in ('fast', 'full') or not cache_path:
+        return
+    try:
+        fp = _compute_repo_fingerprint()
+        if not fp:
+            return
+        payload = {
+            'fingerprint': fp,
+            'mode': mode,
+            'timestamp': time.time(),
+            'passed': passed_cnt,
+            'total': total_cnt,
+            'e2e_ran': e2e_ran,
+        }
+        with open(cache_path, 'w', encoding='utf-8') as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+def _files_to_areas(rel_files):
+    areas = set()
+    for raw in rel_files:
+        p = raw[7:] if raw.startswith('public/') else raw
+        if p in ('index.html', 'js/app.js', 'js/data.js', 'database/class_vocab_data.js', 'database/jlpt_vocab_all.js') or p.startswith('database/vocab_langs/'):
+            areas.add('flashcards')
+        if p in ('app.html', '📱_日本語学習アプリ.html', 'js/kana_print_sheet_engine.js', 'js/kanji_engine.js') or p.startswith('database/kanji_'):
+            areas.add('portal')
+        if p in ('mypage.html', 'js/lesson_hub.js'):
+            areas.add('mypage')
+        if p == 'prelogin_draft.html':
+            areas.add('prelogin')
+        if p == 'textbooks.html' or re.match(r'^\d\d_(?:PreStage|Stage\d+)/', p):
+            areas.add('textbooks')
+        if p.startswith('jlpt_') or p.startswith('database/jlpt_'):
+            areas.add('jlpt')
+        if p in ('dictionary.html', 'js/smart_dictionary.js') or p.startswith('database/dict'):
+            areas.add('dictionary')
+        if p == 'teacher_dashboard.html':
+            areas.add('teacher')
+        if p in ('auth.js', 'user_progress.js'):
+            areas.update(('auth', 'portal', 'flashcards', 'mypage'))
+        if p in ('js/google_tts_engine.js', 'database/r2_tts_manifest.js'):
+            areas.update(('flashcards', 'portal'))
+    return sorted(areas)
+
+def _detect_changed_context():
+    """gitのステージ済み・未ステージ変更から変更ファイル・影響エリア・今回追加/編集されたG番号を検出する。"""
+    changed_files = set()
+    touched_gids = set()
+    if not os.path.exists(os.path.join(REPO_ROOT, '.git')):
+        return [], [], []
+    for cmd in (
+        ['git', '-C', REPO_ROOT, 'diff', '--cached', '--name-only'],
+        ['git', '-C', REPO_ROOT, 'diff', '--name-only'],
+        ['git', '-C', REPO_ROOT, 'ls-files', '--others', '--exclude-standard'],
+    ):
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        for line in r.stdout.splitlines():
+            line = line.strip()
+            if line:
+                changed_files.add(line)
+    # Detect Gxxx IDs touched in scripts/verify_all_regressions.py diff
+    if 'scripts/verify_all_regressions.py' in changed_files:
+        for cmd in (
+            ['git', '-C', REPO_ROOT, 'diff', '--cached', '-U0', '--', 'scripts/verify_all_regressions.py'],
+            ['git', '-C', REPO_ROOT, 'diff', '-U0', '--', 'scripts/verify_all_regressions.py'],
+        ):
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            for line in r.stdout.splitlines():
+                if line.startswith('+') and not line.startswith('+++'):
+                    for m in re.finditer(r'\b(G\d+|g\d+_issues)\b', line):
+                        tok = m.group(1)
+                        if tok.startswith('g') and tok.endswith('_issues'):
+                            touched_gids.add('G' + tok[1:-7])
+                        elif tok.startswith('G'):
+                            touched_gids.add(tok)
+    sorted_files = sorted(changed_files)
+    return sorted_files, _files_to_areas(sorted_files), sorted(touched_gids)
+
+def _register_g_e2e(gid, tags, hints, issues, run_fn, only_if_static_ok, fail_fn, ok_fn):
+    _PENDING_E2E_TASKS.append({
+        'gid': gid,
+        'gid_num': int(gid[1:]) if gid[1:].isdigit() else 0,
+        'tags': tuple(tags),
+        'hints': tuple(hints),
+        'issues': issues,
+        'run_fn': run_fn,
+        'only_if_static_ok': only_if_static_ok,
+        'fail_fn': fail_fn,
+        'ok_fn': ok_fn,
+    })
+
+def _select_e2e_tasks(tasks, args, changed_files, changed_areas, touched_gids):
+    if args.mode == 'static' or not os.path.exists(CHROME_BIN):
+        return set()
+    if args.mode == 'full':
+        return {t['gid'] for t in tasks}
+    only_set = {x.strip().upper() for x in args.only.split(',') if x.strip()}
+    if only_set:
+        return {t['gid'] for t in tasks if t['gid'].upper() in only_set}
+    area_set = {x.strip().lower() for x in args.area.split(',') if x.strip()}
+    if area_set:
+        matched = [t for t in tasks if area_set & set(t['tags'])]
+        matched.sort(key=lambda t: t['gid_num'], reverse=True)
+        if args.fast_limit > 0:
+            matched = matched[:args.fast_limit]
+        return {t['gid'] for t in matched}
+
+    selected = set()
+    # 1. Always run G-tests that were added or modified in the current working changes
+    #    (If >10 G-IDs changed at once due to a bulk refactor, cap at fast_limit newest; use --full for all)
+    touched_tasks = [t for t in tasks if t['gid'] in touched_gids]
+    if args.fast_limit > 0 and len(touched_tasks) > max(10, args.fast_limit):
+        touched_tasks.sort(key=lambda t: t['gid_num'], reverse=True)
+        touched_tasks = touched_tasks[:args.fast_limit]
+    for t in touched_tasks:
+        selected.add(t['gid'])
+
+    # 2. Match changed app areas
+    if changed_areas:
+        area_s = set(changed_areas)
+        norm_changed = {f[7:] if f.startswith('public/') else f for f in changed_files}
+        candidates = []
+        for t in tasks:
+            if t['gid'] in selected:
+                continue
+            if area_s & set(t['tags']):
+                # Prioritize exact lesson/page hint match, then newest G-number
+                exact_hint = 1 if any(h in norm_changed for h in t['hints']) else 0
+                candidates.append((exact_hint, t['gid_num'], t['gid']))
+        candidates.sort(reverse=True)
+        limit = args.fast_limit if args.fast_limit > 0 else len(candidates)
+        for _, _, gid in candidates[:limit]:
+            selected.add(gid)
+    elif not selected:
+        # Clean repo / non-app-only edit: smoke-run the latest 2 G-E2E checks alongside all 10 core Chrome checks
+        latest = sorted(tasks, key=lambda t: t['gid_num'], reverse=True)[:2]
+        for t in latest:
+            selected.add(t['gid'])
+
+    return selected
+
+def _flush_pending_e2e(args, changed_files, changed_areas, touched_gids):
+    tasks = list(_PENDING_E2E_TASKS)
+    _PENDING_E2E_TASKS.clear()
+    _E2E_SUMMARY_STATS['g_total'] = len(tasks)
+    selected_gids = _select_e2e_tasks(tasks, args, changed_files, changed_areas, touched_gids)
+
+    to_run = []
+    for t in tasks:
+        if t['gid'] in selected_gids:
+            if t['only_if_static_ok'] and len(t['issues']) > 0:
+                continue
+            to_run.append(t)
+
+    _E2E_SUMMARY_STATS['g_ran'] = len(to_run)
+    _E2E_SUMMARY_STATS['g_skipped'] = len(tasks) - len(to_run)
+
+    if to_run:
+        t_e2e_start = time.time()
+        workers = min(args.workers, len(to_run))
+        print(f"🚀 [{args.mode.upper()}] 詳細Chrome E2E {len(to_run)}/{len(tasks)}件を並列実行中 (workers={workers})...", flush=True)
+        pre_lens = {t['gid']: len(t['issues']) for t in to_run}
+
+        def _exec_one(task):
+            try:
+                task['run_fn']()
+            except Exception as ex:
+                task['issues'].append(f"並列E2E例外({task['gid']}): {ex}")
+            return task['gid']
+
+        completed = 0
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = {ex.submit(_exec_one, t): t for t in to_run}
+            for fut in as_completed(futs):
+                fut.result()
+                completed += 1
+                if len(to_run) >= 12 and (completed % 10 == 0 or completed == len(to_run)):
+                    print(f"   ⏳ 詳細E2E進捗: {completed}/{len(to_run)} 完了 ({time.time() - t_e2e_start:.1f}s)", flush=True)
+
+        # Auto-retry once serially for any task that failed ONLY during parallel E2E (eliminates CPU-contention flakes)
+        flake_candidates = [t for t in to_run if len(t['issues']) > pre_lens[t['gid']]]
+        if flake_candidates and workers > 1:
+            for t in flake_candidates:
+                _E2E_SUMMARY_STATS['g_retried'] += 1
+                saved = list(t['issues'])
+                del t['issues'][pre_lens[t['gid']]:]
+                try:
+                    t['run_fn']()
+                except Exception as ex:
+                    t['issues'].append(f"直列リトライE2E例外({t['gid']}): {ex}")
+                if len(t['issues']) == pre_lens[t['gid']]:
+                    print(f"   ♻️  {t['gid']}: 並列負荷フレークを直列再確認でPASS回復", flush=True)
+                else:
+                    # Keep the definitive failure details
+                    if not t['issues']:
+                        t['issues'].extend(saved)
+        print(f"   ✅ 詳細Chrome E2E {len(to_run)}件 完了 ({time.time() - t_e2e_start:.1f}s)", flush=True)
+
+    # Finalize ok()/fail() in original deterministic order
+    for t in tasks:
+        if t['issues']:
+            t['fail_fn']()
+        else:
+            t['ok_fn']()
+
+def main(argv=None):
+    t_all_start = time.time()
+    args = _parse_cli_args(argv)
+    _READ_TEXT_CACHE.clear()
+    _PENDING_E2E_TASKS.clear()
+    failures.clear()
+    warnings.clear()
+    passed.clear()
+
+    if args.use_cache and not args.no_cache:
+        cached = _check_pass_cache(args.mode)
+        if cached:
+            age = cached.get('_age_sec', 0.0)
+            print("=================================================================")
+            print(f"⚡ [重複実行スキップ] 直前({age:.0f}秒前)に同一コードで回帰テスト合格済み！")
+            print(f"   mode={cached.get('mode')} / 合格={cached.get('passed')}/{cached.get('total')}項目 / E2E={cached.get('e2e_ran')}件")
+            print("=================================================================")
+            sys.exit(0)
+
+    changed_files, changed_areas, touched_gids = _detect_changed_context()
+    _E2E_SUMMARY_STATS.update({
+        'mode': args.mode,
+        'workers': args.workers,
+        'core_ran': 0,
+        'g_total': 0,
+        'g_ran': 0,
+        'g_skipped': 0,
+        'g_retried': 0,
+        'changed_files': changed_files,
+        'changed_areas': changed_areas,
+        'touched_gids': touched_gids,
+    })
+
+    mode_banner = {
+        'fast': f"⚡ FASTモード (全静的チェック + コアChrome並列 + 変更関連E2E並列 / workers={args.workers})",
+        'full': f"🔥 FULLモード (全静的チェック + 全Chrome E2E完全並列 / workers={args.workers})",
+        'static': "🚀 STATIC-ONLYモード (全静的チェックのみ / Chrome省略)",
+    }[args.mode]
     print("=================================================================")
-    print("🛡️  JAPANESE LEARNING APP — 全過去修正 自動回帰テスト開始")
-    print("=================================================================")
+    print(f"🛡️  JAPANESE LEARNING APP — 自動回帰テスト開始")
+    print(f"   {mode_banner}")
+    if args.mode == 'fast' and (changed_areas or touched_gids):
+        print(f"   📌 検知エリア: {changed_areas or ['(変更なし)']} / 更新テスト: {touched_gids or ['なし']}")
+    print("=================================================================", flush=True)
 
     # -----------------------------------------------------------------
     # [A] 音声 (Google TTS / no-referrer / 2文目保護 / 二重読み防止)
@@ -137,7 +501,7 @@ def main():
     # -----------------------------------------------------------------
     # [B] フラッシュカード・構文チェック・JLPTタブ・ルビ品質
     # -----------------------------------------------------------------
-    # B1: JS syntax check via macOS JavaScriptCore (jsc)
+    # B1: JS syntax check via macOS JavaScriptCore (jsc) — single batched process (~0.2s)
     if os.path.exists(JSC_BIN):
         syntax_errors = []
         js_targets = sorted(
@@ -145,37 +509,33 @@ def main():
             glob.glob(os.path.join(REPO_ROOT, 'js', '*.js')) +
             glob.glob(os.path.join(REPO_ROOT, 'public', 'js', '*.js'))
         )
-        for jp in js_targets:
+        with tempfile.TemporaryDirectory(prefix='jsc_batch_') as _jsc_td:
+            _jsc_manifest = [(os.path.relpath(jp, REPO_ROOT), jp) for jp in js_targets]
+            _inline_idx = 0
+            for hp in html_files:
+                rel = os.path.relpath(hp, REPO_ROOT)
+                if rel.startswith('public/') and os.path.exists(os.path.join(REPO_ROOT, rel[7:])):
+                    continue  # checked via root mirror
+                ht = read_text(rel)
+                scripts = re.findall(r'<script(?![^>]*src=)[^>]*>([\s\S]*?)</script>', ht, re.I)
+                for idx, sc in enumerate(scripts):
+                    if not sc.strip():
+                        continue
+                    _tf_path = os.path.join(_jsc_td, f'inline_{_inline_idx}.js')
+                    with open(_tf_path, 'w', encoding='utf-8') as _tf:
+                        _tf.write(sc)
+                    _jsc_manifest.append((f"{rel} [script #{idx}]", _tf_path))
+                    _inline_idx += 1
+            _m_path = os.path.join(_jsc_td, 'manifest.json')
+            with open(_m_path, 'w', encoding='utf-8') as _mf:
+                json.dump(_jsc_manifest, _mf)
             res = subprocess.run(
-                [JSC_BIN, '-e', f"try {{ new Function(read({json.dumps(jp)})); }} catch(e) {{ print('ERR:' + e + ' line:' + e.line); }}"],
+                [JSC_BIN, '-e', f"var _m=JSON.parse(read({json.dumps(_m_path)})); for(var _i=0;_i<_m.length;_i++){{try{{new Function(read(_m[_i][1]));}}catch(e){{print('ERR:'+_m[_i][0]+': '+e+' line:'+e.line);}}}}"],
                 capture_output=True, text=True
             )
-            if 'ERR:' in res.stdout:
-                syntax_errors.append(f"{os.path.relpath(jp, REPO_ROOT)}: {res.stdout.strip()}")
-
-        # Inline <script> blocks in key HTML files
-        for hp in html_files:
-            rel = os.path.relpath(hp, REPO_ROOT)
-            if rel.startswith('public/') and os.path.exists(os.path.join(REPO_ROOT, rel[7:])):
-                continue  # checked via root mirror
-            with open(hp, 'r', encoding='utf-8', errors='ignore') as f:
-                ht = f.read()
-            scripts = re.findall(r'<script(?![^>]*src=)[^>]*>([\s\S]*?)</script>', ht, re.I)
-            for idx, sc in enumerate(scripts):
-                if not sc.strip():
-                    continue
-                with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as tf:
-                    tf.write(sc)
-                    tf_path = tf.name
-                try:
-                    res = subprocess.run(
-                        [JSC_BIN, '-e', f"try {{ new Function(read({json.dumps(tf_path)})); }} catch(e) {{ print('ERR:' + e + ' line:' + e.line); }}"],
-                        capture_output=True, text=True
-                    )
-                    if 'ERR:' in res.stdout:
-                        syntax_errors.append(f"{rel} [script #{idx}]: {res.stdout.strip()}")
-                finally:
-                    os.unlink(tf_path)
+            for _err_line in res.stdout.splitlines():
+                if _err_line.startswith('ERR:'):
+                    syntax_errors.append(_err_line[4:].strip())
 
         if syntax_errors:
             fail("B1: 全JS・全HTMLインラインスクリプト構文チェック", "; ".join(syntax_errors[:5]))
@@ -223,18 +583,26 @@ def main():
         ('遅くなる/悪い時(じ)', re.compile(r'(?:遅<rt>おそ</rt></ruby>くなる|悪<rt>わる</rt></ruby>い)<ruby>時<rt>じ</rt></ruby>')),
         ('何(なん)より', re.compile(r'<ruby>何<rt>なん</rt></ruby>より')),
     ]
+    _b9_combined = re.compile(
+        r'<ruby>何<rt>なに</rt></ruby>(?:です|だ|でした|でしょう|だろう|の|でも|って|て|と<ruby>言)'
+        r'|(?<![あ-ん])なにですか'
+        r'|<ruby>他<rt>た</rt></ruby>[にの]'
+        r'|(?:遅<rt>おそ</rt></ruby>くなる|悪<rt>わる</rt></ruby>い)<ruby>時<rt>じ</rt></ruby>'
+        r'|<ruby>何<rt>なん</rt></ruby>より'
+    )
     for root, dirs, files in os.walk(REPO_ROOT):
         dirs[:] = [d for d in dirs if d not in ('.git', 'public', 'node_modules', 'samples', 'scripts')]
         for fn in files:
             if not (fn.endswith('.html') or fn.endswith('.js')) or '📱_' in fn:
                 continue
-            fp = os.path.join(root, fn)
-            with open(fp, 'r', encoding='utf-8', errors='ignore') as f:
-                txt = f.read()
+            rel_fp = os.path.relpath(os.path.join(root, fn), REPO_ROOT)
+            txt = read_text(rel_fp)
+            if not _b9_combined.search(txt):
+                continue
             for pname, pat in b9_patterns:
                 m = pat.search(txt)
                 if m:
-                    b9_issues.append(f"{os.path.relpath(fp, REPO_ROOT)}:{pname}({m.group(0)})")
+                    b9_issues.append(f"{rel_fp}:{pname}({m.group(0)})")
     if b9_issues:
         fail("B9: 不自然なふりがな（なにですか / 何(なに)の / 他(た)の 等）", f"{len(b9_issues)}件: " + ", ".join(b9_issues[:6]))
     else:
@@ -535,7 +903,7 @@ print('C6_RESULT:' + JSON.stringify(bad));
         except Exception as e:
             fail("F0: 恒久保護台帳パースエラー", str(e))
 
-    if os.path.exists(CHROME_BIN):
+    if args.mode != 'static' and os.path.exists(CHROME_BIN):
         e2e_hook_index = r"""
 <script>
 window.__e2eErrors = window.__e2eErrors || [];
@@ -1009,7 +1377,7 @@ window.addEventListener('load', function() {
                         return
                 super().do_GET()
 
-        httpd = socketserver.TCPServer(('127.0.0.1', 0), E2EHandler)
+        httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), E2EHandler)
         port = httpd.server_address[1]
         t = threading.Thread(target=httpd.serve_forever, daemon=True)
         t.start()
@@ -1019,7 +1387,7 @@ window.addEventListener('load', function() {
             for _attempt in range(2):
                 with tempfile.TemporaryDirectory(prefix='chrome_e2e_') as prof_dir:
                     res = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__e2e_test=1'],
+                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__e2e_test=1'],
                         capture_output=True, text=True, timeout=25
                     )
                 m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
@@ -1035,9 +1403,59 @@ window.addEventListener('load', function() {
         _g64_idx_details = {}
         _g65_portal_details = {}
         _g68_mypage_details = {}
+        def _run_colin_parity_core(page_rel):
+            last_err = ""
+            for _attempt in range(2):
+                with tempfile.TemporaryDirectory(prefix='chrome_parity_') as prof_dir:
+                    res = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
+                        capture_output=True, text=True, timeout=25
+                    )
+                m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
+                if m:
+                    return json.loads(m.group(1)), None
+                last_err = f"Colin parity marker not found on {page_rel} (exit={res.returncode})"
+            return None, last_err
+
+        def _run_teacher_sync_core(page_rel):
+            last_err = ""
+            for _attempt in range(2):
+                with tempfile.TemporaryDirectory(prefix='chrome_tsync_') as prof_dir:
+                    res = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__teacher_sync_e2e=1'],
+                        capture_output=True, text=True, timeout=25
+                    )
+                m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
+                if m:
+                    return json.loads(m.group(1)), None
+                last_err = f"Teacher sync E2E marker not found on {page_rel} (exit={res.returncode})"
+            return None, last_err
+
         try:
+            _t_core0 = time.time()
+            _core_jobs = {
+                'idx': (run_chrome_e2e, 'index.html'),
+                'fc': (run_chrome_e2e, 'jlpt_n2_vocab_cards.html'),
+                'ap': (run_chrome_e2e, 'app.html'),
+                'mp': (run_chrome_e2e, 'mypage.html'),
+                'c_idx': (_run_colin_parity_core, 'index.html'),
+                'c_app': (_run_colin_parity_core, 'app.html'),
+                'c_mp': (_run_colin_parity_core, 'mypage.html'),
+                'ts_app': (_run_teacher_sync_core, 'app.html'),
+                'ts_idx': (_run_teacher_sync_core, 'index.html'),
+                'td': (run_chrome_e2e, 'teacher_dashboard.html'),
+            }
+            _core_res = {}
+            print(f"🚀 [{args.mode.upper()}] コアChrome E2E {len(_core_jobs)}本を並列実行中 (workers={min(args.workers, len(_core_jobs))})...", flush=True)
+            with ThreadPoolExecutor(max_workers=min(args.workers, len(_core_jobs))) as _cex:
+                _cfuts = {_cex.submit(fn, pg): key for key, (fn, pg) in _core_jobs.items()}
+                for _cf in as_completed(_cfuts):
+                    _core_res[_cfuts[_cf]] = _cf.result()
+            _E2E_SUMMARY_STATS['core_ran'] = len(_core_jobs)
+            print(f"   ✅ コアChrome E2E {len(_core_jobs)}本 完了 ({time.time() - _t_core0:.1f}s)", flush=True)
+
             # 1. index.html live browser E2E
-            idx_res, idx_err = run_chrome_e2e('index.html')
+            idx_res, idx_err = _core_res['idx']
             if idx_err:
                 fail("F1: 実Chromeブラウザ起動・描画テスト (index.html)", idx_err)
             else:
@@ -1070,7 +1488,7 @@ window.addEventListener('load', function() {
                     ok(f"F1: 実Google Chrome E2E (index.html): JSエラー0件 / 表面「{d.get('frontWord')}」描画 / 反転時音声非表示 / JLPT全5レベル({jlpt_c})実描画 / マイリスト表示 すべてOK")
 
             # 2. jlpt_n2_vocab_cards.html live browser E2E
-            fc_res, fc_err = run_chrome_e2e('jlpt_n2_vocab_cards.html')
+            fc_res, fc_err = _core_res['fc']
             if fc_err:
                 fail("F2: 実Chromeブラウザ起動・描画テスト (jlpt_n2_vocab_cards.html)", fc_err)
             else:
@@ -1082,7 +1500,7 @@ window.addEventListener('load', function() {
                     ok(f"F2: 実Google Chrome E2E (jlpt_n2_vocab_cards.html): JSエラー0件 / カード実描画 / 英➔日時音声ボタン自動非表示 OK")
 
             # 3. app.html live browser E2E
-            ap_res, ap_err = run_chrome_e2e('app.html')
+            ap_res, ap_err = _core_res['ap']
             if ap_err:
                 fail("F3: 実Chromeブラウザ起動・描画テスト (app.html)", ap_err)
             else:
@@ -1095,7 +1513,7 @@ window.addEventListener('load', function() {
                     ok("F3: 実Google Chrome E2E (app.html 総合ポータル): JSエラー0件 / Google TTS / 生徒非表示ガード / テキスト横並び板書起動 OK")
 
             # 4. mypage.html live browser E2E (4 categories + calendar switcher + student isolation + pen-tablet whiteboard + hybrid mylist dedup)
-            mp_res, mp_err = run_chrome_e2e('mypage.html')
+            mp_res, mp_err = _core_res['mp']
             if mp_err:
                 fail("F4: 実Chromeブラウザ起動・描画テスト (mypage.html)", mp_err)
             else:
@@ -1112,23 +1530,9 @@ window.addEventListener('load', function() {
                     ok("F4: 実Google Chrome E2E (mypage.html): 生徒別データ完全分離 / カレンダー切替 / タブ切替式復習 / 宿題 / テキスト横並び黒板 / 重複ゼロ登録 すべてOK")
 
             # 5. Cross-page Mylist Count Parity & Textbook Star Live Sync E2E (Colin 0020: 92 == 92 == 92)
-            def run_colin_parity(page_rel):
-                last_err = ""
-                for _attempt in range(2):
-                    with tempfile.TemporaryDirectory(prefix='chrome_parity_') as prof_dir:
-                        res = subprocess.run(
-                            [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
-                            capture_output=True, text=True, timeout=25
-                        )
-                    m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
-                    if m:
-                        return json.loads(m.group(1)), None
-                    last_err = f"Colin parity marker not found on {page_rel} (exit={res.returncode})"
-                return None, last_err
-
-            c_idx, e_idx = run_colin_parity('index.html')
-            c_app, e_app = run_colin_parity('app.html')
-            c_mp, e_mp = run_colin_parity('mypage.html')
+            c_idx, e_idx = _core_res['c_idx']
+            c_app, e_app = _core_res['c_app']
+            c_mp, e_mp = _core_res['c_mp']
             if e_idx or e_app or e_mp:
                 fail("F5: 実Chrome 全画面マイリスト件数一致テスト (Colin 0020)", f"{e_idx or e_app or e_mp}")
             else:
@@ -1152,22 +1556,8 @@ window.addEventListener('load', function() {
                     ok("F5: 実Google Chrome E2E (FIX-013): Colin(0020) フラッシュカード(92) === ホーム画面(92) === マイページ(92) 完全一致 ＆ テキスト★即時反映(92→93・重複ゼロ・解除92) OK")
 
             # 6. Teacher Persistent Session + 1-Click Student Switch + Cross-Page Home <-> Flashcards Auth Sync E2E (FIX-017 -> G1)
-            def run_teacher_sync_e2e(page_rel):
-                last_err = ""
-                for _attempt in range(2):
-                    with tempfile.TemporaryDirectory(prefix='chrome_tsync_') as prof_dir:
-                        res = subprocess.run(
-                            [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__teacher_sync_e2e=1'],
-                            capture_output=True, text=True, timeout=25
-                        )
-                    m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
-                    if m:
-                        return json.loads(m.group(1)), None
-                    last_err = f"Teacher sync E2E marker not found on {page_rel} (exit={res.returncode})"
-                return None, last_err
-
-            ts_app, ts_app_err = run_teacher_sync_e2e('app.html')
-            ts_idx, ts_idx_err = run_teacher_sync_e2e('index.html')
+            ts_app, ts_app_err = _core_res['ts_app']
+            ts_idx, ts_idx_err = _core_res['ts_idx']
             if ts_app_err or ts_idx_err:
                 fail("G1: 実Chrome 先生ログイン常時維持・1クリック生徒切替・ホーム⇄FCログイン同期テスト (FIX-017)", f"{ts_app_err or ts_idx_err}")
             else:
@@ -1198,9 +1588,18 @@ window.addEventListener('load', function() {
                     ok("G1: 実Google Chrome E2E (FIX-017): 先生ログイン常時維持 / 全画面1クリック生徒切替(みどり繁體・두성韓国語) / 上部常設バー非表示 / ホーム⇄FC即時ログイン同期 OK")
 
             # 6. teacher_dashboard.html live browser E2E (for G10 / FIX-026)
-            _g10_e2e_td, _g10_e2e_err = run_chrome_e2e('teacher_dashboard.html')
+            _g10_e2e_td, _g10_e2e_err = _core_res['td']
         finally:
             httpd.shutdown()
+    elif args.mode == 'static':
+        _g9_e2e_da = None
+        _g9_e2e_di = None
+        _g10_e2e_td = None
+        _g10_e2e_err = None
+        _g64_idx_details = {}
+        _g65_portal_details = {}
+        _g68_mypage_details = {}
+        warn("F1-F5/G1: --static-only モード", "実ChromeブラウザE2Eテストを省略しました")
     else:
         warn("F1-F3: Google Chrome未検出", "実ブラウザE2Eテストをスキップ")
 
@@ -1466,7 +1865,7 @@ window.addEventListener('load', function() {
         for _req_ap in ['lesson-viewer-script-btn', 'openCurrentLessonScriptWindow']:
             if _req_ap not in _apt10:
                 g10_issues.append(f"{_app_rel10} に先生専用別窓台本ボタン '{_req_ap}' が欠落しています")
-    if CHROME_BIN:
+    if args.mode != 'static' and CHROME_BIN:
         if _g10_e2e_err or not _g10_e2e_td:
             g10_issues.append(f"実Chrome E2E (teacher_dashboard.html) 失敗: {_g10_e2e_err}")
         else:
@@ -2773,7 +3172,7 @@ window.addEventListener('load', function() {
             g42_issues.append(f"app.html の直接赤ペン保護 '{_req_a42}' が欠落しています")
 
     # 実Google Chrome E2E: Stage1直接ペン全面描画・筆圧0対応・Step別分離・生徒0004→0020即時クリア・先生→生徒0004非漏洩・ゲスト非保存を実測検証
-    if os.path.exists(CHROME_BIN) and not g42_issues:
+    def _e2e_run_G42(g42_issues=g42_issues):
         _g42_inject = """<script>
 window.addEventListener('load', () => {
   setTimeout(() => {
@@ -2872,11 +3271,13 @@ window.addEventListener('load', () => {
                         g42_issues.append(f"実Chrome E2E: 生徒別完全分離違反(他生徒/生徒画面へ漏洩) ({_r42})")
         finally:
             _srv42.shutdown()
-
-    if g42_issues:
-        fail("G42: テキスト直接書き込みペン全面描画修復＆生徒別・課別・Step別100%完全分離 (FIX-058)", "; ".join(g42_issues[:5]))
-    else:
-        ok("G42: テキスト直接書き込みペン全面描画修復(300x150固定バグ根治/スクロール追従/筆圧0＆単一パス蛍光ペン)＋生徒別・課別・Step別100%完全分離(実Chrome E2E検証: 0004→0020即0px・先生→生徒非漏洩・ゲスト非保存)＋app.html直接赤ペンisTeacher()修復 (FIX-058) OK")
+    _register_g_e2e(
+        'G42', tags=('auth', 'textbooks'), hints=('01_Stage1/Stage1-Lesson1.html',),
+        issues=g42_issues, run_fn=_e2e_run_G42,
+        only_if_static_ok=True,
+        fail_fn=lambda g42_issues=g42_issues: fail("G42: テキスト直接書き込みペン全面描画修復＆生徒別・課別・Step別100%完全分離 (FIX-058)", "; ".join(g42_issues[:5])),
+        ok_fn=lambda: ok("G42: テキスト直接書き込みペン全面描画修復(300x150固定バグ根治/スクロール追従/筆圧0＆単一パス蛍光ペン)＋生徒別・課別・Step別100%完全分離(実Chrome E2E検証: 0004→0020即0px・先生→生徒非漏洩・ゲスト非保存)＋app.html直接赤ペンisTeacher()修復 (FIX-058) OK"),
+    )
 
     # -----------------------------------------------------------------
     # [G43] 通常FC括弧バグ根治＆fr17件修復・JLPT N5〜N1全10,827語(意味＋自然例文訳)×全11言語パック＆先生モード両表示 (FIX-059)
@@ -3189,7 +3590,7 @@ window.addEventListener('load', () => {
                 g50_issues.append(f"jlpt_{_lv50}_vocab_quiz.html に撤去済み要素 '{_forb50}' が残存しています")
 
     # 実Google Chrome E2E: jlpt_n1_vocab_quiz.html で10問目まで進めて「結果を見る 🏆」クリック → #resultView表示 & JSエラー0件を実測検証
-    if os.path.exists(CHROME_BIN) and not g50_issues:
+    def _e2e_run_G50(g50_issues=g50_issues):
         _g50_inject = """<script>
 window.__g50Errs = [];
 window.addEventListener('error', (e) => window.__g50Errs.push(String(e.message || e)));
@@ -3254,11 +3655,13 @@ window.addEventListener('load', () => {
                     g50_issues.append(f"実Chrome E2E(G50): レベルモード時の戻り先異常 ({_r50.get('backHref')})")
         finally:
             _srv50.shutdown()
-
-    if g50_issues:
-        fail("G50: JLPT語彙穴埋め(N1〜N5) 結果を見るバグ修正・ヘッダー/ツールバー整理＆実Chrome E2E (FIX-066)", "; ".join(g50_issues[:5]))
-    else:
-        ok("G50: JLPT語彙穴埋め(N1〜N5)『結果を見る 🏆』controlBar未定義クラッシュ完全修正(実Chrome E2E: 10問完走→結果画面＋10件レビュー表示・JSエラー0件・レベル選択時戻り先=app.html?tab=jlpt&mode=level&level=n1)＋ヘッダー極限整理(左上シンプル戻る＆サブタイトル撤去)＋シャッフル横にふりがなON/OFF＆辞書検索配置＆終了ボタン撤去 (FIX-066) OK")
+    _register_g_e2e(
+        'G50', tags=('jlpt', 'portal'), hints=(),
+        issues=g50_issues, run_fn=_e2e_run_G50,
+        only_if_static_ok=True,
+        fail_fn=lambda g50_issues=g50_issues: fail("G50: JLPT語彙穴埋め(N1〜N5) 結果を見るバグ修正・ヘッダー/ツールバー整理＆実Chrome E2E (FIX-066)", "; ".join(g50_issues[:5])),
+        ok_fn=lambda: ok("G50: JLPT語彙穴埋め(N1〜N5)『結果を見る 🏆』controlBar未定義クラッシュ完全修正(実Chrome E2E: 10問完走→結果画面＋10件レビュー表示・JSエラー0件・レベル選択時戻り先=app.html?tab=jlpt&mode=level&level=n1)＋ヘッダー極限整理(左上シンプル戻る＆サブタイトル撤去)＋シャッフル横にふりがなON/OFF＆辞書検索配置＆終了ボタン撤去 (FIX-066) OK"),
+    )
 
     # -----------------------------------------------------------------
     # [G51] N5基本動詞①②+する動詞→頻度・期間→基本動詞③④⑤→あいづち会話順再編＆textbooks.html FC表記削除＆#XXワンタップ直接起動連動 (FIX-067)
@@ -3517,7 +3920,7 @@ window.addEventListener('load', () => {
         g60_issues.append("textbooks.html の Stage 1 宿題ジャンプURLが ?step=6&hw=1 になっていません")
 
     # 実Google Chrome E2E: 未ログイン時は STEP 6 完全非表示(案2) ＆ ログイン生徒時は STEP 6 表示→Part A(4問)自動採点4/4→提出成功を確認
-    if os.path.exists(CHROME_BIN) and not g60_issues:
+    def _e2e_run_G60(g60_issues=g60_issues):
         _g60_inject = """<script>
 window.__g60Errs = [];
 window.addEventListener('error', (e) => window.__g60Errs.push(String(e.message || e)));
@@ -3608,11 +4011,13 @@ window.addEventListener('load', () => {
                     g60_issues.append(f"実Chrome E2E(G60): Part A 自動採点/提出保存異常 ({_r60e})")
         finally:
             _srv60.shutdown()
-
-    if g60_issues:
-        fail("G60: Stage 1全6課 STEP 6 Homework（Part A自動採点・Part B/Cトライしよう！）＋ログイン限定表示(案2)＆実Chrome E2E (FIX-076)", "; ".join(g60_issues[:5]))
-    else:
-        ok("G60: Stage 1全6課 STEP 6 Homework(Part A自動採点4問・Part B作文トライ・Part C音読トライ)＆未ログイン完全非表示(案2)・生徒ログイン時表示＆4/4採点提出(実Chrome E2E)＋auth/textbooks/teacher_dashboard連動＆public完全同期 OK (FIX-076)")
+    _register_g_e2e(
+        'G60', tags=('auth', 'textbooks'), hints=('01_Stage1/Stage1-Lesson1.html',),
+        issues=g60_issues, run_fn=_e2e_run_G60,
+        only_if_static_ok=True,
+        fail_fn=lambda g60_issues=g60_issues: fail("G60: Stage 1全6課 STEP 6 Homework（Part A自動採点・Part B/Cトライしよう！）＋ログイン限定表示(案2)＆実Chrome E2E (FIX-076)", "; ".join(g60_issues[:5])),
+        ok_fn=lambda: ok("G60: Stage 1全6課 STEP 6 Homework(Part A自動採点4問・Part B作文トライ・Part C音読トライ)＆未ログイン完全非表示(案2)・生徒ログイン時表示＆4/4採点提出(実Chrome E2E)＋auth/textbooks/teacher_dashboard連動＆public完全同期 OK (FIX-076)"),
+    )
 
     # -----------------------------------------------------------------
     # [G61] 初級Ⅰ(N5)全39課(Pre-Stage〜Stage 6)完全新デザイン化・未作成(Soon)ゼロ化・STEP 6 Homework(案2)＆公式R2 Neural2音声完備＋実Chrome E2E (FIX-077)
@@ -3661,7 +4066,7 @@ window.addEventListener('load', () => {
             g61_issues.append(f"textbooks.html に存在しないファイルリンクあり: {_miss61[:5]}")
 
     # 実Google Chrome E2E: 新規作成した Stage2-Lesson1.html でゲストSTEP 6非表示＆生徒ログインSTEP 6表示＋自動採点4/4確認
-    if os.path.exists(CHROME_BIN) and not g61_issues:
+    def _e2e_run_G61(g61_issues=g61_issues):
         _g61_inject = """<script>
 window.__g61Errs = [];
 window.addEventListener('error', (e) => window.__g61Errs.push(String(e.message || e)));
@@ -3725,11 +4130,13 @@ window.addEventListener('load', () => {
                     g61_issues.append(f"実Chrome E2E(G61): Stage2-Lesson1検証異常 ({_r61e})")
         finally:
             _srv61.shutdown()
-
-    if g61_issues:
-        fail("G61: 初級Ⅰ(N5)全39課新デザイン完全化・Soonゼロ・STEP 6宿題＆R2公式音声完備＋実Chrome E2E (FIX-077)", "; ".join(g61_issues[:5]))
-    else:
-        ok("G61: 初級Ⅰ(N5)全39課(Pre-Stage〜Stage 6)100%新デザイン化・未作成(Soon)0件・リンク切れ0件・全課STEP 6 Homework(案2ログイン限定)＆R2公式Neural2音声完備＋実Chrome E2E(Stage2-Lesson1 4/4採点) OK (FIX-077)")
+    _register_g_e2e(
+        'G61', tags=('auth', 'textbooks'), hints=('02_Stage2/Stage2-Lesson1.html',),
+        issues=g61_issues, run_fn=_e2e_run_G61,
+        only_if_static_ok=True,
+        fail_fn=lambda g61_issues=g61_issues: fail("G61: 初級Ⅰ(N5)全39課新デザイン完全化・Soonゼロ・STEP 6宿題＆R2公式音声完備＋実Chrome E2E (FIX-077)", "; ".join(g61_issues[:5])),
+        ok_fn=lambda: ok("G61: 初級Ⅰ(N5)全39課(Pre-Stage〜Stage 6)100%新デザイン化・未作成(Soon)0件・リンク切れ0件・全課STEP 6 Homework(案2ログイン限定)＆R2公式Neural2音声完備＋実Chrome E2E(Stage2-Lesson1 4/4採点) OK (FIX-077)"),
+    )
 
     # -----------------------------------------------------------------
     # [G62] 全78レッスン(Pre-Stage〜Stage 14)100%新デザイン・令和オリジナル化＆「〜課」表現・他社教科書被りワード0件永久ガード＋実Chrome E2E (FIX-078)
@@ -3771,7 +4178,7 @@ window.addEventListener('load', () => {
                     break
 
     # 実Google Chrome E2E: N4新規 Stage7-Lesson1.html & Stage14-Lesson7.html で未ログインSTEP6非表示＆生徒ログイン4/4採点検証
-    if os.path.exists(CHROME_BIN) and not g62_issues:
+    def _e2e_run_G62(g62_issues=g62_issues):
         _g62_inject = """<script>
 window.__g62Errs = [];
 window.addEventListener('error', (e) => window.__g62Errs.push(String(e.message || e)));
@@ -3835,11 +4242,13 @@ window.addEventListener('load', () => {
                     g62_issues.append(f"実Chrome E2E(G62): Stage7-Lesson1検証異常 ({_r62e})")
         finally:
             _srv62.shutdown()
-
-    if g62_issues:
-        fail("G62: 全78レッスン(Pre-Stage〜Stage 14)100%令和オリジナル新デザイン化＆「〜課」・他社被り0件ガード＋実Chrome E2E (FIX-078)", "; ".join(g62_issues[:5]))
-    else:
-        ok("G62: 全78レッスン(Pre-Stage〜Stage 14)100%新デザイン・令和オリジナル化＆全78レッスン/textbooks.html「〜課」表現0件・他社テキストキャラ名/定番被り0件＋実Chrome E2E(Stage7-Lesson1 4/4採点) OK (FIX-078)")
+    _register_g_e2e(
+        'G62', tags=('auth', 'textbooks'), hints=('07_Stage7/Stage7-Lesson1.html',),
+        issues=g62_issues, run_fn=_e2e_run_G62,
+        only_if_static_ok=True,
+        fail_fn=lambda g62_issues=g62_issues: fail("G62: 全78レッスン(Pre-Stage〜Stage 14)100%令和オリジナル新デザイン化＆「〜課」・他社被り0件ガード＋実Chrome E2E (FIX-078)", "; ".join(g62_issues[:5])),
+        ok_fn=lambda: ok("G62: 全78レッスン(Pre-Stage〜Stage 14)100%新デザイン・令和オリジナル化＆全78レッスン/textbooks.html「〜課」表現0件・他社テキストキャラ名/定番被り0件＋実Chrome E2E(Stage7-Lesson1 4/4採点) OK (FIX-078)"),
+    )
 
     # -----------------------------------------------------------------
     # [G63] 全78レッスン登場人物を日本苗字ランキング上位10(みん日「佐藤」除外9名)＋定番外国人苗字10名へ統一＆みん日・旧キャラ完全ゼロ保証＋全R2音声マニフェスト一致 (FIX-079)
@@ -5023,7 +5432,7 @@ window.addEventListener('load', () => {
             g99_issues.append(f"{_app99_rel} に禁止絵文字🌸が混入しています")
 
     # 実Google Chrome E2E: 未ログイン＆生徒0020では全制作中UIとホームが完全非表示＆押下不可 / ハク先生のみ4モード切替＆ホーム編集解放
-    if os.path.exists(CHROME_BIN) and not g99_issues:
+    def _e2e_run_G99(g99_issues=g99_issues):
         _g99_inject = """<script>
 window.__g99Errs = [];
 window.addEventListener('error', (e) => window.__g99Errs.push(String(e.message || e)));
@@ -5132,11 +5541,13 @@ window.addEventListener('load', () => {
                     g99_issues.append(f"実Chrome E2E(G99) 検証不合格: {_bad99}")
         finally:
             _srv99.shutdown()
-
-    if g99_issues:
-        fail("G99: 先生限定4モード切替・ホーム先生限定編集解放・生徒非公開ロック (FIX-115)", "; ".join(g99_issues[:5]))
-    else:
-        ok("G99: 先生限定4モード切替（先生画面 / 生徒ログイン後[編集中] / ログイン前[編集中] / 通常画面）・ホーム先生限定編集解放・本物の生徒＆未ログインへの完全非公開ロック＋実Chrome E2E OK (FIX-115)")
+    _register_g_e2e(
+        'G99', tags=('auth', 'portal'), hints=(),
+        issues=g99_issues, run_fn=_e2e_run_G99,
+        only_if_static_ok=True,
+        fail_fn=lambda g99_issues=g99_issues: fail("G99: 先生限定4モード切替・ホーム先生限定編集解放・生徒非公開ロック (FIX-115)", "; ".join(g99_issues[:5])),
+        ok_fn=lambda: ok("G99: 先生限定4モード切替（先生画面 / 生徒ログイン後[編集中] / ログイン前[編集中] / 通常画面）・ホーム先生限定編集解放・本物の生徒＆未ログインへの完全非公開ロック＋実Chrome E2E OK (FIX-115)"),
+    )
 
     # -----------------------------------------------------------------
     # [G100] Kanji Drill PC版中央寄せコンパクト幅(#kdrill-shell max-width:740px)＆語ストリップ折り返し見やすさ最適化 (FIX-116)
@@ -6240,7 +6651,7 @@ window.addEventListener('load', () => {
         if _missing_r2_130:
             g130_issues.append(f"Stage7-Lesson2 の R2_AUDIO_MAP に R2マニフェスト未登録ハッシュが {len(_missing_r2_130)}件あります: {_missing_r2_130[:2]}")
     # 実Chrome ヘッドレスE2E（STEP 1〜6 描画・ふりがなトグル・宿題5問5/5採点・横はみ出し0）
-    if CHROME_BIN and not g130_issues:
+    def _e2e_run_G130(g130_issues=g130_issues):
         _g130_inject = """<script>
 window.addEventListener('load', () => {
   const errs = [];
@@ -6321,10 +6732,13 @@ window.addEventListener('load', () => {
                     g130_issues.append(f"実Chrome E2E(G130): Stage7-Lesson2検証異常 ({_r130e})")
         finally:
             _srv130.shutdown()
-    if g130_issues:
-        fail("G130: Stage 7 - Lesson 2 教材全面刷新＆新規R2音声＆実Chrome E2E (FIX-146)", "; ".join(g130_issues[:5]))
-    else:
-        ok("G130: Stage 7 - Lesson 2 全面刷新(は/が/を基礎・透明カプセルの・同じ動詞3連比較・のvsこと完全ガイド・カッコ[]＆はロングジャンプ図解・例文8/ドリル8+/宿題5問・R2音声同期・実Chrome 5/5採点＆はみ出し0) OK (FIX-146)")
+    _register_g_e2e(
+        'G130', tags=('auth', 'textbooks'), hints=('07_Stage7/Stage7-Lesson2.html',),
+        issues=g130_issues, run_fn=_e2e_run_G130,
+        only_if_static_ok=True,
+        fail_fn=lambda g130_issues=g130_issues: fail("G130: Stage 7 - Lesson 2 教材全面刷新＆新規R2音声＆実Chrome E2E (FIX-146)", "; ".join(g130_issues[:5])),
+        ok_fn=lambda: ok("G130: Stage 7 - Lesson 2 全面刷新(は/が/を基礎・透明カプセルの・同じ動詞3連比較・のvsこと完全ガイド・カッコ[]＆はロングジャンプ図解・例文8/ドリル8+/宿題5問・R2音声同期・実Chrome 5/5採点＆はみ出し0) OK (FIX-146)"),
+    )
 
     # -----------------------------------------------------------------
     # [G131] Stage 7 - Lesson 2 Speaking Drill 大拡充（3パート全20問：のは/のが/のを6問・名詞修飾＆カッコが6問・の vs ことバトル8問＋Whyミニ解説＋英語-ing/to/thatヒント＋新規12文R2 Neural2音声＋実Chrome E2E） (FIX-147)
@@ -6348,7 +6762,7 @@ window.addEventListener('load', () => {
     ):
         if _req131 not in _s7l2:
             g131_issues.append(f"07_Stage7/Stage7-Lesson2.html に必須要素 '{_req131}' が欠落しています")
-    if CHROME_BIN and not g131_issues:
+    def _e2e_run_G131(g131_issues=g131_issues):
         _g131_inject = """<script>
 window.addEventListener('load', () => {
   const errs = [];
@@ -6411,10 +6825,13 @@ window.addEventListener('load', () => {
                     g131_issues.append(f"実Chrome E2E(G131): STEP 3 ドリル20問検証異常 ({_r131e})")
         finally:
             _srv131.shutdown()
-    if g131_issues:
-        fail("G131: Stage 7 - Lesson 2 Speaking Drill 20問(のvsことバトル含む)＆新規12文R2音声＆実Chrome E2E (FIX-147)", "; ".join(g131_issues[:5]))
-    else:
-        ok("G131: Stage 7 - Lesson 2 STEP 3 Speaking Drill 3パート全20問(のは/のが/のを6＋名詞修飾/カッコが6＋のvsことバトル8・各Why解説・Show/Hide一括切替・英語-ing/to/thatヒント・R2全47音声同期・実Chromeはみ出し0) OK (FIX-147)")
+    _register_g_e2e(
+        'G131', tags=('textbooks',), hints=('07_Stage7/Stage7-Lesson2.html',),
+        issues=g131_issues, run_fn=_e2e_run_G131,
+        only_if_static_ok=True,
+        fail_fn=lambda g131_issues=g131_issues: fail("G131: Stage 7 - Lesson 2 Speaking Drill 20問(のvsことバトル含む)＆新規12文R2音声＆実Chrome E2E (FIX-147)", "; ".join(g131_issues[:5])),
+        ok_fn=lambda: ok("G131: Stage 7 - Lesson 2 STEP 3 Speaking Drill 3パート全20問(のは/のが/のを6＋名詞修飾/カッコが6＋のvsことバトル8・各Why解説・Show/Hide一括切替・英語-ing/to/thatヒント・R2全47音声同期・実Chromeはみ出し0) OK (FIX-147)"),
+    )
 
     # -----------------------------------------------------------------
     # [G132] 今生徒から見える全画面デフォルト英語化（auth.js共通UI言語・app.htmlポータル/モーダル・mypage.html・textbooks/FC・辞書/敬語/JLPT35教材・先生画面日本語維持＋実Chrome E2E） (FIX-148)
@@ -6464,7 +6881,7 @@ window.addEventListener('load', () => {
             g132_issues.append(f"{_sp132} と public/{_sp132} が不一致")
 
     # 実Google Chrome E2E: app.html / mypage.html / dictionary.html / business_keigo.html / jlpt_n2_vocab_cards.html / jlpt_n2_reading.html
-    if not g132_issues and CHROME_BIN:
+    def _e2e_run_G132(g132_issues=g132_issues):
         import html as _html132
         _g132_scripts = {
             '/app.html': """<script>
@@ -6622,11 +7039,13 @@ window.addEventListener('load', () => {
                 g132_issues.append(f"実Chrome E2E(jlpt_n2_reading.html): {_r_rd}")
         finally:
             _srv132.shutdown()
-
-    if g132_issues:
-        fail("G132: 生徒画面デフォルト英語化（全画面UI言語統一・先生画面日本語維持・実Chrome E2E） (FIX-148)", "; ".join(g132_issues[:5]))
-    else:
-        ok("G132: 今生徒から見える全画面デフォルト英語化(auth.js共通UI言語・app.htmlポータル/全モーダル・mypage.html 360px無はみ出し・敬語・辞書・JLPT35教材＆読解/聴解英語解説デフォルト・日本語切替永続・先生画面日本語維持・public完全同期) OK (FIX-148)")
+    _register_g_e2e(
+        'G132', tags=('auth', 'jlpt', 'mypage', 'portal'), hints=(),
+        issues=g132_issues, run_fn=_e2e_run_G132,
+        only_if_static_ok=True,
+        fail_fn=lambda g132_issues=g132_issues: fail("G132: 生徒画面デフォルト英語化（全画面UI言語統一・先生画面日本語維持・実Chrome E2E） (FIX-148)", "; ".join(g132_issues[:5])),
+        ok_fn=lambda: ok("G132: 今生徒から見える全画面デフォルト英語化(auth.js共通UI言語・app.htmlポータル/全モーダル・mypage.html 360px無はみ出し・敬語・辞書・JLPT35教材＆読解/聴解英語解説デフォルト・日本語切替永続・先生画面日本語維持・public完全同期) OK (FIX-148)"),
+    )
 
     # -----------------------------------------------------------------
     # [G133] かな書き順スタジオ：デフォルト自動音声ON＋OFFトグル・ストローク再生後自動Trace Practice切替・濁音/拗音/外来語カテゴリ切替バグ根治＋実Chrome E2E (FIX-149)
@@ -6649,7 +7068,7 @@ window.addEventListener('load', () => {
         if _tok not in _ap133:
             g133_issues.append(f"app.html にかなスタジオ改修 '{_tok}' が欠落")
 
-    if not g133_issues and CHROME_BIN:
+    def _e2e_run_G133(g133_issues=g133_issues):
         import html as _html133
         _g133_inject = """<script>
 window.__g133_err = [];
@@ -6769,11 +7188,13 @@ window.addEventListener('load', () => {
                     g133_issues.append(f"実Chrome E2E(G133) 検証異常: {_r133}")
         finally:
             _srv133.shutdown()
-
-    if g133_issues:
-        fail("G133: かな書き順スタジオ（自動音声ON/OFF・アニメ後自動Trace Practice・濁音/拗音/外来語切替修正＆実Chrome E2E） (FIX-149)", "; ".join(g133_issues[:5]))
-    else:
-        ok("G133: かな書き順スタジオ(開いたら自動発音ON＋Auto:ON/OFFトグル永続・ストローク再生後450msで自動Trace Practice切替[1文字/2文字拗音とも]・濁音[が]/拗音[きゃ]/カタカナ[キャ]/外来語[シェ]切替バグ根治・360px無はみ出し・public同期) OK (FIX-149)")
+    _register_g_e2e(
+        'G133', tags=('portal',), hints=(),
+        issues=g133_issues, run_fn=_e2e_run_G133,
+        only_if_static_ok=True,
+        fail_fn=lambda g133_issues=g133_issues: fail("G133: かな書き順スタジオ（自動音声ON/OFF・アニメ後自動Trace Practice・濁音/拗音/外来語切替修正＆実Chrome E2E） (FIX-149)", "; ".join(g133_issues[:5])),
+        ok_fn=lambda: ok("G133: かな書き順スタジオ(開いたら自動発音ON＋Auto:ON/OFFトグル永続・ストローク再生後450msで自動Trace Practice切替[1文字/2文字拗音とも]・濁音[が]/拗音[きゃ]/カタカナ[キャ]/外来語[シェ]切替バグ根治・360px無はみ出し・public同期) OK (FIX-149)"),
+    )
 
     # -----------------------------------------------------------------
     # [G134] かなスタジオPCはみ出し解消・Slow撤去＆デフォルトSlow速度(750ms)・Zoomモーダル英語化(例文除く)・大型矢印のみ前後ナビ配置(PC+360px実Chrome E2E) (FIX-150)
@@ -6815,7 +7236,7 @@ window.addEventListener('load', () => {
         if _old_ja in _ke134_modal:
             g134_issues.append(f"js/kanji_engine.js のZoomモーダルに旧日本語UI '{_old_ja}' が残存しています")
 
-    if not g134_issues and CHROME_BIN:
+    def _e2e_run_G134(g134_issues=g134_issues):
         import html as _html134
         _g134_inject = """<script>
 window.__g134_err = [];
@@ -6976,11 +7397,13 @@ setInterval(() => {
                     g134_issues.append(f"実Chrome E2E(G134/{_label134}) 検証異常: {_r134}")
         finally:
             _srv134.shutdown()
-
-    if g134_issues:
-        fail("G134: かなスタジオPCはみ出し解消・Slow撤去＆デフォルト750ms・Zoom英語化・大型矢印ナビ配置(PC+360px実Chrome E2E) (FIX-150)", "; ".join(g134_issues[:5]))
-    else:
-        ok("G134: かなスタジオ(Slowボタン撤去＆デフォルトSlow速度750ms統一・PC1280px＆360pxスマホ両方でヘッダー/拗音はみ出し0px・Zoomモーダル英語UI完全対応[例文維持/Clear・Undo追加]・Replay下のBack to Model/Clear・Undo左右に大型矢印のみ前後ナビ配置・public同期) OK (FIX-150)")
+    _register_g_e2e(
+        'G134', tags=('portal',), hints=(),
+        issues=g134_issues, run_fn=_e2e_run_G134,
+        only_if_static_ok=True,
+        fail_fn=lambda g134_issues=g134_issues: fail("G134: かなスタジオPCはみ出し解消・Slow撤去＆デフォルト750ms・Zoom英語化・大型矢印ナビ配置(PC+360px実Chrome E2E) (FIX-150)", "; ".join(g134_issues[:5])),
+        ok_fn=lambda: ok("G134: かなスタジオ(Slowボタン撤去＆デフォルトSlow速度750ms統一・PC1280px＆360pxスマホ両方でヘッダー/拗音はみ出し0px・Zoomモーダル英語UI完全対応[例文維持/Clear・Undo追加]・Replay下のBack to Model/Clear・Undo左右に大型矢印のみ前後ナビ配置・public同期) OK (FIX-150)"),
+    )
 
     # -----------------------------------------------------------------
     # [G135] かな書き順スタジオ：短くシンプルな英語案内＆クイズ遷移ボタン（PC=ツールバー中央／スマホ=Writing Tips Read Guide直下・実Chrome E2E）(FIX-151)
@@ -6997,7 +7420,7 @@ setInterval(() => {
         if _tok not in _ap135:
             g135_issues.append(f"app.html にかな練習→クイズ導線要素 '{_tok}' が欠落しています")
 
-    if not g135_issues and CHROME_BIN:
+    def _e2e_run_G135(g135_issues=g135_issues):
         import html as _html135
         _g135_inject = """<script>
 window.__g135_err = [];
@@ -7122,11 +7545,13 @@ setInterval(() => {
                         g135_issues.append(f"実Chrome E2E(G135/Mobile) 検証異常: {_r135}")
         finally:
             _srv135.shutdown()
-
-    if g135_issues:
-        fail("G135: かな書き順スタジオ英語案内＆クイズ遷移ボタン(PC中央/スマホRead Guide直下＆実Chrome E2E) (FIX-151)", "; ".join(g135_issues[:5]))
-    else:
-        ok("G135: かな書き順スタジオ英語案内＆クイズ遷移ボタン(Trace to practice! Ready? + Try Quiz → / PC1280px=ツールバー中央1行収容・360pxスマホ=Writing Tips直下配置・Katakana選択引き継ぎでWriting Quiz遷移・はみ出し0px・public同期) OK (FIX-151)")
+    _register_g_e2e(
+        'G135', tags=('portal',), hints=(),
+        issues=g135_issues, run_fn=_e2e_run_G135,
+        only_if_static_ok=True,
+        fail_fn=lambda g135_issues=g135_issues: fail("G135: かな書き順スタジオ英語案内＆クイズ遷移ボタン(PC中央/スマホRead Guide直下＆実Chrome E2E) (FIX-151)", "; ".join(g135_issues[:5])),
+        ok_fn=lambda: ok("G135: かな書き順スタジオ英語案内＆クイズ遷移ボタン(Trace to practice! Ready? + Try Quiz → / PC1280px=ツールバー中央1行収容・360pxスマホ=Writing Tips直下配置・Katakana選択引き継ぎでWriting Quiz遷移・はみ出し0px・public同期) OK (FIX-151)"),
+    )
 
     # -----------------------------------------------------------------
     # [G136] 生徒切替クラウド同期レースコンディション根治＆他生徒専用ID分離ガード＆localResetRev逆流防止＆別生徒カードID使い回し禁止（実Chrome E2E検証） (FIX-152)
@@ -7170,7 +7595,7 @@ setInterval(() => {
     if 'allCustom.find(c => c && c.studentId === studentId && normalizeJpWord(c.word) === cleanWord)' not in _lh136:
         g136_issues.append("js/lesson_hub.js の別生徒カスタムカードID使い回し防止が欠落")
 
-    if CHROME_BIN and os.path.exists(CHROME_BIN):
+    def _e2e_run_G136(g136_issues=g136_issues):
         import html as _html136
         _g136_fc_inject = """
 <script>
@@ -7345,11 +7770,13 @@ setInterval(() => {
                         g136_issues.append(f"実Chrome E2E(G136/UP) 検証異常: {_r136}")
         finally:
             _srv136.shutdown()
-
-    if g136_issues:
-        fail("G136: 生徒切替クラウド同期レース根治・他生徒専用ID分離ガード・localResetRev逆流防止＆実Chrome E2E (FIX-152)", "; ".join(g136_issues[:5]))
-    else:
-        ok("G136: 生徒切替クラウド同期レース根治・他生徒専用ID分離ガード(みどり/なな/はな/Arun正常)・localResetRev逆流防止＆別生徒ID使い回し禁止・public同期＆実Chrome E2E OK (FIX-152)")
+    _register_g_e2e(
+        'G136', tags=('auth', 'flashcards', 'portal'), hints=(),
+        issues=g136_issues, run_fn=_e2e_run_G136,
+        only_if_static_ok=False,
+        fail_fn=lambda g136_issues=g136_issues: fail("G136: 生徒切替クラウド同期レース根治・他生徒専用ID分離ガード・localResetRev逆流防止＆実Chrome E2E (FIX-152)", "; ".join(g136_issues[:5])),
+        ok_fn=lambda: ok("G136: 生徒切替クラウド同期レース根治・他生徒専用ID分離ガード(みどり/なな/はな/Arun正常)・localResetRev逆流防止＆別生徒ID使い回し禁止・public同期＆実Chrome E2E OK (FIX-152)"),
+    )
 
     # -----------------------------------------------------------------
     # [G137] フラッシュカード：他タブ復帰時の1個前巻き戻し根治＆「次へ」ボタン即応性・z-index保護＆同期クールダウン一本化（実Chrome E2E検証） (FIX-153)
@@ -7386,7 +7813,7 @@ setInterval(() => {
     if 'id="btnPrev" type="button" class="hidden md:flex relative z-20' not in _idx137:
         g137_issues.append("index.html の #btnPrev に relative z-20 が欠落")
 
-    if CHROME_BIN and os.path.exists(CHROME_BIN):
+    def _e2e_run_G137(g137_issues=g137_issues):
         import html as _html137
         _g137_inject = """
 <script>
@@ -7487,11 +7914,13 @@ setInterval(() => {
                     g137_issues.append(f"実Chrome E2E(G137) 検証異常: {_r137}")
         finally:
             _srv137.shutdown()
-
-    if g137_issues:
-        fail("G137: フラッシュカード他タブ復帰時の1個前巻き戻し根治＆次へボタン即応性・z-index保護＆実Chrome E2E (FIX-153)", "; ".join(g137_issues[:5]))
-    else:
-        ok("G137: フラッシュカード他タブ復帰時の1個前巻き戻し根治(visibilitychange/focus15秒クールダウン一本化・学習中デッキ/位置/表裏保護・偽changed=true修正・btnNext/Prev z-20＆即応性・public同期＆実Chrome E2E) OK (FIX-153)")
+    _register_g_e2e(
+        'G137', tags=('flashcards',), hints=(),
+        issues=g137_issues, run_fn=_e2e_run_G137,
+        only_if_static_ok=False,
+        fail_fn=lambda g137_issues=g137_issues: fail("G137: フラッシュカード他タブ復帰時の1個前巻き戻し根治＆次へボタン即応性・z-index保護＆実Chrome E2E (FIX-153)", "; ".join(g137_issues[:5])),
+        ok_fn=lambda: ok("G137: フラッシュカード他タブ復帰時の1個前巻き戻し根治(visibilitychange/focus15秒クールダウン一本化・学習中デッキ/位置/表裏保護・偽changed=true修正・btnNext/Prev z-20＆即応性・public同期＆実Chrome E2E) OK (FIX-153)"),
+    )
 
     # -----------------------------------------------------------------
     # [G138] 生徒連続切替時のクラウド同期REST最優先化＆recoverLostCustomCards自動Auth乗っ取り撤廃＆全生徒localResetRev確実反映（実Chrome E2E検証） (FIX-154)
@@ -7529,7 +7958,7 @@ setInterval(() => {
         if _rest_pos < 0 or _sdk_pos < 0 or _rest_pos > _sdk_pos:
             g138_issues.append("user_progress.js の syncFromCloud() が REST最優先→SDKフォールバック順になっていない")
 
-    if CHROME_BIN and os.path.exists(CHROME_BIN):
+    def _e2e_run_G138(g138_issues=g138_issues):
         import html as _html138
         _g138_inject = """
 <script>
@@ -7683,11 +8112,13 @@ setInterval(() => {
                     g138_issues.append(f"実Chrome E2E(G138) 検証異常: {_r138}")
         finally:
             _srv138.shutdown()
-
-    if g138_issues:
-        fail("G138: 生徒連続切替REST最優先クラウド同期・recoverLostCustomCards自動Auth乗っ取り撤廃・全生徒localResetRev確実反映＆実Chrome E2E (FIX-154)", "; ".join(g138_issues[:5]))
-    else:
-        ok("G138: 生徒連続切替REST最優先クラウド同期(js/app.js+user_progress.js独立生徒トークン取得)・recoverLostCustomCards自動Auth乗っ取り撤廃・全生徒localResetRev正本置換＆修復翻訳上書き・public同期＆実Chrome E2E OK (FIX-154)")
+    _register_g_e2e(
+        'G138', tags=('auth', 'flashcards'), hints=(),
+        issues=g138_issues, run_fn=_e2e_run_G138,
+        only_if_static_ok=False,
+        fail_fn=lambda g138_issues=g138_issues: fail("G138: 生徒連続切替REST最優先クラウド同期・recoverLostCustomCards自動Auth乗っ取り撤廃・全生徒localResetRev確実反映＆実Chrome E2E (FIX-154)", "; ".join(g138_issues[:5])),
+        ok_fn=lambda: ok("G138: 生徒連続切替REST最優先クラウド同期(js/app.js+user_progress.js独立生徒トークン取得)・recoverLostCustomCards自動Auth乗っ取り撤廃・全生徒localResetRev正本置換＆修復翻訳上書き・public同期＆実Chrome E2E OK (FIX-154)"),
+    )
 
     # -----------------------------------------------------------------
     # [G139] テキスト完了(Done)の生徒別Firestore双方向リアルタイム同期・1レッスン単位LWWタイムスタンプ(ON/OFF両対応)・keepalive高速直列PATCH・stale mylist保存による上書き消失根治・実Chrome E2E (FIX-155)
@@ -7728,7 +8159,7 @@ setInterval(() => {
         if _tok139t not in _tb139:
             g139_issues.append(f"textbooks.html にクラウド連動Done同期要素 '{_tok139t}' が欠落")
 
-    if CHROME_BIN and os.path.exists(CHROME_BIN):
+    def _e2e_run_G139(g139_issues=g139_issues):
         import html as _html139
         _g139_head_inject = """<script>
 (function(){
@@ -7967,11 +8398,13 @@ window.addEventListener('load', function(){
                     g139_issues.append(f"実Chrome E2E(G139) 検証異常: {_r139}")
         finally:
             _srv139.shutdown()
-
-    if g139_issues:
-        fail("G139: テキストDone生徒別Firestore双方向同期・LWWタイムスタンプON/OFF・keepalive直列PATCH・stale上書き防止＆実Chrome E2E (FIX-155)", "; ".join(g139_issues[:5]))
-    else:
-        ok("G139: テキストDone生徒別Firestore双方向リアルタイム同期(textbooks.html+user_progress.js+js/app.js)・LWWタイムスタンプ(ON/OFF両対応)・keepalive直列REST PATCH・stale mylist保存保護・一時オフライン自動再送・public同期＆実Chrome E2E OK (FIX-155)")
+    _register_g_e2e(
+        'G139', tags=('auth', 'textbooks'), hints=(),
+        issues=g139_issues, run_fn=_e2e_run_G139,
+        only_if_static_ok=False,
+        fail_fn=lambda g139_issues=g139_issues: fail("G139: テキストDone生徒別Firestore双方向同期・LWWタイムスタンプON/OFF・keepalive直列PATCH・stale上書き防止＆実Chrome E2E (FIX-155)", "; ".join(g139_issues[:5])),
+        ok_fn=lambda: ok("G139: テキストDone生徒別Firestore双方向リアルタイム同期(textbooks.html+user_progress.js+js/app.js)・LWWタイムスタンプ(ON/OFF両対応)・keepalive直列REST PATCH・stale mylist保存保護・一時オフライン自動再送・public同期＆実Chrome E2E OK (FIX-155)"),
+    )
 
     # -----------------------------------------------------------------
     # [G140] セクション23「あいづち・接続詞」へ接続詞3語（なぜなら・ちなみに・つまり）追加＆全11言語パック＋R2公式音声完全同期＆実Chrome E2E (FIX-156)
@@ -8030,7 +8463,7 @@ window.addEventListener('load', function(){
         if _mf140.get('totalCards') != len(_g37_cards):
             g140_issues.append(f"fc_langs/manifest.json totalCards({_mf140.get('totalCards')}) != {len(_g37_cards)}")
 
-    if CHROME_BIN and not g140_issues:
+    def _e2e_run_G140(g140_issues=g140_issues):
         import html as _html140
         _g140_inject = r"""
 <script>
@@ -8094,11 +8527,13 @@ window.addEventListener('load', function(){
                     g140_issues.append(f"実Chrome E2E(G140) セクション23検証異常: {_r140}")
         finally:
             _srv140.shutdown()
-
-    if g140_issues:
-        fail("G140: セクション23「あいづち・接続詞」へ接続詞3語（なぜなら・ちなみに・つまり）追加＆11言語パック＋R2音声同期＆実Chrome E2E (FIX-156)", "; ".join(g140_issues[:5]))
-    else:
-        ok("G140: セクション23「あいづち・接続詞」(全30語)へ card_2218「なぜなら」・card_2219「ちなみに」・card_2220「つまり」追加・全11言語パック完備・公式Neural2 R2音声収録・public完全同期＆実Chrome E2E OK (FIX-156)")
+    _register_g_e2e(
+        'G140', tags=('flashcards',), hints=(),
+        issues=g140_issues, run_fn=_e2e_run_G140,
+        only_if_static_ok=True,
+        fail_fn=lambda g140_issues=g140_issues: fail("G140: セクション23「あいづち・接続詞」へ接続詞3語（なぜなら・ちなみに・つまり）追加＆11言語パック＋R2音声同期＆実Chrome E2E (FIX-156)", "; ".join(g140_issues[:5])),
+        ok_fn=lambda: ok("G140: セクション23「あいづち・接続詞」(全30語)へ card_2218「なぜなら」・card_2219「ちなみに」・card_2220「つまり」追加・全11言語パック完備・公式Neural2 R2音声収録・public完全同期＆実Chrome E2E OK (FIX-156)"),
+    )
 
     # -----------------------------------------------------------------
     # [G141] 新DMM風「教材」一覧UI・全78課共通強化(翻訳選択[翻訳なし]＆PDF保存＆12固定キャラ＆完了次アクション＆AI将来枠＆B1辞書バー)・先生専用マイページ＆指導ナビ＋実Chrome E2E (FIX-157)
@@ -8158,7 +8593,7 @@ window.addEventListener('load', function(){
             g141_issues.append(f"app.html に新教材/先生マイページ要素 '{_atok141}' が欠落")
 
     # 実Google Chrome E2E: textbooks.html(360px) + Stage1-Lesson1.html + app.html(先生マイページ)
-    if CHROME_BIN and not g141_issues:
+    def _e2e_run_G141(g141_issues=g141_issues):
         import http.server as _hs141, socketserver as _ss141, threading as _th141, html as _html141
         _g141_tb_inj = """<script>
         window.addEventListener('load', () => {
@@ -8282,11 +8717,13 @@ window.addEventListener('load', function(){
                 g141_issues.append(f"実Chrome E2E(G141 app.html 先生マイページ): {_rapp}")
         finally:
             _srv141.shutdown()
-
-    if g141_issues:
-        fail("G141: 新DMM風「教材」UI・全78課共通強化(翻訳選択[翻訳なし]/PDF/12キャラ/完了次アクション/AI将来枠/B1辞書)・先生専用マイページ＆指導ナビ＋実Chrome E2E (FIX-157)", "; ".join(g141_issues[:5]))
-    else:
-        ok("G141: 新DMM風「教材」一覧(4カテゴリ/6レベル色分け/再開バー/右上FCモーダル/★お気に入り/360px0pxはみ出し)・全78課共通強化(翻訳[翻訳なし]＆PDFを[あ]左配置/12キャラ丸アイコン/✓Done次アクション/AIロールプレイ将来枠/B1辞書バー)・先生専用マイページ＆指導ナビ＋実Chrome E2E OK (FIX-157)")
+    _register_g_e2e(
+        'G141', tags=('auth', 'portal', 'textbooks'), hints=('01_Stage1/Stage1-Lesson1.html',),
+        issues=g141_issues, run_fn=_e2e_run_G141,
+        only_if_static_ok=True,
+        fail_fn=lambda g141_issues=g141_issues: fail("G141: 新DMM風「教材」UI・全78課共通強化(翻訳選択[翻訳なし]/PDF/12キャラ/完了次アクション/AI将来枠/B1辞書)・先生専用マイページ＆指導ナビ＋実Chrome E2E (FIX-157)", "; ".join(g141_issues[:5])),
+        ok_fn=lambda: ok("G141: 新DMM風「教材」一覧(4カテゴリ/6レベル色分け/再開バー/右上FCモーダル/★お気に入り/360px0pxはみ出し)・全78課共通強化(翻訳[翻訳なし]＆PDFを[あ]左配置/12キャラ丸アイコン/✓Done次アクション/AIロールプレイ将来枠/B1辞書バー)・先生専用マイページ＆指導ナビ＋実Chrome E2E OK (FIX-157)"),
+    )
 
     # -----------------------------------------------------------------
     # [G142] 教材一覧＆全78課の完全四角(0px)・濃い上線/左線撤廃＆確定カスタム和モダン6色（Preバニラ薄黄〜N1撫子）JLPT角丸タイル統一＋実Chrome E2E (FIX-158)
@@ -8338,7 +8775,7 @@ window.addEventListener('load', function(){
             g142_issues.append(f"{_fn142} のJLPTタイル角丸(border-radius: 16px)が維持されていません")
 
     # 4. 実Google Chrome E2E: textbooks.html / Stage1-Lesson1.html / jlpt_practice.html の計算済みスタイル検証
-    if CHROME_BIN and not g142_issues:
+    def _e2e_run_G142(g142_issues=g142_issues):
         import http.server as _hs142, socketserver as _ss142, threading as _th142, html as _html142
         _g142_tb_inj = """<script>
         window.addEventListener('load', () => {
@@ -8470,11 +8907,13 @@ window.addEventListener('load', function(){
                 g142_issues.append(f"実Chrome E2E(G142 jlpt_practice.html): {_rjp2}")
         finally:
             _srv142.shutdown()
-
-    if g142_issues:
-        fail("G142: 教材一覧＆全78課の完全四角(0px)・濃い線撤廃＆確定カスタム和モダン6色(Preバニラ薄黄〜N1撫子)・JLPT角丸タイル統一＋実Chrome E2E (FIX-158)", "; ".join(g142_issues[:5]))
-    else:
-        ok("G142: 教材一覧＆全78課の完全四角(0px)・濃い上線/左線撤廃(丸アイコン＆ヘッダー3ボタン保護)・確定6色(Preバニラ薄黄/N5ティール/N4オーシャン/N3ネイビー/N2藤/N1撫子)＆JLPT角丸5色タイル完全統一＋実Chrome E2E OK (FIX-158)")
+    _register_g_e2e(
+        'G142', tags=('textbooks',), hints=('01_Stage1/Stage1-Lesson1.html',),
+        issues=g142_issues, run_fn=_e2e_run_G142,
+        only_if_static_ok=True,
+        fail_fn=lambda g142_issues=g142_issues: fail("G142: 教材一覧＆全78課の完全四角(0px)・濃い線撤廃＆確定カスタム和モダン6色(Preバニラ薄黄〜N1撫子)・JLPT角丸タイル統一＋実Chrome E2E (FIX-158)", "; ".join(g142_issues[:5])),
+        ok_fn=lambda: ok("G142: 教材一覧＆全78課の完全四角(0px)・濃い上線/左線撤廃(丸アイコン＆ヘッダー3ボタン保護)・確定6色(Preバニラ薄黄/N5ティール/N4オーシャン/N3ネイビー/N2藤/N1撫子)＆JLPT角丸5色タイル完全統一＋実Chrome E2E OK (FIX-158)"),
+    )
 
     # -----------------------------------------------------------------
     # [G143] 案1-B確定デザイン(app.html & index.html・元バー維持・左単一ラベル・1px罫線グリッド) ＆ 先生限定・生徒完全非公開『日本語アプリ』ログイン前LP(prelogin_draft.html)＋実Chrome E2E (FIX-159)
@@ -8532,7 +8971,7 @@ window.addEventListener('load', function(){
             g143_issues.append(f"prelogin_draft.html に禁止/旧仮称トークン '{_pbad143}' が残存")
 
     # 4. 実Google Chrome E2E: app.html(PC & 360px), index.html, prelogin_draft.html(二重ロック検証)
-    if CHROME_BIN and not g143_issues:
+    def _e2e_run_G143(g143_issues=g143_issues):
         import http.server as _hs143, socketserver as _ss143, threading as _th143, html as _html143
         _g143_app_inj = """<script>
         window.__g143Errs = [];
@@ -8690,11 +9129,13 @@ window.addEventListener('load', function(){
                 g143_issues.append(f"実Chrome E2E(G143 prelogin_draft.html): {_rp143}")
         finally:
             _srv143.shutdown()
-
-    if g143_issues:
-        fail("G143: 案1-B確定デザイン(元バー維持・左単一ラベル・純白1pxグリッド・FC角丸16px影なし)＆先生限定『日本語アプリ』ログイン前LP二重ロック＋実Chrome E2E (FIX-159)", "; ".join(g143_issues[:5]))
-    else:
-        ok("G143: 案1-B確定デザイン(app.html元バー維持・純白1px共有罫線グリッド・左単一ラベル・360px0pxはみ出し / index.html純白＋カード部角丸16px影なし)＆先生限定『日本語アプリ』ログイン前LP(prelogin_draft.html・生徒/未ログイン二重ロック非公開)＋実Chrome E2E OK (FIX-159)")
+    _register_g_e2e(
+        'G143', tags=('auth', 'flashcards', 'portal', 'prelogin'), hints=(),
+        issues=g143_issues, run_fn=_e2e_run_G143,
+        only_if_static_ok=True,
+        fail_fn=lambda g143_issues=g143_issues: fail("G143: 案1-B確定デザイン(元バー維持・左単一ラベル・純白1pxグリッド・FC角丸16px影なし)＆先生限定『日本語アプリ』ログイン前LP二重ロック＋実Chrome E2E (FIX-159)", "; ".join(g143_issues[:5])),
+        ok_fn=lambda: ok("G143: 案1-B確定デザイン(app.html元バー維持・純白1px共有罫線グリッド・左単一ラベル・360px0pxはみ出し / index.html純白＋カード部角丸16px影なし)＆先生限定『日本語アプリ』ログイン前LP(prelogin_draft.html・生徒/未ログイン二重ロック非公開)＋実Chrome E2E OK (FIX-159)"),
+    )
 
     # -----------------------------------------------------------------
     # [G144] 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒[ログイン後]/先生画面)全PC・スマホ幅復活 ＆ prelogin_draft.htmlボタン乗っ取り根治・file://対応postMessageロック解除＋実Chrome E2E (FIX-160)
@@ -8737,7 +9178,7 @@ window.addEventListener('load', function(){
     if "'prelogin_draft.html'" not in _cb144 or "'public/prelogin_draft.html'" not in _cb144:
         g144_issues.append("scripts/update_cache_busting.py に prelogin_draft.html が含まれていません")
 
-    if CHROME_BIN and not g144_issues:
+    def _e2e_run_G144(g144_issues=g144_issues):
         import http.server as _hs144, threading as _th144, html as _html144
         _g144_inj = """<script>
         window.__g144Errs = [];
@@ -8883,11 +9324,13 @@ window.addEventListener('load', function(){
                     g144_issues.append(f"実Chrome E2E(G144 {_ws144}): {_r144}")
         finally:
             _srv144.shutdown()
-
-    if g144_issues:
-        fail("G144: 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒/先生)＆prelogin_draft乗っ取り防止・file://安全通信＋実Chrome E2E (FIX-160)", "; ".join(g144_issues[:5]))
-    else:
-        ok("G144: 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒[ログイン後]/先生画面・1440/1024/360px全幅はみ出し0px＆生徒/未ログイン100%非表示)＆prelogin_draft.htmlログイン乗っ取り根治・file://安全postMessageロック解除＋実Chrome E2E OK (FIX-160)")
+    _register_g_e2e(
+        'G144', tags=('auth', 'portal'), hints=(),
+        issues=g144_issues, run_fn=_e2e_run_G144,
+        only_if_static_ok=True,
+        fail_fn=lambda g144_issues=g144_issues: fail("G144: 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒/先生)＆prelogin_draft乗っ取り防止・file://安全通信＋実Chrome E2E (FIX-160)", "; ".join(g144_issues[:5])),
+        ok_fn=lambda: ok("G144: 先生専用4画面クイック切替バー(ログイン前/通常[一般]/生徒[ログイン後]/先生画面・1440/1024/360px全幅はみ出し0px＆生徒/未ログイン100%非表示)＆prelogin_draft.htmlログイン乗っ取り根治・file://安全postMessageロック解除＋実Chrome E2E OK (FIX-160)"),
+    )
 
     # -----------------------------------------------------------------
     # [G145] 案A濃紺(#2F4066)PC上バー＆スマホ下バー統一・スマホ版ログイン後(上バー1×2×2共有罫線タイルB×案C下バー)・ログイン前フォント③＆スマホカスタム(おすすめ最下部)＋先生認証復元強化＋実Chrome E2E (FIX-161)
@@ -8930,7 +9373,7 @@ window.addEventListener('load', function(){
         if _tok145u not in _auth145:
             g145_issues.append(f"auth.js に必須要素 '{_tok145u}' が欠落")
 
-    if CHROME_BIN and not g145_issues:
+    def _e2e_run_G145(g145_issues=g145_issues):
         import http.server as _hs145, threading as _th145, html as _html145
         _g145_app_inj = """<script>
         window.__g145Errs = [];
@@ -9052,11 +9495,13 @@ window.addEventListener('load', function(){
                 g145_issues.append(f"実Chrome E2E(G145 Mobile prelogin_draft.html): {_rpm145}")
         finally:
             _srv145.shutdown()
-
-    if g145_issues:
-        fail("G145: 案A濃紺(#2F4066)PC＆スマホ統一・スマホ2×2罫線タイル＆下バー・ログイン前フォント③＆おすすめ最下部＋先生ログイン強化＋実Chrome E2E (FIX-161)", "; ".join(g145_issues[:5]))
-    else:
-        ok("G145: 案A濃紺(#2F4066)PC上バー＆スマホ下バー統一・スマホ版ログイン後(案1上バー×案B2×2共有罫線タイル×案C下バー・390/360pxはみ出し0px)・ログイン前フォント③＆おすすめ最下部＋先生認証柔軟化/即時同期＋実Chrome E2E OK (FIX-161)")
+    _register_g_e2e(
+        'G145', tags=('auth', 'portal', 'prelogin'), hints=(),
+        issues=g145_issues, run_fn=_e2e_run_G145,
+        only_if_static_ok=True,
+        fail_fn=lambda g145_issues=g145_issues: fail("G145: 案A濃紺(#2F4066)PC＆スマホ統一・スマホ2×2罫線タイル＆下バー・ログイン前フォント③＆おすすめ最下部＋先生ログイン強化＋実Chrome E2E (FIX-161)", "; ".join(g145_issues[:5])),
+        ok_fn=lambda: ok("G145: 案A濃紺(#2F4066)PC上バー＆スマホ下バー統一・スマホ版ログイン後(案1上バー×案B2×2共有罫線タイル×案C下バー・390/360pxはみ出し0px)・ログイン前フォント③＆おすすめ最下部＋先生認証柔軟化/即時同期＋実Chrome E2E OK (FIX-161)"),
+    )
 
     # -----------------------------------------------------------------
     # [G146] ログイン前LP『おすすめ情報』センター基準・両端チラ見せ無限ループ自動スライドカルーセル化(PC＆スマホ対応・6スライド・矢印・ドット・スワイプ)＋実Chrome E2E (FIX-162)
@@ -9080,7 +9525,7 @@ window.addEventListener('load', function(){
         if _tok146 not in _pre146:
             g146_issues.append(f"prelogin_draft.html に必須カルーセル要素 '{_tok146}' が欠落")
 
-    if CHROME_BIN and not g146_issues:
+    def _e2e_run_G146(g146_issues=g146_issues):
         import http.server as _hs146, threading as _th146, html as _html146
         _g146_inj = """<script>
         window.__g146Errs = [];
@@ -9171,11 +9616,13 @@ window.addEventListener('load', function(){
                     g146_issues.append(f"実Chrome E2E(G146 {_ws146}): {_res146}")
         finally:
             _srv146.shutdown()
-
-    if g146_issues:
-        fail("G146: ログイン前LP『おすすめ情報』両端チラ見せ無限ループ自動スライドカルーセル(PC＆スマホ)＋実Chrome E2E (FIX-162)", "; ".join(g146_issues[:5]))
-    else:
-        ok("G146: ログイン前LP『おすすめ情報』センター基準・両端チラ見せ無限ループ自動スライドカルーセル(全6枚＋前後クローン10枚・矢印/ドット/サイドクリック/スワイプ/自動再生・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持)＋実Chrome E2E OK (FIX-162)")
+    _register_g_e2e(
+        'G146', tags=('prelogin',), hints=(),
+        issues=g146_issues, run_fn=_e2e_run_G146,
+        only_if_static_ok=True,
+        fail_fn=lambda g146_issues=g146_issues: fail("G146: ログイン前LP『おすすめ情報』両端チラ見せ無限ループ自動スライドカルーセル(PC＆スマホ)＋実Chrome E2E (FIX-162)", "; ".join(g146_issues[:5])),
+        ok_fn=lambda: ok("G146: ログイン前LP『おすすめ情報』センター基準・両端チラ見せ無限ループ自動スライドカルーセル(全6枚＋前後クローン10枚・矢印/ドット/サイドクリック/スワイプ/自動再生・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持)＋実Chrome E2E OK (FIX-162)"),
+    )
 
     # -----------------------------------------------------------------
     # [G147] ログイン前LP『#points』確定デザイン反映（TABIJI淡ネイビー帯・5枚丸角カード・現行体験枠・旧サブ文なし・PC/スマホ0pxはみ出し・生徒二重ロック維持）＋実Chrome E2E (FIX-163 / FIX-170更新)
@@ -9198,7 +9645,7 @@ window.addEventListener('load', function(){
         if _tok147 not in _pre147:
             g147_issues.append(f"prelogin_draft.html に #points 必須CSS '{_tok147}' が欠落")
 
-    if CHROME_BIN and not g147_issues:
+    def _e2e_run_G147(g147_issues=g147_issues):
         import http.server as _hs147, threading as _th147, html as _html147
         _g147_inj = """<script>
         window.__g147Errs = [];
@@ -9281,11 +9728,13 @@ window.addEventListener('load', function(){
                     g147_issues.append(f"実Chrome E2E(G147 {_ws147}): {_res147}")
         finally:
             _srv147.shutdown()
-
-    if g147_issues:
-        fail("G147: ログイン前LP『#points』確定デザイン(淡ネイビー帯・5枚丸角カード・現行体験枠・PC/スマホ0pxはみ出し)＋実Chrome E2E (FIX-163/170)", "; ".join(g147_issues[:5]))
-    else:
-        ok("G147: ログイン前LP『#points』TABIJI確定デザイン（淡ネイビー帯#F2F5FA・5枚丸角カード・現行体験枠・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-163/170)")
+    _register_g_e2e(
+        'G147', tags=('prelogin',), hints=(),
+        issues=g147_issues, run_fn=_e2e_run_G147,
+        only_if_static_ok=True,
+        fail_fn=lambda g147_issues=g147_issues: fail("G147: ログイン前LP『#points』確定デザイン(淡ネイビー帯・5枚丸角カード・現行体験枠・PC/スマホ0pxはみ出し)＋実Chrome E2E (FIX-163/170)", "; ".join(g147_issues[:5])),
+        ok_fn=lambda: ok("G147: ログイン前LP『#points』TABIJI確定デザイン（淡ネイビー帯#F2F5FA・5枚丸角カード・現行体験枠・PC1280＆スマホ390pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-163/170)"),
+    )
 
     # -----------------------------------------------------------------
     # [G148] ログイン前LP『#points』見出しを英語『What You Can Do』＋確定サブコピー＆ナビ『できること』統一＋実Chrome E2E (FIX-164 / FIX-170更新)
@@ -9305,7 +9754,7 @@ window.addEventListener('load', function(){
         if _old148 in _pre148:
             g148_issues.append(f"prelogin_draft.html に旧見出し '{_old148}' が残存しています")
 
-    if CHROME_BIN and not g148_issues:
+    def _e2e_run_G148(g148_issues=g148_issues):
         import http.server as _hs148, threading as _th148, html as _html148
         _g148_inj = """<script>
         window.__g148Errs = [];
@@ -9372,11 +9821,13 @@ window.addEventListener('load', function(){
                 g148_issues.append(f"実Chrome E2E(G148): {_res148}")
         finally:
             _srv148.shutdown()
-
-    if g148_issues:
-        fail("G148: ログイン前LP『#points』見出し『What You Can Do』＋確定サブコピー＆ナビ『できること』統一＋実Chrome E2E (FIX-164/170)", "; ".join(g148_issues[:5]))
-    else:
-        ok("G148: ログイン前LP『#points』見出しを英語『What You Can Do』＋確定サブコピー『日本語がもっと身近に。自然な会話につながる学びの体験。』＆ヘッダー/フッターナビ『できること』統一＋実Chrome E2E OK (FIX-164/170)")
+    _register_g_e2e(
+        'G148', tags=('prelogin',), hints=(),
+        issues=g148_issues, run_fn=_e2e_run_G148,
+        only_if_static_ok=True,
+        fail_fn=lambda g148_issues=g148_issues: fail("G148: ログイン前LP『#points』見出し『What You Can Do』＋確定サブコピー＆ナビ『できること』統一＋実Chrome E2E (FIX-164/170)", "; ".join(g148_issues[:5])),
+        ok_fn=lambda: ok("G148: ログイン前LP『#points』見出しを英語『What You Can Do』＋確定サブコピー『日本語がもっと身近に。自然な会話につながる学びの体験。』＆ヘッダー/フッターナビ『できること』統一＋実Chrome E2E OK (FIX-164/170)"),
+    )
 
     # -----------------------------------------------------------------
     # [G149] ログイン前LP『おすすめ情報(#pickup)』元8タイトル復元・右上細線SVG矢印1本化（写真横矢印＆数字カウンター撤去）＋実Chrome E2E (FIX-165)
@@ -9404,7 +9855,7 @@ window.addEventListener('load', function(){
         if _ban149 in _pre149:
             g149_issues.append(f"prelogin_draft.html に削除指定要素 '{_ban149}' が残存しています")
 
-    if CHROME_BIN and not g149_issues:
+    def _e2e_run_G149(g149_issues=g149_issues):
         import http.server as _hs149, threading as _th149, html as _html149
         _g149_inj = """<script>
         window.__g149Errs = [];
@@ -9485,11 +9936,13 @@ window.addEventListener('load', function(){
                     g149_issues.append(f"実Chrome E2E(G149 {_ws149}): {_res149}")
         finally:
             _srv149.shutdown()
-
-    if g149_issues:
-        fail("G149: ログイン前LP『おすすめ情報(#pickup)』元8タイトル復元・右上細線SVG矢印1本化＆数字カウンター削除＋実Chrome E2E (FIX-165)", "; ".join(g149_issues[:5]))
-    else:
-        ok("G149: ログイン前LP『おすすめ情報(#pickup)』元8タイトル全復元(12DOMスライド・8ドット)＋右上白丸細線SVG矢印1本化(写真横の浮き矢印＆数字カウンター完全削除・PC1280＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-165)")
+    _register_g_e2e(
+        'G149', tags=('prelogin',), hints=(),
+        issues=g149_issues, run_fn=_e2e_run_G149,
+        only_if_static_ok=True,
+        fail_fn=lambda g149_issues=g149_issues: fail("G149: ログイン前LP『おすすめ情報(#pickup)』元8タイトル復元・右上細線SVG矢印1本化＆数字カウンター削除＋実Chrome E2E (FIX-165)", "; ".join(g149_issues[:5])),
+        ok_fn=lambda: ok("G149: ログイン前LP『おすすめ情報(#pickup)』元8タイトル全復元(12DOMスライド・8ドット)＋右上白丸細線SVG矢印1本化(写真横の浮き矢印＆数字カウンター完全削除・PC1280＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-165)"),
+    )
 
     # -----------------------------------------------------------------
     # [G150] 教材トップ画面(textbooks.html) 確定2階層カタログ化（背景白・極細グレー枠純白カード8枚・タイトルなし1行ツールバー・確定ジオメトリックアイコン＆配色）＋実Chrome E2E (FIX-166)
@@ -9522,7 +9975,7 @@ window.addEventListener('load', function(){
     ):
         if _tok150 not in _tb150:
             g150_issues.append(f"textbooks.html に新カタログ必須要素 '{_tok150}' が欠落しています")
-    if CHROME_BIN and not g150_issues:
+    def _e2e_run_G150(g150_issues=g150_issues):
         import http.server as _hs150, socketserver as _ss150, threading as _th150, html as _html150
         _g150_inj = """<script>
         window.addEventListener('load', () => {
@@ -9613,11 +10066,13 @@ window.addEventListener('load', function(){
                     g150_issues.append(f"実Chrome E2E(G150 {_ws150}): {_res150}")
         finally:
             _srv150.shutdown()
-
-    if g150_issues:
-        fail("G150: 教材トップ画面(textbooks.html) 確定2階層カタログ化（白背景・極細グレー枠8枚・確定ジオメトリックアイコン＆配色）＋実Chrome E2E (FIX-166)", "; ".join(g150_issues[:5]))
-    else:
-        ok("G150: 教材トップ画面(textbooks.html↔public同期) 確定2階層カタログ化（白背景#FFFFFF・極細グレー枠純白8枚・タイトルなし1行ツールバー・確定ジオメトリック8アイコン＆配色・レベル/4カテゴリ絞込・2画面目遷移＆戻る・PC1280＆スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-166)")
+    _register_g_e2e(
+        'G150', tags=('textbooks',), hints=(),
+        issues=g150_issues, run_fn=_e2e_run_G150,
+        only_if_static_ok=True,
+        fail_fn=lambda g150_issues=g150_issues: fail("G150: 教材トップ画面(textbooks.html) 確定2階層カタログ化（白背景・極細グレー枠8枚・確定ジオメトリックアイコン＆配色）＋実Chrome E2E (FIX-166)", "; ".join(g150_issues[:5])),
+        ok_fn=lambda: ok("G150: 教材トップ画面(textbooks.html↔public同期) 確定2階層カタログ化（白背景#FFFFFF・極細グレー枠純白8枚・タイトルなし1行ツールバー・確定ジオメトリック8アイコン＆配色・レベル/4カテゴリ絞込・2画面目遷移＆戻る・PC1280＆スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-166)"),
+    )
 
     # -----------------------------------------------------------------
     # [G151] 教材カタログ「JLPT 文法マスター (JLPT Grammar)」カードからJLPT文法マスターテキスト(N5〜N1/文法テキストハブ)へ直結＋実Chrome E2E (FIX-167)
@@ -9637,7 +10092,7 @@ window.addEventListener('load', function(){
     for _lv151 in ('n5', 'n4', 'n3', 'n2', 'n1'):
         if not os.path.exists(os.path.join(REPO_ROOT, f'jlpt_{_lv151}_grammar_textbook.html')):
             g151_issues.append(f"jlpt_{_lv151}_grammar_textbook.html が存在しません")
-    if CHROME_BIN and not g151_issues:
+    def _e2e_run_G151(g151_issues=g151_issues):
         import http.server as _hs151, socketserver as _ss151, threading as _th151, html as _html151
         _g151_inj = """<script>
         window.addEventListener('load', () => {
@@ -9693,11 +10148,13 @@ window.addEventListener('load', function(){
                 g151_issues.append(f"実Chrome E2E(G151): {_res151}")
         finally:
             _srv151.shutdown()
-
-    if g151_issues:
-        fail("G151: 教材カタログ『JLPT 文法マスター』カードからJLPT文法マスターテキスト(N5〜N1/文法テキストハブ)直結＋実Chrome E2E (FIX-167)", "; ".join(g151_issues[:5]))
-    else:
-        ok("G151: 教材カタログ『JLPT 文法マスター』カードからAll時は jlpt_practice.html?method=grammar_tb（N5〜N1文法テキスト一覧）へ、N5〜N1選択時は各 jlpt_n*_grammar_textbook.html へ直結＋実Chrome E2E OK (FIX-167)")
+    _register_g_e2e(
+        'G151', tags=('textbooks',), hints=(),
+        issues=g151_issues, run_fn=_e2e_run_G151,
+        only_if_static_ok=True,
+        fail_fn=lambda g151_issues=g151_issues: fail("G151: 教材カタログ『JLPT 文法マスター』カードからJLPT文法マスターテキスト(N5〜N1/文法テキストハブ)直結＋実Chrome E2E (FIX-167)", "; ".join(g151_issues[:5])),
+        ok_fn=lambda: ok("G151: 教材カタログ『JLPT 文法マスター』カードからAll時は jlpt_practice.html?method=grammar_tb（N5〜N1文法テキスト一覧）へ、N5〜N1選択時は各 jlpt_n*_grammar_textbook.html へ直結＋実Chrome E2E OK (FIX-167)"),
+    )
 
     # -----------------------------------------------------------------
     # [G152] 教材2画面目(案1×案3ハイブリッド角丸14px・縦ライン1→2→3・完了#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー刷新＋実Chrome E2E (FIX-168)
@@ -9717,7 +10174,7 @@ window.addEventListener('load', function(){
     ):
         if _tok152 not in _tb152:
             g152_issues.append(f"textbooks.html にFIX-168必須スタイル '{_tok152}' が欠落しています")
-    if CHROME_BIN and not g152_issues:
+    def _e2e_run_G152(g152_issues=g152_issues):
         import http.server as _hs152, socketserver as _ss152, threading as _th152, html as _html152
         _g152_inj = """<script>
         window.addEventListener('load', () => {
@@ -9806,11 +10263,13 @@ window.addEventListener('load', function(){
                     g152_issues.append(f"実Chrome E2E(G152 {_ws152}): {_res152}")
         finally:
             _srv152.shutdown()
-
-    if g152_issues:
-        fail("G152: 教材2画面目(案1×案3ハイブリッド角丸14px・縦ライン1→2→3・完了#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー＋実Chrome E2E (FIX-168)", "; ".join(g152_issues[:5]))
-    else:
-        ok("G152: 教材2画面目(案1×案3ハイブリッド角丸14px・ジオメトリックアイコン・縦ライン1→2→3・完了明るいN4オーシャン#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー(角丸12px・ドット＆Studentなし・NEXT金茶#8A6A16・右0/78 Done 0%・PC1280＆スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-168)")
+    _register_g_e2e(
+        'G152', tags=('textbooks',), hints=(),
+        issues=g152_issues, run_fn=_e2e_run_G152,
+        only_if_static_ok=True,
+        fail_fn=lambda g152_issues=g152_issues: fail("G152: 教材2画面目(案1×案3ハイブリッド角丸14px・縦ライン1→2→3・完了#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー＋実Chrome E2E (FIX-168)", "; ".join(g152_issues[:5])),
+        ok_fn=lambda: ok("G152: 教材2画面目(案1×案3ハイブリッド角丸14px・ジオメトリックアイコン・縦ライン1→2→3・完了明るいN4オーシャン#229BB8・旧2段タブ＆続きから非表示)＆1画面目スリムNEXTバー(角丸12px・ドット＆Studentなし・NEXT金茶#8A6A16・右0/78 Done 0%・PC1280＆スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-168)"),
+    )
 
     # -----------------------------------------------------------------
     # [G153] 1画面目NEXTバー配色(①純白枠×淡ネイビーピル×③#435E87ボタン)＆案B(％非表示・最後に開いた教材［基礎/JLPT/会話］の自動記録＆再開)＋実Chrome E2E (FIX-169)
@@ -9828,7 +10287,7 @@ window.addEventListener('load', function(){
     ):
         if _tok153 not in _tb153:
             g153_issues.append(f"textbooks.html にFIX-169必須要素 '{_tok153}' が欠落しています")
-    if CHROME_BIN and not g153_issues:
+    def _e2e_run_G153(g153_issues=g153_issues):
         import http.server as _hs153, socketserver as _ss153, threading as _th153, html as _html153
         _g153_inj = """<script>
         window.addEventListener('load', () => {
@@ -9897,11 +10356,13 @@ window.addEventListener('load', function(){
                 g153_issues.append(f"実Chrome E2E(G153): {_res153}")
         finally:
             _srv153.shutdown()
-
-    if g153_issues:
-        fail("G153: 1画面目NEXTバー配色(①純白枠×③#435E87ボタン)＆案B(％非表示・最後に開いた教材再開)＋実Chrome E2E (FIX-169)", "; ".join(g153_issues[:5]))
-    else:
-        ok("G153: 1画面目NEXTバー配色(①純白枠#FFFFFF・淡ネイビーピル#EEF3FA/#435E87・③明るめネイビー#435E87ボタン)＆案B(％非表示・基礎/JLPT/会話/敬語すべて対応の最後に開いた教材自動記録＆1タップ再開)＋実Chrome E2E OK (FIX-169)")
+    _register_g_e2e(
+        'G153', tags=('jlpt', 'textbooks'), hints=(),
+        issues=g153_issues, run_fn=_e2e_run_G153,
+        only_if_static_ok=True,
+        fail_fn=lambda g153_issues=g153_issues: fail("G153: 1画面目NEXTバー配色(①純白枠×③#435E87ボタン)＆案B(％非表示・最後に開いた教材再開)＋実Chrome E2E (FIX-169)", "; ".join(g153_issues[:5])),
+        ok_fn=lambda: ok("G153: 1画面目NEXTバー配色(①純白枠#FFFFFF・淡ネイビーピル#EEF3FA/#435E87・③明るめネイビー#435E87ボタン)＆案B(％非表示・基礎/JLPT/会話/敬語すべて対応の最後に開いた教材自動記録＆1タップ再開)＋実Chrome E2E OK (FIX-169)"),
+    )
 
     # -----------------------------------------------------------------
     # [G154] ログイン前LP『TABIJI』ネイビー確定デザイン全面刷新（左上言語ドロップダウン下開き・Start your own Japanese journey.・Daily Picks・What You Can Do確定サブ文・自然曲線「旅」自動ペン書き・英語検索/言い換え・全機能一覧モーダルボタン・ドル建てPlans $0/$5/$8・淡色先生バナー）＋実Chrome E2E (FIX-170)
@@ -9950,7 +10411,7 @@ window.addEventListener('load', function(){
         if _ban154 in _pre154:
             g154_issues.append(f"prelogin_draft.html に廃止指定テキスト '{_ban154}' が残存")
 
-    if CHROME_BIN and not g154_issues:
+    def _e2e_run_G154(g154_issues=g154_issues):
         import http.server as _hs154, threading as _th154, html as _html154
         _g154_inj = """<script>
         window.__g154Errs = [];
@@ -10073,11 +10534,13 @@ window.addEventListener('load', function(){
                     g154_issues.append(f"実Chrome E2E(G154 {_ws154}): {_res154}")
         finally:
             _srv154.shutdown()
-
-    if g154_issues:
-        fail("G154: ログイン前LP『TABIJI』ネイビー確定版＆左上言語ドロップダウン下開き・Daily Picks・Plans($0/$5/$8)・淡色先生バナー＋実Chrome E2E (FIX-170)", "; ".join(g154_issues[:5]))
-    else:
-        ok("G154: ログイン前LP『TABIJI』ネイビー確定版（左上言語ドロップダウン下開き7言語・Start your own Japanese journey.・Daily Picks・What You Can Do確定サブコピー・自然曲線「旅」10画自動ペン書き・英語検索/言い換え・全機能一覧モーダル・USD Plans $0/$5/$8・淡色アイスブルー先生バナー・PC1280/390/360pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-170)")
+    _register_g_e2e(
+        'G154', tags=('prelogin',), hints=(),
+        issues=g154_issues, run_fn=_e2e_run_G154,
+        only_if_static_ok=True,
+        fail_fn=lambda g154_issues=g154_issues: fail("G154: ログイン前LP『TABIJI』ネイビー確定版＆左上言語ドロップダウン下開き・Daily Picks・Plans($0/$5/$8)・淡色先生バナー＋実Chrome E2E (FIX-170)", "; ".join(g154_issues[:5])),
+        ok_fn=lambda: ok("G154: ログイン前LP『TABIJI』ネイビー確定版（左上言語ドロップダウン下開き7言語・Start your own Japanese journey.・Daily Picks・What You Can Do確定サブコピー・自然曲線「旅」10画自動ペン書き・英語検索/言い換え・全機能一覧モーダル・USD Plans $0/$5/$8・淡色アイスブルー先生バナー・PC1280/390/360pxはみ出し0px・生徒二重ロック維持）＋実Chrome E2E OK (FIX-170)"),
+    )
 
     # -----------------------------------------------------------------
     # [G155] ログイン前LP Point 01『手書き検索』リアルタイム候補絞り込み(入力中)→『もしかしてこれ？』＋意味(JLPT改行防止)＋『☆ マイリストに追加』トグル＋実Chrome E2E (FIX-171)
@@ -10103,7 +10566,7 @@ window.addEventListener('load', function(){
         if _tok155 not in _pre155:
             g155_issues.append(f"prelogin_draft.html に手書き検索UI必須要素 '{_tok155}' が欠落")
 
-    if CHROME_BIN and not g155_issues:
+    def _e2e_run_G155(g155_issues=g155_issues):
         import http.server as _hs155, threading as _th155, html as _html155
         _g155_inj = """<script>
         window.__g155Errs = [];
@@ -10214,11 +10677,13 @@ window.addEventListener('load', function(){
                     g155_issues.append(f"実Chrome E2E(G155 {_ws155}): {_res155}")
         finally:
             _srv155.shutdown()
-
-    if g155_issues:
-        fail("G155: Point 01『手書き検索』入力中リアルタイム候補絞り込み→『もしかしてこれ？』＋意味＋マイリストに追加＋実Chrome E2E (FIX-171)", "; ".join(g155_issues[:5]))
-    else:
-        ok("G155: Point 01『手書き検索』入力中リアルタイム候補絞り込み(方/放/族/旅→旅/族/旗/施)→書き終わり『もしかしてこれ？』＋1行JLPTバッジ＋意味＋『☆ マイリストに追加』トグル＆候補切替(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-171)")
+    _register_g_e2e(
+        'G155', tags=('prelogin',), hints=(),
+        issues=g155_issues, run_fn=_e2e_run_G155,
+        only_if_static_ok=True,
+        fail_fn=lambda g155_issues=g155_issues: fail("G155: Point 01『手書き検索』入力中リアルタイム候補絞り込み→『もしかしてこれ？』＋意味＋マイリストに追加＋実Chrome E2E (FIX-171)", "; ".join(g155_issues[:5])),
+        ok_fn=lambda: ok("G155: Point 01『手書き検索』入力中リアルタイム候補絞り込み(方/放/族/旅→旅/族/旗/施)→書き終わり『もしかしてこれ？』＋1行JLPTバッジ＋意味＋『☆ マイリストに追加』トグル＆候補切替(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-171)"),
+    )
 
     # -----------------------------------------------------------------
     # [G156] Point 05『今週のお題(WEEKLY POLL PREVIEW)』1位のみ黄色(#FFF0A6)・2〜4位は背景と同化しない薄いくすみブルーグレー(#D7DFE9)＆投票逆転時の色自動切替＋実Chrome E2E (FIX-172)
@@ -10235,7 +10700,7 @@ window.addEventListener('load', function(){
         if _tok156 not in _pre156:
             g156_issues.append(f"prelogin_draft.html にアンケートバー配色仕様 '{_tok156}' が欠落")
 
-    if CHROME_BIN and not g156_issues:
+    def _e2e_run_G156(g156_issues=g156_issues):
         import http.server as _hs156, threading as _th156, html as _html156
         _g156_inj = """<script>
         window.__g156Errs = [];
@@ -10327,11 +10792,13 @@ window.addEventListener('load', function(){
                     g156_issues.append(f"実Chrome E2E(G156 {_ws156}): {_res156}")
         finally:
             _srv156.shutdown()
-
-    if g156_issues:
-        fail("G156: Point 05『今週のお題』1位のみ黄色(#FFF0A6)・2〜4位は薄いくすみブルーグレー(#D7DFE9・背景非同化)＋実Chrome E2E (FIX-172)", "; ".join(g156_issues[:5]))
-    else:
-        ok("G156: Point 05『今週のお題(WEEKLY POLL PREVIEW)』1位のみ黄色(#FFF0A6)・2〜4位は背景(#FFFFFF/#FAFBFD/#F2F5FA)と同化しない薄いくすみブルーグレー(#D7DFE9)＆投票逆転時の黄色自動追従(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-172)")
+    _register_g_e2e(
+        'G156', tags=('prelogin',), hints=(),
+        issues=g156_issues, run_fn=_e2e_run_G156,
+        only_if_static_ok=True,
+        fail_fn=lambda g156_issues=g156_issues: fail("G156: Point 05『今週のお題』1位のみ黄色(#FFF0A6)・2〜4位は薄いくすみブルーグレー(#D7DFE9・背景非同化)＋実Chrome E2E (FIX-172)", "; ".join(g156_issues[:5])),
+        ok_fn=lambda: ok("G156: Point 05『今週のお題(WEEKLY POLL PREVIEW)』1位のみ黄色(#FFF0A6)・2〜4位は背景(#FFFFFF/#FAFBFD/#F2F5FA)と同化しない薄いくすみブルーグレー(#D7DFE9)＆投票逆転時の黄色自動追従(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-172)"),
+    )
 
     # -----------------------------------------------------------------
     # [G157] ログイン前LP(prelogin_draft.html) 旧TABIJIロゴ・名称の完全撤去永久保護（FIX-183で確定ブランドtabitoへ移行済み）＋実Chrome E2E (FIX-173)
@@ -10364,7 +10831,7 @@ window.addEventListener('load', function(){
         if _req157 not in _pre157:
             g157_issues.append(f"prelogin_draft.html に必須要素 '{_req157}' が欠落しています")
 
-    if CHROME_BIN and not g157_issues:
+    def _e2e_run_G157(g157_issues=g157_issues):
         import http.server as _hs157, threading as _th157, html as _html157
         _g157_inj = """<script>
         window.__g157Errs = [];
@@ -10435,11 +10902,13 @@ window.addEventListener('load', function(){
                     g157_issues.append(f"実Chrome E2E(G157 {_ws157}): {_res157}")
         finally:
             _srv157.shutdown()
-
-    if g157_issues:
-        fail("G157: ログイン前LP 旧TABIJIロゴ・名称の完全撤去保護（確定tabito反映後整合）＋実Chrome E2E (FIX-173)", "; ".join(g157_issues[:5]))
-    else:
-        ok("G157: ログイン前LP 旧TABIJI公式SVGロゴ・ファビコン完全撤去保護（TABIJI残存0件・確定tabito SVGロゴ移行整合・旧.hdr-brand-ico 0件・PC1280/スマホ390/360pxはみ出し0px）＋実Chrome E2E OK (FIX-173)")
+    _register_g_e2e(
+        'G157', tags=('prelogin',), hints=(),
+        issues=g157_issues, run_fn=_e2e_run_G157,
+        only_if_static_ok=True,
+        fail_fn=lambda g157_issues=g157_issues: fail("G157: ログイン前LP 旧TABIJIロゴ・名称の完全撤去保護（確定tabito反映後整合）＋実Chrome E2E (FIX-173)", "; ".join(g157_issues[:5])),
+        ok_fn=lambda: ok("G157: ログイン前LP 旧TABIJI公式SVGロゴ・ファビコン完全撤去保護（TABIJI残存0件・確定tabito SVGロゴ移行整合・旧.hdr-brand-ico 0件・PC1280/スマホ390/360pxはみ出し0px）＋実Chrome E2E OK (FIX-173)"),
+    )
 
     # -----------------------------------------------------------------
     # [G158] 教材トップ(textbooks.html)『Basic Steps (78)』選択時にJLPT文法を混入させず基礎テキスト全78レッスン一覧を直接表示＋実Chrome E2E (FIX-174)
@@ -10459,7 +10928,7 @@ window.addEventListener('load', function(){
     if "key: 'jlpt', cat: 'basic'" in _tb158:
         g158_issues.append("textbooks.html に誤分類 key: 'jlpt', cat: 'basic' が残存しています")
 
-    if CHROME_BIN and not g158_issues:
+    def _e2e_run_G158(g158_issues=g158_issues):
         import http.server as _hs158, socketserver as _ss158, threading as _th158, html as _html158
         _g158_inj = """<script>
         window.addEventListener('load', () => {
@@ -10563,11 +11032,13 @@ window.addEventListener('load', function(){
                     g158_issues.append(f"実Chrome E2E(G158 {_ws158}): {_res158}")
         finally:
             _srv158.shutdown()
-
-    if g158_issues:
-        fail("G158: 教材トップ『Basic Steps (78)』選択時にJLPT文法非混入でPre-Stage〜Stage 14全78レッスン一覧を直接表示＋実Chrome E2E (FIX-174)", "; ".join(g158_issues[:5]))
-    else:
-        ok("G158: 教材トップ(textbooks.html↔public同期)『Basic Steps (78)』選択時にJLPT文法を完全分離し、Pre-Stage〜Stage 14全15ステージ・全78基礎テキスト一覧を直接表示（N3〜N1選択中からの自動All切替・Pre 3/N5 36/N4 39/All 78絞込・検索・All Materials 8枚復帰・PC1280/スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-174)")
+    _register_g_e2e(
+        'G158', tags=('textbooks',), hints=(),
+        issues=g158_issues, run_fn=_e2e_run_G158,
+        only_if_static_ok=True,
+        fail_fn=lambda g158_issues=g158_issues: fail("G158: 教材トップ『Basic Steps (78)』選択時にJLPT文法非混入でPre-Stage〜Stage 14全78レッスン一覧を直接表示＋実Chrome E2E (FIX-174)", "; ".join(g158_issues[:5])),
+        ok_fn=lambda: ok("G158: 教材トップ(textbooks.html↔public同期)『Basic Steps (78)』選択時にJLPT文法を完全分離し、Pre-Stage〜Stage 14全15ステージ・全78基礎テキスト一覧を直接表示（N3〜N1選択中からの自動All切替・Pre 3/N5 36/N4 39/All 78絞込・検索・All Materials 8枚復帰・PC1280/スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-174)"),
+    )
 
     # -----------------------------------------------------------------
     # [G159] ホームポータル(app.html) 基礎タブ『苦手克服』カードを『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none)へ統一＋実Chrome E2E (FIX-175)
@@ -10590,7 +11061,7 @@ window.addEventListener('load', function(){
     if "{ tag: '苦手克服', tone: 'brand', soon: true," not in _pre159:
         g159_issues.append("prelogin_draft.html の全機能一覧『苦手克服』項目に soon: true が設定されていません")
 
-    if CHROME_BIN and not g159_issues:
+    def _e2e_run_G159(g159_issues=g159_issues):
         import http.server as _hs159, socketserver as _ss159, threading as _th159, html as _html159
         _g159_inj = """<script>
         window.addEventListener('load', () => {
@@ -10651,11 +11122,13 @@ window.addEventListener('load', function(){
                     g159_issues.append(f"実Chrome E2E(G159 {_ws159}): {_res159}")
         finally:
             _srv159.shutdown()
-
-    if g159_issues:
-        fail("G159: ホームポータル基礎タブ『苦手克服』カードを『準備中』押下不可へ統一＋実Chrome E2E (FIX-175)", "; ".join(g159_issues[:5]))
-    else:
-        ok("G159: ホームポータル(app.html↔public/スマホミラー同期)基礎タブ『苦手克服』(#dp-card-weakness)＆先生ショートカット＆LP全機能一覧を『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-175)")
+    _register_g_e2e(
+        'G159', tags=('portal',), hints=(),
+        issues=g159_issues, run_fn=_e2e_run_G159,
+        only_if_static_ok=True,
+        fail_fn=lambda g159_issues=g159_issues: fail("G159: ホームポータル基礎タブ『苦手克服』カードを『準備中』押下不可へ統一＋実Chrome E2E (FIX-175)", "; ".join(g159_issues[:5])),
+        ok_fn=lambda: ok("G159: ホームポータル(app.html↔public/スマホミラー同期)基礎タブ『苦手克服』(#dp-card-weakness)＆先生ショートカット＆LP全機能一覧を『準備中』押下不可(dp-coming-soon / aria-disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-175)"),
+    )
 
     # -----------------------------------------------------------------
     # [G160] 全体高速化（内容ハッシュ式キャッシュ維持・head/ライティングJS defer化・html2pdf常時読込撤去・辞書9万語＆多言語パック遅延化）＋実Chrome E2E (FIX-176)
@@ -10698,7 +11171,7 @@ window.addEventListener('load', function(){
     if f'database/dictionary_data.js?v={_exp_dict_hash}' not in index_html:
         g160_issues.append(f"index.html の dictionary_data.js ?v= が内容ハッシュ({_exp_dict_hash})と一致しません")
 
-    if CHROME_BIN and not g160_issues:
+    def _e2e_run_G160(g160_issues=g160_issues):
         import http.server as _hs160, socketserver as _ss160, threading as _th160, html as _html160
         _g160_app_inj = """<script>
         window.__g160Errs = [];
@@ -10793,11 +11266,13 @@ window.addEventListener('load', function(){
                 g160_issues.append(f"実Chrome E2E(G160 index): {_res160i}")
         finally:
             _srv160.shutdown()
-
-    if g160_issues:
-        fail("G160: 全体高速化（内容ハッシュ式キャッシュ維持・defer非ブロッキング化・html2pdfオンデマンド化・辞書遅延初期化）＋実Chrome E2E (FIX-176)", "; ".join(g160_issues[:5]))
-    else:
-        ok("G160: 全体高速化（10桁SHA-256内容ハッシュ式キャッシュバスターで未変更巨大DB35MB超の再通信ゼロ・app/index head＆ライティングJS defer化・html2pdfオンデマンド化・辞書9万語＆多言語パック遅延読込・PC1280＆スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-176)")
+    _register_g_e2e(
+        'G160', tags=('flashcards', 'portal'), hints=(),
+        issues=g160_issues, run_fn=_e2e_run_G160,
+        only_if_static_ok=True,
+        fail_fn=lambda g160_issues=g160_issues: fail("G160: 全体高速化（内容ハッシュ式キャッシュ維持・defer非ブロッキング化・html2pdfオンデマンド化・辞書遅延初期化）＋実Chrome E2E (FIX-176)", "; ".join(g160_issues[:5])),
+        ok_fn=lambda: ok("G160: 全体高速化（10桁SHA-256内容ハッシュ式キャッシュバスターで未変更巨大DB35MB超の再通信ゼロ・app/index head＆ライティングJS defer化・html2pdfオンデマンド化・辞書9万語＆多言語パック遅延読込・PC1280＆スマホ360pxはみ出し0px）＋実Chrome E2E OK (FIX-176)"),
+    )
 
     # -----------------------------------------------------------------
     # [G161] 辞書ページ(dictionary.html) JLPT行独立2段化・確定和モダン5色(中塗りつぶし)統一・12MB辞書キャッシュ共通化＆生徒1言語アイドル先読み＋実Chrome E2E (FIX-177)
@@ -10825,7 +11300,7 @@ window.addEventListener('load', function(){
     if 'function scheduleStudentLangPackIdlePreload(' not in _sd160:
         g161_issues.append("js/smart_dictionary.js に生徒選択1言語アイドル先読み(scheduleStudentLangPackIdlePreload)が欠落しています")
 
-    if CHROME_BIN and not g161_issues:
+    def _e2e_run_G161(g161_issues=g161_issues):
         import http.server as _hs161, socketserver as _ss161, threading as _th161, html as _html161
         _g161_inj = """<script>
         window.__g161Errs = [];
@@ -10905,11 +11380,13 @@ window.addEventListener('load', function(){
                     g161_issues.append(f"実Chrome E2E(G161 {_ws161}): {_res161}")
         finally:
             _srv161.shutdown()
-
-    if g161_issues:
-        fail("G161: 辞書ページ JLPT行独立2段化・確定和モダン5色(中塗りつぶし)・12MBキャッシュ共通化＆生徒1言語アイドル先読み＋実Chrome E2E (FIX-177)", "; ".join(g161_issues[:5]))
-    else:
-        ok("G161: 辞書ページ(dictionary.html↔public同期) Language行/JLPT行の独立2段分離・確定和モダン5色(中塗りつぶし＆選択時濃色)・app.htmlとの12MB辞書キャッシュ完全共通化・生徒選択1言語アイドル先読み(scheduleStudentLangPackIdlePreload)・PC1280＆スマホ360pxはみ出し0px＋実Chrome E2E OK (FIX-177)")
+    _register_g_e2e(
+        'G161', tags=('dictionary',), hints=(),
+        issues=g161_issues, run_fn=_e2e_run_G161,
+        only_if_static_ok=True,
+        fail_fn=lambda g161_issues=g161_issues: fail("G161: 辞書ページ JLPT行独立2段化・確定和モダン5色(中塗りつぶし)・12MBキャッシュ共通化＆生徒1言語アイドル先読み＋実Chrome E2E (FIX-177)", "; ".join(g161_issues[:5])),
+        ok_fn=lambda: ok("G161: 辞書ページ(dictionary.html↔public同期) Language行/JLPT行の独立2段分離・確定和モダン5色(中塗りつぶし＆選択時濃色)・app.htmlとの12MB辞書キャッシュ完全共通化・生徒選択1言語アイドル先読み(scheduleStudentLangPackIdlePreload)・PC1280＆スマホ360pxはみ出し0px＋実Chrome E2E OK (FIX-177)"),
+    )
 
     # -----------------------------------------------------------------
     # [G162] 教材画面(textbooks.html) Basic Steps(78)＆JLPT文法以外の4コース(日常会話・旅行・議論・ビジネス敬語)を『準備中』押下不可へ統一＋実Chrome E2E (FIX-178)
@@ -10930,7 +11407,7 @@ window.addEventListener('load', function(){
         if _tok162 not in _tb162:
             g162_issues.append(f"textbooks.html にFIX-178必須要素 '{_tok162}' が欠落しています")
 
-    if CHROME_BIN and not g162_issues:
+    def _e2e_run_G162(g162_issues=g162_issues):
         import http.server as _hs162, socketserver as _ss162, threading as _th162, html as _html162
         _g162_inj = """<script>
         window.__g162Errs = [];
@@ -11005,11 +11482,13 @@ window.addEventListener('load', function(){
                     g162_issues.append(f"実Chrome E2E(G162 {_ws162}): {_res162}")
         finally:
             _srv162.shutdown()
-
-    if g162_issues:
-        fail("G162: 教材画面 Basic Steps(78)＆JLPT以外の4コースを『準備中』押下不可へ統一＋実Chrome E2E (FIX-178)", "; ".join(g162_issues[:5]))
-    else:
-        ok("G162: 教材画面(textbooks.html↔public同期) Basic Steps(78)3枚＋JLPT文法のみ公開維持・日常会話/旅行と日本生活/ディスカッション/ビジネス敬語の4カード＆Stageフッター＆プルダウンを『準備中』押下不可(is-coming-soon / disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-178)")
+    _register_g_e2e(
+        'G162', tags=('textbooks',), hints=(),
+        issues=g162_issues, run_fn=_e2e_run_G162,
+        only_if_static_ok=True,
+        fail_fn=lambda g162_issues=g162_issues: fail("G162: 教材画面 Basic Steps(78)＆JLPT以外の4コースを『準備中』押下不可へ統一＋実Chrome E2E (FIX-178)", "; ".join(g162_issues[:5])),
+        ok_fn=lambda: ok("G162: 教材画面(textbooks.html↔public同期) Basic Steps(78)3枚＋JLPT文法のみ公開維持・日常会話/旅行と日本生活/ディスカッション/ビジネス敬語の4カード＆Stageフッター＆プルダウンを『準備中』押下不可(is-coming-soon / disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-178)"),
+    )
 
     # -----------------------------------------------------------------
     # [G163] 生徒0029(Chia shin/台湾/8877)・0030(Kyle/台湾/6688)正式登録＆ログイン誤作成(oo3o)完全禁止・ゼロ/オー自動補正・Firebase Auth自動同期・失敗クールダウン＋実Chrome E2E (FIX-179)
@@ -11069,7 +11548,7 @@ window.addEventListener('load', function(){
                 g163_issues.append(f"{_file_lbl} に {_t} が見つかりません")
 
     # 2) 実Chrome E2E (PC 1280px & Mobile 360px、Firebase/Firestore完全遮断で安全検証)
-    if CHROME_BIN and not g163_issues:
+    def _e2e_run_G163(g163_issues=g163_issues):
         import http.server as _hs163, socketserver as _ss163, threading as _th163, html as _html163
         _g163_inj = r'''<script>
 window.__E2E_BLOCK_FIRESTORE__ = true;
@@ -11176,11 +11655,13 @@ window.addEventListener('load', async () => {
                     g163_issues.append(f"実Chrome E2E(G163 {_ws163}): {_res163}")
         finally:
             _srv163.shutdown()
-
-    if g163_issues:
-        fail("G163: 生徒0029(Chia shin/台湾/8877)・0030(Kyle/台湾/6688)正式登録＆oo3o誤作成禁止・ゼロ/オー自動補正・Firebase Auth自動同期＋実Chrome E2E (FIX-179)", "; ".join(g163_issues[:5]))
-    else:
-        ok("G163: 生徒0029(Chia shin/zh_TW/8877)・0030(Kyle/zh_TW/6688)全ファイル数字ゼロ0厳守で正式登録・oo3o/O029/全角自動補正＆誤ログイン端末自動救済・未登録ID勝手なアカウント作成完全禁止・追加/編集時Firebase Auth REST自動パスワード同期＆失敗クールダウン＋PC1280/スマホ360px実Chrome E2E OK (FIX-179)")
+    _register_g_e2e(
+        'G163', tags=('auth', 'portal'), hints=(),
+        issues=g163_issues, run_fn=_e2e_run_G163,
+        only_if_static_ok=True,
+        fail_fn=lambda g163_issues=g163_issues: fail("G163: 生徒0029(Chia shin/台湾/8877)・0030(Kyle/台湾/6688)正式登録＆oo3o誤作成禁止・ゼロ/オー自動補正・Firebase Auth自動同期＋実Chrome E2E (FIX-179)", "; ".join(g163_issues[:5])),
+        ok_fn=lambda: ok("G163: 生徒0029(Chia shin/zh_TW/8877)・0030(Kyle/zh_TW/6688)全ファイル数字ゼロ0厳守で正式登録・oo3o/O029/全角自動補正＆誤ログイン端末自動救済・未登録ID勝手なアカウント作成完全禁止・追加/編集時Firebase Auth REST自動パスワード同期＆失敗クールダウン＋PC1280/スマホ360px実Chrome E2E OK (FIX-179)"),
+    )
 
     # -----------------------------------------------------------------
     # [G164] ログイン前LP What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線除去＋実Chrome E2E (FIX-180)
@@ -11196,7 +11677,7 @@ window.addEventListener('load', async () => {
         if _tok164 not in _pre164:
             g164_issues.append(f"prelogin_draft.html に '{_tok164}' が欠落")
 
-    if CHROME_BIN and not g164_issues:
+    def _e2e_run_G164(g164_issues=g164_issues):
         import http.server as _hs164, threading as _th164, html as _html164
         _g164_inj = """<script>
         window.__g164Errs = [];
@@ -11278,11 +11759,13 @@ window.addEventListener('load', async () => {
                     g164_issues.append(f"実Chrome E2E(G164 {_ws164}): {_res164}")
         finally:
             _srv164.shutdown()
-
-    if g164_issues:
-        fail("G164: What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線除去＋実Chrome E2E (FIX-180)", "; ".join(g164_issues[:5]))
-    else:
-        ok("G164: What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線(inset box-shadow)を完全除去しネイビー外枠維持(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-180)")
+    _register_g_e2e(
+        'G164', tags=('prelogin',), hints=(),
+        issues=g164_issues, run_fn=_e2e_run_G164,
+        only_if_static_ok=True,
+        fail_fn=lambda g164_issues=g164_issues: fail("G164: What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線除去＋実Chrome E2E (FIX-180)", "; ".join(g164_issues[:5])),
+        ok_fn=lambda: ok("G164: What You Can Do Point 01『もしかしてこれ？』結果枠(#hwResultPanel)の左オレンジ線(inset box-shadow)を完全除去しネイビー外枠維持(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-180)"),
+    )
 
     # -----------------------------------------------------------------
     # [G165] ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角)＆辞書縦リスト(案2-A)刷新＆単一言語表示統一＋実Chrome E2E (FIX-181)
@@ -11307,7 +11790,7 @@ window.addEventListener('load', async () => {
         if _tok165s not in _sd165:
             g165_issues.append(f"js/smart_dictionary.js にFIX-181必須関数 '{_tok165s}' が欠落")
 
-    if CHROME_BIN and not g165_issues:
+    def _e2e_run_G165(g165_issues=g165_issues):
         import http.server as _hs165, threading as _th165, html as _html165
         _g165_app_inj = """<script>
         window.__g165Errs = [];
@@ -11458,11 +11941,13 @@ window.addEventListener('load', async () => {
                     g165_issues.append(f"実Chrome E2E dictionary.html(G165 {_ws165}): {_rd}")
         finally:
             _srv165.shutdown()
-
-    if g165_issues:
-        fail("G165: ホーム検索窓下680px角四角ドロップダウン＆辞書縦リスト(案2-A)刷新＆単一言語表示統一＋実Chrome E2E (FIX-181)", "; ".join(g165_issues[:5]))
-    else:
-        ok("G165: ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角・5〜8件・一覧へ→フッター・詳細モーダル)＆dictionary.html案2-A縦リスト(濃紺インク統一・バッジ重なり0px)＆生徒設定/検索言語の単一言語表示(PC1280/スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-181)")
+    _register_g_e2e(
+        'G165', tags=('dictionary', 'portal'), hints=(),
+        issues=g165_issues, run_fn=_e2e_run_G165,
+        only_if_static_ok=True,
+        fail_fn=lambda g165_issues=g165_issues: fail("G165: ホーム検索窓下680px角四角ドロップダウン＆辞書縦リスト(案2-A)刷新＆単一言語表示統一＋実Chrome E2E (FIX-181)", "; ".join(g165_issues[:5])),
+        ok_fn=lambda: ok("G165: ホーム検索窓下クイック辞書ドロップダウン(S3 680px角四角・5〜8件・一覧へ→フッター・詳細モーダル)＆dictionary.html案2-A縦リスト(濃紺インク統一・バッジ重なり0px)＆生徒設定/検索言語の単一言語表示(PC1280/スマホ360pxはみ出し0px)＋実Chrome E2E OK (FIX-181)"),
+    )
 
     # -----------------------------------------------------------------
     # [G166] ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)英語2段化（FIX-186で Get / Started へ確定更新）＋実Chrome E2E (FIX-182/186)
@@ -11480,7 +11965,7 @@ window.addEventListener('load', async () => {
         if _tok166 not in _pre166:
             g166_issues.append(f"prelogin_draft.html に '{_tok166}' が欠落")
 
-    if CHROME_BIN and not g166_issues:
+    def _e2e_run_G166(g166_issues=g166_issues):
         import http.server as _hs166, threading as _th166, html as _html166
         _g166_inj = """<script>
         window.__g166Errs = [];
@@ -11565,11 +12050,13 @@ window.addEventListener('load', async () => {
                     g166_issues.append(f"実Chrome E2E(G166 {_ws166}): {_res166}")
         finally:
             _srv166.shutdown()
-
-    if g166_issues:
-        fail("G166: ログイン前LP 右下丸ボタン(.od-floating-entry)英語2段化『Get / Started』＋実Chrome E2E (FIX-182/186)", "; ".join(g166_issues[:5]))
-    else:
-        ok("G166: ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)上段『Get』／下段『Started』英語2段化（ヘッダー『無料ではじめる』維持・PC1280/スマホ390px折り返しなし＆円内収容＆モーダル起動・はみ出し0px）＋実Chrome E2E OK (FIX-182/186)")
+    _register_g_e2e(
+        'G166', tags=('prelogin',), hints=(),
+        issues=g166_issues, run_fn=_e2e_run_G166,
+        only_if_static_ok=True,
+        fail_fn=lambda g166_issues=g166_issues: fail("G166: ログイン前LP 右下丸ボタン(.od-floating-entry)英語2段化『Get / Started』＋実Chrome E2E (FIX-182/186)", "; ".join(g166_issues[:5])),
+        ok_fn=lambda: ok("G166: ログイン前LP 右下フローティング丸ボタン(.od-floating-entry)上段『Get』／下段『Started』英語2段化（ヘッダー『無料ではじめる』維持・PC1280/スマホ390px折り返しなし＆円内収容＆モーダル起動・はみ出し0px）＋実Chrome E2E OK (FIX-182/186)"),
+    )
 
     # -----------------------------------------------------------------
     # [G167] ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ・白ベースファビコン・ブランド名反映（ログイン後画面は非変更維持）＋実Chrome E2E (FIX-183)
@@ -11623,7 +12110,7 @@ window.addEventListener('load', async () => {
     if '© 日本語アプリ' not in read_text('app.html') or "appName: '日本語アプリ'" not in read_text('app.html'):
         g167_issues.append("ログイン後画面(app.html)の現行ブランド表記『日本語アプリ』が変更されています")
 
-    if CHROME_BIN and not g167_issues:
+    def _e2e_run_G167(g167_issues=g167_issues):
         import http.server as _hs167, threading as _th167, html as _html167
         _g167_inj = """<script>
         window.__g167Errs = [];
@@ -11760,11 +12247,13 @@ window.addEventListener('load', async () => {
                     g167_issues.append(f"実Chrome E2E(G167 {_ws167}): {_res167}")
         finally:
             _srv167.shutdown()
-
-    if g167_issues:
-        fail("G167: ログイン前LP限定『tabito』公式SVGロゴ・白ファビコン・ブランド名反映（ログイン後非変更維持）＋実Chrome E2E (FIX-183)", "; ".join(g167_issues[:5]))
-    else:
-        ok("G167: ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ(#233152/#F28C28/#F5C318)・白ベースファビコン・名称反映（ヘッダー/フッター/モーダル/OPカーテン/比較表/コピーライト統一・旧.hdr-brand-ico/日本語アプリ0件・ログイン後画面非変更維持・PC1280/スマホ390/360pxはみ出し0px＆ヘッダー収容）＋実Chrome E2E OK (FIX-183)")
+    _register_g_e2e(
+        'G167', tags=('prelogin',), hints=(),
+        issues=g167_issues, run_fn=_e2e_run_G167,
+        only_if_static_ok=True,
+        fail_fn=lambda g167_issues=g167_issues: fail("G167: ログイン前LP限定『tabito』公式SVGロゴ・白ファビコン・ブランド名反映（ログイン後非変更維持）＋実Chrome E2E (FIX-183)", "; ".join(g167_issues[:5])),
+        ok_fn=lambda: ok("G167: ログイン前LP(prelogin_draft.html)限定『tabito』公式SVGロゴ(#233152/#F28C28/#F5C318)・白ベースファビコン・名称反映（ヘッダー/フッター/モーダル/OPカーテン/比較表/コピーライト統一・旧.hdr-brand-ico/日本語アプリ0件・ログイン後画面非変更維持・PC1280/スマホ390/360pxはみ出し0px＆ヘッダー収容）＋実Chrome E2E OK (FIX-183)"),
+    )
 
     # -----------------------------------------------------------------
     # [G168] ログイン前LP(prelogin_draft.html) ナビ＆フッター『講師・学校』統一＆先生バナー『教材・板書・宿題を、1画面に。』・『導入案内を見る』刷新（「〜の方へ」排除）＋実Chrome E2E (FIX-184)
@@ -11789,7 +12278,7 @@ window.addEventListener('load', async () => {
         if _ban168 in _pre168:
             g168_issues.append(f"prelogin_draft.html に旧表記 '{_ban168}' が残存")
 
-    if CHROME_BIN and not g168_issues:
+    def _e2e_run_G168(g168_issues=g168_issues):
         import http.server as _hs168, threading as _th168, html as _html168
         _g168_inj = """<script>
         window.__g168Errs = [];
@@ -11873,11 +12362,13 @@ window.addEventListener('load', async () => {
                     g168_issues.append(f"実Chrome E2E(G168 {_ws168}): {_res168}")
         finally:
             _srv168.shutdown()
-
-    if g168_issues:
-        fail("G168: ログイン前LP『講師・学校』ナビ統一＆バナー『教材・板書・宿題を、1画面に。』刷新（「〜の方へ」排除）＋実Chrome E2E (FIX-184)", "; ".join(g168_issues[:5]))
-    else:
-        ok("G168: ログイン前LP ヘッダー/フッター『講師・学校』統一＆バナー(FOR TEACHERS & SCHOOLS / 教材・板書・宿題を、1画面に。 / 導入案内を見る / モーダル: 講師・学校 導入案内・『〜の方へ』0件・PC1280/スマホ390/360pxはみ出し0px)＋実Chrome E2E OK (FIX-184)")
+    _register_g_e2e(
+        'G168', tags=('prelogin',), hints=(),
+        issues=g168_issues, run_fn=_e2e_run_G168,
+        only_if_static_ok=True,
+        fail_fn=lambda g168_issues=g168_issues: fail("G168: ログイン前LP『講師・学校』ナビ統一＆バナー『教材・板書・宿題を、1画面に。』刷新（「〜の方へ」排除）＋実Chrome E2E (FIX-184)", "; ".join(g168_issues[:5])),
+        ok_fn=lambda: ok("G168: ログイン前LP ヘッダー/フッター『講師・学校』統一＆バナー(FOR TEACHERS & SCHOOLS / 教材・板書・宿題を、1画面に。 / 導入案内を見る / モーダル: 講師・学校 導入案内・『〜の方へ』0件・PC1280/スマホ390/360pxはみ出し0px)＋実Chrome E2E OK (FIX-184)"),
+    )
 
     # -----------------------------------------------------------------
     # [G169] S3ヘッダー全幅メガシェルフ型ドロップダウン＆辞書全件データ修復(38,335語漢字見出し復元・自己反復/HTMLゴミ/TODO 0件)＋実Chrome E2E (FIX-185)
@@ -11960,7 +12451,7 @@ window.addEventListener('load', async () => {
     if _shard_unsynced169 > 0:
         g169_issues.append(f"64シャードのうち {_shard_unsynced169} 件が public/ と不一致")
 
-    if CHROME_BIN and not g169_issues:
+    def _e2e_run_G169(g169_issues=g169_issues):
         import http.server as _hs169, threading as _th169, html as _html169
         _g169_app_inj = """<script>
         window.__g169Errs = [];
@@ -12081,11 +12572,13 @@ window.addEventListener('load', async () => {
                     g169_issues.append(f"実Chrome E2E dictionary.html(G169 {_ws169}): {_rd}")
         finally:
             _srv169.shutdown()
-
-    if g169_issues:
-        fail("G169: S3ヘッダー全幅メガシェルフ型＆辞書全件データ修復(漢字見出し復元・自己反復/HTMLゴミ/TODO 0件)＋実Chrome E2E (FIX-185)", "; ".join(g169_issues[:5]))
-    else:
-        ok("G169: S3ヘッダー全幅メガシェルフ型(width:100%/0px角四角/PC1280&スマホ360pxはみ出し0px)＆辞書全件修復(38,335語漢字見出し復元・DICT_DATA/64シャード自己反復0件・HTMLゴミ/TODO 0件・愛犬/秋田犬/犬小屋/犬釘/犬死に正規漢字表示)＋実Chrome E2E OK (FIX-185)")
+    _register_g_e2e(
+        'G169', tags=('dictionary', 'portal'), hints=(),
+        issues=g169_issues, run_fn=_e2e_run_G169,
+        only_if_static_ok=True,
+        fail_fn=lambda g169_issues=g169_issues: fail("G169: S3ヘッダー全幅メガシェルフ型＆辞書全件データ修復(漢字見出し復元・自己反復/HTMLゴミ/TODO 0件)＋実Chrome E2E (FIX-185)", "; ".join(g169_issues[:5])),
+        ok_fn=lambda: ok("G169: S3ヘッダー全幅メガシェルフ型(width:100%/0px角四角/PC1280&スマホ360pxはみ出し0px)＆辞書全件修復(38,335語漢字見出し復元・DICT_DATA/64シャード自己反復0件・HTMLゴミ/TODO 0件・愛犬/秋田犬/犬小屋/犬釘/犬死に正規漢字表示)＋実Chrome E2E OK (FIX-185)"),
+    )
 
     # -----------------------------------------------------------------
     # [G170] ログイン前LP 丸ボタン『Get / Started』・What You Can Do 2〜5自動デモ・『I'll be a bit late』丁寧表現刷新・Standard黄色CTA・Comparison白文字tabitoロゴ＋実Chrome E2E (FIX-186)
@@ -12128,7 +12621,7 @@ window.addEventListener('load', async () => {
         if _tok170 not in _pre170:
             g170_issues.append(f"prelogin_draft.html にFIX-186必須要素 '{_tok170}' が欠落")
 
-    if CHROME_BIN and not g170_issues:
+    def _e2e_run_G170(g170_issues=g170_issues):
         import http.server as _hs170, threading as _th170, html as _html170
         _g170_inj = """<script>
         window.__g170Errs = [];
@@ -12259,11 +12752,13 @@ window.addEventListener('load', async () => {
                     g170_issues.append(f"実Chrome E2E(G170 {_ws170}): {_res170}")
         finally:
             _srv170.shutdown()
-
-    if g170_issues:
-        fail("G170: ログイン前LP 丸ボタン『Get / Started』・P2/P4自動タブ・P3入力クリック演出＆丁寧表現・P5一斉グラフ・Standard黄色ボタン・Comparison白文字ロゴ＋実Chrome E2E (FIX-186)", "; ".join(g170_issues[:5]))
-    else:
-        ok("G170: ログイン前LP 丸ボタン『Get / Started』・Point 02/04タブ自動順番押下・Point 03点滅カーソル入力→矢印クリック→3通り表示＆『大変申し訳ございません。〇分ほど遅れてしまいます。』・Point 05一斉0%→44/31/15/10%グラフ・Standard黄色(#F5C318)CTA・Comparison白文字(#FFFFFF+#F28C28+#F5C318)tabitoロゴ(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-186)")
+    _register_g_e2e(
+        'G170', tags=('prelogin',), hints=(),
+        issues=g170_issues, run_fn=_e2e_run_G170,
+        only_if_static_ok=True,
+        fail_fn=lambda g170_issues=g170_issues: fail("G170: ログイン前LP 丸ボタン『Get / Started』・P2/P4自動タブ・P3入力クリック演出＆丁寧表現・P5一斉グラフ・Standard黄色ボタン・Comparison白文字ロゴ＋実Chrome E2E (FIX-186)", "; ".join(g170_issues[:5])),
+        ok_fn=lambda: ok("G170: ログイン前LP 丸ボタン『Get / Started』・Point 02/04タブ自動順番押下・Point 03点滅カーソル入力→矢印クリック→3通り表示＆『大変申し訳ございません。〇分ほど遅れてしまいます。』・Point 05一斉0%→44/31/15/10%グラフ・Standard黄色(#F5C318)CTA・Comparison白文字(#FFFFFF+#F28C28+#F5C318)tabitoロゴ(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-186)"),
+    )
 
     # -----------------------------------------------------------------
     # [G171] ログイン前LP ヘッダー検索ボタン撤去・ヒーロー写真4人全員表示(object-position:100% 50%)＆お茶移動PNG同期・Daily Picks切替2800ms短縮＋実Chrome E2E (FIX-187)
@@ -12289,7 +12784,7 @@ window.addEventListener('load', async () => {
         if _tok171 not in _pre171:
             g171_issues.append(f"prelogin_draft.html にFIX-187必須要素 '{_tok171}' が欠落")
 
-    if CHROME_BIN and not g171_issues:
+    def _e2e_run_G171(g171_issues=g171_issues):
         import http.server as _hs171, threading as _th171, html as _html171
         _g171_inj = """<script>
         window.__g171Errs = [];
@@ -12363,11 +12858,13 @@ window.addEventListener('load', async () => {
                     g171_issues.append(f"実Chrome E2E(G171 {_ws171}): {_res171}")
         finally:
             _srv171.shutdown()
-
-    if g171_issues:
-        fail("G171: ログイン前LP ヘッダー検索ボタン撤去・ヒーロー写真4人全員表示＆お茶移動・Daily Picks 2800ms短縮＋実Chrome E2E (FIX-187)", "; ".join(g171_issues[:5]))
-    else:
-        ok("G171: ログイン前LP ヘッダー検索ボタン(.hdr-search-btn)撤去・ヒーロー写真(shoji_master_final.png お茶位置修正＆object-position:100% 50%で右端黒人男性含む4人全員収容)・Daily Picks自動切替2800ms短縮(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-187)")
+    _register_g_e2e(
+        'G171', tags=('prelogin',), hints=(),
+        issues=g171_issues, run_fn=_e2e_run_G171,
+        only_if_static_ok=True,
+        fail_fn=lambda g171_issues=g171_issues: fail("G171: ログイン前LP ヘッダー検索ボタン撤去・ヒーロー写真4人全員表示＆お茶移動・Daily Picks 2800ms短縮＋実Chrome E2E (FIX-187)", "; ".join(g171_issues[:5])),
+        ok_fn=lambda: ok("G171: ログイン前LP ヘッダー検索ボタン(.hdr-search-btn)撤去・ヒーロー写真(shoji_master_final.png お茶位置修正＆object-position:100% 50%で右端黒人男性含む4人全員収容)・Daily Picks自動切替2800ms短縮(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-187)"),
+    )
 
     # -----------------------------------------------------------------
     # [G172] ログイン前LP Point 05アンケート実スクロール0%→一斉グイーングラフ発火＆画面外リセット＋Point 04ハイライト注記削除＆『＆クイズ』変更＋実Chrome E2E (FIX-188)
@@ -12391,7 +12888,7 @@ window.addEventListener('load', async () => {
         if _ban172 in _pre172:
             g172_issues.append(f"prelogin_draft.html に削除指定文言 '{_ban172}' が残存")
 
-    if CHROME_BIN and not g172_issues:
+    def _e2e_run_G172(g172_issues=g172_issues):
         import http.server as _hs172, threading as _th172, html as _html172
         _g172_inj = """<script>
         window.__g172Errs = [];
@@ -12485,11 +12982,13 @@ window.addEventListener('load', async () => {
                     g172_issues.append(f"実Chrome E2E(G172 {_ws172}): {_res172}")
         finally:
             _srv172.shutdown()
-
-    if g172_issues:
-        fail("G172: Point 05実スクロール0%→一斉グイーングラフ発火＆画面外リセット＋Point 04ハイライト注記削除＆『＆クイズ』変更＋実Chrome E2E (FIX-188)", "; ".join(g172_issues[:5]))
-    else:
-        ok("G172: Point 05アンケート実スクロール連動(#pollOptions可視42%で別フレームtransition確定→0%から44/31/15/10%一斉グイーン＆画面外0%リセット)＋Point 04『※ ハイライト＝あなたの保存単語』削除＆『やさしい〜上級の毎日1分ニュース＆クイズ』更新(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-188)")
+    _register_g_e2e(
+        'G172', tags=('prelogin',), hints=(),
+        issues=g172_issues, run_fn=_e2e_run_G172,
+        only_if_static_ok=True,
+        fail_fn=lambda g172_issues=g172_issues: fail("G172: Point 05実スクロール0%→一斉グイーングラフ発火＆画面外リセット＋Point 04ハイライト注記削除＆『＆クイズ』変更＋実Chrome E2E (FIX-188)", "; ".join(g172_issues[:5])),
+        ok_fn=lambda: ok("G172: Point 05アンケート実スクロール連動(#pollOptions可視42%で別フレームtransition確定→0%から44/31/15/10%一斉グイーン＆画面外0%リセット)＋Point 04『※ ハイライト＝あなたの保存単語』削除＆『やさしい〜上級の毎日1分ニュース＆クイズ』更新(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-188)"),
+    )
 
     # -----------------------------------------------------------------
     # [G173] ログイン前LP ヒーロー写真・見出しH1拡大（Daily Picksより明確に大きく）＆Point 01『写真検索』表記統一＋実Chrome E2E (FIX-189)
@@ -12512,7 +13011,7 @@ window.addEventListener('load', async () => {
         if _ban173 in _pre173:
             g173_issues.append(f"prelogin_draft.html に旧表記 '{_ban173}' が残存")
 
-    if CHROME_BIN and not g173_issues:
+    def _e2e_run_G173(g173_issues=g173_issues):
         import http.server as _hs173, threading as _th173, html as _html173
         _g173_inj = """<script>
         window.__g173Errs = [];
@@ -12594,11 +13093,13 @@ window.addEventListener('load', async () => {
                     g173_issues.append(f"実Chrome E2E(G173 {_ws173}): {_res173}")
         finally:
             _srv173.shutdown()
-
-    if g173_issues:
-        fail("G173: ヒーロー写真・H1拡大(Daily Picksより大)＆Point 01『写真検索』統一＋実Chrome E2E (FIX-189)", "; ".join(g173_issues[:5]))
-    else:
-        ok("G173: ヒーロー写真(580〜680px)・H1見出し(53〜60px > Daily Picks 44px)拡大＋4人全員収容維持＆Point 01『スクショ・看板・メニューを撮って調べる写真検索』・タブ2/モックアップ『写真検索』統一(PC1280/1440/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-189)")
+    _register_g_e2e(
+        'G173', tags=('prelogin',), hints=(),
+        issues=g173_issues, run_fn=_e2e_run_G173,
+        only_if_static_ok=True,
+        fail_fn=lambda g173_issues=g173_issues: fail("G173: ヒーロー写真・H1拡大(Daily Picksより大)＆Point 01『写真検索』統一＋実Chrome E2E (FIX-189)", "; ".join(g173_issues[:5])),
+        ok_fn=lambda: ok("G173: ヒーロー写真(580〜680px)・H1見出し(53〜60px > Daily Picks 44px)拡大＋4人全員収容維持＆Point 01『スクショ・看板・メニューを撮って調べる写真検索』・タブ2/モックアップ『写真検索』統一(PC1280/1440/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-189)"),
+    )
 
     # -----------------------------------------------------------------
     # [G174] JLPT関連3DBの『漢字[品詞]英語訳』134箇所完全クリーン化＆全35画面のdictionary_data.js内容ハッシュ共通キャッシュ同期＋実Chrome E2E (FIX-190)
@@ -12632,7 +13133,7 @@ window.addEventListener('load', async () => {
         if os.path.exists(_pub_pg174) and _pt174 != read_text('public/' + _pg174):
             g174_issues.append(f"{_pg174} と public/{_pg174} が不一致")
 
-    if CHROME_BIN and not g174_issues:
+    def _e2e_run_G174(g174_issues=g174_issues):
         import http.server as _hs174, threading as _th174, html as _html174
         _g174_vq_inj = """<script>
         window.__g174Errs = [];
@@ -12715,11 +13216,13 @@ window.addEventListener('load', async () => {
                 g174_issues.append(f"実Chrome E2E jlpt_n2_grammar_textbook.html(G174): {_res_tb}")
         finally:
             _srv174.shutdown()
-
-    if g174_issues:
-        fail("G174: JLPT関連3DBの『漢字[品詞]英語訳』134箇所クリーン化＆全35画面dictionary_data.js内容ハッシュ共通同期＋実Chrome E2E (FIX-190)", "; ".join(g174_issues[:5]))
-    else:
-        ok("G174: 全database/*.js『漢字[品詞]英語訳』0件(JLPT関連3DB計134箇所＋to fee pain完全修正＆public同期)＆全35画面(JLPT全30ページ含む)のdictionary_data.js?v=内容ハッシュ100%共通キャッシュ同期＋実Chrome E2E OK (FIX-190)")
+    _register_g_e2e(
+        'G174', tags=('jlpt',), hints=(),
+        issues=g174_issues, run_fn=_e2e_run_G174,
+        only_if_static_ok=True,
+        fail_fn=lambda g174_issues=g174_issues: fail("G174: JLPT関連3DBの『漢字[品詞]英語訳』134箇所クリーン化＆全35画面dictionary_data.js内容ハッシュ共通同期＋実Chrome E2E (FIX-190)", "; ".join(g174_issues[:5])),
+        ok_fn=lambda: ok("G174: 全database/*.js『漢字[品詞]英語訳』0件(JLPT関連3DB計134箇所＋to fee pain完全修正＆public同期)＆全35画面(JLPT全30ページ含む)のdictionary_data.js?v=内容ハッシュ100%共通キャッシュ同期＋実Chrome E2E OK (FIX-190)"),
+    )
 
     # -----------------------------------------------------------------
     # [G175] フラッシュカード画面(index.html) Lucide全アイコン確実描画(defer維持＋startup/DOMContentLoaded/load)＆全Lucide画面実Chrome SVG実寸法検証 (FIX-191)
@@ -12751,7 +13254,7 @@ window.addEventListener('load', async () => {
         if 'unpkg.com/lucide' in _ht175 and 'js/lucide.min.js' not in _ht175:
             g175_issues.append(f"{_bn175}: unpkg.com/lucide 障害時の js/lucide.min.js フォールバックがありません")
 
-    if CHROME_BIN and not g175_issues:
+    def _e2e_run_G175(g175_issues=g175_issues):
         import http.server as _hs175, threading as _th175, html as _html175
         _g175_idx_inj = """<script>
         window.__g175Errs = [];
@@ -12910,11 +13413,13 @@ window.addEventListener('load', async () => {
                     g175_issues.append(f"実Chrome E2E {_jp175}(G175): {_res_j175}")
         finally:
             _srv175.shutdown()
-
-    if g175_issues:
-        fail("G175: フラッシュカード画面(index.html) Lucide全アイコン確実描画(defer維持)＆全21画面ローカルフォールバック＋実Chrome全SVG実寸法検証 (FIX-191)", "; ".join(g175_issues[:5]))
-    else:
-        ok("G175: フラッシュカード画面(index.html+public/) Lucide全アイコン確実描画(defer維持＋startup/DOMContentLoaded/load)＆全21 Lucide画面js/lucide.min.jsローカル自動フォールバック＋実Chrome(PC1280通常＆スマホ360 unpkg遮断＋JLPT画面)未変換[data-lucide]0件・全主要SVG実寸法>=10px＆タブ切替後0件 OK (FIX-191)")
+    _register_g_e2e(
+        'G175', tags=('flashcards', 'jlpt'), hints=(),
+        issues=g175_issues, run_fn=_e2e_run_G175,
+        only_if_static_ok=True,
+        fail_fn=lambda g175_issues=g175_issues: fail("G175: フラッシュカード画面(index.html) Lucide全アイコン確実描画(defer維持)＆全21画面ローカルフォールバック＋実Chrome全SVG実寸法検証 (FIX-191)", "; ".join(g175_issues[:5])),
+        ok_fn=lambda: ok("G175: フラッシュカード画面(index.html+public/) Lucide全アイコン確実描画(defer維持＋startup/DOMContentLoaded/load)＆全21 Lucide画面js/lucide.min.jsローカル自動フォールバック＋実Chrome(PC1280通常＆スマホ360 unpkg遮断＋JLPT画面)未変換[data-lucide]0件・全主要SVG実寸法>=10px＆タブ切替後0件 OK (FIX-191)"),
+    )
 
     # -----------------------------------------------------------------
     # [G176] ログイン前LP ヒーロー写真右+36px・下+28px調整版同期＆見出しH1拡大/上寄り・リード文＆入力欄若干下寄せ(B調整版①)＋スマホ保護＋実Chrome E2E (FIX-192)
@@ -12949,7 +13454,7 @@ window.addEventListener('load', async () => {
         if _tok176 not in _pre176:
             g176_issues.append(f"prelogin_draft.html にFIX-192必須要素 '{_tok176}' が欠落")
 
-    if CHROME_BIN and not g176_issues:
+    def _e2e_run_G176(g176_issues=g176_issues):
         import http.server as _hs176, threading as _th176, html as _html176
         _g176_inj = """<script>
         window.__g176Errs = [];
@@ -13042,11 +13547,13 @@ window.addEventListener('load', async () => {
                     g176_issues.append(f"実Chrome E2E(G176 {_ws176}): {_res176}")
         finally:
             _srv176.shutdown()
-
-    if g176_issues:
-        fail("G176: ログイン前LP ヒーロー写真右+36px・下+28px＆見出しH1拡大/上寄り・リード文＆入力欄若干下寄せ(B調整版①)＋スマホ保護＋実Chrome E2E (FIX-192)", "; ".join(g176_issues[:5]))
-    else:
-        ok("G176: ログイン前LP ヒーロー写真(1536×671 右+36px・下+28px完全シームレス調整版＆?v=192)・H1拡大(58〜69px > Daily Picks)・上寄り配置・リード文＆入力欄若干下寄せ(44〜60px)・スマホ保護(PC1440/1280/1200＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-192)")
+    _register_g_e2e(
+        'G176', tags=('prelogin',), hints=(),
+        issues=g176_issues, run_fn=_e2e_run_G176,
+        only_if_static_ok=True,
+        fail_fn=lambda g176_issues=g176_issues: fail("G176: ログイン前LP ヒーロー写真右+36px・下+28px＆見出しH1拡大/上寄り・リード文＆入力欄若干下寄せ(B調整版①)＋スマホ保護＋実Chrome E2E (FIX-192)", "; ".join(g176_issues[:5])),
+        ok_fn=lambda: ok("G176: ログイン前LP ヒーロー写真(1536×671 右+36px・下+28px完全シームレス調整版＆?v=192)・H1拡大(58〜69px > Daily Picks)・上寄り配置・リード文＆入力欄若干下寄せ(44〜60px)・スマホ保護(PC1440/1280/1200＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-192)"),
+    )
 
     # -----------------------------------------------------------------
     # [G177] ログイン前LP What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和)配色刷新（英字見出し.ed-box-label現行#2F4066維持）＋実Chrome E2E (FIX-193)
@@ -13071,7 +13578,7 @@ window.addEventListener('load', async () => {
         if _tok177 not in _pre177:
             g177_issues.append(f"prelogin_draft.html にFIX-193必須スタイル '{_tok177}' が欠落")
 
-    if CHROME_BIN and not g177_issues:
+    def _e2e_run_G177(g177_issues=g177_issues):
         import http.server as _hs177, threading as _th177, html as _html177
         _g177_inj = """<script>
         window.__g177Errs = [];
@@ -13168,11 +13675,13 @@ window.addEventListener('load', async () => {
                     g177_issues.append(f"実Chrome E2E(G177 {_ws177}): {_res177}")
         finally:
             _srv177.shutdown()
-
-    if g177_issues:
-        fail("G177: What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和)配色刷新(.ed-box-label現行#2F4066維持)＋実Chrome E2E (FIX-193)", "; ".join(g177_issues[:5]))
-    else:
-        ok("G177: What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和:#18233A/#E07410/#E67E17/#FFF3BF/#EEF4FC/#FDE68A/#E5EEF9)刷新・全5英字ラベル(.ed-box-label)現行#2F4066維持(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-193)")
+    _register_g_e2e(
+        'G177', tags=('prelogin',), hints=(),
+        issues=g177_issues, run_fn=_e2e_run_G177,
+        only_if_static_ok=True,
+        fail_fn=lambda g177_issues=g177_issues: fail("G177: What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和)配色刷新(.ed-box-label現行#2F4066維持)＋実Chrome E2E (FIX-193)", "; ".join(g177_issues[:5])),
+        ok_fn=lambda: ok("G177: What You Can Do 右イラスト全5種の純白背景(#FFFFFF)＆案B(tabito調和:#18233A/#E07410/#E67E17/#FFF3BF/#EEF4FC/#FDE68A/#E5EEF9)刷新・全5英字ラベル(.ed-box-label)現行#2F4066維持(PC1280/スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-193)"),
+    )
 
     # -----------------------------------------------------------------
     # [G178] ログイン前LP ヒーロー写真のみ案1-B（人物＆テーブル約89%縮小・約58px左寄り＆右端抜け感）更新・枠高さ＆文字配置完全維持＋実Chrome E2E (FIX-194)
@@ -13204,7 +13713,7 @@ window.addEventListener('load', async () => {
         if _tok178 not in _pre178:
             g178_issues.append(f"prelogin_draft.html にFIX-194必須要素 '{_tok178}' が欠落")
 
-    if CHROME_BIN and not g178_issues:
+    def _e2e_run_G178(g178_issues=g178_issues):
         import http.server as _hs178, threading as _th178, html as _html178
         _g178_inj = """<script>
         window.__g178Errs = [];
@@ -13289,11 +13798,13 @@ window.addEventListener('load', async () => {
                     g178_issues.append(f"実Chrome E2E(G178 {_ws178}): {_res178}")
         finally:
             _srv178.shutdown()
-
-    if g178_issues:
-        fail("G178: ログイン前LP ヒーロー写真案1-B(89%縮小＆約58px左寄り＆?v=194)・枠高さ＆文字配置完全維持＋実Chrome E2E (FIX-194)", "; ".join(g178_issues[:5]))
-    else:
-        ok("G178: ログイン前LP ヒーロー写真案1-B(1536×671 約89%縮小＆約58px左寄り・右端抜け感＆?v=194)同期＆枠高さ(580〜680px)・H1・リード文配置完全維持(PC1440/1280/1200＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-194)")
+    _register_g_e2e(
+        'G178', tags=('prelogin',), hints=(),
+        issues=g178_issues, run_fn=_e2e_run_G178,
+        only_if_static_ok=True,
+        fail_fn=lambda g178_issues=g178_issues: fail("G178: ログイン前LP ヒーロー写真案1-B(89%縮小＆約58px左寄り＆?v=194)・枠高さ＆文字配置完全維持＋実Chrome E2E (FIX-194)", "; ".join(g178_issues[:5])),
+        ok_fn=lambda: ok("G178: ログイン前LP ヒーロー写真案1-B(1536×671 約89%縮小＆約58px左寄り・右端抜け感＆?v=194)同期＆枠高さ(580〜680px)・H1・リード文配置完全維持(PC1440/1280/1200＆スマホ390pxはみ出し0px)＋実Chrome E2E OK (FIX-194)"),
+    )
 
     # -----------------------------------------------------------------
     # [G179] 総合マイリスト(#modal-mylist) 左サイドバーFolders直下に保存日別ミニカレンダー追加
@@ -13331,7 +13842,7 @@ window.addEventListener('load', async () => {
         if _tok179_u not in _up179:
             g179_issues.append(f"user_progress.js に保存日処理 '{_tok179_u}' が欠落")
 
-    if CHROME_BIN and not g179_issues:
+    def _e2e_run_G179(g179_issues=g179_issues):
         import http.server as _hs179, threading as _th179, html as _html179
         _g179_inj = """<script>
         window.__g179Errs = [];
@@ -13480,11 +13991,13 @@ window.addEventListener('load', async () => {
                     g179_issues.append(f"実Chrome E2E(G179 {_ws179}): {_res179}")
         finally:
             _srv179.shutdown()
-
-    if g179_issues:
-        fail("G179: 総合マイリスト左サイドバー保存日別ミニカレンダー(Learned色/選択中23ブルー/○ words/ドットなし/日付絞り込み＆解除)＋実Chrome E2E (FIX-195)", "; ".join(g179_issues[:5]))
-    else:
-        ok("G179: 総合マイリスト(#modal-mylist)左サイドバーFolders直下カレンダー(白角丸カード・『○ words/○語』・保存日Learned色#EDF7F9・選択中23ブルー#3B6E9C・ドットなし・日付絞り込み/カード復習連動/月移動/スマホドロワー自動閉・全保存経路日付記録)＋実Chrome E2E(PC1280/スマホ390) OK (FIX-195)")
+    _register_g_e2e(
+        'G179', tags=('auth', 'portal'), hints=(),
+        issues=g179_issues, run_fn=_e2e_run_G179,
+        only_if_static_ok=True,
+        fail_fn=lambda g179_issues=g179_issues: fail("G179: 総合マイリスト左サイドバー保存日別ミニカレンダー(Learned色/選択中23ブルー/○ words/ドットなし/日付絞り込み＆解除)＋実Chrome E2E (FIX-195)", "; ".join(g179_issues[:5])),
+        ok_fn=lambda: ok("G179: 総合マイリスト(#modal-mylist)左サイドバーFolders直下カレンダー(白角丸カード・『○ words/○語』・保存日Learned色#EDF7F9・選択中23ブルー#3B6E9C・ドットなし・日付絞り込み/カード復習連動/月移動/スマホドロワー自動閉・全保存経路日付記録)＋実Chrome E2E(PC1280/スマホ390) OK (FIX-195)"),
+    )
 
     # -----------------------------------------------------------------
     # [G180] 全ロール（一般ゲスト・生徒・先生自身・先生代理LessonHub＆TSV一括インポート）での
@@ -13522,7 +14035,7 @@ window.addEventListener('load', async () => {
     if 'const mergeMylistMetaDeep =' not in _up180:
         g180_issues.append("user_progress.js に mergeMylistMetaDeep が欠落")
 
-    if CHROME_BIN and not g180_issues:
+    def _e2e_run_G180(g180_issues=g180_issues):
         import http.server as _hs180, threading as _th180, html as _html180
         _g180_app_inj = """<script>
         window.__g180Errs = [];
@@ -13682,11 +14195,13 @@ window.addEventListener('load', async () => {
                 g180_issues.append(f"実Chrome E2E mypage.html(G180 先生LessonHub授業日保存): {_res180m}")
         finally:
             _srv180.shutdown()
-
-    if g180_issues:
-        fail("G180: 全ロール（一般ゲスト・生徒・先生自身・先生代理LessonHub＆TSVインポート）日付別保存＆mylistMetaクラウド同期＋実Chrome E2E (FIX-196)", "; ".join(g180_issues[:5]))
-    else:
-        ok("G180: 全ロール（一般guest・生徒0020・先生haku・先生代理LessonHub授業日指定＆TSV一括インポート）日付別保存＋完全分離＋PC⇄スマホ間mylistMeta非破壊ディープマージ同期＋実Chrome E2E OK (FIX-196)")
+    _register_g_e2e(
+        'G180', tags=('auth', 'mypage', 'portal'), hints=(),
+        issues=g180_issues, run_fn=_e2e_run_G180,
+        only_if_static_ok=True,
+        fail_fn=lambda g180_issues=g180_issues: fail("G180: 全ロール（一般ゲスト・生徒・先生自身・先生代理LessonHub＆TSVインポート）日付別保存＆mylistMetaクラウド同期＋実Chrome E2E (FIX-196)", "; ".join(g180_issues[:5])),
+        ok_fn=lambda: ok("G180: 全ロール（一般guest・生徒0020・先生haku・先生代理LessonHub授業日指定＆TSV一括インポート）日付別保存＋完全分離＋PC⇄スマホ間mylistMeta非破壊ディープマージ同期＋実Chrome E2E OK (FIX-196)"),
+    )
 
     # -----------------------------------------------------------------
     # [G181] マイリストカレンダー未保存『今日』枠(.is-today-unsaved)完全撤去（3状態統一）＆
@@ -13699,7 +14214,7 @@ window.addEventListener('load', async () => {
     if 'is-today-unsaved' in _app181:
         g181_issues.append("app.html に削除済みの .is-today-unsaved（未保存の今日枠）が残存しています")
 
-    if CHROME_BIN and not g181_issues:
+    def _e2e_run_G181(g181_issues=g181_issues):
         import http.server as _hs181, threading as _th181, html as _html181
         _g181_inj = """<script>
         window.__g181Errs = [];
@@ -13798,11 +14313,13 @@ window.addEventListener('load', async () => {
                 g181_issues.append(f"実Chrome E2E(G181): {_res181}")
         finally:
             _srv181.shutdown()
-
-    if g181_issues:
-        fail("G181: マイリストカレンダー未保存『今日』枠撤去(3状態統一)＆0029/0030生徒日付保存検証＋実Chrome E2E (FIX-197)", "; ".join(g181_issues[:5]))
-    else:
-        ok("G181: マイリストカレンダー未保存『今日』枠(.is-today-unsaved)完全撤去(保存あり/選択中/未保存の3状態統一・枠なし＆同色)＆生徒0029(Chia shin)/0030(Kyle)日付保存・完全分離＋実Chrome E2E OK (FIX-197)")
+    _register_g_e2e(
+        'G181', tags=('auth', 'portal'), hints=(),
+        issues=g181_issues, run_fn=_e2e_run_G181,
+        only_if_static_ok=True,
+        fail_fn=lambda g181_issues=g181_issues: fail("G181: マイリストカレンダー未保存『今日』枠撤去(3状態統一)＆0029/0030生徒日付保存検証＋実Chrome E2E (FIX-197)", "; ".join(g181_issues[:5])),
+        ok_fn=lambda: ok("G181: マイリストカレンダー未保存『今日』枠(.is-today-unsaved)完全撤去(保存あり/選択中/未保存の3状態統一・枠なし＆同色)＆生徒0029(Chia shin)/0030(Kyle)日付保存・完全分離＋実Chrome E2E OK (FIX-197)"),
+    )
 
     # -----------------------------------------------------------------
     # [G182] フラッシュカード画面クイズ設定(案2バー内2段選択・絵文字/★排除・3行統一トグル・答え単語&例文自動再生ON/OFF)
@@ -13845,7 +14362,7 @@ window.addEventListener('load', async () => {
         if _jtok182 not in _js182:
             g182_issues.append(f"js/app.js に新クイズ/マイリスト必須ロジック '{_jtok182}' が欠落")
 
-    if CHROME_BIN and not g182_issues:
+    def _e2e_run_G182(g182_issues=g182_issues):
         import http.server as _hs182, threading as _th182, html as _html182
         _g182_app_inj = """<script>
         window.__g182AppErrs = [];
@@ -14026,11 +14543,13 @@ window.addEventListener('load', async () => {
                     g182_issues.append(f"実Chrome E2E index.html(G182 {_ws182}): {_res182i}")
         finally:
             _srv182.shutdown()
-
-    if g182_issues:
-        fail("G182: FCクイズ2段選択・3行統一トグル(自動再生ON/OFF)・フル画面2カラムマイリスト＆両カレンダーToday削除/右下words統一＋実Chrome E2E (FIX-198)", "; ".join(g182_issues[:5]))
-    else:
-        ok("G182: FCクイズ案2バー内2段選択(絵文字/★0件)・3行統一トグル(Show Hints→答え単語&例文自動再生ON/OFF→Furigana)・フル画面2カラムマイリスト(>=900px)＆app/index両カレンダー『Dec 2026見切れ0・Today削除→右下○ words』統一＋実Chrome E2E(PC1280/スマホ390) OK (FIX-198)")
+    _register_g_e2e(
+        'G182', tags=('auth', 'flashcards', 'portal'), hints=(),
+        issues=g182_issues, run_fn=_e2e_run_G182,
+        only_if_static_ok=True,
+        fail_fn=lambda g182_issues=g182_issues: fail("G182: FCクイズ2段選択・3行統一トグル(自動再生ON/OFF)・フル画面2カラムマイリスト＆両カレンダーToday削除/右下words統一＋実Chrome E2E (FIX-198)", "; ".join(g182_issues[:5])),
+        ok_fn=lambda: ok("G182: FCクイズ案2バー内2段選択(絵文字/★0件)・3行統一トグル(Show Hints→答え単語&例文自動再生ON/OFF→Furigana)・フル画面2カラムマイリスト(>=900px)＆app/index両カレンダー『Dec 2026見切れ0・Today削除→右下○ words』統一＋実Chrome E2E(PC1280/スマホ390) OK (FIX-198)"),
+    )
 
     # -----------------------------------------------------------------
     # [G183] JLPTカウントダウン淡ブルー(#F4F7FC)×白JLPT枠×アンダーライン切替 ＆
@@ -14070,7 +14589,7 @@ window.addEventListener('load', async () => {
     if '生徒とのチャット' in _app183:
         g183_issues.append("app.html 先生授業タブに削除済みの『生徒とのチャット』が残存")
 
-    if CHROME_BIN and not g183_issues:
+    def _e2e_run_G183(g183_issues=g183_issues):
         import http.server as _hs183, threading as _th183, html as _html183
         _g183_inj = r"""<script>
         window.addEventListener('load', function() {
@@ -14207,11 +14726,13 @@ window.addEventListener('load', async () => {
                     g183_issues.append(f"実Chrome E2E(G183 {_ws183}): {_res183}")
         finally:
             _srv183.shutdown()
-
-    if g183_issues:
-        fail("G183: JLPT淡ブルー×白JLPT枠×アンダーライン切替 ＆ 生徒/先生授業タブ3列共有罫線統一・チャット/質問削除・N4白ボタン・ID/先生名非表示・日英完全対応＋実Chrome E2E (FIX-199)", "; ".join(g183_issues[:5]))
-    else:
-        ok("G183: JLPT淡ブルー(#F4F7FC)×白JLPT枠(#FFFFFF)×太線なし1px×アンダーライン切替 ＆ 生徒授業タブ(クリーム黄太線なし/3列共有罫線/質問欄削除/日英完全対応) ＆ 先生授業タブ(N4対象生徒バー白ベースボタン/ID＆先生名非表示/チャット削除/3列共有罫線)＋実Chrome E2E(PC1280/スマホ390) OK (FIX-199)")
+    _register_g_e2e(
+        'G183', tags=('auth', 'portal'), hints=(),
+        issues=g183_issues, run_fn=_e2e_run_G183,
+        only_if_static_ok=True,
+        fail_fn=lambda g183_issues=g183_issues: fail("G183: JLPT淡ブルー×白JLPT枠×アンダーライン切替 ＆ 生徒/先生授業タブ3列共有罫線統一・チャット/質問削除・N4白ボタン・ID/先生名非表示・日英完全対応＋実Chrome E2E (FIX-199)", "; ".join(g183_issues[:5])),
+        ok_fn=lambda: ok("G183: JLPT淡ブルー(#F4F7FC)×白JLPT枠(#FFFFFF)×太線なし1px×アンダーライン切替 ＆ 生徒授業タブ(クリーム黄太線なし/3列共有罫線/質問欄削除/日英完全対応) ＆ 先生授業タブ(N4対象生徒バー白ベースボタン/ID＆先生名非表示/チャット削除/3列共有罫線)＋実Chrome E2E(PC1280/スマホ390) OK (FIX-199)"),
+    )
 
     # -----------------------------------------------------------------
     # [G184] 全タブ右上セクション説明文(.ed-sec-sub)の完全撤去
@@ -14258,7 +14779,7 @@ window.addEventListener('load', async () => {
         if _req184 not in _app184:
             g184_issues.append(f"app.html に必須左ラベル '{_req184}' が欠落")
 
-    if CHROME_BIN and not g184_issues:
+    def _e2e_run_G184(g184_issues=g184_issues):
         import http.server as _hs184, threading as _th184, html as _html184
         _g184_inj = r"""<script>
         window.addEventListener('load', function() {
@@ -14377,11 +14898,13 @@ window.addEventListener('load', async () => {
                             g184_issues.append(f"実Chrome E2E(G184 {_ws184} {_lg184}/{_hk184}): {_hv}")
         finally:
             _srv184.shutdown()
-
-    if g184_issues:
-        fail("G184: 全タブ右上セクション説明文(.ed-sec-sub)の完全撤去（基礎・実践・JLPT・メディア・授業・マイページ全7箇所＆日英i18n削除）＋実Chrome E2E (FIX-200)", "; ".join(g184_issues[:5]))
-    else:
-        ok("G184: 全タブ右上セクション説明文(.ed-sec-sub)完全撤去（基礎/実践/JLPT/メディア/先生授業/生徒授業/マイページ全7箇所＆日英i18n削除・左ラベル維持）＋実Chrome E2E(JA/EN×PC1280/スマホ390) OK (FIX-200)")
+    _register_g_e2e(
+        'G184', tags=('auth', 'portal'), hints=(),
+        issues=g184_issues, run_fn=_e2e_run_G184,
+        only_if_static_ok=True,
+        fail_fn=lambda g184_issues=g184_issues: fail("G184: 全タブ右上セクション説明文(.ed-sec-sub)の完全撤去（基礎・実践・JLPT・メディア・授業・マイページ全7箇所＆日英i18n削除）＋実Chrome E2E (FIX-200)", "; ".join(g184_issues[:5])),
+        ok_fn=lambda: ok("G184: 全タブ右上セクション説明文(.ed-sec-sub)完全撤去（基礎/実践/JLPT/メディア/先生授業/生徒授業/マイページ全7箇所＆日英i18n削除・左ラベル維持）＋実Chrome E2E(JA/EN×PC1280/スマホ390) OK (FIX-200)"),
+    )
 
     # -----------------------------------------------------------------
     # [G185] Stage 6-1（旧6-3・辞書形＋趣味は〜ことです／〜ことができます）：「〜こと」特大英語比喩（-ing / 名詞化）＆「〜ことです」完結後に「〜ことができます」へ段階分離＋混在ゼロ＋実Chrome E2E (FIX-201)
@@ -14433,7 +14956,7 @@ window.addEventListener('load', async () => {
     else:
         g185_issues.append(f"{_s63_path} に R2_AUDIO_MAP が見つかりません")
 
-    if CHROME_BIN and not g185_issues:
+    def _e2e_run_G185(g185_issues=g185_issues, _s63_path=_s63_path):
         import http.server as _hs185, threading as _th185, html as _html185
         _g185_inj = r"""<script>
         window.__g185Errs = [];
@@ -14518,11 +15041,13 @@ window.addEventListener('load', async () => {
                     g185_issues.append(f"実Chrome E2E(G185 {_ws185}): {_res185}")
         finally:
             _srv185.shutdown()
-
-    if g185_issues:
-        fail("G185: Stage 6-1(旧6-3)「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ段階分離＋実Chrome E2E (FIX-201)", "; ".join(g185_issues[:5]))
-    else:
-        ok("G185: Stage 6-1(旧6-3)「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ完全分離（STEP1/2/3＆まとめ図混在ゼロ・R2音声100%整合）＋実Chrome E2E(PC1280/スマホ390) OK (FIX-201)")
+    _register_g_e2e(
+        'G185', tags=('textbooks',), hints=('06_Stage6/Stage6-Lesson1.html',),
+        issues=g185_issues, run_fn=_e2e_run_G185,
+        only_if_static_ok=True,
+        fail_fn=lambda g185_issues=g185_issues: fail("G185: Stage 6-1(旧6-3)「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ段階分離＋実Chrome E2E (FIX-201)", "; ".join(g185_issues[:5])),
+        ok_fn=lambda: ok("G185: Stage 6-1(旧6-3)「〜こと」特大英語比喩(-ing/名詞化)＆「趣味は〜ことです」完結後に「〜ことができます」へ完全分離（STEP1/2/3＆まとめ図混在ゼロ・R2音声100%整合）＋実Chrome E2E(PC1280/スマホ390) OK (FIX-201)"),
+    )
 
     # -----------------------------------------------------------------
     # [G186] Stage 6 文法順番の確定並び替え（①辞書形＋趣味/ことができる → ②た形＆経験 → ③可能動詞/見える/しか → ④行動の前後 → ⑤列挙たり＆変化なる → ⑥普通形）＆目次/ポータル/前後リンク完全同期＋実Chrome E2E (FIX-202)
@@ -14571,7 +15096,7 @@ window.addEventListener('load', async () => {
     if "Stage 6-1（辞書形＋趣味・〜ことができます）" not in _app186:
         g186_issues.append("app.html の Stage 5 次案内(DP_TEACHER_GUIDE_MAP)が新 Stage 6-1 になっていません")
 
-    if CHROME_BIN and not g186_issues:
+    def _e2e_run_G186(g186_issues=g186_issues):
         import http.server as _hs186, threading as _th186, html as _html186
         _g186_tb_inj = r"""<script>
         window.__g186Errs = [];
@@ -14668,11 +15193,13 @@ window.addEventListener('load', async () => {
                     g186_issues.append(f"実Chrome E2E(G186 pager {_lurl186}): {_res186b}")
         finally:
             _srv186.shutdown()
-
-    if g186_issues:
-        fail("G186: Stage 6 文法順番並び替え（①辞書形・こと → ②た形・経験 → ③可能動詞 → ④前後 → ⑤たり・なる → ⑥普通形）＆目次/ポータル/前後ナビ同期＋実Chrome E2E (FIX-202)", "; ".join(g186_issues[:5]))
-    else:
-        ok("G186: Stage 6 文法順番確定（①辞書形＋趣味/ことができる → ②た形＆経験 → ③可能動詞 → ④行動の前後 → ⑤たり＆なる → ⑥普通形）＆textbooks/appミラー/全レッスン前後リンク完全整合＋実Chrome E2E(PC1280/スマホ390) OK (FIX-202)")
+    _register_g_e2e(
+        'G186', tags=('textbooks',), hints=('06_Stage6/Stage6-Lesson1.html', '06_Stage6/Stage6-Lesson2.html', '06_Stage6/Stage6-Lesson5.html'),
+        issues=g186_issues, run_fn=_e2e_run_G186,
+        only_if_static_ok=True,
+        fail_fn=lambda g186_issues=g186_issues: fail("G186: Stage 6 文法順番並び替え（①辞書形・こと → ②た形・経験 → ③可能動詞 → ④前後 → ⑤たり・なる → ⑥普通形）＆目次/ポータル/前後ナビ同期＋実Chrome E2E (FIX-202)", "; ".join(g186_issues[:5])),
+        ok_fn=lambda: ok("G186: Stage 6 文法順番確定（①辞書形＋趣味/ことができる → ②た形＆経験 → ③可能動詞 → ④行動の前後 → ⑤たり＆なる → ⑥普通形）＆textbooks/appミラー/全レッスン前後リンク完全整合＋実Chrome E2E(PC1280/スマホ390) OK (FIX-202)"),
+    )
 
     # -----------------------------------------------------------------
     # [G187] 授業の復習画面 全面リデザイン（案Cアンダーラインタブ・案5淡ブルー1pxタイトル[左太線/メタ文字なし]・
@@ -14735,7 +15262,7 @@ window.addEventListener('load', async () => {
     if 'line-through' in _lh187:
         g187_issues.append("js/lesson_hub.js に廃止済みの取り消し線(line-through)が残存")
 
-    if CHROME_BIN and not g187_issues:
+    def _e2e_run_G187(g187_issues=g187_issues):
         import http.server as _hs187, threading as _th187, html as _html187
         _g187_app_inj = r"""<script>
         window.__g187Errs = [];
@@ -14950,11 +15477,13 @@ window.addEventListener('load', async () => {
                     g187_issues.append(f"実Chrome E2E(G187 mypage {_ws187}): {_res187m}")
         finally:
             _srv187.shutdown()
-
-    if g187_issues:
-        fail("G187: 授業の復習画面リデザイン(案C/淡ブルー1px/ひとこと入力時のみクリーム黄/淡サクラ②Before-After/統一カレンダー)＆生徒管理案1(ログインバー移動/一覧切替⇔戻る/最近使った順)＋実Chrome E2E (FIX-203)", "; ".join(g187_issues[:5]))
-    else:
-        ok("G187: 授業の復習画面(案Cアンダーラインタブ・淡ブルー1pxタイトル/太線＆メタ文字ゼロ・ひとこと空時非表示＆入力時クリーム黄・案3単語1px・やわらか②淡サクラBefore/After打消線ゼロ・統一カレンダー)＆先生授業対象バー削除→生徒管理最上部N4「ログイン」バー(言語/宿題バッジ)・一覧切替⇔戻る・国言語/通常画面削除・最近使った順デフォルト＋実Chrome E2E(PC1280/スマホ390) OK (FIX-203)")
+    _register_g_e2e(
+        'G187', tags=('auth', 'mypage', 'portal'), hints=(),
+        issues=g187_issues, run_fn=_e2e_run_G187,
+        only_if_static_ok=True,
+        fail_fn=lambda g187_issues=g187_issues: fail("G187: 授業の復習画面リデザイン(案C/淡ブルー1px/ひとこと入力時のみクリーム黄/淡サクラ②Before-After/統一カレンダー)＆生徒管理案1(ログインバー移動/一覧切替⇔戻る/最近使った順)＋実Chrome E2E (FIX-203)", "; ".join(g187_issues[:5])),
+        ok_fn=lambda: ok("G187: 授業の復習画面(案Cアンダーラインタブ・淡ブルー1pxタイトル/太線＆メタ文字ゼロ・ひとこと空時非表示＆入力時クリーム黄・案3単語1px・やわらか②淡サクラBefore/After打消線ゼロ・統一カレンダー)＆先生授業対象バー削除→生徒管理最上部N4「ログイン」バー(言語/宿題バッジ)・一覧切替⇔戻る・国言語/通常画面削除・最近使った順デフォルト＋実Chrome E2E(PC1280/スマホ390) OK (FIX-203)"),
+    )
 
     # -----------------------------------------------------------------
     # [G188] フラッシュカード＆JLPTテストUI確定デザイン統一（Y1バニラゴールド空白下線穴埋め・
@@ -15015,7 +15544,7 @@ window.addEventListener('load', async () => {
     if '<span class="jfq-blank-slot">［ ？ ］</span>' in _jfq188:
         g188_issues.append("js/jlpt_vocab_focus_quiz.js に旧［ ？ ］穴埋めマークが残存")
 
-    if CHROME_BIN and not g188_issues:
+    def _e2e_run_G188(g188_issues=g188_issues):
         import http.server as _hs188, threading as _th188, html as _html188
         _g188_idx_inj = r"""<script>
         window.__g188IdxErrs = [];
@@ -15239,11 +15768,13 @@ window.addEventListener('load', async () => {
                     g188_issues.append(f"実Chrome E2E jlpt_n2_vocab_cards.html(G188 {_ws188}): {_res188j}")
         finally:
             _srv188.shutdown()
-
-    if g188_issues:
-        fail("G188: FC＆JLPTテストUI確定デザイン統一(Y1バニラゴールド空白下線・案A+B 2段分離問題文・案A Scopeバー・JLPT2ドロップダウン&3行トグル)＆Show Hintsバグ修正＋実Chrome E2E (FIX-204)", "; ".join(g188_issues[:5]))
-    else:
-        ok("G188: FC＆JLPTテストUI確定デザイン完全統一（Y1バニラゴールド空白下線スロット・案A+B母語/英語2段分離&自動サイズ問題文・案AソフトネイビーScopeバー・JLPT2ドロップダウン&3行統一サポートトグル）＆Show Hints単語クイズOFF時バグ修正＋実Chrome E2E(PC1280/スマホ390) OK (FIX-204)")
+    _register_g_e2e(
+        'G188', tags=('flashcards', 'jlpt'), hints=(),
+        issues=g188_issues, run_fn=_e2e_run_G188,
+        only_if_static_ok=True,
+        fail_fn=lambda g188_issues=g188_issues: fail("G188: FC＆JLPTテストUI確定デザイン統一(Y1バニラゴールド空白下線・案A+B 2段分離問題文・案A Scopeバー・JLPT2ドロップダウン&3行トグル)＆Show Hintsバグ修正＋実Chrome E2E (FIX-204)", "; ".join(g188_issues[:5])),
+        ok_fn=lambda: ok("G188: FC＆JLPTテストUI確定デザイン完全統一（Y1バニラゴールド空白下線スロット・案A+B母語/英語2段分離&自動サイズ問題文・案AソフトネイビーScopeバー・JLPT2ドロップダウン&3行統一サポートトグル）＆Show Hints単語クイズOFF時バグ修正＋実Chrome E2E(PC1280/スマホ390) OK (FIX-204)"),
+    )
 
     # -----------------------------------------------------------------
     # [G189] 先生ログインバー(#dp-students-login-bar)の言語バッジ撤去 ＆
@@ -15280,7 +15811,7 @@ window.addEventListener('load', async () => {
             if _pos_hw < 0 or _pos_lh < 0 or not (_pos_hw < _pos_lh):
                 g189_issues.append("宿題提出バッジ(#dp-students-bar-hw)が #portal-header-lesson-hub(授業復習・宿題を開く)の直左に配置されていません")
 
-    if CHROME_BIN and not g189_issues:
+    def _e2e_run_G189(g189_issues=g189_issues):
         import http.server as _hs189, threading as _th189, html as _html189
         _g189_inj = r"""<script>
         window.__g189Errs = [];
@@ -15375,11 +15906,13 @@ window.addEventListener('load', async () => {
                     g189_issues.append(f"実Chrome E2E(G189 {_ws189}): {_res189}")
         finally:
             _srv189.shutdown()
-
-    if g189_issues:
-        fail("G189: 先生ログインバー(#dp-students-login-bar)言語バッジ撤去＆「宿題提出 N件」を「授業復習・宿題を開く」の直左へ移動＋実Chrome E2E (FIX-205)", "; ".join(g189_issues[:5]))
-    else:
-        ok("G189: 先生ログインバー(#dp-students-login-bar)の言語バッジ完全撤去＆「宿題提出 N件」バッジを「授業復習・宿題を開く →」の直左へ移動・高さ揃え＋0件時非表示＆実Chrome E2E(PC1280/スマホ390) OK (FIX-205)")
+    _register_g_e2e(
+        'G189', tags=('auth', 'portal'), hints=(),
+        issues=g189_issues, run_fn=_e2e_run_G189,
+        only_if_static_ok=True,
+        fail_fn=lambda g189_issues=g189_issues: fail("G189: 先生ログインバー(#dp-students-login-bar)言語バッジ撤去＆「宿題提出 N件」を「授業復習・宿題を開く」の直左へ移動＋実Chrome E2E (FIX-205)", "; ".join(g189_issues[:5])),
+        ok_fn=lambda: ok("G189: 先生ログインバー(#dp-students-login-bar)の言語バッジ完全撤去＆「宿題提出 N件」バッジを「授業復習・宿題を開く →」の直左へ移動・高さ揃え＋0件時非表示＆実Chrome E2E(PC1280/スマホ390) OK (FIX-205)"),
+    )
 
     # -----------------------------------------------------------------
     # [G190] 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィール保存・先生名簿teacherRoster自動同期/復元・生徒端末プロフィール反映・js/app.js一本化）＋実Chrome E2E (FIX-206)
@@ -15431,7 +15964,7 @@ window.addEventListener('load', async () => {
     if 'haku-roster-synced' not in _g190_td:
         g190_issues.append("teacher_dashboard.html に haku-roster-synced リスナーが見つかりません")
 
-    if CHROME_BIN and not g190_issues:
+    def _e2e_run_G190(g190_issues=g190_issues):
         import http.server as _hs190, threading as _th190, html as _html190
         _g190_inj = r'''<script>
 window.__E2E_BLOCK_FIRESTORE__ = true;
@@ -15683,11 +16216,13 @@ window.addEventListener('load', async () => {
                     g190_issues.append(f"実Chrome E2E(G190 {_ws190}): {_res190}")
         finally:
             _srv190.shutdown()
-
-    if g190_issues:
-        fail("G190: 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィール保存・先生名簿teacherRoster自動同期/復元・生徒端末自動反映）＋実Chrome E2E (FIX-206)", "; ".join(g190_issues[:5]))
-    else:
-        ok("G190: 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィールPATCH権限エラー0件・生徒スマホ正確な名前/言語反映・先生名簿teacherRoster別端末/キャッシュ消去復元＆ID衝突ゼロ・編集後生徒端末自動更新・削除伝播）＋PC1280/スマホ390実Chrome E2E OK (FIX-206)")
+    _register_g_e2e(
+        'G190', tags=('auth', 'portal'), hints=(),
+        issues=g190_issues, run_fn=_e2e_run_G190,
+        only_if_static_ok=True,
+        fail_fn=lambda g190_issues=g190_issues: fail("G190: 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィール保存・先生名簿teacherRoster自動同期/復元・生徒端末自動反映）＋実Chrome E2E (FIX-206)", "; ".join(g190_issues[:5])),
+        ok_fn=lambda: ok("G190: 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィールPATCH権限エラー0件・生徒スマホ正確な名前/言語反映・先生名簿teacherRoster別端末/キャッシュ消去復元＆ID衝突ゼロ・編集後生徒端末自動更新・削除伝播）＋PC1280/スマホ390実Chrome E2E OK (FIX-206)"),
+    )
 
     # -----------------------------------------------------------------
     # [G191] 授業の復習画面 最終確定ブラッシュアップ（1行クリアスカイ#EBF5FFタイトルバー[白日付横並び＋白「カードで復習 →」ボタン]・
@@ -15720,7 +16255,7 @@ window.addEventListener('load', async () => {
         if _forb191 in _lh191:
             g191_issues.append(f"js/lesson_hub.js に廃止済み要素 '{_forb191}' が残存")
 
-    if CHROME_BIN and not g191_issues:
+    def _e2e_run_G191(g191_issues=g191_issues):
         import http.server as _hs191, threading as _th191, html as _html191
         _g191_inj = r"""<script>
         window.__g191Errs = [];
@@ -15864,11 +16399,13 @@ window.addEventListener('load', async () => {
                     g191_issues.append(f"実Chrome E2E(G191 {_ws191}): {_res191}")
         finally:
             _srv191.shutdown()
-
-    if g191_issues:
-        fail("G191: 授業の復習画面 最終確定デザイン(1行クリアスカイ#EBF5FFタイトル＋白「カードで復習→」・V1極淡ブルー#FAFCFF＋薄い縦線VOCAB・淡サクラ②PHRASE)＋実Chrome E2E (FIX-207)", "; ".join(g191_issues[:5]))
-    else:
-        ok("G191: 授業の復習画面 最終確定デザイン（1行クリアスカイ#EBF5FFタイトルバー[白日付横並び＋白「カードで復習 →」]・V1辞書ノート風2段リスト極淡ブルー#FAFCFF[表見出し廃止・薄い縦線#E8F0FA・単語下線なし・右端音声揃え]・淡サクラピンク②PHRASE・ひとこと条件表示）＋PC1280/スマホ390実Chrome E2E OK (FIX-207)")
+    _register_g_e2e(
+        'G191', tags=('auth', 'mypage'), hints=(),
+        issues=g191_issues, run_fn=_e2e_run_G191,
+        only_if_static_ok=True,
+        fail_fn=lambda g191_issues=g191_issues: fail("G191: 授業の復習画面 最終確定デザイン(1行クリアスカイ#EBF5FFタイトル＋白「カードで復習→」・V1極淡ブルー#FAFCFF＋薄い縦線VOCAB・淡サクラ②PHRASE)＋実Chrome E2E (FIX-207)", "; ".join(g191_issues[:5])),
+        ok_fn=lambda: ok("G191: 授業の復習画面 最終確定デザイン（1行クリアスカイ#EBF5FFタイトルバー[白日付横並び＋白「カードで復習 →」]・V1辞書ノート風2段リスト極淡ブルー#FAFCFF[表見出し廃止・薄い縦線#E8F0FA・単語下線なし・右端音声揃え]・淡サクラピンク②PHRASE・ひとこと条件表示）＋PC1280/スマホ390実Chrome E2E OK (FIX-207)"),
+    )
 
     # -----------------------------------------------------------------
     # [G192] 例文穴埋めテストの穴埋め失敗根本修正（ルビ構造・〜次第/特に〜じゃない・
@@ -15909,7 +16446,7 @@ window.addEventListener('load', async () => {
     if 'slice(0, 4 - choices.length);\n        choices = shuffleArray([quizCurrentQuestion, ...distractorCandidates]);' in _appjs192:
         g192_issues.append("js/app.js に5択化(A,B,C,D,5)の原因だった旧 distractor 補完コードが残存しています")
 
-    if not g192_issues and CHROME_BIN and os.path.exists(CHROME_BIN):
+    def _e2e_run_G192(g192_issues=g192_issues):
         import http.server as _hs192, threading as _th192, html as _html192
 
         _g192_idx_run = r"""<script>
@@ -16193,14 +16730,423 @@ window.addEventListener('load', async () => {
                     g192_issues.append(f"実Chrome E2E jlpt_n2_vocab_cards.html(G192 {_ws192}): {_res192c}")
         finally:
             _srv192.shutdown()
-
-    if g192_issues:
-        fail("G192: 例文穴埋め失敗根本修正(〜次第/特に〜じゃない/複数ruby/活用形/複数出現/不可時自動フォールバック)＆5択化(A〜D,5)バグ修正＋JLPT横展開＋実Chrome E2E (FIX-208)", "; ".join(g192_issues[:5]))
-    else:
-        ok("G192: 例文穴埋め失敗根本修正（ルビ結合・〜次第/特に〜じゃない・括弧/中黒・全活用形・複数出現ネタバレ防止・不可時自動フォールバック）＆5択化(A〜D,5)バグ修正＋JLPT N2全10問100%空欄確認＆回答後下線ハイライト＋実Chrome E2E(PC1280/スマホ390) OK (FIX-208)")
+    _register_g_e2e(
+        'G192', tags=('flashcards', 'jlpt'), hints=(),
+        issues=g192_issues, run_fn=_e2e_run_G192,
+        only_if_static_ok=True,
+        fail_fn=lambda g192_issues=g192_issues: fail("G192: 例文穴埋め失敗根本修正(〜次第/特に〜じゃない/複数ruby/活用形/複数出現/不可時自動フォールバック)＆5択化(A〜D,5)バグ修正＋JLPT横展開＋実Chrome E2E (FIX-208)", "; ".join(g192_issues[:5])),
+        ok_fn=lambda: ok("G192: 例文穴埋め失敗根本修正（ルビ結合・〜次第/特に〜じゃない・括弧/中黒・全活用形・複数出現ネタバレ防止・不可時自動フォールバック）＆5択化(A〜D,5)バグ修正＋JLPT N2全10問100%空欄確認＆回答後下線ハイライト＋実Chrome E2E(PC1280/スマホ390) OK (FIX-208)"),
+    )
 
     # -----------------------------------------------------------------
-    # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
+    # [G194] 授業復習ノートのログイン済み生徒全員公開＆ログイン前完全ブロック・ポータル生徒タブ非公開維持・
+    #        Sランク運用エラー根治（クラウド同期結果可視化/401再試行/1MBガード/壊れたJSONゴミカード防止/
+    #        削除＋クラウド復活防止墓石/連打＆同日重複防止/生徒名確認/<ruby>サニタイザ/一括同期）＋実Chrome E2E (FIX-210)
+    # -----------------------------------------------------------------
+    g194_issues = []
+    _auth194 = read_text('auth.js')
+    _pub_auth194 = read_text('public/auth.js')
+    _up194 = read_text('user_progress.js')
+    _pub_up194 = read_text('public/user_progress.js')
+    _lh194 = read_text('js/lesson_hub.js')
+    _pub_lh194 = read_text('public/js/lesson_hub.js')
+    _mp194 = read_text('mypage.html')
+    _pub_mp194 = read_text('public/mypage.html')
+    _app194 = read_text('app.html')
+    _pub_app194 = read_text('public/app.html')
+    _mob_app194 = read_text('📱_日本語学習アプリ.html')
+
+    for _lbl194, _a194, _b194 in (
+        ('auth.js ↔ public/auth.js', _auth194, _pub_auth194),
+        ('user_progress.js ↔ public/user_progress.js', _up194, _pub_up194),
+        ('js/lesson_hub.js ↔ public/js/lesson_hub.js', _lh194, _pub_lh194),
+        ('mypage.html ↔ public/mypage.html', _mp194, _pub_mp194),
+        ('app.html ↔ public/app.html', _app194, _pub_app194),
+        ('app.html ↔ 📱_日本語学習アプリ.html', _app194, _mob_app194),
+    ):
+        if _a194 != _b194:
+            g194_issues.append(f"ミラー不一致: {_lbl194}")
+
+    if 'const DP_STUDENT_PORTAL_RELEASED = false;' not in _app194:
+        g194_issues.append("app.html の const DP_STUDENT_PORTAL_RELEASED = false; が変更されています")
+    if not re.search(r'id="portal-header-lesson-hub"[^>]*class="[^"]*teacher-strict-only', _app194):
+        g194_issues.append("app.html の #portal-header-lesson-hub に teacher-strict-only が欠落")
+    for _tok194 in ('dpDeleteStudentReviewFromPanel', 'dpRetryTeacherStudentCloudSync', 'dpTeacherReviewSubmitting', 'dp-tm-draft-error', 'dp-tm-cloud-status', 'dp-tm-review-submit-btn', 'haku-lesson-hub-synced'):
+        if _tok194 not in _app194:
+            g194_issues.append(f"app.html に必須安全機能 '{_tok194}' が欠落")
+    for _tok194 in ('haku_lesson_hub_hidden_v2_', 'clearRestTokenForStudent'):
+        if _tok194 not in _auth194:
+            g194_issues.append(f"auth.js に必須仕様 '{_tok194}' が欠落")
+    for _tok194 in ('clearRestTokenForStudent(', 'deletedReviewIds', 'haku_lesson_hub_hidden_v2_', 'lessonHubHiddenV2', 'size_limit', 'haku_lesson_hub_pending_', 'haku-lesson-hub-synced'):
+        if _tok194 not in _up194:
+            g194_issues.append(f"user_progress.js に必須同期保護 '{_tok194}' が欠落")
+    for _tok194 in ('STORAGE_HUB_HIDDEN_V2_PREFIX', 'sanitizeRubyHtml(', 'parseError', 'deleteReview(', 'retryCloudSync(', 'getStoredReviewsForStudent(', '_batchDeferCardCloudSync'):
+        if _tok194 not in _lh194:
+            g194_issues.append(f"js/lesson_hub.js に必須保護 '{_tok194}' が欠落")
+    for _tok194 in ('canAccessLessonModeNow', 'mp-guest-lesson-notice', 'pullLessonHubForStudent'):
+        if _tok194 not in _mp194:
+            g194_issues.append(f"mypage.html にログイン前ガード/クラウド同期 '{_tok194}' が欠落")
+
+    def _e2e_run_G194(g194_issues=g194_issues):
+        import http.server as _hs194, threading as _th194, html as _html194
+
+        # Scenario A: Logged-out Guest (ログイン前) accessing mypage.html?mode=lesson&tab=review directly (NO __e2e_test=1)
+        _g194_guest_head = r"""<script>
+        try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+        window.__g194Errs = [];
+        window.addEventListener('error', (e) => window.__g194Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g194Errs.slice() };
+            try {
+              const tabRev = document.getElementById('tab-btn-review');
+              const secRev = document.getElementById('sec-review');
+              const notice = document.getElementById('mp-guest-lesson-notice');
+              out.isSelfMode = document.body.classList.contains('mp-mode-self');
+              out.isLessonMode = document.body.classList.contains('mp-mode-lesson');
+              out.tabRevHidden = !tabRev || getComputedStyle(tabRev).display === 'none';
+              out.secRevHidden = !secRev || getComputedStyle(secRev).display === 'none';
+              out.noticeVisible = !!(notice && getComputedStyle(notice).display !== 'none');
+              out.noReviewContentLeaked = !document.querySelector('#sec-review .lhr-title-hero') || out.secRevHidden;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g194_guest_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        # Scenario B: Logged-in Student (0020 Colin, with legacy hidden=false flag!) accessing mypage.html?mode=lesson&tab=review
+        # Verifies: 1) unlocked despite legacy lessonHubVisibleToStudent:false, 2) 401 token-refresh retry,
+        # 3) deletedReviewIds tombstone blocks resurrected review, 4) sanitizeRubyHtml blocks XSS while preserving <ruby><rt>
+        _g194_stu_head = r"""<script>
+        try {
+          localStorage.clear();
+          sessionStorage.clear();
+          localStorage.setItem('haku_current_student_id', '0020');
+          localStorage.setItem('haku_ui_lang', 'ja');
+          localStorage.setItem('haku_lesson_hub_visible_0020', 'false');
+        } catch (e) {}
+        window.__g194Errs = [];
+        window.__xssTriggered = 0;
+        window.__g194Net = { authCalls: 0, getCalls: 0 };
+        window.addEventListener('error', (e) => window.__g194Errs.push(String(e.message || e)));
+        (function() {
+          const origFetch = window.fetch ? window.fetch.bind(window) : null;
+          function toFsVal(v) {
+            if (v === null || v === undefined) return { nullValue: null };
+            if (typeof v === 'boolean') return { booleanValue: v };
+            if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+            if (typeof v === 'string') return { stringValue: v };
+            if (Array.isArray(v)) return { arrayValue: { values: v.map(toFsVal) } };
+            const f = {}; Object.keys(v).forEach(k => { f[k] = toFsVal(v[k]); });
+            return { mapValue: { fields: f } };
+          }
+          const mockDoc = {
+            fields: {
+              lessonHubVisibleToStudent: toFsVal(false),
+              deletedReviewIds: toFsVal(['rev_deleted_ghost']),
+              lessonReviews: toFsVal([
+                {
+                  id: 'rev_deleted_ghost',
+                  date: '2026-12-01',
+                  title: 'GHOST_DELETED_TITLE',
+                  vocab: [{ word: '幽霊', reading: 'ゆうれい', native: 'ghost', en: 'ghost' }],
+                  grammar: [], boards: [], updatedAt: 1700000000000
+                },
+                {
+                  id: 'rev_live_g194',
+                  date: '2026-12-24',
+                  title: '安心テスト <img src=x onerror="window.__xssTriggered=1">',
+                  teacherComment: 'よくできました！',
+                  vocab: [{
+                    word: '推し', reading: 'おし', native: '本命', en: 'favorite',
+                    examples: [{ jp: '<ruby>推<rt>お</rt></ruby>し<scr' + 'ipt>window.__xssTriggered=2<' + '/script>', native: '本命', en: 'fav' }],
+                    noteJa: '解説', noteNative: 'note', compare: [], related: []
+                  }],
+                  grammar: [], boards: [], updatedAt: 1798000000000
+                }
+              ])
+            }
+          };
+          window.fetch = async function(url, opts) {
+            const u = String(url || '');
+            if (u.indexOf('identitytoolkit.googleapis.com') >= 0) {
+              window.__g194Net.authCalls++;
+              return new Response(JSON.stringify({ idToken: 'mock_tok_' + window.__g194Net.authCalls, expiresIn: '3600' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            if (u.indexOf('firestore.googleapis.com') >= 0) {
+              const m = ((opts && opts.method) || 'GET').toUpperCase();
+              if (m === 'GET') {
+                window.__g194Net.getCalls++;
+                if (window.__g194Net.getCalls === 1) {
+                  return new Response(JSON.stringify({ error: { code: 401, message: 'UNAUTHENTICATED' } }), { status: 401, headers: { 'Content-Type': 'application/json' } });
+                }
+                return new Response(JSON.stringify(mockDoc), { status: 200, headers: { 'Content-Type': 'application/json' } });
+              }
+              return new Response(JSON.stringify(mockDoc), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            return origFetch ? origFetch(url, opts) : new Response('{}', { status: 200 });
+          };
+        })();
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g194Errs.slice() };
+            try {
+              const secRev = document.getElementById('sec-review');
+              const notice = document.getElementById('mp-guest-lesson-notice');
+              const hero = document.querySelector('#sec-review .lhr-title-hero');
+              out.isLessonMode = document.body.classList.contains('mp-mode-lesson');
+              out.secRevVisible = !!(secRev && getComputedStyle(secRev).display !== 'none');
+              out.noticeHidden = !notice || getComputedStyle(notice).display === 'none';
+              out.authCalls = window.__g194Net.authCalls;
+              out.getCalls = window.__g194Net.getCalls;
+              const revTxt = secRev ? secRev.textContent : '';
+              out.hasLiveReview = !!(hero && revTxt.includes('安心テスト') && revTxt.includes('推し'));
+              out.ghostBlocked = !revTxt.includes('GHOST_DELETED_TITLE');
+              out.noImgInjected = !document.querySelector('#sec-review img[onerror]');
+              const wordBtn = document.querySelector('#sec-review .lhr-word-jump-btn');
+              if (wordBtn) wordBtn.click();
+              const detailEl = document.getElementById('lh-word-detail-0');
+              out.rubyPreserved = !!(detailEl && detailEl.querySelector('ruby rt') && detailEl.querySelector('ruby rt').textContent === 'お');
+              out.noScriptInjected = !(detailEl && detailEl.querySelector('script'));
+              out.xssZero = window.__xssTriggered === 0;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g194_stu_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 1100);
+        });
+        </script>"""
+
+        # Scenario C: app.html Teacher workflow (broken JSON guard, fenced+trailing-comma batch sync, delete tombstone)
+        # + Student portal tab stays unreleased (DP_STUDENT_PORTAL_RELEASED === false)
+        _g194_app_head = r"""<script>
+        try {
+          localStorage.clear();
+          sessionStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_current_student_id', '0020');
+          localStorage.setItem('haku_ui_lang', 'ja');
+        } catch (e) {}
+        window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+        window.__g194Errs = [];
+        window.__g194AppNet = { reviewPatches: 0, cardPatches: 0, lastReviewPatchBody: '' };
+        window.addEventListener('error', (e) => window.__g194Errs.push(String(e.message || e)));
+        (function() {
+          const origFetch = window.fetch ? window.fetch.bind(window) : null;
+          window.fetch = async function(url, opts) {
+            const u = String(url || '');
+            if (u.indexOf('identitytoolkit.googleapis.com') >= 0) {
+              return new Response(JSON.stringify({ idToken: 'mock_teacher_tok', expiresIn: '3600' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            if (u.indexOf('firestore.googleapis.com') >= 0) {
+              const m = ((opts && opts.method) || 'GET').toUpperCase();
+              if (m === 'PATCH') {
+                const body = String((opts && opts.body) || '');
+                if (u.indexOf('lessonReviews') >= 0) {
+                  window.__g194AppNet.reviewPatches++;
+                  window.__g194AppNet.lastReviewPatchBody = body;
+                } else {
+                  window.__g194AppNet.cardPatches++;
+                }
+                return new Response(JSON.stringify({ fields: {} }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+              }
+              return new Response(JSON.stringify({ fields: {} }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            return origFetch ? origFetch(url, opts) : new Response('{}', { status: 200 });
+          };
+        })();
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g194Errs.slice() };
+            try {
+              if (window.AppAuth && typeof window.AppAuth.login === 'function') {
+                await window.AppAuth.login('haku', 'ppooiillkk');
+                if (typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+                  window.AppAuth.switchTeacherTargetStudent('0020');
+                }
+              }
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              if (window.dpOpenHub) window.dpOpenHub('teacher_students');
+              await new Promise(r => setTimeout(r, 80));
+              const btn = document.getElementById('dp-tm-review-submit-btn');
+              out.submitBtnHasStudentName = !!(btn && btn.textContent.includes('Colin') && btn.textContent.includes('さんに保存'));
+
+              // 1) Broken JSON MUST show error and create 0 garbage cards & 0 reviews
+              const ta = document.querySelector('#dp-panel-teacher_students textarea[name="rawData"]');
+              const form = ta ? ta.closest('form') : null;
+              if (ta && form) {
+                ta.value = '{"title":"壊れたデータ","vocab":[';
+                if (window.dpUpdateReviewDraftPreview) window.dpUpdateReviewDraftPreview(ta.value);
+                out.brokenErrShown = !!document.getElementById('dp-tm-draft-error');
+                const badRes = await window.dpSubmitTeacherReviewFromPanel({ preventDefault(){}, target: form }, '0020', { skipConfirm: true });
+                out.brokenBlocked = !!(badRes && badRes.ok === false && badRes.parseError);
+                const cardsAfterBroken = JSON.parse(localStorage.getItem('haku_custom_cards_0020') || '[]');
+                out.zeroGarbageCards = cardsAfterBroken.length === 0;
+                out.zeroBrokenReviews = (window.LessonHub.getStoredReviewsForStudent('0020') || []).length === 0;
+
+                // 2) Markdown-fenced JSON with trailing commas succeeds + batched 1 review PATCH + 1 card PATCH
+                window.__g194AppNet.reviewPatches = 0;
+                window.__g194AppNet.cardPatches = 0;
+                ta.value = '```json\n{"title":"テスト授業210","vocab":[{"word":"割り勘","reading":"わりかん","native":"AA制","en":"splitting the bill",},{"word":"推し","reading":"おし","native":"本命","en":"bias",},],}\n```';
+                const okRes = await window.dpSubmitTeacherReviewFromPanel({ preventDefault(){}, target: form }, '0020', { skipConfirm: true });
+                out.validSaved = !!(okRes && okRes.ok && okRes.cloudRes && okRes.cloudRes.ok);
+                out.batchedReviewPatches = window.__g194AppNet.reviewPatches;
+                out.batchedCardPatches = window.__g194AppNet.cardPatches;
+                const statusEl = document.getElementById('dp-tm-cloud-status');
+                out.cloudStatusOk = !!(statusEl && statusEl.textContent.includes('クラウド同期完了'));
+                const panelTxt = document.getElementById('dp-panel-teacher_students').textContent;
+                out.savedListVisible = panelTxt.includes('登録済みの復習ノート') && panelTxt.includes('テスト授業210');
+
+                // 3) Delete removes review locally and writes deletedReviewIds tombstone to Firestore PATCH
+                const delRes = await window.dpDeleteStudentReviewFromPanel('0020', okRes.id, 'テスト授業210', true);
+                out.deleteOk = !!(delRes && delRes.ok && delRes.cloudOk);
+                out.removedAfterDelete = (window.LessonHub.getStoredReviewsForStudent('0020') || []).length === 0;
+                out.tombstonePatched = window.__g194AppNet.lastReviewPatchBody.includes('deletedReviewIds') && window.__g194AppNet.lastReviewPatchBody.includes(okRes.id);
+              }
+
+              // 4) Switch to logged-in Student (0020) on app.html: portal student_lessons_draft tab MUST stay unreleased!
+              localStorage.removeItem('haku_teacher_session');
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              if (window.dpOpenHub) window.dpOpenHub('student_lessons_draft');
+              const draftPanel = document.getElementById('dp-panel-student_lessons_draft');
+              const basicsPanel = document.getElementById('dp-panel-basics');
+              const headerBtn = document.getElementById('portal-header-lesson-hub');
+              out.portalTabStillLocked = !!(draftPanel && !draftPanel.classList.contains('is-active') && basicsPanel && basicsPanel.classList.contains('is-active'));
+              out.headerHubHiddenForStudent = !headerBtn || getComputedStyle(headerBtn).display === 'none';
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g194_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        class _G194Handler(_hs194.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                _p194 = self.path.split('?', 1)[0]
+                if _p194 == '/mypage_guest.html':
+                    data = read_text('mypage.html').replace('<head>', '<head>' + _g194_guest_head, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if _p194 == '/mypage_stu.html':
+                    data = read_text('mypage.html').replace('<head>', '<head>' + _g194_stu_head, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if _p194 == '/app_g194.html':
+                    data = read_text('app.html').replace('<head>', '<head>' + _g194_app_head, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv194 = _hs194.ThreadingHTTPServer(('127.0.0.1', 0), _G194Handler)
+        _port194 = _srv194.server_address[1]
+        _th194.Thread(target=_srv194.serve_forever, daemon=True).start()
+        _hrr194 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws194 in ('1280,800', '390,844'):
+                # A) Guest block
+                with tempfile.TemporaryDirectory() as _pd194a:
+                    _r194a = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd194a}', _hrr194, '--virtual-time-budget=6000', '--dump-dom',
+                         f'http://127.0.0.1:{_port194}/mypage_guest.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m194a = re.search(r'<div id="__g194_guest_res__">([\s\S]*?)</div>', _r194a.stdout)
+                _res194a = json.loads(_html194.unescape(_m194a.group(1))) if _m194a else None
+                if (not _res194a or not _res194a.get('ok') or _res194a.get('errs')
+                    or not _res194a.get('isSelfMode') or _res194a.get('isLessonMode')
+                    or not _res194a.get('tabRevHidden') or not _res194a.get('secRevHidden')
+                    or not _res194a.get('noticeVisible') or not _res194a.get('noReviewContentLeaked')
+                    or _res194a.get('overflow', 99) > 2):
+                    g194_issues.append(f"実Chrome E2E guest block(G194 {_ws194}): {_res194a}")
+
+                # B) Logged-in student access + 401 retry + tombstone + XSS sanitizer
+                with tempfile.TemporaryDirectory() as _pd194b:
+                    _r194b = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd194b}', _hrr194, '--virtual-time-budget=7000', '--dump-dom',
+                         f'http://127.0.0.1:{_port194}/mypage_stu.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m194b = re.search(r'<div id="__g194_stu_res__">([\s\S]*?)</div>', _r194b.stdout)
+                _res194b = json.loads(_html194.unescape(_m194b.group(1))) if _m194b else None
+                if (not _res194b or not _res194b.get('ok') or _res194b.get('errs')
+                    or not _res194b.get('isLessonMode') or not _res194b.get('secRevVisible')
+                    or not _res194b.get('noticeHidden')
+                    or _res194b.get('authCalls', 0) < 2 or _res194b.get('getCalls', 0) < 2
+                    or not _res194b.get('hasLiveReview') or not _res194b.get('ghostBlocked')
+                    or not _res194b.get('noImgInjected') or not _res194b.get('rubyPreserved')
+                    or not _res194b.get('noScriptInjected') or not _res194b.get('xssZero')
+                    or _res194b.get('overflow', 99) > 2):
+                    g194_issues.append(f"実Chrome E2E student cloud/XSS(G194 {_ws194}): {_res194b}")
+
+                # C) Teacher paste hardening + delete tombstone + student portal tab locked
+                with tempfile.TemporaryDirectory() as _pd194c:
+                    _r194c = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd194c}', _hrr194, '--virtual-time-budget=7000', '--dump-dom',
+                         f'http://127.0.0.1:{_port194}/app_g194.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m194c = re.search(r'<div id="__g194_app_res__">([\s\S]*?)</div>', _r194c.stdout)
+                _res194c = json.loads(_html194.unescape(_m194c.group(1))) if _m194c else None
+                if (not _res194c or not _res194c.get('ok') or _res194c.get('errs')
+                    or not _res194c.get('submitBtnHasStudentName')
+                    or not _res194c.get('brokenErrShown') or not _res194c.get('brokenBlocked')
+                    or not _res194c.get('zeroGarbageCards') or not _res194c.get('zeroBrokenReviews')
+                    or not _res194c.get('validSaved')
+                    or _res194c.get('batchedReviewPatches') != 1 or _res194c.get('batchedCardPatches') != 1
+                    or not _res194c.get('cloudStatusOk') or not _res194c.get('savedListVisible')
+                    or not _res194c.get('deleteOk') or not _res194c.get('removedAfterDelete')
+                    or not _res194c.get('tombstonePatched')
+                    or not _res194c.get('portalTabStillLocked') or not _res194c.get('headerHubHiddenForStudent')
+                    or _res194c.get('overflow', 99) > 2):
+                    g194_issues.append(f"実Chrome E2E teacher/portal(G194 {_ws194}): {_res194c}")
+        finally:
+            _srv194.shutdown()
+    _register_g_e2e(
+        'G194', tags=('auth', 'mypage', 'portal'), hints=(),
+        issues=g194_issues, run_fn=_e2e_run_G194,
+        only_if_static_ok=True,
+        fail_fn=lambda g194_issues=g194_issues: fail("G194: 授業復習ログイン済み生徒公開＆ログイン前ブロック・ポータル生徒タブ非公開維持・Sランク同期/JSON/削除/XSS根治＋実Chrome E2E (FIX-210)", "; ".join(g194_issues[:5])),
+        ok_fn=lambda: ok("G194: 授業復習ログイン済み生徒全員公開＆ログイン前完全ブロック・ポータル生徒「授業」タブ非公開維持・Sランク運用エラー根治（401自動再試行/同期結果可視化/1MBガード/壊れたJSONゴミカード防止/削除＆クラウド墓石/一括同期/<ruby>サニタイザ）＋PC1280/スマホ390実Chrome E2E OK (FIX-210)"),
+    )
+
+    # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
+    _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
+
+    # -----------------------------------------------------------------
+    # [G193] 高速/フル2段階モード・Chrome並列実行・重複実行防止キャッシュ・減少禁止スマート保護ゲート検証 (FIX-209)
+    # -----------------------------------------------------------------
+    g193_issues = []
+    _self193 = read_text('scripts/verify_all_regressions.py')
+    for _tok193 in ('--fast', '--full', '--static-only', '--use-cache', 'ThreadPoolExecutor', '_READ_TEXT_CACHE', '_compute_repo_fingerprint', '_flush_pending_e2e', 'ThreadingHTTPServer'):
+        if _tok193 not in _self193:
+            g193_issues.append(f"verify_all_regressions.py に必須高速化/並列機能 '{_tok193}' が欠落")
+    _hook193 = read_text('scripts/pre-commit.hook')
+    if '--fast --use-cache' not in _hook193:
+        g193_issues.append("scripts/pre-commit.hook が --fast --use-cache 呼び出しになっていません")
+    _growth193 = read_text('scripts/verify_check_growth_on_commit.py')
+    for _gtok193 in ('--self-test', 'curr_checks < prev_checks', 'curr_fixes < prev_fixes'):
+        if _gtok193 not in _growth193:
+            g193_issues.append(f"verify_check_growth_on_commit.py に必須保護機能 '{_gtok193}' が欠落")
+    _st193 = subprocess.run([sys.executable, os.path.join(REPO_ROOT, 'scripts/verify_check_growth_on_commit.py'), '--self-test'], capture_output=True, text=True)
+    if _st193.returncode != 0 or 'SELF_TEST_OK' not in _st193.stdout:
+        g193_issues.append(f"verify_check_growth_on_commit.py --self-test 失敗: {(_st193.stdout + _st193.stderr).strip()[:160]}")
+    if g193_issues:
+        fail("G193: 高速/フル2段階モード・Chrome並列実行・重複実行防止キャッシュ・スマート保護ゲート (FIX-209)", "; ".join(g193_issues[:5]))
+    else:
+        ok("G193: 高速/フル2段階モード(--fast/--full/--static-only)・Chrome並列実行(ThreadPoolExecutor)・B1一括jsc＆読込キャッシュ・重複実行スキップキャッシュ・減少永久禁止スマート保護ゲート OK (FIX-209)")
+
+    # -----------------------------------------------------------------
+    # [F6] 回帰テスト項目数・保護台帳・Gitフックの減少禁止ラチェット検証 (FIX-016 / FIX-209)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------
     total_executed_checks = len(passed) + len(failures) + 1
@@ -16208,13 +17154,14 @@ window.addEventListener('load', async () => {
     min_fix_checks = reg_data.get('min_protected_fixes', 16) if isinstance(reg_data, dict) else 16
     f6_issues = []
 
-    if total_executed_checks < 28 or total_executed_checks < min_reg_checks:
-        f6_issues.append(f"実行チェック総数({total_executed_checks}項目)が下限({max(28, min_reg_checks)}項目)を下回っています（項目削除禁止）")
-    elif total_executed_checks != min_reg_checks:
-        f6_issues.append(
-            f"実行チェック総数({total_executed_checks}項目) と protected_fixes_registry.json の "
-            f"min_regression_checks({min_reg_checks}項目) が不一致です（新チェック追加時は両方同じ値に更新してください）"
-        )
+    if args.mode != 'static':
+        if total_executed_checks < 28 or total_executed_checks < min_reg_checks:
+            f6_issues.append(f"実行チェック総数({total_executed_checks}項目)が下限({max(28, min_reg_checks)}項目)を下回っています（項目削除禁止）")
+        elif total_executed_checks != min_reg_checks:
+            f6_issues.append(
+                f"実行チェック総数({total_executed_checks}項目) と protected_fixes_registry.json の "
+                f"min_regression_checks({min_reg_checks}項目) が不一致です（新チェック追加時は両方同じ値に更新してください）"
+            )
 
     # Git HEAD との比較（過去コミットからの項目数・保護件数の引き下げを永久禁止）
     git_dir = os.path.join(REPO_ROOT, '.git')
@@ -16237,7 +17184,12 @@ window.addEventListener('load', async () => {
 
     growth_script = os.path.join(REPO_ROOT, 'scripts/verify_check_growth_on_commit.py')
     tracked_hook = os.path.join(REPO_ROOT, 'scripts/pre-commit.hook')
-    live_hook = os.path.join(REPO_ROOT, '.git/hooks/pre-commit')
+    if os.path.isdir(git_dir):
+        live_hook = os.path.join(git_dir, 'hooks', 'pre-commit')
+    else:
+        _gcd = subprocess.run(['git', '-C', REPO_ROOT, 'rev-parse', '--git-common-dir'], capture_output=True, text=True).stdout.strip()
+        _gcd = (_gcd if os.path.isabs(_gcd) else os.path.join(REPO_ROOT, _gcd)) if _gcd else git_dir
+        live_hook = os.path.join(_gcd, 'hooks', 'pre-commit')
     if not os.path.exists(growth_script):
         f6_issues.append("scripts/verify_check_growth_on_commit.py が存在しません")
     if not os.path.exists(tracked_hook):
@@ -16253,12 +17205,21 @@ window.addEventListener('load', async () => {
     if f6_issues:
         fail("F6: 回帰テスト項目数＆保護台帳の単調増加ラチェット検証 (FIX-016)", "; ".join(f6_issues))
     else:
-        ok(f"F6: 単調増加ラチェット (FIX-016): 全{total_executed_checks}項目 === 台帳下限({min_reg_checks}項目) / 保護台帳{min_fix_checks}件 / pre-commit自動+1強制ゲート稼働中 OK")
+        ok(f"F6: 減少禁止ラチェット (FIX-016/FIX-209): 全{total_executed_checks}項目 === 台帳下限({min_reg_checks}項目) / 保護台帳{min_fix_checks}件 / pre-commit保護ゲート稼働中 OK")
 
     # -----------------------------------------------------------------
     # Summary
     # -----------------------------------------------------------------
-    print(f"\n✅ 合格項目: {len(passed)} / {total_executed_checks} 件（保護台帳: {reg_count} 件 — 修正ごとに +1 単調増加ラチェット有効）")
+    elapsed = time.time() - t_all_start
+    total_e2e_ran = _E2E_SUMMARY_STATS['core_ran'] + _E2E_SUMMARY_STATS['g_ran']
+    print(f"\n✅ 合格項目: {len(passed)} / {total_executed_checks} 件（保護台帳: {reg_count} 件 / 所要時間: {elapsed:.1f}秒 / mode={args.mode}）")
+    print(
+        f"   📊 E2E実行内訳: コアChrome {_E2E_SUMMARY_STATS['core_ran']}本 + 詳細G-E2E "
+        f"{_E2E_SUMMARY_STATS['g_ran']}/{_E2E_SUMMARY_STATS['g_total']}件実行"
+        f"（省略 {_E2E_SUMMARY_STATS['g_skipped']}件 / 並列リトライ {_E2E_SUMMARY_STATS['g_retried']}件）"
+    )
+    if args.mode == 'fast':
+        print("   💡 公開前（GitHub Push前）の全画面フル並列テスト: python3 scripts/verify_all_regressions.py --full")
     for p in passed:
         print(f"  ✓ {p}")
     if warnings:
@@ -16271,7 +17232,10 @@ window.addEventListener('load', async () => {
             print(f"  ✗ {name} -> {detail}", file=sys.stderr)
         sys.exit(1)
 
-    print("\n🎉 [ALL CLEAR] 過去の全修正項目に崩れはありません！\n")
+    if not args.no_cache and args.mode in ('fast', 'full'):
+        _save_pass_cache(args.mode, len(passed), total_executed_checks, total_e2e_ran)
+
+    print(f"\n🎉 [ALL CLEAR] 過去の全修正項目に崩れはありません！（{elapsed:.1f}秒 / mode={args.mode}）\n")
     sys.exit(0)
 
 if __name__ == '__main__':

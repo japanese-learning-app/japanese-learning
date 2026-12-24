@@ -7944,7 +7944,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
             <span class="dp-drawer-chev">›</span>
           </button>
         </li>
-        <li class="teacher-only-lesson-hub" data-teacher-display="list-item" style="display:none;">
+        <li class="teacher-only-lesson-hub teacher-strict-only" data-teacher-display="list-item" style="display:none;">
           <a href="mypage.html?tab=review" class="sidebar-nav-item">
             <span class="sidebar-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -8655,7 +8655,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
       <div class="dp-teacher-target-actions">
         <span id="dp-students-bar-hw" class="dp-n4-hw-pill" style="display:none;"></span>
         <!-- 先生専用復習リンク（生徒・未ログイン・一般プレビュー中は display:none 厳守） -->
-        <a href="mypage.html?mode=lesson&tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-n4-white teacher-only-lesson-hub" style="display:none;">授業復習・宿題を開く →</a>
+        <a href="mypage.html?mode=lesson&tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-n4-white teacher-only-lesson-hub teacher-strict-only" style="display:none;">授業復習・宿題を開く →</a>
         <button type="button" class="dp-btn-n4-white" onclick="dpOpenCurrentStudentCards()">カードを開く</button>
       </div>
     </div>
@@ -10708,9 +10708,9 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=4239060969"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=0969526477"></script>
-<script src="user_progress.js?v=6113859510"></script>
-<script src="js/lesson_hub.js?v=1972170729"></script>
+<script src="auth.js?v=3568673617"></script>
+<script src="user_progress.js?v=5843197373"></script>
+<script src="js/lesson_hub.js?v=5164358561"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -24952,7 +24952,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     window.AppAuth.switchTeacherTargetStudent(studentId);
     dpSyncTeacherModeUI();
     if (dpCurrentHub === 'teacher_students') dpRenderTeacherStudentsPanel();
+    if (window.UserProgress && typeof window.UserProgress.pullLessonHubForStudent === 'function') {
+      window.UserProgress.pullLessonHubForStudent(studentId).catch(() => {});
+    }
   };
+
+  if (typeof window !== 'undefined' && !window.__dpLessonHubSyncListenerBound) {
+    window.__dpLessonHubSyncListenerBound = true;
+    window.addEventListener('haku-lesson-hub-synced', (ev) => {
+      if (dpCurrentHub !== 'teacher_students') return;
+      const ae = document.activeElement;
+      const panel = document.getElementById('dp-panel-teacher_students');
+      if (ae && panel && panel.contains(ae) && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT')) return;
+      dpRenderTeacherStudentsPanel();
+    });
+  }
 
   window.dpOpenCurrentStudentCards = function() {
     const cur = window.AppAuth && window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
@@ -25477,6 +25491,22 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     dpShowTmToast(`${ids.length}名のフラッシュカードへ追加しました（合計 ${totalAdded}件処理）`);
   };
 
+  let dpTeacherReviewSubmitting = false;
+  let dpTeacherSyncNoticeMap = {}; // studentId -> { ok, msg }
+
+  function dpDetectLangMismatchWarning(studentLang, parsed) {
+    if (!studentLang || !parsed || !Array.isArray(parsed.vocab) || !parsed.vocab.length) return '';
+    const sample = parsed.vocab.map(v => `${v.native || ''} ${v.noteNative || ''}`).join(' ');
+    const hasHangul = /[\uAC00-\uD7AF]/.test(sample);
+    if (studentLang !== 'ko' && hasHangul) {
+      return '貼り付けデータに韓国語（ハングル）が含まれています。対象の生徒を間違えていないか確認してください。';
+    }
+    if (studentLang === 'ko' && !hasHangul && /[\u4E00-\u9FFF]{3,}/.test(sample)) {
+      return '韓国語の生徒ですが、母語欄にハングルが見当たりません。対象の生徒・言語を確認してください。';
+    }
+    return '';
+  }
+
   window.dpUpdateReviewDraftPreview = function(val) {
     dpTeacherDraftPayload = String(val || '');
     const box = document.getElementById('dp-tm-draft-preview');
@@ -25486,21 +25516,33 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       return;
     }
     const parsed = window.LessonHub.parseTeacherPayload(dpTeacherDraftPayload);
+    if (parsed && parsed.parseError) {
+      box.innerHTML = `
+        <div id="dp-tm-draft-error" style="background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;padding:9px 12px;font-size:12px;font-weight:700;line-height:1.5;">
+          ⚠️ ${dpEscapeHtml(parsed.parseError)}
+        </div>
+      `;
+      return;
+    }
     if (!parsed || (!parsed.vocab.length && !parsed.grammar.length)) {
       box.innerHTML = '';
       return;
     }
+    const cur = window.AppAuth && window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
+    const mismatchMsg = cur ? dpDetectLangMismatchWarning(cur.lang, parsed) : '';
     const chips = parsed.vocab.slice(0, 12).map(v => `<span style="background:#FFFFFF;border:1px solid #A1D6E2;border-radius:6px;padding:2px 8px;color:#1F2D3D;font-weight:700;">${dpEscapeHtml(v.word)}</span>`).join('');
     box.innerHTML = `
       <div class="tm-preview-ok">
         <div style="display:flex;align-items:center;gap:6px;">${TM_ICONS.check}<span>認識OK：単語 ${parsed.vocab.length}語${parsed.grammar.length ? ` ／ 言い換え ${parsed.grammar.length}件` : ''}</span></div>
         ${chips ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">${chips}</div>` : ''}
       </div>
+      ${mismatchMsg ? `<div style="margin-top:6px;background:#FFFDF7;border:1px solid #E8DEC0;color:#6D5116;padding:8px 11px;font-size:12px;font-weight:700;">⚠️ ${dpEscapeHtml(mismatchMsg)}</div>` : ''}
     `;
   };
 
-  window.dpSubmitTeacherReviewFromPanel = function(e, studentId) {
-    e.preventDefault();
+  window.dpSubmitTeacherReviewFromPanel = async function(e, studentId, extraOpts) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    if (dpTeacherReviewSubmitting) return { ok: false, reason: 'busy' };
     const fd = new FormData(e.target);
     const dateVal = String(fd.get('date') || new Date().toISOString().slice(0, 10)).trim();
     const titleVal = String(fd.get('title') || '').trim();
@@ -25509,39 +25551,136 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const autoCard = fd.get('autoCard') === 'on';
     if (!rawVal && !commentVal) {
       dpShowTmToast('データ貼り付け欄またはひとことを入力してください');
-      return;
+      return { ok: false, reason: 'empty' };
     }
-    if (window.LessonHub && typeof window.LessonHub.publishReviewFromTeacherPanel === 'function') {
+    if (!window.LessonHub || typeof window.LessonHub.publishReviewFromTeacherPanel !== 'function') {
+      return { ok: false, reason: 'no_hub' };
+    }
+    if (rawVal && typeof window.LessonHub.parseTeacherPayload === 'function') {
+      const preCheck = window.LessonHub.parseTeacherPayload(rawVal);
+      if (preCheck && preCheck.parseError) {
+        dpUpdateReviewDraftPreview(rawVal);
+        dpShowTmToast('⚠️ ' + preCheck.parseError);
+        return { ok: false, parseError: preCheck.parseError };
+      }
+    }
+
+    let replaceReviewId = (extraOpts && extraOpts.replaceReviewId) || '';
+    if (!replaceReviewId && !(extraOpts && extraOpts.skipConfirm) && typeof window.LessonHub.getStoredReviewsForStudent === 'function') {
+      const existingSameDay = (window.LessonHub.getStoredReviewsForStudent(studentId) || []).find(r => r && r.date === dateVal);
+      if (existingSameDay && typeof window.confirm === 'function') {
+        const shouldReplace = window.confirm(`すでに ${dateVal} の復習ノート「${existingSameDay.title || ''}」があります。\n上書き更新しますか？（「キャンセル」を押すと別ノートとして追加します）`);
+        if (shouldReplace) replaceReviewId = existingSameDay.id;
+      }
+    }
+
+    dpTeacherReviewSubmitting = true;
+    const submitBtn = e.target && e.target.querySelector ? e.target.querySelector('button[type="submit"]') : null;
+    const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+      submitBtn.textContent = '保存・クラウド同期中...';
+    }
+
+    try {
       const res = window.LessonHub.publishReviewFromTeacherPanel(studentId, {
         date: dateVal,
         title: titleVal,
         teacherComment: commentVal,
         rawData: rawVal,
-        autoSaveCards: autoCard
+        autoSaveCards: autoCard,
+        replaceReviewId: replaceReviewId
       });
-      if (res && res.ok) {
-        dpTouchRecentStudent(studentId);
+      if (!res || !res.ok) {
+        dpShowTmToast((res && res.parseError) ? ('⚠️ ' + res.parseError) : 'データの形式を確認してください');
+        return res || { ok: false };
+      }
+
+      dpTouchRecentStudent(studentId);
+      const stu = (window.AppAuth && window.AppAuth.getStudents ? window.AppAuth.getStudents() : []).find(s => String(s.id) === String(studentId));
+      const stuName = stu ? stu.name : studentId;
+      const cloudRes = res.cloudPromise ? await res.cloudPromise : { ok: true };
+
+      if (cloudRes && cloudRes.ok) {
         dpTeacherDraftTitle = '';
         dpTeacherDraftComment = '';
         dpTeacherDraftPayload = '';
+        const cardTxt = autoCard && res.vocabCount ? `・カード ${res.vocabCount}語` : '';
+        const actionTxt = res.updatedExisting ? '上書き更新' : '保存';
+        const okMsg = `☁️ ${stuName} さんへ${actionTxt}＆クラウド同期完了（ログイン済み生徒が見られます${cardTxt}）`;
+        dpTeacherSyncNoticeMap[studentId] = { ok: true, msg: okMsg };
         dpRenderTeacherStudentsPanel();
-        dpShowTmToast(`復習ノートを保存しました${autoCard && res.vocabCount ? `（カードにも ${res.vocabCount}語 保存）` : ''}`);
+        dpShowTmToast(okMsg);
       } else {
-        dpShowTmToast('データの形式を確認してください');
+        const reasonTxt = (cloudRes && cloudRes.reason === 'size_limit')
+          ? '容量上限（1MB）に近づいています。不要な古い板書画像を整理してください'
+          : '通信状況または認証を確認して「再同期」を押してください';
+        const warnMsg = `⚠️ ${stuName} さんの端末ローカルのみ保存（クラウド同期失敗：${reasonTxt}）`;
+        dpTeacherSyncNoticeMap[studentId] = { ok: false, msg: warnMsg };
+        dpRenderTeacherStudentsPanel();
+        dpShowTmToast(warnMsg);
+      }
+      return { ...res, cloudRes };
+    } finally {
+      dpTeacherReviewSubmitting = false;
+      if (submitBtn && document.body.contains(submitBtn)) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '';
+        submitBtn.innerHTML = origBtnHtml;
       }
     }
   };
 
-  window.dpSubmitTeacherQuickPaste = function(e, studentId) {
+  window.dpRetryTeacherStudentCloudSync = async function(studentId) {
+    if (!window.LessonHub || typeof window.LessonHub.retryCloudSync !== 'function') return;
+    dpShowTmToast('クラウド再同期を実行中...');
+    const res = await window.LessonHub.retryCloudSync(studentId);
+    if (res && res.ok) {
+      dpTeacherSyncNoticeMap[studentId] = { ok: true, msg: '☁️ クラウド再同期が完了しました' };
+      dpShowTmToast('☁️ クラウド再同期が完了しました');
+    } else {
+      dpTeacherSyncNoticeMap[studentId] = { ok: false, msg: '⚠️ 再同期に失敗しました（通信または生徒パスコードをご確認ください）' };
+      dpShowTmToast('⚠️ 再同期に失敗しました');
+    }
+    dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpDeleteStudentReviewFromPanel = async function(studentId, revId, revTitle, skipConfirm) {
+    if (!window.LessonHub || typeof window.LessonHub.deleteReview !== 'function') return { ok: false };
+    if (!skipConfirm && typeof window.confirm === 'function') {
+      if (!window.confirm(`復習ノート「${revTitle || revId}」を削除しますか？（生徒の画面からも消えます）`)) return { ok: false };
+    }
+    const res = window.LessonHub.deleteReview(revId, studentId);
+    dpRenderTeacherStudentsPanel();
+    if (res && res.ok && res.cloudPromise) {
+      const cr = await res.cloudPromise;
+      const msg = (cr && cr.ok) ? '☁️ 復習ノートを削除しクラウドへ反映しました' : '⚠️ ローカル削除のみ完了（クラウド同期失敗）';
+      dpTeacherSyncNoticeMap[studentId] = { ok: !!(cr && cr.ok), msg };
+      dpShowTmToast(msg);
+      dpRenderTeacherStudentsPanel();
+      return { ok: true, cloudOk: !!(cr && cr.ok) };
+    }
+    return res;
+  };
+
+  window.dpSubmitTeacherQuickPaste = async function(e, studentId) {
     e.preventDefault();
     const raw = String(new FormData(e.target).get('rawData') || '').trim();
     if (!raw) return;
     if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
       const res = window.LessonHub.addWordsToStudentFromPanel(studentId, raw);
+      if (!res || !res.ok) {
+        dpShowTmToast((res && res.parseError) ? ('⚠️ ' + res.parseError) : 'データの形式を確認してください');
+        return;
+      }
       dpTouchRecentStudent(studentId);
+      const okCloud = res.cloudPromise ? await res.cloudPromise : true;
       dpTeacherQuickPaste = '';
       dpRenderTeacherStudentsPanel();
-      dpShowTmToast(`${res.count || 0}語をフラッシュカードへ追加しました`);
+      dpShowTmToast(okCloud
+        ? `☁️ ${res.count || 0}語をフラッシュカードへ追加＆クラウド同期しました`
+        : `⚠️ ${res.count || 0}語をローカル追加しました（クラウド同期に失敗しました）`);
     }
   };
 
@@ -25814,9 +25953,44 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                           <input type="checkbox" name="autoCard" checked style="width:15px;height:15px;accent-color:#283655;" />
                           <span>フラッシュカードにも同時保存する</span>
                         </label>
-                        <button type="submit" class="tm-btn-primary">${TM_ICONS.check}<span>復習ノート保存 ＆ カード登録</span></button>
+                        <button type="submit" id="dp-tm-review-submit-btn" class="tm-btn-primary">${TM_ICONS.check}<span>${dpEscapeHtml(curRecord.name)} さんに保存 ＆ カード登録</span></button>
                       </div>
+                      ${(() => {
+                        const sn = dpTeacherSyncNoticeMap[curId];
+                        const hasPending = localStorage.getItem('haku_lesson_hub_pending_' + curId) === '1';
+                        if (!sn && !hasPending) return '';
+                        const isOk = sn ? sn.ok : false;
+                        const txt = sn ? sn.msg : '⚠️ 未同期の復習ノートがあります。「再同期」を押してください。';
+                        return `<div id="dp-tm-cloud-status" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 11px;font-size:12px;font-weight:700;border:1px solid ${isOk ? '#BFE0D4' : '#FECACA'};background:${isOk ? '#F3FAF7' : '#FEF2F2'};color:${isOk ? '#2A6B57' : '#B91C1C'};"><span>${dpEscapeHtml(txt)}</span>${!isOk ? `<button type="button" onclick="dpRetryTeacherStudentCloudSync('${dpEscapeHtml(curId)}')" style="background:#FFFFFF;border:1px solid #DC2626;color:#B91C1C;padding:3px 10px;border-radius:2px;font-size:11.5px;font-weight:700;cursor:pointer;">再同期</button>` : ''}</div>`;
+                      })()}
                     </div>
+
+                    ${(() => {
+                      const savedRevs = (window.LessonHub && typeof window.LessonHub.getStoredReviewsForStudent === 'function')
+                        ? window.LessonHub.getStoredReviewsForStudent(curId)
+                        : [];
+                      if (!savedRevs.length) return '';
+                      return `
+                        <div style="border:1px solid #DDE2EB;background:#FFFFFF;padding:10px 13px;">
+                          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+                            <span style="font-size:12px;font-weight:800;color:#283655;">登録済みの復習ノート（${savedRevs.length}件）</span>
+                            <button type="button" onclick="dpOpenStudentDetail('${dpEscapeHtml(curId)}', 'review')" style="background:none;border:none;color:#1E5A99;font-size:11.5px;font-weight:700;cursor:pointer;padding:0;">すべて見る →</button>
+                          </div>
+                          <div style="display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto;">
+                            ${savedRevs.slice(0, 8).map(rv => `
+                              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#F8FAFC;border:1px solid #E5EAF2;font-size:12px;">
+                                <div style="min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                  <span style="background:#FFFFFF;border:1px solid #CFD8E6;color:#283655;font-size:11px;font-weight:800;padding:1px 6px;border-radius:2px;font-variant-numeric:tabular-nums;">${dpEscapeHtml(rv.date || '')}</span>
+                                  <span style="font-weight:700;color:#181D27;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px;">${dpEscapeHtml(rv.title || '')}</span>
+                                  <span style="color:#667085;font-size:11px;">${(rv.vocab || []).length}語</span>
+                                </div>
+                                <button type="button" onclick="dpDeleteStudentReviewFromPanel('${dpEscapeHtml(curId)}', '${dpEscapeHtml(rv.id)}', '${dpEscapeHtml(rv.title || '')}')" style="background:#FFFFFF;border:1px solid #FECACA;color:#DC2626;padding:2px 8px;border-radius:2px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">削除</button>
+                              </div>
+                            `).join('')}
+                          </div>
+                        </div>
+                      `;
+                    })()}
 
                     <div class="tm-next-memo-box">
                       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">

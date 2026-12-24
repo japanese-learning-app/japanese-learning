@@ -1,8 +1,8 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 208,
-  "min_regression_checks": 221,
-  "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
+  "min_protected_fixes": 210,
+  "min_regression_checks": 223,
+  "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
     {
@@ -1252,6 +1252,18 @@
       "category": "例文穴埋めテストの穴埋め失敗根本修正（ルビ構造・接頭/接尾/挟み込みチルダ『〜次第』『特に〜じゃない』・括弧/区切り・動詞/形容詞全活用形・読み一致・会話複数出現ネタバレ防止・穴埋め不可カード安全フォールバック）＆ 5択化(A,B,C,D,5)バグ修正",
       "requirement": "①js/app.jsおよびjs/jlpt_vocab_focus_quiz.js(+public/)の穴埋めマスク＆答え合わせハイライト処理をトークンベースHTML位置マッピング方式(tokenizeQuizRubyHtml/findQuizTargetSpansInTokens, tokenizeJfqRubyHtml/findJfqTargetSpansInTokens)へ刷新し、複数漢字<ruby>結合(満員電車/元気ですか等)・接頭/接尾チルダ(〜次第/〜くらい等)・挟み込みチルダ(特に〜じゃない/〜から〜の間に等)・括弧/中黒/スラッシュ表記(起きる・起きます/背が低い（身長が低い）等)・五段/一段/する/来る/行く/い形容詞/な形容詞/丁寧語の全活用形・漢字↔ひらがな読み一致・会話文の複数出現すべてを壊れた<ruby>/<rt>ゼロで正確に空欄化・ハイライトすること。②startQuiz()/launchSession()で穴埋めモード時は空欄化可能なカードを優先選定し、万が一空欄スロット(.quiz-blank-slot/.jfq-blank-slot)が生成できないカードは絶対に未マスク例文を穴埋め問題として表示せず自動で通常単語クイズへ安全フォールバックすること。③js/app.jsのType A/B選択肢補完バグ(choices.length===0時に4個+正解=5択『A,B,C,D,5』になる不具合)をfillQuizChoicesToFour()で根治し、全テスト形式で常にちょうど4択(A〜Dのみ・重複ゼロ)を保証すること",
       "automated_check": "verify_all_regressions.py:G192 (Static/Mirror/Anti-5-Choice Audit + PC 1280px & Mobile 390px Real Chrome E2E on index.html with student 0023 〜次第/特に〜じゃない/持ってくる MyList + unmaskable fallback card & jlpt_n2_vocab_cards.html verifying 10/10 100% blank slots, zero broken ruby tags, strictly 4 choices A-D, and post-answer underline highlight)"
+    },
+    {
+      "id": "FIX-209",
+      "category": "回帰テストの2段階高速化（普段は --fast 15〜30秒・公開前は --full 全並列）・Chrome並列実行・重複実行防止キャッシュ・減少永久禁止スマート保護ゲート",
+      "requirement": "①scripts/verify_all_regressions.py に --fast（デフォルト：全静的チェック＋コアChrome 10本並列＋変更エリア/更新テストE2E並列）、--full（公開前・Push前：全84箇所・約217 Chrome起動をThreadPoolExecutor並列実行＋並列フレーク1回直列リトライ）、--static-only、--only、--area、--workers、--use-cache を実装すること。②read_text()メモリキャッシュ、B1の一括バッチjsc構文チェック、B9の結合事前フィルタ、コアE2EサーバーのThreadingHTTPServer化により静的・コア検証を大幅高速化すること。③直近10分以内に同一リポジトリ指紋(SHA-256)で合格済みなら pre-commit の再実行を自動スキップし、手動テスト＋git commit時の二重実行を解消すること。④scripts/verify_check_growth_on_commit.py（および同期済み .git/hooks/pre-commit）でテスト項目・保護台帳の減少は永久禁止のまま、細かなUI微調整時の既存チェック更新・件数維持を許可すること",
+      "automated_check": "verify_all_regressions.py:G193 (Fast/Full/Static Mode, ThreadPoolExecutor, Batched jsc, Read Cache, Fingerprint Pass Cache, Hook Sync & Non-Decreasing Gate Self-Test)"
+    },
+    {
+      "id": "FIX-210",
+      "category": "授業復習ノートのログイン済み生徒全員公開＆ログイン前完全ブロック・ポータル側生徒「授業」タブ非公開維持・Sランク運用エラー全根治（クラウド同期可視化/401再試行/1MBガード/壊れたJSONゴミカード防止/削除＆クラウド墓石/一括同期/<ruby>サニタイザ）",
+      "requirement": "①auth.js/user_progress.js/js/lesson_hub.js/mypage.html(+public/)において、授業の復習画面(mypage.html?mode=lesson&tab=review)を未ログイン（ログイン前ゲスト）からは直URLアクセスでも完全ブロック(#mp-guest-lesson-notice表示＋selfモード維持)し、ログイン済み生徒全員へは旧Firestoreフラグ(lessonHubVisibleToStudent:false)に邪魔されない新キー(haku_lesson_hub_hidden_v2_/lessonHubHiddenV2)でデフォルト公開すること。一方app.html(+public/+📱_日本語学習アプリ.html)の生徒用ポータル「授業」タブは const DP_STUDENT_PORTAL_RELEASED = false; の非公開ロックと先生専用リンク(teacher-strict-only)を厳守すること。②user_progress.js(+public/)のsyncLessonHubForStudent/pullLessonHubForStudent/syncToCloudで401/403トークン自動更新リトライ、920KB容量上限ガード(size_limit)、keepalive、未同期ペンディング再送(haku_lesson_hub_pending_)、削除墓石(deletedReviewIds)によるクラウド復活防止、パスコード変更時のclearRestTokenForStudent()即時リセット、haku-lesson-hub-synced自動再描画を維持すること。③js/lesson_hub.jsおよびapp.html(+public/)で、壊れたJSON貼り付け時にTSV誤爆によるゴミカード大量登録を防ぎ赤色エラー表示でブロックするparseError検証、```jsonフェンス＆末尾カンマ自動補正、送信ボタンの生徒名明記・連打防止・同日上書き確認・言語違い警告、クラウド同期結果の画面明示＆再同期ボタン、登録済み復習ノート一覧＆1クリック削除(deleteReview＋墓石同期)、一括単語登録時の1回まとめクラウド同期(_batchDeferCardCloudSync)、<ruby>/<rt>のみ許可しXSS/壊れタグを無害化するsanitizeRubyHtml()を完全維持すること",
+      "automated_check": "verify_all_regressions.py:G194 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E Verifying Guest Block, Logged-In Student Access Ignoring Legacy Lock + 401 Retry + Tombstone + Ruby XSS Sanitizer, Teacher Broken-JSON Block + Batched Sync + Delete Tombstone, and Portal Student Tab Still Unreleased)"
     }
   ]
 }

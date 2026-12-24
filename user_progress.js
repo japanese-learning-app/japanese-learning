@@ -486,6 +486,21 @@
       return false;
     }
 
+    clearRestTokenForStudent(studentId) {
+      const sid = String(studentId || '').trim();
+      if (!sid) return;
+      delete restTokenCache[sid];
+      try {
+        const store = getSharedAuthCooldownStore();
+        const lower = sid.toLowerCase();
+        Object.keys(store).forEach(k => {
+          if (k === `${lower}::*` || k.startsWith(`${lower}::`)) {
+            delete store[k];
+          }
+        });
+      } catch (e) {}
+    }
+
     async getRestIdToken(studentId) {
       if (!studentId || studentId === 'guest') return null;
       const cached = restTokenCache[studentId];
@@ -1528,12 +1543,28 @@
 
       // REST API フォールバック（テキスト単体ページ等 Firebase SDK が無い場合も確実にクラウドへ保存）
       try {
-        const token = await this.getRestIdToken(studentId);
-        if (!token) return;
+        let token = await this.getRestIdToken(studentId);
+        if (!token) return false;
         const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
+        const fetchRest = async (url, opts) => {
+          let res = await fetch(url, {
+            ...(opts || {}),
+            headers: { ...((opts && opts.headers) || {}), 'Authorization': `Bearer ${token}` }
+          });
+          if (res.status === 401 || res.status === 403) {
+            delete restTokenCache[studentId];
+            token = await this.getRestIdToken(studentId);
+            if (!token) return res;
+            res = await fetch(url, {
+              ...(opts || {}),
+              headers: { ...((opts && opts.headers) || {}), 'Authorization': `Bearer ${token}` }
+            });
+          }
+          return res;
+        };
 
         try {
-          const getResp = await fetch(baseUrl, { headers: { 'Authorization': `Bearer ${token}` } });
+          const getResp = await fetchRest(baseUrl, { method: 'GET' });
           if (getResp.ok) {
             const existingDoc = fromFirestoreDoc(await getResp.json());
             if (existingDoc) {
@@ -1541,7 +1572,7 @@
               const localRev = Number(localStorage.getItem(`haku_synced_rev_${studentId}`) || 0);
               if (cloudRev > 0 && localRev < cloudRev) {
                 this.applyCloudStudentData(studentId, existingDoc);
-                return;
+                return true;
               }
               if (Array.isArray(existingDoc.mylist)) {
                 const mSet = new Set(fcMylist);
@@ -1589,16 +1620,17 @@
         const fields = {};
         Object.keys(payloadData).forEach(k => { fields[k] = toFirestoreValue(payloadData[k]); });
         const mask = Object.keys(payloadData).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
-        await fetch(`${baseUrl}?${mask}`, {
+        const bodyStr = JSON.stringify({ fields });
+        const patchResp = await fetchRest(`${baseUrl}?${mask}`, {
           method: 'PATCH',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ fields })
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: bodyStr.length < 58000,
+          body: bodyStr
         });
+        return !!(patchResp && patchResp.ok);
       } catch (err) {
         console.warn('Cloud sync push REST notice:', err);
+        return false;
       }
     }
 
@@ -1678,10 +1710,12 @@
       return order.map(id => map.get(id));
     }
 
-    mergeStudentReviewArrays(studentId, localArr, cloudArr) {
+    mergeStudentReviewArrays(studentId, localArr, cloudArr, deletedIds) {
       const isDemo = (String(studentId) === '0022');
+      const delSet = new Set(Array.isArray(deletedIds) ? deletedIds.filter(Boolean).map(String) : []);
       const filterValid = (arr) => (Array.isArray(arr) ? arr : []).filter(r => {
         if (!r || !r.id || r.isLegacyArchive) return false;
+        if (delSet.has(String(r.id))) return false;
         if (!isDemo && (r.id === 'rev_sample_20261129' || r.isSample)) return false;
         return true;
       });
@@ -1695,10 +1729,18 @@
           map.set(item.id, { ...item });
           order.push(item.id);
         } else {
-          const boards = (item.boards || []).length >= (prev.boards || []).length ? (item.boards || []) : (prev.boards || []);
-          const vocab = (item.vocab || []).length >= (prev.vocab || []).length ? (item.vocab || []) : (prev.vocab || []);
-          const grammar = (item.grammar || []).length >= (prev.grammar || []).length ? (item.grammar || []) : (prev.grammar || []);
-          map.set(item.id, { ...prev, ...item, boards, vocab, grammar });
+          const prevTs = Number(prev.updatedAt || 0);
+          const itemTs = Number(item.updatedAt || 0);
+          if (itemTs > prevTs) {
+            map.set(item.id, { ...prev, ...item });
+          } else if (prevTs > itemTs) {
+            map.set(item.id, { ...item, ...prev });
+          } else {
+            const boards = (item.boards || []).length >= (prev.boards || []).length ? (item.boards || []) : (prev.boards || []);
+            const vocab = (item.vocab || []).length >= (prev.vocab || []).length ? (item.vocab || []) : (prev.vocab || []);
+            const grammar = (item.grammar || []).length >= (prev.grammar || []).length ? (item.grammar || []) : (prev.grammar || []);
+            map.set(item.id, { ...prev, ...item, boards, vocab, grammar });
+          }
         }
       };
       loc.forEach(upsert);
@@ -1735,11 +1777,28 @@
         }
       }
 
+      // 削除済み復習ノートID（墓石）を先に和集合マージしてゾンビ復活を完全防止
+      const delKey = `haku_deleted_lesson_reviews_${sid}`;
+      let localDel = [];
+      try { localDel = JSON.parse(localStorage.getItem(delKey) || '[]'); } catch (e) { localDel = []; }
+      const mergedDelSet = new Set([
+        ...(Array.isArray(localDel) ? localDel : []),
+        ...(Array.isArray(cloudData.deletedReviewIds) ? cloudData.deletedReviewIds : [])
+      ].filter(Boolean).map(String));
+      const mergedDel = Array.from(mergedDelSet);
+      if (mergedDel.length > 0 || Array.isArray(cloudData.deletedReviewIds)) {
+        const delJson = JSON.stringify(mergedDel);
+        if (delJson !== localStorage.getItem(delKey)) {
+          localStorage.setItem(delKey, delJson);
+          hubChanged = true;
+        }
+      }
+
       if (Array.isArray(cloudData.lessonReviews)) {
         const rvKey = `haku_lesson_reviews_${sid}`;
         let localRv = [];
         try { localRv = JSON.parse(localStorage.getItem(rvKey) || '[]'); } catch (e) { localRv = []; }
-        const mergedRv = this.mergeStudentReviewArrays(sid, localRv, cloudData.lessonReviews);
+        const mergedRv = this.mergeStudentReviewArrays(sid, localRv, cloudData.lessonReviews, mergedDel);
         const nextJson = JSON.stringify(mergedRv);
         if (nextJson !== localStorage.getItem(rvKey)) {
           localStorage.setItem(rvKey, nextJson);
@@ -1747,11 +1806,11 @@
         }
       }
 
-      if (typeof cloudData.lessonHubVisibleToStudent === 'boolean') {
-        const visKey = `haku_lesson_hub_visible_${sid}`;
-        const valStr = cloudData.lessonHubVisibleToStudent ? 'true' : 'false';
-        if (localStorage.getItem(visKey) !== valStr) {
-          localStorage.setItem(visKey, valStr);
+      if (typeof cloudData.lessonHubHiddenV2 === 'boolean') {
+        const hidKey = `haku_lesson_hub_hidden_v2_${sid}`;
+        const valStr = cloudData.lessonHubHiddenV2 ? 'true' : 'false';
+        if (localStorage.getItem(hidKey) !== valStr) {
+          localStorage.setItem(hidKey, valStr);
           hubChanged = true;
         }
       }
@@ -1765,83 +1824,151 @@
         }
       }
 
-      if (hubChanged && typeof window !== 'undefined' && window.AppAuth && typeof window.AppAuth.updateAllHeaderUI === 'function') {
-        window.AppAuth.updateAllHeaderUI();
+      if (hubChanged && typeof window !== 'undefined') {
+        if (window.AppAuth && typeof window.AppAuth.updateAllHeaderUI === 'function') {
+          window.AppAuth.updateAllHeaderUI();
+        }
+        try {
+          window.dispatchEvent(new CustomEvent('haku-lesson-hub-synced', { detail: { studentId: sid } }));
+        } catch (e) {}
       }
       return hubChanged;
     }
 
-    async pullLessonHubForStudent(targetStudentId) {
-      if (isE2ESandbox()) return false;
+    async pullLessonHubForStudent(targetStudentId, opts) {
+      if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) return false;
       const sid = String(targetStudentId || this.getCurrentStudentId() || '');
       if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') return false;
+      this._lastLessonHubPullAt = this._lastLessonHubPullAt || {};
+      const force = !!(opts && opts.force);
+      const now = Date.now();
+      if (!force && this._lastLessonHubPullAt[sid] && (now - this._lastLessonHubPullAt[sid] < 2500)) {
+        return false;
+      }
+      this._lastLessonHubPullAt[sid] = now;
       try {
-        const token = await this.getRestIdToken(sid);
+        let token = await this.getRestIdToken(sid);
         if (!token) return false;
         const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
-        const resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+        let resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+        if (resp.status === 401 || resp.status === 403) {
+          delete restTokenCache[sid];
+          token = await this.getRestIdToken(sid);
+          if (!token) return false;
+          resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+        }
+        if (resp.status === 404) {
+          if (localStorage.getItem(`haku_lesson_hub_pending_${sid}`) === '1') {
+            this.syncLessonHubForStudent(sid).catch(() => {});
+          }
+          return false;
+        }
         if (!resp.ok) return false;
         const cloudData = fromFirestoreDoc(await resp.json());
         if (!cloudData) return false;
-        return this.applyLessonHubCloudFields(sid, cloudData);
+        const changed = this.applyLessonHubCloudFields(sid, cloudData);
+        if (localStorage.getItem(`haku_lesson_hub_pending_${sid}`) === '1') {
+          this.syncLessonHubForStudent(sid).catch(() => {});
+        }
+        return changed;
       } catch (e) {
         return false;
       }
     }
 
     async syncLessonHubForStudent(targetStudentId) {
-      if (isE2ESandbox()) return false;
+      if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) {
+        return { ok: true, skippedSandbox: true };
+      }
       const sid = String(targetStudentId || this.getCurrentStudentId() || '');
-      if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') return false;
+      if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') {
+        return { ok: false, reason: 'invalid_student' };
+      }
+      const pendingKey = `haku_lesson_hub_pending_${sid}`;
+      try { localStorage.setItem(pendingKey, '1'); } catch (e) {}
       try {
-        const token = await this.getRestIdToken(sid);
-        if (!token) return false;
+        let token = await this.getRestIdToken(sid);
+        if (!token) return { ok: false, reason: 'no_auth_token' };
         const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
+        const fetchRest = async (url, opts) => {
+          let res = await fetch(url, {
+            ...(opts || {}),
+            headers: { ...((opts && opts.headers) || {}), 'Authorization': `Bearer ${token}` }
+          });
+          if (res.status === 401 || res.status === 403) {
+            delete restTokenCache[sid];
+            token = await this.getRestIdToken(sid);
+            if (!token) return res;
+            res = await fetch(url, {
+              ...(opts || {}),
+              headers: { ...((opts && opts.headers) || {}), 'Authorization': `Bearer ${token}` }
+            });
+          }
+          return res;
+        };
 
         let localHw = [];
         let localDy = [];
         let localRv = [];
+        let localDel = [];
         try { localHw = JSON.parse(localStorage.getItem(`haku_student_homework_${sid}`) || '[]'); } catch (e) {}
         try { localDy = JSON.parse(localStorage.getItem(`haku_student_diaries_${sid}`) || '[]'); } catch (e) {}
         try { localRv = JSON.parse(localStorage.getItem(`haku_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
+        try { localDel = JSON.parse(localStorage.getItem(`haku_deleted_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
 
-        // クラウド上の相手側更新（生徒の完了・先生の添削）を消さないよう送信前に事前マージ
+        // クラウド上の相手側更新（生徒の完了・先生の添削・削除墓石）を消さないよう送信前に事前マージ
         try {
-          const getResp = await fetch(baseUrl, { headers: { 'Authorization': `Bearer ${token}` } });
+          const getResp = await fetchRest(baseUrl, { method: 'GET' });
           if (getResp.ok) {
             const cd = fromFirestoreDoc(await getResp.json());
             if (cd) {
+              const delSet = new Set([
+                ...(Array.isArray(localDel) ? localDel : []),
+                ...(Array.isArray(cd.deletedReviewIds) ? cd.deletedReviewIds : [])
+              ].filter(Boolean).map(String));
+              localDel = Array.from(delSet);
               localHw = this.mergeStudentHomeworkArrays(sid, localHw, cd.lessonHomework);
               localDy = this.mergeStudentDiaryArrays(sid, localDy, cd.lessonDiaries);
-              localRv = this.mergeStudentReviewArrays(sid, localRv, cd.lessonReviews);
+              localRv = this.mergeStudentReviewArrays(sid, localRv, cd.lessonReviews, localDel);
               localStorage.setItem(`haku_student_homework_${sid}`, JSON.stringify(localHw));
               localStorage.setItem(`haku_student_diaries_${sid}`, JSON.stringify(localDy));
               localStorage.setItem(`haku_lesson_reviews_${sid}`, JSON.stringify(localRv));
+              localStorage.setItem(`haku_deleted_lesson_reviews_${sid}`, JSON.stringify(localDel));
             }
           }
         } catch (e) {}
 
+        const isHiddenV2 = localStorage.getItem(`haku_lesson_hub_hidden_v2_${sid}`) === 'true';
         const payloadData = {
           lessonHomework: localHw,
           lessonDiaries: localDy,
           lessonReviews: localRv,
-          lessonHubVisibleToStudent: localStorage.getItem(`haku_lesson_hub_visible_${sid}`) === 'true',
+          deletedReviewIds: localDel,
+          lessonHubVisibleToStudent: !isHiddenV2,
+          lessonHubHiddenV2: isHiddenV2,
           autoClassMylist: localStorage.getItem(`haku_auto_class_mylist_${sid}`) === 'true'
         };
         const fields = {};
         Object.keys(payloadData).forEach(k => { fields[k] = toFirestoreValue(payloadData[k]); });
+        const bodyStr = JSON.stringify({ fields });
+        const approxBytes = (typeof TextEncoder !== 'undefined') ? new TextEncoder().encode(bodyStr).length : bodyStr.length * 2;
+        if (approxBytes > 920000) {
+          return { ok: false, reason: 'size_limit', bytes: approxBytes };
+        }
         const mask = Object.keys(payloadData).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
-        const patchResp = await fetch(`${baseUrl}?${mask}`, {
+        const patchResp = await fetchRest(`${baseUrl}?${mask}`, {
           method: 'PATCH',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ fields })
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: approxBytes < 58000,
+          body: bodyStr
         });
-        return patchResp.ok;
+        if (patchResp && patchResp.ok) {
+          try { localStorage.removeItem(pendingKey); } catch (e) {}
+          return { ok: true, bytes: approxBytes };
+        }
+        return { ok: false, reason: 'http_error', status: patchResp ? patchResp.status : 0 };
       } catch (e) {
-        return false;
+        return { ok: false, reason: 'network_error', message: String((e && e.message) || e) };
       }
     }
 

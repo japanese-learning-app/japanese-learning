@@ -1289,6 +1289,9 @@
         try {
           let authRes = { ok: true, idToken: '' };
           if (target.passcode && target.passcode !== oldPasscode) {
+            if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.clearRestTokenForStudent === 'function') {
+              window.UserProgress.clearRestTokenForStudent(sid);
+            }
             authRes = await this.syncStudentCloudPassword(sid, oldPasscode, target.passcode);
           } else if (target.passcode) {
             authRes = await this.provisionStudentCloudAuth(sid, target.passcode);
@@ -1575,8 +1578,8 @@
 
     isLessonHubVisibleForCurrentUser() {
       if (this.isTeacher() || this.isStudentAfterDraftPreview()) return true;
-      if (this.currentStudent && this.currentStudent.id) {
-        return localStorage.getItem('haku_lesson_hub_visible_' + this.currentStudent.id) === 'true';
+      if (this.currentStudent && this.currentStudent.id && this.currentStudent.id !== 'guest') {
+        return localStorage.getItem('haku_lesson_hub_hidden_v2_' + this.currentStudent.id) !== 'true';
       }
       return false;
     }

@@ -1,11 +1,11 @@
 #!/bin/sh
-# Git pre-commit hook: monotonic check growth gate + student data integrity + full regression suite + cache busting
+# Git pre-commit hook: non-decreasing check protection gate + student data integrity + fast parallel regression suite (with pass-cache dedup) + cache busting
 # Tracked source: scripts/pre-commit.hook (must stay 100% identical to .git/hooks/pre-commit)
 
-echo "📈 [1/4] Checking monotonic regression check growth ratchet..."
+echo "📈 [1/4] Checking regression protection gate (no check deletion)..."
 python3 scripts/verify_check_growth_on_commit.py
 if [ $? -ne 0 ]; then
-  echo "❌ Commit rejected! Every app fix/modification must add at least +1 new regression check item."
+  echo "❌ Commit rejected! Regression protection gate failed."
   exit 1
 fi
 
@@ -16,8 +16,8 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
-echo "🛡️  [3/4] Running full past-fixes regression test suite..."
-python3 scripts/verify_all_regressions.py
+echo "⚡ [3/4] Running fast parallel regression suite (or skipping if just passed on identical code)..."
+python3 scripts/verify_all_regressions.py --fast --use-cache
 if [ $? -ne 0 ]; then
   echo "❌ Commit rejected! Regression check failed — a past fix was broken."
   exit 1

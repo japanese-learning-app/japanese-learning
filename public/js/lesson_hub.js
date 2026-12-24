@@ -215,12 +215,18 @@
 
   // ---- Current Student, Visibility Guard & Role Helpers ----
   const STORAGE_HUB_VISIBLE_PREFIX = 'haku_lesson_hub_visible_';
+  const STORAGE_HUB_HIDDEN_V2_PREFIX = 'haku_lesson_hub_hidden_v2_';
+  const STORAGE_DELETED_REVIEWS_PREFIX = 'haku_deleted_lesson_reviews_';
   let previewRoleOverride = null; // null | 'teacher' | 'student'
   let teacherSelectedStudentId = null;
   const cloudPulledStudents = new Set();
 
   function isE2ETestMode() {
     return typeof window !== 'undefined' && window.location && window.location.search.indexOf('__e2e_test=1') >= 0;
+  }
+
+  function isCloudMockAllowed() {
+    return !isE2ETestMode() || !!(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__);
   }
 
   function getActiveUser() {
@@ -243,12 +249,13 @@
   }
 
   function isStudentHubVisible(studentId) {
-    if (!studentId) return false;
-    return localStorage.getItem(STORAGE_HUB_VISIBLE_PREFIX + studentId) === 'true';
+    if (!studentId || studentId === 'guest') return false;
+    return localStorage.getItem(STORAGE_HUB_HIDDEN_V2_PREFIX + studentId) !== 'true';
   }
 
   function setStudentHubVisible(studentId, visible) {
-    if (!studentId) return;
+    if (!studentId || studentId === 'guest') return;
+    localStorage.setItem(STORAGE_HUB_HIDDEN_V2_PREFIX + studentId, visible ? 'false' : 'true');
     localStorage.setItem(STORAGE_HUB_VISIBLE_PREFIX + studentId, visible ? 'true' : 'false');
     pushLessonHubCloud(studentId);
   }
@@ -256,7 +263,7 @@
   function isLessonHubAllowedForCurrentViewer() {
     if (isRealTeacher() || isStudentAfterDraftPreview() || isE2ETestMode()) return true;
     const u = getActiveUser();
-    if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
+    if (u && u.id && u.id !== 'haku' && u.id !== 'admin' && u.id !== 'guest') {
       return isStudentHubVisible(u.id);
     }
     return false;
@@ -402,15 +409,27 @@
   }
 
   // ---- Storage Read/Write (Strictly Isolated per studentId!) + Firestore Sync ----
+  function getDeletedReviewIdSet(studentId) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(STORAGE_DELETED_REVIEWS_PREFIX + studentId) || '[]');
+      return new Set(Array.isArray(arr) ? arr.filter(Boolean).map(String) : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
   function getStoredReviewsOnly(studentId, allowDraftSample = true) {
     const raw = localStorage.getItem(STORAGE_REVIEWS_PREFIX + studentId);
+    const delSet = getDeletedReviewIdSet(studentId);
     let stored = [];
     let hasRaw = false;
     if (raw !== null) {
       hasRaw = true;
       try {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) stored = parsed.filter(r => r && !r.isLegacyArchive);
+        if (Array.isArray(parsed)) {
+          stored = parsed.filter(r => r && !r.isLegacyArchive && !delSet.has(String(r.id || '')));
+        }
       } catch (e) {}
     }
     if (stored.length > 0) return stored;
@@ -432,12 +451,13 @@
   }
 
   function saveReviews(studentId, list) {
-    let cleanList = (Array.isArray(list) ? list : []).filter(r => r && !r.isLegacyArchive);
+    const delSet = getDeletedReviewIdSet(studentId);
+    let cleanList = (Array.isArray(list) ? list : []).filter(r => r && !r.isLegacyArchive && !delSet.has(String(r.id || '')));
     if (studentId !== TEST_DEMO_STUDENT_ID) {
       cleanList = cleanList.filter(r => !r.isSample && !isSampleEntryId(r.id));
     }
     localStorage.setItem(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(cleanList));
-    pushLessonHubCloud(studentId);
+    return pushLessonHubCloud(studentId);
   }
 
   function getHomeworkList(studentId, allowDraftSample = true) {
@@ -511,39 +531,45 @@
 
   function pushLessonHubCloud(studentId) {
     try {
-      if (!studentId || isE2ETestMode()) return;
+      if (!studentId || !isCloudMockAllowed()) return Promise.resolve({ ok: true, skippedSandbox: true });
       if (window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
-        window.UserProgress.syncLessonHubForStudent(studentId);
-        return;
+        return Promise.resolve(window.UserProgress.syncLessonHubForStudent(studentId)).then(res => {
+          if (res && typeof res === 'object') return res;
+          return { ok: !!res };
+        }).catch(err => ({ ok: false, reason: 'network_error', message: String((err && err.message) || err) }));
       }
-      if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
+      if (!window.firebase || !firebase.apps || !firebase.apps.length) return Promise.resolve({ ok: false, reason: 'no_firebase' });
       const db = firebase.firestore();
-      db.collection('students').doc(studentId).set({
+      return db.collection('students').doc(studentId).set({
         lessonReviews: getStoredReviewsOnly(studentId, false),
         lessonHomework: getHomeworkList(studentId, false),
         lessonDiaries: getDiaries(studentId, false),
+        deletedReviewIds: Array.from(getDeletedReviewIdSet(studentId)),
         autoClassMylist: isAutoAddClassMylistEnabled(studentId),
         lessonHubVisibleToStudent: isStudentHubVisible(studentId),
+        lessonHubHiddenV2: !isStudentHubVisible(studentId),
         lessonHubUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true }).catch(() => {});
-    } catch (e) {}
+      }, { merge: true }).then(() => ({ ok: true })).catch(err => ({ ok: false, reason: 'sdk_error', message: String((err && err.message) || err) }));
+    } catch (e) {
+      return Promise.resolve({ ok: false, reason: 'exception', message: String((e && e.message) || e) });
+    }
   }
 
-  function pullLessonHubCloud(studentId) {
+  function pullLessonHubCloud(studentId, opts) {
     try {
-      if (!studentId || isE2ETestMode()) return;
+      if (!studentId || !isCloudMockAllowed()) return Promise.resolve(false);
       if (window.UserProgress && typeof window.UserProgress.pullLessonHubForStudent === 'function') {
-        window.UserProgress.pullLessonHubForStudent(studentId).then(changed => {
+        return window.UserProgress.pullLessonHubForStudent(studentId, opts).then(changed => {
           if (changed) renderAllHubViews();
-        }).catch(() => {});
-        return;
+          return !!changed;
+        }).catch(() => false);
       }
-      if (cloudPulledStudents.has(studentId)) return;
-      if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
+      if (cloudPulledStudents.has(studentId) && !(opts && opts.force)) return Promise.resolve(false);
+      if (!window.firebase || !firebase.apps || !firebase.apps.length) return Promise.resolve(false);
       cloudPulledStudents.add(studentId);
       const db = firebase.firestore();
-      db.collection('students').doc(studentId).get().then(doc => {
-        if (!doc || !doc.exists) return;
+      return db.collection('students').doc(studentId).get().then(doc => {
+        if (!doc || !doc.exists) return false;
         const data = doc.data() || {};
         let changed = false;
         if (Array.isArray(data.lessonReviews) && localStorage.getItem(STORAGE_REVIEWS_PREFIX + studentId) === null) {
@@ -558,13 +584,16 @@
           localStorage.setItem(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(data.lessonDiaries));
           changed = true;
         }
-        if (typeof data.lessonHubVisibleToStudent === 'boolean') {
-          localStorage.setItem(STORAGE_HUB_VISIBLE_PREFIX + studentId, data.lessonHubVisibleToStudent ? 'true' : 'false');
+        if (typeof data.lessonHubHiddenV2 === 'boolean') {
+          localStorage.setItem(STORAGE_HUB_HIDDEN_V2_PREFIX + studentId, data.lessonHubHiddenV2 ? 'true' : 'false');
           changed = true;
         }
         if (changed) renderAllHubViews();
-      }).catch(() => {});
-    } catch (e) {}
+        return changed;
+      }).catch(() => false);
+    } catch (e) {
+      return Promise.resolve(false);
+    }
   }
 
   // ---- Hybrid Flashcard Mylist ("授業で習った言葉") Sync + Strict Deduplication ----
@@ -627,9 +656,12 @@
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   }
 
+  let _batchDeferCardCloudSync = false;
+
   function addWordToStudentClassMylist(studentId, vocabEntry, explicitDate) {
     const cleanWord = normalizeJpWord(vocabEntry.word);
     if (!cleanWord) return { added: false, reason: 'empty' };
+    const skipCloudSync = _batchDeferCardCloudSync;
 
     const alreadyIn = isWordInStudentMylist(studentId, cleanWord);
     const resolvedDateKey = getLocalYmd(explicitDate || vocabEntry.savedDate || vocabEntry.date || vocabEntry.addedAt);
@@ -775,10 +807,10 @@
       localStorage.setItem(progKey, JSON.stringify(prog));
       if (window.UserProgress && typeof window.UserProgress.init === 'function') {
         window.UserProgress.init();
-        if (typeof window.UserProgress.syncToCloud === 'function') {
+        if (!skipCloudSync && typeof window.UserProgress.syncToCloud === 'function') {
           window.UserProgress.syncToCloud(studentId);
         }
-        if (typeof window.UserProgress.broadcastMylistChange === 'function') {
+        if (!skipCloudSync && typeof window.UserProgress.broadcastMylistChange === 'function') {
           window.UserProgress.broadcastMylistChange(studentId, false);
         }
       }
@@ -787,15 +819,21 @@
     return { added: !alreadyIn, updated: alreadyIn, cardId: cardId };
   }
 
-  // ---- Audio Helper (Uses Official R2 Neural2 Engine first!) ----
+  // ---- Audio Helper (Uses Official R2 Neural2 Engine first + clean text stripping!) ----
   function speakHubJapanese(text) {
-    if (!text) return;
+    const clean = String(text || '')
+      .replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/[（\(]\s*[／\/][^）\)]*[）\)]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!clean) return;
     if (typeof window.playGoogleTTS === 'function') {
-      window.playGoogleTTS(text);
+      window.playGoogleTTS(clean);
       return;
     }
     if (typeof window.playMypageAudio === 'function') {
-      window.playMypageAudio(text);
+      window.playMypageAudio(clean);
     }
   }
 
@@ -805,6 +843,25 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  // Only allow safe <ruby>, <rt>, <rp>, <br> tags in example sentences — escape all other HTML/scripts/broken '<'
+  function sanitizeRubyHtml(rawHtml) {
+    const src = String(rawHtml || '');
+    if (!src) return '';
+    const tokens = [];
+    const safeTagRe = /<\/?(?:ruby|rt|rp)\s*>|<br\s*\/?>/gi;
+    const marked = src.replace(safeTagRe, (m) => {
+      const idx = tokens.length;
+      const norm = m.toLowerCase().replace(/\s+/g, '');
+      tokens.push(norm === '<br/>' ? '<br>' : norm);
+      return `\u0000RUBYTOK_${idx}\u0000`;
+    });
+    let escaped = escapeHtml(marked);
+    tokens.forEach((tok, idx) => {
+      escaped = escaped.replace(`\u0000RUBYTOK_${idx}\u0000`, tok);
+    });
+    return escaped;
   }
 
   // ---- Client-side Image Compression (Handwritten Diary Photo -> ~100KB WebP!) ----
@@ -1847,55 +1904,110 @@
   }
 
   function parseTeacherPayload(rawText) {
-    const txt = String(rawText || '').trim();
-    if (!txt) return { title: '', teacherComment: '', vocab: [], grammar: [] };
-    if (txt.startsWith('{') || txt.startsWith('[')) {
-      try {
-        const parsed = JSON.parse(txt);
-        const obj = Array.isArray(parsed) ? { vocab: parsed } : parsed;
-        if (obj && (Array.isArray(obj.vocab) || Array.isArray(obj.corrections) || Array.isArray(obj.grammar))) {
-          const vocab = (obj.vocab || []).map(v => {
-            const exArr = Array.isArray(v.examples) ? v.examples : (v.exampleJa ? [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }] : []);
-            const firstEx = exArr[0] || {};
-            const exTrans = firstEx.native ? (firstEx.en ? `${firstEx.native} (${firstEx.en})` : firstEx.native) : (firstEx.en || v.exampleTrans || '');
-            return {
-              word: String(v.word || '').trim(),
-              reading: String(v.reading || v.word || '').trim(),
-              native: String(v.native || v.meaning || '').trim(),
-              en: String(v.en || '').trim(),
-              exampleJa: firstEx.jp || v.exampleJa || '',
-              exampleTrans: exTrans,
-              examples: exArr,
-              noteJa: String(v.noteJa || v.nuance || '').trim(),
-              noteNative: String(v.noteNative || '').trim(),
-              watchoutJa: String(v.watchoutJa || '').trim(),
-              watchoutNative: String(v.watchoutNative || '').trim(),
-              nuance: String(v.noteJa || v.nuance || '').trim(),
-              compare: Array.isArray(v.compare) ? v.compare : [],
-              related: Array.isArray(v.related) ? v.related : []
-            };
-          }).filter(v => v.word);
-          const rawCorr = Array.isArray(obj.corrections) ? obj.corrections : (Array.isArray(obj.grammar) ? obj.grammar : []);
-          const grammar = rawCorr.map(g => ({
+    let txt = String(rawText || '').trim();
+    if (!txt) return { title: '', teacherComment: '', vocab: [], grammar: [], parseError: '' };
+
+    // Strip markdown code fences (e.g. ```json ... ```) if teacher copied them with the block
+    const fenceMatch = txt.match(/```(?:json|JSON|tsv|TSV)?\s*\n([\s\S]*?)```/);
+    const hadJsonFence = /```(?:json|JSON)\b/.test(txt);
+    if (fenceMatch && fenceMatch[1]) {
+      txt = fenceMatch[1].trim();
+    }
+
+    const looksLikeJson = hadJsonFence
+      || txt.startsWith('{')
+      || txt.startsWith('[')
+      || /"(?:vocab|corrections|grammar|title|teacherComment|examples|noteJa)"\s*:/.test(txt);
+
+    if (looksLikeJson) {
+      const tryParseJson = (s) => {
+        try { return JSON.parse(s); } catch (e) { return null; }
+      };
+      // Extract outermost JSON object/array even if AI greeting text surrounds it
+      let candidate = txt;
+      const firstObj = txt.indexOf('{');
+      const lastObj = txt.lastIndexOf('}');
+      const firstArr = txt.indexOf('[');
+      const lastArr = txt.lastIndexOf(']');
+      if (firstObj >= 0 && lastObj > firstObj && (firstArr < 0 || firstObj < firstArr)) {
+        candidate = txt.slice(firstObj, lastObj + 1);
+      } else if (firstArr >= 0 && lastArr > firstArr) {
+        candidate = txt.slice(firstArr, lastArr + 1);
+      }
+
+      let parsed = tryParseJson(candidate);
+      if (!parsed) {
+        // Auto-repair harmless trailing commas before } or ]
+        const noTrailing = candidate.replace(/,\s*([}\]])/g, '$1');
+        parsed = tryParseJson(noTrailing);
+      }
+
+      if (!parsed || typeof parsed !== 'object') {
+        return {
+          title: '',
+          teacherComment: '',
+          vocab: [],
+          grammar: [],
+          parseError: 'JSONの形式にエラーがあります（{ } の閉じ忘れ・カンマ・余分な文字がないか確認してください）'
+        };
+      }
+
+      const obj = Array.isArray(parsed) ? { vocab: parsed } : parsed;
+      if (obj && (Array.isArray(obj.vocab) || Array.isArray(obj.corrections) || Array.isArray(obj.grammar))) {
+        const vocab = (obj.vocab || []).map(v => {
+          if (!v || typeof v !== 'object') return null;
+          const exArr = Array.isArray(v.examples) ? v.examples : (v.exampleJa ? [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }] : []);
+          const firstEx = exArr[0] || {};
+          const exTrans = firstEx.native ? (firstEx.en ? `${firstEx.native} (${firstEx.en})` : firstEx.native) : (firstEx.en || v.exampleTrans || '');
+          return {
+            word: String(v.word || '').trim(),
+            reading: String(v.reading || v.word || '').trim(),
+            native: String(v.native || v.meaning || '').trim(),
+            en: String(v.en || '').trim(),
+            exampleJa: firstEx.jp || v.exampleJa || '',
+            exampleTrans: exTrans,
+            examples: exArr,
+            noteJa: String(v.noteJa || v.nuance || '').trim(),
+            noteNative: String(v.noteNative || '').trim(),
+            watchoutJa: String(v.watchoutJa || '').trim(),
+            watchoutNative: String(v.watchoutNative || '').trim(),
+            nuance: String(v.noteJa || v.nuance || '').trim(),
+            compare: Array.isArray(v.compare) ? v.compare : [],
+            related: Array.isArray(v.related) ? v.related : []
+          };
+        }).filter(v => v && v.word);
+        const rawCorr = Array.isArray(obj.corrections) ? obj.corrections : (Array.isArray(obj.grammar) ? obj.grammar : []);
+        const grammar = rawCorr.map(g => {
+          if (!g || typeof g !== 'object') return null;
+          return {
             wrong: String(g.wrong || '').trim(),
             correct: String(g.correct || '').trim(),
             whyJa: String(g.whyJa || '').trim(),
             whySub: String(g.whyNative || g.whySub || '').trim()
-          })).filter(g => g.wrong || g.correct);
-          return {
-            title: String(obj.title || '').trim(),
-            teacherComment: String(obj.teacherComment || '').trim(),
-            vocab,
-            grammar
           };
-        }
-      } catch (e) {}
+        }).filter(g => g && (g.wrong || g.correct));
+        return {
+          title: String(obj.title || '').trim(),
+          teacherComment: String(obj.teacherComment || '').trim(),
+          vocab,
+          grammar,
+          parseError: ''
+        };
+      }
+      return {
+        title: '',
+        teacherComment: '',
+        vocab: [],
+        grammar: [],
+        parseError: 'JSON内に vocab または corrections 配列が見つかりません'
+      };
     }
     return {
       title: '',
       teacherComment: '',
       vocab: parseTeacherVocabInput(txt),
-      grammar: []
+      grammar: [],
+      parseError: ''
     };
   }
 
@@ -2281,7 +2393,7 @@
                     return `
                       <div class="lhr-ex-item">
                         <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                          <div style="font-size:15px; font-weight:600; color:#181D27; line-height:1.85;">${ex.jp || ''}</div>
+                          <div style="font-size:15px; font-weight:600; color:#181D27; line-height:1.85;">${sanitizeRubyHtml(ex.jp || '')}</div>
                           ${speakEx ? `<button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakEx}')" title="${en ? 'Play sentence' : '例文を読み上げ'}">${LH_LINE_ICONS.volume}</button>` : ''}
                         </div>
                         ${ex.native ? `<div style="font-size:12.5px; color:#1E2C4A; font-weight:600; margin-top:4px;">${escapeHtml(ex.native)}</div>` : ''}
@@ -2389,7 +2501,11 @@
             <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
               <button type="button" onclick="window.LessonHub.dismissSampleData()" style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; padding:5px 11px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>見本サンプルを消す</span></button>
             </div>
-          ` : ''}
+          ` : ((isRealTeacher() && !currentRev.isLegacyArchive && !currentRev.isSample) ? `
+            <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+              <button type="button" onclick="window.LessonHub.promptDeleteReview('${escapeHtml(currentRev.id)}')" style="background:#FFFFFF; border:1px solid #FECACA; color:#DC2626; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>この復習ノートを削除</span></button>
+            </div>
+          ` : '')}
 
           <!-- タイトル枠（1行クリアスカイ #EBF5FF・白日付バッジ横並び・白ボタン「カードで復習 →」） -->
           <div class="lhr-title-hero">
@@ -2948,9 +3064,13 @@
     }
 
     if (!allowed) {
+      if (typeof window.applyMypageMode === 'function' && document.body && document.body.classList.contains('mp-mode-lesson')) {
+        window.applyMypageMode('self');
+      }
       const secRev = document.getElementById('sec-review');
       const secHw = document.getElementById('sec-homework');
-      if ((secRev && secRev.style.display !== 'none') || (secHw && secHw.style.display !== 'none')) {
+      const secBd = document.getElementById('sec-board');
+      if ((secRev && secRev.style.display !== 'none') || (secHw && secHw.style.display !== 'none') || (secBd && secBd.style.display !== 'none')) {
         if (typeof window.switchMypageTab === 'function') {
           window.switchMypageTab('vocab');
         }
@@ -2992,6 +3112,21 @@
         teacherSelectedStudentId = u.id;
       }
       renderAllHubViews();
+      if (!window.__hakuLessonHubSyncListenerBound) {
+        window.__hakuLessonHubSyncListenerBound = true;
+        window.addEventListener('haku-lesson-hub-synced', (ev) => {
+          const evSid = ev && ev.detail && ev.detail.studentId;
+          if (!evSid || evSid === getTargetStudentId()) {
+            renderAllHubViews();
+          }
+        });
+        window.addEventListener('online', () => {
+          const sid = getTargetStudentId();
+          if (sid && localStorage.getItem(`haku_lesson_hub_pending_${sid}`) === '1') {
+            pushLessonHubCloud(sid);
+          }
+        });
+      }
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get('tab');
       const modeParam = params.get('mode');
@@ -3001,6 +3136,9 @@
         renderAllHubViews();
       }
       if (isLessonHubAllowedForCurrentViewer()) {
+        if (u && u.id && u.id !== 'haku' && u.id !== 'admin' && u.id !== 'guest') {
+          pullLessonHubCloud(u.id, { force: true });
+        }
         if (tabParam && typeof window.switchMypageTab === 'function') {
           window.switchMypageTab(tabParam);
         } else if (isLessonUrl) {
@@ -3015,6 +3153,7 @@
           window.switchMypageTab('vocab');
         }
       } else if (typeof window.switchMypageTab === 'function') {
+        if (typeof window.applyMypageMode === 'function') window.applyMypageMode('self');
         const safeSelfTab = (tabParam === 'smart' || tabParam === 'progress' || tabParam === 'vocab') ? tabParam : 'vocab';
         window.switchMypageTab(safeSelfTab);
       }
@@ -3687,59 +3826,187 @@
 
     publishReviewFromTeacherPanel(studentId, opts) {
       const sid = String(studentId || '').trim();
-      if (!sid) return { ok: false };
+      if (!sid || sid === 'guest') return { ok: false, reason: 'invalid_student' };
       const o = opts || {};
       const parsed = parseTeacherPayload(o.rawData || '');
+      if (parsed.parseError) {
+        return { ok: false, parseError: parsed.parseError };
+      }
       const dateVal = String(o.date || getLocalYmd(new Date())).trim();
       const titleVal = String(o.title || parsed.title || (parsed.vocab.slice(0, 3).map(v => v.word).join('・') || `${dateVal} のレッスン復習`)).trim();
       const teacherComment = String(o.teacherComment || parsed.teacherComment || '').trim();
       if (!parsed.vocab.length && !parsed.grammar.length && !teacherComment) {
-        return { ok: false };
+        return { ok: false, reason: 'empty_payload' };
       }
-      const newRev = {
-        id: 'rev_' + Date.now(),
-        date: dateVal,
-        title: titleVal,
-        teacherComment: teacherComment,
-        tags: parsed.vocab.slice(0, 4).map(v => v.word),
-        vocab: parsed.vocab,
-        grammar: parsed.grammar,
-        boards: []
-      };
-      const revs = getReviews(sid);
-      revs.unshift(newRev);
-      saveReviews(sid, revs);
+      const nowTs = Date.now();
+      const storedOnly = getStoredReviewsOnly(sid, false);
+      let updatedExisting = false;
+      let targetRevId = 'rev_' + nowTs;
+      let nextRevs = storedOnly.slice();
+      const replaceId = String(o.replaceReviewId || '').trim();
+      if (replaceId) {
+        const idx = nextRevs.findIndex(r => r && r.id === replaceId);
+        if (idx >= 0) {
+          const prev = nextRevs[idx];
+          targetRevId = prev.id;
+          nextRevs[idx] = {
+            ...prev,
+            date: dateVal,
+            title: titleVal,
+            teacherComment: teacherComment,
+            tags: parsed.vocab.slice(0, 4).map(v => v.word),
+            vocab: parsed.vocab,
+            grammar: parsed.grammar,
+            boards: Array.isArray(prev.boards) ? prev.boards : [],
+            updatedAt: nowTs
+          };
+          updatedExisting = true;
+        }
+      }
+      if (!updatedExisting) {
+        nextRevs.unshift({
+          id: targetRevId,
+          date: dateVal,
+          title: titleVal,
+          teacherComment: teacherComment,
+          tags: parsed.vocab.slice(0, 4).map(v => v.word),
+          vocab: parsed.vocab,
+          grammar: parsed.grammar,
+          boards: [],
+          updatedAt: nowTs
+        });
+      }
+      const reviewCloudPromise = saveReviews(sid, nextRevs);
 
       let addedCount = 0;
+      let cardsCloudPromise = Promise.resolve(true);
       if (o.autoSaveCards !== false && parsed.vocab.length > 0) {
-        parsed.vocab.forEach(v => {
-          addWordToStudentClassMylist(sid, v, dateVal);
-          addedCount++;
-        });
+        _batchDeferCardCloudSync = true;
+        try {
+          parsed.vocab.forEach(v => {
+            addWordToStudentClassMylist(sid, v, dateVal);
+            addedCount++;
+          });
+        } finally {
+          _batchDeferCardCloudSync = false;
+        }
+        if (window.UserProgress && typeof window.UserProgress.syncToCloud === 'function') {
+          cardsCloudPromise = Promise.resolve(window.UserProgress.syncToCloud(sid)).then(r => r !== false).catch(() => false);
+        }
+        if (window.UserProgress && typeof window.UserProgress.broadcastMylistChange === 'function') {
+          try { window.UserProgress.broadcastMylistChange(sid, false); } catch (e) {}
+        }
       }
       if (parsed.vocab.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
         window.SmartDictionary.harvestLessonVocabulary(parsed.vocab, { source: 'teacher_panel_review' });
       }
-      return { ok: true, id: newRev.id, vocabCount: addedCount, grammarCount: parsed.grammar.length };
+      const cloudPromise = Promise.all([reviewCloudPromise, cardsCloudPromise]).then(([revRes, cardOk]) => {
+        const revOk = !!(revRes && revRes.ok !== false);
+        return {
+          ok: revOk && (cardOk !== false),
+          reviewOk: revOk,
+          cardsOk: cardOk !== false,
+          reason: !revOk ? ((revRes && revRes.reason) || 'sync_failed') : (cardOk === false ? 'cards_sync_failed' : '')
+        };
+      });
+      return {
+        ok: true,
+        id: targetRevId,
+        vocabCount: addedCount,
+        grammarCount: parsed.grammar.length,
+        updatedExisting,
+        cloudPromise
+      };
+    },
+
+    getStoredReviewsForStudent(studentId) {
+      const sid = String(studentId || getTargetStudentId() || '').trim();
+      if (!sid) return [];
+      return getStoredReviewsOnly(sid, false);
+    },
+
+    deleteReview(revId, optStudentId) {
+      const sid = String(optStudentId || getTargetStudentId() || '').trim();
+      const rid = String(revId || '').trim();
+      if (!sid || !rid) return { ok: false, cloudPromise: Promise.resolve({ ok: false }) };
+      const delSet = getDeletedReviewIdSet(sid);
+      delSet.add(rid);
+      try {
+        localStorage.setItem(STORAGE_DELETED_REVIEWS_PREFIX + sid, JSON.stringify(Array.from(delSet)));
+      } catch (e) {}
+      const remaining = getStoredReviewsOnly(sid, false).filter(r => r && String(r.id) !== rid);
+      const cloudPromise = saveReviews(sid, remaining);
+      if (selectedReviewId === rid) selectedReviewId = null;
+      renderAllHubViews();
+      return { ok: true, cloudPromise };
+    },
+
+    promptDeleteReview(revId) {
+      if (!isRealTeacher()) return;
+      if (!confirm('この授業復習ノートを削除しますか？（生徒の画面からも消えます）')) return;
+      const res = window.LessonHub.deleteReview(revId);
+      if (res && res.ok) {
+        showHubToast('復習ノートを削除しました（クラウド同期中...）');
+        res.cloudPromise.then(cr => {
+          showHubToast(cr && cr.ok ? '☁️ 復習ノートの削除をクラウドへ反映しました' : '⚠️ クラウド削除同期に失敗しました（後ほど再試行されます）');
+        });
+      }
+    },
+
+    retryCloudSync(studentId) {
+      const sid = String(studentId || getTargetStudentId() || '').trim();
+      if (!sid) return Promise.resolve({ ok: false });
+      return Promise.all([
+        pushLessonHubCloud(sid),
+        (window.UserProgress && typeof window.UserProgress.syncToCloud === 'function')
+          ? Promise.resolve(window.UserProgress.syncToCloud(sid)).then(r => r !== false).catch(() => false)
+          : Promise.resolve(true)
+      ]).then(([revRes, cardOk]) => ({
+        ok: !!(revRes && revRes.ok !== false) && cardOk !== false,
+        reviewOk: !!(revRes && revRes.ok !== false),
+        cardsOk: cardOk !== false,
+        reason: (revRes && revRes.reason) || ''
+      }));
     },
 
     addWordsToStudentFromPanel(studentId, rawOrList) {
       const sid = String(studentId || '').trim();
-      if (!sid) return { ok: false, count: 0 };
-      const list = Array.isArray(rawOrList)
-        ? rawOrList
-        : (parseTeacherPayload(rawOrList).vocab || []);
-      let count = 0;
-      list.forEach(v => {
-        if (v && v.word) {
-          addWordToStudentClassMylist(sid, v);
-          count++;
+      if (!sid || sid === 'guest') return { ok: false, count: 0 };
+      let list = [];
+      if (Array.isArray(rawOrList)) {
+        list = rawOrList;
+      } else {
+        const parsed = parseTeacherPayload(rawOrList);
+        if (parsed.parseError) {
+          return { ok: false, count: 0, parseError: parsed.parseError };
         }
-      });
+        list = parsed.vocab || [];
+      }
+      let count = 0;
+      _batchDeferCardCloudSync = true;
+      try {
+        list.forEach(v => {
+          if (v && v.word) {
+            addWordToStudentClassMylist(sid, v);
+            count++;
+          }
+        });
+      } finally {
+        _batchDeferCardCloudSync = false;
+      }
+      let cloudPromise = Promise.resolve(true);
+      if (count > 0 && window.UserProgress) {
+        if (typeof window.UserProgress.syncToCloud === 'function') {
+          cloudPromise = Promise.resolve(window.UserProgress.syncToCloud(sid)).then(r => r !== false).catch(() => false);
+        }
+        if (typeof window.UserProgress.broadcastMylistChange === 'function') {
+          try { window.UserProgress.broadcastMylistChange(sid, false); } catch (e) {}
+        }
+      }
       if (list.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
         window.SmartDictionary.harvestLessonVocabulary(list, { source: 'teacher_panel_words' });
       }
-      return { ok: true, count: count };
+      return { ok: true, count: count, cloudPromise };
     },
 
     getEffectiveLessonSummary(optStudentId) {
