@@ -4133,7 +4133,14 @@
     }
   };
 
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => window.LessonHub.init(), 60);
-  });
+  function autoInitLessonHub() {
+    if (window.__hakuLessonHubAutoInitDone) return;
+    window.__hakuLessonHubAutoInitDone = true;
+    window.LessonHub.init();
+  }
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', autoInitLessonHub);
+  } else {
+    autoInitLessonHub();
+  }
 })();

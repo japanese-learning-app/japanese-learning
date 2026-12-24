@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 212,
-  "min_regression_checks": 225,
+  "min_protected_fixes": 213,
+  "min_regression_checks": 226,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1276,6 +1276,12 @@
       "category": "生徒一覧・モーダルの言語表記完全統一（英語/広東語/台湾華語/韓国語/中国語（簡体）/フランス語/日本語）＆ 授業画面（先生・生徒）上部ヘッダー案Aスリム統合型（[A]アバターロゴ撤去・旧3段重複＆水色バー廃止）",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)のTM_LANG_METAにおいて、国名・地域名・英語圏が混在していた生徒一覧チップ・一覧切替テーブル・右ペイン・新規追加/編集モーダルをすべて言語名（英語/広東語/台湾華語/韓国語/中国語（簡体）/フランス語/日本語）＆見出し「言語」へ統一し、国・地域名（香港/台湾/韓国/中国等）での検索ヒット互換は維持すること。②mypage.htmlおよびjs/lesson_hub.js(+public/)の授業モード(body.mp-mode-lesson)において、四角い頭文字アバターロゴ(#prof-avatar)を先生・生徒ともに完全非表示にし、旧3段目の絵文字入り水色バー(.lh-student-context-bar)を廃止すること。③先生ビュー(body.mp-mode-lesson.mp-is-teacher)は2行純白統合カード（上段：生徒名・統一言語チップ・ID・クリック切替可能な公開状態ピル・右端生徒切替セレクト／下段：4タブ）へ一本化し、ヘッダー右上アカウント表示を「ハク先生」のみにして重複をゼロにすること。④生徒ビュー(body.mp-mode-lesson:not(.mp-is-teacher))はロゴなしのクリーン1行スリムバー（〇〇さんの授業＋4タブ）とし、設定歯車ボタン(#btn-header-lesson-settings)をヘッダー右上に控えめ配置し、PC1280px・スマホ390px全幅で横はみ出し0pxを維持すること",
       "automated_check": "verify_all_regressions.py:G196 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html Teacher Roster & Modals and mypage.html?mode=lesson Teacher & Student Views Verifying Unified Language Chips, Country Search Compat, Hidden #prof-avatar Logo, Zero Legacy Context Bar, Live Publish & Student Switch, Tab Height Stability, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-213",
+      "category": "授業復習・宿題画面(mypage.html?mode=lesson) 起動時の旧デザイン一瞬表示(FOUC)完全根治（<head>先読みブートガード＋#sec-progress初期非表示＋LessonHub.init() 60ms遅延撤廃による即時同期描画）",
+      "requirement": "①mypage.html(+public/)の<head>末尾に最速同期ブートスクリプトを配置し、ボディ1px描画前にURL(mode=lesson/tab=review|homework|board/studio=1)とlocalStorageから html.mp-boot-lesson / html.mp-boot-teacher / html.mp-boot-self および html.mp-booting を即時付与して、外部スクリプト(data.js等)読込中の背景色を最初から純白(#FFFFFF)に固定し、未初期化の旧マイページ要素（[ユ]アバターロゴ・濃紺太丸枠・ゲスト学習者・歯車・自習タブ・全12ステージロードマップ）が1フレームも表示されないようにすること（低速回線向け安全フェイルセーフタイマー付）。②#sec-progressの初期styleをdisplay:noneに変更すること。③js/lesson_hub.js(+public/)のDOMContentLoaded内setTimeout(..., 60)遅延を撤廃し、mypage.htmlのDOMContentLoaded内でLessonHub.init()→syncMypageUI()を即時同期完了させてから同一タスク内でrevealMypageAfterBoot()によりmp-bootingを解除し、先生ビュー・生徒ビューともに第1可視フレームから100%完成状態の案Aデザインのみを表示すること",
+      "automated_check": "verify_all_regressions.py:G197 (Static/Mirror/No-60ms-Delay Audit + PC 1280px & Mobile 390px Real Chrome Pre-Script Mid-Parse & Immediate DOMContentLoaded Zero-FOUC Timeline E2E for Both Teacher and Student Views)"
     }
   ]
 }

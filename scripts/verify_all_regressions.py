@@ -17701,6 +17701,169 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G196: 生徒一覧・テーブル・モーダル全7言語表記統一(国名検索互換維持)＆授業画面上部デザイン案A([A]アバターロゴ完全非表示・先生2行純白統合カード/公開＆生徒切替/重複ゼロ・生徒ロゴなしスリム1行＆ヘッダー設定歯車)＋PC1280/スマホ390実Chrome E2E OK (FIX-212)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G197] 授業復習・宿題起動時の旧デザイン一瞬表示(FOUC)完全根治 (<head>先読みブート＋60ms遅延撤廃) (FIX-213)
+    # -----------------------------------------------------------------
+    g197_issues = []
+    _mp197 = read_text('mypage.html')
+    _pmp197 = read_text('public/mypage.html')
+    _lh197 = read_text('js/lesson_hub.js')
+    _plh197 = read_text('public/js/lesson_hub.js')
+
+    if _mp197 != _pmp197:
+        g197_issues.append("mypage.html と public/mypage.html が不一致です")
+    if _lh197 != _plh197:
+        g197_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致です")
+
+    for _tok197 in ('html.mp-booting header', 'html.mp-boot-lesson #prof-avatar', 'mp-boot-lesson', 'mp-booting', 'revealMypageAfterBoot', 'id="sec-progress" style="display:none;"', '__hakuLessonHubAutoInitDone'):
+        if _tok197 not in _mp197:
+            g197_issues.append(f"mypage.html にゼロFOUCブート要素 '{_tok197}' が欠落")
+    if 'id="sec-progress" style="display:block;"' in _mp197:
+        g197_issues.append("mypage.html に旧初期表示 id=\"sec-progress\" style=\"display:block;\" が残存しています")
+    if 'setTimeout(() => window.LessonHub.init(), 60)' in _lh197:
+        g197_issues.append("js/lesson_hub.js に旧60ms遅延初期化 setTimeout(() => window.LessonHub.init(), 60) が残存しています")
+    if '__hakuLessonHubAutoInitDone' not in _lh197:
+        g197_issues.append("js/lesson_hub.js に即時同期初期化ガード __hakuLessonHubAutoInitDone が欠落しています")
+
+    def _e2e_run_G197():
+        import html as _html197, http.server as _hs197, threading as _th197
+
+        def _make_g197_html(is_teacher_case):
+            setup_js = (
+                "localStorage.setItem('haku_teacher_session', 'true');"
+                "localStorage.setItem('haku_teacher_preview_mode', 'teacher');"
+                "localStorage.setItem('haku_teacher_student_view_mode', 'false');"
+                "localStorage.setItem('haku_current_student_id', '0023');"
+                if is_teacher_case else
+                "localStorage.removeItem('haku_teacher_session');"
+                "localStorage.setItem('haku_current_student_id', '0023');"
+                "localStorage.setItem('haku_ui_lang', 'ja');"
+            )
+            # 1) Pre-boot localStorage setup right AFTER </style> (before <head> boot script!) so boot script reads the realistic persisted session
+            pre_head = f"</style><script>try{{ {setup_js} }}catch(e){{}}</script>"
+            # 2) Probe RIGHT AFTER </main> (before external heavy scripts & DOMContentLoaded!) to assert 0-frame legacy FOUC
+            mid_probe = """</main><script>
+            window.__g197_err = [];
+            window.addEventListener('error', function(e){ window.__g197_err.push(String(e.message || e)); });
+            (function(){
+              var root = document.documentElement;
+              var mainEl = document.querySelector('main');
+              var av = document.getElementById('prof-avatar');
+              var prog = document.getElementById('sec-progress');
+              window.__g197_mid = {
+                hasBooting: root.classList.contains('mp-booting'),
+                hasBootLesson: root.classList.contains('mp-boot-lesson'),
+                hasBootTeacher: root.classList.contains('mp-boot-teacher'),
+                bodyBg: getComputedStyle(document.body).backgroundColor,
+                mainVis: mainEl ? getComputedStyle(mainEl).visibility : '',
+                mainOpacity: mainEl ? getComputedStyle(mainEl).opacity : '',
+                avatarDisplay: av ? getComputedStyle(av).display : '',
+                progressDisplay: prog ? getComputedStyle(prog).display : ''
+              };
+            })();
+            </script>"""
+            # 3) Immediate post-DOMContentLoaded probe (0ms after DCL, NOT waiting 60ms!)
+            post_dcl = """<script>
+            window.addEventListener('DOMContentLoaded', function(){
+              // Runs right after mypage.html's DCL listener (same turn, 0ms delay)
+              var root = document.documentElement;
+              var mainEl = document.querySelector('main');
+              var av = document.getElementById('prof-avatar');
+              var out = {
+                ok: true,
+                errs: window.__g197_err || [],
+                mid: window.__g197_mid || null,
+                afterHasBooting: root.classList.contains('mp-booting'),
+                afterMainVis: mainEl ? getComputedStyle(mainEl).visibility : '',
+                afterMainOpacity: mainEl ? getComputedStyle(mainEl).opacity : '',
+                afterAvatarDisplay: av ? getComputedStyle(av).display : '',
+                afterProfName: (document.getElementById('prof-name')?.textContent || '').trim(),
+                afterLangChip: (document.getElementById('mp-teacher-lang-chip')?.textContent || '').trim(),
+                afterBadgeText: (document.querySelector('header .unified-student-badge')?.textContent || '').trim(),
+                afterReviewRenderedImmediately: !!document.querySelector('#sec-review .lh-review-layout'),
+                afterNoLegacyContextBar: !document.querySelector('.lh-student-context-bar'),
+                overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+              };
+              try { localStorage.clear(); } catch(e) {}
+              var d = document.createElement('div');
+              d.id = '__g197_res__';
+              d.textContent = JSON.stringify(out);
+              document.body.appendChild(d);
+            });
+            </script></body>"""
+            src = read_text('mypage.html')
+            src = src.replace('</style>', pre_head, 1)
+            src = src.replace('</main>', mid_probe, 1)
+            src = src.replace('</body>', post_dcl, 1)
+            return src.encode('utf-8')
+
+        class _G197Handler(_hs197.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/mypage_g197_teacher.html':
+                    data = _make_g197_html(True)
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/mypage_g197_student.html':
+                    data = _make_g197_html(False)
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv197 = _hs197.ThreadingHTTPServer(('127.0.0.1', 0), _G197Handler)
+        _port197 = _srv197.server_address[1]
+        _th197.Thread(target=_srv197.serve_forever, daemon=True).start()
+        _hrr197 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws197 in ('1280,800', '390,844'):
+                for _role197, _path197 in (('teacher', 'mypage_g197_teacher.html'), ('student', 'mypage_g197_student.html')):
+                    with tempfile.TemporaryDirectory() as _pd197:
+                        _r197 = subprocess.run(
+                            [CHROME_BIN, '--headless=new', f'--window-size={_ws197}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                             f'--user-data-dir={_pd197}', _hrr197, '--virtual-time-budget=7000', '--dump-dom',
+                             f'http://127.0.0.1:{_port197}/{_path197}?mode=lesson&tab=review'],
+                            capture_output=True, text=True, errors='replace', timeout=30
+                        )
+                    _m197 = re.search(r'<div id="__g197_res__">([\s\S]*?)</div>', _r197.stdout)
+                    _res197 = json.loads(_html197.unescape(_m197.group(1))) if _m197 else None
+                    _mid = (_res197 or {}).get('mid') or {}
+                    _ok_role = (
+                        _mid.get('hasBootTeacher') is True
+                        and _res197.get('afterProfName') == 'Arun さん'
+                        and _res197.get('afterLangChip') == '英語'
+                        and _res197.get('afterBadgeText') == 'ハク先生'
+                        if _role197 == 'teacher' else
+                        _mid.get('hasBootTeacher') is False
+                        and _res197.get('afterProfName') == 'Arun さんの授業'
+                        and _res197.get('afterBadgeText') == 'Arun'
+                    )
+                    if (not _res197 or not _res197.get('ok') or _res197.get('errs')
+                        or not _mid.get('hasBooting') or not _mid.get('hasBootLesson')
+                        or _mid.get('bodyBg') != 'rgb(255, 255, 255)'
+                        or _mid.get('mainVis') != 'hidden'
+                        or _mid.get('avatarDisplay') != 'none'
+                        or _mid.get('progressDisplay') != 'none'
+                        or _res197.get('afterHasBooting') is not False
+                        or _res197.get('afterMainVis') != 'visible'
+                        or _res197.get('afterAvatarDisplay') != 'none'
+                        or not _res197.get('afterReviewRenderedImmediately')
+                        or not _res197.get('afterNoLegacyContextBar')
+                        or not _ok_role
+                        or _res197.get('overflow', 99) > 2):
+                        g197_issues.append(f"実Chrome E2E ゼロFOUC(G197 {_role197} {_ws197}): {_res197}")
+        finally:
+            _srv197.shutdown()
+
+    _register_g_e2e(
+        'G197', tags=('mypage',), hints=(),
+        issues=g197_issues, run_fn=_e2e_run_G197,
+        only_if_static_ok=True,
+        fail_fn=lambda g197_issues=g197_issues: fail("G197: 授業復習・宿題起動時の旧デザイン一瞬表示(FOUC)完全根治＋実Chrome E2E (FIX-213)", "; ".join(g197_issues[:5])),
+        ok_fn=lambda: ok("G197: 授業復習・宿題起動時の旧デザイン一瞬表示(FOUC)完全根治（<head>先読みブートガード・最初から純白＆ロゴ/ロードマップ非表示・LessonHub.init()60ms遅延撤廃による即時同期描画）＋先生/生徒×PC1280/スマホ390実ChromeタイムラインE2E OK (FIX-213)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

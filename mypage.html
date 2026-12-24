@@ -1752,7 +1752,70 @@
       padding: 2px 0 4px;
     }
   }
+
+  /* ==== Zero-FOUC Pre-Paint Boot Guard (FIX-213) ==== */
+  html.mp-booting header,
+  html.mp-booting main,
+  html.mp-booting footer {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html.mp-boot-lesson,
+  html.mp-boot-lesson body {
+    background-color: #FFFFFF !important;
+  }
+  html.mp-boot-lesson #prof-avatar,
+  html.mp-boot-lesson #btn-open-student-settings,
+  html.mp-boot-lesson #sec-progress,
+  html.mp-boot-lesson #sec-vocab,
+  html.mp-boot-lesson #tab-btn-vocab,
+  html.mp-boot-lesson #tab-btn-smart,
+  html.mp-boot-lesson #tab-btn-progress {
+    display: none !important;
+  }
+  html.mp-boot-lesson .profile-banner {
+    border: 1px solid #DDE2EB !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  html.mp-boot-self #sec-progress {
+    display: none;
+  }
 </style>
+<script>
+  // Pre-paint mode detection & Zero-FOUC guard: prevents legacy mypage layout / [ユ] avatar / roadmap from flashing before JS finishes loading
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var urlMode = params.get('mode');
+      var urlTab = params.get('tab');
+      var isLessonUrl = (urlMode === 'lesson' || urlTab === 'review' || urlTab === 'homework' || urlTab === 'board' || params.get('studio') === '1');
+      var previewMode = localStorage.getItem('haku_teacher_preview_mode') || '';
+      var isTeacherSess = localStorage.getItem('haku_teacher_session') === 'true'
+        && previewMode !== 'general'
+        && previewMode !== 'student_before'
+        && previewMode !== 'student_after'
+        && localStorage.getItem('haku_teacher_student_view_mode') !== 'true';
+      var curSid = localStorage.getItem('haku_current_student_id') || '';
+      var hasStudent = !!(curSid && curSid !== 'guest');
+      var isE2E = window.location.search.indexOf('__e2e_test=1') >= 0;
+      var root = document.documentElement;
+      if (isLessonUrl && (isTeacherSess || hasStudent || isE2E)) {
+        root.classList.add('mp-boot-lesson');
+        if (isTeacherSess) root.classList.add('mp-boot-teacher');
+      } else {
+        root.classList.add('mp-boot-self');
+      }
+      root.classList.add('mp-booting');
+      // Safety failsafe in case external CDN scripts stall on an offline/slow connection
+      window.__mpBootFailsafeTimer = setTimeout(function () {
+        root.classList.remove('mp-booting');
+      }, 2500);
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 
@@ -1869,7 +1932,7 @@
   <div id="teacher-studio-panel" style="display:none;"></div>
 
   <!-- Category 1: Progress & Weakness -->
-  <div class="progress-section" id="sec-progress" style="display:block;">
+  <div class="progress-section" id="sec-progress" style="display:none;">
     <div class="stage-control-bar">
       <div class="stage-control-left">
         <span id="mp-roadmap-bar-title">全12ステージ ＆ 初級総合ロードマップ</span>
@@ -3056,6 +3119,15 @@
     window.addEventListener('haku-auth-synced', () => {
       syncLessonHeaderBadgeAndMeta();
     });
+    const revealMypageAfterBoot = () => {
+      try {
+        if (window.__mpBootFailsafeTimer) {
+          clearTimeout(window.__mpBootFailsafeTimer);
+          window.__mpBootFailsafeTimer = null;
+        }
+        document.documentElement.classList.remove('mp-booting', 'mp-boot-lesson', 'mp-boot-teacher', 'mp-boot-self');
+      } catch (e) {}
+    };
     const allowOnInit = canAccessLessonModeNow();
     const effectiveLessonMode = initLessonMode && allowOnInit;
     applyMypageMode(effectiveLessonMode ? 'lesson' : 'self');
@@ -3063,10 +3135,20 @@
       ? ((urlTab && ['review', 'homework', 'board'].includes(urlTab)) ? urlTab : 'review')
       : ((urlTab && ['vocab', 'smart', 'progress', 'quiz'].includes(urlTab)) ? (urlTab === 'quiz' ? 'progress' : urlTab) : 'vocab');
     switchMypageTab(initialTab);
+    if (window.LessonHub && typeof window.LessonHub.init === 'function' && !window.__hakuLessonHubAutoInitDone) {
+      window.__hakuLessonHubAutoInitDone = true;
+      window.LessonHub.init();
+    }
     syncMypageUI();
+    revealMypageAfterBoot();
+  });
+  window.addEventListener('load', () => {
+    try {
+      document.documentElement.classList.remove('mp-booting', 'mp-boot-lesson', 'mp-boot-teacher', 'mp-boot-self');
+    } catch (e) {}
   });
 </script>
-<script src="js/lesson_hub.js?v=7965919745"></script>
+<script src="js/lesson_hub.js?v=4311039170"></script>
 
 </body>
 </html>
