@@ -10710,7 +10710,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=3568673617"></script>
 <script src="user_progress.js?v=5843197373"></script>
-<script src="js/lesson_hub.js?v=5164358561"></script>
+<script src="js/lesson_hub.js?v=5577321694"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -24948,6 +24948,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   window.dpSwitchStudentFromPanel = function(studentId) {
     if (!window.AppAuth || !window.AppAuth.switchTeacherTargetStudent) return;
+    if (dpEditingReviewId && String(dpEditingReviewStudentId) !== String(studentId)) {
+      dpEditingReviewId = '';
+      dpEditingReviewStudentId = '';
+      dpTeacherDraftTitle = '';
+      dpTeacherDraftComment = '';
+      dpTeacherDraftPayload = '';
+    }
     dpTouchRecentStudent(studentId);
     window.AppAuth.switchTeacherTargetStudent(studentId);
     dpSyncTeacherModeUI();
@@ -25492,6 +25499,49 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   };
 
   let dpTeacherReviewSubmitting = false;
+  let dpEditingReviewId = '';
+  let dpEditingReviewStudentId = '';
+
+  window.dpStartEditStudentReview = function(studentId, revId) {
+    const sid = String(studentId || '').trim();
+    const rid = String(revId || '').trim();
+    if (!sid || !rid || !window.LessonHub || typeof window.LessonHub.getStoredReviewsForStudent !== 'function') return false;
+    const rev = (window.LessonHub.getStoredReviewsForStudent(sid) || []).find(r => r && String(r.id) === rid);
+    if (!rev) {
+      dpShowTmToast('⚠️ 対象の復習ノートが見つかりませんでした');
+      return false;
+    }
+    dpEditingReviewId = rid;
+    dpEditingReviewStudentId = sid;
+    dpTeacherRightTab = 'review';
+    dpTeacherDraftDate = String(rev.date || new Date().toISOString().slice(0, 10)).trim();
+    dpTeacherDraftTitle = String(rev.title || '').trim();
+    dpTeacherDraftComment = String(rev.teacherComment || '').trim();
+    dpTeacherDraftPayload = (typeof window.LessonHub.exportReviewAsJson === 'function')
+      ? window.LessonHub.exportReviewAsJson(sid, rid)
+      : '';
+    dpRenderTeacherStudentsPanel();
+    if (typeof window.dpUpdateReviewDraftPreview === 'function') {
+      window.dpUpdateReviewDraftPreview(dpTeacherDraftPayload);
+    }
+    const formEl = document.querySelector('#dp-panel-teacher_students form');
+    if (formEl && typeof formEl.scrollIntoView === 'function') {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    dpShowTmToast(`✏️ 「${rev.title || rev.date}」を編集モードで読み込みました`);
+    return true;
+  };
+
+  window.dpCancelEditStudentReview = function() {
+    dpEditingReviewId = '';
+    dpEditingReviewStudentId = '';
+    dpTeacherDraftDate = new Date().toISOString().slice(0, 10);
+    dpTeacherDraftTitle = '';
+    dpTeacherDraftComment = '';
+    dpTeacherDraftPayload = '';
+    dpRenderTeacherStudentsPanel();
+    dpShowTmToast('編集をキャンセルしました');
+  };
   let dpTeacherSyncNoticeMap = {}; // studentId -> { ok, msg }
 
   function dpDetectLangMismatchWarning(studentLang, parsed) {
@@ -25565,7 +25615,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       }
     }
 
-    let replaceReviewId = (extraOpts && extraOpts.replaceReviewId) || '';
+    let replaceReviewId = (extraOpts && extraOpts.replaceReviewId)
+      || ((dpEditingReviewId && String(dpEditingReviewStudentId) === String(studentId)) ? dpEditingReviewId : '');
     if (!replaceReviewId && !(extraOpts && extraOpts.skipConfirm) && typeof window.LessonHub.getStoredReviewsForStudent === 'function') {
       const existingSameDay = (window.LessonHub.getStoredReviewsForStudent(studentId) || []).find(r => r && r.date === dateVal);
       if (existingSameDay && typeof window.confirm === 'function') {
@@ -25603,6 +25654,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const cloudRes = res.cloudPromise ? await res.cloudPromise : { ok: true };
 
       if (cloudRes && cloudRes.ok) {
+        dpEditingReviewId = '';
+        dpEditingReviewStudentId = '';
         dpTeacherDraftTitle = '';
         dpTeacherDraftComment = '';
         dpTeacherDraftPayload = '';
@@ -25650,6 +25703,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!window.LessonHub || typeof window.LessonHub.deleteReview !== 'function') return { ok: false };
     if (!skipConfirm && typeof window.confirm === 'function') {
       if (!window.confirm(`復習ノート「${revTitle || revId}」を削除しますか？（生徒の画面からも消えます）`)) return { ok: false };
+    }
+    if (dpEditingReviewId === String(revId)) {
+      dpEditingReviewId = '';
+      dpEditingReviewStudentId = '';
     }
     const res = window.LessonHub.deleteReview(revId, studentId);
     dpRenderTeacherStudentsPanel();
@@ -25925,6 +25982,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
                 ${dpTeacherRightTab === 'review' ? `
                   <form onsubmit="dpSubmitTeacherReviewFromPanel(event, '${dpEscapeHtml(curId)}')" style="display:flex;flex-direction:column;gap:14px;">
+                    ${(dpEditingReviewId && String(dpEditingReviewStudentId) === String(curId)) ? `
+                      <div id="dp-tm-editing-banner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#EBF5FF;border:1px solid #BFDCFA;color:#1F3B5C;padding:9px 12px;font-size:12.5px;font-weight:700;">
+                        <span>✏️ 復習ノートを編集中（${dpEscapeHtml(dpTeacherDraftDate)} ${dpEscapeHtml(dpTeacherDraftTitle)}）— 保存すると上書き更新されます</span>
+                        <button type="button" onclick="dpCancelEditStudentReview()" style="background:#FFFFFF;border:1px solid #B6D7F8;color:#1E5A99;padding:3px 10px;border-radius:2px;font-size:11.5px;font-weight:700;cursor:pointer;">編集をキャンセル</button>
+                      </div>
+                    ` : ''}
                     <div class="tm-field-row">
                       <div>
                         <label class="tm-label">授業日</label>
@@ -25953,7 +26016,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                           <input type="checkbox" name="autoCard" checked style="width:15px;height:15px;accent-color:#283655;" />
                           <span>フラッシュカードにも同時保存する</span>
                         </label>
-                        <button type="submit" id="dp-tm-review-submit-btn" class="tm-btn-primary">${TM_ICONS.check}<span>${dpEscapeHtml(curRecord.name)} さんに保存 ＆ カード登録</span></button>
+                        <button type="submit" id="dp-tm-review-submit-btn" class="tm-btn-primary">${TM_ICONS.check}<span>${(dpEditingReviewId && String(dpEditingReviewStudentId) === String(curId)) ? `${dpEscapeHtml(curRecord.name)} さんのノートを上書き更新` : `${dpEscapeHtml(curRecord.name)} さんに保存 ＆ カード登録`}</span></button>
                       </div>
                       ${(() => {
                         const sn = dpTeacherSyncNoticeMap[curId];
@@ -25976,17 +26039,22 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                             <span style="font-size:12px;font-weight:800;color:#283655;">登録済みの復習ノート（${savedRevs.length}件）</span>
                             <button type="button" onclick="dpOpenStudentDetail('${dpEscapeHtml(curId)}', 'review')" style="background:none;border:none;color:#1E5A99;font-size:11.5px;font-weight:700;cursor:pointer;padding:0;">すべて見る →</button>
                           </div>
-                          <div style="display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto;">
-                            ${savedRevs.slice(0, 8).map(rv => `
-                              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#F8FAFC;border:1px solid #E5EAF2;font-size:12px;">
+                          <div style="display:flex;flex-direction:column;gap:6px;max-height:170px;overflow-y:auto;">
+                            ${savedRevs.slice(0, 12).map(rv => {
+                              const isEd = dpEditingReviewId === rv.id && String(dpEditingReviewStudentId) === String(curId);
+                              return `
+                              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:${isEd ? '#EBF5FF' : '#F8FAFC'};border:1px solid ${isEd ? '#9CC5F0' : '#E5EAF2'};font-size:12px;">
                                 <div style="min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                                   <span style="background:#FFFFFF;border:1px solid #CFD8E6;color:#283655;font-size:11px;font-weight:800;padding:1px 6px;border-radius:2px;font-variant-numeric:tabular-nums;">${dpEscapeHtml(rv.date || '')}</span>
-                                  <span style="font-weight:700;color:#181D27;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px;">${dpEscapeHtml(rv.title || '')}</span>
+                                  <span style="font-weight:700;color:#181D27;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;">${dpEscapeHtml(rv.title || '')}</span>
                                   <span style="color:#667085;font-size:11px;">${(rv.vocab || []).length}語</span>
                                 </div>
-                                <button type="button" onclick="dpDeleteStudentReviewFromPanel('${dpEscapeHtml(curId)}', '${dpEscapeHtml(rv.id)}', '${dpEscapeHtml(rv.title || '')}')" style="background:#FFFFFF;border:1px solid #FECACA;color:#DC2626;padding:2px 8px;border-radius:2px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">削除</button>
-                              </div>
-                            `).join('')}
+                                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                                  <button type="button" onclick="dpStartEditStudentReview('${dpEscapeHtml(curId)}', '${dpEscapeHtml(rv.id)}')" style="background:#FFFFFF;border:1px solid #B6D7F8;color:#1E5A99;padding:2px 8px;border-radius:2px;font-size:11px;font-weight:700;cursor:pointer;">編集</button>
+                                  <button type="button" onclick="dpDeleteStudentReviewFromPanel('${dpEscapeHtml(curId)}', '${dpEscapeHtml(rv.id)}', '${dpEscapeHtml(rv.title || '')}')" style="background:#FFFFFF;border:1px solid #FECACA;color:#DC2626;padding:2px 8px;border-radius:2px;font-size:11px;font-weight:700;cursor:pointer;">削除</button>
+                                </div>
+                              </div>`;
+                            }).join('')}
                           </div>
                         </div>
                       `;
@@ -26785,7 +26853,25 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         dpJlptMethod = null;
         dpOpenHub('jlpt');
       } else if (qTab && qTab !== 'home') {
+        const qEditStu = (sp.get('edit_student') || '').trim();
+        const qEditRev = (sp.get('edit_review') || '').trim();
+        if (qTab === 'teacher_students' && qEditStu && window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher() && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+          window.AppAuth.switchTeacherTargetStudent(qEditStu);
+          dpSyncTeacherModeUI();
+        }
         dpOpenHub(qTab);
+        if (qTab === 'teacher_students' && qEditRev && window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()) {
+          const targetSid = qEditStu || ((window.AppAuth.getCurrentStudent && window.AppAuth.getCurrentStudent()?.id) || '');
+          const tryOpenEdit = (attempt) => {
+            if (window.LessonHub && typeof window.LessonHub.getStoredReviewsForStudent === 'function') {
+              window.dpStartEditStudentReview(targetSid, qEditRev);
+              try { history.replaceState(null, '', 'app.html'); } catch (e) {}
+            } else if (attempt < 15) {
+              setTimeout(() => tryOpenEdit(attempt + 1), 80);
+            }
+          };
+          setTimeout(() => tryOpenEdit(0), 60);
+        }
       } else {
         dpRenderJlptStage();
       }

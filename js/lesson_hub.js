@@ -2011,6 +2011,46 @@
     };
   }
 
+  function serializeReviewToEditableJson(rev) {
+    if (!rev || typeof rev !== 'object') return '';
+    const vocab = (Array.isArray(rev.vocab) ? rev.vocab : []).map(v => {
+      if (!v || typeof v !== 'object') return null;
+      const out = {
+        word: v.word || '',
+        reading: v.reading || '',
+        native: v.native || '',
+        en: v.en || ''
+      };
+      if (Array.isArray(v.examples) && v.examples.length) {
+        out.examples = v.examples;
+      } else if (v.exampleJa) {
+        out.examples = [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }];
+      }
+      if (v.noteJa || v.nuance) out.noteJa = v.noteJa || v.nuance;
+      if (v.noteNative) out.noteNative = v.noteNative;
+      if (v.watchoutJa) out.watchoutJa = v.watchoutJa;
+      if (v.watchoutNative) out.watchoutNative = v.watchoutNative;
+      if (Array.isArray(v.compare) && v.compare.length) out.compare = v.compare;
+      if (Array.isArray(v.related) && v.related.length) out.related = v.related;
+      return out;
+    }).filter(Boolean);
+    const corrections = (Array.isArray(rev.grammar) ? rev.grammar : []).map(g => {
+      if (!g || typeof g !== 'object') return null;
+      return {
+        wrong: g.wrong || '',
+        correct: g.correct || '',
+        whyJa: g.whyJa || '',
+        whyNative: g.whySub || g.whyNative || ''
+      };
+    }).filter(Boolean);
+    return JSON.stringify({
+      title: rev.title || '',
+      teacherComment: rev.teacherComment || '',
+      vocab,
+      corrections
+    }, null, 2);
+  }
+
   function showHubToast(msg) {
     let el = document.getElementById('hub-toast-banner');
     if (!el) {
@@ -2502,7 +2542,8 @@
               <button type="button" onclick="window.LessonHub.dismissSampleData()" style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; padding:5px 11px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>見本サンプルを消す</span></button>
             </div>
           ` : ((isRealTeacher() && !currentRev.isLegacyArchive && !currentRev.isSample) ? `
-            <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+            <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" onclick="window.LessonHub.openEditReviewInPortal('${escapeHtml(currentRev.id)}')" style="background:#FFFFFF; border:1px solid #B6D7F8; color:#1E5A99; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;"><span>この復習ノートを編集</span></button>
               <button type="button" onclick="window.LessonHub.promptDeleteReview('${escapeHtml(currentRev.id)}')" style="background:#FFFFFF; border:1px solid #FECACA; color:#DC2626; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>この復習ノートを削除</span></button>
             </div>
           ` : '')}
@@ -2514,11 +2555,21 @@
               <h3 class="lhr-hero-title">${escapeHtml(currentRev.title)}</h3>
               ${currentRev.isSample ? `<span style="background:#FFFDF7; border:1px solid #E8DEC0; color:#6D5116; padding:1px 8px; border-radius:2px; font-size:11.5px; font-weight:700;">${en ? 'Sample' : '見本サンプル'}</span>` : ''}
             </div>
-            ${vList.length ? `
-              <a href="index.html" class="lhr-hero-cta">
+            ${vList.length ? (() => {
+              const _ctaQs = new URLSearchParams();
+              _ctaQs.set('source', 'lesson_review');
+              if (currentRev.date && /^\d{4}-\d{2}-\d{2}$/.test(String(currentRev.date).trim())) {
+                _ctaQs.set('lesson_date', String(currentRev.date).trim());
+              }
+              if (currentRev.id && !currentRev.isLegacyArchive) {
+                _ctaQs.set('review_id', String(currentRev.id));
+              }
+              const _ctaHref = 'index.html?' + _ctaQs.toString();
+              return `
+              <a href="${escapeHtml(_ctaHref)}" class="lhr-hero-cta">
                 ${LH_LINE_ICONS.layers}<span>${en ? 'Review cards' : 'カードで復習'}</span>${LH_LINE_ICONS.arrowRight}
-              </a>
-            ` : ''}
+              </a>`;
+            })() : ''}
           </div>
 
           <!-- 先生からのひとこと（入力がある時のみ独立クリーム黄ボックスを表示・空なら完全非表示） -->
@@ -3923,6 +3974,24 @@
       const sid = String(studentId || getTargetStudentId() || '').trim();
       if (!sid) return [];
       return getStoredReviewsOnly(sid, false);
+    },
+
+    exportReviewAsJson(studentId, revId) {
+      const sid = String(studentId || getTargetStudentId() || '').trim();
+      const rid = String(revId || '').trim();
+      if (!sid || !rid) return '';
+      const rev = getStoredReviewsOnly(sid, false).find(r => r && String(r.id) === rid);
+      return rev ? serializeReviewToEditableJson(rev) : '';
+    },
+
+    openEditReviewInPortal(revId) {
+      if (!isRealTeacher()) return;
+      const sid = getTargetStudentId();
+      const qs = new URLSearchParams();
+      qs.set('tab', 'teacher_students');
+      if (sid) qs.set('edit_student', sid);
+      if (revId) qs.set('edit_review', String(revId));
+      window.location.href = 'app.html?' + qs.toString();
     },
 
     deleteReview(revId, optStudentId) {

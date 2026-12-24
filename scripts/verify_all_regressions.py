@@ -17119,6 +17119,318 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G194: 授業復習ログイン済み生徒全員公開＆ログイン前完全ブロック・ポータル生徒「授業」タブ非公開維持・Sランク運用エラー根治（401自動再試行/同期結果可視化/1MBガード/壊れたJSONゴミカード防止/削除＆クラウド墓石/一括同期/<ruby>サニタイザ）＋PC1280/スマホ390実Chrome E2E OK (FIX-210)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G195] 授業復習「カードで復習 →」その授業日の単語絞り込み連動（#9）＆
+    #        登録済み復習ノートの「編集」ボタンによるロスレス再読込・上書き更新（#3）＋実Chrome E2E (FIX-211)
+    # -----------------------------------------------------------------
+    g195_issues = []
+    _lh195 = read_text('js/lesson_hub.js')
+    _pub_lh195 = read_text('public/js/lesson_hub.js')
+    _fc195 = read_text('js/app.js')
+    _pub_fc195 = read_text('public/js/app.js')
+    _app195 = read_text('app.html')
+    _pub_app195 = read_text('public/app.html')
+    _mob_app195 = read_text('📱_日本語学習アプリ.html')
+
+    for _lbl195, _a195, _b195 in (
+        ('js/lesson_hub.js ↔ public/js/lesson_hub.js', _lh195, _pub_lh195),
+        ('js/app.js ↔ public/js/app.js', _fc195, _pub_fc195),
+        ('app.html ↔ public/app.html', _app195, _pub_app195),
+        ('app.html ↔ 📱_日本語学習アプリ.html', _app195, _mob_app195),
+    ):
+        if _a195 != _b195:
+            g195_issues.append(f"ミラー不一致: {_lbl195}")
+
+    for _tok195 in ('serializeReviewToEditableJson(', 'exportReviewAsJson(', 'openEditReviewInPortal(', "'lesson_review'", "'lesson_date'", "'review_id'", 'この復習ノートを編集'):
+        if _tok195 not in _lh195:
+            g195_issues.append(f"js/lesson_hub.js に必須機能 '{_tok195}' が欠落")
+    for _tok195 in ('launchLessonReviewStudyDeck(', 'fc-lesson-review-banner', 'btnClearLessonReviewScope', "urlParams.get('lesson_date')"):
+        if _tok195 not in _fc195:
+            g195_issues.append(f"js/app.js に必須絞り込み連動 '{_tok195}' が欠落")
+    for _tok195 in ('dpStartEditStudentReview', 'dpCancelEditStudentReview', 'dp-tm-editing-banner', 'さんのノートを上書き更新', 'edit_review'):
+        if _tok195 not in _app195:
+            g195_issues.append(f"app.html に必須編集機能 '{_tok195}' が欠落")
+
+    def _e2e_run_G195(g195_issues=g195_issues):
+        import http.server as _hs195, threading as _th195, html as _html195
+
+        # A) mypage.html: verify 「カードで復習 →」 href includes lesson_date & review_id, and teacher sees 「この復習ノートを編集」
+        _g195_mp_head = r"""<script>
+        try {
+          localStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_current_student_id', '0020');
+          localStorage.setItem('haku_ui_lang', 'ja');
+          localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([{
+            id: 'rev_g195_1',
+            date: '2026-12-08',
+            title: 'カフェ・推し活',
+            teacherComment: '元のコメント',
+            vocab: [
+              { word: '推し', reading: 'おし', native: '本命', en: 'favorite', examples: [{ jp: '<ruby>推<rt>お</rt></ruby>し', native: '本命', en: 'fav' }], noteJa: '解説1', noteNative: 'note1', compare: [], related: [] },
+              { word: '割り勘', reading: 'わりかん', native: 'AA制', en: 'splitting the bill', examples: [{ jp: '<ruby>割<rt>わ</rt></ruby>り<ruby>勘<rt>かん</rt></ruby>', native: 'AA制', en: 'split' }], noteJa: '解説2', noteNative: 'note2', compare: [], related: [] }
+            ],
+            grammar: [{ wrong: '見ましたから', correct: '見たのをきっかけに', whyJa: '理由', whySub: 'reason' }],
+            boards: []
+          }]));
+        } catch (e) {}
+        window.__g195Errs = [];
+        window.addEventListener('error', (e) => window.__g195Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g195Errs.slice() };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+              const cta = document.querySelector('#sec-review a.lhr-hero-cta');
+              out.ctaHref = cta ? cta.getAttribute('href') : '';
+              const secTxt = document.getElementById('sec-review')?.textContent || '';
+              out.hasTeacherEditBtn = secTxt.includes('この復習ノートを編集');
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g195_mp_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 600);
+        });
+        </script>"""
+
+        # B) index.html?source=lesson_review&lesson_date=2026-12-08&review_id=rev_g195_1
+        # Verifies deck is narrowed to EXACTLY those 2 lesson words (1/2 -> 2/2), banner visible, and Clear button restores full deck
+        _g195_fc_head = r"""<script>
+        try {
+          localStorage.clear();
+          localStorage.setItem('haku_current_student_id', '0020');
+          localStorage.setItem('haku_ui_lang', 'ja');
+          localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([{
+            id: 'rev_g195_1',
+            date: '2026-12-08',
+            title: 'カフェ・推し活',
+            teacherComment: '',
+            vocab: [
+              { word: '推し', reading: 'おし', native: '本命', en: 'favorite', examples: [{ jp: '<ruby>推<rt>お</rt></ruby>し', native: '本命', en: 'fav' }], noteJa: '解説1', noteNative: 'note1' },
+              { word: '割り勘', reading: 'わりかん', native: 'AA制', en: 'splitting the bill', examples: [{ jp: '<ruby>割<rt>わ</rt></ruby>り<ruby>勘<rt>かん</rt></ruby>', native: 'AA制', en: 'split' }], noteJa: '解説2', noteNative: 'note2' }
+            ],
+            grammar: [],
+            boards: []
+          }]));
+        } catch (e) {}
+        window.__g195Errs = [];
+        window.addEventListener('error', (e) => window.__g195Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g195Errs.slice() };
+            try {
+              const ban = document.getElementById('fc-lesson-review-banner');
+              const cnt1 = document.getElementById('frontCardCounter')?.textContent?.trim() || '';
+              const w1 = document.getElementById('cardWord')?.textContent?.trim() || '';
+              const m1 = document.getElementById('cardMeaning')?.textContent?.trim() || '';
+              out.bannerVisible = !!ban && getComputedStyle(ban).display !== 'none';
+              out.bannerText = ban ? ban.textContent.trim() : '';
+              out.counter1 = cnt1;
+              out.card1Text = w1 + '|' + m1;
+              document.getElementById('btnNext')?.click();
+              const cnt2 = document.getElementById('frontCardCounter')?.textContent?.trim() || '';
+              const w2 = document.getElementById('cardWord')?.textContent?.trim() || '';
+              const m2 = document.getElementById('cardMeaning')?.textContent?.trim() || '';
+              out.counter2 = cnt2;
+              out.card2Text = w2 + '|' + m2;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              // Clear scope restores full deck & removes banner
+              document.getElementById('btnClearLessonReviewScope')?.click();
+              out.bannerRemovedAfterClear = !document.getElementById('fc-lesson-review-banner');
+              const cntAfter = document.getElementById('frontCardCounter')?.textContent?.trim() || '';
+              out.counterAfterClear = cntAfter;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g195_fc_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 800);
+        });
+        </script>"""
+
+        # C) app.html: Teacher clicks 「編集」 on a saved review -> form populates losslessly -> edits & overwrites in-place (preserves boards, 0 duplicate) -> student switch cancels edit mode
+        _g195_app_head = r"""<script>
+        try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+        window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+        window.__g195Errs = [];
+        window.addEventListener('error', (e) => window.__g195Errs.push(String(e.message || e)));
+        (function() {
+          const origFetch = window.fetch ? window.fetch.bind(window) : null;
+          window.fetch = async function(url, opts) {
+            const u = String(url || '');
+            if (u.indexOf('identitytoolkit.googleapis.com') >= 0) {
+              return new Response(JSON.stringify({ idToken: 'mock_tok_195', expiresIn: '3600' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            if (u.indexOf('firestore.googleapis.com') >= 0) {
+              return new Response(JSON.stringify({ fields: {} }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            return origFetch ? origFetch(url, opts) : new Response('{}', { status: 200 });
+          };
+        })();
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g195Errs.slice() };
+            try {
+              await window.AppAuth.login('haku', 'ppooiillkk');
+              window.AppAuth.switchTeacherTargetStudent('0020');
+              localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([{
+                id: 'rev_edit_target_195',
+                date: '2026-12-08',
+                title: '編集前タイトル',
+                teacherComment: '元のコメント',
+                vocab: [{ word: '推し', reading: 'おし', native: '本命', en: 'favorite', examples: [{ jp: '<ruby>推<rt>お</rt></ruby>し', native: '本命', en: 'fav' }], noteJa: '元解説', noteNative: 'orig note', watchoutJa: '注意点', compare: [], related: ['ファン'] }],
+                grammar: [{ wrong: '見ましたから', correct: '見たのをきっかけに', whyJa: '理由', whySub: 'reason' }],
+                boards: ['data:image/png;base64,PRESERVED_BOARD_195'],
+                updatedAt: 1798000000000
+              }]));
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              if (window.dpOpenHub) window.dpOpenHub('teacher_students');
+              await new Promise(r => setTimeout(r, 80));
+
+              const panelTxt0 = document.getElementById('dp-panel-teacher_students')?.textContent || '';
+              out.hasEditBtnInList = panelTxt0.includes('編集前タイトル') && panelTxt0.includes('編集');
+
+              // Click Edit -> verify banner, button label, and lossless JSON payload
+              const started = window.dpStartEditStudentReview('0020', 'rev_edit_target_195');
+              out.editStarted = !!started;
+              const ban = document.getElementById('dp-tm-editing-banner');
+              const btn = document.getElementById('dp-tm-review-submit-btn');
+              const titleInp = document.querySelector('#dp-panel-teacher_students input[name="title"]');
+              const commInp = document.querySelector('#dp-panel-teacher_students input[name="teacherComment"]');
+              const ta = document.querySelector('#dp-panel-teacher_students textarea[name="rawData"]');
+              out.editingBannerVisible = !!ban;
+              out.submitBtnOverwriteLabel = !!(btn && btn.textContent.includes('Colin') && btn.textContent.includes('上書き更新'));
+              out.loadedTitle = titleInp ? titleInp.value : '';
+              out.loadedComment = commInp ? commInp.value : '';
+              out.loadedJsonLossless = !!(ta && ta.value.includes('推し') && ta.value.includes('元解説') && ta.value.includes('注意点') && ta.value.includes('見たのをきっかけに'));
+
+              // Modify title & comment, then submit -> overwrites in-place (count stays 1, ID preserved, boards preserved)
+              titleInp.value = '編集後タイトル211';
+              commInp.value = '修正後コメント';
+              const form = ta.closest('form');
+              const saveRes = await window.dpSubmitTeacherReviewFromPanel({ preventDefault(){}, target: form }, '0020');
+              const afterRevs = window.LessonHub.getStoredReviewsForStudent('0020');
+              out.overwriteOk = !!(saveRes && saveRes.ok && saveRes.updatedExisting && saveRes.cloudRes && saveRes.cloudRes.ok);
+              out.noDuplicateCount = afterRevs.length === 1;
+              out.sameIdPreserved = afterRevs[0] && afterRevs[0].id === 'rev_edit_target_195';
+              out.updatedTitle = afterRevs[0] ? afterRevs[0].title : '';
+              out.updatedComment = afterRevs[0] ? afterRevs[0].teacherComment : '';
+              out.boardsPreserved = !!(afterRevs[0] && Array.isArray(afterRevs[0].boards) && afterRevs[0].boards[0] === 'data:image/png;base64,PRESERVED_BOARD_195');
+              out.watchoutPreserved = !!(afterRevs[0] && afterRevs[0].vocab && afterRevs[0].vocab[0] && afterRevs[0].vocab[0].watchoutJa === '注意点');
+              out.bannerClearedAfterSave = !document.getElementById('dp-tm-editing-banner');
+
+              // Enter edit mode again, then switch student -> edit mode MUST auto-cancel so it never bleeds across students
+              window.dpStartEditStudentReview('0020', 'rev_edit_target_195');
+              out.reenteredEdit = !!document.getElementById('dp-tm-editing-banner');
+              window.dpSwitchStudentFromPanel('0012');
+              out.cancelledOnStudentSwitch = !document.getElementById('dp-tm-editing-banner');
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g195_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        class _G195Handler(_hs195.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                _p195 = self.path.split('?', 1)[0]
+                if _p195 == '/mypage_g195.html':
+                    data = read_text('mypage.html').replace('<head>', '<head>' + _g195_mp_head, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if _p195 == '/index_g195.html':
+                    data = read_text('index.html').replace('<head>', '<head>' + _g195_fc_head, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if _p195 == '/app_g195.html':
+                    data = read_text('app.html').replace('<head>', '<head>' + _g195_app_head, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv195 = _hs195.ThreadingHTTPServer(('127.0.0.1', 0), _G195Handler)
+        _port195 = _srv195.server_address[1]
+        _th195.Thread(target=_srv195.serve_forever, daemon=True).start()
+        _hrr195 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP unpkg.com 127.0.0.1'
+        try:
+            for _ws195 in ('1280,800', '390,844'):
+                # A) mypage CTA link & teacher Edit button
+                with tempfile.TemporaryDirectory() as _pd195a:
+                    _r195a = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd195a}', _hrr195, '--virtual-time-budget=6000', '--dump-dom',
+                         f'http://127.0.0.1:{_port195}/mypage_g195.html?mode=lesson&tab=review&__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m195a = re.search(r'<div id="__g195_mp_res__">([\s\S]*?)</div>', _r195a.stdout)
+                _res195a = json.loads(_html195.unescape(_m195a.group(1))) if _m195a else None
+                _href195 = (_res195a or {}).get('ctaHref', '')
+                if (not _res195a or not _res195a.get('ok') or _res195a.get('errs')
+                    or 'source=lesson_review' not in _href195
+                    or 'lesson_date=2026-12-08' not in _href195
+                    or 'review_id=rev_g195_1' not in _href195
+                    or not _res195a.get('hasTeacherEditBtn')
+                    or _res195a.get('overflow', 99) > 2):
+                    g195_issues.append(f"実Chrome E2E mypage CTA/Edit(G195 {_ws195}): {_res195a}")
+
+                # B) index.html narrowed to exact 2 lesson review cards
+                with tempfile.TemporaryDirectory() as _pd195b:
+                    _r195b = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd195b}', _hrr195, '--virtual-time-budget=7000', '--dump-dom',
+                         f'http://127.0.0.1:{_port195}/index_g195.html?source=lesson_review&lesson_date=2026-12-08&review_id=rev_g195_1&__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m195b = re.search(r'<div id="__g195_fc_res__">([\s\S]*?)</div>', _r195b.stdout)
+                _res195b = json.loads(_html195.unescape(_m195b.group(1))) if _m195b else None
+                if (not _res195b or not _res195b.get('ok') or _res195b.get('errs')
+                    or not _res195b.get('bannerVisible')
+                    or '2026-12-08' not in _res195b.get('bannerText', '')
+                    or 'カフェ・推し活' not in _res195b.get('bannerText', '')
+                    or _res195b.get('counter1') != '1 / 2'
+                    or _res195b.get('counter2') != '2 / 2'
+                    or not _res195b.get('bannerRemovedAfterClear')
+                    or _res195b.get('counterAfterClear') == '1 / 2'
+                    or _res195b.get('overflow', 99) > 2):
+                    g195_issues.append(f"実Chrome E2E index.html lesson filter(G195 {_ws195}): {_res195b}")
+
+                # C) app.html edit review lossless overwrite + student switch cancel
+                with tempfile.TemporaryDirectory() as _pd195c:
+                    _r195c = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd195c}', _hrr195, '--virtual-time-budget=7000', '--dump-dom',
+                         f'http://127.0.0.1:{_port195}/app_g195.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m195c = re.search(r'<div id="__g195_app_res__">([\s\S]*?)</div>', _r195c.stdout)
+                _res195c = json.loads(_html195.unescape(_m195c.group(1))) if _m195c else None
+                if (not _res195c or not _res195c.get('ok') or _res195c.get('errs')
+                    or not _res195c.get('hasEditBtnInList') or not _res195c.get('editStarted')
+                    or not _res195c.get('editingBannerVisible') or not _res195c.get('submitBtnOverwriteLabel')
+                    or _res195c.get('loadedTitle') != '編集前タイトル'
+                    or _res195c.get('loadedComment') != '元のコメント'
+                    or not _res195c.get('loadedJsonLossless')
+                    or not _res195c.get('overwriteOk') or not _res195c.get('noDuplicateCount')
+                    or not _res195c.get('sameIdPreserved')
+                    or _res195c.get('updatedTitle') != '編集後タイトル211'
+                    or _res195c.get('updatedComment') != '修正後コメント'
+                    or not _res195c.get('boardsPreserved') or not _res195c.get('watchoutPreserved')
+                    or not _res195c.get('bannerClearedAfterSave')
+                    or not _res195c.get('reenteredEdit') or not _res195c.get('cancelledOnStudentSwitch')
+                    or _res195c.get('overflow', 99) > 2):
+                    g195_issues.append(f"実Chrome E2E app.html edit review(G195 {_ws195}): {_res195c}")
+        finally:
+            _srv195.shutdown()
+    _register_g_e2e(
+        'G195', tags=('flashcards', 'mypage', 'portal'), hints=(),
+        issues=g195_issues, run_fn=_e2e_run_G195,
+        only_if_static_ok=True,
+        fail_fn=lambda g195_issues=g195_issues: fail("G195: 授業復習「カードで復習→」授業日単語絞り込み連動(#9)＆登録済み復習ノート編集ボタン・ロスレス上書き更新(#3)＋実Chrome E2E (FIX-211)", "; ".join(g195_issues[:5])),
+        ok_fn=lambda: ok("G195: 授業復習「カードで復習 →」その日の単語だけ絞り込み連動(#9・戻す/すべて表示バー付)＆登録済み復習ノート「編集」ボタン(#3・ロスレスJSON復元/板書保持上書き更新/生徒切替自動キャンセル)＋PC1280/スマホ390実Chrome E2E OK (FIX-211)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

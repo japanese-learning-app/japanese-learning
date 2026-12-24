@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 210,
-  "min_regression_checks": 223,
+  "min_protected_fixes": 211,
+  "min_regression_checks": 224,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1264,6 +1264,12 @@
       "category": "授業復習ノートのログイン済み生徒全員公開＆ログイン前完全ブロック・ポータル側生徒「授業」タブ非公開維持・Sランク運用エラー全根治（クラウド同期可視化/401再試行/1MBガード/壊れたJSONゴミカード防止/削除＆クラウド墓石/一括同期/<ruby>サニタイザ）",
       "requirement": "①auth.js/user_progress.js/js/lesson_hub.js/mypage.html(+public/)において、授業の復習画面(mypage.html?mode=lesson&tab=review)を未ログイン（ログイン前ゲスト）からは直URLアクセスでも完全ブロック(#mp-guest-lesson-notice表示＋selfモード維持)し、ログイン済み生徒全員へは旧Firestoreフラグ(lessonHubVisibleToStudent:false)に邪魔されない新キー(haku_lesson_hub_hidden_v2_/lessonHubHiddenV2)でデフォルト公開すること。一方app.html(+public/+📱_日本語学習アプリ.html)の生徒用ポータル「授業」タブは const DP_STUDENT_PORTAL_RELEASED = false; の非公開ロックと先生専用リンク(teacher-strict-only)を厳守すること。②user_progress.js(+public/)のsyncLessonHubForStudent/pullLessonHubForStudent/syncToCloudで401/403トークン自動更新リトライ、920KB容量上限ガード(size_limit)、keepalive、未同期ペンディング再送(haku_lesson_hub_pending_)、削除墓石(deletedReviewIds)によるクラウド復活防止、パスコード変更時のclearRestTokenForStudent()即時リセット、haku-lesson-hub-synced自動再描画を維持すること。③js/lesson_hub.jsおよびapp.html(+public/)で、壊れたJSON貼り付け時にTSV誤爆によるゴミカード大量登録を防ぎ赤色エラー表示でブロックするparseError検証、```jsonフェンス＆末尾カンマ自動補正、送信ボタンの生徒名明記・連打防止・同日上書き確認・言語違い警告、クラウド同期結果の画面明示＆再同期ボタン、登録済み復習ノート一覧＆1クリック削除(deleteReview＋墓石同期)、一括単語登録時の1回まとめクラウド同期(_batchDeferCardCloudSync)、<ruby>/<rt>のみ許可しXSS/壊れタグを無害化するsanitizeRubyHtml()を完全維持すること",
       "automated_check": "verify_all_regressions.py:G194 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E Verifying Guest Block, Logged-In Student Access Ignoring Legacy Lock + 401 Retry + Tombstone + Ruby XSS Sanitizer, Teacher Broken-JSON Block + Batched Sync + Delete Tombstone, and Portal Student Tab Still Unreleased)"
+    },
+    {
+      "id": "FIX-211",
+      "category": "授業復習「カードで復習 →」の授業日単語絞り込み連動（#9）＆ 登録済み復習ノートの「編集」ボタン・ロスレス再読込・上書き更新（#3）",
+      "requirement": "①js/lesson_hub.js(+public/)のタイトルバー「カードで復習 →」(.lhr-hero-cta)リンクへ source=lesson_review&lesson_date=YYYY-MM-DD&review_id=... パラメータを付与し、js/app.js(+public/)の launchLessonReviewStudyDeck() で該当授業ノートの単語だけ（既存マイリストカード優先解決＋未登録語フォールバック＋日付ベースフォールバック）に絞り込んだフラッシュカードデッキを即起動し、クリアスカイ色スコープバー(#fc-lesson-review-banner：日付・タイトル・件数・『← 復習ノートへ戻る』『すべて表示』)とマイリストカレンダー日付連動を維持すること。②app.html(+public/+📱_日本語学習アプリ.html)の登録済み復習ノート一覧に『編集』ボタンを追加し（mypage.html先生表示側にも『この復習ノートを編集』ボタンを併設）、クリックすると js/lesson_hub.js の exportReviewAsJson() で全項目(title/teacherComment/vocab/examples/noteJa/noteNative/watchout/compare/related/corrections)をロスレスにフォームへ読み込み、編集中バナー(#dp-tm-editing-banner)と『〇〇さんのノートを上書き更新』ボタンを表示して既存ID・板書画像(boards)を保持したまま重複ゼロで上書き同期し、別生徒切替時は編集モードを自動解除すること",
+      "automated_check": "verify_all_regressions.py:G195 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html, index.html?lesson_date&review_id, and app.html Verifying 2-Card Narrowing, Scope Clear Restore, Lossless Edit Reload, In-Place Overwrite Preserving Boards, and Student-Switch Auto-Cancel)"
     }
   ]
 }

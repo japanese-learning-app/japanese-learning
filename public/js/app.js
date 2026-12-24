@@ -11478,6 +11478,8 @@
     currentDeckFilter = 'all';
     currentSection = sectionNum;
     currentNavLevel = 'study';
+    isMylistStudyMode = false;
+    isSearchStudyMode = false;
 
     // Update active study header with bilingual titles
     const fc = FOLDER_CONFIGS.find(f => f.id === currentFolder);
@@ -11507,6 +11509,8 @@
     currentDeckFilter = 'all';
     currentSection = 'all';
     currentNavLevel = 'study';
+    isMylistStudyMode = false;
+    isSearchStudyMode = false;
 
     const fc = FOLDER_CONFIGS.find(f => f.id === currentFolder);
     const isJa = currentLang === 'ja';
@@ -11611,6 +11615,8 @@
   }
 
   function updateActiveDeck(preserveTarget = false, targetCardId = null, targetIndex = null) {
+    const lrBan = document.getElementById('fc-lesson-review-banner');
+    if (lrBan) lrBan.remove();
     if (currentDeckFilter === 'jlpt') {
       const lvl = currentJlptDeckLevel || 'N5';
       const jlptVocabDb = window.JLPT_VOCAB || (typeof JLPT_VOCAB !== 'undefined' ? (window.JLPT_VOCAB = JLPT_VOCAB) : null);
@@ -20347,9 +20353,217 @@
       scheduleQuietTabReturnCloudSync();
     });
 
+  let _pendingLessonReviewQuery = null;
+
+  function _normalizeLessonCardWord(s) {
+    return String(s || '').replace(/<rt>[\s\S]*?<\/rt>/gi, '').replace(/<[^>]+>/g, '').replace(/[（(][^）)]*[）)]/g, '').replace(/[\s　]+/g, '').trim();
+  }
+
+  function _clearLessonReviewBanner(restoreDeck) {
+    _pendingLessonReviewQuery = null;
+    const el = document.getElementById('fc-lesson-review-banner');
+    if (el) el.remove();
+    if (restoreDeck) {
+      isMylistStudyMode = false;
+      isSearchStudyMode = false;
+      currentDeckFilter = 'all';
+      updateActiveDeck();
+      renderCurrentCard();
+      try {
+        if (window.location.search && (window.location.search.includes('lesson_date=') || window.location.search.includes('review_id='))) {
+          history.replaceState(null, '', 'index.html');
+        }
+      } catch (e) {}
+    }
+  }
+
+  function _renderLessonReviewBanner(lessonDate, reviewTitle, count) {
+    const isJa = (currentLang === 'ja');
+    const prevBtn = document.getElementById('btnPrev');
+    const stageRow = prevBtn ? prevBtn.parentElement : null;
+    if (!stageRow || !stageRow.parentNode) return;
+    let bar = document.getElementById('fc-lesson-review-banner');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'fc-lesson-review-banner';
+      bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#EBF5FF;border:1px solid #BFDCFA;color:#1F3B5C;padding:8px 14px;margin-bottom:10px;border-radius:8px;font-size:12.5px;';
+      stageRow.parentNode.insertBefore(bar, stageRow);
+    }
+    const labelTitle = reviewTitle || (isJa ? '授業の復習カード' : 'Lesson Review Cards');
+    const countTxt = isJa ? `${count}語` : `${count} ${count === 1 ? 'card' : 'cards'}`;
+    bar.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+        ${lessonDate ? `<span style="background:#FFFFFF;border:1px solid #B6D7F8;color:#1E5A99;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:3px;font-variant-numeric:tabular-nums;">${escapeHtml(lessonDate)}</span>` : ''}
+        <span style="font-weight:800;color:#1F3B5C;">${escapeHtml(labelTitle)}</span>
+        <span style="font-weight:700;color:#2B63A3;font-size:12px;">(${escapeHtml(countTxt)})</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <a href="mypage.html?mode=lesson&tab=review" style="background:#FFFFFF;border:1px solid #B6D7F8;color:#1E5A99;text-decoration:none;padding:4px 10px;border-radius:4px;font-size:11.5px;font-weight:700;">${isJa ? '← 復習ノートへ戻る' : '← Back to review'}</a>
+        <button type="button" id="btnClearLessonReviewScope" style="background:transparent;border:1px solid #9EC5EC;color:#1F3B5C;padding:4px 9px;border-radius:4px;font-size:11.5px;font-weight:700;cursor:pointer;">${isJa ? 'すべて表示' : 'Show all'}</button>
+      </div>
+    `;
+    const clr = bar.querySelector('#btnClearLessonReviewScope');
+    if (clr) clr.addEventListener('click', () => _clearLessonReviewBanner(true));
+  }
+
+  function launchLessonReviewStudyDeck(lessonDate, reviewId) {
+    const cleanDate = /^\d{4}-\d{2}-\d{2}$/.test(String(lessonDate || '').trim()) ? String(lessonDate).trim() : '';
+    const cleanRevId = String(reviewId || '').trim();
+    if (!cleanDate && !cleanRevId) return false;
+
+    const sid = (currentStudent && currentStudent.id)
+      ? String(currentStudent.id)
+      : (localStorage.getItem('haku_current_student_id') || '');
+    let matchedRev = null;
+    if (sid && sid !== 'guest') {
+      try {
+        const storedRevs = JSON.parse(localStorage.getItem(`haku_lesson_reviews_${sid}`) || '[]');
+        if (Array.isArray(storedRevs)) {
+          if (cleanRevId) {
+            matchedRev = storedRevs.find(r => r && String(r.id) === cleanRevId) || null;
+          }
+          if (!matchedRev && cleanDate) {
+            matchedRev = storedRevs.find(r => r && String(r.date || '').trim() === cleanDate) || null;
+          }
+        }
+      } catch (e) {}
+    }
+
+    const effectiveDate = cleanDate || (matchedRev && /^\d{4}-\d{2}-\d{2}$/.test(String(matchedRev.date || '').trim()) ? String(matchedRev.date).trim() : '');
+    const effectiveTitle = (matchedRev && matchedRev.title) ? String(matchedRev.title).trim() : '';
+
+    // 1. Sync MyList calendar & filter state to that exact lesson date
+    if (effectiveDate) {
+      fcMlState.navType = 'date';
+      fcMlState.navValue = effectiveDate;
+      fcMlState.selectedDate = effectiveDate;
+      const parts = effectiveDate.split('-').map(Number);
+      if (parts.length === 3 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        fcMlState.calYear = parts[0];
+        fcMlState.calMonth = parts[1] - 1;
+      }
+      activeMylistFolderId = 'all';
+    }
+
+    // 2. Build exact card list: prioritize review.vocab (matched to existing student cards first -> fallback synthetic card),
+    //    then fall back to MyList items saved on that exact date.
+    const unified = getFcUnifiedMylistItems();
+    const allMylistPlayable = getMylistCards();
+    const targetCards = [];
+    const seenCardKeys = new Set();
+
+    const pushUniqueCard = (card) => {
+      if (!card || !card.word) return;
+      const k = _normalizeLessonCardWord(card.word) || String(card.id || '');
+      if (seenCardKeys.has(k)) return;
+      seenCardKeys.add(k);
+      targetCards.push(card);
+    };
+
+    if (matchedRev && Array.isArray(matchedRev.vocab) && matchedRev.vocab.length > 0) {
+      matchedRev.vocab.forEach((v, idx) => {
+        if (!v || !v.word) return;
+        const normW = _normalizeLessonCardWord(v.word);
+        const existing = allMylistPlayable.find(c => c && _normalizeLessonCardWord(c.word) === normW && !isStubCard(c))
+          || vocabList.find(c => c && _normalizeLessonCardWord(c.word) === normW && !isStubCard(c));
+        if (existing) {
+          pushUniqueCard(existing);
+        } else {
+          const ex0 = (Array.isArray(v.examples) && v.examples[0]) ? v.examples[0] : null;
+          const meaningMain = v.native || v.en || v.word;
+          const meaningEn = v.en || v.native || v.word;
+          const exJa = (ex0 && ex0.jp) || v.exampleJa || '';
+          const exTrans = (ex0 && (ex0.native || ex0.en)) || v.exampleTrans || '';
+          const noteMerged = [v.noteJa || v.nuance || '', v.noteNative || ''].filter(Boolean).join('\n');
+          pushUniqueCard({
+            id: `lesson_rev_${matchedRev.id || effectiveDate}_${idx}`,
+            word: String(v.word).trim(),
+            reading: String(v.reading || v.word).trim(),
+            category: '授業で習った言葉',
+            meaning: {
+              ja: meaningMain,
+              en: meaningEn,
+              zh_TW: meaningMain,
+              zh_CN: meaningMain,
+              zh_HK: meaningMain,
+              ko: meaningMain,
+              fr: meaningMain
+            },
+            example: {
+              ja: exJa,
+              en: (ex0 && ex0.en) || exTrans,
+              zh_TW: exTrans,
+              zh_CN: exTrans,
+              zh_HK: exTrans,
+              ko: exTrans,
+              fr: exTrans
+            },
+            related: noteMerged,
+            createdAt: effectiveDate ? `${effectiveDate}T12:00:00` : ''
+          });
+        }
+      });
+    }
+
+    if (targetCards.length === 0 && effectiveDate) {
+      const dateItems = unified.filter(item => getFcItemSavedDateKey(item) === effectiveDate);
+      dateItems.forEach(item => {
+        const card = resolveUnifiedItemToPlayableCard(item);
+        if (card) pushUniqueCard(card);
+      });
+    }
+
+    if (targetCards.length === 0) {
+      _pendingLessonReviewQuery = { lessonDate: effectiveDate, reviewId: cleanRevId };
+      return false;
+    }
+
+    _pendingLessonReviewQuery = null;
+    const isJa = (currentLang === 'ja');
+    const scopeName = effectiveTitle
+      ? (effectiveDate ? `${effectiveDate} · ${effectiveTitle}` : effectiveTitle)
+      : (effectiveDate ? (isJa ? `${effectiveDate} の授業復習` : `${effectiveDate} Lesson Review`) : (isJa ? '授業の復習' : 'Lesson Review'));
+
+    activeDeck = targetCards;
+    currentIndex = 0;
+    isSearchStudyMode = true;
+    isMylistStudyMode = true;
+    if (effectiveDate) {
+      quizScope = 'mylist';
+      quizScopeDetails = {
+        type: 'mylist',
+        id: `date:${effectiveDate}`,
+        title: scopeName,
+        mylistFilter: { navType: 'date', navValue: effectiveDate, jlptSub: 'all', jlptLevel: 'all' }
+      };
+    }
+
+    switchView('flashcards');
+    document.getElementById('folderOverviewPanel')?.classList.add('hidden');
+    document.getElementById('unitListPanel')?.classList.add('hidden');
+    document.getElementById('activeStudyHeader')?.classList.add('hidden');
+    const secNameEl = document.getElementById('activeStudySectionName');
+    if (secNameEl) secNameEl.textContent = scopeName;
+    const mobLbl = document.getElementById('mobileFolderToggleLabel');
+    if (mobLbl) mobLbl.textContent = scopeName;
+    _renderLessonReviewBanner(effectiveDate, effectiveTitle, targetCards.length);
+    renderCurrentCard();
+    showToast(isJa ? `「${scopeName}」（${targetCards.length}語）の復習カードを開始します` : `Reviewing ${targetCards.length} cards from "${scopeName}"`);
+    return true;
+  }
+
     const urlParams = new URLSearchParams(window.location.search);
+    const reqLessonDate = urlParams.get('lesson_date') || urlParams.get('date') || '';
+    const reqReviewId = urlParams.get('review_id') || '';
     const reqView = urlParams.get('view');
-    if (reqView) {
+    if (reqLessonDate || reqReviewId) {
+      launchLessonReviewStudyDeck(reqLessonDate, reqReviewId);
+      window.addEventListener('haku-lesson-hub-synced', () => {
+        if (_pendingLessonReviewQuery) {
+          launchLessonReviewStudyDeck(_pendingLessonReviewQuery.lessonDate, _pendingLessonReviewQuery.reviewId);
+        }
+      });
+    } else if (reqView) {
       if (reqView !== 'admin' || (window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher())) {
         switchView(reqView);
       }
