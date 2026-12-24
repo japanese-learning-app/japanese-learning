@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 213,
-  "min_regression_checks": 226,
+  "min_protected_fixes": 214,
+  "min_regression_checks": 227,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1282,6 +1282,12 @@
       "category": "授業復習・宿題画面(mypage.html?mode=lesson) 起動時の旧デザイン一瞬表示(FOUC)完全根治（<head>先読みブートガード＋#sec-progress初期非表示＋LessonHub.init() 60ms遅延撤廃による即時同期描画）",
       "requirement": "①mypage.html(+public/)の<head>末尾に最速同期ブートスクリプトを配置し、ボディ1px描画前にURL(mode=lesson/tab=review|homework|board/studio=1)とlocalStorageから html.mp-boot-lesson / html.mp-boot-teacher / html.mp-boot-self および html.mp-booting を即時付与して、外部スクリプト(data.js等)読込中の背景色を最初から純白(#FFFFFF)に固定し、未初期化の旧マイページ要素（[ユ]アバターロゴ・濃紺太丸枠・ゲスト学習者・歯車・自習タブ・全12ステージロードマップ）が1フレームも表示されないようにすること（低速回線向け安全フェイルセーフタイマー付）。②#sec-progressの初期styleをdisplay:noneに変更すること。③js/lesson_hub.js(+public/)のDOMContentLoaded内setTimeout(..., 60)遅延を撤廃し、mypage.htmlのDOMContentLoaded内でLessonHub.init()→syncMypageUI()を即時同期完了させてから同一タスク内でrevealMypageAfterBoot()によりmp-bootingを解除し、先生ビュー・生徒ビューともに第1可視フレームから100%完成状態の案Aデザインのみを表示すること",
       "automated_check": "verify_all_regressions.py:G197 (Static/Mirror/No-60ms-Delay Audit + PC 1280px & Mobile 390px Real Chrome Pre-Script Mid-Parse & Immediate DOMContentLoaded Zero-FOUC Timeline E2E for Both Teacher and Student Views)"
+    },
+    {
+      "id": "FIX-214",
+      "category": "テキスト一覧(textbooks.html) 宿題ボタン・タグ・バナーのピン絵文字(📌)完全削除 ＆ 英語UI完全対応（Homework / ✓ Assigned）",
+      "requirement": "textbooks.html(+public/textbooks.html)のテキスト一覧において、①先生用宿題割当ボタン(.btn-assign-hw-mini)、宿題中タグ(.lr-tag.hw)、今回の宿題バナー(.chw-badge)すべてからピン絵文字(📌)を完全削除すること。②.btn-assign-hw-mini の日本語ハードコード('📌 宿題'/'✓ 宿題中')を廃止し、英語UI時は 'Homework' / '✓ Assigned'、日本語UI時は '宿題' / '✓ 宿題中' へ言語連動させ、上部バナーの複数未提出件数も英語/日本語で適切に出し分けること（PC1280px・スマホ390pxで横はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G198 (Static/Mirror/Zero-Pin Audit + PC 1280px & Mobile 390px Real Chrome E2E on textbooks.html Verifying Zero 📌 Emoji, EN 'Homework'/'✓ Assigned'/'CURRENT HOMEWORK' Toggle & JA '宿題'/'✓ 宿題中'/'今回の宿題' Switch)"
     }
   ]
 }

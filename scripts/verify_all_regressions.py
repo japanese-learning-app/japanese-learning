@@ -17864,6 +17864,112 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G197: 授業復習・宿題起動時の旧デザイン一瞬表示(FOUC)完全根治（<head>先読みブートガード・最初から純白＆ロゴ/ロードマップ非表示・LessonHub.init()60ms遅延撤廃による即時同期描画）＋先生/生徒×PC1280/スマホ390実ChromeタイムラインE2E OK (FIX-213)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G198] テキスト一覧(textbooks.html) 宿題ピン絵文字(📌)完全削除＆英語対応(Homework/✓ Assigned) (FIX-214)
+    # -----------------------------------------------------------------
+    g198_issues = []
+    _tb198 = read_text('textbooks.html')
+    _ptb198 = read_text('public/textbooks.html')
+    if _tb198 != _ptb198:
+        g198_issues.append("textbooks.html と public/textbooks.html が不一致です")
+    if '📌' in _tb198:
+        g198_issues.append("textbooks.html にピン絵文字(📌)が残存しています")
+    if "'✓ Assigned'" not in _tb198 or "'Homework'" not in _tb198:
+        g198_issues.append("textbooks.html の宿題ボタンに英語表記('Homework'/'✓ Assigned')が欠落しています")
+
+    def _e2e_run_G198():
+        import html as _html198, http.server as _hs198, threading as _th198
+
+        _g198_inj = """<script>
+        window.__g198_err = []; window.addEventListener('error', e => window.__g198_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g198_err };
+            try {
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+              localStorage.setItem('haku_teacher_student_view_mode', 'false');
+              localStorage.setItem('haku_current_student_id', '0023');
+              localStorage.setItem('jp_preview_lang', 'en');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (typeof setLang === 'function') setLang('en');
+              if (typeof openBasicDetail === 'function') openBasicDetail('all');
+              else if (typeof state !== 'undefined' && typeof render === 'function') { state.viewMode = 'detail'; state.cat = 'basic'; state.level = 'all'; render(); }
+              const btnsEn = Array.from(document.querySelectorAll('.btn-assign-hw-mini')).map(b => b.textContent.trim());
+              out.enBtnCount = btnsEn.length;
+              out.enAllHomework = btnsEn.length > 0 && btnsEn.every(t => t === 'Homework' || t === '✓ Assigned');
+              const pinCh = String.fromCodePoint(0x1F4CC);
+              out.enNoPin = !document.body.innerText.includes(pinCh);
+              // Click first Homework button to assign
+              const firstBtn = document.querySelector('.btn-assign-hw-mini');
+              firstBtn?.click();
+              const afterBtnsEn = Array.from(document.querySelectorAll('.btn-assign-hw-mini')).map(b => b.textContent.trim());
+              out.enHasAssigned = afterBtnsEn.includes('✓ Assigned');
+              out.enTagText = (document.querySelector('.lr-tag.hw')?.textContent || '').trim();
+              out.enBannerBadge = (document.querySelector('.chw-badge')?.textContent || '').trim();
+              out.enAfterNoPin = !document.body.innerText.includes(pinCh);
+              // Switch to JA
+              if (typeof setLang === 'function') setLang('ja');
+              const afterBtnsJa = Array.from(document.querySelectorAll('.btn-assign-hw-mini')).map(b => b.textContent.trim());
+              out.jaHasAssigned = afterBtnsJa.includes('✓ 宿題中');
+              out.jaHasUnassigned = afterBtnsJa.includes('宿題');
+              out.jaTagText = (document.querySelector('.lr-tag.hw')?.textContent || '').trim();
+              out.jaBannerBadge = (document.querySelector('.chw-badge')?.textContent || '').trim();
+              out.jaNoPin = !document.body.innerText.includes(pinCh);
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g198_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script></body>"""
+
+        class _G198Handler(_hs198.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/textbooks_g198.html':
+                    data = read_text('textbooks.html').replace('</body>', _g198_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv198 = _hs198.ThreadingHTTPServer(('127.0.0.1', 0), _G198Handler)
+        _port198 = _srv198.server_address[1]
+        _th198.Thread(target=_srv198.serve_forever, daemon=True).start()
+        _hrr198 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws198 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd198:
+                    _r198 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws198}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd198}', _hrr198, '--virtual-time-budget=7000', '--dump-dom',
+                         f'http://127.0.0.1:{_port198}/textbooks_g198.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m198 = re.search(r'<div id="__g198_res__">([\s\S]*?)</div>', _r198.stdout)
+                _res198 = json.loads(_html198.unescape(_m198.group(1))) if _m198 else None
+                if (not _res198 or not _res198.get('ok') or _res198.get('errs')
+                    or not _res198.get('enAllHomework') or not _res198.get('enNoPin')
+                    or not _res198.get('enHasAssigned') or _res198.get('enTagText') != 'Homework'
+                    or _res198.get('enBannerBadge') != 'CURRENT HOMEWORK' or not _res198.get('enAfterNoPin')
+                    or not _res198.get('jaHasAssigned') or not _res198.get('jaHasUnassigned')
+                    or _res198.get('jaTagText') != '今回の宿題' or _res198.get('jaBannerBadge') != '今回の宿題'
+                    or not _res198.get('jaNoPin') or _res198.get('overflow', 99) > 2):
+                    g198_issues.append(f"実Chrome E2E textbooks 宿題ピン削除＆英語化(G198 {_ws198}): {_res198}")
+        finally:
+            _srv198.shutdown()
+
+    _register_g_e2e(
+        'G198', tags=('textbooks',), hints=(),
+        issues=g198_issues, run_fn=_e2e_run_G198,
+        only_if_static_ok=True,
+        fail_fn=lambda g198_issues=g198_issues: fail("G198: テキスト一覧(textbooks.html) 宿題ピン絵文字(📌)削除＆英語対応(Homework/✓ Assigned)＋実Chrome E2E (FIX-214)", "; ".join(g198_issues[:5])),
+        ok_fn=lambda: ok("G198: テキスト一覧(textbooks.html) 宿題ボタン・タグ・バナーのピン絵文字(📌)完全削除＆英語対応(Homework/✓ Assigned/CURRENT HOMEWORK)＋日本語切替連動＋PC1280/スマホ390実Chrome E2E OK (FIX-214)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

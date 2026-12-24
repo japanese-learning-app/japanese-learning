@@ -4448,13 +4448,15 @@ function renderCurrentHomeworkBanner() {
     return;
   }
   const jumpUrl = hw.lessonUrl || 'mypage.html?tab=homework';
-  const extraCnt = summary.pendingList.length > 1 ? `（ほか未提出 ${summary.pendingList.length - 1}件）` : '';
   const isJa = state.lang === 'ja';
+  const extraCnt = summary.pendingList.length > 1
+    ? (isJa ? `（ほか未提出 ${summary.pendingList.length - 1}件）` : `(+${summary.pendingList.length - 1} more pending)`)
+    : '';
   el.style.display = 'flex';
   el.innerHTML = `
     <div class="chw-left">
       <div class="chw-badge-row">
-        <span class="chw-badge">📌 ${isJa ? '今回の宿題' : 'CURRENT HOMEWORK'}</span>
+        <span class="chw-badge">${isJa ? '今回の宿題' : 'CURRENT HOMEWORK'}</span>
         ${extraCnt ? `<span class="chw-count">${escChw(extraCnt)}</span>` : ''}
       </div>
       <div class="chw-title">${escChw(hw.title)}</div>
@@ -4649,12 +4651,12 @@ function buildBasicStageCardsHtml(filterLevel, q, u, isJa, nextLessonId, opts) {
               <span class="lr-title">${escChw(tObj(l.title, state.lang))}</span>
               ${isNext ? `<span class="lr-next-pill">NEXT</span>` : ''}
               ${isMovedHospital ? `<span class="lr-tag moved">${isJa ? '旅行と日本生活連動' : 'Travel & Japan Life'}</span>` : ''}
-              ${isThisHw ? `<span class="lr-tag hw">📌 ${isJa ? '今回の宿題' : 'Homework'}</span>` : ''}
+              ${isThisHw ? `<span class="lr-tag hw">${isJa ? '今回の宿題' : 'Homework'}</span>` : ''}
             </div>
             <div class="lr-sub">${escChw(tObj(l.japan, state.lang))}</div>
           </div>
           <div class="lr-right">
-            ${(_tbIsTeacher && _tbSid && l.file) ? `<button type="button" class="btn-assign-hw-mini" onclick="event.stopPropagation(); assignLessonFromIndex('${escChw(l.id)}')">${isThisHw ? '✓ 宿題中' : '📌 宿題'}</button>` : ''}
+            ${(_tbIsTeacher && _tbSid && l.file) ? `<button type="button" class="btn-assign-hw-mini" onclick="event.stopPropagation(); assignLessonFromIndex('${escChw(l.id)}')">${isThisHw ? (isJa ? '✓ 宿題中' : '✓ Assigned') : (isJa ? '宿題' : 'Homework')}</button>` : ''}
             <span class="lr-arrow">${rowChevronSvg}</span>
           </div>
         </div>
