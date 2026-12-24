@@ -9810,8 +9810,12 @@
   // Push student's mylist, folders, and mapping to Cloud Firestore with explicit auth
   async function syncStudentToCloudDirect(studentId, dataToSync) {
     if (!studentId || studentId === 'guest') return false;
-    const targetStudent = students.find(s => s.id === studentId) || (currentStudent && currentStudent.id === studentId ? currentStudent : null);
-    const effectivePasscode = (targetStudent && targetStudent.passcode) || (typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '';
+    const targetStudent = students.find(s => s.id === studentId)
+      || (currentStudent && currentStudent.id === studentId ? currentStudent : null)
+      || (window.AppAuth && typeof window.AppAuth.getStudents === 'function' ? window.AppAuth.getStudents().find(s => s && s.id === studentId) : null);
+    const effectivePasscode = (targetStudent && targetStudent.passcode)
+      || (window.AppAuth && typeof window.AppAuth.getPasscodeForStudent === 'function' ? window.AppAuth.getPasscodeForStudent(studentId) : '')
+      || (typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '';
     const originalStudent = currentStudent;
     const forceDeltaIds = Array.isArray(dataToSync && dataToSync._forceDeltaCardIds) ? dataToSync._forceDeltaCardIds.slice() : null;
 
@@ -10191,8 +10195,12 @@
     if (!studentId || studentId === 'guest') return false;
     return runWithCloudSyncLock(async () => {
       try {
-        const targetStudent = students.find(s => s.id === studentId) || (currentStudent && currentStudent.id === studentId ? currentStudent : null);
-        const passcode = targetStudent ? targetStudent.passcode : ((typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '0000');
+        const targetStudent = students.find(s => s.id === studentId)
+          || (currentStudent && currentStudent.id === studentId ? currentStudent : null)
+          || (window.AppAuth && typeof window.AppAuth.getStudents === 'function' ? window.AppAuth.getStudents().find(s => s && s.id === studentId) : null);
+        const passcode = (targetStudent && targetStudent.passcode)
+          || (window.AppAuth && typeof window.AppAuth.getPasscodeForStudent === 'function' ? window.AppAuth.getPasscodeForStudent(studentId) : '')
+          || ((typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '0000');
 
         let data = null;
         let docExists = false;
@@ -10921,11 +10929,15 @@
   } catch (e) {}
   function syncFlashcardSessionFromAppAuth() {
     if (!_isFlashcardBootComplete || _isSettingStudentInternal) return;
+    if (window.AppAuth && typeof window.AppAuth.getStudents === 'function') {
+      const latestList = window.AppAuth.getStudents();
+      if (Array.isArray(latestList) && latestList.length) {
+        students = latestList.map(s => ({ ...s }));
+      }
+    }
     const storedSid = localStorage.getItem('haku_current_student_id') || '';
     const effectiveTeacher = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
     const curSid = currentStudent ? currentStudent.id : '';
-
-    if (storedSid === curSid && effectiveTeacher === _lastEffectiveTeacherFlag) return;
 
     if (!storedSid || storedSid === 'guest') {
       if (currentStudent !== null || _lastEffectiveTeacherFlag !== false) {
@@ -10944,6 +10956,14 @@
     if (!found) {
       found = { id: storedSid, name: `生徒 ${storedSid}`, lang: 'en', passcode: '' };
     }
+
+    const profileChanged = !!(currentStudent && found && (
+      currentStudent.name !== found.name ||
+      currentStudent.lang !== found.lang ||
+      currentStudent.passcode !== found.passcode
+    ));
+    if (storedSid === curSid && effectiveTeacher === _lastEffectiveTeacherFlag && !profileChanged) return;
+
     setStudent(found, { fromExternalSync: true });
   }
 
@@ -10954,6 +10974,10 @@
       syncFlashcardSessionFromAppAuth();
     });
   }
+  window.addEventListener('haku-roster-synced', () => {
+    syncFlashcardSessionFromAppAuth();
+    if (typeof renderAdminStudentList === 'function') renderAdminStudentList();
+  });
   window.addEventListener('pageshow', () => syncFlashcardSessionFromAppAuth());
   window.addEventListener('focus', () => syncFlashcardSessionFromAppAuth());
   document.addEventListener('visibilitychange', () => {
@@ -17205,43 +17229,36 @@
           passcode: pinVal
         };
 
-        students.push(newStudent);
-        safeLocalStorageSet('haku_students', JSON.stringify(students));
-        if (typeof MASTER_STUDENT_PASSCODES !== 'undefined') {
-          MASTER_STUDENT_PASSCODES[idVal] = pinVal;
-        }
-
         // Initialize empty "授業で習った言葉" folder for this new student
         const CLASS_FOLDER_ID = 'folder_class_words';
         const CLASS_FOLDER_NAME = '授業で習った言葉';
         const foldersKey = `haku_mylist_folders_${idVal}`;
         safeLocalStorageSet(foldersKey, JSON.stringify([{ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME }]));
 
-        // ☁️ Automatically provision Firebase Cloud Auth account behind the scenes (never disturbs teacher session)
+        if (typeof MASTER_STUDENT_PASSCODES !== 'undefined') {
+          MASTER_STUDENT_PASSCODES[idVal] = pinVal;
+        }
+
+        // ☁️ AppAuth.addStudent に一本化（Firebase Auth作成 + 本人トークンでFirestore名前/言語保存 + 先生名簿クラウド同期）
         let cloudSyncOk = true;
         let cloudSyncReason = '';
         try {
-          if (window.AppAuth && typeof window.AppAuth.provisionStudentCloudAuth === 'function') {
-            const prov = await window.AppAuth.provisionStudentCloudAuth(idVal, pinVal);
-            cloudSyncOk = !!(prov && prov.ok);
-            cloudSyncReason = (prov && prov.reason) || '';
+          if (window.AppAuth && typeof window.AppAuth.addStudent === 'function') {
+            const added = window.AppAuth.addStudent(newStudent);
+            students = window.AppAuth.getStudents().map(s => ({ ...s }));
+            const res = (added && added._cloudSyncPromise) ? await added._cloudSyncPromise : { ok: true };
+            cloudSyncOk = !!(res && res.ok);
+            cloudSyncReason = (res && res.reason) || '';
           } else {
-            const API_KEY = "AIzaSyBNsrBL1xRErsuOHgvI7xNs15cai-auoSE";
-            const virtualEmail = `${idVal.toLowerCase()}@haku.local`;
-            const passwordStr = `haku_${pinVal}_sec`;
-            const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${API_KEY}`;
-            const resp = await fetch(signUpUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                email: virtualEmail,
-                password: passwordStr,
-                returnSecureToken: true
-              })
-            });
-            cloudSyncOk = resp.ok;
+            students.push(newStudent);
+            safeLocalStorageSet('haku_students', JSON.stringify(students));
+            if (window.AppAuth && typeof window.AppAuth.provisionStudentCloudAuth === 'function') {
+              const prov = await window.AppAuth.provisionStudentCloudAuth(idVal, pinVal);
+              cloudSyncOk = !!(prov && prov.ok);
+              cloudSyncReason = (prov && prov.reason) || '';
+            }
           }
-          if (cloudSyncOk) console.log(`Cloud auth account auto-created for student ${idVal} ☁️✨`);
+          if (cloudSyncOk) console.log(`Cloud auth + profile + roster synced for student ${idVal} ☁️✨`);
         } catch (cloudErr) {
           cloudSyncOk = false;
           cloudSyncReason = (cloudErr && cloudErr.message) || '';
@@ -17309,17 +17326,46 @@
         const oldPin = studentBeingEdited.passcode;
         const studentId = studentBeingEdited.id;
 
-        // 1. Update in-memory and local storage
-        studentBeingEdited.name = newName;
-        studentBeingEdited.passcode = newPin;
-        studentBeingEdited.lang = newLang;
-
-        // Update in students array
-        const idx = students.findIndex(s => s.id === studentId);
-        if (idx !== -1) {
-          students[idx] = { ...studentBeingEdited };
+        // 1 & 2. AppAuth.updateStudentProfile に一本化（Firebaseパスワード更新 + 本人トークンでFirestore名前/言語保存 + 先生名簿クラウド同期）
+        let cloudPwdOk = true;
+        let cloudPwdReason = '';
+        if (window.AppAuth && typeof window.AppAuth.updateStudentProfile === 'function' && studentId !== 'haku' && studentId !== 'admin') {
+          try {
+            const updated = window.AppAuth.updateStudentProfile(studentId, {
+              name: newName,
+              lang: newLang,
+              passcode: newPin
+            });
+            students = window.AppAuth.getStudents().map(s => ({ ...s }));
+            const syncRes = (updated && updated._cloudSyncPromise) ? await updated._cloudSyncPromise : { ok: true };
+            cloudPwdOk = !!(syncRes && syncRes.ok);
+            cloudPwdReason = (syncRes && syncRes.reason) || '';
+            if (cloudPwdOk) console.log(`Cloud profile + password + roster updated for student ${studentId} ☁️🔑`);
+          } catch (cloudErr) {
+            cloudPwdOk = false;
+            cloudPwdReason = (cloudErr && cloudErr.message) || '';
+            console.warn('Cloud profile/password sync notice:', cloudErr);
+          }
+        } else {
+          studentBeingEdited.name = newName;
+          studentBeingEdited.passcode = newPin;
+          studentBeingEdited.lang = newLang;
+          const idx = students.findIndex(s => s.id === studentId);
+          if (idx !== -1) students[idx] = { ...studentBeingEdited };
+          safeLocalStorageSet('haku_students', JSON.stringify(students));
+          if (studentId !== 'haku' && studentId !== 'admin' && newPin !== oldPin) {
+            try {
+              if (window.AppAuth && typeof window.AppAuth.syncStudentCloudPassword === 'function') {
+                const syncRes = await window.AppAuth.syncStudentCloudPassword(studentId, oldPin, newPin);
+                cloudPwdOk = !!(syncRes && syncRes.ok);
+                cloudPwdReason = (syncRes && syncRes.reason) || '';
+              }
+            } catch (cloudErr) {
+              cloudPwdOk = false;
+              cloudPwdReason = (cloudErr && cloudErr.message) || '';
+            }
+          }
         }
-        safeLocalStorageSet('haku_students', JSON.stringify(students));
 
         // If currently logged-in student is this student, update session info
         if (currentStudent && currentStudent.id === studentId) {
@@ -17329,24 +17375,6 @@
           document.getElementById('headerStudentBadge').textContent = `Student: ${newName}`;
           const drawerName = document.getElementById('drawerStudentName');
           if (drawerName) drawerName.textContent = newName;
-        }
-
-        // 2. Synchronize new password to Firebase Cloud Auth behind the scenes via REST API (never overwrites teacher session!)
-        let cloudPwdOk = true;
-        let cloudPwdReason = '';
-        if (studentId !== 'haku' && studentId !== 'admin' && newPin !== oldPin) {
-          try {
-            if (window.AppAuth && typeof window.AppAuth.syncStudentCloudPassword === 'function') {
-              const syncRes = await window.AppAuth.syncStudentCloudPassword(studentId, oldPin, newPin);
-              cloudPwdOk = !!(syncRes && syncRes.ok);
-              cloudPwdReason = (syncRes && syncRes.reason) || '';
-              if (cloudPwdOk) console.log(`Cloud password updated for student ${studentId} ☁️🔑`);
-            }
-          } catch (cloudErr) {
-            cloudPwdOk = false;
-            cloudPwdReason = (cloudErr && cloudErr.message) || '';
-            console.warn('Cloud password sync notice:', cloudErr);
-          }
         }
 
         renderAdminStudentList();

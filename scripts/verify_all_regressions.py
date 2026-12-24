@@ -15382,6 +15382,314 @@ window.addEventListener('load', async () => {
         ok("G189: 先生ログインバー(#dp-students-login-bar)の言語バッジ完全撤去＆「宿題提出 N件」バッジを「授業復習・宿題を開く →」の直左へ移動・高さ揃え＋0件時非表示＆実Chrome E2E(PC1280/スマホ390) OK (FIX-205)")
 
     # -----------------------------------------------------------------
+    # [G190] 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィール保存・先生名簿teacherRoster自動同期/復元・生徒端末プロフィール反映・js/app.js一本化）＋実Chrome E2E (FIX-206)
+    # -----------------------------------------------------------------
+    g190_issues = []
+    _g190_auth = read_text('auth.js')
+    _g190_pub_auth = read_text('public/auth.js')
+    _g190_app = read_text('app.html')
+    _g190_pub_app = read_text('public/app.html')
+    _g190_mob_app = read_text('📱_日本語学習アプリ.html')
+    _g190_fc = read_text('js/app.js')
+    _g190_pub_fc = read_text('public/js/app.js')
+    _g190_td = read_text('teacher_dashboard.html')
+    _g190_pub_td = read_text('public/teacher_dashboard.html')
+
+    if _g190_auth != _g190_pub_auth:
+        g190_issues.append("auth.js と public/auth.js が不一致")
+    if _g190_app != _g190_pub_app or _g190_app != _g190_mob_app:
+        g190_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _g190_fc != _g190_pub_fc:
+        g190_issues.append("js/app.js と public/js/app.js が不一致")
+    if _g190_td != _g190_pub_td:
+        g190_issues.append("teacher_dashboard.html と public/teacher_dashboard.html が不一致")
+
+    for _tok190, _lbl190 in [
+        ('writeStudentProfileToFirestoreRest', 'auth.js 本人RESTトークンによるFirestoreプロフィールPATCH'),
+        ('getStudentRestIdToken', 'auth.js 生徒本人RESTトークン取得'),
+        ('getTeacherRestIdToken', 'auth.js 先生専用RESTトークン取得'),
+        ('syncTeacherRosterToCloud', 'auth.js 先生名簿クラウド送信'),
+        ('syncTeacherRosterFromCloud', 'auth.js 先生名簿クラウド復元'),
+        ('mergeTeacherRosterMaps', 'auth.js 先生名簿LWWマージ'),
+        ('syncOwnProfileFromCloud', 'auth.js 生徒端末プロフィール自動反映'),
+        ('haku_deleted_students', 'auth.js 削除トゥームストーン永続化'),
+        ('updateMask.fieldPaths=teacherRoster', 'auth.js teacherRoster単一フィールドPATCH'),
+        ('haku-roster-synced', 'auth.js 名簿同期イベント発火'),
+    ]:
+        if _tok190 not in _g190_auth:
+            g190_issues.append(f"auth.js に {_lbl190} ({_tok190}) が見つかりません")
+
+    if "this.fbDb.collection('students').doc(" in _g190_auth:
+        g190_issues.append("auth.js に権限エラー原因の共有fbDb直接書込(this.fbDb.collection('students').doc(...))が残存しています")
+
+    for _tok190_app in ('dp-add-student-id-input', 'haku-roster-synced', 'profileOk === false', 'rosterOk === false'):
+        if _tok190_app not in _g190_app:
+            g190_issues.append(f"app.html に {_tok190_app} が見つかりません")
+    for _tok190_fc in ('window.AppAuth.addStudent', 'window.AppAuth.updateStudentProfile', 'haku-roster-synced'):
+        if _tok190_fc not in _g190_fc:
+            g190_issues.append(f"js/app.js に {_tok190_fc} が見つかりません")
+    if 'haku-roster-synced' not in _g190_td:
+        g190_issues.append("teacher_dashboard.html に haku-roster-synced リスナーが見つかりません")
+
+    if CHROME_BIN and not g190_issues:
+        import http.server as _hs190, threading as _th190, html as _html190
+        _g190_inj = r'''<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+(function() {
+  const mockAuthUsers = {
+    'haku@haku.local': 'haku_ppooiillkk_sec'
+  };
+  const mockDocs = {
+    haku: { mylist: { arrayValue: { values: [{ stringValue: 'card_0001' }] } } }
+  };
+  let permissionErrors = 0;
+  let profilePatchCount = 0;
+  let rosterPatchCount = 0;
+
+  function makeResp(status, bodyObj) {
+    return {
+      ok: status >= 200 && status < 300,
+      status: status,
+      json: async () => JSON.parse(JSON.stringify(bodyObj || {}))
+    };
+  }
+
+  window.__HAKU_AUTH_TEST_FETCH__ = async function(url, opts) {
+    const method = ((opts && opts.method) || 'GET').toUpperCase();
+    const headers = (opts && opts.headers) || {};
+    const body = (opts && opts.body) ? JSON.parse(opts.body) : {};
+
+    if (url.includes('accounts:signUp')) {
+      const em = String(body.email || '').toLowerCase();
+      if (mockAuthUsers[em]) {
+        return makeResp(400, { error: { message: 'EMAIL_EXISTS' } });
+      }
+      mockAuthUsers[em] = body.password;
+      const sid = em.split('@')[0];
+      return makeResp(200, { idToken: `tok_${sid}_${body.password}` });
+    }
+    if (url.includes('accounts:signInWithPassword')) {
+      const em = String(body.email || '').toLowerCase();
+      if (!mockAuthUsers[em] || mockAuthUsers[em] !== body.password) {
+        return makeResp(400, { error: { message: 'INVALID_LOGIN_CREDENTIALS' } });
+      }
+      const sid = em.split('@')[0];
+      return makeResp(200, { idToken: `tok_${sid}_${body.password}` });
+    }
+    if (url.includes('accounts:update')) {
+      const tok = String(body.idToken || '');
+      const m = tok.match(/^tok_([^_]+)_/);
+      if (!m) return makeResp(401, { error: { message: 'INVALID_ID_TOKEN' } });
+      const sid = m[1];
+      const em = `${sid}@haku.local`;
+      mockAuthUsers[em] = body.password;
+      return makeResp(200, { idToken: `tok_${sid}_${body.password}` });
+    }
+    if (url.includes('/documents/students/')) {
+      const u = new URL(url);
+      const segs = u.pathname.split('/documents/students/');
+      const docId = decodeURIComponent(segs[1] || '').toLowerCase();
+      const authHdr = String(headers.Authorization || headers.authorization || '');
+      const tok = authHdr.replace(/^Bearer\s+/i, '');
+      const m = tok.match(/^tok_([^_]+)_/);
+      const callerSid = m ? m[1].toLowerCase() : '';
+      // 本番Firestoreセキュリティルール厳密再現: 本人メールアドレス一致のみ許可
+      if (!callerSid || callerSid !== docId) {
+        permissionErrors++;
+        return makeResp(403, { error: { message: 'PERMISSION_DENIED' } });
+      }
+      if (method === 'GET') {
+        if (!mockDocs[docId]) return makeResp(404, { error: { message: 'NOT_FOUND' } });
+        return makeResp(200, { fields: mockDocs[docId] });
+      }
+      if (method === 'PATCH') {
+        const masks = u.searchParams.getAll('updateMask.fieldPaths');
+        if (!mockDocs[docId]) mockDocs[docId] = {};
+        const incoming = (body && body.fields) || {};
+        masks.forEach(k => {
+          if (k in incoming) mockDocs[docId][k] = incoming[k];
+        });
+        if (docId === 'haku' && masks.includes('teacherRoster')) rosterPatchCount++;
+        if (docId !== 'haku' && (masks.includes('name') || masks.includes('lang'))) profilePatchCount++;
+        return makeResp(200, { fields: mockDocs[docId] });
+      }
+    }
+    return makeResp(404, { error: { message: 'UNHANDLED_MOCK_URL' } });
+  };
+
+  window.__G190_MOCK_STATE__ = () => ({
+    mockAuthUsers,
+    mockDocs,
+    permissionErrors,
+    profilePatchCount,
+    rosterPatchCount
+  });
+})();
+
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    const auth = window.AppAuth;
+    if (!auth) throw new Error('AppAuth missing');
+
+    // 1) 先生ログインして生徒管理タブで「+ 新規生徒を追加」モーダルから 0031 Tsai (TW / 9988) を登録
+    localStorage.clear();
+    await auth.login('haku', 'ppooiillkk');
+    if (typeof window.dpSwitchHub === 'function') window.dpSwitchHub('teacher_students');
+    await new Promise(r => setTimeout(r, 80));
+
+    window.dpOpenAddStudentModal();
+    await new Promise(r => setTimeout(r, 60));
+    const addForm = document.getElementById('dp-add-student-form');
+    if (!addForm) throw new Error('dp-add-student-form missing');
+    addForm.querySelector('input[name="name"]').value = 'Tsai';
+    addForm.querySelector('select[name="lang"]').value = 'zh_TW';
+    addForm.querySelector('input[name="passcode"]').value = '9988';
+    addForm.querySelector('textarea[name="profileNote"]').value = 'N4目標';
+    await window.dpSubmitAddStudent({ preventDefault() {}, target: addForm });
+    await new Promise(r => setTimeout(r, 80));
+
+    const st1 = window.__G190_MOCK_STATE__();
+    out.afterAddTeacherSession = auth.hasTeacherSession();
+    out.afterAddDocName = st1.mockDocs['0031'] && st1.mockDocs['0031'].name && st1.mockDocs['0031'].name.stringValue;
+    out.afterAddDocLang = st1.mockDocs['0031'] && st1.mockDocs['0031'].lang && st1.mockDocs['0031'].lang.stringValue;
+    out.afterAddHakuMylistPreserved = !!(st1.mockDocs.haku && st1.mockDocs.haku.mylist);
+    out.afterAddRosterHas0031 = !!(st1.mockDocs.haku && st1.mockDocs.haku.teacherRoster && st1.mockDocs.haku.teacherRoster.mapValue && st1.mockDocs.haku.teacherRoster.mapValue.fields && st1.mockDocs.haku.teacherRoster.mapValue.fields['0031']);
+
+    // 2) まっさらな生徒スマホ(localStorage全消去)で 0031 / 9988 ログイン → 「生徒0031 / en」にならず「Tsai / zh_TW」になること
+    auth.logout();
+    localStorage.clear();
+    const stuLogged1 = await auth.login('0031', '9988');
+    out.studentFirstLogin = stuLogged1 && { id: stuLogged1.id, name: stuLogged1.name, lang: stuLogged1.lang };
+
+    // 3) 先生の別端末・キャッシュ削除(localStorage全消去)で先生ログイン → クラウドから 0031 Tsai が自動復元され nextId が 0032 になること
+    auth.logout();
+    localStorage.clear();
+    await auth.login('haku', 'ppooiillkk');
+    await auth.syncTeacherRosterFromCloud({ force: true });
+    const restoredList = auth.getStudents();
+    const restored0031 = restoredList.find(s => s && s.id === '0031');
+    out.restored0031 = restored0031 && { id: restored0031.id, name: restored0031.name, lang: restored0031.lang, passcode: restored0031.passcode, profileNote: restored0031.profileNote };
+    out.nextIdAfterRestore = auth.getNextStudentId();
+    out.existing0029Intact = restoredList.some(s => s && s.id === '0029' && s.name === 'Chia shin');
+    out.existing0030Intact = restoredList.some(s => s && s.id === '0030' && s.name === 'Kyle');
+
+    // 4) 先生が編集モーダルで 0031 を「Tsai Mei / zh_HK / 7766 / N3目標」へ更新
+    window.dpOpenEditStudentModal('0031');
+    await new Promise(r => setTimeout(r, 60));
+    const editForm = document.querySelector('#tm-modal-overlay form');
+    if (!editForm) throw new Error('edit form missing');
+    editForm.querySelector('input[name="name"]').value = 'Tsai Mei';
+    editForm.querySelector('select[name="lang"]').value = 'zh_HK';
+    editForm.querySelector('input[name="passcode"]').value = '7766';
+    editForm.querySelector('textarea[name="profileNote"]').value = 'N3目標';
+    await window.dpSubmitEditStudent({ preventDefault() {}, target: editForm }, '0031');
+    await new Promise(r => setTimeout(r, 80));
+
+    // 旧パスワード拒否 & 新パスワードで「Tsai Mei / zh_HK」ログイン成功
+    auth.logout();
+    localStorage.clear();
+    let oldPassBlocked = false;
+    try { await auth.login('0031', '9988'); } catch (e) { oldPassBlocked = true; }
+    out.oldPassBlocked = oldPassBlocked;
+    const stuLogged2 = await auth.login('0031', '7766');
+    out.studentAfterEditLogin = stuLogged2 && { id: stuLogged2.id, name: stuLogged2.name, lang: stuLogged2.lang };
+
+    // 既にログイン済みの生徒端末が古い名前(Tsai/zh_TW)のままだった場合も syncOwnProfileFromCloud() で自動最新化
+    localStorage.setItem('haku_students', JSON.stringify([{ id: '0031', name: 'Tsai', lang: 'zh_TW', passcode: '7766', profileUpdatedAt: 1 }]));
+    auth.refreshCurrentStudent();
+    await auth.syncOwnProfileFromCloud({ force: true });
+    const afterOwnSync = auth.getCurrentStudent();
+    out.afterOwnSync = afterOwnSync && { name: afterOwnSync.name, lang: afterOwnSync.lang };
+
+    // 5) 先生が 0031 を削除 → 別端末(localStorage全消去)復元でもゾンビ復活しない & nextId は 0032 のまま衝突ゼロ
+    auth.logout();
+    localStorage.clear();
+    await auth.login('haku', 'ppooiillkk');
+    await auth.syncTeacherRosterFromCloud({ force: true });
+    auth.deleteStudent('0031');
+    await auth.syncTeacherRosterToCloud();
+    auth.logout();
+    localStorage.clear();
+    await auth.login('haku', 'ppooiillkk');
+    await auth.syncTeacherRosterFromCloud({ force: true });
+    out.deletedNotResurrected = !auth.getStudents().some(s => s && s.id === '0031');
+    out.nextIdAfterDelete = auth.getNextStudentId();
+
+    const stFinal = window.__G190_MOCK_STATE__();
+    out.permissionErrors = stFinal.permissionErrors;
+    out.profilePatchCount = stFinal.profilePatchCount;
+    out.rosterPatchCount = stFinal.rosterPatchCount;
+    out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    out.ok = true;
+  } catch (e) {
+    out.errs.push(String((e && e.message) || e));
+  }
+  const d = document.createElement('div');
+  d.id = '__g190_res__';
+  d.textContent = JSON.stringify(out);
+  document.body.appendChild(d);
+});
+</script>'''
+        class _G190Handler(_hs190.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/app.html':
+                    data = read_text('app.html').replace('</body>', _g190_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv190 = _hs190.ThreadingHTTPServer(('127.0.0.1', 0), _G190Handler)
+        _port190 = _srv190.server_address[1]
+        _th190.Thread(target=_srv190.serve_forever, daemon=True).start()
+        try:
+            for _ws190 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd190:
+                    _r190 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws190}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd190}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=8000', '--dump-dom', f'http://127.0.0.1:{_port190}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m190 = re.search(r'<div id="__g190_res__">([\s\S]*?)</div>', _r190.stdout)
+                _res190 = json.loads(_html190.unescape(_m190.group(1))) if _m190 else None
+                if (not _res190 or not _res190.get('ok') or _res190.get('errs')
+                    or not _res190.get('afterAddTeacherSession')
+                    or _res190.get('afterAddDocName') != 'Tsai'
+                    or _res190.get('afterAddDocLang') != 'zh_TW'
+                    or not _res190.get('afterAddHakuMylistPreserved')
+                    or not _res190.get('afterAddRosterHas0031')
+                    or (_res190.get('studentFirstLogin') or {}).get('name') != 'Tsai'
+                    or (_res190.get('studentFirstLogin') or {}).get('lang') != 'zh_TW'
+                    or (_res190.get('restored0031') or {}).get('name') != 'Tsai'
+                    or (_res190.get('restored0031') or {}).get('lang') != 'zh_TW'
+                    or (_res190.get('restored0031') or {}).get('passcode') != '9988'
+                    or _res190.get('nextIdAfterRestore') != '0032'
+                    or not _res190.get('existing0029Intact')
+                    or not _res190.get('existing0030Intact')
+                    or not _res190.get('oldPassBlocked')
+                    or (_res190.get('studentAfterEditLogin') or {}).get('name') != 'Tsai Mei'
+                    or (_res190.get('studentAfterEditLogin') or {}).get('lang') != 'zh_HK'
+                    or (_res190.get('afterOwnSync') or {}).get('name') != 'Tsai Mei'
+                    or (_res190.get('afterOwnSync') or {}).get('lang') != 'zh_HK'
+                    or not _res190.get('deletedNotResurrected')
+                    or _res190.get('nextIdAfterDelete') != '0032'
+                    or _res190.get('permissionErrors', 99) != 0
+                    or _res190.get('profilePatchCount', 0) < 2
+                    or _res190.get('rosterPatchCount', 0) < 3
+                    or _res190.get('overflow', 99) > 2):
+                    g190_issues.append(f"実Chrome E2E(G190 {_ws190}): {_res190}")
+        finally:
+            _srv190.shutdown()
+
+    if g190_issues:
+        fail("G190: 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィール保存・先生名簿teacherRoster自動同期/復元・生徒端末自動反映）＋実Chrome E2E (FIX-206)", "; ".join(g190_issues[:5]))
+    else:
+        ok("G190: 新規生徒の追加・編集バグ根本修正（本人RESTトークンFirestoreプロフィールPATCH権限エラー0件・生徒スマホ正確な名前/言語反映・先生名簿teacherRoster別端末/キャッシュ消去復元＆ID衝突ゼロ・編集後生徒端末自動更新・削除伝播）＋PC1280/スマホ390実Chrome E2E OK (FIX-206)")
+
+    # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの単調増加ラチェット検証 (FIX-016)
     #  ※ このチェック自体は必ず全チェックの【最後】（Summaryの直前）に置くこと
     # -----------------------------------------------------------------

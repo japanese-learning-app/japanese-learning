@@ -104,12 +104,113 @@
 
   const STORAGE_KEY_STUDENT_ID = 'haku_current_student_id';
   const STORAGE_KEY_STUDENTS_LIST = 'haku_students';
+  const STORAGE_KEY_DELETED_STUDENTS = 'haku_deleted_students';
   const STORAGE_KEY_TEACHER_SESSION = 'haku_teacher_session';
   const STORAGE_KEY_TEACHER_STUDENT_VIEW = 'haku_teacher_student_view_mode';
   const STORAGE_KEY_TEACHER_PREVIEW_MODE = 'haku_teacher_preview_mode';
   const STORAGE_KEY_AUTH_SYNC_TS = 'haku_auth_sync_ts';
   const STORAGE_KEY_UI_LANG = 'haku_ui_lang';
   const STORAGE_KEY_TEACHER_UI_LANG = 'haku_teacher_ui_lang';
+
+  const REST_TOKEN_CACHE = {}; // sid.toLowerCase() -> { token, passcode, expiresAt }
+  const TEACHER_PASS_CANDIDATES = ['ppooiillkk', 'ppooii0099'];
+
+  function authFetch(url, opts) {
+    if (typeof window !== 'undefined' && typeof window.__HAKU_AUTH_TEST_FETCH__ === 'function') {
+      return window.__HAKU_AUTH_TEST_FETCH__(url, opts);
+    }
+    return fetch(url, opts);
+  }
+
+  function isCloudSyncBlocked() {
+    if (typeof window !== 'undefined' && typeof window.__HAKU_AUTH_TEST_FETCH__ === 'function') {
+      return false;
+    }
+    if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
+      return true;
+    }
+    if (typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__) {
+      return true;
+    }
+    return false;
+  }
+
+  function toFsValue(val) {
+    if (val === null || val === undefined) return { nullValue: null };
+    if (typeof val === 'string') return { stringValue: val };
+    if (typeof val === 'boolean') return { booleanValue: val };
+    if (typeof val === 'number') {
+      return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+    }
+    if (Array.isArray(val)) {
+      if (val.length === 0) return { arrayValue: {} };
+      return { arrayValue: { values: val.map(toFsValue) } };
+    }
+    if (typeof val === 'object') {
+      const fields = {};
+      Object.keys(val).forEach(k => {
+        if (val[k] !== undefined) fields[k] = toFsValue(val[k]);
+      });
+      return { mapValue: { fields } };
+    }
+    return { stringValue: String(val) };
+  }
+
+  function fromFsValue(v) {
+    if (!v || typeof v !== 'object') return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('booleanValue' in v) return Boolean(v.booleanValue);
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('timestampValue' in v) return v.timestampValue;
+    if ('nullValue' in v) return null;
+    if ('arrayValue' in v) {
+      const vals = (v.arrayValue && Array.isArray(v.arrayValue.values)) ? v.arrayValue.values : [];
+      return vals.map(fromFsValue);
+    }
+    if ('mapValue' in v) {
+      const f = (v.mapValue && v.mapValue.fields) ? v.mapValue.fields : {};
+      const obj = {};
+      Object.keys(f).forEach(k => { obj[k] = fromFsValue(f[k]); });
+      return obj;
+    }
+    return null;
+  }
+
+  function fromFsDoc(doc) {
+    if (!doc || !doc.fields) return null;
+    const obj = {};
+    Object.keys(doc.fields).forEach(k => { obj[k] = fromFsValue(doc.fields[k]); });
+    return obj;
+  }
+
+  function getDeletedStudentsMap() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_DELETED_STUDENTS);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveDeletedStudentsMap(map) {
+    try {
+      localStorage.setItem(STORAGE_KEY_DELETED_STUDENTS, JSON.stringify(map && typeof map === 'object' ? map : {}));
+    } catch (e) {}
+  }
+
+  function isMasterStudentUnchanged(stu) {
+    if (!stu || !stu.id) return false;
+    const def = DEFAULT_STUDENTS.find(d => String(d.id).toLowerCase() === String(stu.id).toLowerCase());
+    if (!def) return false;
+    return String(stu.name || '') === String(def.name || '')
+      && String(stu.lang || 'en') === String(def.lang || 'en')
+      && normalizePasscodeInput(stu.passcode || '') === normalizePasscodeInput(def.passcode || '')
+      && String(stu.profileNote || '').trim() === ''
+      && !stu.hidden;
+  }
 
   // Firebase Config (Flashcardと同一)
   const firebaseConfig = {
@@ -126,6 +227,9 @@
       this.listeners = [];
       this._authChannel = null;
       this._lastSnapshotKey = '';
+      this._rosterSyncInFlight = null;
+      this._lastRosterSyncTs = 0;
+      this._lastOwnProfileSyncTs = 0;
       this.initFirebase();
       this.refreshCurrentStudent();
       this._lastSnapshotKey = this.computeSessionSnapshotKey();
@@ -142,28 +246,56 @@
       // 他タブ・戻るボタン(bfcache)・タブ切替でのログイン/生徒切替を100%リアルタイム検知
       if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
         window.addEventListener('storage', (e) => {
-          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_TEACHER_PREVIEW_MODE || e.key === STORAGE_KEY_AUTH_SYNC_TS || e.key === STORAGE_KEY_UI_LANG || e.key === STORAGE_KEY_TEACHER_UI_LANG) {
+          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_DELETED_STUDENTS || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_TEACHER_PREVIEW_MODE || e.key === STORAGE_KEY_AUTH_SYNC_TS || e.key === STORAGE_KEY_UI_LANG || e.key === STORAGE_KEY_TEACHER_UI_LANG) {
             this.syncSessionFromStorage();
+            if (e && (e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_DELETED_STUDENTS)) {
+              try { window.dispatchEvent(new CustomEvent('haku-roster-synced')); } catch (err) {}
+            }
             if (e && (e.key === STORAGE_KEY_UI_LANG || e.key === STORAGE_KEY_TEACHER_UI_LANG)) {
               this.updateAllHeaderUI();
               try { window.dispatchEvent(new CustomEvent('haku-ui-lang-changed', { detail: { lang: this.getUiLang() } })); } catch (err) {}
             }
           }
         });
-        window.addEventListener('pageshow', () => this.syncSessionFromStorage());
-        window.addEventListener('focus', () => this.syncSessionFromStorage());
+        window.addEventListener('pageshow', () => {
+          this.syncSessionFromStorage();
+          if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
+          else if (this.currentStudent) this.syncOwnProfileFromCloud().catch(() => {});
+        });
+        window.addEventListener('focus', () => {
+          this.syncSessionFromStorage();
+          if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
+          else if (this.currentStudent) this.syncOwnProfileFromCloud().catch(() => {});
+        });
+        window.addEventListener('online', () => {
+          if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud({ force: true }).catch(() => {});
+          else if (this.currentStudent) this.syncOwnProfileFromCloud({ force: true }).catch(() => {});
+        });
       }
       if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
         document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) this.syncSessionFromStorage();
+          if (!document.hidden) {
+            this.syncSessionFromStorage();
+            if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
+            else if (this.currentStudent) this.syncOwnProfileFromCloud().catch(() => {});
+          }
         });
       }
 
-      // DOM構築後に自動UI更新
+      // DOM構築後に自動UI更新 ＆ クラウド名簿/プロフィール初回同期
       if (typeof document !== 'undefined' && document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => this.initAutoHeader());
       } else if (typeof setTimeout === 'function') {
         setTimeout(() => this.initAutoHeader(), 50);
+      }
+      if (typeof setTimeout === 'function') {
+        setTimeout(() => {
+          if (this.hasTeacherSession()) {
+            this.syncTeacherRosterFromCloud().catch(() => {});
+          } else if (this.currentStudent) {
+            this.syncOwnProfileFromCloud().catch(() => {});
+          }
+        }, 120);
       }
     }
 
@@ -231,6 +363,7 @@
                   this.broadcastAuthSync();
                   this.notify();
                   this.updateAllHeaderUI();
+                  this.syncTeacherRosterFromCloud({ force: true }).catch(() => {});
                 }
               } catch (e) {}
             });
@@ -267,12 +400,15 @@
                 migrated = true;
               }
             });
-            // 新しくマスター名簿(DEFAULT_STUDENTS)に追加された生徒（0029, 0030等）が古いlocalStorageに欠けている場合は非破壊補完
+            // 新しくマスター名簿(DEFAULT_STUDENTS)に追加された生徒（0029, 0030等）が古いlocalStorageに欠けている場合は非破壊補完（明示削除済みIDは復活させない）
+            const deletedMap = getDeletedStudentsMap();
             const existingIds = new Set(cleaned.filter(s => s && s.id).map(s => String(s.id).toLowerCase()));
             DEFAULT_STUDENTS.forEach(def => {
-              if (!existingIds.has(String(def.id).toLowerCase())) {
+              const lowerId = String(def.id).toLowerCase();
+              const isDeleted = lowerId !== 'haku' && lowerId !== 'admin' && !!deletedMap[lowerId];
+              if (!existingIds.has(lowerId) && !isDeleted) {
                 cleaned.push({ ...def });
-                existingIds.add(String(def.id).toLowerCase());
+                existingIds.add(lowerId);
                 migrated = true;
               }
             });
@@ -283,24 +419,35 @@
           }
         } catch(e) {}
       }
-      if (window.INITIAL_STUDENTS && Array.isArray(window.INITIAL_STUDENTS)) {
-        return window.INITIAL_STUDENTS;
-      }
-      return DEFAULT_STUDENTS;
+      const deletedMap = getDeletedStudentsMap();
+      const baseList = (window.INITIAL_STUDENTS && Array.isArray(window.INITIAL_STUDENTS))
+        ? window.INITIAL_STUDENTS
+        : DEFAULT_STUDENTS;
+      return baseList.filter(s => {
+        if (!s || !s.id) return false;
+        const lowerId = String(s.id).toLowerCase();
+        if (lowerId === 'haku' || lowerId === 'admin') return true;
+        return !deletedMap[lowerId];
+      });
     }
 
     renameStudent(studentId, newName) {
-      const sid = String(studentId || '').trim();
+      const sid = normalizeStudentIdInput(studentId);
       const trimmed = String(newName || '').trim();
       if (!sid || !trimmed) return null;
 
+      const now = Date.now();
       const list = this.getStudents().map(s => ({ ...s }));
       let target = list.find(s => String(s.id).toLowerCase() === sid.toLowerCase());
       if (target) {
         target.name = trimmed;
+        target.updatedAt = now;
+        target.profileUpdatedAt = now;
       } else {
         const def = DEFAULT_STUDENTS.find(s => String(s.id).toLowerCase() === sid.toLowerCase());
-        target = def ? { ...def, name: trimmed } : { id: sid, name: trimmed, lang: 'en', passcode: '' };
+        target = def
+          ? { ...def, name: trimmed, updatedAt: now, profileUpdatedAt: now }
+          : { id: sid, name: trimmed, lang: 'en', passcode: '', updatedAt: now, profileUpdatedAt: now };
         list.push(target);
       }
 
@@ -309,7 +456,11 @@
       } catch (e) {}
       if (Array.isArray(window.INITIAL_STUDENTS)) {
         const initTarget = window.INITIAL_STUDENTS.find(s => s && String(s.id).toLowerCase() === sid.toLowerCase());
-        if (initTarget) initTarget.name = trimmed;
+        if (initTarget) {
+          initTarget.name = trimmed;
+          initTarget.updatedAt = now;
+          initTarget.profileUpdatedAt = now;
+        }
       }
 
       this.refreshCurrentStudent();
@@ -317,22 +468,26 @@
       this.notify();
       this.updateAllHeaderUI();
 
-      // 本番Firebase接続時のみクラウド側nameも非破壊マージ同期
-      try {
-        if (this.fbDb && !(typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__)) {
-          this.fbDb.collection('students').doc(sid).set({ name: trimmed }, { merge: true }).catch(() => {});
-        }
-      } catch (e) {}
+      // 本人トークンを使ったREST PATCHで確実にFirestoreへ名前保存（PERMISSION_DENIED防止）
+      const targetPass = target.passcode || this.getPasscodeForStudent(sid);
+      this.writeStudentProfileToFirestoreRest(sid, {
+        name: trimmed,
+        profileUpdatedAt: now
+      }, null, targetPass).catch(() => {});
+      if (this.hasTeacherSession()) {
+        this.syncTeacherRosterToCloud().catch(() => {});
+      }
 
       return target;
     }
 
     getNextStudentId() {
       const list = this.getStudents();
+      const deletedIds = Object.keys(getDeletedStudentsMap());
       let maxNum = 30;
-      [...DEFAULT_STUDENTS, ...list].forEach(s => {
-        if (!s || !s.id) return;
-        const n = parseInt(String(s.id), 10);
+      [...DEFAULT_STUDENTS.map(s => s && s.id), ...list.map(s => s && s.id), ...deletedIds].forEach(rawId => {
+        if (!rawId) return;
+        const n = parseInt(String(rawId), 10);
         if (!isNaN(n) && n > maxNum) maxNum = n;
       });
       return String(maxNum + 1).padStart(4, '0');
@@ -346,30 +501,189 @@
       return normalizePasscodeInput(raw);
     }
 
-    // 先生のログインセッションを一切切らずに、REST APIで生徒のFirebase Authアカウントを新規作成・確認
-    async provisionStudentCloudAuth(studentId, passcode) {
-      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
+    // 先生のブラウザAuthセッションを一切切らずに、生徒本人のREST idTokenを取得・キャッシュ
+    async getStudentRestIdToken(studentId, passcode, options = {}) {
+      if (isCloudSyncBlocked()) return null;
+      const sid = normalizeStudentIdInput(studentId);
+      const pin = normalizePasscodeInput(passcode || this.getPasscodeForStudent(sid));
+      if (!sid || !pin || typeof authFetch !== 'function') return null;
+      const cacheKey = sid.toLowerCase();
+      const cached = REST_TOKEN_CACHE[cacheKey];
+      if (!options.force && cached && cached.token && cached.passcode === pin && cached.expiresAt > Date.now()) {
+        return cached.token;
+      }
+      if (!options.force && isAuthCoolingDown(sid, pin)) return null;
+      try {
+        const resp = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: `${cacheKey}@haku.local`,
+            password: `haku_${pin}_sec`,
+            returnSecureToken: true
+          })
+        });
+        if (resp && resp.ok) {
+          const json = await resp.json();
+          if (json && json.idToken) {
+            clearAuthCooldown(sid, pin);
+            REST_TOKEN_CACHE[cacheKey] = {
+              token: json.idToken,
+              passcode: pin,
+              expiresAt: Date.now() + 45 * 60 * 1000
+            };
+            return json.idToken;
+          }
+        } else if (resp) {
+          let errMsg = '';
+          try {
+            const ej = await resp.json();
+            errMsg = String((ej && ej.error && ej.error.message) || '');
+          } catch (e) {}
+          if (errMsg === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+            markAuthCooldown(sid, pin, 15 * 60 * 1000, true);
+          } else {
+            markAuthCooldown(sid, pin, 5 * 60 * 1000, false);
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    // 先生ログイン中のみ、haku@haku.local の REST idToken を取得（生徒端末では絶対に実行しない）
+    async getTeacherRestIdToken(options = {}) {
+      if (isCloudSyncBlocked() || !this.hasTeacherSession()) return null;
+      const cached = REST_TOKEN_CACHE['haku'];
+      if (!options.force && cached && cached.token && cached.expiresAt > Date.now()) {
+        return cached.token;
+      }
+      for (const pin of TEACHER_PASS_CANDIDATES) {
+        if (!options.force && isAuthCoolingDown('haku', pin)) continue;
+        try {
+          const resp = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: 'haku@haku.local',
+              password: `haku_${pin}_sec`,
+              returnSecureToken: true
+            })
+          });
+          if (resp && resp.ok) {
+            const json = await resp.json();
+            if (json && json.idToken) {
+              clearAuthCooldown('haku', pin);
+              REST_TOKEN_CACHE['haku'] = {
+                token: json.idToken,
+                passcode: pin,
+                expiresAt: Date.now() + 45 * 60 * 1000
+              };
+              return json.idToken;
+            }
+          } else if (resp) {
+            let errMsg = '';
+            try {
+              const ej = await resp.json();
+              errMsg = String((ej && ej.error && ej.error.message) || '');
+            } catch (e) {}
+            if (errMsg === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+              markAuthCooldown('haku', pin, 15 * 60 * 1000, true);
+              return null;
+            }
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    // 生徒本人（studentId@haku.local）のRESTトークンで Firestore students/{studentId} へプロフィールのみを安全PATCH
+    // ・セキュリティルール(request.auth.token.email == studentId + '@haku.local')を100%満たし PERMISSION_DENIED を根治
+    // ・updateMask でプロフィール項目のみ更新するため mylist / customCards / completedLessons 等の学習データを一切壊さない
+    async writeStudentProfileToFirestoreRest(studentId, profilePatch, explicitIdToken, passcode) {
+      if (isCloudSyncBlocked()) {
         return { ok: true, skipped: true };
       }
-      if (typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__) {
+      const sid = normalizeStudentIdInput(studentId);
+      if (!sid || sid === 'haku' || sid === 'admin' || !profilePatch || typeof authFetch !== 'function') {
+        return { ok: false, reason: 'INVALID_ARGS' };
+      }
+      const allowedKeys = ['id', 'name', 'lang', 'profileNote', 'hidden', 'profileUpdatedAt'];
+      const fields = {};
+      const fieldPaths = [];
+      allowedKeys.forEach(k => {
+        if (profilePatch[k] !== undefined) {
+          fields[k] = toFsValue(profilePatch[k]);
+          fieldPaths.push(`updateMask.fieldPaths=${encodeURIComponent(k)}`);
+        }
+      });
+      if (!fieldPaths.length) return { ok: true, empty: true };
+
+      let token = explicitIdToken || await this.getStudentRestIdToken(sid, passcode);
+      if (!token) {
+        return { ok: false, reason: 'NO_STUDENT_TOKEN' };
+      }
+      const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}?${fieldPaths.join('&')}`;
+      const doPatch = (tok) => authFetch(baseUrl, {
+        method: 'PATCH',
+        headers: {
+          'Authorization': `Bearer ${tok}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ fields })
+      });
+      try {
+        let resp = await doPatch(token);
+        if (resp && (resp.status === 401 || resp.status === 403)) {
+          delete REST_TOKEN_CACHE[sid.toLowerCase()];
+          const freshToken = await this.getStudentRestIdToken(sid, passcode, { force: true });
+          if (freshToken) {
+            resp = await doPatch(freshToken);
+          }
+        }
+        if (resp && resp.ok) {
+          return { ok: true };
+        }
+        let errMsg = '';
+        try {
+          const ej = await resp.json();
+          errMsg = String((ej && ej.error && ej.error.message) || '');
+        } catch (e) {}
+        return { ok: false, reason: errMsg || `HTTP_${resp ? resp.status : 'ERR'}` };
+      } catch (err) {
+        return { ok: false, reason: (err && err.message) || 'PROFILE_PATCH_ERROR' };
+      }
+    }
+
+    // 先生のログインセッションを一切切らずに、REST APIで生徒のFirebase Authアカウントを新規作成・確認
+    async provisionStudentCloudAuth(studentId, passcode) {
+      if (isCloudSyncBlocked()) {
         return { ok: true, skipped: true };
       }
       const sid = normalizeStudentIdInput(studentId);
       const pin = normalizePasscodeInput(passcode);
-      if (!sid || !pin || sid === 'haku' || sid === 'admin' || typeof fetch !== 'function') {
+      if (!sid || !pin || sid === 'haku' || sid === 'admin' || typeof authFetch !== 'function') {
         return { ok: false, reason: 'INVALID_ARGS' };
       }
-      const email = `${sid.toLowerCase()}@haku.local`;
+      const cacheKey = sid.toLowerCase();
+      const email = `${cacheKey}@haku.local`;
       const password = `haku_${pin}_sec`;
       clearAuthCooldown(sid, pin);
       try {
-        const signUpResp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${firebaseConfig.apiKey}`, {
+        const signUpResp = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${firebaseConfig.apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password, returnSecureToken: true })
         });
-        if (signUpResp.ok) {
-          return { ok: true, created: true };
+        if (signUpResp && signUpResp.ok) {
+          let idToken = '';
+          try {
+            const sj = await signUpResp.json();
+            idToken = (sj && sj.idToken) || '';
+          } catch (e) {}
+          if (idToken) {
+            REST_TOKEN_CACHE[cacheKey] = { token: idToken, passcode: pin, expiresAt: Date.now() + 45 * 60 * 1000 };
+          }
+          return { ok: true, created: true, idToken };
         }
         let errMsg = '';
         try {
@@ -377,13 +691,21 @@
           errMsg = String((j && j.error && j.error.message) || '');
         } catch (e) {}
         if (errMsg === 'EMAIL_EXISTS') {
-          const signInResp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+          const signInResp = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password, returnSecureToken: true })
           });
-          if (signInResp.ok) {
-            return { ok: true, alreadySynced: true };
+          if (signInResp && signInResp.ok) {
+            let idToken = '';
+            try {
+              const ij = await signInResp.json();
+              idToken = (ij && ij.idToken) || '';
+            } catch (e) {}
+            if (idToken) {
+              REST_TOKEN_CACHE[cacheKey] = { token: idToken, passcode: pin, expiresAt: Date.now() + 45 * 60 * 1000 };
+            }
+            return { ok: true, alreadySynced: true, idToken };
           }
           let inErr = '';
           try {
@@ -403,41 +725,48 @@
 
     // 先生のログインセッションを一切切らずに、REST APIで生徒のFirebase Authパスワードを旧→新へ自動更新
     async syncStudentCloudPassword(studentId, oldPasscode, newPasscode) {
-      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
-        return { ok: true, skipped: true };
-      }
-      if (typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__) {
+      if (isCloudSyncBlocked()) {
         return { ok: true, skipped: true };
       }
       const sid = normalizeStudentIdInput(studentId);
       const oldPin = normalizePasscodeInput(oldPasscode);
       const newPin = normalizePasscodeInput(newPasscode);
-      if (!sid || !newPin || sid === 'haku' || sid === 'admin' || typeof fetch !== 'function') {
+      if (!sid || !newPin || sid === 'haku' || sid === 'admin' || typeof authFetch !== 'function') {
         return { ok: false, reason: 'INVALID_ARGS' };
       }
-      const email = `${sid.toLowerCase()}@haku.local`;
+      const cacheKey = sid.toLowerCase();
+      const email = `${cacheKey}@haku.local`;
       const newPassword = `haku_${newPin}_sec`;
       clearAuthCooldown(sid, oldPin);
       clearAuthCooldown(sid, newPin);
+      delete REST_TOKEN_CACHE[cacheKey];
 
       // 1) 旧パスコードが分かっていて変更された場合は、旧パスコードでトークン取得→accounts:updateでパスワード更新
       if (oldPin && oldPin !== newPin) {
         try {
-          const signInOld = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+          const signInOld = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password: `haku_${oldPin}_sec`, returnSecureToken: true })
           });
-          if (signInOld.ok) {
+          if (signInOld && signInOld.ok) {
             const oldJson = await signInOld.json();
             if (oldJson && oldJson.idToken) {
-              const updResp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${firebaseConfig.apiKey}`, {
+              const updResp = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${firebaseConfig.apiKey}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ idToken: oldJson.idToken, password: newPassword, returnSecureToken: true })
               });
-              if (updResp.ok) {
-                return { ok: true, updated: true };
+              if (updResp && updResp.ok) {
+                let freshToken = '';
+                try {
+                  const uj = await updResp.json();
+                  freshToken = (uj && uj.idToken) || '';
+                } catch (e) {}
+                if (freshToken) {
+                  REST_TOKEN_CACHE[cacheKey] = { token: freshToken, passcode: newPin, expiresAt: Date.now() + 45 * 60 * 1000 };
+                }
+                return { ok: true, updated: true, idToken: freshToken };
               }
             }
           }
@@ -446,13 +775,21 @@
 
       // 2) 既に新パスコードで通るか確認
       try {
-        const signInNew = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+        const signInNew = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password: newPassword, returnSecureToken: true })
         });
-        if (signInNew.ok) {
-          return { ok: true, alreadySynced: true };
+        if (signInNew && signInNew.ok) {
+          let idToken = '';
+          try {
+            const nj = await signInNew.json();
+            idToken = (nj && nj.idToken) || '';
+          } catch (e) {}
+          if (idToken) {
+            REST_TOKEN_CACHE[cacheKey] = { token: idToken, passcode: newPin, expiresAt: Date.now() + 45 * 60 * 1000 };
+          }
+          return { ok: true, alreadySynced: true, idToken };
         }
         let errMsg = '';
         try {
@@ -471,10 +808,357 @@
       return await this.provisionStudentCloudAuth(sid, newPin);
     }
 
+    // 先生名簿の差分マップ生成（新規追加生徒・編集済みマスター生徒・削除記録のみを軽量保存）
+    buildLocalTeacherRosterMap() {
+      const map = {};
+      const list = this.getStudents();
+      const deletedMap = getDeletedStudentsMap();
+      list.forEach(s => {
+        if (!s || !s.id) return;
+        const sid = String(s.id).trim();
+        const lower = sid.toLowerCase();
+        if (lower === 'haku' || lower === 'admin') return;
+        if (!isMasterStudentUnchanged(s) || Number(s.updatedAt || 0) > 0) {
+          map[sid] = {
+            id: sid,
+            name: String(s.name || sid),
+            lang: String(s.lang || 'en'),
+            passcode: normalizePasscodeInput(s.passcode || ''),
+            profileNote: String(s.profileNote || ''),
+            hidden: !!s.hidden,
+            deleted: false,
+            updatedAt: Number(s.updatedAt || s.profileUpdatedAt || 1)
+          };
+        }
+      });
+      Object.keys(deletedMap).forEach(rawId => {
+        const lower = String(rawId || '').toLowerCase();
+        if (!lower || lower === 'haku' || lower === 'admin') return;
+        const delTs = Number(deletedMap[rawId] || 1);
+        const existingKey = Object.keys(map).find(k => k.toLowerCase() === lower);
+        if (!existingKey || delTs >= Number((map[existingKey] && map[existingKey].updatedAt) || 0)) {
+          if (existingKey && existingKey !== rawId) delete map[existingKey];
+          map[rawId] = {
+            id: rawId,
+            deleted: true,
+            updatedAt: delTs
+          };
+        }
+      });
+      return map;
+    }
+
+    // 先生名簿のLWW（Last-Write-Wins）非破壊マージ
+    mergeTeacherRosterMaps(localMap, cloudMap) {
+      const loc = (localMap && typeof localMap === 'object') ? localMap : {};
+      const cld = (cloudMap && typeof cloudMap === 'object') ? cloudMap : {};
+      const merged = {};
+      const keySet = new Set([...Object.keys(loc), ...Object.keys(cld)]);
+      keySet.forEach(k => {
+        if (!k) return;
+        const lower = String(k).toLowerCase();
+        if (lower === 'haku' || lower === 'admin') return;
+        const a = loc[k];
+        const b = cld[k];
+        if (a && !b) {
+          merged[k] = { ...a };
+        } else if (!a && b) {
+          merged[k] = { ...b };
+        } else if (a && b) {
+          const tsA = Number(a.updatedAt || 0);
+          const tsB = Number(b.updatedAt || 0);
+          if (tsB > tsA) {
+            merged[k] = { ...a, ...b, deleted: !!b.deleted, updatedAt: tsB };
+          } else if (tsA > tsB) {
+            merged[k] = { ...b, ...a, deleted: !!a.deleted, updatedAt: tsA };
+          } else {
+            // 同タイムスタンプ時は非削除を優先しつつ欠損項目を補完
+            const winner = (a.deleted && !b.deleted) ? b : a;
+            const loser = (winner === a) ? b : a;
+            merged[k] = {
+              ...loser,
+              ...winner,
+              name: winner.name || loser.name || k,
+              lang: winner.lang || loser.lang || 'en',
+              passcode: winner.passcode || loser.passcode || '',
+              profileNote: (winner.profileNote !== undefined && winner.profileNote !== '') ? winner.profileNote : (loser.profileNote || ''),
+              deleted: !!winner.deleted,
+              updatedAt: Math.max(tsA, tsB)
+            };
+          }
+        }
+      });
+      return merged;
+    }
+
+    // マージ済み先生名簿をローカル(haku_students / haku_deleted_students)へ反映
+    applyMergedRosterToLocal(mergedMap) {
+      if (!mergedMap || typeof mergedMap !== 'object') return false;
+      const beforeStudentsJson = localStorage.getItem(STORAGE_KEY_STUDENTS_LIST) || '';
+      const beforeDeletedJson = localStorage.getItem(STORAGE_KEY_DELETED_STUDENTS) || '';
+
+      const currentList = this.getStudents().map(s => ({ ...s }));
+      const nextDeleted = { ...getDeletedStudentsMap() };
+      const byLower = new Map();
+      currentList.forEach(s => {
+        if (s && s.id) byLower.set(String(s.id).toLowerCase(), s);
+      });
+
+      Object.keys(mergedMap).forEach(sid => {
+        const entry = mergedMap[sid];
+        if (!entry) return;
+        const idStr = String(entry.id || sid).trim();
+        const lower = idStr.toLowerCase();
+        if (!idStr || lower === 'haku' || lower === 'admin') return;
+        const ts = Number(entry.updatedAt || 1);
+
+        if (entry.deleted) {
+          const cur = byLower.get(lower);
+          const curTs = Number((cur && (cur.updatedAt || cur.profileUpdatedAt)) || 0);
+          if (!cur || ts >= curTs) {
+            byLower.delete(lower);
+            nextDeleted[lower] = Math.max(Number(nextDeleted[lower] || 0), ts);
+          }
+        } else {
+          delete nextDeleted[lower];
+          const prev = byLower.get(lower);
+          const def = DEFAULT_STUDENTS.find(d => String(d.id).toLowerCase() === lower);
+          const mergedStu = {
+            ...(def || {}),
+            ...(prev || {}),
+            id: idStr,
+            name: String(entry.name || (prev && prev.name) || (def && def.name) || idStr),
+            lang: String(entry.lang || (prev && prev.lang) || (def && def.lang) || 'en'),
+            passcode: normalizePasscodeInput(entry.passcode || (prev && prev.passcode) || (def && def.passcode) || ''),
+            profileNote: (entry.profileNote !== undefined) ? String(entry.profileNote) : String((prev && prev.profileNote) || ''),
+            hidden: typeof entry.hidden === 'boolean' ? entry.hidden : !!(prev && prev.hidden),
+            updatedAt: ts,
+            profileUpdatedAt: Math.max(Number((prev && prev.profileUpdatedAt) || 0), ts)
+          };
+          byLower.set(lower, mergedStu);
+        }
+      });
+
+      const nextList = Array.from(byLower.values());
+      const nextStudentsJson = JSON.stringify(nextList);
+      const nextDeletedJson = JSON.stringify(nextDeleted);
+      const changed = (nextStudentsJson !== beforeStudentsJson) || (nextDeletedJson !== beforeDeletedJson);
+
+      if (changed) {
+        try { localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, nextStudentsJson); } catch (e) {}
+        saveDeletedStudentsMap(nextDeleted);
+        if (Array.isArray(window.INITIAL_STUDENTS)) {
+          window.INITIAL_STUDENTS = nextList.map(s => ({ ...s }));
+        }
+        this.refreshCurrentStudent();
+        this.broadcastAuthSync();
+        this.notify();
+        this.updateAllHeaderUI();
+        if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+          try { window.dispatchEvent(new CustomEvent('haku-roster-synced', { detail: { students: nextList } })); } catch (e) {}
+        }
+      }
+      return changed;
+    }
+
+    // 先生名簿を Firestore students/haku の teacherRoster フィールドへ pre-merge 非破壊同期（他端末・キャッシュ削除でも消えない）
+    async syncTeacherRosterToCloud() {
+      if (isCloudSyncBlocked()) {
+        return { ok: true, skipped: true };
+      }
+      if (!this.hasTeacherSession()) {
+        return { ok: false, reason: 'NOT_TEACHER' };
+      }
+      const token = await this.getTeacherRestIdToken();
+      if (!token) {
+        return { ok: false, reason: 'NO_TEACHER_TOKEN' };
+      }
+      const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/haku`;
+      let cloudRoster = {};
+      try {
+        const getResp = await authFetch(baseUrl, {
+          method: 'GET',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (getResp && getResp.ok) {
+          const doc = fromFsDoc(await getResp.json());
+          if (doc && doc.teacherRoster && typeof doc.teacherRoster === 'object') {
+            cloudRoster = doc.teacherRoster;
+          }
+        }
+      } catch (e) {}
+
+      const localRoster = this.buildLocalTeacherRosterMap();
+      const mergedRoster = this.mergeTeacherRosterMaps(localRoster, cloudRoster);
+      this.applyMergedRosterToLocal(mergedRoster);
+
+      try {
+        const patchResp = await authFetch(`${baseUrl}?updateMask.fieldPaths=teacherRoster`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            fields: {
+              teacherRoster: toFsValue(mergedRoster)
+            }
+          })
+        });
+        if (patchResp && patchResp.ok) {
+          this._lastRosterSyncTs = Date.now();
+          return { ok: true, count: Object.keys(mergedRoster).length };
+        }
+        let errMsg = '';
+        try {
+          const ej = await patchResp.json();
+          errMsg = String((ej && ej.error && ej.error.message) || '');
+        } catch (e) {}
+        return { ok: false, reason: errMsg || `HTTP_${patchResp ? patchResp.status : 'ERR'}` };
+      } catch (err) {
+        return { ok: false, reason: (err && err.message) || 'ROSTER_PATCH_ERROR' };
+      }
+    }
+
+    // 先生ログイン時・他端末・キャッシュ消去後に Firestore students/haku から teacherRoster を自動復元
+    async syncTeacherRosterFromCloud(options = {}) {
+      if (isCloudSyncBlocked() || !this.hasTeacherSession()) {
+        return { ok: false, skipped: true };
+      }
+      const now = Date.now();
+      if (!options.force && (now - (this._lastRosterSyncTs || 0)) < 15000) {
+        return { ok: true, throttled: true };
+      }
+      if (this._rosterSyncInFlight) return this._rosterSyncInFlight;
+
+      this._rosterSyncInFlight = (async () => {
+        try {
+          const token = await this.getTeacherRestIdToken();
+          if (!token) return { ok: false, reason: 'NO_TEACHER_TOKEN' };
+          const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/haku`;
+          const getResp = await authFetch(baseUrl, {
+            method: 'GET',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (!getResp) return { ok: false, reason: 'NETWORK_ERROR' };
+          if (getResp.status === 404) {
+            this._lastRosterSyncTs = Date.now();
+            const localRoster = this.buildLocalTeacherRosterMap();
+            if (Object.keys(localRoster).length > 0) {
+              await this.syncTeacherRosterToCloud();
+            }
+            return { ok: true, changed: false };
+          }
+          if (!getResp.ok) {
+            return { ok: false, reason: `HTTP_${getResp.status}` };
+          }
+          const doc = fromFsDoc(await getResp.json());
+          const cloudRoster = (doc && doc.teacherRoster && typeof doc.teacherRoster === 'object') ? doc.teacherRoster : {};
+          const localRoster = this.buildLocalTeacherRosterMap();
+          const mergedRoster = this.mergeTeacherRosterMaps(localRoster, cloudRoster);
+          const changed = this.applyMergedRosterToLocal(mergedRoster);
+          this._lastRosterSyncTs = Date.now();
+
+          // ローカルにのみ存在する追加・編集があればクラウドへも押し上げる
+          const needsPush = Object.keys(mergedRoster).some(k => {
+            const c = cloudRoster[k];
+            const m = mergedRoster[k];
+            return !c || Number(m.updatedAt || 0) > Number(c.updatedAt || 0) || !!m.deleted !== !!c.deleted;
+          });
+          if (needsPush) {
+            await authFetch(`${baseUrl}?updateMask.fieldPaths=teacherRoster`, {
+              method: 'PATCH',
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                fields: {
+                  teacherRoster: toFsValue(mergedRoster)
+                }
+              })
+            }).catch(() => {});
+          }
+          return { ok: true, changed };
+        } catch (err) {
+          return { ok: false, reason: (err && err.message) || 'ROSTER_PULL_ERROR' };
+        } finally {
+          this._rosterSyncInFlight = null;
+        }
+      })();
+      return this._rosterSyncInFlight;
+    }
+
+    // 生徒ログイン中、先生による名前・言語の更新をクラウドから生徒端末へ自動反映
+    async syncOwnProfileFromCloud(options = {}) {
+      if (isCloudSyncBlocked() || this.hasTeacherSession()) return { ok: false, skipped: true };
+      const cur = this.currentStudent;
+      if (!cur || !cur.id || cur.id === 'haku' || cur.id === 'admin' || cur.id === 'guest') {
+        return { ok: false, skipped: true };
+      }
+      const now = Date.now();
+      if (!options.force && (now - (this._lastOwnProfileSyncTs || 0)) < 30000) {
+        return { ok: true, throttled: true };
+      }
+      const sid = String(cur.id);
+      const pin = normalizePasscodeInput(cur.passcode || this.getPasscodeForStudent(sid));
+      if (!pin) return { ok: false, reason: 'NO_PASSCODE' };
+      try {
+        const token = await this.getStudentRestIdToken(sid, pin);
+        if (!token) return { ok: false, reason: 'NO_TOKEN' };
+        const docUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
+        const resp = await authFetch(docUrl, { headers: { 'Authorization': `Bearer ${token}` } });
+        this._lastOwnProfileSyncTs = Date.now();
+        if (!resp || !resp.ok) return { ok: false, reason: `HTTP_${resp ? resp.status : 'ERR'}` };
+        const doc = fromFsDoc(await resp.json());
+        if (!doc) return { ok: true, changed: false };
+
+        const fsName = typeof doc.name === 'string' ? doc.name.trim() : '';
+        const fsLang = typeof doc.lang === 'string' ? doc.lang.trim() : '';
+        const fsProfTs = Number(doc.profileUpdatedAt || 0);
+        const localProfTs = Number(cur.profileUpdatedAt || cur.updatedAt || 0);
+        const isPlaceholderName = !cur.name || cur.name === `生徒${sid}` || cur.name === `生徒 ${sid}` || cur.name === sid;
+
+        if ((fsName || fsLang) && (fsProfTs > localProfTs || isPlaceholderName)) {
+          let changed = false;
+          const nextName = fsName || cur.name;
+          const nextLang = fsLang || cur.lang || 'en';
+          if (nextName !== cur.name || nextLang !== cur.lang || fsProfTs > localProfTs) {
+            const list = this.getStudents().map(s => ({ ...s }));
+            const idx = list.findIndex(s => s && String(s.id).toLowerCase() === sid.toLowerCase());
+            const updatedObj = {
+              ...(idx >= 0 ? list[idx] : cur),
+              id: sid,
+              name: nextName,
+              lang: nextLang,
+              passcode: pin,
+              profileUpdatedAt: Math.max(localProfTs, fsProfTs || Date.now())
+            };
+            if (idx >= 0) list[idx] = updatedObj;
+            else list.push(updatedObj);
+            try { localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list)); } catch (e) {}
+            this.currentStudent = { ...updatedObj };
+            changed = true;
+            this.broadcastAuthSync();
+            this.notify();
+            this.updateAllHeaderUI();
+            if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+              try { window.dispatchEvent(new CustomEvent('haku-roster-synced', { detail: { students: list } })); } catch (e) {}
+            }
+          }
+          return { ok: true, changed };
+        }
+        return { ok: true, changed: false };
+      } catch (e) {
+        return { ok: false, reason: (e && e.message) || 'PROFILE_PULL_ERROR' };
+      }
+    }
+
     addStudent(payload) {
       const data = payload || {};
       const name = String(data.name || '').trim();
       if (!name) return null;
+      const now = Date.now();
       const list = this.getStudents().map(s => ({ ...s }));
       const newId = normalizeStudentIdInput(data.id || this.getNextStudentId());
       const lang = String(data.lang || 'en').trim() || 'en';
@@ -486,8 +1170,17 @@
         lang: lang,
         passcode: passcode,
         profileNote: profileNote,
-        hidden: false
+        hidden: false,
+        updatedAt: now,
+        profileUpdatedAt: now
       };
+      // 再登録時は削除記録を解除
+      const deletedMap = getDeletedStudentsMap();
+      if (deletedMap[newId.toLowerCase()]) {
+        delete deletedMap[newId.toLowerCase()];
+        saveDeletedStudentsMap(deletedMap);
+      }
+
       const existingIdx = list.findIndex(s => s && String(s.id).toLowerCase() === newId.toLowerCase());
       if (existingIdx >= 0) {
         list[existingIdx] = { ...list[existingIdx], ...newStu };
@@ -505,22 +1198,56 @@
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
-      // 先生のセッションを切らずにFirebase Authアカウントを即座に自動作成＆Firestoreへプロフィール保存
-      newStu._cloudSyncPromise = this.provisionStudentCloudAuth(newId, passcode).catch((err) => ({
-        ok: false,
-        reason: (err && err.message) || 'PROVISION_ERROR'
-      }));
-      try {
-        if (this.fbDb && !(typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__)) {
-          this.fbDb.collection('students').doc(newId).set({
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-roster-synced', { detail: { students: list } })); } catch (e) {}
+      }
+
+      // ① 生徒のFirebase Auth作成 → ② 生徒本人のRESTトークンでFirestoreへ名前・言語を確実保存 → ③ 先生名簿をクラウドへ自動同期
+      newStu._cloudSyncPromise = (async () => {
+        try {
+          const prov = await this.provisionStudentCloudAuth(newId, passcode);
+          if (!prov || prov.ok === false) {
+            if (this.hasTeacherSession()) {
+              this.syncTeacherRosterToCloud().catch(() => {});
+            }
+            return {
+              ok: false,
+              authOk: false,
+              profileOk: false,
+              rosterOk: false,
+              reason: (prov && prov.reason) || 'AUTH_PROVISION_FAILED'
+            };
+          }
+          const profRes = await this.writeStudentProfileToFirestoreRest(newId, {
             id: newId,
             name: name,
             lang: lang,
             profileNote: profileNote,
-            hidden: false
-          }, { merge: true }).catch(() => {});
+            hidden: false,
+            profileUpdatedAt: now
+          }, prov.idToken, passcode);
+          let rosterRes = { ok: true, skipped: true };
+          if (this.hasTeacherSession()) {
+            rosterRes = await this.syncTeacherRosterToCloud();
+          }
+          const allOk = !!(prov.ok && profRes && profRes.ok);
+          return {
+            ok: allOk,
+            authOk: !!prov.ok,
+            profileOk: !!(profRes && profRes.ok),
+            rosterOk: !!(rosterRes && rosterRes.ok),
+            reason: !allOk ? ((profRes && profRes.reason) || 'PROFILE_SYNC_FAILED') : ''
+          };
+        } catch (err) {
+          return {
+            ok: false,
+            authOk: false,
+            profileOk: false,
+            rosterOk: false,
+            reason: (err && err.message) || 'PROVISION_ERROR'
+          };
         }
-      } catch (e) {}
+      })();
       return newStu;
     }
 
@@ -528,6 +1255,7 @@
       const sid = normalizeStudentIdInput(studentId);
       if (!sid || sid === 'haku' || sid === 'admin') return null;
       const p = patch || {};
+      const now = Date.now();
       const list = this.getStudents().map(s => ({ ...s }));
       let target = list.find(s => String(s.id).toLowerCase() === sid.toLowerCase());
       if (!target) {
@@ -543,6 +1271,8 @@
       }
       if (typeof p.profileNote === 'string') target.profileNote = p.profileNote;
       if (typeof p.hidden === 'boolean') target.hidden = p.hidden;
+      target.updatedAt = now;
+      target.profileUpdatedAt = now;
 
       try {
         localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
@@ -552,51 +1282,100 @@
         if (initTarget) Object.assign(initTarget, target);
       }
 
-      // パスコードが変更された場合はFirebase Auth側もREST APIで確実に同期（先生のセッションを壊さない）
-      if (target.passcode && target.passcode !== oldPasscode) {
-        target._cloudSyncPromise = this.syncStudentCloudPassword(sid, oldPasscode, target.passcode).catch((err) => ({
-          ok: false,
-          reason: (err && err.message) || 'PASSWORD_SYNC_ERROR'
-        }));
-      } else {
-        target._cloudSyncPromise = Promise.resolve({ ok: true, unchanged: true });
-      }
+      // ① パスコード変更時はFirebase Auth更新（未変更時も生徒トークン取得・未作成なら作成）
+      // ② 生徒本人のRESTトークンでFirestore students/{sid} へ名前・言語・メモ・非表示を確実保存
+      // ③ 先生名簿をクラウドへ自動同期
+      target._cloudSyncPromise = (async () => {
+        try {
+          let authRes = { ok: true, idToken: '' };
+          if (target.passcode && target.passcode !== oldPasscode) {
+            authRes = await this.syncStudentCloudPassword(sid, oldPasscode, target.passcode);
+          } else if (target.passcode) {
+            authRes = await this.provisionStudentCloudAuth(sid, target.passcode);
+          }
+          if (!authRes || authRes.ok === false) {
+            if (this.hasTeacherSession()) {
+              this.syncTeacherRosterToCloud().catch(() => {});
+            }
+            return {
+              ok: false,
+              authOk: false,
+              profileOk: false,
+              rosterOk: false,
+              reason: (authRes && authRes.reason) || 'PASSWORD_SYNC_FAILED'
+            };
+          }
+          const profRes = await this.writeStudentProfileToFirestoreRest(sid, {
+            id: sid,
+            name: target.name,
+            lang: target.lang,
+            profileNote: target.profileNote || '',
+            hidden: !!target.hidden,
+            profileUpdatedAt: now
+          }, authRes.idToken, target.passcode);
+          let rosterRes = { ok: true, skipped: true };
+          if (this.hasTeacherSession()) {
+            rosterRes = await this.syncTeacherRosterToCloud();
+          }
+          const allOk = !!(authRes.ok && profRes && profRes.ok);
+          return {
+            ok: allOk,
+            authOk: !!authRes.ok,
+            profileOk: !!(profRes && profRes.ok),
+            rosterOk: !!(rosterRes && rosterRes.ok),
+            reason: !allOk ? ((profRes && profRes.reason) || 'PROFILE_SYNC_FAILED') : ''
+          };
+        } catch (err) {
+          return {
+            ok: false,
+            authOk: false,
+            profileOk: false,
+            rosterOk: false,
+            reason: (err && err.message) || 'PROFILE_UPDATE_ERROR'
+          };
+        }
+      })();
 
       this.refreshCurrentStudent();
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
-
-      try {
-        if (this.fbDb && !(typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__)) {
-          this.fbDb.collection('students').doc(sid).set({
-            name: target.name,
-            lang: target.lang,
-            profileNote: target.profileNote || '',
-            hidden: !!target.hidden
-          }, { merge: true }).catch(() => {});
-        }
-      } catch (e) {}
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-roster-synced', { detail: { students: list } })); } catch (e) {}
+      }
       return target;
     }
 
     deleteStudent(studentId) {
       const sid = String(studentId || '').trim();
       if (!sid || sid === 'haku' || sid === 'admin') return false;
-      const list = this.getStudents().filter(s => s && String(s.id).toLowerCase() !== sid.toLowerCase());
+      const now = Date.now();
+      const lower = sid.toLowerCase();
+      const list = this.getStudents().filter(s => s && String(s.id).toLowerCase() !== lower);
       try {
         localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
       } catch (e) {}
+      const deletedMap = getDeletedStudentsMap();
+      deletedMap[lower] = now;
+      saveDeletedStudentsMap(deletedMap);
+      delete REST_TOKEN_CACHE[lower];
+
       if (Array.isArray(window.INITIAL_STUDENTS)) {
-        window.INITIAL_STUDENTS = window.INITIAL_STUDENTS.filter(s => s && String(s.id).toLowerCase() !== sid.toLowerCase());
+        window.INITIAL_STUDENTS = window.INITIAL_STUDENTS.filter(s => s && String(s.id).toLowerCase() !== lower);
       }
-      if (this.currentStudent && String(this.currentStudent.id).toLowerCase() === sid.toLowerCase()) {
+      if (this.currentStudent && String(this.currentStudent.id).toLowerCase() === lower) {
         try { localStorage.setItem(STORAGE_KEY_STUDENT_ID, 'haku'); } catch (e) {}
       }
       this.refreshCurrentStudent();
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-roster-synced', { detail: { students: list } })); } catch (e) {}
+      }
+      if (this.hasTeacherSession()) {
+        this.syncTeacherRosterToCloud().catch(() => {});
+      }
       return true;
     }
 
@@ -857,38 +1636,40 @@
     // ログイン画面専用：REST APIで既存アカウントへのサインインのみ検証（未登録IDや打ち間違いで絶対に新規アカウントを自動作成しない！）
     // Firebase SDK未読込ページ（辞書・JLPT等）でも正規生徒のログインを可能にし、成功時はFirestoreから正しい名前・言語を自動取得
     async verifyCloudLoginRest(studentId, passcode) {
-      if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid|__teacher_sync_e2e)=/.test(window.location.search || '')) {
-        return { ok: false, reason: 'E2E_BLOCKED' };
-      }
-      if (typeof window !== 'undefined' && window.__E2E_BLOCK_FIRESTORE__) {
+      if (isCloudSyncBlocked()) {
         return { ok: false, reason: 'E2E_BLOCKED' };
       }
       const sid = String(studentId || '').trim().toLowerCase();
       const pin = normalizePasscodeInput(passcode);
-      if (!sid || !pin || typeof fetch !== 'function') return { ok: false, reason: 'INVALID_ARGS' };
+      if (!sid || !pin || typeof authFetch !== 'function') return { ok: false, reason: 'INVALID_ARGS' };
       const email = `${sid}@haku.local`;
       const password = `haku_${pin}_sec`;
       try {
-        const resp = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
+        const resp = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password, returnSecureToken: true })
         });
-        if (resp.ok) {
+        if (resp && resp.ok) {
           const data = await resp.json();
           clearAuthCooldown(sid, pin);
+          if (data && data.idToken) {
+            REST_TOKEN_CACHE[sid] = { token: data.idToken, passcode: pin, expiresAt: Date.now() + 45 * 60 * 1000 };
+          }
           let profile = null;
           if (data && data.idToken) {
             try {
               const docUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
-              const docResp = await fetch(docUrl, { headers: { 'Authorization': `Bearer ${data.idToken}` } });
-              if (docResp.ok) {
-                const docJson = await docResp.json();
-                const fields = (docJson && docJson.fields) || {};
-                const fsName = fields.name && fields.name.stringValue;
-                const fsLang = fields.lang && fields.lang.stringValue;
-                if (fsName || fsLang) {
-                  profile = { name: fsName || '', lang: fsLang || '' };
+              const docResp = await authFetch(docUrl, { headers: { 'Authorization': `Bearer ${data.idToken}` } });
+              if (docResp && docResp.ok) {
+                const doc = fromFsDoc(await docResp.json());
+                if (doc && (doc.name || doc.lang || doc.profileNote || doc.profileUpdatedAt)) {
+                  profile = {
+                    name: typeof doc.name === 'string' ? doc.name : '',
+                    lang: typeof doc.lang === 'string' ? doc.lang : '',
+                    profileNote: typeof doc.profileNote === 'string' ? doc.profileNote : '',
+                    profileUpdatedAt: Number(doc.profileUpdatedAt || 0)
+                  };
                 }
               }
             } catch (e) {}
@@ -992,6 +1773,7 @@
         this.broadcastAuthSync();
         this.notify();
         this.updateAllHeaderUI();
+        this.syncTeacherRosterFromCloud({ force: true }).catch(() => {});
         return teacher;
       }
 
@@ -1021,13 +1803,17 @@
             candidate.passcode = inputPass;
             if (cloudRes.profile && cloudRes.profile.name) candidate.name = cloudRes.profile.name;
             if (cloudRes.profile && cloudRes.profile.lang) candidate.lang = cloudRes.profile.lang;
+            if (cloudRes.profile && cloudRes.profile.profileNote) candidate.profileNote = cloudRes.profile.profileNote;
+            if (cloudRes.profile && cloudRes.profile.profileUpdatedAt) candidate.profileUpdatedAt = cloudRes.profile.profileUpdatedAt;
             matched = candidate;
           } else {
             matched = {
               id: tryId,
               name: (cloudRes.profile && cloudRes.profile.name) || `生徒${tryId}`,
               lang: (cloudRes.profile && cloudRes.profile.lang) || 'en',
-              passcode: inputPass
+              passcode: inputPass,
+              profileNote: (cloudRes.profile && cloudRes.profile.profileNote) || '',
+              profileUpdatedAt: (cloudRes.profile && cloudRes.profile.profileUpdatedAt) || 0
             };
           }
           // 別端末の生徒ローカル名簿にも正しい名前・言語を保存しておく
@@ -1059,6 +1845,9 @@
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
+      if (!this.hasTeacherSession()) {
+        this.syncOwnProfileFromCloud({ force: true }).catch(() => {});
+      }
       return matched;
     }
 
@@ -1067,6 +1856,7 @@
       localStorage.removeItem(STORAGE_KEY_TEACHER_SESSION);
       localStorage.removeItem(STORAGE_KEY_TEACHER_STUDENT_VIEW);
       localStorage.removeItem(STORAGE_KEY_TEACHER_PREVIEW_MODE);
+      Object.keys(REST_TOKEN_CACHE).forEach(k => delete REST_TOKEN_CACHE[k]);
       this.currentStudent = null;
       if (this.fbAuth && this.fbAuth.currentUser) {
         this.fbAuth.signOut().catch(() => {});

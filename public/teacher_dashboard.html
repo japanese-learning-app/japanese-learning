@@ -1743,6 +1743,7 @@
         if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
           window.AppAuth.onAuthStateChanged(() => renderAll());
         }
+        window.addEventListener('haku-roster-synced', () => renderAll());
         window.addEventListener('storage', () => renderAll());
       });
     })();

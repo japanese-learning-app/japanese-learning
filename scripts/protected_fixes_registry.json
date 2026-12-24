@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
-  "min_protected_fixes": 205,
-  "min_regression_checks": 218,
+  "min_protected_fixes": 206,
+  "min_regression_checks": 219,
   "growth_policy": "ユーザーから修正・改善・変更依頼を受けるたびに、既存項目への相乗りではなく必ず scripts/verify_all_regressions.py に独立した新チェック項目(+1項目以上)と本ファイルの新 FIX-0XX (+1件以上)を追加し、min_regression_checks と min_protected_fixes を引き上げること（単調増加ラチェット・減少および据え置き禁止）。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1234,6 +1234,12 @@
       "category": "先生ログインバー(#dp-students-login-bar)の言語バッジ完全撤去 ＆ 「宿題提出 N件」バッジを「授業復習・宿題を開く →」の直左へ移動・高さ統一",
       "requirement": "app.html(+public/+📱_日本語学習アプリ.html)の生徒管理タブ最上部のN4「ログイン」バー(#dp-students-login-bar)から言語バッジ(#dp-students-bar-lang/.dp-n4-lang-pill)を完全削除し、左側(.dp-teacher-target-left)は『ログイン』タグ＋生徒名（および非表示生徒時のみ非表示バッジ）のすっきりした構成にすること。あわせて『宿題提出 N件』クリーム黄バッジ(#dp-students-bar-hw/.dp-n4-hw-pill)を右側アクション列(.dp-teacher-target-actions)の『授業復習・宿題を開く →』(#portal-header-lesson-hub)の直左へ移動し、ボタンと高さを揃えた整列表示（0件時は非表示）を維持すること",
       "automated_check": "verify_all_regressions.py:G189 (Static/Mirror/No-Lang-Pill Audit + PC 1280px & Mobile 390px Real Chrome E2E Verifying Zero Language Badge, #dp-students-bar-hw Directly Left of #portal-header-lesson-hub with Aligned Height, and Hidden When 0 Homework)"
+    },
+    {
+      "id": "FIX-206",
+      "category": "新規生徒の追加・編集バグ根本修正（生徒本人RESTトークンによるFirestoreプロフィール確実保存・先生名簿teacherRosterのFirestore LWWクラウド自動同期/復元・生徒端末プロフィール自動反映・js/app.js追加編集一本化）",
+      "requirement": "①auth.js(+public/)のaddStudent/updateStudentProfile/renameStudentで権限エラー(PERMISSION_DENIED)の原因だった共有fbDb直接setを廃止し、Firebase Auth作成/パスワード更新で得た生徒本人(studentId@haku.local)のREST idTokenを用いてwriteStudentProfileToFirestoreRest()でFirestore students/{studentId}へid/name/lang/profileNote/hidden/profileUpdatedAtをupdateMask付き安全PATCHすること（生徒スマホで「生徒0031/英語」へ化けるバグを根治）。②先生セッション中のみhaku@haku.localのRESTトークンでstudents/hakuのteacherRosterフィールドへpre-merge LWW非破壊同期(syncTeacherRosterToCloud/syncTeacherRosterFromCloud/mergeTeacherRosterMaps)し、別PC・iPad・キャッシュ削除後でも新規追加/編集/削除済み生徒名簿を自動復元しID重複採番(getNextStudentIdは削除記録も含む)を完全防止すること。③生徒端末ログイン時(verifyCloudLoginRest)および既存ログイン中(syncOwnProfileFromCloud)にクラウドの名前・言語を自動反映し、app.html(+public/+📱_日本語学習アプリ.html)のモーダル二重送信防止＆詳細ステータス通知、js/app.js(+public/)の新規追加・編集のAppAuth一本化、teacher_dashboard.html(+public/)のhaku-roster-synced自動再描画を維持すること",
+      "automated_check": "verify_all_regressions.py:G190 (Static/Mirror/Zero-Direct-fbDb-Profile-Write Audit + PC 1280px & Mobile 390px Real Chrome Strict-Rule Mock Auth/Firestore E2E Verifying Add/Edit/Delete, Student Phone Correct Name+Lang Login, Cross-Device Teacher Roster Recovery & Next-ID Non-Collision, and Student Own-Profile Cloud Refresh)"
     }
   ]
 }
