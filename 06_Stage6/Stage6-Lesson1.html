@@ -887,10 +887,11 @@
     .example-list { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
     .example-item { padding: 10px 13px !important; }
     .ex-jp { font-size: 0.98rem !important; }
-    .drill-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 9px !important; }
-    .drill-card { padding: 9px 12px !important; }
-    .drill-q { font-size: 0.86rem !important; margin-bottom: 6px !important; }
-    .drill-ans { padding: 6px 9px !important; font-size: 0.88rem !important; }
+    .drill-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+    .drill-card { padding: 6px 8px !important; }
+    .drill-q { font-size: 0.78rem !important; margin-bottom: 4px !important; line-height: 1.35 !important; }
+    .drill-ans { padding: 4px 7px !important; font-size: 0.8rem !important; }
+    .sub-part-bar { padding: 4px 10px !important; margin: 8px 0 6px !important; }
     .persona-q-list { grid-template-columns: repeat(2, 1fr) !important; gap: 9px !important; }
     .pq-card { padding: 9px 13px !important; }
     .pq-text { font-size: 0.94rem !important; }
@@ -1645,9 +1646,9 @@
 
           <div class="sub-part-bar first-bar" id="drill-part-desu">
             <span class="sub-part-badge">PART 1</span>
-            <span class="sub-part-title">Practice 「<ruby>趣味<rt>しゅみ</rt></ruby>は〜ことです」 First!</span>
+            <span class="sub-part-title">Practice 「<ruby>趣味<rt>しゅみ</rt></ruby>は〜ことです」 First! (10 Drills)</span>
           </div>
-          <div class="drill-grid">
+          <div class="drill-grid" id="drill-grid-desu">
             <div class="drill-card" onclick="this.classList.toggle('revealed')">
               <div class="drill-q">Q1. My hobby is watching movies.</div>
               <div class="drill-hint">Tap to see the Japanese answer</div>
@@ -1666,15 +1667,87 @@
                 <button class="audio-btn spk-icon-btn" data-speak="趣味は写真を撮ることです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
               </div>
             </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q3. My hobby is listening to music.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>くことです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="趣味は音楽を聞くことです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q4. My hobby is reading books.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>むことです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="趣味は本を読むことです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q5. My hobby is cooking.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>料理<rt>りょうり</rt></ruby>を <ruby>作<rt>つく</rt></ruby>ることです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="趣味は料理を作ることです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q6. My hobby is eating delicious food.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は おいしい ものを <ruby>食<rt>た</rt></ruby>べることです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="趣味はおいしいものを食べることです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q7. My hobby is traveling.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>旅行<rt>りょこう</rt></ruby>することです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="趣味は旅行することです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q8. My hobby is playing video games.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は ゲームを することです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="趣味はゲームをすることです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q9. My hobby is going to cafes.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は カフェに <ruby>行<rt>い</rt></ruby>くことです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="趣味はカフェに行くことです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q10. My hobby is singing songs.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>歌<rt>うた</rt></ruby>を <ruby>歌<rt>うた</rt></ruby>うことです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="趣味は歌を歌うことです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
           </div>
 
           <div class="sub-part-bar dekiru-bar" id="drill-part-dekiru">
             <span class="sub-part-badge">PART 2</span>
-            <span class="sub-part-title">Now Practice 「〜ことができます / できません」!</span>
+            <span class="sub-part-title">Now Practice 「〜ことができます / できません」! (12 Drills)</span>
           </div>
-          <div class="drill-grid">
+          <div class="drill-grid" id="drill-grid-dekiru">
             <div class="drill-card" onclick="this.classList.toggle('revealed')">
-              <div class="drill-q">Q3. I can read Hiragana.</div>
+              <div class="drill-q">Q11. I can read Hiragana.</div>
               <div class="drill-hint">Tap to see the Japanese answer</div>
               <div class="drill-write-line"></div>
               <div class="drill-ans">
@@ -1683,7 +1756,7 @@
               </div>
             </div>
             <div class="drill-card" onclick="this.classList.toggle('revealed')">
-              <div class="drill-q">Q4. I can cook Japanese food.</div>
+              <div class="drill-q">Q12. I can cook Japanese food.</div>
               <div class="drill-hint">Tap to see the Japanese answer</div>
               <div class="drill-write-line"></div>
               <div class="drill-ans">
@@ -1692,7 +1765,7 @@
               </div>
             </div>
             <div class="drill-card" onclick="this.classList.toggle('revealed')">
-              <div class="drill-q">Q5. Can I use Wi-Fi here?</div>
+              <div class="drill-q">Q13. Can I use Wi-Fi here?</div>
               <div class="drill-hint">Tap to see the Japanese answer</div>
               <div class="drill-write-line"></div>
               <div class="drill-ans">
@@ -1701,7 +1774,7 @@
               </div>
             </div>
             <div class="drill-card" onclick="this.classList.toggle('revealed')">
-              <div class="drill-q">Q6. I cannot swim.</div>
+              <div class="drill-q">Q14. I cannot swim.</div>
               <div class="drill-hint">Tap to see the Japanese answer</div>
               <div class="drill-write-line"></div>
               <div class="drill-ans">
@@ -1709,10 +1782,87 @@
                 <button class="audio-btn spk-icon-btn" data-speak="わたしは泳ぐことができません。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
               </div>
             </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q15. I can speak a little Japanese.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>日本語<rt>にほんご</rt></ruby>を <ruby>少<rt>すこ</rt></ruby>し <ruby>話<rt>はな</rt></ruby>すことが できます。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="日本語を少し話すことができます。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q16. I can ride a bicycle.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>自転車<rt>じてんしゃ</rt></ruby>に <ruby>乗<rt>の</rt></ruby>ることが できます。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="自転車に乗ることができます。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q17. I cannot write kanji yet.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">まだ <ruby>漢字<rt>かんじ</rt></ruby>を <ruby>書<rt>か</rt></ruby>くことが できません。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="まだ漢字を書くことができません。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q18. I cannot drive a car.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">わたしは <ruby>車<rt>くるま</rt></ruby>を <ruby>運転<rt>うんてん</rt></ruby>することが できません。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="わたしは車を運転することができません。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q19. Can I pay by credit card?</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">クレジットカードで <ruby>払<rt>はら</rt></ruby>うことが できますか？</span>
+                <button class="audio-btn spk-icon-btn" data-speak="クレジットカードで払うことができますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q20. Can I make a reservation online?</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">ネットで <ruby>予約<rt>よやく</rt></ruby>することが できますか？</span>
+                <button class="audio-btn spk-icon-btn" data-speak="ネットで予約することができますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q21. Can I borrow books at this library?</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">この <ruby>図書館<rt>としょかん</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>借<rt>か</rt></ruby>りることが できますか？</span>
+                <button class="audio-btn spk-icon-btn" data-speak="この図書館で本を借りることができますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q22. You can eat delicious ramen at that restaurant.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">あの <ruby>店<rt>みせ</rt></ruby>で おいしい ラーメンを <ruby>食<rt>た</rt></ruby>べることが できます。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="あの店でおいしいラーメンを食べることができます。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+    </div>
+  </div>
 
+  <!-- SLIDE 3B -->
+  <div class="pdf-slide">
+    <div class="pdf-slide-inner">
       <section id="panel-4" class="step-panel" data-step-panel="4">
         <div class="section-card">
           <div class="sec-head">
@@ -2023,8 +2173,8 @@
 <script>
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 6 Complete! Back to Index", "okConfirm": "Got it!"}};
-const LESSON_DATA = {"num": 1, "stage_code": "Stage 6", "lesson_id": "6-1", "hw_id": "hw_textbook_Stage6-Lesson1", "rel_url": "06_Stage6/Stage6-Lesson1.html", "file": "Stage6-Lesson1.html", "next": "Stage6-Lesson2.html", "prev": null, "fc": "#54 Town/Movement & #57 Nature/Hobbies/Study", "title_jp": "<ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>ることです（<ruby>辞書形<rt>じしょけい</rt></ruby>・〜ことができる）", "subtitle": {"ja": "辞書形 ＋ 趣味は〜ことです / 〜ことができます", "en": "Dictionary Form, Hobbies (〜こと) & Can Do"}, "title_plain": "Stage 6 - Lesson 1: 趣味は写真を撮ることです（辞書形・〜ことができる）", "illust": "../images/stage6_dialogue.jpg", "illust_caption": {"en": "Unlock the Dictionary Form to talk about your hobbies (〜ことです) and abilities (〜ことができます)!"}, "goal": {"en": "Convert verbs to Dictionary Form (辞書形) and use Vこと (hobbies) and Vことができます (can do)."}, "diagram_head": {"en": "At a Glance: Step-by-Step Recap (① Dict Form → ② 〜ことです → ③ 〜ことができます)"}, "personas": {"student": ["あなたの <ruby>趣味<rt>しゅみ</rt></ruby>は 何ですか？（〜ことです）", "ひらがなと カタカナを <ruby>書<rt>か</rt></ruby>くことが できますか？", "どんな <ruby>料理<rt>りょうり</rt></ruby>を <ruby>作<rt>つく</rt></ruby>ることが できますか？"], "worker": ["お<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は 何ですか？", "<ruby>車<rt>くるま</rt></ruby>を <ruby>運転<rt>うんてん</rt></ruby>することが できますか？", "あなたの <ruby>仕事<rt>しごと</rt></ruby>は <ruby>家<rt>いえ</rt></ruby>で することが できますか？"], "life": ["ご<ruby>家族<rt>かぞく</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は 何ですか？", "<ruby>泳<rt>およ</rt></ruby>ぐことが できますか？<ruby>自転車<rt>じてんしゃ</rt></ruby>に <ruby>乗<rt>の</rt></ruby>ることが できますか？", "はしを <ruby>使<rt>つか</rt></ruby>うことが できますか？"], "travel": ["ホテルで <ruby>荷物<rt>にもつ</rt></ruby>を <ruby>預<rt>あず</rt></ruby>けることが できますか？", "ここで <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>ることが できますか？", "あなたの <ruby>町<rt>まち</rt></ruby>で 何を することが できますか？"]}, "personas_speak": {"student": ["あなたの趣味は何ですか？", "ひらがなとカタカナを書くことができますか？", "どんな料理を作ることができますか？"], "worker": ["お休みの日の趣味は何ですか？", "車を運転することができますか？", "あなたの仕事は家ですることができますか？"], "life": ["ご家族の趣味は何ですか？", "泳ぐことができますか？自転車に乗ることができますか？", "はしを使うことができますか？"], "travel": ["ホテルで荷物を預けることができますか？", "ここで写真を撮ることができますか？", "あなたの町で何をすることができますか？"]}, "japan_scene": {"badge": {"en": "Scene: Talking About Hobbies & Special Skills"}, "situation_name": {"en": "Sharing Hobbies & Abilities"}, "situation_desc": {"en": "Introduce your hobby with 〜ことです and ask about skills with 〜ことができますか."}}};
-const R2_AUDIO_MAP = {"わたしの趣味はカフェで本を読むことです。": "2e8906b38822bf01_3c", "ガルシアさんはピアノをひくことができます。": "7705043d4c945ef2_3f", "すみません、ここでクレジットカードを使うことができますか？": "b6bed5cec7e7854a_57", "わたしは車を運転することができます。": "843d184c6c578c12_36", "趣味は映画を見ることです。": "1b7ef801dcbe22fe_27", "趣味は写真を撮ることです。": "86c12059a2d880c7_27", "ひらがなを読むことができます。": "a0445cac6d262549_2d", "日本料理を作ることができます。": "9a1e5ae61a397f9e_2d", "ここでワイファイを使うことができますか？": "122b773388322672_3c", "わたしは泳ぐことができません。": "40bbb113b59e37a3_2d", "あなたの趣味は何ですか？": "809546a3842f3988_24", "ひらがなとカタカナを書くことができますか？": "802a916431a115ef_3f", "どんな料理を作ることができますか？": "de7ed8823dc97e9d_33", "お休みの日の趣味は何ですか？": "cd841d4b39ae1361_2a", "車を運転することができますか？": "4bde21f9bf35d947_2d", "あなたの仕事は家ですることができますか？": "4d077c8e59387d7e_3c", "ご家族の趣味は何ですか？": "678038c7e68dc490_24", "泳ぐことができますか？自転車に乗ることができますか？": "860de174f8098661_4e", "はしを使うことができますか？": "3728e5da4b629d7d_2a", "ホテルで荷物を預けることができますか？": "2f39852eb86a37eb_39", "ここで写真を撮ることができますか？": "ccf5d37ba0c420da_33", "あなたの町で何をすることができますか？": "8f76e41e118ea2c7_39", "ガルシアさんの趣味は何ですか？": "e6c57826e81c1d0f_2d", "わたしの趣味は料理を作ることです！": "e9aebfb5851c135f_33", "すごいですね！日本料理も作ることができますか？": "53b2c169e109bf6a_45", "はい、カレーやみそ汁を作ることができますよ！": "182063a2cfaa1614_42"};
+const LESSON_DATA = {"num": 1, "stage_code": "Stage 6", "lesson_id": "6-1", "hw_id": "hw_textbook_Stage6-Lesson1", "rel_url": "06_Stage6/Stage6-Lesson1.html", "file": "Stage6-Lesson1.html", "next": "Stage6-Lesson2.html", "prev": null, "fc": "#54 Town/Movement & #57 Nature/Hobbies/Study", "title_jp": "<ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>ることです（<ruby>辞書形<rt>じしょけい</rt></ruby>・〜ことができる）", "subtitle": {"ja": "辞書形 ＋ 趣味は〜ことです / 〜ことができます", "en": "Dictionary Form, Hobbies (〜こと) & Can Do"}, "title_plain": "Stage 6 - Lesson 1: 趣味は写真を撮ることです（辞書形・〜ことができる）", "illust": "../images/stage6_dialogue.jpg", "illust_caption": {"en": "Unlock the Dictionary Form to talk about your hobbies (〜ことです) and abilities (〜ことができます)!"}, "goal": {"en": "Convert verbs to Dictionary Form (辞書形) and use Vこと (hobbies) and Vことができます (can do)."}, "diagram_head": {"en": "At a Glance: Step-by-Step Recap (① Dict Form → ② 〜ことです → ③ 〜ことができます)"}, "personas": {"student": ["あなたの <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？（〜ことです）", "ひらがなと カタカナを <ruby>書<rt>か</rt></ruby>くことが できますか？", "どんな <ruby>料理<rt>りょうり</rt></ruby>を <ruby>作<rt>つく</rt></ruby>ることが できますか？", "あなたの <ruby>友<rt>とも</rt></ruby>だちの <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？（〜ことです）", "<ruby>日本語<rt>にほんご</rt></ruby>の <ruby>歌<rt>うた</rt></ruby>を <ruby>歌<rt>うた</rt></ruby>うことが できますか？", "ギターや ピアノを ひくことが できますか？", "あなたの <ruby>学校<rt>がっこう</rt></ruby>の <ruby>図書館<rt>としょかん</rt></ruby>で <ruby>何<rt>なに</rt></ruby>を することが できますか？", "<ruby>漢字<rt>かんじ</rt></ruby>を いくつぐらい <ruby>読<rt>よ</rt></ruby>むことが できますか？"], "worker": ["お<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>車<rt>くるま</rt></ruby>を <ruby>運転<rt>うんてん</rt></ruby>することが できますか？", "あなたの <ruby>仕事<rt>しごと</rt></ruby>は <ruby>家<rt>いえ</rt></ruby>で することが できますか？", "<ruby>会社<rt>かいしゃ</rt></ruby>の <ruby>人<rt>ひと</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？（〜ことです）", "<ruby>会社<rt>かいしゃ</rt></ruby>の <ruby>近<rt>ちか</rt></ruby>くで おいしい ランチを <ruby>食<rt>た</rt></ruby>べることが できますか？", "<ruby>仕事<rt>しごと</rt></ruby>で <ruby>英語<rt>えいご</rt></ruby>や <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>使<rt>つか</rt></ruby>うことが できますか？", "<ruby>仕事<rt>しごと</rt></ruby>の あとで、ゆっくり <ruby>休<rt>やす</rt></ruby>むことが できますか？", "<ruby>夏<rt>なつ</rt></ruby>に <ruby>長<rt>なが</rt></ruby>い お<ruby>休<rt>やす</rt></ruby>みを <ruby>取<rt>と</rt></ruby>ることが できますか？"], "life": ["ご<ruby>家族<rt>かぞく</rt></ruby>の <ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>泳<rt>およ</rt></ruby>ぐことが できますか？<ruby>自転車<rt>じてんしゃ</rt></ruby>に <ruby>乗<rt>の</rt></ruby>ることが できますか？", "はしを <ruby>使<rt>つか</rt></ruby>うことが できますか？", "あなたの <ruby>好<rt>す</rt></ruby>きなことは <ruby>何<rt>なん</rt></ruby>ですか？（〜ことです）", "<ruby>朝<rt>あさ</rt></ruby> <ruby>早<rt>はや</rt></ruby>く <ruby>起<rt>お</rt></ruby>きることが できますか？", "<ruby>辛<rt>から</rt></ruby>い <ruby>料理<rt>りょうり</rt></ruby>を <ruby>食<rt>た</rt></ruby>べることが できますか？", "あなたの <ruby>家<rt>いえ</rt></ruby>の <ruby>近<rt>ちか</rt></ruby>くで <ruby>散歩<rt>さんぽ</rt></ruby>することが できますか？", "<ruby>家<rt>いえ</rt></ruby>で ペットを <ruby>飼<rt>か</rt></ruby>うことが できますか？"], "travel": ["ホテルで <ruby>荷物<rt>にもつ</rt></ruby>を <ruby>預<rt>あず</rt></ruby>けることが できますか？", "ここで <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>ることが できますか？", "あなたの <ruby>町<rt>まち</rt></ruby>で <ruby>何<rt>なに</rt></ruby>を することが できますか？", "<ruby>旅行<rt>りょこう</rt></ruby>で いちばん <ruby>好<rt>す</rt></ruby>きなことは <ruby>何<rt>なん</rt></ruby>ですか？（〜ことです）", "<ruby>空港<rt>くうこう</rt></ruby>や <ruby>駅<rt>えき</rt></ruby>で Wi-Fiを <ruby>使<rt>つか</rt></ruby>うことが できますか？", "あなたの <ruby>国<rt>くに</rt></ruby>で <ruby>温泉<rt>おんせん</rt></ruby>に <ruby>入<rt>はい</rt></ruby>ることが できますか？", "あなたの <ruby>町<rt>まち</rt></ruby>で おいしい <ruby>日本料理<rt>にほんりょうり</rt></ruby>を <ruby>食<rt>た</rt></ruby>べることが できますか？", "<ruby>日本<rt>にほん</rt></ruby>の <ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>電話<rt>でんわ</rt></ruby>を かけることが できますか？"]}, "personas_speak": {"student": ["あなたの趣味は何ですか？", "ひらがなとカタカナを書くことができますか？", "どんな料理を作ることができますか？", "あなたの友だちの趣味は何ですか？", "日本語の歌を歌うことができますか？", "ギターやピアノをひくことができますか？", "あなたの学校の図書館で何をすることができますか？", "漢字をいくつぐらい読むことができますか？"], "worker": ["お休みの日の趣味は何ですか？", "車を運転することができますか？", "あなたの仕事は家ですることができますか？", "会社の人の趣味は何ですか？", "会社の近くでおいしいランチを食べることができますか？", "仕事で英語や日本語を使うことができますか？", "仕事のあとで、ゆっくり休むことができますか？", "夏に長いお休みを取ることができますか？"], "life": ["ご家族の趣味は何ですか？", "泳ぐことができますか？自転車に乗ることができますか？", "はしを使うことができますか？", "あなたの好きなことは何ですか？", "朝早く起きることができますか？", "からい料理を食べることができますか？", "あなたの家の近くで散歩することができますか？", "家でペットを飼うことができますか？"], "travel": ["ホテルで荷物を預けることができますか？", "ここで写真を撮ることができますか？", "あなたの町で何をすることができますか？", "旅行でいちばん好きなことは何ですか？", "空港や駅でワイファイを使うことができますか？", "あなたの国で温泉に入ることができますか？", "あなたの町でおいしい日本料理を食べることができますか？", "日本の電車で電話をかけることができますか？"]}, "japan_scene": {"badge": {"en": "Scene: Talking About Hobbies & Special Skills"}, "situation_name": {"en": "Sharing Hobbies & Abilities"}, "situation_desc": {"en": "Introduce your hobby with 〜ことです and ask about skills with 〜ことができますか."}}};
+const R2_AUDIO_MAP = {"わたしの趣味はカフェで本を読むことです。": "2e8906b38822bf01_3c", "ガルシアさんはピアノをひくことができます。": "7705043d4c945ef2_3f", "すみません、ここでクレジットカードを使うことができますか？": "b6bed5cec7e7854a_57", "わたしは車を運転することができます。": "843d184c6c578c12_36", "趣味は映画を見ることです。": "1b7ef801dcbe22fe_27", "趣味は写真を撮ることです。": "86c12059a2d880c7_27", "趣味は音楽を聞くことです。": "3fd25522a3891bd6_27", "趣味は本を読むことです。": "d24f7a6b9e13c8eb_24", "趣味は料理を作ることです。": "a515ba20ad3606b0_27", "趣味はおいしいものを食べることです。": "904a9fb6e070c005_36", "趣味は旅行することです。": "45d9d58cdea5459a_24", "趣味はゲームをすることです。": "8fa31d688f576a05_2a", "趣味はカフェに行くことです。": "ec88a309c43df0c8_2a", "趣味は歌を歌うことです。": "f291e9599b02859f_24", "ひらがなを読むことができます。": "a0445cac6d262549_2d", "日本料理を作ることができます。": "9a1e5ae61a397f9e_2d", "ここでワイファイを使うことができますか？": "122b773388322672_3c", "わたしは泳ぐことができません。": "40bbb113b59e37a3_2d", "日本語を少し話すことができます。": "65eaaaa625556a83_30", "自転車に乗ることができます。": "c6f8520147ffcf80_2a", "まだ漢字を書くことができません。": "b89f8947e738b8fe_30", "わたしは車を運転することができません。": "0c0bd319664de200_39", "クレジットカードで払うことができますか？": "5dbb642f45969662_3c", "ネットで予約することができますか？": "ebb0174ba0d550c9_33", "この図書館で本を借りることができますか？": "f781d5c6f8c2a98f_3c", "あの店でおいしいラーメンを食べることができます。": "0533c03896dee3ba_48", "あなたの趣味は何ですか？": "809546a3842f3988_24", "ひらがなとカタカナを書くことができますか？": "802a916431a115ef_3f", "どんな料理を作ることができますか？": "de7ed8823dc97e9d_33", "あなたの友だちの趣味は何ですか？": "010542be4f31f098_30", "日本語の歌を歌うことができますか？": "edaf3da8e19ccec7_33", "ギターやピアノをひくことができますか？": "b9b26eed5799ad4f_39", "あなたの学校の図書館で何をすることができますか？": "58714f33b50fb57a_48", "漢字をいくつぐらい読むことができますか？": "9d2b9d4c66588c71_3c", "お休みの日の趣味は何ですか？": "cd841d4b39ae1361_2a", "車を運転することができますか？": "4bde21f9bf35d947_2d", "あなたの仕事は家ですることができますか？": "4d077c8e59387d7e_3c", "会社の人の趣味は何ですか？": "f4048720f540801c_27", "会社の近くでおいしいランチを食べることができますか？": "f21b532f26d6490e_4e", "仕事で英語や日本語を使うことができますか？": "9bdd31bfb736cdcc_3f", "仕事のあとで、ゆっくり休むことができますか？": "f94cb255e94ef4a0_42", "夏に長いお休みを取ることができますか？": "23e4239fdb5ea177_39", "ご家族の趣味は何ですか？": "678038c7e68dc490_24", "泳ぐことができますか？自転車に乗ることができますか？": "860de174f8098661_4e", "はしを使うことができますか？": "3728e5da4b629d7d_2a", "あなたの好きなことは何ですか？": "d605ccb863799473_2d", "朝早く起きることができますか？": "393903b4c2aa85d3_2d", "からい料理を食べることができますか？": "1b952e6d9b903260_36", "あなたの家の近くで散歩することができますか？": "1e90abd0d7e7dea1_42", "家でペットを飼うことができますか？": "01ccf73ffa9bc2b6_33", "ホテルで荷物を預けることができますか？": "2f39852eb86a37eb_39", "ここで写真を撮ることができますか？": "ccf5d37ba0c420da_33", "あなたの町で何をすることができますか？": "8f76e41e118ea2c7_39", "旅行でいちばん好きなことは何ですか？": "4d4c6c4623224ae9_36", "空港や駅でワイファイを使うことができますか？": "b58ccdfa5365bc5b_42", "あなたの国で温泉に入ることができますか？": "a715898332a39f66_3c", "あなたの町でおいしい日本料理を食べることができますか？": "38188f36c552e751_51", "日本の電車で電話をかけることができますか？": "94c043602a475b07_3f", "ガルシアさんの趣味は何ですか？": "e6c57826e81c1d0f_2d", "わたしの趣味は料理を作ることです！": "e9aebfb5851c135f_33", "すごいですね！日本料理も作ることができますか？": "53b2c169e109bf6a_45", "はい、カレーやみそ汁を作ることができますよ！": "182063a2cfaa1614_42"};
 const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);

@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-24",
-  "min_protected_fixes": 216,
-  "min_regression_checks": 229,
+  "version": "2026-12-25",
+  "min_protected_fixes": 217,
+  "min_regression_checks": 230,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1300,6 +1300,12 @@
       "category": "宿題(Homework)＆板書(Whiteboard)の案A完全統一リデザイン（黄色タイトル帯のみ・全タブ左青カレンダー・2タブ構成・テキスト宿題STEP6直行＆白青枠スリムカード統一・板書大画面スライド＆ライトボックス拡大・テキスト挿入表記）",
       "requirement": "①js/lesson_hub.jsおよびmypage.html(+public/)において、宿題(Homework)・日記・板書(Whiteboard)すべてにReviewタブと同一の左青カレンダー＆日付リスト・検索サイドバーを配置し、絵文字を全廃して日英UI完全対応とすること。②宿題タブの1行タイトル帯(.lhr-hw-hero『宿題・日記の提出』)のみやさしい黄色(#FEF9E7/枠#EAD69A)とし、カレンダー・カード(.lhr-hw-card白背景＋青枠#CEDEF2)・ボタン・0件時Emptyアイコン(#F2F8FF)はすべてReview/板書と同一の青トーンに統一すること。③宿題サブタブは『出ている宿題・クイズ』『日記・赤ペン添削』の2タブのみ(すべて表示なし)とし、テキスト宿題はSTEP 6 Homework(?step=6&hw=1)直行リンク＆完了切替、復習ミニクイズも同一スリムカードからクリック展開・採点できるようにすること。④板書タブは最新日デフォルトの大画面スライドビューア＋複数枚サムネイル＋クリック拡大ライトボックス(日記赤ペン写真も対応)を備え、先生スタジオのボタン名を『テキスト挿入』とすること（PC1280px・スマホ390px横はみ出し0px）",
       "automated_check": "verify_all_regressions.py:G200 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html?mode=lesson Verifying Yellow-Only Homework Hero, Unified Blue Left Calendars & Empty Icons, 2 Sub-Tabs Only, Direct ?step=6&hw=1 Link, Expandable Mini-Quiz, Diary/Whiteboard Lightbox Zoom, Latest-Date Whiteboard Slides, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-217",
+      "category": "Stage 6 - Lesson 1（辞書形＋趣味は〜ことです／〜ことができます）Speaking Drill ＆ Talk About You の問題数大幅拡充（22問＆32問）＋公式R2 Neural2音声完全生成",
+      "requirement": "06_Stage6/Stage6-Lesson1.html において、①STEP 3 Speaking Drill を 6問から 22問（Part 1「趣味は〜ことです」10問：1G/2G/3G動詞網羅・〜ことができます混入ゼロ ＋ Part 2「〜ことができます / できません / できますか？」12問：肯定/否定/疑問/可能性・1G/2G/3G網羅）へ拡充すること、②STEP 4 Talk About You を全4ペルソナ（student / worker / life / travel）各3問から各8問（合計32問）へ拡充し、既習N5文法・自然なルビ・多音字安全読み（辛い→からい等）を徹底すること、③新規追加した全日本語音声を公式Google Cloud TTS(ja-JP-Neural2-B)でCloudflare R2へアップロードし、R2_AUDIO_MAPおよびdatabase/r2_tts_manifest.js(+public/)を100%同期＆PC1280px・スマホ390px横はみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G201 (Static Part 1/Part 2 Drill Count & Separation Audit, 4-Persona x 8-Question Audit, R2_AUDIO_MAP & Manifest 100% Sync Audit + PC 1280px & Mobile 390px Real Chrome E2E Verifying 22 Drills Toggle/Reveal, 32 Persona Questions & Audio Map Coverage, and Zero Overflow)"
     }
   ]
 }

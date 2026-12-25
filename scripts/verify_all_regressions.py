@@ -18380,6 +18380,142 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G200: 宿題＆板書 案A完全統一リデザイン（黄色ヒーロー帯のみ・左青カレンダー全タブ統一・2タブ構成・テキスト宿題STEP6直行＆白青枠スリムクイズ展開・日記/板書ライトボックス拡大・0件同色青統一・テキスト挿入表記）＋PC1280/スマホ390実Chrome E2E OK (FIX-216)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G201] Stage 6-1 Speaking Drill（22問：Part 1 10問 + Part 2 12問）＆ Talk About You（4ペルソナ×8問＝計32問）大幅拡充＋R2音声100%整合＋実Chrome E2E (FIX-217)
+    # -----------------------------------------------------------------
+    g201_issues = []
+    _s61_201_path = '06_Stage6/Stage6-Lesson1.html'
+    _s61_201_html = read_text(_s61_201_path)
+    _m201_p1 = re.search(r'id="drill-grid-desu">([\s\S]*?)</div>\s*<div class="sub-part-bar dekiru-bar"', _s61_201_html)
+    _m201_p2 = re.search(r'id="drill-grid-dekiru">([\s\S]*?)</div>\s*</div>\s*</section>', _s61_201_html)
+    if not _m201_p1 or not _m201_p2:
+        g201_issues.append(f"{_s61_201_path} に #drill-grid-desu または #drill-grid-dekiru が見つかりません")
+    else:
+        _p1_cnt201 = len(re.findall(r'class="drill-card"', _m201_p1.group(1)))
+        _p2_cnt201 = len(re.findall(r'class="drill-card"', _m201_p2.group(1)))
+        if _p1_cnt201 < 10:
+            g201_issues.append(f"Stage 6-1 Speaking Drill Part 1 が10問未満です ({_p1_cnt201})")
+        if _p2_cnt201 < 12:
+            g201_issues.append(f"Stage 6-1 Speaking Drill Part 2 が12問未満です ({_p2_cnt201})")
+        if 'ことができます' in _m201_p1.group(1) or 'できません' in _m201_p1.group(1):
+            g201_issues.append("Stage 6-1 Speaking Drill Part 1 に「ことができます/できません」が混入しています")
+
+    _m201_ld = re.search(r'const LESSON_DATA = (\{[^\n]+\});', _s61_201_html)
+    _m201_r2 = re.search(r'const R2_AUDIO_MAP = (\{[^\n]+\});', _s61_201_html)
+    if not _m201_ld or not _m201_r2:
+        g201_issues.append(f"{_s61_201_path} に LESSON_DATA または R2_AUDIO_MAP がありません")
+    else:
+        try:
+            _ld201 = json.loads(_m201_ld.group(1))
+            _r2m201 = json.loads(_m201_r2.group(1))
+            _man201 = set(json.loads(read_text('database/r2_tts_manifest.json')).get('hashes', []))
+            _no_js201 = re.sub(r'<script[\s\S]*?</script>', '', _s61_201_html)
+            _all_sp201 = set(re.findall(r'data-speak="([^"]+)"', _no_js201))
+            for _pk201 in ('student', 'worker', 'life', 'travel'):
+                _pq201 = (_ld201.get('personas') or {}).get(_pk201, [])
+                _ps201 = (_ld201.get('personas_speak') or {}).get(_pk201, [])
+                if len(_pq201) < 8 or len(_ps201) != len(_pq201):
+                    g201_issues.append(f"Stage 6-1 Talk About You({_pk201}) 件数不足またはspeak不一致: q={len(_pq201)}, sp={len(_ps201)}")
+                _all_sp201.update(_ps201)
+            _miss_m201 = [s for s in sorted(_all_sp201) if s not in _r2m201]
+            _miss_r201 = [s for s in sorted(_all_sp201) if s in _r2m201 and _r2m201[s] not in _man201]
+            if _miss_m201:
+                g201_issues.append(f"Stage 6-1 R2_AUDIO_MAP 未登録音声あり: {_miss_m201[:3]}")
+            if _miss_r201:
+                g201_issues.append(f"Stage 6-1 R2マニフェスト未登録音声あり: {_miss_r201[:3]}")
+        except Exception as _e201:
+            g201_issues.append(f"Stage 6-1 JSON解析エラー: {_e201}")
+    if read_text('database/r2_tts_manifest.js') != read_text('public/database/r2_tts_manifest.js'):
+        g201_issues.append("database/r2_tts_manifest.js と public/database/r2_tts_manifest.js が不一致です")
+
+    def _e2e_run_G201(g201_issues=g201_issues, _s61_201_path=_s61_201_path):
+        import http.server as _hs201, threading as _th201, html as _html201
+        _g201_inj = r"""<script>
+        window.__g201Errs = [];
+        window.addEventListener('error', function(e) { window.__g201Errs.push(String(e.message || e)); });
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: window.__g201Errs.slice(), personas: {} };
+            try {
+              if (typeof showStep === 'function') showStep(3);
+              const p1Cards = document.querySelectorAll('#drill-grid-desu .drill-card');
+              const p2Cards = document.querySelectorAll('#drill-grid-dekiru .drill-card');
+              out.p1Count = p1Cards.length;
+              out.p2Count = p2Cards.length;
+              out.totalDrills = document.querySelectorAll('#panel-3 .drill-card').length;
+              if (typeof revealAllDrills === 'function') revealAllDrills(true);
+              out.revealedAll = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+              if (typeof revealAllDrills === 'function') revealAllDrills(false);
+              out.hiddenAll = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+              if (p1Cards[0]) p1Cards[0].click();
+              out.singleToggle = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+              out.step3Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              if (typeof showStep === 'function') showStep(4);
+              let missingAudio = 0;
+              ['student', 'worker', 'life', 'travel'].forEach(function(pk) {
+                if (typeof setPersona === 'function') setPersona(pk);
+                const cards = document.querySelectorAll('#persona-q-list .pq-card');
+                out.personas[pk] = cards.length;
+                cards.forEach(function(c) {
+                  const btn = c.querySelector('.audio-btn');
+                  const sp = btn ? (btn.dataset.speak || '') : '';
+                  if (!sp || !R2_AUDIO_MAP[sp]) missingAudio++;
+                });
+              });
+              out.missingPersonaAudio = missingAudio;
+              out.step4Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g201_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G201Handler(_hs201.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/06_Stage6/Stage6-Lesson1.html':
+                    data = read_text(_s61_201_path).replace('</body>', _g201_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv201 = _hs201.ThreadingHTTPServer(('127.0.0.1', 0), _G201Handler)
+        _port201 = _srv201.server_address[1]
+        _th201.Thread(target=_srv201.serve_forever, daemon=True).start()
+        try:
+            for _ws201 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd201:
+                    _r201 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws201}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd201}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port201}/06_Stage6/Stage6-Lesson1.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m201 = re.search(r'<div id="__g201_res__">([\s\S]*?)</div>', _r201.stdout)
+                _res201 = json.loads(_html201.unescape(_m201.group(1))) if _m201 else None
+                if (not _res201 or not _res201.get('ok') or _res201.get('errs')
+                    or _res201.get('p1Count', 0) < 10 or _res201.get('p2Count', 0) < 12
+                    or _res201.get('totalDrills', 0) < 22
+                    or _res201.get('revealedAll') != _res201.get('totalDrills')
+                    or _res201.get('hiddenAll') != 0 or _res201.get('singleToggle') != 1
+                    or any(_res201.get('personas', {}).get(k, 0) < 8 for k in ('student', 'worker', 'life', 'travel'))
+                    or _res201.get('missingPersonaAudio', 1) != 0
+                    or _res201.get('step3Overflow', 99) > 2 or _res201.get('step4Overflow', 99) > 2):
+                    g201_issues.append(f"実Chrome E2E Stage 6-1 ドリル＆インタビュー拡充(G201 {_ws201}): {_res201}")
+        finally:
+            _srv201.shutdown()
+
+    _register_g_e2e(
+        'G201', tags=('textbooks',), hints=('06_Stage6/Stage6-Lesson1.html',),
+        issues=g201_issues, run_fn=_e2e_run_G201,
+        only_if_static_ok=True,
+        fail_fn=lambda g201_issues=g201_issues: fail("G201: Stage 6-1 Speaking Drill(22問)＆Talk About You(4ペルソナ×8問＝32問)拡充＋R2音声100%整合＋実Chrome E2E (FIX-217)", "; ".join(g201_issues[:5])),
+        ok_fn=lambda: ok("G201: Stage 6-1 Speaking Drill(22問：Part 1 10問 + Part 2 12問)＆Talk About You(4ペルソナ×8問＝計32問)大幅拡充・公式R2 Neural2音声100%整合・全開閉/ペルソナ切替＆PC1280/スマホ390横はみ出し0px実Chrome E2E OK (FIX-217)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
