@@ -1,0 +1,1228 @@
+/**
+ * Tabito Japanese — Production Cloudflare Workers API & Private R2 Auth Gateway
+ * Domain: tabitojapanese.com (API: api.tabitojapanese.com)
+ *
+ * Implements 10,000+ user & multi-teacher foundation (Checklist #1-#7):
+ *  #1 Reason-separated entitlements (selfPaid / teacherSeat / promo) + Teacher-paid vs Student-self billing
+ *  #2 All user data & private R2 media under users/{uid}/... + 1-button complete account deletion
+ *  #3 UTC timestamps (createdAtUtc) + local lessonDate + user timezone
+ *  #4 Server-side daily usage counters (usage/{uid}/{YYYY-MM-DD}) + WebP magic-byte & 500KB limit
+ *  #5 unitIds / tags / teacherId fields built into all lesson records from day one
+ *  #6 Immediate private R2 file cleanup on media/record deletion
+ *  #7 Multi-teacher tenant isolation (teacherIds[]) + one-time expiring invite links + legacy student 1-tap migration
+ *
+ * Zero external runtime dependencies — pure Web Crypto + Cloudflare Workers ES Modules.
+ */
+
+const FIREBASE_JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
+const FIRESTORE_SCOPE = 'https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/identitytoolkit';
+
+const ALLOWED_MEDIA_CATEGORIES = new Set(['boards', 'diaries', 'corrections', 'migrated']);
+const SAFE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const SAFE_UID_RE = /^[A-Za-z0-9_-]{3,128}$/;
+const SAFE_LEGACY_ID_RE = /^[A-Za-z0-9_-]{1,32}$/;
+
+let cachedJwks = { keys: null, expiresAt: 0 };
+let cachedSaToken = { token: null, expiresAt: 0 };
+
+// ============================================================================
+// Pure helpers (exported for automated unit & regression testing)
+// ============================================================================
+
+export function isWebpMagicBytes(bytes) {
+  if (!bytes || bytes.length < 12) return false;
+  // "RIFF" (0..3) and "WEBP" (8..11)
+  return (
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  );
+}
+
+export function isValidPrivateMediaKey(key) {
+  if (typeof key !== 'string' || !key.startsWith('private/users/')) return false;
+  if (key.includes('..') || key.includes('//') || key.includes('\\')) return false;
+  const parts = key.split('/');
+  // private / users / {uid} / {category} / {filename}.webp
+  if (parts.length !== 5) return false;
+  const [, usersLiteral, uid, category, filename] = parts;
+  if (usersLiteral !== 'users') return false;
+  if (!SAFE_UID_RE.test(uid)) return false;
+  if (!ALLOWED_MEDIA_CATEGORIES.has(category)) return false;
+  if (!/^[A-Za-z0-9._-]{3,120}\.webp$/.test(filename)) return false;
+  return true;
+}
+
+export function extractOwnerUidFromMediaKey(key) {
+  if (!isValidPrivateMediaKey(key)) return null;
+  return key.split('/')[2];
+}
+
+export function canAccessTargetUser({ actorUid, actorRole, targetUid, targetUserDoc }) {
+  if (!actorUid || !targetUid) return false;
+  if (actorUid === targetUid) return true;
+  if (actorRole === 'owner') return true;
+  if (actorRole === 'teacher') {
+    const tids = Array.isArray(targetUserDoc && targetUserDoc.teacherIds)
+      ? targetUserDoc.teacherIds
+      : [];
+    return tids.includes(actorUid);
+  }
+  return false;
+}
+
+export function evaluateProEntitlements(entitlements, nowMs = Date.now()) {
+  const ent = entitlements && typeof entitlements === 'object' ? entitlements : {};
+  const isActiveBox = (box) => {
+    if (!box || box.active !== true) return false;
+    if (!box.expiresAtUtc) return true;
+    const expMs = Date.parse(box.expiresAtUtc);
+    return Number.isFinite(expMs) && expMs > nowMs;
+  };
+  const reasons = [];
+  if (isActiveBox(ent.selfPaid)) reasons.push('selfPaid');
+  if (isActiveBox(ent.teacherSeat)) reasons.push('teacherSeat');
+  if (isActiveBox(ent.promo)) reasons.push('promo');
+  return { isPro: reasons.length > 0, activeReasons: reasons };
+}
+
+export function applyTeacherSeatMutation(existingEntitlements, { action, teacherId, nowIso }) {
+  // Never touches selfPaid or promo boxes!
+  const base = existingEntitlements && typeof existingEntitlements === 'object'
+    ? JSON.parse(JSON.stringify(existingEntitlements))
+    : {};
+  if (action === 'grant') {
+    base.teacherSeat = {
+      active: true,
+      grantedByTeacherId: teacherId,
+      updatedAtUtc: nowIso
+    };
+  } else if (action === 'revoke') {
+    if (!base.teacherSeat || base.teacherSeat.grantedByTeacherId === teacherId || !teacherId) {
+      base.teacherSeat = {
+        active: false,
+        grantedByTeacherId: null,
+        revokedByTeacherId: teacherId || null,
+        updatedAtUtc: nowIso
+      };
+    }
+  }
+  return base;
+}
+
+export function buildCorsHeaders(request, env) {
+  const origin = request.headers.get('Origin') || '';
+  const allowedList = String((env && env.ALLOWED_ORIGINS) || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const allowPages = String((env && env.ALLOW_PAGES_DEV_ORIGINS) || 'false') === 'true';
+
+  let allowOrigin = '';
+  if (origin && allowedList.includes(origin)) {
+    allowOrigin = origin;
+  } else if (allowPages && /^https:\/\/[a-z0-9-]+\.pages\.dev$/i.test(origin)) {
+    allowOrigin = origin;
+  }
+
+  const headers = {
+    'Vary': 'Origin',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+    'Access-Control-Max-Age': '86400',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer'
+  };
+  if (allowOrigin) {
+    headers['Access-Control-Allow-Origin'] = allowOrigin;
+  }
+  return headers;
+}
+
+function jsonResponse(data, status = 200, corsHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...corsHeaders
+    }
+  });
+}
+
+function base64UrlDecodeToBytes(b64url) {
+  const pad = '='.repeat((4 - (b64url.length % 4)) % 4);
+  const b64 = (b64url + pad).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function bytesToBase64Url(bytes) {
+  let bin = '';
+  const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function bytesToHex(bytes) {
+  return Array.from(new Uint8Array(bytes))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function constantTimeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function getTodayUtcDate(nowMs = Date.now()) {
+  return new Date(nowMs).toISOString().slice(0, 10);
+}
+
+function randomTokenHex(byteLen = 24) {
+  const buf = new Uint8Array(byteLen);
+  crypto.getRandomValues(buf);
+  return bytesToHex(buf);
+}
+
+// ============================================================================
+// HMAC-SHA256 short-lived media URL signing (for safe <img> rendering)
+// ============================================================================
+
+export async function signMediaAccess({ key, actorUid, expSec, secret }) {
+  const enc = new TextEncoder();
+  const cryptoKey = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(String(secret)),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const payload = `${key}|${actorUid}|${expSec}`;
+  const sigBuf = await crypto.subtle.sign('HMAC', cryptoKey, enc.encode(payload));
+  return bytesToBase64Url(new Uint8Array(sigBuf));
+}
+
+export async function verifyMediaSignature({ key, actorUid, expSec, sig, secret, nowSec = Math.floor(Date.now() / 1000) }) {
+  if (!key || !actorUid || !sig || !secret) return false;
+  const exp = Number(expSec);
+  if (!Number.isFinite(exp) || exp < nowSec) return false;
+  const expected = await signMediaAccess({ key, actorUid, expSec: exp, secret });
+  return constantTimeEqual(expected, String(sig));
+}
+
+// ============================================================================
+// Firebase Auth ID Token Verification (RS256 via official Google JWKS)
+// ============================================================================
+
+async function fetchFirebaseJwks(fetcher = fetch) {
+  const now = Date.now();
+  if (cachedJwks.keys && cachedJwks.expiresAt > now) {
+    return cachedJwks.keys;
+  }
+  const resp = await fetcher(FIREBASE_JWK_URL);
+  if (!resp.ok) throw new Error(`JWKS fetch failed: ${resp.status}`);
+  const data = await resp.json();
+  const cc = resp.headers.get('Cache-Control') || '';
+  const m = cc.match(/max-age=(\d+)/i);
+  const ttlMs = m ? Math.min(Number(m[1]) * 1000, 6 * 3600 * 1000) : 3600 * 1000;
+  cachedJwks = { keys: data.keys || [], expiresAt: now + ttlMs };
+  return cachedJwks.keys;
+}
+
+export async function verifyFirebaseIdToken(idToken, projectId, fetcher = fetch) {
+  if (!idToken || typeof idToken !== 'string') throw new Error('Missing ID token');
+  const parts = idToken.split('.');
+  if (parts.length !== 3) throw new Error('Malformed JWT');
+
+  const header = JSON.parse(new TextDecoder().decode(base64UrlDecodeToBytes(parts[0])));
+  const payload = JSON.parse(new TextDecoder().decode(base64UrlDecodeToBytes(parts[1])));
+  if (header.alg !== 'RS256' || !header.kid) throw new Error('Invalid JWT header');
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (payload.aud !== projectId) throw new Error('Invalid JWT aud');
+  if (payload.iss !== `https://securetoken.google.com/${projectId}`) throw new Error('Invalid JWT iss');
+  if (!payload.sub || typeof payload.sub !== 'string') throw new Error('Missing JWT sub');
+  if (typeof payload.exp !== 'number' || payload.exp <= nowSec) throw new Error('Expired JWT');
+  if (typeof payload.iat !== 'number' || payload.iat > nowSec + 300) throw new Error('Future JWT iat');
+
+  const jwks = await fetchFirebaseJwks(fetcher);
+  const jwk = jwks.find((k) => k.kid === header.kid);
+  if (!jwk) throw new Error('Signing key not found');
+
+  const cryptoKey = await crypto.subtle.importKey(
+    'jwk',
+    jwk,
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+    false,
+    ['verify']
+  );
+  const sigBytes = base64UrlDecodeToBytes(parts[2]);
+  const dataBytes = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+  const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', cryptoKey, sigBytes, dataBytes);
+  if (!valid) throw new Error('Invalid JWT signature');
+
+  return {
+    uid: payload.sub,
+    email: payload.email || '',
+    emailVerified: !!payload.email_verified,
+    name: payload.name || '',
+    role: payload.role || 'student',
+    claims: payload
+  };
+}
+
+// ============================================================================
+// Google Service Account OAuth2 Token & Firestore REST Client
+// ============================================================================
+
+function pemToPkcs8Bytes(pem) {
+  const clean = String(pem || '')
+    .replace(/\\n/g, '\n')
+    .replace(/-----BEGIN PRIVATE KEY-----/g, '')
+    .replace(/-----END PRIVATE KEY-----/g, '')
+    .replace(/\s+/g, '');
+  const bin = atob(clean);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function getServiceAccountAccessToken(env, fetcher = fetch) {
+  const now = Date.now();
+  if (cachedSaToken.token && cachedSaToken.expiresAt > now + 60000) {
+    return cachedSaToken.token;
+  }
+  const email = env.FIREBASE_CLIENT_EMAIL;
+  const privateKeyPem = env.FIREBASE_PRIVATE_KEY;
+  if (!email || !privateKeyPem) {
+    throw new Error('Server missing FIREBASE_CLIENT_EMAIL / FIREBASE_PRIVATE_KEY');
+  }
+  const nowSec = Math.floor(now / 1000);
+  const headerB64 = bytesToBase64Url(new TextEncoder().encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const claimB64 = bytesToBase64Url(new TextEncoder().encode(JSON.stringify({
+    iss: email,
+    scope: FIRESTORE_SCOPE,
+    aud: GOOGLE_TOKEN_URL,
+    iat: nowSec,
+    exp: nowSec + 3600
+  })));
+  const key = await crypto.subtle.importKey(
+    'pkcs8',
+    pemToPkcs8Bytes(privateKeyPem),
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign(
+    'RSASSA-PKCS1-v1_5',
+    key,
+    new TextEncoder().encode(`${headerB64}.${claimB64}`)
+  );
+  const assertion = `${headerB64}.${claimB64}.${bytesToBase64Url(new Uint8Array(sig))}`;
+  const resp = await fetcher(GOOGLE_TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${encodeURIComponent(assertion)}`
+  });
+  if (!resp.ok) {
+    throw new Error(`Service account token error: ${resp.status}`);
+  }
+  const json = await resp.json();
+  cachedSaToken = {
+    token: json.access_token,
+    expiresAt: now + (Number(json.expires_in || 3600) * 1000)
+  };
+  return cachedSaToken.token;
+}
+
+export function toFirestoreValue(val) {
+  if (val === null || val === undefined) return { nullValue: null };
+  if (typeof val === 'boolean') return { booleanValue: val };
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val)) return { integerValue: '0' };
+    return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+  }
+  if (typeof val === 'string') return { stringValue: val };
+  if (Array.isArray(val)) return { arrayValue: { values: val.map((v) => toFirestoreValue(v)) } };
+  if (typeof val === 'object') {
+    const fields = {};
+    for (const [k, v] of Object.entries(val)) {
+      if (v !== undefined) fields[k] = toFirestoreValue(v);
+    }
+    return { mapValue: { fields } };
+  }
+  return { stringValue: String(val) };
+}
+
+export function fromFirestoreValue(fv) {
+  if (!fv || typeof fv !== 'object') return null;
+  if ('nullValue' in fv) return null;
+  if ('booleanValue' in fv) return !!fv.booleanValue;
+  if ('integerValue' in fv) return Number(fv.integerValue);
+  if ('doubleValue' in fv) return Number(fv.doubleValue);
+  if ('stringValue' in fv) return fv.stringValue;
+  if ('timestampValue' in fv) return fv.timestampValue;
+  if ('arrayValue' in fv) return (fv.arrayValue.values || []).map((v) => fromFirestoreValue(v));
+  if ('mapValue' in fv) {
+    const out = {};
+    for (const [k, v] of Object.entries(fv.mapValue.fields || {})) {
+      out[k] = fromFirestoreValue(v);
+    }
+    return out;
+  }
+  return null;
+}
+
+export function fromFirestoreDoc(doc) {
+  if (!doc || !doc.fields) return null;
+  const out = {};
+  for (const [k, v] of Object.entries(doc.fields)) {
+    out[k] = fromFirestoreValue(v);
+  }
+  if (doc.name) {
+    out._docId = doc.name.split('/').pop();
+  }
+  return out;
+}
+
+function createDefaultFirestoreAdmin(env, fetcher = fetch) {
+  const projectId = env.FIREBASE_PROJECT_ID;
+  const root = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents`;
+
+  const req = async (method, path, body = null, query = '') => {
+    const token = await getServiceAccountAccessToken(env, fetcher);
+    const url = `${root}/${path}${query ? `?${query}` : ''}`;
+    const opts = {
+      method,
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        ...(body ? { 'Content-Type': 'application/json' } : {})
+      },
+      ...(body ? { body: JSON.stringify(body) } : {})
+    };
+    return fetcher(url, opts);
+  };
+
+  return {
+    async getDoc(docPath) {
+      const resp = await req('GET', docPath);
+      if (resp.status === 404) return null;
+      if (!resp.ok) throw new Error(`Firestore GET ${docPath} failed: ${resp.status}`);
+      return fromFirestoreDoc(await resp.json());
+    },
+    async setDoc(docPath, data, mergeFields = null) {
+      const fields = {};
+      for (const [k, v] of Object.entries(data)) {
+        if (v !== undefined) fields[k] = toFirestoreValue(v);
+      }
+      const query = Array.isArray(mergeFields) && mergeFields.length > 0
+        ? mergeFields.map((f) => `updateMask.fieldPaths=${encodeURIComponent(f)}`).join('&')
+        : '';
+      const resp = await req('PATCH', docPath, { fields }, query);
+      if (!resp.ok) throw new Error(`Firestore SET ${docPath} failed: ${resp.status}`);
+      return fromFirestoreDoc(await resp.json());
+    },
+    async deleteDoc(docPath) {
+      const resp = await req('DELETE', docPath);
+      if (resp.status === 404) return true;
+      if (!resp.ok) throw new Error(`Firestore DELETE ${docPath} failed: ${resp.status}`);
+      return true;
+    },
+    async listDocs(collectionPath, pageSize = 200) {
+      const docs = [];
+      let pageToken = '';
+      do {
+        const q = `pageSize=${pageSize}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`;
+        const resp = await req('GET', collectionPath, null, q);
+        if (resp.status === 404) break;
+        if (!resp.ok) throw new Error(`Firestore LIST ${collectionPath} failed: ${resp.status}`);
+        const json = await resp.json();
+        for (const d of json.documents || []) {
+          docs.push(fromFirestoreDoc(d));
+        }
+        pageToken = json.nextPageToken || '';
+      } while (pageToken);
+      return docs;
+    },
+    async deleteAuthUser(uid) {
+      const token = await getServiceAccountAccessToken(env, fetcher);
+      const url = `https://identitytoolkit.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/accounts:delete`;
+      const resp = await fetcher(url, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ localId: uid })
+      });
+      return resp.ok;
+    }
+  };
+}
+
+async function verifyLegacyStudentPasscode(env, legacyStudentId, passcode, fetcher = fetch) {
+  const apiKey = env.FIREBASE_WEB_API_KEY;
+  if (!apiKey) throw new Error('Server missing FIREBASE_WEB_API_KEY');
+  const email = `${legacyStudentId}@student.haku.local`;
+  const resp = await fetcher(
+    `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: String(passcode), returnSecureToken: false })
+    }
+  );
+  return resp.ok;
+}
+
+function decodeBase64DataUrl(dataUrl) {
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) return null;
+  const idx = dataUrl.indexOf(';base64,');
+  if (idx < 0) return null;
+  const mime = dataUrl.slice(5, idx).toLowerCase();
+  const b64 = dataUrl.slice(idx + 8);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return { mime, bytes };
+}
+
+// ============================================================================
+// Main Router Factory (supports dependency injection for automated tests)
+// ============================================================================
+
+export function createWorkerHandler(deps = {}) {
+  return {
+    async fetch(request, env, ctx) {
+      const cors = buildCorsHeaders(request, env);
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: cors });
+      }
+
+      const url = new URL(request.url);
+      const path = url.pathname;
+      const fetcher = deps.fetch || fetch;
+      const nowMs = deps.now ? deps.now() : Date.now();
+      const nowIso = new Date(nowMs).toISOString();
+      const todayUtc = getTodayUtcDate(nowMs);
+      const db = deps.db || createDefaultFirestoreAdmin(env, fetcher);
+      const verifyToken = deps.verifyFirebaseIdToken || ((tok) => verifyFirebaseIdToken(tok, env.FIREBASE_PROJECT_ID, fetcher));
+      const verifyLegacy = deps.verifyLegacyStudentPasscode || ((sid, pw) => verifyLegacyStudentPasscode(env, sid, pw, fetcher));
+      const r2 = env.PRIVATE_MEDIA;
+
+      // Health check (public, no sensitive data)
+      if (path === '/api/health' && request.method === 'GET') {
+        return jsonResponse({
+          ok: true,
+          service: 'tabito-api',
+          domain: env.APP_DOMAIN || 'tabitojapanese.com',
+          utc: nowIso
+        }, 200, cors);
+      }
+
+      // Signed private media GET (allows <img> tags with HMAC-signed short-lived URL OR Bearer token)
+      if (path === '/api/media/file' && request.method === 'GET') {
+        try {
+          const key = url.searchParams.get('key') || '';
+          if (!isValidPrivateMediaKey(key)) {
+            return jsonResponse({ ok: false, error: 'invalid_media_key' }, 400, cors);
+          }
+          const targetUid = extractOwnerUidFromMediaKey(key);
+          const sig = url.searchParams.get('sig');
+          const exp = url.searchParams.get('exp');
+          const actorParam = url.searchParams.get('actor');
+
+          let authorized = false;
+          if (sig && exp && actorParam) {
+            authorized = await verifyMediaSignature({
+              key,
+              actorUid: actorParam,
+              expSec: Number(exp),
+              sig,
+              secret: env.MEDIA_SIGNING_SECRET,
+              nowSec: Math.floor(nowMs / 1000)
+            });
+          } else {
+            const authHeader = request.headers.get('Authorization') || '';
+            const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+            if (token) {
+              const actor = await verifyToken(token);
+              const actorDoc = await db.getDoc(`users/${actor.uid}`);
+              const actorRole = (actorDoc && actorDoc.role) || actor.role || 'student';
+              const targetDoc = actor.uid === targetUid ? actorDoc : await db.getDoc(`users/${targetUid}`);
+              authorized = canAccessTargetUser({ actorUid: actor.uid, actorRole, targetUid, targetUserDoc: targetDoc });
+            }
+          }
+
+          if (!authorized) {
+            return jsonResponse({ ok: false, error: 'forbidden' }, 403, cors);
+          }
+          if (!r2) {
+            return jsonResponse({ ok: false, error: 'r2_not_configured' }, 503, cors);
+          }
+          const obj = await r2.get(key);
+          if (!obj) {
+            return jsonResponse({ ok: false, error: 'not_found' }, 404, cors);
+          }
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': (obj.httpMetadata && obj.httpMetadata.contentType) || 'image/webp',
+              'Cache-Control': 'private, max-age=300',
+              ...cors
+            }
+          });
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'media_read_failed', message: String(err.message || err) }, 401, cors);
+        }
+      }
+
+      // All remaining endpoints require a valid Firebase Auth Bearer ID token
+      const authHeader = request.headers.get('Authorization') || '';
+      const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+      if (!bearerToken) {
+        return jsonResponse({ ok: false, error: 'unauthorized' }, 401, cors);
+      }
+
+      let actor;
+      try {
+        actor = await verifyToken(bearerToken);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: 'invalid_token', message: String(err.message || err) }, 401, cors);
+      }
+
+      const actorDoc = (await db.getDoc(`users/${actor.uid}`)) || {};
+      const actorRole = actorDoc.role || actor.role || 'student';
+
+      // ------------------------------------------------------------------
+      // 1. POST /api/media/upload — Private R2 WebP upload with auth + 500KB + daily counter
+      // ------------------------------------------------------------------
+      if (path === '/api/media/upload' && request.method === 'POST') {
+        try {
+          if (!r2) return jsonResponse({ ok: false, error: 'r2_not_configured' }, 503, cors);
+
+          const targetUid = url.searchParams.get('targetUid') || actor.uid;
+          const category = url.searchParams.get('category') || 'boards';
+          const lessonDate = url.searchParams.get('lessonDate') || todayUtc;
+
+          if (!SAFE_UID_RE.test(targetUid)) return jsonResponse({ ok: false, error: 'invalid_target_uid' }, 400, cors);
+          if (!ALLOWED_MEDIA_CATEGORIES.has(category)) return jsonResponse({ ok: false, error: 'invalid_category' }, 400, cors);
+          if (!SAFE_DATE_RE.test(lessonDate)) return jsonResponse({ ok: false, error: 'invalid_lesson_date' }, 400, cors);
+
+          const targetDoc = targetUid === actor.uid ? actorDoc : await db.getDoc(`users/${targetUid}`);
+          if (!canAccessTargetUser({ actorUid: actor.uid, actorRole, targetUid, targetUserDoc: targetDoc })) {
+            return jsonResponse({ ok: false, error: 'forbidden_target_user' }, 403, cors);
+          }
+
+          const maxBytes = Number(env.MAX_IMAGE_BYTES || 512000);
+          const buf = new Uint8Array(await request.arrayBuffer());
+          if (buf.byteLength === 0) {
+            return jsonResponse({ ok: false, error: 'empty_payload' }, 400, cors);
+          }
+          if (buf.byteLength > maxBytes) {
+            return jsonResponse({ ok: false, error: 'file_too_large', maxBytes, bytes: buf.byteLength }, 413, cors);
+          }
+          if (!isWebpMagicBytes(buf)) {
+            return jsonResponse({ ok: false, error: 'webp_only' }, 415, cors);
+          }
+
+          // Server-side daily upload counter (#4)
+          const usagePath = `users/${actor.uid}/usage/${todayUtc}`;
+          const usageDoc = (await db.getDoc(usagePath)) || { date: todayUtc, uploads: 0, aiCalls: 0 };
+          const dailyLimit = (actorRole === 'owner' || actorRole === 'teacher')
+            ? Number(env.DAILY_UPLOAD_LIMIT_TEACHER || 300)
+            : Number(env.DAILY_UPLOAD_LIMIT_STUDENT || 30);
+          const currentUploads = Number(usageDoc.uploads || 0);
+          if (currentUploads >= dailyLimit) {
+            return jsonResponse({ ok: false, error: 'daily_upload_limit_exceeded', limit: dailyLimit }, 429, cors);
+          }
+
+          const fileId = randomTokenHex(10);
+          const key = `private/users/${targetUid}/${category}/${lessonDate}_${fileId}.webp`;
+          await r2.put(key, buf, {
+            httpMetadata: { contentType: 'image/webp' },
+            customMetadata: {
+              ownerUid: targetUid,
+              uploadedBy: actor.uid,
+              category,
+              lessonDate,
+              createdAtUtc: nowIso
+            }
+          });
+
+          await db.setDoc(usagePath, {
+            date: todayUtc,
+            uploads: currentUploads + 1,
+            aiCalls: Number(usageDoc.aiCalls || 0),
+            updatedAtUtc: nowIso
+          }, ['date', 'uploads', 'aiCalls', 'updatedAtUtc']);
+
+          const ttl = Number(env.SIGNED_URL_TTL_SECONDS || 900);
+          const expSec = Math.floor(nowMs / 1000) + ttl;
+          const sig = await signMediaAccess({
+            key,
+            actorUid: actor.uid,
+            expSec,
+            secret: env.MEDIA_SIGNING_SECRET
+          });
+          const signedUrl = `${url.origin}/api/media/file?key=${encodeURIComponent(key)}&actor=${encodeURIComponent(actor.uid)}&exp=${expSec}&sig=${encodeURIComponent(sig)}`;
+
+          return jsonResponse({
+            ok: true,
+            key,
+            signedUrl,
+            bytes: buf.byteLength,
+            lessonDate,
+            createdAtUtc: nowIso,
+            dailyUploadsUsed: currentUploads + 1,
+            dailyUploadsLimit: dailyLimit
+          }, 201, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'upload_failed', message: String(err.message || err) }, 500, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 2. POST /api/media/sign — Batch short-lived signed URLs for authorized viewer
+      // ------------------------------------------------------------------
+      if (path === '/api/media/sign' && request.method === 'POST') {
+        try {
+          const body = await request.json();
+          const keys = Array.isArray(body && body.keys) ? body.keys.slice(0, 30) : [];
+          const ttl = Number(env.SIGNED_URL_TTL_SECONDS || 900);
+          const expSec = Math.floor(nowMs / 1000) + ttl;
+          const signed = {};
+          const targetCache = new Map();
+
+          for (const key of keys) {
+            if (!isValidPrivateMediaKey(key)) continue;
+            const targetUid = extractOwnerUidFromMediaKey(key);
+            if (!targetCache.has(targetUid)) {
+              targetCache.set(targetUid, targetUid === actor.uid ? actorDoc : await db.getDoc(`users/${targetUid}`));
+            }
+            const allowed = canAccessTargetUser({
+              actorUid: actor.uid,
+              actorRole,
+              targetUid,
+              targetUserDoc: targetCache.get(targetUid)
+            });
+            if (!allowed) continue;
+            const sig = await signMediaAccess({
+              key,
+              actorUid: actor.uid,
+              expSec,
+              secret: env.MEDIA_SIGNING_SECRET
+            });
+            signed[key] = `${url.origin}/api/media/file?key=${encodeURIComponent(key)}&actor=${encodeURIComponent(actor.uid)}&exp=${expSec}&sig=${encodeURIComponent(sig)}`;
+          }
+
+          return jsonResponse({ ok: true, expSec, urls: signed }, 200, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'sign_failed', message: String(err.message || err) }, 400, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 3. DELETE /api/media/delete — Immediate R2 file cleanup (#6)
+      // ------------------------------------------------------------------
+      if (path === '/api/media/delete' && (request.method === 'DELETE' || request.method === 'POST')) {
+        try {
+          if (!r2) return jsonResponse({ ok: false, error: 'r2_not_configured' }, 503, cors);
+          const body = await request.json();
+          const keys = Array.isArray(body && body.keys)
+            ? body.keys.slice(0, 50)
+            : (body && body.key ? [body.key] : []);
+          const deleted = [];
+          const denied = [];
+
+          for (const key of keys) {
+            if (!isValidPrivateMediaKey(key)) {
+              denied.push(key);
+              continue;
+            }
+            const targetUid = extractOwnerUidFromMediaKey(key);
+            const targetDoc = targetUid === actor.uid ? actorDoc : await db.getDoc(`users/${targetUid}`);
+            if (!canAccessTargetUser({ actorUid: actor.uid, actorRole, targetUid, targetUserDoc: targetDoc })) {
+              denied.push(key);
+              continue;
+            }
+            await r2.delete(key);
+            deleted.push(key);
+          }
+
+          if (deleted.length === 0 && denied.length > 0) {
+            return jsonResponse({ ok: false, error: 'forbidden', denied }, 403, cors);
+          }
+          return jsonResponse({ ok: true, deleted, denied }, 200, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'delete_failed', message: String(err.message || err) }, 400, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 4. POST /api/invites/create — Teacher one-time invite link (teacher_seat vs student_self) (#1, #7)
+      // ------------------------------------------------------------------
+      if (path === '/api/invites/create' && request.method === 'POST') {
+        try {
+          if (actorRole !== 'owner' && actorRole !== 'teacher') {
+            return jsonResponse({ ok: false, error: 'teacher_role_required' }, 403, cors);
+          }
+          const body = await request.json();
+          const billingMode = body && body.billingMode === 'teacher_seat' ? 'teacher_seat' : 'student_self';
+          const studentLabel = String((body && body.studentLabel) || '').trim().slice(0, 60);
+          const studentLang = String((body && body.studentLang) || 'en').trim().slice(0, 16);
+
+          if (billingMode === 'teacher_seat') {
+            const seatLimit = actorRole === 'owner'
+              ? Number((actorDoc.teacherBilling && actorDoc.teacherBilling.seatLimit) || 999)
+              : Number((actorDoc.teacherBilling && actorDoc.teacherBilling.seatLimit) || 0);
+            const activeSeats = await db.listDocs(`teachers/${actor.uid}/seats`);
+            const usedSeats = activeSeats.filter((s) => s && s.active === true).length;
+            if (usedSeats >= seatLimit) {
+              return jsonResponse({
+                ok: false,
+                error: 'teacher_seat_limit_reached',
+                usedSeats,
+                seatLimit
+              }, 402, cors);
+            }
+          }
+
+          const token = randomTokenHex(16);
+          const ttlDays = Number(env.INVITE_TTL_DAYS || 7);
+          const expiresAtUtc = new Date(nowMs + ttlDays * 86400 * 1000).toISOString();
+          await db.setDoc(`invites/${token}`, {
+            token,
+            teacherId: actor.uid,
+            teacherName: actorDoc.displayName || actor.name || 'Teacher',
+            billingMode,
+            studentLabel,
+            studentLang,
+            used: false,
+            usedByUid: null,
+            createdAtUtc: nowIso,
+            expiresAtUtc
+          });
+
+          const appDomain = env.APP_DOMAIN || 'tabitojapanese.com';
+          return jsonResponse({
+            ok: true,
+            token,
+            billingMode,
+            expiresAtUtc,
+            inviteUrl: `https://${appDomain}/join?invite=${token}`
+          }, 201, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'invite_create_failed', message: String(err.message || err) }, 500, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 5. POST /api/invites/redeem — Student redeems one-time invite link (#1, #7)
+      // ------------------------------------------------------------------
+      if (path === '/api/invites/redeem' && request.method === 'POST') {
+        try {
+          const body = await request.json();
+          const token = String((body && body.token) || '').trim();
+          if (!/^[a-f0-9]{16,64}$/i.test(token)) {
+            return jsonResponse({ ok: false, error: 'invalid_invite_token' }, 400, cors);
+          }
+          const invite = await db.getDoc(`invites/${token}`);
+          if (!invite) return jsonResponse({ ok: false, error: 'invite_not_found' }, 404, cors);
+          if (invite.used === true) return jsonResponse({ ok: false, error: 'invite_already_used' }, 409, cors);
+          if (invite.expiresAtUtc && Date.parse(invite.expiresAtUtc) <= nowMs) {
+            return jsonResponse({ ok: false, error: 'invite_expired' }, 410, cors);
+          }
+
+          const teacherId = invite.teacherId;
+          const prevTeacherIds = Array.isArray(actorDoc.teacherIds) ? actorDoc.teacherIds : [];
+          const nextTeacherIds = Array.from(new Set([...prevTeacherIds, teacherId]));
+
+          let nextEntitlements = actorDoc.entitlements && typeof actorDoc.entitlements === 'object'
+            ? actorDoc.entitlements
+            : {};
+          if (invite.billingMode === 'teacher_seat') {
+            nextEntitlements = applyTeacherSeatMutation(nextEntitlements, {
+              action: 'grant',
+              teacherId,
+              nowIso
+            });
+            await db.setDoc(`teachers/${teacherId}/seats/${actor.uid}`, {
+              studentUid: actor.uid,
+              studentName: actorDoc.displayName || invite.studentLabel || actor.name || '',
+              active: true,
+              grantedAtUtc: nowIso
+            });
+          }
+
+          // Mark invite used immediately (prevents link sharing / free-riding)
+          await db.setDoc(`invites/${token}`, {
+            used: true,
+            usedByUid: actor.uid,
+            usedAtUtc: nowIso
+          }, ['used', 'usedByUid', 'usedAtUtc']);
+
+          const nextUser = {
+            uid: actor.uid,
+            email: actor.email || actorDoc.email || '',
+            displayName: actorDoc.displayName || invite.studentLabel || actor.name || 'Student',
+            role: actorRole === 'owner' || actorRole === 'teacher' ? actorRole : 'student',
+            lang: actorDoc.lang || invite.studentLang || 'en',
+            timezone: actorDoc.timezone || 'UTC',
+            teacherIds: nextTeacherIds,
+            entitlements: nextEntitlements,
+            lessonHubVisibleToStudent: true,
+            createdAtUtc: actorDoc.createdAtUtc || nowIso,
+            updatedAtUtc: nowIso
+          };
+          await db.setDoc(`users/${actor.uid}`, nextUser, Object.keys(nextUser));
+
+          return jsonResponse({
+            ok: true,
+            teacherId,
+            billingMode: invite.billingMode,
+            teacherIds: nextTeacherIds,
+            entitlements: nextEntitlements,
+            proStatus: evaluateProEntitlements(nextEntitlements, nowMs)
+          }, 200, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'invite_redeem_failed', message: String(err.message || err) }, 500, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 6. POST /api/teacher/seat — Grant or revoke teacher-paid VIP seat without touching selfPaid (#1)
+      // ------------------------------------------------------------------
+      if (path === '/api/teacher/seat' && request.method === 'POST') {
+        try {
+          if (actorRole !== 'owner' && actorRole !== 'teacher') {
+            return jsonResponse({ ok: false, error: 'teacher_role_required' }, 403, cors);
+          }
+          const body = await request.json();
+          const studentUid = String((body && body.studentUid) || '').trim();
+          const action = body && body.action === 'revoke' ? 'revoke' : 'grant';
+          if (!SAFE_UID_RE.test(studentUid)) {
+            return jsonResponse({ ok: false, error: 'invalid_student_uid' }, 400, cors);
+          }
+          const studentDoc = await db.getDoc(`users/${studentUid}`);
+          if (!studentDoc) return jsonResponse({ ok: false, error: 'student_not_found' }, 404, cors);
+          if (!canAccessTargetUser({ actorUid: actor.uid, actorRole, targetUid: studentUid, targetUserDoc: studentDoc })) {
+            return jsonResponse({ ok: false, error: 'forbidden_not_your_student' }, 403, cors);
+          }
+
+          if (action === 'grant') {
+            const seatLimit = actorRole === 'owner'
+              ? Number((actorDoc.teacherBilling && actorDoc.teacherBilling.seatLimit) || 999)
+              : Number((actorDoc.teacherBilling && actorDoc.teacherBilling.seatLimit) || 0);
+            const activeSeats = await db.listDocs(`teachers/${actor.uid}/seats`);
+            const usedOther = activeSeats.filter((s) => s && s.active === true && s.studentUid !== studentUid).length;
+            if (usedOther >= seatLimit) {
+              return jsonResponse({ ok: false, error: 'teacher_seat_limit_reached', usedSeats: usedOther, seatLimit }, 402, cors);
+            }
+            await db.setDoc(`teachers/${actor.uid}/seats/${studentUid}`, {
+              studentUid,
+              studentName: studentDoc.displayName || '',
+              active: true,
+              grantedAtUtc: nowIso
+            });
+          } else {
+            await db.setDoc(`teachers/${actor.uid}/seats/${studentUid}`, {
+              studentUid,
+              active: false,
+              revokedAtUtc: nowIso
+            }, ['studentUid', 'active', 'revokedAtUtc']);
+          }
+
+          const nextEntitlements = applyTeacherSeatMutation(studentDoc.entitlements, {
+            action,
+            teacherId: actor.uid,
+            nowIso
+          });
+          await db.setDoc(`users/${studentUid}`, {
+            entitlements: nextEntitlements,
+            updatedAtUtc: nowIso
+          }, ['entitlements', 'updatedAtUtc']);
+
+          return jsonResponse({
+            ok: true,
+            studentUid,
+            action,
+            entitlements: nextEntitlements,
+            proStatus: evaluateProEntitlements(nextEntitlements, nowMs)
+          }, 200, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'seat_update_failed', message: String(err.message || err) }, 500, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 7. POST /api/migration/claim-legacy-student — 1-tap migration from old ID/passcode -> users/{uid} subcollections
+      // ------------------------------------------------------------------
+      if (path === '/api/migration/claim-legacy-student' && request.method === 'POST') {
+        try {
+          const body = await request.json();
+          const legacyId = String((body && body.legacyStudentId) || '').trim();
+          const passcode = String((body && body.passcode) || '');
+          const timezone = String((body && body.timezone) || actorDoc.timezone || 'UTC').slice(0, 64);
+
+          if (!SAFE_LEGACY_ID_RE.test(legacyId) || !passcode) {
+            return jsonResponse({ ok: false, error: 'invalid_credentials_input' }, 400, cors);
+          }
+
+          const existingClaim = await db.getDoc(`legacy_claims/${legacyId}`);
+          if (existingClaim && existingClaim.claimedByUid && existingClaim.claimedByUid !== actor.uid) {
+            return jsonResponse({ ok: false, error: 'legacy_id_already_claimed' }, 409, cors);
+          }
+
+          const verified = await verifyLegacy(legacyId, passcode);
+          if (!verified) {
+            return jsonResponse({ ok: false, error: 'invalid_legacy_passcode' }, 401, cors);
+          }
+
+          const legacyDoc = (await db.getDoc(`students/${legacyId}`)) || {};
+          const ownerTeacherUid = env.OWNER_TEACHER_UID || 'owner_teacher';
+          const migratedCounts = { reviews: 0, diaries: 0, homework: 0, mediaMovedToR2: 0 };
+
+          const maybeMoveDataUrlToR2 = async (val, category, lessonDate) => {
+            if (typeof val !== 'string' || !val.startsWith('data:image/') || !r2) return val;
+            const decoded = decodeBase64DataUrl(val);
+            if (!decoded || decoded.bytes.byteLength === 0) return '';
+            const safeDate = SAFE_DATE_RE.test(lessonDate) ? lessonDate : todayUtc;
+            const key = `private/users/${actor.uid}/${category}/${safeDate}_${randomTokenHex(8)}.webp`;
+            await r2.put(key, decoded.bytes, {
+              httpMetadata: { contentType: decoded.mime || 'image/webp' },
+              customMetadata: { ownerUid: actor.uid, migratedFrom: legacyId, createdAtUtc: nowIso }
+            });
+            migratedCounts.mediaMovedToR2 += 1;
+            return key;
+          };
+
+          // Migrate lessonReviews[] -> users/{uid}/reviews/{id} (1 doc per lesson!)
+          const reviews = Array.isArray(legacyDoc.lessonReviews) ? legacyDoc.lessonReviews : [];
+          for (let i = 0; i < reviews.length; i++) {
+            const r = reviews[i];
+            if (!r || typeof r !== 'object') continue;
+            const rid = String(r.id || `rev_${i}_${randomTokenHex(4)}`).replace(/[^A-Za-z0-9_-]/g, '_');
+            const lessonDate = SAFE_DATE_RE.test(String(r.date || '')) ? String(r.date) : todayUtc;
+            const boards = Array.isArray(r.boards) ? r.boards : [];
+            const nextBoards = [];
+            for (const b of boards) {
+              nextBoards.push(await maybeMoveDataUrlToR2(b, 'boards', lessonDate));
+            }
+            await db.setDoc(`users/${actor.uid}/reviews/${rid}`, {
+              ...r,
+              id: rid,
+              lessonDate,
+              boards: nextBoards,
+              teacherId: r.teacherId || ownerTeacherUid,
+              unitIds: Array.isArray(r.unitIds) ? r.unitIds : [],
+              tags: Array.isArray(r.tags) ? r.tags : [],
+              createdAtUtc: r.createdAtUtc || r.updatedAt || nowIso,
+              updatedAtUtc: nowIso
+            });
+            migratedCounts.reviews += 1;
+          }
+
+          // Migrate lessonDiaries[] -> users/{uid}/diaries/{id}
+          const diaries = Array.isArray(legacyDoc.lessonDiaries) ? legacyDoc.lessonDiaries : [];
+          for (let i = 0; i < diaries.length; i++) {
+            const d = diaries[i];
+            if (!d || typeof d !== 'object') continue;
+            const did = String(d.id || `diary_${i}_${randomTokenHex(4)}`).replace(/[^A-Za-z0-9_-]/g, '_');
+            const lessonDate = SAFE_DATE_RE.test(String(d.date || '')) ? String(d.date) : todayUtc;
+            const photoKey = d.photoDataUrl ? await maybeMoveDataUrlToR2(d.photoDataUrl, 'diaries', lessonDate) : '';
+            const correctedKey = d.correctedPhotoDataUrl ? await maybeMoveDataUrlToR2(d.correctedPhotoDataUrl, 'corrections', lessonDate) : '';
+            await db.setDoc(`users/${actor.uid}/diaries/${did}`, {
+              ...d,
+              id: did,
+              lessonDate,
+              photoDataUrl: '',
+              correctedPhotoDataUrl: '',
+              photoMediaKey: photoKey || d.photoMediaKey || '',
+              correctedMediaKey: correctedKey || d.correctedMediaKey || '',
+              teacherId: d.teacherId || ownerTeacherUid,
+              unitIds: Array.isArray(d.unitIds) ? d.unitIds : [],
+              tags: Array.isArray(d.tags) ? d.tags : [],
+              createdAtUtc: d.createdAtUtc || d.updatedAt || nowIso,
+              updatedAtUtc: nowIso
+            });
+            migratedCounts.diaries += 1;
+          }
+
+          // Migrate lessonHomework[] -> users/{uid}/homework/{id}
+          const hwList = Array.isArray(legacyDoc.lessonHomework) ? legacyDoc.lessonHomework : [];
+          for (let i = 0; i < hwList.length; i++) {
+            const h = hwList[i];
+            if (!h || typeof h !== 'object') continue;
+            const hid = String(h.id || `hw_${i}_${randomTokenHex(4)}`).replace(/[^A-Za-z0-9_-]/g, '_');
+            const lessonDate = SAFE_DATE_RE.test(String(h.date || '')) ? String(h.date) : todayUtc;
+            await db.setDoc(`users/${actor.uid}/homework/${hid}`, {
+              ...h,
+              id: hid,
+              lessonDate,
+              teacherId: h.teacherId || ownerTeacherUid,
+              unitIds: Array.isArray(h.unitIds) ? h.unitIds : [],
+              tags: Array.isArray(h.tags) ? h.tags : [],
+              createdAtUtc: h.createdAtUtc || h.assignedAt || nowIso,
+              updatedAtUtc: nowIso
+            });
+            migratedCounts.homework += 1;
+          }
+
+          // Migrate My List & custom cards into chunked subcollection (scales beyond 1MB)
+          const mylistIds = Array.isArray(legacyDoc.mylist) ? legacyDoc.mylist : [];
+          const customCards = Array.isArray(legacyDoc.customCards) ? legacyDoc.customCards : [];
+          const savedVocab = Array.isArray(legacyDoc.savedVocab) ? legacyDoc.savedVocab : [];
+          await db.setDoc(`users/${actor.uid}/mylist_chunks/chunk_000`, {
+            chunkIndex: 0,
+            mylist: mylistIds,
+            customCards,
+            savedVocab,
+            cardFolderMap: legacyDoc.cardFolderMap || {},
+            mylistMeta: legacyDoc.mylistMeta || {},
+            removedIds: Array.isArray(legacyDoc.removedIds) ? legacyDoc.removedIds : [],
+            updatedAtUtc: nowIso
+          });
+
+          const prevTeacherIds = Array.isArray(actorDoc.teacherIds) ? actorDoc.teacherIds : [];
+          const nextTeacherIds = Array.from(new Set([...prevTeacherIds, ownerTeacherUid]));
+          const nextEntitlements = applyTeacherSeatMutation(actorDoc.entitlements, {
+            action: 'grant',
+            teacherId: ownerTeacherUid,
+            nowIso
+          });
+
+          const userProfile = {
+            uid: actor.uid,
+            email: actor.email || actorDoc.email || '',
+            displayName: legacyDoc.name || actorDoc.displayName || actor.name || `Student ${legacyId}`,
+            role: actorRole === 'owner' || actorRole === 'teacher' ? actorRole : 'student',
+            lang: legacyDoc.lang || actorDoc.lang || 'en',
+            timezone,
+            legacyStudentId: legacyId,
+            teacherIds: nextTeacherIds,
+            entitlements: nextEntitlements,
+            completedLessons: Array.isArray(legacyDoc.completedLessons) ? legacyDoc.completedLessons : [],
+            completedLessonsMeta: legacyDoc.completedLessonsMeta || {},
+            mylistFolders: Array.isArray(legacyDoc.mylistFolders) ? legacyDoc.mylistFolders : (Array.isArray(legacyDoc.folders) ? legacyDoc.folders : []),
+            wordNames: legacyDoc.wordNames || {},
+            lessonHubVisibleToStudent: true,
+            autoClassMylist: !!legacyDoc.autoClassMylist,
+            createdAtUtc: actorDoc.createdAtUtc || nowIso,
+            updatedAtUtc: nowIso
+          };
+          await db.setDoc(`users/${actor.uid}`, userProfile, Object.keys(userProfile));
+
+          await db.setDoc(`legacy_claims/${legacyId}`, {
+            legacyStudentId: legacyId,
+            claimedByUid: actor.uid,
+            claimedAtUtc: nowIso
+          });
+
+          await db.setDoc(`teachers/${ownerTeacherUid}/seats/${actor.uid}`, {
+            studentUid: actor.uid,
+            legacyStudentId: legacyId,
+            studentName: userProfile.displayName,
+            active: true,
+            grantedAtUtc: nowIso
+          });
+
+          return jsonResponse({
+            ok: true,
+            uid: actor.uid,
+            legacyStudentId: legacyId,
+            migratedCounts,
+            teacherIds: nextTeacherIds,
+            entitlements: nextEntitlements,
+            proStatus: evaluateProEntitlements(nextEntitlements, nowMs)
+          }, 200, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'migration_failed', message: String(err.message || err) }, 500, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 8. POST /api/account/delete — 1-button complete account & media deletion (App Store / GDPR #2)
+      // ------------------------------------------------------------------
+      if (path === '/api/account/delete' && (request.method === 'POST' || request.method === 'DELETE')) {
+        try {
+          const body = await request.json();
+          if (!body || body.confirm !== 'DELETE_MY_ACCOUNT') {
+            return jsonResponse({ ok: false, error: 'confirmation_required' }, 400, cors);
+          }
+
+          const deletedSummary = { r2Objects: 0, firestoreDocs: 0, seatsReleased: 0 };
+
+          // 1) Delete all private R2 media under private/users/{uid}/
+          if (r2 && typeof r2.list === 'function') {
+            let cursor;
+            do {
+              const listed = await r2.list({ prefix: `private/users/${actor.uid}/`, cursor });
+              for (const obj of listed.objects || []) {
+                await r2.delete(obj.key);
+                deletedSummary.r2Objects += 1;
+              }
+              cursor = listed.truncated ? listed.cursor : undefined;
+            } while (cursor);
+          }
+
+          // 2) Delete all user subcollections in Firestore
+          const subcollections = ['reviews', 'diaries', 'homework', 'mylist_chunks', 'usage'];
+          for (const sub of subcollections) {
+            const docs = await db.listDocs(`users/${actor.uid}/${sub}`);
+            for (const d of docs) {
+              if (d && d._docId) {
+                await db.deleteDoc(`users/${actor.uid}/${sub}/${d._docId}`);
+                deletedSummary.firestoreDocs += 1;
+              }
+            }
+          }
+
+          // 3) Release any assigned teacher seat so teacher's quota returns
+          const teacherIds = Array.isArray(actorDoc.teacherIds) ? actorDoc.teacherIds : [];
+          for (const tid of teacherIds) {
+            await db.deleteDoc(`teachers/${tid}/seats/${actor.uid}`);
+            deletedSummary.seatsReleased += 1;
+          }
+
+          // 4) Delete root user document & Firebase Auth account
+          await db.deleteDoc(`users/${actor.uid}`);
+          deletedSummary.firestoreDocs += 1;
+          if (typeof db.deleteAuthUser === 'function') {
+            await db.deleteAuthUser(actor.uid);
+          }
+
+          return jsonResponse({ ok: true, deleted: deletedSummary }, 200, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'account_delete_failed', message: String(err.message || err) }, 500, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // 9. GET /api/usage/today — Read today's server-enforced usage counters (#4)
+      // ------------------------------------------------------------------
+      if (path === '/api/usage/today' && request.method === 'GET') {
+        const usageDoc = (await db.getDoc(`users/${actor.uid}/usage/${todayUtc}`)) || { date: todayUtc, uploads: 0, aiCalls: 0 };
+        const dailyLimit = (actorRole === 'owner' || actorRole === 'teacher')
+          ? Number(env.DAILY_UPLOAD_LIMIT_TEACHER || 300)
+          : Number(env.DAILY_UPLOAD_LIMIT_STUDENT || 30);
+        return jsonResponse({
+          ok: true,
+          date: todayUtc,
+          uploads: Number(usageDoc.uploads || 0),
+          uploadLimit: dailyLimit,
+          aiCalls: Number(usageDoc.aiCalls || 0),
+          proStatus: evaluateProEntitlements(actorDoc.entitlements, nowMs)
+        }, 200, cors);
+      }
+
+      return jsonResponse({ ok: false, error: 'not_found' }, 404, cors);
+    }
+  };
+}
+
+export default createWorkerHandler();

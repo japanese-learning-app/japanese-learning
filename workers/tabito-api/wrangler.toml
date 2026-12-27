@@ -1,0 +1,32 @@
+name = "tabito-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+APP_DOMAIN = "tabitojapanese.com"
+FIREBASE_PROJECT_ID = "japanese-learning-e8a53"
+ALLOWED_ORIGINS = "https://tabitojapanese.com,https://www.tabitojapanese.com,http://localhost:8000,http://127.0.0.1:8000"
+ALLOW_PAGES_DEV_ORIGINS = "true"
+MAX_IMAGE_BYTES = "512000"
+DAILY_UPLOAD_LIMIT_STUDENT = "30"
+DAILY_UPLOAD_LIMIT_TEACHER = "300"
+INVITE_TTL_DAYS = "7"
+SIGNED_URL_TTL_SECONDS = "900"
+
+# Non-public R2 bucket for student private media (whiteboards, handwritten diaries, red-pen corrections)
+# Create in Cloudflare Dashboard -> R2 -> Create bucket -> "tabito-private-media" (Keep Public Access OFF!)
+[[r2_buckets]]
+binding = "PRIVATE_MEDIA"
+bucket_name = "tabito-private-media"
+
+# Custom domain route (uncomment after tabitojapanese.com is active on Cloudflare DNS)
+# [[routes]]
+# pattern = "api.tabitojapanese.com/*"
+# zone_name = "tabitojapanese.com"
+
+# Required Secrets (set via `npx wrangler secret put <NAME>`, NEVER commit to Git!):
+#   FIREBASE_WEB_API_KEY       : Firebase Web API Key (for legacy student passcode verification during migration)
+#   FIREBASE_CLIENT_EMAIL      : Firebase Service Account email (for server-side Firestore writes)
+#   FIREBASE_PRIVATE_KEY       : Firebase Service Account PEM private key
+#   MEDIA_SIGNING_SECRET       : Random 32+ byte hex secret for HMAC-SHA256 short-lived media URLs
+#   OWNER_TEACHER_UID          : Owner teacher's Firebase Auth UID (auto-linked when migrating legacy students)

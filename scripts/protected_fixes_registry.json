@@ -1,7 +1,7 @@
 {
   "version": "2026-12-28",
-  "min_protected_fixes": 220,
-  "min_regression_checks": 233,
+  "min_protected_fixes": 221,
+  "min_regression_checks": 234,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1324,6 +1324,12 @@
       "category": "全ページ文字選択フローティングツールバーの案D（ミニマル白ピル・選択語なし・3ボタン統一・PCフル/スマホ自動短縮）完全統一",
       "requirement": "①js/smart_dictionary.js(+public/)へ全ページ共通の案Dスタイル(.haku-sel-toolbar: 白背景rgba(255,255,255,0.98)・枠線#DCE3EE・角丸999px・下向き三角・選択語プレビュー非表示.haku-sel-preview・透明ボタン＆ネイビー#283655/ティール#158094/ローズ#AE4D63の色アイコン＆テキスト・ホバー時淡色#EEF2F8/#E9F6F8/#FBF0F3・ボタン間縦区切り線#E5EAF2・640px以下自動短縮)と実幅中央クランプ位置決めヘルパー(positionSelectionToolbar)を実装すること。②app.html(+public/+📱_日本語学習アプリ.html、実演プレビュー含む)・index.html(+public/)＆js/app.js(+public/、翻訳ボタン追加)・mypage.html(+public/、独立ツールバー新設)・js/lesson_enhancer.js(+public/、全78課)・JLPT N1〜N5全25画面(+public/、聴解への翻訳追加＆語彙クイズの3ボタン化含む)・総復習＆旧テキスト全82画面のすべての文字選択ツールバーを案Dへ統一し、旧黒背景(#0F172A)・絵文字ボタン・四角枠・濃いベタ塗りの残存を0件にすること（PC1280pxフル表記＆スマホ390px自動短縮・横はみ出し0px保証）",
       "automated_check": "verify_all_regressions.py:G74 + G204 (Static/Mirror Audit across app/index/mypage/JLPT 25/Lessons 78/Review 82 + PC 1280px & Mobile 390px Real Chrome E2E across 7 representative pages verifying Plan D White-Pill Style, Transparent Buttons, Hidden Preview, 3 Buttons, Responsive Full/Short Labels & Zero Viewport Overflow)"
+    },
+    {
+      "id": "FIX-221",
+      "category": "Tabito(tabitojapanese.com) 1万人規模＆複数講師 本番基盤 Step 1（Cloudflare Workers非公開R2認証ゲート・Firestore本ロック＆1回1ドキュメントサブコレクション・Google/メール本認証・ワンタイム招待［先生負担vs生徒自腹］・既存生徒1タップ引継ぎ・1ボタン完全退会）",
+      "requirement": "①workers/tabito-api/(wrangler.toml + src/index.js)にゼロ依存Cloudflare Workers本番APIを実装し、Firebase JWT RS256検証・非公開R2バケット(tabito-private-media)認証ゲート・WebPマジックバイト＆500KB制限・サーバー側日次上限カウンター(usage/429)・短命HMAC署名URL(期限切れ/改ざん403)・削除時R2同時お掃除・複数講師完全隔離(担当外先生403)・ワンタイム招待リンク(7日有効/再利用409/席上限402/生徒自腹201)・先生負担VIP席と自腹selfPaidの非干渉分離・既存生徒ID1タップ自動引継ぎ(Base64->非公開R2自動変換/二重引継ぎ409)・1ボタン完全退会(R2+全サブコレクション+席解放+Auth削除)を完備すること。②firebase/firestore.rulesとfirestore.indexes.jsonでusers/{uid}配下1回1ドキュメントサブコレクション(reviews/diaries/homework/mylist_chunks/usage)・特権フィールド(role/entitlements/teacherIds/teacherBilling)改ざん禁止・複数講師完全隔離・最新10件差分読込＆月別/単元タグ(unitIds)逆引きインデックスを定義すること。③js/tabito_platform_v2.js(+public/完全ミラー)と_headers(+public/完全ミラー)に認証アダプター分離・UTC+ローカル日付時差対応・Canvas自動500KB WebP圧縮・確定インディゴネイビー(#283655/角丸12px/絵文字ゼロ)3モーダル(ログイン＆引継ぎ・先生招待・完全退会)を既存アプリ非破壊で実装すること（PC1280px・スマホ390px横はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G205 (Static/Mirror/JSON/jsc Audit + PC 1280px & Mobile 390px Real Chrome E2E running scripts/test_tabito_v2_worker.mjs all 12 Worker Scenarios on Web Crypto + TabitoPlatformV2 Entitlement/Timezone/Meta/Canvas-WebP Tests + Locked Indigo Navy Auth/Legacy/Invite/Delete Modals Zero Overflow)"
     }
   ]
 }

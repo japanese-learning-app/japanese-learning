@@ -19281,6 +19281,246 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G204: 全ページ(app/index/mypage/JLPT全25/レッスン全78/総復習82)文字選択ツールバーを案D(ミニマル白ピル・選択語なし・透明ボタン3色テキスト・辞書/翻訳/保存3ボタン・PCフル/スマホ640px以下自動短縮・下向き三角)へ完全統一＆PC1280/スマホ390実Chrome E2E OK (FIX-220)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G205] Tabito 1万人規模＆複数講師 本番基盤 Step 1（Cloudflare Workers非公開R2ゲート・Firestore本ロック・Google/メール本認証＆ワンタイム招待＆既存生徒1タップ引継ぎ＆1ボタン完全退会）＋実Chrome E2E (FIX-221)
+    # -----------------------------------------------------------------
+    g205_issues = []
+    _req_files205 = [
+        'workers/tabito-api/wrangler.toml',
+        'workers/tabito-api/src/index.js',
+        'firebase/firestore.rules',
+        'firebase/firestore.indexes.json',
+        'js/tabito_platform_v2.js',
+        'public/js/tabito_platform_v2.js',
+        '_headers',
+        'public/_headers',
+        'docs/TABITO_V2_SETUP_GUIDE.md',
+        'scripts/test_tabito_v2_worker.mjs',
+    ]
+    for _rf205 in _req_files205:
+        if not os.path.exists(os.path.join(REPO_ROOT, _rf205)):
+            g205_issues.append(f"必須基盤ファイル '{_rf205}' が存在しません")
+
+    if not g205_issues:
+        for _ra205, _rb205 in (('js/tabito_platform_v2.js', 'public/js/tabito_platform_v2.js'), ('_headers', 'public/_headers')):
+            if read_text(_ra205) != read_text(_rb205):
+                g205_issues.append(f"ミラー不一致: {_ra205} != {_rb205}")
+        _w_toml = read_text('workers/tabito-api/wrangler.toml')
+        for _tok205 in ('tabitojapanese.com', 'tabito-private-media', 'PRIVATE_MEDIA', '512000'):
+            if _tok205 not in _w_toml:
+                g205_issues.append(f"wrangler.toml に '{_tok205}' が欠落")
+        _w_js = read_text('workers/tabito-api/src/index.js')
+        for _tok205 in ('isWebpMagicBytes', 'applyTeacherSeatMutation', 'evaluateProEntitlements', '/api/media/upload', '/api/media/delete', '/api/invites/create', '/api/invites/redeem', '/api/teacher/seat', '/api/migration/claim-legacy-student', '/api/account/delete', 'DELETE_MY_ACCOUNT'):
+            if _tok205 not in _w_js:
+                g205_issues.append(f"workers/tabito-api/src/index.js に '{_tok205}' が欠落")
+        _fs_rules = read_text('firebase/firestore.rules')
+        for _tok205 in ('isAssignedTeacher', 'touchesPrivilegedUserFields', 'hasSafeNewUserDefaults', 'match /reviews/{reviewId}', 'match /diaries/{diaryId}', 'match /homework/{hwId}', 'match /mylist_chunks/{chunkId}', 'match /usage/{dateId}', 'match /teachers/{teacherUid}/seats/{studentUid}', 'match /invites/{token}', 'match /legacy_claims/{legacyStudentId}'):
+            if _tok205 not in _fs_rules:
+                g205_issues.append(f"firebase/firestore.rules に '{_tok205}' が欠落")
+        try:
+            _idx_json = json.loads(read_text('firebase/firestore.indexes.json'))
+            if not isinstance(_idx_json.get('indexes'), list) or len(_idx_json['indexes']) < 6:
+                g205_issues.append("firebase/firestore.indexes.json の複合インデックス数が不足")
+        except Exception as _ex205:
+            g205_issues.append(f"firebase/firestore.indexes.json JSON構文エラー: {_ex205}")
+        _hdrs = read_text('_headers')
+        for _tok205 in ('Referrer-Policy: no-referrer', 'Cross-Origin-Opener-Policy: same-origin-allow-popups', '/database/*'):
+            if _tok205 not in _hdrs:
+                g205_issues.append(f"_headers に '{_tok205}' が欠落")
+        # jsc syntax validation for js/tabito_platform_v2.js
+        if os.path.exists('/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc'):
+            _jsc205 = subprocess.run(
+                ['/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc', '--check', os.path.join(REPO_ROOT, 'js/tabito_platform_v2.js')],
+                capture_output=True, text=True
+            )
+            if _jsc205.returncode != 0:
+                g205_issues.append(f"js/tabito_platform_v2.js 構文エラー: {(_jsc205.stdout + _jsc205.stderr).strip()[:160]}")
+
+    def _e2e_run_G205(g205_issues=g205_issues):
+        import http.server as _hs205, threading as _th205, html as _html205
+        _test_html205 = r'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Tabito V2 Foundation E2E</title>
+</head>
+<body>
+  <div id="mount"></div>
+  <script src="/js/tabito_platform_v2.js"></script>
+  <script type="module">
+    import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
+    // Keep Chrome --dump-dom alive deterministically via an open localhost fetch until tests finish
+    const _holdPromise = fetch('/__g205_hold__').catch(() => {});
+    async function _runG205() {
+    const out = { ok: false, errs: [], worker: null, client: {}, modals: {} };
+    try {
+      // 1. Run all 12 Cloudflare Workers scenarios in real Chrome Web Crypto runtime
+      out.worker = await runTabitoV2WorkerTests();
+
+      // 2. Test TabitoPlatformV2 client helpers (#1, #3, #4, #5, #7)
+      const api = window.TabitoPlatformV2;
+      if (!api) throw new Error('TabitoPlatformV2 missing');
+      const ent1 = api.evaluateEntitlements({ entitlements: { selfPaid: { active: true }, teacherSeat: { active: false } }, teacherIds: ['t1'] });
+      const ent2 = api.evaluateEntitlements({ entitlements: { teacherSeat: { active: true } }, teacherIds: ['t1'] });
+      const ent3 = api.evaluateEntitlements({ entitlements: {}, teacherIds: [] });
+      out.client.entitlementsOk = ent1.isPro && ent1.hasSelfPaid && !ent1.hasTeacherSeat && ent2.isPro && ent2.hasTeacherSeat && !ent3.isPro && !ent3.hasTeacherConnection;
+
+      // Timezone dual-date test (same UTC instant -> 2026-12-28 in Tokyo vs 2026-12-27 in Los Angeles)
+      const tzTokyo = api.getLocalDateString('2026-12-28T02:00:00.000Z', 'Asia/Tokyo');
+      const tzLA = api.getLocalDateString('2026-12-28T02:00:00.000Z', 'America/Los_Angeles');
+      out.client.timezoneOk = (tzTokyo === '2026-12-28' && tzLA === '2026-12-27');
+
+      const meta = api.buildLessonRecordMeta({ lessonDate: '2026-12-28', teacherId: 'teacher_a', unitIds: ['S6-1', 'S6-1'], tags: ['dict-form'], timezone: 'Asia/Tokyo' });
+      out.client.metaOk = (meta.lessonDate === '2026-12-28' && meta.teacherId === 'teacher_a' && meta.unitIds.length === 1 && meta.unitIds[0] === 'S6-1' && typeof meta.createdAtUtc === 'string');
+
+      out.client.inviteParseOk = (api.extractInviteTokenFromUrl('https://tabitojapanese.com/join?invite=abcdef0123456789abcdef0123456789') === 'abcdef0123456789abcdef0123456789');
+
+      // Real Canvas -> WebP compression <= 500KB + RIFF/WEBP magic check
+      const cvs = document.createElement('canvas');
+      cvs.width = 320; cvs.height = 180;
+      const ctx = cvs.getContext('2d');
+      ctx.fillStyle = '#283655'; ctx.fillRect(0, 0, 320, 180);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(20, 20, 280, 140);
+      const webpBlob = await api.compressToWebpUnder500KB(cvs);
+      const ab = new Uint8Array(await webpBlob.arrayBuffer());
+      out.client.webpOk = (webpBlob.size > 12 && webpBlob.size <= 500000 && ab[0] === 0x52 && ab[1] === 0x49 && ab[8] === 0x57 && ab[9] === 0x45);
+
+      // 3. Render & audit all 3 locked Indigo Navy UI modals (Auth+Legacy, Teacher Invite, Account Delete)
+      const checkModal = (cardId) => {
+        const card = document.getElementById(cardId);
+        if (!card) return { ok: false, reason: 'missing ' + cardId };
+        const cs = getComputedStyle(card);
+        const r = card.getBoundingClientRect();
+        const txt = card.textContent || '';
+        const hasEmoji = /[\u{1F300}-\u{1FAFF}]/u.test(txt);
+        const overflow = document.documentElement.scrollWidth - window.innerWidth;
+        return {
+          ok: r.left >= 0 && r.right <= window.innerWidth + 1 && overflow <= 1 && !hasEmoji && Math.round(parseFloat(cs.borderTopLeftRadius)) === 12,
+          radius: parseFloat(cs.borderTopLeftRadius),
+          borderTopColor: cs.borderTopColor,
+          overflow,
+          hasEmoji
+        };
+      };
+
+      api.openAuthModal({ mode: 'login' });
+      out.modals.authLogin = checkModal('tabito-v2-auth-card');
+      document.getElementById('tv2-to-legacy').click();
+      out.modals.authLegacy = checkModal('tabito-v2-auth-card');
+
+      api.openTeacherInviteModal({});
+      const radios = document.querySelectorAll('input[name="tv2BillingMode"]');
+      out.modals.invite = Object.assign(checkModal('tabito-v2-invite-card'), { billingModes: radios.length });
+
+      api.openAccountDeleteModal({});
+      out.modals.accountDelete = checkModal('tabito-v2-delete-card');
+      api.closeActiveModal();
+
+      out.ok = Boolean(
+        out.worker && out.worker.ok && out.worker.scenariosPassed === 12
+        && out.client.entitlementsOk && out.client.timezoneOk && out.client.metaOk && out.client.inviteParseOk && out.client.webpOk
+        && out.modals.authLogin.ok && out.modals.authLegacy.ok && out.modals.invite.ok && out.modals.invite.billingModes === 2 && out.modals.accountDelete.ok
+      );
+    } catch (e) {
+      out.errs.push(String(e && e.stack || e));
+    }
+    const resEl = document.createElement('div');
+    resEl.id = '__g205_res__';
+    resEl.textContent = JSON.stringify(out);
+    document.body.appendChild(resEl);
+    await fetch('/__g205_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) }).catch(() => {});
+    await _holdPromise;
+    }
+    _runG205();
+  </script>
+</body>
+</html>'''
+
+        _done_evt205 = _th205.Event()
+        _posted_res205 = {}
+
+        class _H205(_hs205.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def guess_type(self, path):
+                if path.endswith('.mjs') or path.endswith('.js'):
+                    return 'application/javascript; charset=utf-8'
+                return super().guess_type(path)
+            def do_POST(self):
+                if self.path.split('?')[0] == '/__g205_done__':
+                    _cl = int(self.headers.get('Content-Length') or '0')
+                    _raw = self.rfile.read(_cl) if _cl > 0 else b'{}'
+                    try:
+                        _posted_res205['data'] = json.loads(_raw.decode('utf-8'))
+                    except Exception:
+                        _posted_res205['data'] = None
+                    _done_evt205.set()
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'application/json')
+                    self.end_headers()
+                    self.wfile.write(b'{"ok":true}')
+                    return
+                self.send_response(404)
+                self.end_headers()
+            def do_GET(self):
+                _p205 = self.path.split('?')[0]
+                if _p205 == '/__g205_hold__':
+                    _done_evt205.wait(timeout=4.0)
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/plain')
+                    self.end_headers()
+                    self.wfile.write(b'ok')
+                    return
+                if _p205 == '/__g205_test__.html':
+                    _b = _test_html205.encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(_b)))
+                    self.end_headers()
+                    self.wfile.write(_b)
+                    return
+                super().do_GET()
+
+        _srv205 = _hs205.ThreadingHTTPServer(('127.0.0.1', 0), _H205)
+        _port205 = _srv205.server_address[1]
+        _th205.Thread(target=_srv205.serve_forever, daemon=True).start()
+        try:
+            for _ws205 in ('1280,800', '390,844'):
+                _done_evt205.clear()
+                _posted_res205.clear()
+                _pd205 = tempfile.mkdtemp(prefix='g205_chrome_')
+                try:
+                    _r205 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws205}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd205}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=7000', '--dump-dom', f'http://127.0.0.1:{_port205}/__g205_test__.html'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                finally:
+                    import shutil as _sh205
+                    _sh205.rmtree(_pd205, ignore_errors=True)
+                _res205 = _posted_res205.get('data')
+                if not _res205:
+                    _m205 = re.search(r'<div id="__g205_res__">([\s\S]*?)</div>', _r205.stdout)
+                    _res205 = json.loads(_html205.unescape(_m205.group(1))) if _m205 else None
+                if not _res205 or not _res205.get('ok') or _res205.get('errs'):
+                    g205_issues.append(f"実Chrome E2E G205({_ws205}): {_res205}")
+        finally:
+            _srv205.shutdown()
+
+    _register_g_e2e(
+        'G205', tags=('auth', 'portal', 'lesson_hub'),
+        hints=('tabito_platform_v2.js', 'workers/tabito-api', 'firebase/firestore', '_headers', 'test_tabito_v2_worker.mjs'),
+        issues=g205_issues, run_fn=_e2e_run_G205,
+        only_if_static_ok=True,
+        fail_fn=lambda g205_issues=g205_issues: fail("G205: Tabito 1万人規模＆複数講師 本番基盤 Step 1（Workers非公開R2・Firestore本ロック・招待/引継ぎ/退会）＋実Chrome E2E (FIX-221)", "; ".join(g205_issues[:5])),
+        ok_fn=lambda: ok("G205: Tabito 1万人規模＆複数講師 本番基盤 Step 1(tabitojapanese.com / Workers全12シナリオ実Chrome検証：非公開R2認証・500KB WebP・日次上限429・複数講師403完全隔離・ワンタイム招待＆再利用409＆席上限402＆先生負担vs生徒自腹非干渉・既存生徒1タップ引継ぎ＆Base64->R2自動変換・削除時R2同時掃除・1ボタン完全退会 / Firestore本ロック＆複合Index / 確定ネイビー3モーダルPC1280＆スマホ390横はみ出し0px) OK (FIX-221)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
