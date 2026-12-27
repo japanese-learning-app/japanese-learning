@@ -113,7 +113,8 @@
   const STORAGE_KEY_TEACHER_UI_LANG = 'haku_teacher_ui_lang';
 
   const REST_TOKEN_CACHE = {}; // sid.toLowerCase() -> { token, passcode, expiresAt }
-  const TEACHER_PASS_CANDIDATES = ['ppooiillkk', 'ppooii0099'];
+  const TEACHER_PASS_CANDIDATES = ['ppooii0099', 'ppooiillkk'];
+  const MAX_AUTO_SKIP_STUDENT_ID = 10;
 
   function authFetch(url, opts) {
     if (typeof window !== 'undefined' && typeof window.__HAKU_AUTH_TEST_FETCH__ === 'function') {
@@ -557,7 +558,11 @@
       if (!options.force && cached && cached.token && cached.expiresAt > Date.now()) {
         return cached.token;
       }
-      for (const pin of TEACHER_PASS_CANDIDATES) {
+      const orderedPins = Array.from(new Set([
+        this._lastTeacherPasscode || '',
+        ...TEACHER_PASS_CANDIDATES
+      ].filter(Boolean)));
+      for (const pin of orderedPins) {
         if (!options.force && isAuthCoolingDown('haku', pin)) continue;
         try {
           const resp = await authFetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${firebaseConfig.apiKey}`, {
@@ -714,13 +719,72 @@
           } catch (e) {}
           if (inErr === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
             markAuthCooldown(sid, pin, 15 * 60 * 1000, true);
+            return { ok: false, reason: 'TOO_MANY_ATTEMPTS_TRY_LATER', detail: inErr, email };
           }
-          return { ok: false, reason: inErr || 'EMAIL_EXISTS_DIFFERENT_PASSWORD', email };
+          return { ok: false, reason: 'EMAIL_EXISTS_DIFFERENT_PASSWORD', detail: inErr || 'INVALID_LOGIN_CREDENTIALS', email };
         }
-        return { ok: false, reason: errMsg || 'SIGNUP_FAILED', email };
+        return { ok: false, reason: errMsg || 'SIGNUP_FAILED', detail: errMsg || '', email };
       } catch (err) {
-        return { ok: false, reason: (err && err.message) || 'NETWORK_ERROR', email };
+        return { ok: false, reason: 'NETWORK_ERROR', detail: (err && err.message) || 'NETWORK_ERROR', email };
       }
+    }
+
+    // Firebase 同期失敗時の分かりやすい日本語エラー・対処法メッセージ生成（新規追加・編集モーダル共通）
+    formatCloudSyncError(syncResult, studentId) {
+      const res = (syncResult && typeof syncResult === 'object') ? syncResult : { reason: String(syncResult || '') };
+      const sid = String(res.assignedId || res.requestedId || studentId || '').trim();
+      const reason = String(res.reason || '').trim();
+      const detail = String(res.detail || '').trim();
+      const email = sid ? `${sid.toLowerCase()}@haku.local` : '';
+
+      if (reason === 'EMAIL_EXISTS_DIFFERENT_PASSWORD') {
+        return {
+          reason,
+          title: `ID ${sid || '指定ID'} は既に Firebase に別パスワードで登録済みです`,
+          action: `過去のテスト登録や古いアカウントがクラウドに残っています。別の空きIDで登録し直すか、Firebase Console（Authentication → Users）で ${email || '該当アカウント'} を削除してから再保存してください。`
+        };
+      }
+      if (reason === 'AUTO_SKIP_EXHAUSTED') {
+        const skipped = (Array.isArray(res.autoSkippedIds) && res.autoSkippedIds.length) ? res.autoSkippedIds.join('・') : sid;
+        return {
+          reason,
+          title: `空きIDの自動繰り上げ上限に達しました（クラウドで使用済み: ${skipped}）`,
+          action: '次の候補IDへ自動更新しました。このままもう一度「登録する」を押して続きの番号を試すか、Firebase Console（Authentication → Users）で不要なテストIDを削除してください。'
+        };
+      }
+      if (reason === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
+        return {
+          reason,
+          title: 'Firebase の連続アクセス制限により一時ロック中です',
+          action: '数分〜15分ほど待ってから、もう一度お試しください。'
+        };
+      }
+      if (reason === 'NETWORK_ERROR' || /failed to fetch|networkerror|load failed|timeout|abort/i.test(reason + ' ' + detail)) {
+        return {
+          reason: 'NETWORK_ERROR',
+          title: '通信エラーにより Firebase に接続できませんでした',
+          action: 'インターネット接続を確認のうえ、入力内容はそのままで、もう一度ボタンを押して再試行してください。'
+        };
+      }
+      if (res.authOk === true && res.profileOk === false) {
+        return {
+          reason: reason || 'PROFILE_SYNC_FAILED',
+          title: `ID ${sid} のログイン認証は完了しましたが、名前・言語のクラウド保存に失敗しました`,
+          action: `生徒の端末に正しい名前・言語を表示するため、このままもう一度ボタンを押して再同期してください（詳細: ${reason || detail || '要再試行'}）。`
+        };
+      }
+      if (res.authOk === true && res.profileOk === true && res.rosterOk === false) {
+        return {
+          reason: reason || 'ROSTER_SYNC_FAILED',
+          title: `ID ${sid} の生徒登録・言語保存は完了しましたが、先生名簿のクラウド同期のみ失敗しました`,
+          action: `生徒はログインできますが、別PCやiPadへ名簿を反映するため、このまま再同期ボタンを押すか、ページを再読み込み後に再保存してください（詳細: ${reason || detail || '要確認'}）。`
+        };
+      }
+      return {
+        reason: reason || 'CLOUD_SYNC_FAILED',
+        title: `Firebase との同期に失敗しました（${reason || '原因不明'}）`,
+        action: '入力内容はこのまま残っています。通信状態を確認のうえ、もう一度お試しください。'
+      };
     }
 
     // 先生のログインセッションを一切切らずに、REST APIで生徒のFirebase Authパスワードを旧→新へ自動更新
@@ -801,7 +865,7 @@
           return { ok: false, reason: 'TOO_MANY_ATTEMPTS_TRY_LATER', email };
         }
       } catch (e) {
-        return { ok: false, reason: (e && e.message) || 'NETWORK_ERROR', email };
+        return { ok: false, reason: 'NETWORK_ERROR', detail: (e && e.message) || 'NETWORK_ERROR', email };
       }
 
       // 3) まだFirebase Authに未作成なら新規作成を試行
@@ -1154,18 +1218,103 @@
       }
     }
 
+    _commitStudentLocally(studentObj, skippedIds = []) {
+      const stu = { ...studentObj };
+      const sidLower = String(stu.id || '').toLowerCase();
+      const now = Number(stu.updatedAt || Date.now());
+      const list = this.getStudents().map(s => ({ ...s }));
+      const deletedMap = getDeletedStudentsMap();
+      if (deletedMap[sidLower]) {
+        delete deletedMap[sidLower];
+      }
+      if (Array.isArray(skippedIds) && skippedIds.length) {
+        const localIds = new Set(list.filter(s => s && s.id).map(s => String(s.id).toLowerCase()));
+        skippedIds.forEach(rawSkip => {
+          const skLower = String(rawSkip || '').trim().toLowerCase();
+          if (skLower && skLower !== 'haku' && skLower !== 'admin' && skLower !== sidLower && !localIds.has(skLower)) {
+            deletedMap[skLower] = now;
+          }
+        });
+      }
+      saveDeletedStudentsMap(deletedMap);
+
+      const existingIdx = list.findIndex(s => s && String(s.id).toLowerCase() === sidLower);
+      if (existingIdx >= 0) {
+        list[existingIdx] = { ...list[existingIdx], ...stu };
+      } else {
+        list.push(stu);
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
+      } catch (e) {}
+      if (Array.isArray(window.INITIAL_STUDENTS)) {
+        const initIdx = window.INITIAL_STUDENTS.findIndex(s => s && String(s.id).toLowerCase() === sidLower);
+        if (initIdx >= 0) window.INITIAL_STUDENTS[initIdx] = { ...stu };
+        else window.INITIAL_STUDENTS.push({ ...stu });
+      }
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-roster-synced', { detail: { students: list } })); } catch (e) {}
+      }
+      return stu;
+    }
+
+    _recordOccupiedSkippedIds(skippedIds, ts) {
+      if (!Array.isArray(skippedIds) || !skippedIds.length) return;
+      const now = Number(ts || Date.now());
+      const localIds = new Set(this.getStudents().filter(s => s && s.id).map(s => String(s.id).toLowerCase()));
+      const deletedMap = getDeletedStudentsMap();
+      let changed = false;
+      skippedIds.forEach(rawSkip => {
+        const skLower = String(rawSkip || '').trim().toLowerCase();
+        if (skLower && skLower !== 'haku' && skLower !== 'admin' && !localIds.has(skLower)) {
+          if (!deletedMap[skLower]) {
+            deletedMap[skLower] = now;
+            changed = true;
+          }
+        }
+      });
+      if (changed) saveDeletedStudentsMap(deletedMap);
+    }
+
+    _pickNextAvailableNumericId(currentId, extraOccupiedSet) {
+      const n = parseInt(String(currentId || ''), 10);
+      if (isNaN(n)) return '';
+      const occupied = new Set();
+      this.getStudents().forEach(s => { if (s && s.id) occupied.add(String(s.id).toLowerCase()); });
+      DEFAULT_STUDENTS.forEach(s => { if (s && s.id) occupied.add(String(s.id).toLowerCase()); });
+      Object.keys(getDeletedStudentsMap()).forEach(k => { if (k) occupied.add(String(k).toLowerCase()); });
+      if (extraOccupiedSet) {
+        extraOccupiedSet.forEach(k => { if (k) occupied.add(String(k).toLowerCase()); });
+      }
+      let nextNum = n + 1;
+      for (let guard = 0; guard < 500; guard++) {
+        const cand = String(nextNum).padStart(4, '0');
+        if (!occupied.has(cand.toLowerCase())) return cand;
+        nextNum++;
+      }
+      return String(nextNum).padStart(4, '0');
+    }
+
     addStudent(payload) {
       const data = payload || {};
       const name = String(data.name || '').trim();
       if (!name) return null;
       const now = Date.now();
-      const list = this.getStudents().map(s => ({ ...s }));
-      const newId = normalizeStudentIdInput(data.id || this.getNextStudentId());
+      const requestedId = normalizeStudentIdInput(data.id || this.getNextStudentId());
       const lang = String(data.lang || 'en').trim() || 'en';
       const passcode = normalizePasscodeInput(data.passcode || String(Math.floor(1000 + Math.random() * 9000)));
       const profileNote = String(data.profileNote || '').trim();
+      const deferLocalUntilAuth = !!data.deferLocalUntilAuth;
+      const allowAutoSkip = (typeof data.autoSkipOccupiedId === 'boolean') ? data.autoSkipOccupiedId : deferLocalUntilAuth;
+      const maxAutoSkip = Number.isInteger(data.maxAutoSkipAttempts) && data.maxAutoSkipAttempts >= 0
+        ? data.maxAutoSkipAttempts
+        : MAX_AUTO_SKIP_STUDENT_ID;
+
       const newStu = {
-        id: newId,
+        id: requestedId,
         name: name,
         lang: lang,
         passcode: passcode,
@@ -1174,52 +1323,105 @@
         updatedAt: now,
         profileUpdatedAt: now
       };
-      // 再登録時は削除記録を解除
-      const deletedMap = getDeletedStudentsMap();
-      if (deletedMap[newId.toLowerCase()]) {
-        delete deletedMap[newId.toLowerCase()];
-        saveDeletedStudentsMap(deletedMap);
+
+      if (!deferLocalUntilAuth) {
+        this._commitStudentLocally(newStu);
       }
 
-      const existingIdx = list.findIndex(s => s && String(s.id).toLowerCase() === newId.toLowerCase());
-      if (existingIdx >= 0) {
-        list[existingIdx] = { ...list[existingIdx], ...newStu };
-      } else {
-        list.push(newStu);
-      }
-      try {
-        localStorage.setItem(STORAGE_KEY_STUDENTS_LIST, JSON.stringify(list));
-      } catch (e) {}
-      if (Array.isArray(window.INITIAL_STUDENTS)) {
-        const initIdx = window.INITIAL_STUDENTS.findIndex(s => s && String(s.id).toLowerCase() === newId.toLowerCase());
-        if (initIdx >= 0) window.INITIAL_STUDENTS[initIdx] = { ...newStu };
-        else window.INITIAL_STUDENTS.push({ ...newStu });
-      }
-      this.broadcastAuthSync();
-      this.notify();
-      this.updateAllHeaderUI();
-      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
-        try { window.dispatchEvent(new CustomEvent('haku-roster-synced', { detail: { students: list } })); } catch (e) {}
-      }
-
-      // ① 生徒のFirebase Auth作成 → ② 生徒本人のRESTトークンでFirestoreへ名前・言語を確実保存 → ③ 先生名簿をクラウドへ自動同期
+      // ① 生徒のFirebase Auth作成（自動採番ID衝突時は壊れたまま登録せず自動で次の空きIDへ繰り上げ）
+      // ② 確定IDをローカル登録＆生徒本人RESTトークンでFirestoreへ名前・言語を確実保存
+      // ③ 先生名簿(teacherRoster)をクラウドへ自動同期
       newStu._cloudSyncPromise = (async () => {
         try {
-          const prov = await this.provisionStudentCloudAuth(newId, passcode);
+          let candidateId = requestedId;
+          const autoSkippedIds = [];
+          const triedSet = new Set();
+          const isNumericCandidate = /^\d{1,6}$/.test(requestedId);
+          const alreadyExistsLocally = this.getStudents().some(s => s && String(s.id).toLowerCase() === requestedId.toLowerCase());
+          const canAutoSkip = allowAutoSkip && isNumericCandidate && !alreadyExistsLocally;
+
+          let prov = null;
+          const maxTries = canAutoSkip ? (maxAutoSkip + 1) : 1;
+          for (let attempt = 0; attempt < maxTries; attempt++) {
+            triedSet.add(candidateId.toLowerCase());
+            prov = await this.provisionStudentCloudAuth(candidateId, passcode);
+            if (prov && prov.ok) break;
+            if (canAutoSkip && prov && prov.reason === 'EMAIL_EXISTS_DIFFERENT_PASSWORD') {
+              autoSkippedIds.push(candidateId);
+              if (attempt < maxTries - 1) {
+                const nextCand = this._pickNextAvailableNumericId(candidateId, triedSet);
+                if (!nextCand) break;
+                candidateId = nextCand;
+                continue;
+              }
+              // 上限回数すべてクラウド側で既存使用済み
+              this._recordOccupiedSkippedIds(autoSkippedIds, now);
+              const nextSuggestedId = this._pickNextAvailableNumericId(candidateId, triedSet) || this.getNextStudentId();
+              const errRes = {
+                ok: false,
+                authOk: false,
+                profileOk: false,
+                rosterOk: false,
+                student: null,
+                requestedId: requestedId,
+                assignedId: '',
+                nextSuggestedId: nextSuggestedId,
+                autoSkippedIds: autoSkippedIds,
+                reason: 'AUTO_SKIP_EXHAUSTED',
+                detail: (prov && prov.detail) || 'EMAIL_EXISTS_DIFFERENT_PASSWORD'
+              };
+              errRes.errorInfo = this.formatCloudSyncError(errRes, candidateId);
+              return errRes;
+            }
+            break;
+          }
+
           if (!prov || prov.ok === false) {
-            if (this.hasTeacherSession()) {
+            if (autoSkippedIds.length) {
+              this._recordOccupiedSkippedIds(autoSkippedIds, now);
+            }
+            if (!deferLocalUntilAuth && this.hasTeacherSession()) {
               this.syncTeacherRosterToCloud().catch(() => {});
             }
-            return {
+            const errReason = (prov && prov.reason) || 'AUTH_PROVISION_FAILED';
+            const errDetail = (prov && prov.detail) || '';
+            const nextSuggestedId = autoSkippedIds.length
+              ? (this._pickNextAvailableNumericId(candidateId, triedSet) || this.getNextStudentId())
+              : candidateId;
+            const errRes = {
               ok: false,
               authOk: false,
               profileOk: false,
               rosterOk: false,
-              reason: (prov && prov.reason) || 'AUTH_PROVISION_FAILED'
+              student: deferLocalUntilAuth ? null : newStu,
+              requestedId: requestedId,
+              assignedId: '',
+              nextSuggestedId: nextSuggestedId,
+              autoSkippedIds: autoSkippedIds,
+              reason: errReason,
+              detail: errDetail
             };
+            errRes.errorInfo = this.formatCloudSyncError(errRes, candidateId);
+            return errRes;
           }
-          const profRes = await this.writeStudentProfileToFirestoreRest(newId, {
-            id: newId,
+
+          const assignedId = candidateId;
+          newStu.id = assignedId;
+          const finalStu = deferLocalUntilAuth
+            ? this._commitStudentLocally({
+                id: assignedId,
+                name: name,
+                lang: lang,
+                passcode: passcode,
+                profileNote: profileNote,
+                hidden: false,
+                updatedAt: now,
+                profileUpdatedAt: now
+              }, autoSkippedIds)
+            : newStu;
+
+          const profRes = await this.writeStudentProfileToFirestoreRest(assignedId, {
+            id: assignedId,
             name: name,
             lang: lang,
             profileNote: profileNote,
@@ -1230,22 +1432,43 @@
           if (this.hasTeacherSession()) {
             rosterRes = await this.syncTeacherRosterToCloud();
           }
-          const allOk = !!(prov.ok && profRes && profRes.ok);
-          return {
+          const profileOk = !!(profRes && profRes.ok);
+          const rosterOk = !!(rosterRes && rosterRes.ok);
+          const allOk = !!(prov.ok && profileOk && rosterOk);
+          const failReason = !profileOk
+            ? ((profRes && profRes.reason) || 'PROFILE_SYNC_FAILED')
+            : (!rosterOk ? ((rosterRes && rosterRes.reason) || 'ROSTER_SYNC_FAILED') : '');
+          const out = {
             ok: allOk,
             authOk: !!prov.ok,
-            profileOk: !!(profRes && profRes.ok),
-            rosterOk: !!(rosterRes && rosterRes.ok),
-            reason: !allOk ? ((profRes && profRes.reason) || 'PROFILE_SYNC_FAILED') : ''
+            profileOk: profileOk,
+            rosterOk: rosterOk,
+            student: finalStu,
+            requestedId: requestedId,
+            assignedId: assignedId,
+            autoSkippedIds: autoSkippedIds,
+            reason: failReason,
+            detail: !profileOk ? ((profRes && profRes.reason) || '') : (!rosterOk ? ((rosterRes && rosterRes.reason) || '') : '')
           };
+          if (!allOk) {
+            out.errorInfo = this.formatCloudSyncError(out, assignedId);
+          }
+          return out;
         } catch (err) {
-          return {
+          const errRes = {
             ok: false,
             authOk: false,
             profileOk: false,
             rosterOk: false,
-            reason: (err && err.message) || 'PROVISION_ERROR'
+            student: deferLocalUntilAuth ? null : newStu,
+            requestedId: requestedId,
+            assignedId: '',
+            autoSkippedIds: [],
+            reason: 'NETWORK_ERROR',
+            detail: (err && err.message) || 'PROVISION_ERROR'
           };
+          errRes.errorInfo = this.formatCloudSyncError(errRes, requestedId);
+          return errRes;
         }
       })();
       return newStu;
@@ -1300,13 +1523,17 @@
             if (this.hasTeacherSession()) {
               this.syncTeacherRosterToCloud().catch(() => {});
             }
-            return {
+            const errRes = {
               ok: false,
               authOk: false,
               profileOk: false,
               rosterOk: false,
-              reason: (authRes && authRes.reason) || 'PASSWORD_SYNC_FAILED'
+              assignedId: sid,
+              reason: (authRes && authRes.reason) || 'PASSWORD_SYNC_FAILED',
+              detail: (authRes && authRes.detail) || ''
             };
+            errRes.errorInfo = this.formatCloudSyncError(errRes, sid);
+            return errRes;
           }
           const profRes = await this.writeStudentProfileToFirestoreRest(sid, {
             id: sid,
@@ -1320,22 +1547,37 @@
           if (this.hasTeacherSession()) {
             rosterRes = await this.syncTeacherRosterToCloud();
           }
-          const allOk = !!(authRes.ok && profRes && profRes.ok);
-          return {
+          const profileOk = !!(profRes && profRes.ok);
+          const rosterOk = !!(rosterRes && rosterRes.ok);
+          const allOk = !!(authRes.ok && profileOk && rosterOk);
+          const failReason = !profileOk
+            ? ((profRes && profRes.reason) || 'PROFILE_SYNC_FAILED')
+            : (!rosterOk ? ((rosterRes && rosterRes.reason) || 'ROSTER_SYNC_FAILED') : '');
+          const out = {
             ok: allOk,
             authOk: !!authRes.ok,
-            profileOk: !!(profRes && profRes.ok),
-            rosterOk: !!(rosterRes && rosterRes.ok),
-            reason: !allOk ? ((profRes && profRes.reason) || 'PROFILE_SYNC_FAILED') : ''
+            profileOk: profileOk,
+            rosterOk: rosterOk,
+            assignedId: sid,
+            reason: failReason,
+            detail: !profileOk ? ((profRes && profRes.reason) || '') : (!rosterOk ? ((rosterRes && rosterRes.reason) || '') : '')
           };
+          if (!allOk) {
+            out.errorInfo = this.formatCloudSyncError(out, sid);
+          }
+          return out;
         } catch (err) {
-          return {
+          const errRes = {
             ok: false,
             authOk: false,
             profileOk: false,
             rosterOk: false,
-            reason: (err && err.message) || 'PROFILE_UPDATE_ERROR'
+            assignedId: sid,
+            reason: 'NETWORK_ERROR',
+            detail: (err && err.message) || 'PROFILE_UPDATE_ERROR'
           };
+          errRes.errorInfo = this.formatCloudSyncError(errRes, sid);
+          return errRes;
         }
       })();
 
@@ -1767,6 +2009,7 @@
       const isTeacherAttempt = (!inputId || lowerId === 'haku' || rawId === 'ハク' || rawId === 'ハク先生' || rawId === '先生' || lowerId === 'teacher' || lowerId === 'admin' || rawId === '管理者' || inputId === '0000' || rawLowerId === '0000');
       if (isTeacherAttempt && (inputPass === 'ppooiillkk' || inputPass === 'ppooii0099')) {
         const teacher = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: inputPass };
+        this._lastTeacherPasscode = inputPass;
         localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true');
         localStorage.setItem(STORAGE_KEY_TEACHER_STUDENT_VIEW, 'false');
         localStorage.setItem(STORAGE_KEY_TEACHER_PREVIEW_MODE, 'teacher');

@@ -18516,6 +18516,297 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G201: Stage 6-1 Speaking Drill(22問：Part 1 10問 + Part 2 12問)＆Talk About You(4ペルソナ×8問＝計32問)大幅拡充・公式R2 Neural2音声100%整合・全開閉/ペルソナ切替＆PC1280/スマホ390横はみ出し0px実Chrome E2E OK (FIX-217)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G202] 新規生徒追加時のFirebase既存ID衝突自動回避（空きID自動繰り上げ・壊れ登録ゼロ）＆同期失敗時のモーダル維持・日本語エラー/対処法表示＋実Chrome E2E (FIX-218)
+    # -----------------------------------------------------------------
+    g202_issues = []
+    _g202_auth = read_text('auth.js')
+    _g202_pub_auth = read_text('public/auth.js')
+    _g202_app = read_text('app.html')
+    _g202_pub_app = read_text('public/app.html')
+    _g202_mob_app = read_text('📱_日本語学習アプリ.html')
+    _g202_fc = read_text('js/app.js')
+    _g202_pub_fc = read_text('public/js/app.js')
+
+    if _g202_auth != _g202_pub_auth:
+        g202_issues.append("auth.js と public/auth.js が不一致")
+    if _g202_app != _g202_pub_app or _g202_app != _g202_mob_app:
+        g202_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _g202_fc != _g202_pub_fc:
+        g202_issues.append("js/app.js と public/js/app.js が不一致")
+
+    for _tok202, _lbl202 in [
+        ('formatCloudSyncError', 'auth.js 日本語エラー整形ヘルパー'),
+        ('deferLocalUntilAuth', 'auth.js クラウド認証先行確定フラグ'),
+        ('autoSkipOccupiedId', 'auth.js 既存ID衝突自動繰り上げフラグ'),
+        ('_pickNextAvailableNumericId', 'auth.js 次空き数値ID探索'),
+        ('AUTO_SKIP_EXHAUSTED', 'auth.js 自動繰り上げ上限コード'),
+        ("reason: 'EMAIL_EXISTS_DIFFERENT_PASSWORD'", 'auth.js 別パスワード衝突の正確な理由コード'),
+    ]:
+        if _tok202 not in _g202_auth:
+            g202_issues.append(f"auth.js に {_lbl202} ({_tok202}) が見つかりません")
+    if "reason: inErr || 'EMAIL_EXISTS_DIFFERENT_PASSWORD'" in _g202_auth:
+        g202_issues.append("auth.js に英語エラー上書き旧バグ(inErr || 'EMAIL_EXISTS_DIFFERENT_PASSWORD')が残存")
+
+    for _tok202_app in ('dp-add-student-error', 'dp-edit-student-error', 'dpSetModalAlert', 'tm-modal-alert', 'deferLocalUntilAuth: true', 'autoSkipOccupiedId: true', 'autoSkippedIds'):
+        if _tok202_app not in _g202_app:
+            g202_issues.append(f"app.html に {_tok202_app} が見つかりません")
+    for _tok202_fc in ('deferLocalUntilAuth: true', 'autoSkipOccupiedId: true', 'formatCloudSyncError'):
+        if _tok202_fc not in _g202_fc:
+            g202_issues.append(f"js/app.js に {_tok202_fc} が見つかりません")
+
+    def _e2e_run_G202(g202_issues=g202_issues):
+        import http.server as _hs202, threading as _th202, html as _html202
+        _g202_inj = r'''<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+(function() {
+  const mockAuthUsers = {
+    'haku@haku.local': 'haku_ppooii0099_sec',
+    '0031@haku.local': 'haku_old1_sec',
+    '0032@haku.local': 'haku_old2_sec'
+  };
+  const mockDocs = {
+    haku: { mylist: { arrayValue: { values: [{ stringValue: 'card_0001' }] } } }
+  };
+  let failNetworkOnce = false;
+  let forceEditConflictSid = '';
+
+  function makeResp(status, bodyObj) {
+    return {
+      ok: status >= 200 && status < 300,
+      status: status,
+      json: async () => JSON.parse(JSON.stringify(bodyObj || {}))
+    };
+  }
+
+  window.__G202_CTRL__ = {
+    setFailNetworkOnce(v) { failNetworkOnce = !!v; },
+    setForceEditConflictSid(sid) { forceEditConflictSid = String(sid || '').toLowerCase(); },
+    getState() { return { mockAuthUsers, mockDocs }; }
+  };
+
+  window.__HAKU_AUTH_TEST_FETCH__ = async function(url, opts) {
+    const method = ((opts && opts.method) || 'GET').toUpperCase();
+    const headers = (opts && opts.headers) || {};
+    const body = (opts && opts.body) ? JSON.parse(opts.body) : {};
+
+    if (failNetworkOnce && url.includes('accounts:signUp')) {
+      failNetworkOnce = false;
+      throw new Error('Failed to fetch');
+    }
+
+    if (url.includes('accounts:signUp')) {
+      const em = String(body.email || '').toLowerCase();
+      if (mockAuthUsers[em]) {
+        return makeResp(400, { error: { message: 'EMAIL_EXISTS' } });
+      }
+      mockAuthUsers[em] = body.password;
+      const sid = em.split('@')[0];
+      return makeResp(200, { idToken: `tok_${sid}_${body.password}` });
+    }
+    if (url.includes('accounts:signInWithPassword')) {
+      const em = String(body.email || '').toLowerCase();
+      const sid = em.split('@')[0];
+      if (forceEditConflictSid && sid === forceEditConflictSid) {
+        return makeResp(400, { error: { message: 'INVALID_LOGIN_CREDENTIALS' } });
+      }
+      if (!mockAuthUsers[em] || mockAuthUsers[em] !== body.password) {
+        return makeResp(400, { error: { message: 'INVALID_LOGIN_CREDENTIALS' } });
+      }
+      return makeResp(200, { idToken: `tok_${sid}_${body.password}` });
+    }
+    if (url.includes('accounts:update')) {
+      const tok = String(body.idToken || '');
+      const m = tok.match(/^tok_([^_]+)_/);
+      if (!m) return makeResp(401, { error: { message: 'INVALID_ID_TOKEN' } });
+      const sid = m[1];
+      mockAuthUsers[`${sid}@haku.local`] = body.password;
+      return makeResp(200, { idToken: `tok_${sid}_${body.password}` });
+    }
+    if (url.includes('/documents/students/')) {
+      const u = new URL(url);
+      const docId = decodeURIComponent((u.pathname.split('/documents/students/')[1] || '')).toLowerCase();
+      const authHdr = String(headers.Authorization || headers.authorization || '');
+      const tok = authHdr.replace(/^Bearer\s+/i, '');
+      const m = tok.match(/^tok_([^_]+)_/);
+      const callerSid = m ? m[1].toLowerCase() : '';
+      if (!callerSid || callerSid !== docId) {
+        return makeResp(403, { error: { message: 'PERMISSION_DENIED' } });
+      }
+      if (method === 'GET') {
+        if (!mockDocs[docId]) return makeResp(404, { error: { message: 'NOT_FOUND' } });
+        return makeResp(200, { fields: mockDocs[docId] });
+      }
+      if (method === 'PATCH') {
+        const masks = u.searchParams.getAll('updateMask.fieldPaths');
+        if (!mockDocs[docId]) mockDocs[docId] = {};
+        const incoming = (body && body.fields) || {};
+        masks.forEach(k => { if (k in incoming) mockDocs[docId][k] = incoming[k]; });
+        return makeResp(200, { fields: mockDocs[docId] });
+      }
+    }
+    return makeResp(404, { error: { message: 'UNHANDLED_MOCK_URL' } });
+  };
+})();
+
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    const auth = window.AppAuth;
+    if (!auth) throw new Error('AppAuth missing');
+    localStorage.clear();
+    await auth.login('haku', 'ppooii0099');
+    if (typeof window.dpSwitchHub === 'function') window.dpSwitchHub('teacher_students');
+    await new Promise(r => setTimeout(r, 80));
+
+    // 1) 0031 & 0032 がクラウドで別パスワード使用済みの状態から新規追加 → 壊れた0031/0032を作らず自動で0033へ繰り上げ完了
+    window.dpOpenAddStudentModal();
+    await new Promise(r => setTimeout(r, 60));
+    const addForm1 = document.getElementById('dp-add-student-form');
+    out.initialNextId = addForm1.querySelector('input[name="studentId"]').value;
+    addForm1.querySelector('input[name="name"]').value = 'Ken Wong';
+    addForm1.querySelector('select[name="lang"]').value = 'zh_CN';
+    addForm1.querySelector('input[name="passcode"]').value = '1207';
+    await window.dpSubmitAddStudent({ preventDefault() {}, target: addForm1 });
+    await new Promise(r => setTimeout(r, 80));
+
+    const st1 = window.__G202_CTRL__.getState();
+    const list1 = auth.getStudents();
+    out.hasBroken0031 = list1.some(s => s && s.id === '0031');
+    out.hasBroken0032 = list1.some(s => s && s.id === '0032');
+    const stu0033 = list1.find(s => s && s.id === '0033');
+    out.assigned0033 = stu0033 && { id: stu0033.id, name: stu0033.name, lang: stu0033.lang, passcode: stu0033.passcode };
+    out.doc0033Name = st1.mockDocs['0033'] && st1.mockDocs['0033'].name && st1.mockDocs['0033'].name.stringValue;
+    out.doc0033Lang = st1.mockDocs['0033'] && st1.mockDocs['0033'].lang && st1.mockDocs['0033'].lang.stringValue;
+    out.modalClosedAfterAutoSkip = !document.getElementById('tm-modal-overlay');
+    const toast1 = document.getElementById('tm-live-toast');
+    out.autoSkipToast = toast1 ? toast1.textContent : '';
+    out.nextIdAfterAutoSkip = auth.getNextStudentId();
+
+    // 2) 通信エラー時はモーダルを閉じずに日本語エラー＆対処法を表示し、壊れ登録ゼロ＆入力保持 → 再試行で0034成功
+    window.__G202_CTRL__.setFailNetworkOnce(true);
+    window.dpOpenAddStudentModal();
+    await new Promise(r => setTimeout(r, 60));
+    const addForm2 = document.getElementById('dp-add-student-form');
+    addForm2.querySelector('input[name="name"]').value = 'Mina';
+    addForm2.querySelector('select[name="lang"]').value = 'ko';
+    addForm2.querySelector('input[name="passcode"]').value = '4411';
+    await window.dpSubmitAddStudent({ preventDefault() {}, target: addForm2 });
+    await new Promise(r => setTimeout(r, 80));
+
+    const errBox2 = document.getElementById('dp-add-student-error');
+    out.modalKeptOpenOnFail = !!document.getElementById('dp-add-student-form');
+    out.addErrVisible = !!(errBox2 && errBox2.classList.contains('is-visible'));
+    out.addErrText = errBox2 ? errBox2.textContent.trim() : '';
+    out.namePreservedOnFail = addForm2.querySelector('input[name="name"]').value;
+    out.hasBroken0034BeforeRetry = auth.getStudents().some(s => s && s.id === '0034');
+    out.overflowOnAddErr = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+    // そのまま再試行で0034登録成功
+    await window.dpSubmitAddStudent({ preventDefault() {}, target: addForm2 });
+    await new Promise(r => setTimeout(r, 80));
+    out.modalClosedAfterRetry = !document.getElementById('tm-modal-overlay');
+    out.has0034AfterRetry = auth.getStudents().some(s => s && s.id === '0034' && s.name === 'Mina' && s.lang === 'ko');
+
+    // 3) 編集モーダルでFirebase別パスワード衝突時はモーダルを閉じずに日本語エラー(既に Firebase に別パスワードで登録済み)を表示
+    window.__G202_CTRL__.setForceEditConflictSid('0033');
+    window.dpOpenEditStudentModal('0033');
+    await new Promise(r => setTimeout(r, 60));
+    const editForm = document.querySelector('#tm-modal-overlay form');
+    editForm.querySelector('input[name="passcode"]').value = '5566';
+    await window.dpSubmitEditStudent({ preventDefault() {}, target: editForm }, '0033');
+    await new Promise(r => setTimeout(r, 80));
+
+    const editErrBox = document.getElementById('dp-edit-student-error');
+    out.editModalKeptOpen = !!document.getElementById('tm-modal-overlay');
+    out.editErrVisible = !!(editErrBox && editErrBox.classList.contains('is-visible'));
+    out.editErrText = editErrBox ? editErrBox.textContent.trim() : '';
+    out.overflowOnEditErr = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    window.__G202_CTRL__.setForceEditConflictSid('');
+
+    // 4) まっさらな生徒スマホ(localStorage全消去)から自動繰り上げID 0033 / 1207 でログイン → Ken Wong / zh_CN が反映
+    auth.logout();
+    localStorage.clear();
+    const stuLogin = await auth.login('0033', '1207');
+    out.student0033Login = stuLogin && { id: stuLogin.id, name: stuLogin.name, lang: stuLogin.lang };
+
+    // 5) 先生の別端末(localStorage全消去)復元後も 0031/0032 を再採番せず 0035 になること
+    auth.logout();
+    localStorage.clear();
+    await auth.login('haku', 'ppooii0099');
+    await auth.syncTeacherRosterFromCloud({ force: true });
+    out.nextIdAfterCloudRestore = auth.getNextStudentId();
+    out.restoredHas0033 = auth.getStudents().some(s => s && s.id === '0033' && s.name === 'Ken Wong');
+    out.restoredHasBroken0032 = auth.getStudents().some(s => s && s.id === '0032');
+    out.ok = true;
+  } catch (e) {
+    out.errs.push(String((e && e.message) || e));
+  }
+  const d = document.createElement('div');
+  d.id = '__g202_res__';
+  d.textContent = JSON.stringify(out);
+  document.body.appendChild(d);
+});
+</script>'''
+        class _G202Handler(_hs202.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/app.html':
+                    data = read_text('app.html').replace('</body>', _g202_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv202 = _hs202.ThreadingHTTPServer(('127.0.0.1', 0), _G202Handler)
+        _port202 = _srv202.server_address[1]
+        _th202.Thread(target=_srv202.serve_forever, daemon=True).start()
+        try:
+            for _ws202 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd202:
+                    _r202 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws202}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd202}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port202}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m202 = re.search(r'<div id="__g202_res__">([\s\S]*?)</div>', _r202.stdout)
+                _res202 = json.loads(_html202.unescape(_m202.group(1))) if _m202 else None
+                if (not _res202 or not _res202.get('ok') or _res202.get('errs')
+                    or _res202.get('initialNextId') != '0031'
+                    or _res202.get('hasBroken0031') or _res202.get('hasBroken0032')
+                    or (_res202.get('assigned0033') or {}).get('name') != 'Ken Wong'
+                    or (_res202.get('assigned0033') or {}).get('lang') != 'zh_CN'
+                    or _res202.get('doc0033Name') != 'Ken Wong' or _res202.get('doc0033Lang') != 'zh_CN'
+                    or not _res202.get('modalClosedAfterAutoSkip')
+                    or '0033' not in (_res202.get('autoSkipToast') or '')
+                    or _res202.get('nextIdAfterAutoSkip') != '0034'
+                    or not _res202.get('modalKeptOpenOnFail') or not _res202.get('addErrVisible')
+                    or '通信エラー' not in (_res202.get('addErrText') or '')
+                    or _res202.get('namePreservedOnFail') != 'Mina'
+                    or _res202.get('hasBroken0034BeforeRetry')
+                    or not _res202.get('modalClosedAfterRetry') or not _res202.get('has0034AfterRetry')
+                    or not _res202.get('editModalKeptOpen') or not _res202.get('editErrVisible')
+                    or '別パスワードで登録済み' not in (_res202.get('editErrText') or '')
+                    or 'INVALID_LOGIN_CREDENTIALS' in (_res202.get('editErrText') or '')
+                    or (_res202.get('student0033Login') or {}).get('name') != 'Ken Wong'
+                    or (_res202.get('student0033Login') or {}).get('lang') != 'zh_CN'
+                    or _res202.get('nextIdAfterCloudRestore') != '0035'
+                    or not _res202.get('restoredHas0033') or _res202.get('restoredHasBroken0032')
+                    or _res202.get('overflowOnAddErr', 99) > 2 or _res202.get('overflowOnEditErr', 99) > 2):
+                    g202_issues.append(f"実Chrome E2E 既存ID衝突自動回避＆モーダルエラー表示(G202 {_ws202}): {_res202}")
+        finally:
+            _srv202.shutdown()
+
+    _register_g_e2e(
+        'G202', tags=('auth', 'portal'), hints=('auth.js', 'app.html', 'js/app.js'),
+        issues=g202_issues, run_fn=_e2e_run_G202,
+        only_if_static_ok=True,
+        fail_fn=lambda g202_issues=g202_issues: fail("G202: 新規生徒追加時のFirebase既存ID衝突自動回避＆同期失敗モーダル日本語エラー表示＋実Chrome E2E (FIX-218)", "; ".join(g202_issues[:5])),
+        ok_fn=lambda: ok("G202: 新規生徒追加時のFirebase既存ID衝突自動回避(0031/0032スキップ→0033自動採番＆壊れ登録ゼロ)・同期失敗時モーダル維持＋日本語原因/対処法アラート＆再試行復旧・編集モーダル別パスワード衝突日本語表示＆PC1280/スマホ390実Chrome E2E OK (FIX-218)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

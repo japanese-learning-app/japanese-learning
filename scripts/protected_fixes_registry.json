@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-25",
-  "min_protected_fixes": 217,
-  "min_regression_checks": 230,
+  "version": "2026-12-27",
+  "min_protected_fixes": 218,
+  "min_regression_checks": 231,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1306,6 +1306,12 @@
       "category": "Stage 6 - Lesson 1（辞書形＋趣味は〜ことです／〜ことができます）Speaking Drill ＆ Talk About You の問題数大幅拡充（22問＆32問）＋公式R2 Neural2音声完全生成",
       "requirement": "06_Stage6/Stage6-Lesson1.html において、①STEP 3 Speaking Drill を 6問から 22問（Part 1「趣味は〜ことです」10問：1G/2G/3G動詞網羅・〜ことができます混入ゼロ ＋ Part 2「〜ことができます / できません / できますか？」12問：肯定/否定/疑問/可能性・1G/2G/3G網羅）へ拡充すること、②STEP 4 Talk About You を全4ペルソナ（student / worker / life / travel）各3問から各8問（合計32問）へ拡充し、既習N5文法・自然なルビ・多音字安全読み（辛い→からい等）を徹底すること、③新規追加した全日本語音声を公式Google Cloud TTS(ja-JP-Neural2-B)でCloudflare R2へアップロードし、R2_AUDIO_MAPおよびdatabase/r2_tts_manifest.js(+public/)を100%同期＆PC1280px・スマホ390px横はみ出し0pxを維持すること",
       "automated_check": "verify_all_regressions.py:G201 (Static Part 1/Part 2 Drill Count & Separation Audit, 4-Persona x 8-Question Audit, R2_AUDIO_MAP & Manifest 100% Sync Audit + PC 1280px & Mobile 390px Real Chrome E2E Verifying 22 Drills Toggle/Reveal, 32 Persona Questions & Audio Map Coverage, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-218",
+      "category": "新規生徒追加時のFirebase既存ID衝突の自動回避（空きID自動繰り上げ・壊れ登録ゼロ）＆ 同期失敗時のモーダル維持・日本語原因/対処法アラート表示",
+      "requirement": "①auth.js(+public/)のprovisionStudentCloudAuth()でEMAIL_EXISTSかつ別パスワード不一致時に英語エラー(INVALID_LOGIN_CREDENTIALS)で上書きせず必ずreason='EMAIL_EXISTS_DIFFERENT_PASSWORD'を返すこと（TOO_MANY_ATTEMPTS_TRY_LATERのみ独立維持）。②auth.jsのaddStudent()でdeferLocalUntilAuth/autoSkipOccupiedId指定時はクラウド認証成功前にローカル名簿へ壊れたIDを登録せず、既存Firebaseアカウント衝突(EMAIL_EXISTS_DIFFERENT_PASSWORD)を検知した場合は衝突IDをhaku_deleted_studentsへスキップ記録しながら自動で次の空き4桁ID(最大10回)へ繰り上げてFirebase Auth作成・Firestore名前/言語保存・teacherRoster同期まで完了させ、別端末復元後も二度と衝突IDを再採番しないこと。③auth.jsにformatCloudSyncError()を実装し、app.html(+public/+📱_日本語学習アプリ.html)の新規追加モーダル(#dp-add-student-error)および編集モーダル(#dp-edit-student-error)・js/app.js(+public/)で、同期失敗時はモーダルを閉じずに日本語の原因と対処法をはっきり表示し入力内容を保持したまま再試行/再同期できること（PC1280px・スマホ390px横はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G202 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome Strict-Rule Mock Auth/Firestore E2E Verifying Multi-ID Collision Auto-Skip 0031/0032->0033 Without Polluting Local/Cloud Roster, Student Phone Login With Auto-Assigned ID, Failure Modal Persistence With Japanese Cause/Action Alert & Retry Recovery, Edit Modal EMAIL_EXISTS_DIFFERENT_PASSWORD Japanese Alert, and Zero Overflow)"
     }
   ]
 }

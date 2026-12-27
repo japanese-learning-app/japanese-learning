@@ -6497,6 +6497,32 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   background: #283655; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
   font-size: 12.5px; font-weight: 800; box-shadow: 0 10px 26px rgba(40,54,85,0.28);
   transition: opacity 0.2s; pointer-events: none;
+  max-width: min(560px, calc(100vw - 28px)); line-height: 1.45; text-align: center; box-sizing: border-box;
+}
+.tm-modal-alert {
+  display: none;
+  padding: 11px 13px;
+  border-radius: 6px;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+  font-size: 12px;
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+.tm-modal-alert.is-visible { display: block; }
+.tm-modal-alert-title {
+  font-weight: 800;
+  color: #991B1B;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.tm-modal-alert-body {
+  color: #7F1D1D;
+  font-weight: 500;
+  word-break: break-word;
 }
 /* ==== Student Lessons Tab Notice Bars (Soft Uniform 1px Cream Yellow + Soft Blue) ==== */
 .dp-lesson-notices { display: flex; flex-direction: column; gap: 10px; }
@@ -10708,7 +10734,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=4239060969"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=3568673617"></script>
+<script src="auth.js?v=7071414110"></script>
 <script src="user_progress.js?v=8880281184"></script>
 <script src="js/lesson_hub.js?v=7228647127"></script>
 
@@ -25039,7 +25065,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   const dpTeacherCheckedIds = new Set();
   const dpMemoSaveTimers = {};
 
-  function dpShowTmToast(msg) {
+  function dpShowTmToast(msg, durationMs) {
     let el = document.getElementById('tm-live-toast');
     if (!el) {
       el = document.createElement('div');
@@ -25050,7 +25076,26 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     el.textContent = msg;
     el.style.opacity = '1';
     clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.opacity = '0'; }, 3000);
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, Number(durationMs) > 0 ? Number(durationMs) : 3000);
+  }
+
+  function dpSetModalAlert(alertId, errObj) {
+    const box = document.getElementById(alertId);
+    if (!box) return;
+    if (!errObj || (!errObj.title && !errObj.action)) {
+      box.classList.remove('is-visible');
+      box.innerHTML = '';
+      return;
+    }
+    const titleHtml = dpEscapeHtml(errObj.title || 'Firebase との同期に失敗しました');
+    const bodyHtml = dpEscapeHtml(errObj.action || '');
+    box.innerHTML = `
+      <div class="tm-modal-alert-title"><span style="flex-shrink:0; display:inline-flex; margin-top:1px;">${TM_ICONS.alertTriangle}</span><span>${titleHtml}</span></div>
+      ${bodyHtml ? `<div class="tm-modal-alert-body">${bodyHtml}</div>` : ''}
+    `;
+    box.classList.add('is-visible');
+    const modal = box.closest('.tm-modal');
+    if (modal) modal.scrollTop = 0;
   }
 
   window.dpSetStudentFilterMode = function(mode) {
@@ -25239,6 +25284,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#475467;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
       </div>
       <form id="dp-add-student-form" onsubmit="dpSubmitAddStudent(event)" style="padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
+        <div id="dp-add-student-error" class="tm-modal-alert" role="alert" aria-live="assertive"></div>
         <div class="tm-modal-grid2">
           <div>
             <label class="tm-label">生徒の名前 *</label>
@@ -25290,7 +25336,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const formEl = e.target;
     if (formEl && formEl.dataset && formEl.dataset.submitting === '1') return;
     if (formEl && formEl.dataset) formEl.dataset.submitting = '1';
+    dpSetModalAlert('dp-add-student-error', null);
     const submitBtn = formEl ? formEl.querySelector('button[type="submit"]') : null;
+    let nextBtnLabel = '登録する';
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = '登録・同期中...';
@@ -25303,30 +25351,47 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         name: fd.get('name'),
         lang: fd.get('lang'),
         passcode: fd.get('passcode'),
-        profileNote: fd.get('profileNote')
+        profileNote: fd.get('profileNote'),
+        deferLocalUntilAuth: true,
+        autoSkipOccupiedId: true
       });
       if (added) {
-        const cloudSync = added._cloudSyncPromise ? await added._cloudSyncPromise : { ok: true, authOk: true, profileOk: true, rosterOk: true };
+        const cloudSync = added._cloudSyncPromise ? await added._cloudSyncPromise : { ok: true, authOk: true, profileOk: true, rosterOk: true, student: added, assignedId: added.id };
+        const finalStu = (cloudSync && cloudSync.student) || added;
+        const resolvedId = (cloudSync && (cloudSync.assignedId || cloudSync.nextSuggestedId)) || finalStu.id || nextId;
+        const idInput = document.getElementById('dp-add-student-id-input');
+
+        if (cloudSync && (cloudSync.authOk === false || cloudSync.profileOk === false || cloudSync.rosterOk === false)) {
+          // 同期失敗時はモーダルを閉じず、日本語で原因と対処法をはっきり表示（入力内容も保持）
+          if (idInput && resolvedId) idInput.value = resolvedId;
+          const errInfo = (cloudSync.errorInfo && cloudSync.errorInfo.title)
+            ? cloudSync.errorInfo
+            : (typeof window.AppAuth.formatCloudSyncError === 'function'
+                ? window.AppAuth.formatCloudSyncError(cloudSync, resolvedId)
+                : { title: `Firebase 同期に失敗しました（${cloudSync.reason || '要確認'}）`, action: '通信状態を確認して、もう一度お試しください。' });
+          dpSetModalAlert('dp-add-student-error', errInfo);
+          nextBtnLabel = (cloudSync.authOk === false) ? '再試行する' : '再同期する';
+          if (cloudSync.authOk !== false) {
+            dpSyncTeacherModeUI();
+            if (dpCurrentHub === 'teacher_students') dpRenderTeacherStudentsPanel();
+          }
+          return;
+        }
+
         dpCloseTmModal();
-        dpSwitchStudentFromPanel(added.id);
-        if (cloudSync && cloudSync.authOk === false) {
-          const reasonHint = cloudSync.reason === 'EMAIL_EXISTS_DIFFERENT_PASSWORD'
-            ? `ID ${added.id} は既に別パスワードで登録済み`
-            : (cloudSync.reason || '要確認');
-          dpShowTmToast(`⚠️ ${added.name}（ID: ${added.id}）を登録しましたが、Firebase認証同期に失敗しました（${reasonHint}）`);
-        } else if (cloudSync && cloudSync.profileOk === false) {
-          dpShowTmToast(`⚠️ ${added.name}（ID: ${added.id}）の認証は完了しましたが、名前・言語のクラウド保存に失敗しました（${cloudSync.reason || '再保存をお試しください'}）`);
-        } else if (cloudSync && cloudSync.rosterOk === false) {
-          dpShowTmToast(`⚠️ ${added.name}（ID: ${added.id}）の生徒登録・言語保存は完了しましたが、先生名簿のクラウド同期のみ失敗しました`);
+        dpSwitchStudentFromPanel(finalStu.id);
+        const skipped = (cloudSync && Array.isArray(cloudSync.autoSkippedIds)) ? cloudSync.autoSkippedIds : [];
+        if (skipped.length > 0) {
+          dpShowTmToast(`ID ${skipped.join('・')} はクラウドで使用済みのため、自動で ID ${finalStu.id} に切り替えて「${finalStu.name}」を登録・クラウド同期しました`, 6500);
         } else {
-          dpShowTmToast(`新規生徒「${added.name}（ID: ${added.id}）」を登録・名前/言語・名簿までクラウド同期しました`);
+          dpShowTmToast(`新規生徒「${finalStu.name}（ID: ${finalStu.id}）」を登録・名前/言語・名簿までクラウド同期しました`);
         }
       }
     } finally {
       if (formEl && formEl.dataset) formEl.dataset.submitting = '';
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = '登録する';
+        submitBtn.textContent = nextBtnLabel;
       }
     }
   };
@@ -25342,6 +25407,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#475467;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
       </div>
       <form onsubmit="dpSubmitEditStudent(event, '${dpEscapeHtml(s.id)}')" style="padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
+        <div id="dp-edit-student-error" class="tm-modal-alert" role="alert" aria-live="assertive"></div>
         <div class="tm-modal-grid2">
           <div>
             <label class="tm-label">生徒の名前</label>
@@ -25389,7 +25455,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const formEl = e.target;
     if (formEl && formEl.dataset && formEl.dataset.submitting === '1') return;
     if (formEl && formEl.dataset) formEl.dataset.submitting = '1';
+    dpSetModalAlert('dp-edit-student-error', null);
     const submitBtn = formEl ? formEl.querySelector('button[type="submit"]') : null;
+    let nextBtnLabel = '保存する';
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = '保存・同期中...';
@@ -25404,25 +25472,28 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         hidden: fd.get('hidden') === 'on'
       });
       const cloudSync = (updated && updated._cloudSyncPromise) ? await updated._cloudSyncPromise : { ok: true, authOk: true, profileOk: true, rosterOk: true };
-      dpCloseTmModal();
       dpSyncTeacherModeUI();
       dpRenderTeacherStudentsPanel();
       if (updated) {
-        if (cloudSync && cloudSync.authOk === false) {
-          dpShowTmToast(`⚠️ ${updated.name}のローカル情報は保存しましたが、Firebaseパスワード同期に失敗しました（${cloudSync.reason || 'Firebase Console確認が必要'}）`);
-        } else if (cloudSync && cloudSync.profileOk === false) {
-          dpShowTmToast(`⚠️ ${updated.name}のローカル情報は保存しましたが、名前・言語のクラウド保存に失敗しました（${cloudSync.reason || '再保存をお試しください'}）`);
-        } else if (cloudSync && cloudSync.rosterOk === false) {
-          dpShowTmToast(`⚠️ ${updated.name}の生徒プロフィールは同期しましたが、先生名簿のクラウド同期のみ失敗しました`);
-        } else {
-          dpShowTmToast(`${updated.name} の生徒情報・言語・名簿を更新してクラウド同期しました`);
+        if (cloudSync && (cloudSync.authOk === false || cloudSync.profileOk === false || cloudSync.rosterOk === false)) {
+          // 同期失敗時はモーダルを閉じず、日本語で原因と対処法をはっきり表示
+          const errInfo = (cloudSync.errorInfo && cloudSync.errorInfo.title)
+            ? cloudSync.errorInfo
+            : (typeof window.AppAuth.formatCloudSyncError === 'function'
+                ? window.AppAuth.formatCloudSyncError(cloudSync, sid)
+                : { title: `${updated.name} の Firebase 同期に失敗しました（${cloudSync.reason || '要確認'}）`, action: '通信状態やパスワード設定を確認して再保存してください。' });
+          dpSetModalAlert('dp-edit-student-error', errInfo);
+          nextBtnLabel = '再同期する';
+          return;
         }
+        dpCloseTmModal();
+        dpShowTmToast(`${updated.name} の生徒情報・言語・名簿を更新してクラウド同期しました`);
       }
     } finally {
       if (formEl && formEl.dataset) formEl.dataset.submitting = '';
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = '保存する';
+        submitBtn.textContent = nextBtnLabel;
       }
     }
   };

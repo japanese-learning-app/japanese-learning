@@ -17696,29 +17696,30 @@
           id: idVal,
           name: nameVal,
           lang: langVal,
-          passcode: pinVal
+          passcode: pinVal,
+          deferLocalUntilAuth: true,
+          autoSkipOccupiedId: true
         };
 
-        // Initialize empty "授業で習った言葉" folder for this new student
-        const CLASS_FOLDER_ID = 'folder_class_words';
-        const CLASS_FOLDER_NAME = '授業で習った言葉';
-        const foldersKey = `haku_mylist_folders_${idVal}`;
-        safeLocalStorageSet(foldersKey, JSON.stringify([{ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME }]));
-
-        if (typeof MASTER_STUDENT_PASSCODES !== 'undefined') {
-          MASTER_STUDENT_PASSCODES[idVal] = pinVal;
-        }
-
-        // ☁️ AppAuth.addStudent に一本化（Firebase Auth作成 + 本人トークンでFirestore名前/言語保存 + 先生名簿クラウド同期）
+        // ☁️ AppAuth.addStudent に一本化（Firebase Auth作成[既存ID衝突時は自動で次IDへ繰り上げ] + 本人トークンでFirestore名前/言語保存 + 先生名簿クラウド同期）
         let cloudSyncOk = true;
         let cloudSyncReason = '';
+        let cloudSyncErrInfo = null;
+        let finalId = idVal;
+        let autoSkippedIds = [];
         try {
           if (window.AppAuth && typeof window.AppAuth.addStudent === 'function') {
             const added = window.AppAuth.addStudent(newStudent);
+            const res = (added && added._cloudSyncPromise) ? await added._cloudSyncPromise : { ok: true, authOk: true, profileOk: true, rosterOk: true, assignedId: idVal };
             students = window.AppAuth.getStudents().map(s => ({ ...s }));
-            const res = (added && added._cloudSyncPromise) ? await added._cloudSyncPromise : { ok: true };
-            cloudSyncOk = !!(res && res.ok);
+            cloudSyncOk = !!(res && res.ok && res.authOk !== false && res.profileOk !== false && res.rosterOk !== false);
             cloudSyncReason = (res && res.reason) || '';
+            cloudSyncErrInfo = (res && res.errorInfo) || null;
+            if (res && res.assignedId) finalId = res.assignedId;
+            if (res && Array.isArray(res.autoSkippedIds)) autoSkippedIds = res.autoSkippedIds;
+            if (!cloudSyncOk && res && res.nextSuggestedId && idInput) {
+              idInput.value = res.nextSuggestedId;
+            }
           } else {
             students.push(newStudent);
             safeLocalStorageSet('haku_students', JSON.stringify(students));
@@ -17728,21 +17729,41 @@
               cloudSyncReason = (prov && prov.reason) || '';
             }
           }
-          if (cloudSyncOk) console.log(`Cloud auth + profile + roster synced for student ${idVal} ☁️✨`);
+          if (cloudSyncOk) console.log(`Cloud auth + profile + roster synced for student ${finalId} ☁️✨`);
         } catch (cloudErr) {
           cloudSyncOk = false;
           cloudSyncReason = (cloudErr && cloudErr.message) || '';
           console.warn('Initial cloud auth provisioning note:', cloudErr);
         }
 
+        if (!cloudSyncOk) {
+          const errInfo = cloudSyncErrInfo || (window.AppAuth && typeof window.AppAuth.formatCloudSyncError === 'function'
+            ? window.AppAuth.formatCloudSyncError({ reason: cloudSyncReason, authOk: false }, finalId)
+            : { title: `Firebase 認証同期に失敗しました（${cloudSyncReason || '要確認'}）`, action: '通信状態を確認して、もう一度お試しください。' });
+          renderAdminStudentList();
+          alert(`【Firebase 同期エラー】\n\n${errInfo.title}\n\n${errInfo.action}`);
+          return;
+        }
+
+        // Initialize empty "授業で習った言葉" folder for this confirmed student ID
+        const CLASS_FOLDER_ID = 'folder_class_words';
+        const CLASS_FOLDER_NAME = '授業で習った言葉';
+        const foldersKey = `haku_mylist_folders_${finalId}`;
+        safeLocalStorageSet(foldersKey, JSON.stringify([{ id: CLASS_FOLDER_ID, name: CLASS_FOLDER_NAME }]));
+
+        if (typeof MASTER_STUDENT_PASSCODES !== 'undefined') {
+          MASTER_STUDENT_PASSCODES[finalId] = pinVal;
+        }
+
         renderAdminStudentList();
         addStudentModal.classList.add('hidden');
-        showToast(cloudSyncOk
-          ? `生徒「${nameVal}」（ID: ${idVal} / PIN: ${pinVal}）を追加しました！✨`
-          : `⚠️ 生徒「${nameVal}」を追加しましたが、クラウド認証同期に失敗しました (${cloudSyncReason || '要確認'})`);
-        alert(cloudSyncOk
-          ? `【新規生徒アカウント発行完了】\n\n生徒名: ${nameVal}\n生徒ID: ${idVal}\nパスコード (PIN): ${pinVal}\n\n※Firebaseクラウド認証アカウントも自動連携されました！`
-          : `【注意：クラウド認証の同期に問題があります】\n\n生徒ID: ${idVal} (${idVal}@haku.local) のクラウド認証同期に失敗しました（理由: ${cloudSyncReason || '不明'}）。\n別端末からログインできない場合は Firebase Console で ${idVal}@haku.local を確認してください。`);
+        const skipNote = autoSkippedIds.length
+          ? `\n※ID ${autoSkippedIds.join('・')} はクラウドで使用済みだったため、自動で ID ${finalId} に繰り上げました。`
+          : '';
+        showToast(autoSkippedIds.length
+          ? `ID ${autoSkippedIds.join('・')} 使用済みのため自動で ID ${finalId}「${nameVal}」を登録しました`
+          : `生徒「${nameVal}」（ID: ${finalId} / PIN: ${pinVal}）を追加しました！✨`);
+        alert(`【新規生徒アカウント発行完了】\n\n生徒名: ${nameVal}\n生徒ID: ${finalId}\nパスコード (PIN): ${pinVal}${skipNote}\n\n※Firebaseクラウド認証アカウントも自動連携されました！`);
       });
     }
 
@@ -17799,6 +17820,7 @@
         // 1 & 2. AppAuth.updateStudentProfile に一本化（Firebaseパスワード更新 + 本人トークンでFirestore名前/言語保存 + 先生名簿クラウド同期）
         let cloudPwdOk = true;
         let cloudPwdReason = '';
+        let cloudPwdErrInfo = null;
         if (window.AppAuth && typeof window.AppAuth.updateStudentProfile === 'function' && studentId !== 'haku' && studentId !== 'admin') {
           try {
             const updated = window.AppAuth.updateStudentProfile(studentId, {
@@ -17810,6 +17832,7 @@
             const syncRes = (updated && updated._cloudSyncPromise) ? await updated._cloudSyncPromise : { ok: true };
             cloudPwdOk = !!(syncRes && syncRes.ok);
             cloudPwdReason = (syncRes && syncRes.reason) || '';
+            cloudPwdErrInfo = (syncRes && syncRes.errorInfo) || null;
             if (cloudPwdOk) console.log(`Cloud profile + password + roster updated for student ${studentId} ☁️🔑`);
           } catch (cloudErr) {
             cloudPwdOk = false;
@@ -17848,11 +17871,14 @@
         }
 
         renderAdminStudentList();
-        editStudentModal.classList.add('hidden');
         if (cloudPwdOk) {
+          editStudentModal.classList.add('hidden');
           showToast(`生徒「${newName}」（ID: ${studentId}）の情報を更新しました！✏️✨`);
         } else {
-          showToast(`⚠️ ローカルは更新しましたが、Firebaseパスワード同期に失敗しました (${cloudPwdReason || '要確認'})`);
+          const errInfo = cloudPwdErrInfo || (window.AppAuth && typeof window.AppAuth.formatCloudSyncError === 'function'
+            ? window.AppAuth.formatCloudSyncError({ reason: cloudPwdReason, authOk: false }, studentId)
+            : { title: `Firebase パスワード同期に失敗しました（${cloudPwdReason || '要確認'}）`, action: '通信状態やパスワード設定を確認して再保存してください。' });
+          alert(`【Firebase 同期エラー】\n\n${errInfo.title}\n\n${errInfo.action}`);
         }
       });
     }
