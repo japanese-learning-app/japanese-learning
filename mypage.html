@@ -2028,7 +2028,7 @@
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=4239060969"></script>
+<script src="js/smart_dictionary.js?v=6740101230"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=7071414110"></script>
 <script src="user_progress.js?v=2361059381"></script>
@@ -3153,6 +3153,140 @@
   });
 </script>
 <script src="js/lesson_hub.js?v=3671144196"></script>
+
+<!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
+<div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">
+  <button type="button" class="haku-sel-btn is-dict" id="mp-sel-dict" title="辞書で調べる">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="haku-lbl-full">辞書で調べる</span><span class="haku-lbl-short">辞書</span>
+  </button>
+  <span class="haku-sel-sep"></span>
+  <button type="button" class="haku-sel-btn is-trans" id="mp-sel-trans" title="Google翻訳で開く">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span class="haku-lbl-full">翻訳する</span><span class="haku-lbl-short">翻訳</span>
+  </button>
+  <span class="haku-sel-sep"></span>
+  <button type="button" class="haku-sel-btn is-save" id="mp-sel-save" title="マイリストに保存">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="haku-lbl-full">マイリスト保存</span><span class="haku-lbl-short">保存</span>
+  </button>
+</div>
+<div id="mp-sel-dict-modal" style="display:none; position:fixed; inset:0; z-index:100005; background:rgba(15,23,42,0.52); align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff; border-radius:16px; max-width:460px; width:100%; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.26); border:1px solid #DCE3EE;">
+    <div style="background:#283655; color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between;">
+      <strong id="mp-sel-dict-title" style="font-size:14px;">内蔵辞書</strong>
+      <button type="button" onclick="document.getElementById('mp-sel-dict-modal').style.display='none'" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer; line-height:1;">✕</button>
+    </div>
+    <div id="mp-sel-dict-body" style="padding:16px; max-height:68vh; overflow-y:auto; font-size:13px; color:#1E293B;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const tb = document.getElementById('mypage-selection-toolbar');
+  if (!tb) return;
+  let _selWord = '';
+  function cleanSelected() {
+    const sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return '';
+    try {
+      const node = sel.anchorNode && sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+      if (node && node.closest && node.closest('input, textarea, select, [contenteditable="true"]')) return '';
+      const frag = sel.getRangeAt(0).cloneContents();
+      const tmp = document.createElement('div');
+      tmp.appendChild(frag);
+      tmp.querySelectorAll('rt, rp').forEach(el => el.remove());
+      return (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+    } catch (e) {
+      return (sel.toString() || '').trim();
+    }
+  }
+  function updateTb() {
+    const w = cleanSelected();
+    if (!w || w.length > 35 || !/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(w)) {
+      tb.style.display = 'none';
+      return;
+    }
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) { tb.style.display = 'none'; return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    if (!rect || (rect.width === 0 && rect.height === 0)) { tb.style.display = 'none'; return; }
+    _selWord = w;
+    tb.style.display = 'flex';
+    if (window.SmartDictionary && typeof window.SmartDictionary.positionSelectionToolbar === 'function') {
+      window.SmartDictionary.positionSelectionToolbar(tb, rect);
+    } else {
+      const vw = window.innerWidth || 1024;
+      const tbW = tb.offsetWidth || (vw <= 640 ? 196 : 330);
+      tb.style.top = Math.round(Math.max(8, rect.top - (tb.offsetHeight || 38) - 10)) + 'px';
+      tb.style.left = Math.round(Math.max(8, Math.min(vw - tbW - 8, rect.left + rect.width / 2 - tbW / 2))) + 'px';
+    }
+  }
+  document.addEventListener('mouseup', (e) => { if (!tb.contains(e.target)) setTimeout(updateTb, 30); });
+  document.addEventListener('touchend', (e) => { if (!tb.contains(e.target)) setTimeout(updateTb, 90); });
+  document.addEventListener('mousedown', (e) => { if (!tb.contains(e.target)) tb.style.display = 'none'; });
+
+  const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  document.getElementById('mp-sel-dict').addEventListener('click', async () => {
+    if (!_selWord) return;
+    const w = _selWord;
+    tb.style.display = 'none';
+    const modal = document.getElementById('mp-sel-dict-modal');
+    const title = document.getElementById('mp-sel-dict-title');
+    const body = document.getElementById('mp-sel-dict-body');
+    if (title) title.textContent = w;
+    if (body) body.innerHTML = '<div style="color:#64748B;">辞書を検索中...</div>';
+    if (modal) modal.style.display = 'flex';
+    let entry = null;
+    try {
+      if (window.SmartDictionary && typeof window.SmartDictionary.lookupOrFetchAndAdd === 'function') {
+        const res = await window.SmartDictionary.lookupOrFetchAndAdd(w);
+        entry = (res && res.entry) ? res.entry : res;
+      } else if (window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function') {
+        entry = window.SmartDictionary.lookupLocal(w);
+      }
+    } catch (e) {}
+    if (!body) return;
+    const reading = (entry && (entry.r || entry.reading)) || '';
+    const meaning = (entry && window.SmartDictionary && typeof window.SmartDictionary.formatEntryMeaningForStudent === 'function')
+      ? window.SmartDictionary.formatEntryMeaningForStudent(entry)
+      : ((entry && (entry.m || entry.meaning || entry.en)) || '');
+    body.innerHTML = (reading ? '<div style="color:#158094;font-weight:700;margin-bottom:4px;">' + esc(reading) + '</div>' : '')
+      + (meaning ? '<div style="font-size:14px;font-weight:700;line-height:1.6;margin-bottom:14px;">' + esc(meaning) + '</div>' : '<div style="color:#64748B;margin-bottom:14px;">内蔵辞書に詳細が見つかりませんでした。多言語辞書ページから確認できます。</div>')
+      + '<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">'
+      + '<button type="button" id="mp-sel-modal-save" style="background:#FBF0F3;color:#AE4D63;border:1px solid #F0CFD8;border-radius:999px;padding:6px 14px;font-weight:700;font-size:12px;cursor:pointer;">マイリスト保存</button>'
+      + '<a href="dictionary.html?q=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#283655;">多言語辞書で詳しく見る →</a></div>';
+    const sb = document.getElementById('mp-sel-modal-save');
+    if (sb) {
+      sb.addEventListener('click', () => {
+        if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
+          window.UserProgress.addSavedVocab({ word: w, reading: reading || w, meaning: meaning || '', level: 'マイページ', source: 'mypage' });
+        }
+        sb.textContent = '✓ 保存しました';
+        sb.disabled = true;
+      });
+    }
+  });
+  document.getElementById('mp-sel-trans').addEventListener('click', () => {
+    if (!_selWord) return;
+    tb.style.display = 'none';
+    if (window.SmartDictionary && typeof window.SmartDictionary.openGoogleTranslate === 'function') {
+      window.SmartDictionary.openGoogleTranslate(_selWord);
+    } else {
+      window.open('https://translate.google.com/?sl=ja&tl=en&text=' + encodeURIComponent(_selWord) + '&op=translate', '_blank', 'noopener');
+    }
+  });
+  document.getElementById('mp-sel-save').addEventListener('click', () => {
+    if (!_selWord) return;
+    const w = _selWord;
+    tb.style.display = 'none';
+    const entry = (window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function') ? window.SmartDictionary.lookupLocal(w) : null;
+    const reading = (entry && (entry.r || entry.reading)) || '';
+    const meaning = (entry && window.SmartDictionary && typeof window.SmartDictionary.formatEntryMeaningForStudent === 'function')
+      ? window.SmartDictionary.formatEntryMeaningForStudent(entry)
+      : ((entry && (entry.m || entry.meaning)) || '');
+    if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
+      window.UserProgress.addSavedVocab({ word: w, reading: reading || w, meaning: meaning || '', level: 'マイページ', source: 'mypage' });
+    }
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -1592,8 +1592,106 @@
     return { meanings: enList, lang: 'en', isFallbackEn: true };
   }
 
+  function injectUnifiedSelectionToolbarStyle() {
+    if (typeof document === 'undefined' || !document.head) return;
+    if (document.getElementById('haku-sel-toolbar-unified-style')) return;
+    const style = document.createElement('style');
+    style.id = 'haku-sel-toolbar-unified-style';
+    style.textContent = [
+      '.haku-sel-toolbar {',
+      '  position: fixed;',
+      '  z-index: 100002;',
+      '  align-items: center;',
+      '  gap: 2px;',
+      '  padding: 4px 8px;',
+      '  background: rgba(255, 255, 255, 0.98) !important;',
+      '  color: #283655 !important;',
+      '  border: 1px solid #DCE3EE !important;',
+      '  border-radius: 999px !important;',
+      '  box-shadow: 0 6px 18px rgba(40, 54, 85, 0.11) !important;',
+      '  backdrop-filter: blur(8px);',
+      '  -webkit-backdrop-filter: blur(8px);',
+      '  white-space: nowrap;',
+      '  max-width: calc(100vw - 16px);',
+      '  box-sizing: border-box;',
+      '  pointer-events: auto;',
+      '}',
+      '.haku-sel-toolbar::before {',
+      '  content: "";',
+      '  position: absolute;',
+      '  bottom: -6px;',
+      '  left: 50%;',
+      '  transform: translateX(-50%);',
+      '  width: 0; height: 0;',
+      '  border-left: 6px solid transparent;',
+      '  border-right: 6px solid transparent;',
+      '  border-top: 6px solid #DCE3EE;',
+      '  pointer-events: none;',
+      '}',
+      '.haku-sel-toolbar::after {',
+      '  content: "";',
+      '  position: absolute;',
+      '  bottom: -5px;',
+      '  left: 50%;',
+      '  transform: translateX(-50%);',
+      '  width: 0; height: 0;',
+      '  border-left: 5px solid transparent;',
+      '  border-right: 5px solid transparent;',
+      '  border-top: 5px solid #FFFFFF;',
+      '  pointer-events: none;',
+      '}',
+      '.haku-sel-toolbar .haku-sel-preview { display: none !important; }',
+      '.haku-sel-toolbar .haku-sel-sep { display: inline-block; width: 1px; height: 15px; background: #E5EAF2; margin: 0 1px; flex-shrink: 0; }',
+      '.haku-sel-toolbar .haku-sel-btn {',
+      '  display: inline-flex; align-items: center; gap: 5px;',
+      '  padding: 5.5px 10px; border-radius: 999px !important;',
+      '  border: 1px solid transparent !important; background: transparent;',
+      '  font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1.15;',
+      '  white-space: nowrap; cursor: pointer; box-shadow: none !important;',
+      '  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;',
+      '}',
+      '.haku-sel-toolbar .haku-sel-btn:active { transform: scale(0.97); }',
+      '.haku-sel-toolbar .haku-sel-btn svg { flex-shrink: 0; }',
+      '.haku-sel-toolbar .haku-sel-btn.is-dict { color: #283655 !important; }',
+      '.haku-sel-toolbar .haku-sel-btn.is-dict:hover { background: #EEF2F8 !important; }',
+      '.haku-sel-toolbar .haku-sel-btn.is-trans { color: #158094 !important; }',
+      '.haku-sel-toolbar .haku-sel-btn.is-trans:hover { background: #E9F6F8 !important; }',
+      '.haku-sel-toolbar .haku-sel-btn.is-save { color: #AE4D63 !important; }',
+      '.haku-sel-toolbar .haku-sel-btn.is-save:hover { background: #FBF0F3 !important; }',
+      '.haku-sel-toolbar .haku-sel-btn.is-save.is-saved { background: #FBF0F3 !important; color: #9E3D53 !important; }',
+      '.haku-sel-toolbar .haku-lbl-full { display: inline; }',
+      '.haku-sel-toolbar .haku-lbl-short { display: none; }',
+      '@media (max-width: 640px) {',
+      '  .haku-sel-toolbar { padding: 4px 6px; gap: 1px; }',
+      '  .haku-sel-toolbar .haku-lbl-full { display: none !important; }',
+      '  .haku-sel-toolbar .haku-lbl-short { display: inline !important; }',
+      '  .haku-sel-toolbar .haku-sel-btn { padding: 5px 8px; gap: 4px; font-size: 12px; }',
+      '}',
+      '@media print { .haku-sel-toolbar { display: none !important; } }'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  function positionSelectionToolbar(toolbarEl, rect) {
+    if (!toolbarEl || !rect) return;
+    const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+    const tbW = toolbarEl.offsetWidth || (vw <= 640 ? 196 : 330);
+    const tbH = toolbarEl.offsetHeight || 38;
+    const top = Math.max(8, rect.top - tbH - 10);
+    const left = Math.max(8, Math.min(vw - tbW - 8, rect.left + (rect.width / 2) - (tbW / 2)));
+    toolbarEl.style.top = Math.round(top) + 'px';
+    toolbarEl.style.left = Math.round(left) + 'px';
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.head) injectUnifiedSelectionToolbarStyle();
+    else document.addEventListener('DOMContentLoaded', injectUnifiedSelectionToolbarStyle);
+  }
+
   window.SmartDictionary = {
     version: '2.0.0',
+    injectUnifiedSelectionToolbarStyle: injectUnifiedSelectionToolbarStyle,
+    positionSelectionToolbar: positionSelectionToolbar,
     SUPPORTED_LANGS: SUPPORTED_LANGS,
     SHARD_COUNT: SHARD_COUNT,
     fnv1aShard: fnv1aShard,

@@ -160,13 +160,22 @@
       '.le-ai-rp-badge { font-size:0.68rem; font-weight:800; padding:2px 8px; border-radius:0px; background:#E4F4F9; color:#006897; border:1px solid #B5DCE8; }',
       '.le-ai-rp-desc { font-size:0.76rem; color:#4A6870; margin-top:2px; }',
       '.le-ai-rp-btn { padding:7px 14px; border-radius:0px; border:1px solid #C4D6DC; background:#FFFFFF; color:#64748B; font-family:inherit; font-size:0.76rem; font-weight:800; cursor:not-allowed; }',
-      /* B1デザイン 文字選択フローティングツールバー（辞書・翻訳・保存） */
-      '#le-sel-toolbar { position:fixed; z-index:9999; display:none; align-items:center; gap:5px; padding:5px 7px; background:rgba(255,255,255,0.98); border:1px solid #D9DFEA; border-radius:0px; box-shadow:0 8px 24px rgba(30,31,38,0.16); backdrop-filter:blur(8px); }',
+      /* 案Dデザイン 文字選択フローティングツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） */
+      '#le-sel-toolbar { position:fixed; z-index:99999; display:none; align-items:center; gap:2px; padding:4px 8px; background:rgba(255,255,255,0.98); color:#283655; border:1px solid #DCE3EE; border-radius:999px; box-shadow:0 6px 18px rgba(40,54,85,0.11); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); white-space:nowrap; max-width:calc(100vw - 16px); box-sizing:border-box; }',
       '#le-sel-toolbar.show { display:flex; }',
-      '.le-sel-btn { display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:0px; border:1px solid transparent; background:#FFFFFF; font-family:inherit; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap; transition:0.13s; }',
-      '.le-sel-btn.dict { color:#283655; border-color:#D9DFEA; } .le-sel-btn.dict:hover { background:#EEF2F8; }',
-      '.le-sel-btn.trans { color:#1995AD; border-color:#C5E6EE; } .le-sel-btn.trans:hover { background:#EDF7F9; }',
-      '.le-sel-btn.save { color:#B8596E; border-color:#F0CDD6; } .le-sel-btn.save:hover { background:#FDF2F5; }',
+      '#le-sel-toolbar::before { content:""; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid #DCE3EE; pointer-events:none; }',
+      '#le-sel-toolbar::after { content:""; position:absolute; bottom:-5px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:5px solid #FFFFFF; pointer-events:none; }',
+      '#le-sel-toolbar .haku-sel-sep { display:inline-block; width:1px; height:15px; background:#E5EAF2; margin:0 1px; flex-shrink:0; }',
+      '.le-sel-btn { display:inline-flex; align-items:center; gap:5px; padding:5.5px 10px; border-radius:999px; border:1px solid transparent; background:transparent; font-family:inherit; font-size:12px; font-weight:700; line-height:1.15; cursor:pointer; white-space:nowrap; transition:background-color 0.14s ease, color 0.14s ease, transform 0.1s ease; }',
+      '.le-sel-btn:active { transform:scale(0.97); }',
+      '.le-sel-btn svg { flex-shrink:0; }',
+      '.le-sel-btn.dict { color:#283655; } .le-sel-btn.dict:hover { background:#EEF2F8; }',
+      '.le-sel-btn.trans { color:#158094; } .le-sel-btn.trans:hover { background:#E9F6F8; }',
+      '.le-sel-btn.save { color:#AE4D63; } .le-sel-btn.save:hover { background:#FBF0F3; }',
+      '.le-sel-btn.save.is-saved { background:#FBF0F3; color:#9E3D53; }',
+      '#le-sel-toolbar .haku-lbl-full { display:inline; }',
+      '#le-sel-toolbar .haku-lbl-short { display:none; }',
+      '@media (max-width:640px) { #le-sel-toolbar { padding:4px 6px; gap:1px; } #le-sel-toolbar .haku-lbl-full { display:none !important; } #le-sel-toolbar .haku-lbl-short { display:inline !important; } .le-sel-btn { padding:5px 8px; gap:4px; font-size:12px; } }',
       /* ミニ辞書モーダル */
       '#le-dict-modal { position:fixed; inset:0; z-index:10000; background:rgba(30,31,38,0.45); display:none; align-items:center; justify-content:center; padding:16px; }',
       '#le-dict-modal.show { display:flex; }',
@@ -414,11 +423,13 @@
     if (document.getElementById('le-sel-toolbar')) return;
     var bar = document.createElement('div');
     bar.id = 'le-sel-toolbar';
-    bar.className = 'le-no-print';
+    bar.className = 'haku-sel-toolbar le-no-print';
     bar.innerHTML = [
-      '<button type="button" class="le-sel-btn dict" id="le-btn-dict"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>辞書</span></button>',
-      '<button type="button" class="le-sel-btn trans" id="le-btn-trans"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>翻訳</span></button>',
-      '<button type="button" class="le-sel-btn save" id="le-btn-save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>保存</span></button>'
+      '<button type="button" class="le-sel-btn haku-sel-btn is-dict dict" id="le-btn-dict"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="haku-lbl-full">辞書で調べる</span><span class="haku-lbl-short">辞書</span></button>',
+      '<span class="haku-sel-sep"></span>',
+      '<button type="button" class="le-sel-btn haku-sel-btn is-trans trans" id="le-btn-trans"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span class="haku-lbl-full">翻訳する</span><span class="haku-lbl-short">翻訳</span></button>',
+      '<span class="haku-sel-sep"></span>',
+      '<button type="button" class="le-sel-btn haku-sel-btn is-save save" id="le-btn-save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="haku-lbl-full">マイリスト保存</span><span class="haku-lbl-short">保存</span></button>'
     ].join('');
     document.body.appendChild(bar);
 
@@ -433,8 +444,8 @@
     var currentWord = '';
     function hideBar() { bar.classList.remove('show'); }
 
-    document.addEventListener('mouseup', function (e) {
-      if (bar.contains(e.target) || modal.contains(e.target)) return;
+    function showSelectionBar(e) {
+      if (e && (bar.contains(e.target) || modal.contains(e.target))) return;
       setTimeout(function () {
         var txt = getCleanSelectedJapanese();
         if (!txt || txt.length > 40 || !/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(txt)) {
@@ -444,13 +455,20 @@
         var sel = window.getSelection();
         if (!sel || !sel.rangeCount) { hideBar(); return; }
         var rect = sel.getRangeAt(0).getBoundingClientRect();
-        var left = Math.max(10, Math.min(window.innerWidth - 230, rect.left + rect.width / 2 - 105));
-        var top = Math.max(58, rect.top - 46);
-        bar.style.left = left + 'px';
-        bar.style.top = top + 'px';
+        if (rect.width === 0 && rect.height === 0) { hideBar(); return; }
         bar.classList.add('show');
+        var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+        var tbW = bar.offsetWidth || (vw <= 640 ? 196 : 330);
+        var tbH = bar.offsetHeight || 38;
+        var left = Math.max(8, Math.min(vw - tbW - 8, rect.left + rect.width / 2 - tbW / 2));
+        var top = Math.max(58, rect.top - tbH - 10);
+        bar.style.left = Math.round(left) + 'px';
+        bar.style.top = Math.round(top) + 'px';
       }, 20);
-    });
+    }
+
+    document.addEventListener('mouseup', showSelectionBar);
+    document.addEventListener('touchend', showSelectionBar);
 
     document.addEventListener('mousedown', function (e) {
       if (!bar.contains(e.target)) hideBar();
@@ -458,6 +476,11 @@
 
     document.getElementById('le-btn-trans').addEventListener('click', function () {
       if (!currentWord) return;
+      if (window.SmartDictionary && typeof window.SmartDictionary.openGoogleTranslate === 'function') {
+        window.SmartDictionary.openGoogleTranslate(currentWord);
+        hideBar();
+        return;
+      }
       var tl = 'en';
       try {
         var m = localStorage.getItem('jp_lesson_trans_mode') || 'en';
@@ -482,8 +505,9 @@
       }
       var btn = document.getElementById('le-btn-save');
       var prev = btn.innerHTML;
-      btn.innerHTML = '<span>✓ 保存済</span>';
-      setTimeout(function () { btn.innerHTML = prev; hideBar(); }, 900);
+      btn.classList.add('is-saved');
+      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="haku-lbl-full">保存しました</span><span class="haku-lbl-short">保存済</span>';
+      setTimeout(function () { btn.classList.remove('is-saved'); btn.innerHTML = prev; hideBar(); }, 900);
     });
 
     document.getElementById('le-btn-dict').addEventListener('click', function () {

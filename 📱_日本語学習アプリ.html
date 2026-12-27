@@ -2637,66 +2637,92 @@ rt {
     transform: translateY(-1px);
   }
 
-  /* テキスト選択ツールバー (B1: 白背景 × 線アイコン × ネイビー・青・ピンク) */
-  #chat-selection-toolbar {
+  /* テキスト選択ツールバー (案D: ミニマル白ピル・選択語なし・PCフル/スマホ短縮) */
+  #chat-selection-toolbar,
+  .haku-sel-toolbar {
     position: fixed;
-    z-index: 9999;
-    display: none;
+    z-index: 100002;
     background: rgba(255, 255, 255, 0.98);
     color: #283655;
-    border: 1px solid #D9DFEA;
-    border-radius: 12px;
-    padding: 6px 10px;
-    box-shadow: 0 8px 24px rgba(40, 54, 85, 0.14);
+    border: 1px solid #DCE3EE;
+    border-radius: 999px;
+    padding: 4px 8px;
+    box-shadow: 0 6px 18px rgba(40, 54, 85, 0.11);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 2px;
+    font-size: 12px;
+    white-space: nowrap;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
   }
-  .sel-btn-dict {
-    background: #283655;
-    color: #FFFFFF;
-    border: 1px solid #283655;
-    padding: 5.5px 10px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.78rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: background 0.15s, transform 0.12s;
+  #chat-selection-toolbar { display: none; }
+  .haku-sel-toolbar::before {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #DCE3EE;
+    pointer-events: none;
   }
-  .sel-btn-dict:hover { background: #1E2840; }
-  .sel-btn-translate {
-    background: #1995AD;
-    color: #FFFFFF;
-    border: 1px solid #1995AD;
-    padding: 5.5px 10px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.78rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: background 0.15s, transform 0.12s;
+  .haku-sel-toolbar::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #FFFFFF;
+    pointer-events: none;
   }
-  .sel-btn-translate:hover { background: #127285; }
+  .haku-sel-preview { display: none !important; }
+  .haku-sel-sep {
+    display: inline-block;
+    width: 1px;
+    height: 15px;
+    background: #E5EAF2;
+    margin: 0 1px;
+    flex-shrink: 0;
+  }
+  .haku-sel-btn,
+  .sel-btn-dict,
+  .sel-btn-translate,
   .sel-btn-save {
-    background: #B8596E;
-    color: #FFFFFF;
-    border: 1px solid #B8596E;
+    background: transparent;
+    border: 1px solid transparent;
     padding: 5.5px 10px;
-    border-radius: 8px;
+    border-radius: 999px;
     font-weight: 700;
-    font-size: 0.78rem;
+    font-size: 12px;
+    line-height: 1.15;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    transition: background 0.15s, transform 0.12s;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
   }
-  .sel-btn-save:hover { background: #A2485C; }
+  .sel-btn-dict, .haku-sel-btn.is-dict { color: #283655; }
+  .sel-btn-dict:hover, .haku-sel-btn.is-dict:hover { background: #EEF2F8; }
+  .sel-btn-translate, .haku-sel-btn.is-trans { color: #158094; }
+  .sel-btn-translate:hover, .haku-sel-btn.is-trans:hover { background: #E9F6F8; }
+  .sel-btn-save, .haku-sel-btn.is-save { color: #AE4D63; }
+  .sel-btn-save:hover, .haku-sel-btn.is-save:hover { background: #FBF0F3; }
+  .haku-lbl-full { display: inline; }
+  .haku-lbl-short { display: none; }
+  @media (max-width: 640px) {
+    #chat-selection-toolbar, .haku-sel-toolbar { padding: 4px 6px; gap: 1px; }
+    .haku-lbl-full { display: none !important; }
+    .haku-lbl-short { display: inline !important; }
+    .haku-sel-btn, .sel-btn-dict, .sel-btn-translate, .sel-btn-save { padding: 5px 8px; gap: 4px; font-size: 12px; }
+  }
   #chat-dict-modal.open {
     display: flex !important;
     opacity: 1 !important;
@@ -9602,17 +9628,19 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 
         <!-- チャット吹き出しの実物（文字選択 ＆ ツールバー出現の実演プレビュー） -->
         <div style="position:relative; margin-top:48px;">
-          <!-- 写真完全再現: なぞった文字の真上に浮き出る黒い操作ツールバー -->
-          <div style="position:absolute; top:-46px; left:50%; transform:translateX(-50%); z-index:10; background:#0F172A; color:white; border-radius:10px; padding:6px 12px; box-shadow:0 8px 24px rgba(15,23,42,0.45); display:inline-flex; align-items:center; gap:8px; font-size:0.8rem; border:1px solid #334155; pointer-events:auto; animation:fadeInUp 0.3s ease-out;">
-            <span style="font-weight:800; color:#38BDF8; font-size:0.86rem; padding:0 2px;">一日</span>
-            <button onclick="openChatDictForWord('一日', 'いちにち')" style="background:#0284C7; color:white; border:none; padding:5px 12px; border-radius:6px; font-weight:700; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.15s;" onmouseover="this.style.background='#0369A1'" onmouseout="this.style.background='#0284C7'" title="タップして辞書を開く">
-              🔍 辞書で調べる
+          <!-- 案D統一デザイン: なぞった文字の真上に浮き出るミニマル白ピル操作ツールバー -->
+          <div class="haku-sel-toolbar" style="position:absolute; top:-48px; left:50%; transform:translateX(-50%); z-index:10; display:inline-flex; animation:fadeInUp 0.3s ease-out;">
+            <button type="button" class="haku-sel-btn is-dict" onclick="openChatDictForWord('一日', 'いちにち')" title="タップして辞書を開く">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="haku-lbl-full">辞書で調べる</span><span class="haku-lbl-short">辞書</span>
             </button>
-            <button onclick="quickSaveWordToMylist('一日')" style="background:#10B981; color:white; border:none; padding:5px 12px; border-radius:6px; font-weight:700; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.15s;" onmouseover="this.style.background='#059669'" onmouseout="this.style.background='#10B981'" title="タップしてマイリスト保存">
-              🔖 マイリスト保存
+            <span class="haku-sel-sep"></span>
+            <button type="button" class="haku-sel-btn is-trans" onclick="window.SmartDictionary && window.SmartDictionary.openGoogleTranslate('一日')" title="生徒の母国語でGoogle翻訳を開く">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span class="haku-lbl-full">翻訳する</span><span class="haku-lbl-short">翻訳</span>
             </button>
-            <!-- 吹き出し下三角インジケーター -->
-            <div style="position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid #0F172A;"></div>
+            <span class="haku-sel-sep"></span>
+            <button type="button" class="haku-sel-btn is-save" onclick="quickSaveWordToMylist('一日')" title="タップしてマイリスト保存">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="haku-lbl-full">マイリスト保存</span><span class="haku-lbl-short">保存</span>
+            </button>
           </div>
 
           <div class="chat-bubble ai" style="margin:0; background:white; border:1.5px solid #CBD5E1; box-shadow:0 2px 8px rgba(0,0,0,0.04); padding:14px 16px; border-radius:14px; position:relative;">
@@ -10772,7 +10800,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=4239060969"></script>
+<script src="js/smart_dictionary.js?v=6740101230"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=7071414110"></script>
 <script src="user_progress.js?v=2361059381"></script>
@@ -11680,11 +11708,17 @@ Advice: Concise explanation in English why it is corrected.
       if (previewEl) previewEl.textContent = cleaned;
 
       toolbar.style.display = 'flex';
-      // 選択範囲の真上中央にツールバーを配置
-      const top = Math.max(12, rect.top - 52);
-      const left = Math.min(window.innerWidth - 250, Math.max(12, rect.left + (rect.width / 2) - 115));
-      toolbar.style.top = top + 'px';
-      toolbar.style.left = left + 'px';
+      // 選択範囲の真上中央にツールバーを配置（実幅ベース・画面内クランプ）
+      if (window.SmartDictionary && typeof window.SmartDictionary.positionSelectionToolbar === 'function') {
+        window.SmartDictionary.positionSelectionToolbar(toolbar, rect);
+      } else {
+        const tbW = toolbar.offsetWidth || (window.innerWidth <= 640 ? 196 : 330);
+        const tbH = toolbar.offsetHeight || 38;
+        const top = Math.max(8, rect.top - tbH - 10);
+        const left = Math.max(8, Math.min(window.innerWidth - tbW - 8, rect.left + (rect.width / 2) - (tbW / 2)));
+        toolbar.style.top = Math.round(top) + 'px';
+        toolbar.style.left = Math.round(left) + 'px';
+      }
     }
 
     // ドキュメント全体でマウス・タッチ終了を監視（ビジネス敬語モーダル・フラッシュカード・チャット全て対応）
@@ -24080,21 +24114,20 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
 </script>
 
-<!-- グローバル単語選択時フローティングツールバー（ビジネス敬語・チャット・フラッシュカード対応 / B1白背景×線アイコン） -->
-<div id="chat-selection-toolbar" style="display:none; position:fixed; z-index:100002; background:rgba(255,255,255,0.98); color:#283655; border-radius:12px; padding:6px 10px; box-shadow:0 8px 24px rgba(40,54,85,0.16); align-items:center; gap:6px; font-size:0.8rem; border:1px solid #D9DFEA; pointer-events:auto; animation:fadeInUp 0.15s ease-out;" onmousedown="event.stopPropagation();" ontouchstart="event.stopPropagation();">
-  <span id="chat-selection-text-preview" style="font-weight:800; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#283655; font-size:0.82rem; padding:0 4px 0 2px;"></span>
-  <button class="sel-btn-dict" onclick="handleToolbarDictClick()" style="background:#283655; color:#FFFFFF; border:1px solid #283655; padding:6px 11px; border-radius:8px; font-weight:700; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:background 0.15s;" onmouseover="this.style.background='#1E2840'" onmouseout="this.style.background='#283655'" title="タップして辞書を開く">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>辞書で調べる</span>
+<!-- グローバル単語選択時フローティングツールバー（ビジネス敬語・チャット・フラッシュカード対応 / 案D ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
+<div id="chat-selection-toolbar" class="haku-sel-toolbar" style="display:none; animation:fadeInUp 0.15s ease-out;" onmousedown="event.stopPropagation();" ontouchstart="event.stopPropagation();">
+  <span id="chat-selection-text-preview" class="haku-sel-preview"></span>
+  <button type="button" class="sel-btn-dict haku-sel-btn is-dict" onclick="handleToolbarDictClick()" title="タップして辞書を開く">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="haku-lbl-full">辞書で調べる</span><span class="haku-lbl-short">辞書</span>
   </button>
-  <button class="sel-btn-translate" onclick="handleToolbarTranslateClick()" style="background:#1995AD; color:#FFFFFF; border:1px solid #1995AD; padding:6px 11px; border-radius:8px; font-weight:700; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:background 0.15s;" onmouseover="this.style.background='#127285'" onmouseout="this.style.background='#1995AD'" title="生徒の母国語でGoogle翻訳を開く">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span>翻訳する</span>
+  <span class="haku-sel-sep"></span>
+  <button type="button" class="sel-btn-translate haku-sel-btn is-trans" onclick="handleToolbarTranslateClick()" title="生徒の母国語でGoogle翻訳を開く">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span class="haku-lbl-full">翻訳する</span><span class="haku-lbl-short">翻訳</span>
   </button>
-  <button class="sel-btn-save" onclick="handleToolbarSaveClick()" style="background:#B8596E; color:#FFFFFF; border:1px solid #B8596E; padding:6px 11px; border-radius:8px; font-weight:700; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:background 0.15s;" onmouseover="this.style.background='#A2485C'" onmouseout="this.style.background='#B8596E'" title="タップしてマイリスト保存">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>マイリスト保存</span>
+  <span class="haku-sel-sep"></span>
+  <button type="button" class="sel-btn-save haku-sel-btn is-save" onclick="handleToolbarSaveClick()" title="タップしてマイリスト保存">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="haku-lbl-full">マイリスト保存</span><span class="haku-lbl-short">保存</span>
   </button>
-  <!-- 吹き出し下三角インジケーター（白＋境界線） -->
-  <div style="position:absolute; bottom:-7px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; border-top:7px solid #D9DFEA;"></div>
-  <div style="position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid #FFFFFF;"></div>
 </div>
 
 <script>
@@ -24821,13 +24854,19 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (guideLbl) guideLbl.textContent = isEn ? 'User Guide' : '使い方ガイド';
     const faqLbl = document.getElementById('dp-drawer-faq-lbl');
     if (faqLbl) faqLbl.textContent = isEn ? 'FAQ' : 'よくある質問';
-    // Update floating text-selection toolbar labels
-    const tbDict = document.querySelector('#chat-selection-toolbar .sel-btn-dict span');
-    const tbTrans = document.querySelector('#chat-selection-toolbar .sel-btn-translate span');
-    const tbSave = document.querySelector('#chat-selection-toolbar .sel-btn-save span');
-    if (tbDict) tbDict.textContent = isEn ? 'Dictionary' : '辞書で調べる';
-    if (tbTrans) tbTrans.textContent = isEn ? 'Translate' : '翻訳する';
-    if (tbSave) tbSave.textContent = isEn ? 'Save' : 'マイリスト保存';
+    // Update floating text-selection toolbar labels (PC full / Mobile short)
+    const tbDictFull = document.querySelector('#chat-selection-toolbar .sel-btn-dict .haku-lbl-full');
+    const tbDictShort = document.querySelector('#chat-selection-toolbar .sel-btn-dict .haku-lbl-short');
+    const tbTransFull = document.querySelector('#chat-selection-toolbar .sel-btn-translate .haku-lbl-full');
+    const tbTransShort = document.querySelector('#chat-selection-toolbar .sel-btn-translate .haku-lbl-short');
+    const tbSaveFull = document.querySelector('#chat-selection-toolbar .sel-btn-save .haku-lbl-full');
+    const tbSaveShort = document.querySelector('#chat-selection-toolbar .sel-btn-save .haku-lbl-short');
+    if (tbDictFull) tbDictFull.textContent = isEn ? 'Dictionary' : '辞書で調べる';
+    if (tbDictShort) tbDictShort.textContent = isEn ? 'Dict' : '辞書';
+    if (tbTransFull) tbTransFull.textContent = isEn ? 'Translate' : '翻訳する';
+    if (tbTransShort) tbTransShort.textContent = isEn ? 'Translate' : '翻訳';
+    if (tbSaveFull) tbSaveFull.textContent = isEn ? 'Save to My List' : 'マイリスト保存';
+    if (tbSaveShort) tbSaveShort.textContent = isEn ? 'Save' : '保存';
     // Sync Home Coming Soon pills
     const canOpenHome = dpCanOpenDraftHome();
     [

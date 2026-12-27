@@ -4596,7 +4596,7 @@ window.addEventListener('load', () => {
         ok("G73: textbooks.html(+public/) DMMコースカード完全四角(0px)・6レベル色分けタブ最左「すべて」配置(['lt-all','lt-pre','lt-n5','lt-n4','lt-n3','lt-n2','lt-n1']) OK (FIX-089/FIX-158)")
 
     # -----------------------------------------------------------------
-    # [G74] テキスト選択ツールバー B1デザイン統一（白背景＋線アイコンSVG＋ネイビー#283655・青#1995AD・ピンク#B8596E） (FIX-090)
+    # [G74] テキスト選択ツールバー 案D統一デザイン（ミニマル白ピル×線アイコン×3色文字）保護 (FIX-090 / FIX-220)
     # -----------------------------------------------------------------
     g74_issues = []
     _b1_tb_files = (
@@ -4612,38 +4612,29 @@ window.addEventListener('load', () => {
         if _src74 != _pub74:
             g74_issues.append(f"{_fn74} と public/{_fn74} が不一致")
         if _fn74 == 'app.html':
-            _m74 = re.search(r'<div id="chat-selection-toolbar"[\s\S]*?</div>\s*\n\s*<script>', _src74)
+            _m74 = re.search(r'<div id="chat-selection-toolbar"[\s\S]*?</div>', _src74)
             _blk74 = _m74.group(0) if _m74 else ''
-            _req_cols74 = ('rgba(255,255,255,0.98)', '#283655', '#1995AD', '#B8596E', '<svg')
         elif _fn74.endswith(('_grammar_textbook.html', '_vocab_cards.html')):
             _m74 = re.search(r'<div id="tb-selection-toolbar"[\s\S]*?</div>', _src74)
             _blk74 = _m74.group(0) if _m74 else ''
-            _req_cols74 = ('rgba(255,255,255,0.98)', '#283655', '#1995AD', '#B8596E', '<svg')
-        elif _fn74.endswith('_reading.html'):
-            _m74 = re.search(r'<div id="selection-toolbar"[\s\S]*?</div>', _src74)
-            _blk74 = _m74.group(0) if _m74 else ''
-            _req_cols74 = ('#283655', '#1995AD', '#B8596E', '<svg')
-            if 'background: rgba(255, 255, 255, 0.98);' not in _src74:
-                g74_issues.append(f"{_fn74} の #selection-toolbar 背景が白(B1)ではありません")
         else:
             _m74 = re.search(r'<div id="selection-toolbar"[\s\S]*?</div>', _src74)
             _blk74 = _m74.group(0) if _m74 else ''
-            _req_cols74 = ('#283655', '#B8596E', '<svg')
             if 'background: rgba(255, 255, 255, 0.98);' not in _src74:
-                g74_issues.append(f"{_fn74} の #selection-toolbar 背景が白(B1)ではありません")
+                g74_issues.append(f"{_fn74} の #selection-toolbar 背景が白(案D)ではありません")
         if not _blk74:
             g74_issues.append(f"{_fn74} に選択ツールバー要素が見つかりません")
             continue
-        for _tok74 in _req_cols74:
+        for _tok74 in ('haku-sel-toolbar', 'is-dict', 'is-trans', 'is-save', 'haku-sel-sep', 'haku-lbl-full', 'haku-lbl-short', '<svg'):
             if _tok74 not in _blk74:
-                g74_issues.append(f"{_fn74} の選択ツールバーに B1必須要素 '{_tok74}' が欠落")
-        for _old74 in ('#0F172A', '#0284C7', '#7C3AED', '#10B981', '🔍 辞書', '🌐 翻訳', '🔖 保存'):
+                g74_issues.append(f"{_fn74} の選択ツールバーに 案D必須要素 '{_tok74}' が欠落")
+        for _old74 in ('#0F172A', '#0284C7', '#7C3AED', '#10B981', '🔍 辞書', '🌐 翻訳', '🔖 保存', 'background:#283655', 'background:#1995AD', 'background:#B8596E'):
             if _old74 in _blk74:
                 g74_issues.append(f"{_fn74} の選択ツールバーに旧デザイン '{_old74}' が残存")
     if g74_issues:
-        fail("G74: テキスト選択ツールバー B1デザイン統一 (FIX-090)", "; ".join(g74_issues[:5]))
+        fail("G74: テキスト選択ツールバー 案D統一デザイン (FIX-090/FIX-220)", "; ".join(g74_issues[:5]))
     else:
-        ok("G74: 全21画面(+public/) テキスト選択ツールバーをB1デザイン(白背景・線アイコンSVG・辞書#283655・翻訳#1995AD・保存#B8596E)へ完全統一＆旧デザイン残存0件 OK (FIX-090)")
+        ok("G74: 全21画面(+public/) テキスト選択ツールバーを案Dミニマル白ピル(白背景・線アイコンSVG・辞書#283655/翻訳#158094/保存#AE4D63・選択語なし・3ボタン統一)＆旧デザイン残存0件 OK (FIX-090/FIX-220)")
 
     # -----------------------------------------------------------------
     # [G75] JLPT N1〜N5単語FCの案A(通常FC同一デザイン)統一・道場バナー撤去・ランダム実力テスト欄スリム化 (FIX-091)
@@ -19109,6 +19100,185 @@ window.addEventListener('load', async () => {
         only_if_static_ok=True,
         fail_fn=lambda g203_issues=g203_issues: fail("G203: 生徒単語追加＆全画面マイリスト追加の「追加が完了しました！」上部トースト＆持続的完了バナー検証＋実Chrome E2E (FIX-219)", "; ".join(g203_issues[:5])),
         ok_fn=lambda: ok("G203: 生徒単語追加(貼り付け/1語ずつ/一括配布)の「追加が完了しました！」持続バナー＆最前面上部緑トースト・全画面マイリスト直接/モーダル追加の自動完了通知・フラッシュカードz-index最前面化・復習ノート上部緑トースト＆PC1280/スマホ390実Chrome E2E OK (FIX-219)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G204] 全ページ文字選択ツールバー 案D(ミニマル白ピル・選択語なし・PCフル/スマホ自動短縮・3ボタン統一)完全統一＆実Chrome E2E (FIX-220)
+    # -----------------------------------------------------------------
+    g204_issues = []
+    _g204_sync_pairs = [
+        'app.html', 'index.html', 'mypage.html',
+        'js/app.js', 'js/smart_dictionary.js', 'js/lesson_enhancer.js',
+    ] + [
+        f'jlpt_{lv}_{kind}.html'
+        for lv in ('n1', 'n2', 'n3', 'n4', 'n5')
+        for kind in ('grammar_textbook', 'vocab_cards', 'reading', 'listening', 'vocab_quiz')
+    ]
+    for _rel204 in _g204_sync_pairs:
+        if read_text(_rel204) != read_text(f'public/{_rel204}'):
+            g204_issues.append(f"{_rel204} と public/{_rel204} が不一致")
+    if read_text('app.html') != read_text('📱_日本語学習アプリ.html'):
+        g204_issues.append("app.html と 📱_日本語学習アプリ.html が不一致")
+
+    _sd204 = read_text('js/smart_dictionary.js')
+    for _tok204 in ('haku-sel-toolbar-unified-style', 'positionSelectionToolbar', 'border-radius: 999px !important', '#158094', '#AE4D63', '@media (max-width: 640px)'):
+        if _tok204 not in _sd204:
+            g204_issues.append(f"js/smart_dictionary.js に案D共通仕様 '{_tok204}' が欠落")
+
+    _le204 = read_text('js/lesson_enhancer.js')
+    for _tok204 in ('border-radius:999px', 'haku-sel-toolbar', 'haku-lbl-full', 'haku-lbl-short', '#158094', '#AE4D63'):
+        if _tok204 not in _le204:
+            g204_issues.append(f"js/lesson_enhancer.js に案D必須要素 '{_tok204}' が欠落")
+    if '#le-sel-toolbar { position:fixed; z-index:9999; display:none; align-items:center; gap:5px; padding:5px 7px; background:rgba(255,255,255,0.98); border:1px solid #D9DFEA; border-radius:0px;' in _le204:
+        g204_issues.append("js/lesson_enhancer.js に旧四角枠ツールバーが残存")
+
+    _idx204 = read_text('index.html')
+    _idx_m204 = re.search(r'<div id="textSelectionToolbar"[\s\S]*?</div>', _idx204)
+    _idx_blk204 = _idx_m204.group(0) if _idx_m204 else ''
+    for _tok204 in ('haku-sel-toolbar', 'btnToolbarDict', 'btnToolbarTranslate', 'btnToolbarMylist', 'haku-sel-preview', 'haku-lbl-full', 'haku-lbl-short'):
+        if _tok204 not in _idx_blk204:
+            g204_issues.append(f"index.html #textSelectionToolbar に '{_tok204}' が欠落")
+    for _old204 in ('bg-slate-900', 'bg-sky-600', 'bg-emerald-600', '🔍', '🔖'):
+        if _old204 in _idx_blk204:
+            g204_issues.append(f"index.html #textSelectionToolbar に旧黒背景/絵文字 '{_old204}' が残存")
+    if 'btnToolbarTranslate' not in read_text('js/app.js'):
+        g204_issues.append("js/app.js に btnToolbarTranslate ハンドラが欠落")
+
+    _mp204 = read_text('mypage.html')
+    for _tok204 in ('id="mypage-selection-toolbar"', 'haku-sel-toolbar', 'mp-sel-dict', 'mp-sel-trans', 'mp-sel-save'):
+        if _tok204 not in _mp204:
+            g204_issues.append(f"mypage.html に案D選択ツールバー要素 '{_tok204}' が欠落")
+
+    for _lv204 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _vq204 = read_text(f'jlpt_{_lv204}_vocab_quiz.html')
+        _vq_m204 = re.search(r'<div id="selectionDictTooltip"[\s\S]*?</div>', _vq204)
+        _vq_blk204 = _vq_m204.group(0) if _vq_m204 else ''
+        for _tok204 in ('haku-sel-toolbar', 'btnSearchSelection', 'btnTranslateSelection', 'btnSaveSelection', 'haku-lbl-full', 'haku-lbl-short'):
+            if _tok204 not in _vq_blk204:
+                g204_issues.append(f"jlpt_{_lv204}_vocab_quiz.html に '{_tok204}' が欠落")
+        _ls204 = read_text(f'jlpt_{_lv204}_listening.html')
+        if 'function handleToolbarTranslate()' not in _ls204:
+            g204_issues.append(f"jlpt_{_lv204}_listening.html に handleToolbarTranslate() が欠落")
+
+    for _leg204 in ('01_Stage1/Stage1-総復習.html', '13_総合復習/全体総復習.html', 'lessons/Stage1-Lesson1.html'):
+        _lt204 = read_text(_leg204)
+        if 'id="selection-Saved-Popup" class="haku-sel-toolbar"' not in _lt204 or 'openSelectedTextDict()' not in _lt204 or 'translateSelectedText()' not in _lt204:
+            g204_issues.append(f"{_leg204} の #selection-Saved-Popup が案D3ボタンへ統一されていません")
+
+    def _e2e_run_G204(g204_issues=g204_issues):
+        import http.server as _hs204, threading as _th204, html as _html204
+        _probe_js = r'''<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    await new Promise(r => setTimeout(r, 120));
+    const selId = window.__G204_TARGET_ID__;
+    const tb = document.getElementById(selId);
+    if (!tb) throw new Error('Toolbar not found: ' + selId);
+    if (tb.classList.contains('hidden')) { tb.classList.remove('hidden'); tb.classList.add('flex'); }
+    else if (selId === 'le-sel-toolbar') { tb.classList.add('show'); }
+    else { tb.style.display = 'flex'; }
+    tb.style.top = '120px';
+    tb.style.left = '16px';
+    if (window.SmartDictionary && typeof window.SmartDictionary.positionSelectionToolbar === 'function') {
+      window.SmartDictionary.positionSelectionToolbar(tb, { top: 180, left: Math.round(window.innerWidth / 2 - 20), width: 40, height: 20 });
+    }
+    await new Promise(r => setTimeout(r, 40));
+    const cs = getComputedStyle(tb);
+    const rect = tb.getBoundingClientRect();
+    const btns = Array.from(tb.querySelectorAll('button'));
+    const pv = tb.querySelector('.haku-sel-preview, #chat-selection-text-preview, #selectionTextPreview, #tb-sel-preview, #selection-word, #sel-text-preview');
+    const fullLbls = Array.from(tb.querySelectorAll('.haku-lbl-full'));
+    const shortLbls = Array.from(tb.querySelectorAll('.haku-lbl-short'));
+    out.bg = cs.backgroundColor;
+    out.radius = parseFloat(cs.borderTopLeftRadius || '0');
+    out.btnCount = btns.length;
+    out.btnBgs = btns.map(b => getComputedStyle(b).backgroundColor);
+    out.btnColors = btns.map(b => getComputedStyle(b).color);
+    out.previewHidden = !pv || getComputedStyle(pv).display === 'none';
+    out.fullVisible = fullLbls.length === 3 && fullLbls.every(el => getComputedStyle(el).display !== 'none');
+    out.shortVisible = shortLbls.length === 3 && shortLbls.every(el => getComputedStyle(el).display !== 'none');
+    out.tbWidth = Math.round(rect.width);
+    out.tbRight = Math.round(rect.right);
+    out.tbLeft = Math.round(rect.left);
+    out.vw = window.innerWidth;
+    out.fitsViewport = rect.left >= 0 && rect.right <= window.innerWidth + 1;
+    out.ok = true;
+  } catch (e) {
+    out.errs.push(String(e && e.message || e));
+  }
+  const el = document.createElement('div');
+  el.id = '__g204_res__';
+  el.textContent = JSON.stringify(out);
+  document.body.appendChild(el);
+});
+</script>'''
+
+        _targets204 = {
+            '/g204_app.html': ('app.html', 'chat-selection-toolbar'),
+            '/g204_index.html': ('index.html', 'textSelectionToolbar'),
+            '/g204_mypage.html': ('mypage.html', 'mypage-selection-toolbar'),
+            '/g204_reading.html': ('jlpt_n2_reading.html', 'selection-toolbar'),
+            '/g204_listening.html': ('jlpt_n2_listening.html', 'selection-toolbar'),
+            '/g204_vquiz.html': ('jlpt_n2_vocab_quiz.html', 'selectionDictTooltip'),
+            '/00_Pre-Stage/g204_lesson.html': ('00_Pre-Stage/PreStage_BasicRules.html', 'le-sel-toolbar'),
+        }
+
+        class _H204(_hs204.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                _path_only = self.path.split('?')[0]
+                if _path_only in _targets204:
+                    _src_rel, _tid = _targets204[_path_only]
+                    _raw = read_text(_src_rel)
+                    _inj = f'<script>window.__G204_TARGET_ID__ = "{_tid}";</script>' + _probe_js
+                    _body = _raw.replace('</body>', _inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(_body)))
+                    self.end_headers()
+                    self.wfile.write(_body)
+                    return
+                super().do_GET()
+
+        _srv204 = _hs204.ThreadingHTTPServer(('127.0.0.1', 0), _H204)
+        _port204 = _srv204.server_address[1]
+        _th204.Thread(target=_srv204.serve_forever, daemon=True).start()
+        try:
+            for _route204, (_src_rel, _tid) in _targets204.items():
+                for _ws204, _is_mob in (('1280,800', False), ('390,844', True)):
+                    with tempfile.TemporaryDirectory() as _pd204:
+                        _r204 = subprocess.run(
+                            [CHROME_BIN, '--headless=new', f'--window-size={_ws204}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                             f'--user-data-dir={_pd204}',
+                             '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                             '--virtual-time-budget=7000', '--dump-dom', f'http://127.0.0.1:{_port204}{_route204}?__e2e_test=1'],
+                            capture_output=True, text=True, errors='replace', timeout=35
+                        )
+                    _m204 = re.search(r'<div id="__g204_res__">([\s\S]*?)</div>', _r204.stdout)
+                    _res204 = json.loads(_html204.unescape(_m204.group(1))) if _m204 else None
+                    _lbl_ok = (_res204.get('shortVisible') and not _res204.get('fullVisible')) if (_res204 and _is_mob) else (_res204 and _res204.get('fullVisible') and not _res204.get('shortVisible'))
+                    _bg_ok = bool(_res204 and ('255, 255, 255' in str(_res204.get('bg', ''))))
+                    _btn_bg_ok = bool(_res204 and all('0, 0, 0, 0' in c or c == 'transparent' for c in _res204.get('btnBgs', [])))
+                    if (not _res204 or not _res204.get('ok') or _res204.get('errs')
+                        or not _bg_ok or _res204.get('radius', 0) < 900
+                        or _res204.get('btnCount') != 3 or not _btn_bg_ok
+                        or not _res204.get('previewHidden') or not _lbl_ok
+                        or not _res204.get('fitsViewport')):
+                        g204_issues.append(f"実Chrome E2E {_src_rel}({_tid} {_ws204}): {_res204}")
+        finally:
+            _srv204.shutdown()
+
+    _register_g_e2e(
+        'G204', tags=('portal', 'flashcards', 'jlpt', 'textbooks', 'mypage'),
+        hints=('smart_dictionary.js', 'lesson_enhancer.js', 'app.html', 'index.html', 'mypage.html', 'js/app.js', 'jlpt_'),
+        issues=g204_issues, run_fn=_e2e_run_G204,
+        only_if_static_ok=True,
+        fail_fn=lambda g204_issues=g204_issues: fail("G204: 全ページ文字選択ツールバー 案D統一デザイン＆レスポンシブ短縮検証＋実Chrome E2E (FIX-220)", "; ".join(g204_issues[:5])),
+        ok_fn=lambda: ok("G204: 全ページ(app/index/mypage/JLPT全25/レッスン全78/総復習82)文字選択ツールバーを案D(ミニマル白ピル・選択語なし・透明ボタン3色テキスト・辞書/翻訳/保存3ボタン・PCフル/スマホ640px以下自動短縮・下向き三角)へ完全統一＆PC1280/スマホ390実Chrome E2E OK (FIX-220)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

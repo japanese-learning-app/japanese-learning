@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-27",
-  "min_protected_fixes": 219,
-  "min_regression_checks": 232,
+  "version": "2026-12-28",
+  "min_protected_fixes": 220,
+  "min_regression_checks": 233,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1318,6 +1318,12 @@
       "category": "生徒単語追加・全画面マイリスト追加の「追加が完了しました！」最前面上部緑トースト統一＆先生画面の持続的完了バナー（単語チップ・合計語数・同期確認付き）",
       "requirement": "①user_progress.js(+public/)の#haku-save-card-toastを画面上部中央・最前面(z-index:2147483000)・エメラルドグリーン(チェックアイコン付き)へ刷新し、addSavedVocab()/toggleSaveVocab()で自動完了通知(notifyMylistSavedToast：単発即時/連続一括集約)を表示するとともにMylistSaveUIに保存済みバッジ(#hsc-saved-badge)およびwindow.showToast未定義ページ向けフォールバックを提供すること。②app.html(+public/+📱_日本語学習アプリ.html)の先生管理画面で、「単語だけ追加」(貼り付け/1語ずつ)および「まとめて単語配布」をすべて非同期クラウド同期待ち化し、フォーム直下(#dp-tm-quickword-status)/テーブル上部(#dp-tm-batch-status)に『追加が完了しました！』の持続的完了バナー(対象生徒・件数・追加単語チップ・マイリスト合計語数・カード確認/再同期ボタン)と上部最前面緑トースト(#tm-live-toast)の両方を表示すること。③index.html(+public/)の#toastNotificationをz-50(モーダル裏隠れバグ)からz-index:2147483000・画面上部中央へ移設しjs/app.js(+public/)にclearTimeoutと成功緑表示・管理インポート完了スクロールを追加すること。④js/lesson_hub.js(+public/)の#hub-toast-bannerを上部中央最前面緑トーストへ統一しaddWordsToStudentFromPanelにaddedWords配列を追加すること（PC1280px・スマホ390px横はみ出し0px）",
       "automated_check": "verify_all_regressions.py:G203 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E across app.html, index.html & mypage.html Verifying Teacher Quick Paste/Single/Batch Completion Banners & Top Green Toasts, Direct & Modal My List Save Auto-Toasts, Flashcard Toast z-index Above Modals, Lesson Review Save Top Green Toast, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-220",
+      "category": "全ページ文字選択フローティングツールバーの案D（ミニマル白ピル・選択語なし・3ボタン統一・PCフル/スマホ自動短縮）完全統一",
+      "requirement": "①js/smart_dictionary.js(+public/)へ全ページ共通の案Dスタイル(.haku-sel-toolbar: 白背景rgba(255,255,255,0.98)・枠線#DCE3EE・角丸999px・下向き三角・選択語プレビュー非表示.haku-sel-preview・透明ボタン＆ネイビー#283655/ティール#158094/ローズ#AE4D63の色アイコン＆テキスト・ホバー時淡色#EEF2F8/#E9F6F8/#FBF0F3・ボタン間縦区切り線#E5EAF2・640px以下自動短縮)と実幅中央クランプ位置決めヘルパー(positionSelectionToolbar)を実装すること。②app.html(+public/+📱_日本語学習アプリ.html、実演プレビュー含む)・index.html(+public/)＆js/app.js(+public/、翻訳ボタン追加)・mypage.html(+public/、独立ツールバー新設)・js/lesson_enhancer.js(+public/、全78課)・JLPT N1〜N5全25画面(+public/、聴解への翻訳追加＆語彙クイズの3ボタン化含む)・総復習＆旧テキスト全82画面のすべての文字選択ツールバーを案Dへ統一し、旧黒背景(#0F172A)・絵文字ボタン・四角枠・濃いベタ塗りの残存を0件にすること（PC1280pxフル表記＆スマホ390px自動短縮・横はみ出し0px保証）",
+      "automated_check": "verify_all_regressions.py:G74 + G204 (Static/Mirror Audit across app/index/mypage/JLPT 25/Lessons 78/Review 82 + PC 1280px & Mobile 390px Real Chrome E2E across 7 representative pages verifying Plan D White-Pill Style, Transparent Buttons, Hidden Preview, 3 Buttons, Responsive Full/Short Labels & Zero Viewport Overflow)"
     }
   ]
 }

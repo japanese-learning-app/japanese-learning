@@ -18059,12 +18059,13 @@
     });
   }
 
-  // 例文のテキスト選択ツールバー（なぞった文字の真上に浮き出る黒い操作バー）
+  // 例文のテキスト選択ツールバー（案D統一デザイン: ミニマル白ピル・辞書 / 翻訳 / マイリスト保存）
   function initExampleSelectionToolbar() {
     const area = document.getElementById('exampleTextContainer');
     const toolbar = document.getElementById('textSelectionToolbar');
     const previewEl = document.getElementById('selectionTextPreview');
     const btnDict = document.getElementById('btnToolbarDict');
+    const btnTranslate = document.getElementById('btnToolbarTranslate');
     const btnSave = document.getElementById('btnToolbarMylist');
 
     if (!toolbar) return;
@@ -18162,11 +18163,17 @@
       toolbar.classList.remove('hidden');
       toolbar.classList.add('flex');
 
-      // 画面上部や左右にはみ出さないよう座標を補正
-      const top = Math.max(10, rect.top - 52);
-      const left = Math.min(window.innerWidth - 260, Math.max(10, rect.left + rect.width / 2 - 125));
-      toolbar.style.top = `${top}px`;
-      toolbar.style.left = `${left}px`;
+      // 画面上部や左右にはみ出さないよう実幅ベースで座標を補正
+      if (window.SmartDictionary && typeof window.SmartDictionary.positionSelectionToolbar === 'function') {
+        window.SmartDictionary.positionSelectionToolbar(toolbar, rect);
+      } else {
+        const tbW = toolbar.offsetWidth || (window.innerWidth <= 640 ? 196 : 330);
+        const tbH = toolbar.offsetHeight || 38;
+        const top = Math.max(8, rect.top - tbH - 10);
+        const left = Math.max(8, Math.min(window.innerWidth - tbW - 8, rect.left + rect.width / 2 - tbW / 2));
+        toolbar.style.top = `${Math.round(top)}px`;
+        toolbar.style.left = `${Math.round(left)}px`;
+      }
     }
 
     // Attach listeners on mouseup, touchend, and copy
@@ -18208,6 +18215,21 @@
         e.stopPropagation();
         if (currentSelectedExampleWord) {
           openDictLookupModal(currentSelectedExampleWord, currentSelectedExampleReading);
+          toolbar.classList.add('hidden');
+          toolbar.classList.remove('flex');
+        }
+      });
+    }
+
+    if (btnTranslate) {
+      btnTranslate.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentSelectedExampleWord) {
+          if (window.SmartDictionary && typeof window.SmartDictionary.openGoogleTranslate === 'function') {
+            window.SmartDictionary.openGoogleTranslate(currentSelectedExampleWord);
+          } else {
+            window.open('https://translate.google.com/?sl=ja&tl=en&text=' + encodeURIComponent(currentSelectedExampleWord) + '&op=translate', '_blank', 'noopener');
+          }
           toolbar.classList.add('hidden');
           toolbar.classList.remove('flex');
         }

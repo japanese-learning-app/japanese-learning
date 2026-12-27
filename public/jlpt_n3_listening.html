@@ -14,7 +14,7 @@
   <script src="auth.js?v=7071414110"></script>
   <script src="user_progress.js?v=2361059381"></script>
   <script src="database/dictionary_data.js?v=6950385624" defer></script>
-  <script src="js/smart_dictionary.js?v=4239060969"></script>
+  <script src="js/smart_dictionary.js?v=6740101230"></script>
   <script src="js/google_tts_engine.js"></script>
   <script src="database/jlpt_n3_listening_data.js"></script>
   <style>
@@ -305,21 +305,59 @@
     }
     .script-panel.show { display: block; }
 
-    /* Text Selection Toolbar (B1: 白背景 × 線アイコン × ネイビー・青・ピンク) */
-    #selection-toolbar {
-      position: absolute;
-      z-index: 1000;
+    /* Text Selection Toolbar (案D: ミニマル白ピル・選択語なし・PCフル/スマホ短縮) */
+    #selection-toolbar,
+    .haku-sel-toolbar {
+      position: fixed;
+      z-index: 100002;
       background: rgba(255, 255, 255, 0.98);
       color: #283655;
-      border: 1px solid #D9DFEA;
-      border-radius: 12px;
-      padding: 6px 10px;
+      border: 1px solid #DCE3EE;
+      border-radius: 999px;
+      padding: 4px 8px;
       font-size: 12px;
-      box-shadow: 0 6px 20px rgba(40, 54, 85, 0.14);
+      box-shadow: 0 6px 18px rgba(40, 54, 85, 0.11);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
-      gap: 6px;
+      gap: 2px;
+      white-space: nowrap;
+      max-width: calc(100vw - 16px);
+      box-sizing: border-box;
       animation: popIn 0.15s ease-out;
+    }
+    #selection-toolbar::before, .haku-sel-toolbar::before {
+      content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid #DCE3EE; pointer-events: none;
+    }
+    #selection-toolbar::after, .haku-sel-toolbar::after {
+      content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #FFFFFF; pointer-events: none;
+    }
+    .haku-sel-preview { display: none !important; }
+    .haku-sel-sep { display: inline-block; width: 1px; height: 15px; background: #E5EAF2; margin: 0 1px; flex-shrink: 0; }
+    .haku-sel-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5.5px 10px; border-radius: 999px;
+      border: 1px solid transparent; background: transparent; font-family: inherit; font-size: 12px;
+      font-weight: 700; line-height: 1.15; white-space: nowrap; cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+    .haku-sel-btn:active { transform: scale(0.97); }
+    .haku-sel-btn svg { flex-shrink: 0; }
+    .haku-sel-btn.is-dict { color: #283655; }
+    .haku-sel-btn.is-dict:hover { background: #EEF2F8; }
+    .haku-sel-btn.is-trans { color: #158094; }
+    .haku-sel-btn.is-trans:hover { background: #E9F6F8; }
+    .haku-sel-btn.is-save { color: #AE4D63; }
+    .haku-sel-btn.is-save:hover { background: #FBF0F3; }
+    .haku-lbl-full { display: inline; }
+    .haku-lbl-short { display: none; }
+    @media (max-width: 640px) {
+      #selection-toolbar, .haku-sel-toolbar { padding: 4px 6px; gap: 1px; }
+      .haku-lbl-full { display: none !important; }
+      .haku-lbl-short { display: inline !important; }
+      .haku-sel-btn { padding: 5px 8px; gap: 4px; font-size: 12px; }
     }
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.9) translateY(4px); }
@@ -604,10 +642,13 @@
   </div>
 
   <!-- 4. Text Selection Toolbar (B1) -->
-  <div id="selection-toolbar">
-    <span id="selection-word" class="font-extrabold text-[#283655] max-w-[120px] truncate pr-0.5"></span>
-    <button type="button" onclick="handleToolbarDict()" style="background:#283655; border:1px solid #283655; color:#FFFFFF; padding:5.5px 10px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; white-space:nowrap; transition:background 0.15s;" onmouseover="this.style.background='#1E2840'" onmouseout="this.style.background='#283655'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>辞書</span></button>
-    <button type="button" onclick="handleToolbarSave()" style="background:#B8596E; border:1px solid #B8596E; color:#FFFFFF; padding:5.5px 10px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; line-height:1; white-space:nowrap; transition:background 0.15s;" onmouseover="this.style.background='#A2485C'" onmouseout="this.style.background='#B8596E'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>保存</span></button>
+  <div id="selection-toolbar" class="haku-sel-toolbar" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">
+    <span id="selection-word" class="haku-sel-preview"></span>
+    <button type="button" class="haku-sel-btn is-dict" onclick="handleToolbarDict()" title="辞書で調べる"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="haku-lbl-full">辞書で調べる</span><span class="haku-lbl-short">辞書</span></button>
+    <span class="haku-sel-sep"></span>
+    <button type="button" class="haku-sel-btn is-trans" onclick="handleToolbarTranslate()" title="Google翻訳で開く"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2.5 12h19"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span class="haku-lbl-full">翻訳する</span><span class="haku-lbl-short">翻訳</span></button>
+    <span class="haku-sel-sep"></span>
+    <button type="button" class="haku-sel-btn is-save" onclick="handleToolbarSave()" title="マイリストに保存"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="haku-lbl-full">マイリスト保存</span><span class="haku-lbl-short">保存</span></button>
   </div>
 
   <!-- 5. Dictionary Modal -->
@@ -1062,9 +1103,15 @@
         const range = sel.getRangeAt(0);
         const rect = range.getBoundingClientRect();
 
-        toolbar.style.top = `${window.scrollY + rect.top - 46}px`;
-        toolbar.style.left = `${Math.max(10, window.scrollX + rect.left + (rect.width / 2) - 80)}px`;
         toolbar.style.display = 'flex';
+        if (window.SmartDictionary && typeof window.SmartDictionary.positionSelectionToolbar === 'function') {
+          window.SmartDictionary.positionSelectionToolbar(toolbar, rect);
+        } else {
+          const vw = window.innerWidth || 1024;
+          const tbW = toolbar.offsetWidth || (vw <= 640 ? 196 : 330);
+          toolbar.style.top = `${Math.round(Math.max(8, rect.top - (toolbar.offsetHeight || 38) - 10))}px`;
+          toolbar.style.left = `${Math.round(Math.max(8, Math.min(vw - tbW - 8, rect.left + (rect.width / 2) - (tbW / 2))))}px`;
+        }
         lucide.createIcons();
       });
     }
@@ -1072,6 +1119,16 @@
     function handleToolbarDict() {
       document.getElementById('selection-toolbar').style.display = 'none';
       openDictModal(selectedListeningText);
+    }
+
+    function handleToolbarTranslate() {
+      document.getElementById('selection-toolbar').style.display = 'none';
+      if (!selectedListeningText) return;
+      if (window.SmartDictionary && typeof window.SmartDictionary.openGoogleTranslate === 'function') {
+        window.SmartDictionary.openGoogleTranslate(selectedListeningText);
+      } else {
+        window.open('https://translate.google.com/?sl=ja&tl=en&text=' + encodeURIComponent(selectedListeningText) + '&op=translate', '_blank', 'noopener');
+      }
     }
 
     function openDictModal(term, _skipAutoFetch, _justAutoAdded) {
