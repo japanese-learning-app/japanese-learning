@@ -2011,8 +2011,8 @@
     </div>
   </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-darkNavyText text-white text-xs font-medium rounded-full shadow-lg opacity-0 transition-opacity pointer-events-none">
+  <!-- Toast Notification Container (z-index above all modals including dictPopupModal/jlptDetailModal) -->
+  <div id="toastNotification" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 px-4 py-2.5 bg-darkNavyText text-white text-xs sm:text-sm font-bold rounded-full shadow-xl opacity-0 transition-opacity pointer-events-none text-center" style="z-index: 2147483000; max-width: min(560px, calc(100vw - 24px)); border: 1.5px solid #64748B;">
     メッセージ
   </div>
 
@@ -2195,9 +2195,9 @@
   <script src="database/class_vocab_data.js?v=0694295273" defer fetchpriority="high"></script>
   <script src="js/data.js?v=5831841920" defer fetchpriority="high"></script>
   <script src="auth.js?v=7071414110" defer fetchpriority="high"></script>
-  <script src="user_progress.js?v=8880281184" defer fetchpriority="high"></script>
+  <script src="user_progress.js?v=2361059381" defer fetchpriority="high"></script>
   <script src="js/smart_dictionary.js?v=4239060969" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=3782071841" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=4987407545" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
   <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>

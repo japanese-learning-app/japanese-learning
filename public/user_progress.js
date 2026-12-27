@@ -2614,21 +2614,44 @@
       return list.some(item => normalizeWordKey(item.word) === wKey);
     }
 
-    toggleSaveVocab(vocabItem) {
+    toggleSaveVocab(vocabItem, opts) {
       const wordKey = normalizeWordKey(vocabItem.word || vocabItem.text || vocabItem.w || '');
       if (!wordKey) return false;
 
       const isSaved = this.isVocabSaved(wordKey);
       if (isSaved) {
         this.removeSavedVocab(wordKey);
+        const isSilent = !!(opts && opts.silent) || !!(vocabItem && vocabItem._silent) || !!this._suppressSaveToast;
+        if (!isSilent && typeof this.showSaveToast === 'function') {
+          this.showSaveToast(`「${wordKey}」をマイリストから解除しました`, 'info', 2800);
+        }
         return false;
       } else {
-        this.addSavedVocab(vocabItem);
+        this.addSavedVocab(vocabItem, opts);
         return true;
       }
     }
 
-    addSavedVocab(vocabItem) {
+    notifyMylistSavedToast(wordKey) {
+      if (typeof window === 'undefined' || typeof document === 'undefined') return;
+      if (typeof this.showSaveToast !== 'function') return;
+      const now = Date.now();
+      if (!this._toastBatch || (now - this._toastBatch.lastAt) > 120) {
+        this._toastBatch = { words: [], lastAt: now };
+      }
+      this._toastBatch.lastAt = now;
+      if (wordKey && !this._toastBatch.words.includes(wordKey)) {
+        this._toastBatch.words.push(wordKey);
+      }
+      const count = this._toastBatch.words.length;
+      if (count <= 1) {
+        this.showSaveToast(`追加が完了しました！「${wordKey}」をマイリストに保存しました`, 'success', 3800);
+      } else {
+        this.showSaveToast(`追加が完了しました！（${count}語をマイリストに保存しました）`, 'success', 4000);
+      }
+    }
+
+    addSavedVocab(vocabItem, opts) {
       const studentId = this.getCurrentStudentId();
       const enriched = this.enrichVocabFromPageOrPool(studentId, vocabItem || {});
       const wordKey = normalizeWordKey(enriched.word || enriched.text || enriched.w || '');
@@ -2774,6 +2797,10 @@
       this.data.savedVocab.unshift(newItem);
       this.save();
       this.broadcastMylistChange(studentId, true);
+      const isSilent = !!(opts && opts.silent) || !!(vocabItem && vocabItem._silent) || !!this._suppressSaveToast;
+      if (!isSilent) {
+        this.notifyMylistSavedToast(wordKey);
+      }
       return true;
     }
 
@@ -3095,12 +3122,43 @@
           color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer;
         }
         .hsc-btn-save:hover { background: #163A5F; }
-        #haku-save-card-toast {
-          position: fixed; bottom: 20px; right: 20px; z-index: 99999;
-          background: #0F172A; color: #FFFFFF; padding: 10px 16px;
-          border-radius: 12px; font-size: 12.5px; font-weight: 700;
-          box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25); display: none;
+        .hsc-saved-badge {
+          display: none; align-items: center; gap: 4px;
+          margin-top: 6px; padding: 2px 8px; border-radius: 999px;
+          background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(110, 231, 183, 0.55);
+          color: #D1FAE5; font-size: 11px; font-weight: 800; width: fit-content;
         }
+        .hsc-saved-badge.is-show { display: inline-flex; }
+        #haku-save-card-toast {
+          position: fixed; top: 18px; left: 50%; transform: translate(-50%, -10px);
+          z-index: 2147483000;
+          background: #065F46; color: #FFFFFF; border: 1.5px solid #34D399;
+          padding: 11px 18px; border-radius: 999px;
+          font-size: 13px; font-weight: 800; line-height: 1.45;
+          box-shadow: 0 12px 32px rgba(6, 95, 70, 0.30);
+          display: none; align-items: center; gap: 8px;
+          max-width: min(560px, calc(100vw - 24px)); width: max-content;
+          box-sizing: border-box; text-align: center; pointer-events: none;
+          opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
+          font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+        }
+        #haku-save-card-toast.is-show {
+          display: inline-flex; opacity: 1; transform: translate(-50%, 0);
+        }
+        #haku-save-card-toast.is-info {
+          background: #1E293B; border-color: #64748B;
+          box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+        }
+        #haku-save-card-toast.is-error {
+          background: #991B1B; border-color: #FCA5A5;
+          box-shadow: 0 12px 30px rgba(153, 27, 27, 0.30);
+        }
+        .hsc-toast-ico {
+          flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+          width: 18px; height: 18px; border-radius: 999px;
+          background: rgba(255, 255, 255, 0.20); color: #FFFFFF;
+        }
+        .hsc-toast-text { word-break: break-word; }
       `;
       document.head.appendChild(st);
     }
@@ -3109,17 +3167,46 @@
     let currentOpts = null;
     let selectedMode = 'review'; // 'review' | 'known' | 'ask'
 
-    function showSaveToast(msg) {
+    function inferToastVariant(msg, explicitVariant) {
+      if (explicitVariant === 'success' || explicitVariant === 'info' || explicitVariant === 'error') {
+        return explicitVariant;
+      }
+      const s = String(msg || '');
+      if (/[⚠️❌]|エラー|失敗|見つかりません|確認してください/.test(s)) return 'error';
+      if (/解除|削除|外しました|キャンセル|Removed|Deleted/.test(s)) return 'info';
+      return 'success';
+    }
+
+    function showSaveToast(msg, variant, durationMs) {
+      if (typeof document === 'undefined' || !document.body) return;
+      ensureStyles();
+      const v = inferToastVariant(msg, variant);
       let t = document.getElementById('haku-save-card-toast');
       if (!t) {
         t = document.createElement('div');
         t.id = 'haku-save-card-toast';
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
         document.body.appendChild(t);
       }
-      t.textContent = msg;
-      t.style.display = 'block';
+      const icoSvg = v === 'error'
+        ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+        : (v === 'info'
+          ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+          : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>');
+      t.classList.remove('is-success', 'is-info', 'is-error', 'is-show');
+      t.classList.add(`is-${v}`);
+      t.setAttribute('data-variant', v);
+      t.innerHTML = `<span class="hsc-toast-ico" aria-hidden="true">${icoSvg}</span><span class="hsc-toast-text">${escHtml(String(msg || ''))}</span>`;
+      t.style.display = 'inline-flex';
+      // 強制リフローなしで即座に表示クラス付与（テスト・実機とも確実に即時可視化）
+      t.classList.add('is-show');
       clearTimeout(window._hscToastTimer);
-      window._hscToastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+      const ms = Number(durationMs) > 0 ? Number(durationMs) : (v === 'error' ? 5000 : (v === 'info' ? 2800 : 3800));
+      window._hscToastTimer = setTimeout(() => {
+        t.classList.remove('is-show');
+        t.style.display = 'none';
+      }, ms);
     }
 
     function ensureOverlay() {
@@ -3135,6 +3222,7 @@
               <div class="hsc-sub" id="hsc-subtitle">マイリストに保存</div>
               <div class="hsc-word" id="hsc-word"></div>
               <div class="hsc-mean" id="hsc-meaning"></div>
+              <div class="hsc-saved-badge" id="hsc-saved-badge">✓ マイリストに保存済み</div>
             </div>
             <button type="button" class="hsc-close" id="hsc-close-btn" aria-label="閉じる">${lineIco('x', 16)}</button>
           </div>
@@ -3246,7 +3334,7 @@
         askTeacher: selectedMode === 'ask',
         askMemo: selectedMode === 'ask' ? memoText : (currentItem.askMemo || '')
       };
-      window.UserProgress.addSavedVocab(payload);
+      window.UserProgress.addSavedVocab(payload, { silent: true });
       window.UserProgress.updateMylistItemMeta(payload.word || payload.id, {
         status: payload.status,
         askTeacher: payload.askTeacher,
@@ -3257,7 +3345,7 @@
       });
       const labelMap = { review: 'あとで復習', known: '覚えた', ask: '先生に聞く' };
       const folderName = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : CLASS_FOLDER_NAME;
-      showSaveToast(`「${payload.word}」を${labelMap[selectedMode]}（${folderName}）に保存しました`);
+      showSaveToast(`追加が完了しました！「${payload.word}」を${labelMap[selectedMode]}（${folderName}）に保存しました`, 'success', 3800);
       close();
       if (currentOpts && typeof currentOpts.onSaved === 'function') {
         try { currentOpts.onSaved(payload); } catch (e) {}
@@ -3280,6 +3368,8 @@
       ov.querySelector('#hsc-subtitle').textContent = subText;
       ov.querySelector('#hsc-word').textContent = currentItem.word || '';
       ov.querySelector('#hsc-meaning').textContent = currentItem.meaning || '';
+      const savedBadge = ov.querySelector('#hsc-saved-badge');
+      if (savedBadge) savedBadge.classList.toggle('is-show', !!existing);
       ov.querySelector('#hsc-new-folder-row').classList.remove('show');
 
       const initialFolder = (currentItem.folderId) || (existing && existing.folderId) || CLASS_FOLDER_ID;
@@ -3299,6 +3389,14 @@
       return true;
     }
 
-    window.MylistSaveUI = { open, close };
+    window.MylistSaveUI = { open, close, showToast: showSaveToast };
+    if (window.UserProgress) {
+      window.UserProgress.showSaveToast = showSaveToast;
+    }
+    if (typeof window.showToast !== 'function') {
+      window.showToast = function(msg, durationMs) {
+        showSaveToast(msg, null, durationMs);
+      };
+    }
   })();
 })();

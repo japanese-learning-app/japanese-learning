@@ -18807,6 +18807,310 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G202: 新規生徒追加時のFirebase既存ID衝突自動回避(0031/0032スキップ→0033自動採番＆壊れ登録ゼロ)・同期失敗時モーダル維持＋日本語原因/対処法アラート＆再試行復旧・編集モーダル別パスワード衝突日本語表示＆PC1280/スマホ390実Chrome E2E OK (FIX-218)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G203] 生徒単語追加＆全画面マイリスト追加の「追加が完了しました！」最前面上部トースト＆先生画面の持続的完了バナー検証＋実Chrome E2E (FIX-219)
+    # -----------------------------------------------------------------
+    g203_issues = []
+    _g203_up = read_text('user_progress.js')
+    _g203_pub_up = read_text('public/user_progress.js')
+    _g203_lh = read_text('js/lesson_hub.js')
+    _g203_pub_lh = read_text('public/js/lesson_hub.js')
+    _g203_fc = read_text('js/app.js')
+    _g203_pub_fc = read_text('public/js/app.js')
+    _g203_idx = read_text('index.html')
+    _g203_pub_idx = read_text('public/index.html')
+    _g203_app = read_text('app.html')
+    _g203_pub_app = read_text('public/app.html')
+    _g203_mob_app = read_text('📱_日本語学習アプリ.html')
+
+    if _g203_up != _g203_pub_up:
+        g203_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _g203_lh != _g203_pub_lh:
+        g203_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if _g203_fc != _g203_pub_fc:
+        g203_issues.append("js/app.js と public/js/app.js が不一致")
+    if _g203_idx != _g203_pub_idx:
+        g203_issues.append("index.html と public/index.html が不一致")
+    if _g203_app != _g203_pub_app or _g203_app != _g203_mob_app:
+        g203_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+
+    for _tok203_up in ('notifyMylistSavedToast', '追加が完了しました！', 'z-index: 2147483000', 'window.UserProgress.showSaveToast', 'hsc-saved-badge'):
+        if _tok203_up not in _g203_up:
+            g203_issues.append(f"user_progress.js に {_tok203_up} が見つかりません")
+    for _tok203_app in ('dp-tm-quickword-status', 'dp-tm-batch-status', 'dpTeacherQuickWordNoticeMap', 'tm-done-banner', 'z-index: 2147483000', '追加が完了しました！'):
+        if _tok203_app not in _g203_app:
+            g203_issues.append(f"app.html に {_tok203_app} が見つかりません")
+    for _tok203_idx in ('id="toastNotification"', 'z-index: 2147483000'):
+        if _tok203_idx not in _g203_idx:
+            g203_issues.append(f"index.html に {_tok203_idx} が見つかりません")
+    for _tok203_fc in ('toast._toastTimer', '追加が完了しました！'):
+        if _tok203_fc not in _g203_fc:
+            g203_issues.append(f"js/app.js に {_tok203_fc} が見つかりません")
+    for _tok203_lh in ('z-index:2147483000', 'addedWords', '追加が完了しました！'):
+        if _tok203_lh not in _g203_lh:
+            g203_issues.append(f"js/lesson_hub.js に {_tok203_lh} が見つかりません")
+
+    def _e2e_run_G203(g203_issues=g203_issues):
+        import http.server as _hs203, threading as _th203, html as _html203
+        _g203_app_inj = r'''<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    const auth = window.AppAuth;
+    if (!auth) throw new Error('AppAuth missing');
+    localStorage.clear();
+    await auth.login('haku', 'ppooii0099');
+    if (typeof auth.switchTeacherTargetStudent === 'function') auth.switchTeacherTargetStudent('0020');
+    if (typeof window.dpSyncTeacherModeUI === 'function') window.dpSyncTeacherModeUI();
+    if (typeof window.dpOpenHub === 'function') window.dpOpenHub('teacher_students');
+    await new Promise(r => setTimeout(r, 80));
+
+    // Mock syncToCloud so no external Firestore call is attempted and returns true immediately
+    if (window.UserProgress) {
+      window.UserProgress.syncToCloud = async () => true;
+    }
+
+    // 1) Teacher Quick Word Paste (まとめて追加) -> persistent banner + top green toast
+    window.dpSetTeacherRightTab('quickWord');
+    window.dpSetTeacherQuickWordMode('paste');
+    await new Promise(r => setTimeout(r, 40));
+    const pasteForm = document.querySelector('#dp-panel-teacher_students form');
+    pasteForm.querySelector('textarea[name="rawData"]').value = '割り勘\tわりかん\tsplitting the bill\n推し\tおし\tfavorite';
+    const pasteRes = await window.dpSubmitTeacherQuickPaste({ preventDefault() {}, target: pasteForm }, '0020');
+    await new Promise(r => setTimeout(r, 50));
+    const qwBanner1 = document.getElementById('dp-tm-quickword-status');
+    const tmToast1 = document.getElementById('tm-live-toast');
+    const tmToast1Style = tmToast1 ? getComputedStyle(tmToast1) : null;
+    const tmToast1Rect = tmToast1 ? tmToast1.getBoundingClientRect() : null;
+    out.pasteOk = !!(pasteRes && pasteRes.ok && pasteRes.count === 2);
+    out.pasteBannerHasDone = !!(qwBanner1 && qwBanner1.textContent.includes('追加が完了しました！') && qwBanner1.textContent.includes('割り勘') && qwBanner1.textContent.includes('推し'));
+    out.pasteToastVisible = !!(tmToast1 && tmToast1.classList.contains('is-visible') && tmToast1.classList.contains('is-success') && tmToast1.textContent.includes('追加が完了しました！'));
+    out.pasteToastZ = tmToast1Style ? parseInt(tmToast1Style.zIndex || '0', 10) : 0;
+    out.pasteToastTop = tmToast1Rect ? Math.round(tmToast1Rect.top) : 9999;
+
+    // 2) Teacher Quick Word Single (1語ずつ入力) -> async cloud wait + persistent banner + top green toast
+    window.dpSetTeacherQuickWordMode('single');
+    await new Promise(r => setTimeout(r, 40));
+    const singleForm = document.querySelector('#dp-panel-teacher_students form');
+    singleForm.querySelector('input[name="jp"]').value = 'せっかく';
+    singleForm.querySelector('input[name="reading"]').value = 'せっかく';
+    singleForm.querySelector('input[name="meaning"]').value = 'with much trouble';
+    const singleRes = await window.dpSubmitTeacherQuickSingle({ preventDefault() {}, target: singleForm }, '0020');
+    await new Promise(r => setTimeout(r, 50));
+    const qwBanner2 = document.getElementById('dp-tm-quickword-status');
+    const tmToast2 = document.getElementById('tm-live-toast');
+    out.singleOk = !!(singleRes && singleRes.ok && singleRes.count === 1);
+    out.singleBannerHasDone = !!(qwBanner2 && qwBanner2.textContent.includes('追加が完了しました！') && qwBanner2.textContent.includes('せっかく'));
+    out.singleToastHasDone = !!(tmToast2 && tmToast2.classList.contains('is-visible') && tmToast2.textContent.includes('追加が完了しました！') && tmToast2.textContent.includes('せっかく'));
+
+    // 3) Batch Distribute in Table View (まとめて単語配布) -> persistent batch banner + top green toast
+    window.dpSetTeacherLayoutMode('C');
+    window.dpToggleTableStudentCheck('0020');
+    window.dpOpenBatchDistributeModal();
+    await new Promise(r => setTimeout(r, 40));
+    const batchForm = document.querySelector('#tm-modal-overlay form');
+    batchForm.querySelector('textarea[name="rawData"]').value = '気配り\tきくばり\tthoughtfulness';
+    const batchRes = await window.dpSubmitBatchDistribute({ preventDefault() {}, target: batchForm });
+    await new Promise(r => setTimeout(r, 50));
+    const batchBanner = document.getElementById('dp-tm-batch-status');
+    out.batchOk = !!(batchRes && batchRes.ok && batchRes.count >= 1);
+    out.batchBannerHasDone = !!(batchBanner && batchBanner.textContent.includes('追加が完了しました！') && batchBanner.textContent.includes('気配り'));
+
+    // 4) Direct UserProgress.addSavedVocab (辞書・テキスト・漢字など共通経路) -> top green toast auto-shown
+    window.UserProgress.addSavedVocab({ word: '新幹線', reading: 'しんかんせん', meaning: 'bullet train', level: '辞書', source: 'portal' });
+    await new Promise(r => setTimeout(r, 40));
+    const hscToast1 = document.getElementById('haku-save-card-toast');
+    const hscStyle1 = hscToast1 ? getComputedStyle(hscToast1) : null;
+    const hscRect1 = hscToast1 ? hscToast1.getBoundingClientRect() : null;
+    out.directSaveToastVisible = !!(hscToast1 && hscToast1.classList.contains('is-show') && hscToast1.getAttribute('data-variant') === 'success' && hscToast1.textContent.includes('追加が完了しました！') && hscToast1.textContent.includes('新幹線'));
+    out.directSaveToastZ = hscStyle1 ? parseInt(hscStyle1.zIndex || '0', 10) : 0;
+    out.directSaveToastTop = hscRect1 ? Math.round(hscRect1.top) : 9999;
+
+    // 5) MylistSaveUI modal commit -> saved badge visible & completion toast shown
+    window.UserProgress.openSaveCard({ word: '新幹線', reading: 'しんかんせん', meaning: 'bullet train', level: '辞書', source: 'portal' });
+    await new Promise(r => setTimeout(r, 30));
+    const badgeEl = document.getElementById('hsc-saved-badge');
+    out.modalSavedBadgeVisible = !!(badgeEl && badgeEl.classList.contains('is-show'));
+    document.getElementById('hsc-submit-btn').click();
+    await new Promise(r => setTimeout(r, 40));
+    const hscToast2 = document.getElementById('haku-save-card-toast');
+    out.modalCommitToastDone = !!(hscToast2 && hscToast2.classList.contains('is-show') && hscToast2.textContent.includes('追加が完了しました！') && hscToast2.textContent.includes('新幹線'));
+
+    // 6) window.showToast fallback exists on app.html (previously undefined!)
+    out.windowShowToastExists = (typeof window.showToast === 'function');
+    out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    out.ok = true;
+  } catch (e) {
+    out.errs.push(String((e && e.message) || e));
+  }
+  const d = document.createElement('div');
+  d.id = '__g203_app_res__';
+  d.textContent = JSON.stringify(out);
+  document.body.appendChild(d);
+});
+</script>'''
+
+        _g203_idx_inj = r'''<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    await new Promise(r => setTimeout(r, 300));
+    const toastEl = document.getElementById('toastNotification');
+    const dictModal = document.getElementById('dictPopupModal');
+    if (dictModal) { dictModal.classList.remove('hidden'); dictModal.classList.add('flex'); }
+    const rawToastZ = toastEl ? parseInt(getComputedStyle(toastEl).zIndex, 10) : 0;
+    const rawModalZ = dictModal ? parseInt(getComputedStyle(dictModal).zIndex, 10) : 9999;
+    const toastZ = Number.isFinite(rawToastZ) ? rawToastZ : 0;
+    const modalZ = Number.isFinite(rawModalZ) ? rawModalZ : 0;
+    if (dictModal) { dictModal.classList.add('hidden'); dictModal.classList.remove('flex'); }
+    // Trigger toast via UserProgress.addSavedVocab (shared toast) AND verify #toastNotification sits above dictPopupModal
+    if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
+      window.UserProgress.syncToCloud = async () => true;
+      window.UserProgress.addSavedVocab({ word: '大丈夫', reading: 'だいじょうぶ', meaning: 'all right', level: 'N5', source: 'flashcard' });
+    }
+    await new Promise(r => setTimeout(r, 50));
+    const hscToast = document.getElementById('haku-save-card-toast');
+    out.toastZ = toastZ;
+    out.modalZ = modalZ;
+    out.toastAboveModal = (toastZ > modalZ && toastZ >= 2147483000);
+    out.toastTopPos = toastEl ? Math.round(toastEl.getBoundingClientRect().top) : 9999;
+    out.hscToastShown = !!(hscToast && hscToast.classList.contains('is-show') && hscToast.textContent.includes('追加が完了しました！') && hscToast.textContent.includes('大丈夫'));
+    out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    out.ok = true;
+  } catch (e) {
+    out.errs.push(String((e && e.message) || e));
+  }
+  const d = document.createElement('div');
+  d.id = '__g203_idx_res__';
+  d.textContent = JSON.stringify(out);
+  document.body.appendChild(d);
+});
+</script>'''
+
+        _g203_mp_inj = r'''<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    localStorage.clear();
+    localStorage.setItem('haku_current_student_id', '0020');
+    localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([{
+      id: 'rev_g203_test',
+      date: '2026-12-27',
+      title: 'テスト授業',
+      vocab: [{ word: 'お疲れ様', reading: 'おつかれさま', native: '辛苦了', en: 'good work' }],
+      grammar: [],
+      boards: []
+    }]));
+    if (window.AppAuth && typeof window.AppAuth.syncSessionFromStorage === 'function') window.AppAuth.syncSessionFromStorage();
+    if (window.UserProgress) window.UserProgress.syncToCloud = async () => true;
+    if (window.LessonHub && typeof window.LessonHub.onLessonTabActivated === 'function') window.LessonHub.onLessonTabActivated('review');
+    await new Promise(r => setTimeout(r, 120));
+    window.LessonHub.addSingleVocabToMylist(0);
+    await new Promise(r => setTimeout(r, 50));
+    const hubToast = document.getElementById('hub-toast-banner');
+    const hubStyle = hubToast ? getComputedStyle(hubToast) : null;
+    const hubRect = hubToast ? hubToast.getBoundingClientRect() : null;
+    out.hubToastVisible = !!(hubToast && hubToast.style.opacity === '1' && hubToast.getAttribute('data-variant') === 'success' && (hubToast.textContent.includes('追加が完了しました！') || hubToast.textContent.includes('Added!')));
+    out.hubToastZ = hubStyle ? parseInt(hubStyle.zIndex || '0', 10) : 0;
+    out.hubToastTop = hubRect ? Math.round(hubRect.top) : 9999;
+    out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    out.ok = true;
+  } catch (e) {
+    out.errs.push(String((e && e.message) || e));
+  }
+  const d = document.createElement('div');
+  d.id = '__g203_mp_res__';
+  d.textContent = JSON.stringify(out);
+  document.body.appendChild(d);
+});
+</script>'''
+
+        class _G203Handler(_hs203.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                _p203 = self.path.split('?', 1)[0]
+                if _p203 == '/app_g203.html':
+                    data = read_text('app.html').replace('</body>', _g203_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if _p203 == '/index_g203.html':
+                    data = read_text('index.html').replace('</body>', _g203_idx_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if _p203 == '/mypage_g203.html':
+                    data = read_text('mypage.html').replace('</body>', _g203_mp_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv203 = _hs203.ThreadingHTTPServer(('127.0.0.1', 0), _G203Handler)
+        _port203 = _srv203.server_address[1]
+        _th203.Thread(target=_srv203.serve_forever, daemon=True).start()
+        try:
+            for _ws203 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd203:
+                    _r203a = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws203}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd203}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port203}/app_g203.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m203a = re.search(r'<div id="__g203_app_res__">([\s\S]*?)</div>', _r203a.stdout)
+                _res203a = json.loads(_html203.unescape(_m203a.group(1))) if _m203a else None
+                if (not _res203a or not _res203a.get('ok') or _res203a.get('errs')
+                    or not _res203a.get('pasteOk') or not _res203a.get('pasteBannerHasDone')
+                    or not _res203a.get('pasteToastVisible') or _res203a.get('pasteToastZ', 0) < 2147483000 or _res203a.get('pasteToastTop', 999) > 100
+                    or not _res203a.get('singleOk') or not _res203a.get('singleBannerHasDone') or not _res203a.get('singleToastHasDone')
+                    or not _res203a.get('batchOk') or not _res203a.get('batchBannerHasDone')
+                    or not _res203a.get('directSaveToastVisible') or _res203a.get('directSaveToastZ', 0) < 2147483000 or _res203a.get('directSaveToastTop', 999) > 100
+                    or not _res203a.get('modalSavedBadgeVisible') or not _res203a.get('modalCommitToastDone')
+                    or not _res203a.get('windowShowToastExists') or _res203a.get('overflow', 99) > 2):
+                    g203_issues.append(f"実Chrome E2E app.html 完了通知＆バナー(G203 {_ws203}): {_res203a}")
+
+            with tempfile.TemporaryDirectory() as _pd203b:
+                _r203b = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd203b}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port203}/index_g203.html?__e2e_test=1'],
+                    capture_output=True, text=True, errors='replace', timeout=35
+                )
+            _m203b = re.search(r'<div id="__g203_idx_res__">([\s\S]*?)</div>', _r203b.stdout)
+            _res203b = json.loads(_html203.unescape(_m203b.group(1))) if _m203b else None
+            if (not _res203b or not _res203b.get('ok') or _res203b.get('errs')
+                or not _res203b.get('toastAboveModal') or _res203b.get('toastTopPos', 999) > 100
+                or not _res203b.get('hscToastShown') or _res203b.get('overflow', 99) > 2):
+                g203_issues.append(f"実Chrome E2E index.html トースト最前面表示(G203): {_res203b}")
+
+            with tempfile.TemporaryDirectory() as _pd203c:
+                _r203c = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd203c}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port203}/mypage_g203.html?mode=lesson&tab=review&__e2e_test=1'],
+                    capture_output=True, text=True, errors='replace', timeout=35
+                )
+            _m203c = re.search(r'<div id="__g203_mp_res__">([\s\S]*?)</div>', _r203c.stdout)
+            _res203c = json.loads(_html203.unescape(_m203c.group(1))) if _m203c else None
+            if (not _res203c or not _res203c.get('ok') or _res203c.get('errs')
+                or not _res203c.get('hubToastVisible') or _res203c.get('hubToastZ', 0) < 2147483000
+                or _res203c.get('hubToastTop', 999) > 100 or _res203c.get('overflow', 99) > 2):
+                g203_issues.append(f"実Chrome E2E mypage.html 復習ノート追加トースト(G203): {_res203c}")
+        finally:
+            _srv203.shutdown()
+
+    _register_g_e2e(
+        'G203', tags=('portal', 'mylist', 'flashcards', 'lesson_hub'),
+        hints=('user_progress.js', 'app.html', 'index.html', 'js/app.js', 'js/lesson_hub.js'),
+        issues=g203_issues, run_fn=_e2e_run_G203,
+        only_if_static_ok=True,
+        fail_fn=lambda g203_issues=g203_issues: fail("G203: 生徒単語追加＆全画面マイリスト追加の「追加が完了しました！」上部トースト＆持続的完了バナー検証＋実Chrome E2E (FIX-219)", "; ".join(g203_issues[:5])),
+        ok_fn=lambda: ok("G203: 生徒単語追加(貼り付け/1語ずつ/一括配布)の「追加が完了しました！」持続バナー＆最前面上部緑トースト・全画面マイリスト直接/モーダル追加の自動完了通知・フラッシュカードz-index最前面化・復習ノート上部緑トースト＆PC1280/スマホ390実Chrome E2E OK (FIX-219)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

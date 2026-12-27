@@ -6493,11 +6493,51 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   .tm-modal-grid2 { grid-template-columns: 1fr; }
 }
 .tm-toast {
-  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 99999;
-  background: #283655; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
-  font-size: 12.5px; font-weight: 800; box-shadow: 0 10px 26px rgba(40,54,85,0.28);
-  transition: opacity 0.2s; pointer-events: none;
-  max-width: min(560px, calc(100vw - 28px)); line-height: 1.45; text-align: center; box-sizing: border-box;
+  position: fixed; top: 18px; left: 50%; transform: translate(-50%, -8px); z-index: 2147483000;
+  background: #283655; color: #FFFFFF; border: 1.5px solid #64748B; padding: 11px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; box-shadow: 0 12px 30px rgba(40,54,85,0.30);
+  transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; opacity: 0;
+  max-width: min(560px, calc(100vw - 24px)); width: max-content; line-height: 1.45; text-align: center; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; word-break: break-word;
+}
+.tm-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.tm-toast.is-success {
+  background: #065F46; border-color: #34D399; box-shadow: 0 12px 32px rgba(6,95,70,0.32);
+}
+.tm-toast.is-error {
+  background: #991B1B; border-color: #FCA5A5; box-shadow: 0 12px 32px rgba(153,27,27,0.30);
+}
+.tm-toast.is-info {
+  background: #1E293B; border-color: #64748B;
+}
+.tm-done-banner {
+  border-radius: 10px; padding: 12px 14px; border: 1.5px solid #6EE7B7;
+  background: #ECFDF5; color: #065F46;
+  display: flex; flex-direction: column; gap: 8px; box-sizing: border-box;
+}
+.tm-done-banner.is-error {
+  border-color: #FCA5A5; background: #FEF2F2; color: #991B1B;
+}
+.tm-done-banner-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.tm-done-banner-title {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 800; line-height: 1.4;
+}
+.tm-done-banner-detail {
+  font-size: 12px; font-weight: 600; line-height: 1.5; color: #047857;
+}
+.tm-done-banner.is-error .tm-done-banner-detail { color: #7F1D1D; }
+.tm-done-banner-chips {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.tm-done-banner-chip {
+  background: #FFFFFF; border: 1px solid #A7F3D0; color: #065F46;
+  border-radius: 6px; padding: 2px 8px; font-size: 11.5px; font-weight: 700;
+}
+.tm-done-banner.is-error .tm-done-banner-chip {
+  border-color: #FECACA; color: #991B1B;
 }
 .tm-modal-alert {
   display: none;
@@ -10735,8 +10775,8 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="js/smart_dictionary.js?v=4239060969"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=7071414110"></script>
-<script src="user_progress.js?v=8880281184"></script>
-<script src="js/lesson_hub.js?v=7228647127"></script>
+<script src="user_progress.js?v=2361059381"></script>
+<script src="js/lesson_hub.js?v=3671144196"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -12405,19 +12445,23 @@ Advice: Concise explanation in English why it is corrected.
   }
 
   function showMylistSavedToast(word) {
+    if (window.UserProgress && typeof window.UserProgress.showSaveToast === 'function') {
+      window.UserProgress.showSaveToast(`追加が完了しました！「${word}」をマイリストに保存しました`, 'success', 3800);
+      return;
+    }
     let toast = document.getElementById('mylist-quick-toast');
     if (!toast) {
       toast = document.createElement('div');
       toast.id = 'mylist-quick-toast';
-      toast.style.cssText = 'position:fixed; top:24px; left:50%; transform:translateX(-50%); z-index:100010; background:#065F46; color:white; padding:10px 20px; border-radius:30px; font-size:0.88rem; font-weight:700; box-shadow:0 8px 24px rgba(0,0,0,0.25); display:flex; align-items:center; gap:8px; animation:fadeInDown 0.25s ease-out;';
+      toast.style.cssText = 'position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:2147483000; background:#065F46; color:white; border:1.5px solid #34D399; padding:11px 18px; border-radius:999px; font-size:0.85rem; font-weight:800; box-shadow:0 12px 30px rgba(6,95,70,0.3); display:flex; align-items:center; gap:8px; max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; pointer-events:none;';
       document.body.appendChild(toast);
     }
-    toast.innerHTML = `<span>✅</span> <span>「${escapeHtml(word)}」をマイリストに保存しました！</span>`;
+    toast.innerHTML = `<span>✅</span> <span>追加が完了しました！「${escapeHtml(word)}」をマイリストに保存しました</span>`;
     toast.style.display = 'flex';
     clearTimeout(toast._timer);
     toast._timer = setTimeout(() => {
       toast.style.display = 'none';
-    }, 2400);
+    }, 3800);
   }
 
   function _old_quickSaveWordToMylist(word) {
@@ -25065,18 +25109,36 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   const dpTeacherCheckedIds = new Set();
   const dpMemoSaveTimers = {};
 
-  function dpShowTmToast(msg, durationMs) {
+  function dpShowTmToast(msg, durationMs, variant) {
     let el = document.getElementById('tm-live-toast');
     if (!el) {
       el = document.createElement('div');
       el.id = 'tm-live-toast';
       el.className = 'tm-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
       document.body.appendChild(el);
     }
-    el.textContent = msg;
+    const text = String(msg || '');
+    let v = variant;
+    if (v !== 'success' && v !== 'error' && v !== 'info') {
+      if (/[⚠️❌]|失敗|エラー|見つかりません|確認してください|入力してください/.test(text)) v = 'error';
+      else if (/削除|キャンセル|実行中/.test(text)) v = 'info';
+      else if (/完了|追加|保存|登録|更新|同期|作成/.test(text)) v = 'success';
+      else v = 'info';
+    }
+    el.classList.remove('is-success', 'is-error', 'is-info', 'is-visible');
+    el.classList.add('is-' + v);
+    el.setAttribute('data-variant', v);
+    el.textContent = text;
     el.style.opacity = '1';
+    el.classList.add('is-visible');
     clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.opacity = '0'; }, Number(durationMs) > 0 ? Number(durationMs) : 3000);
+    const ms = Number(durationMs) > 0 ? Number(durationMs) : (v === 'error' ? 5200 : 4200);
+    el._t = setTimeout(() => {
+      el.classList.remove('is-visible');
+      el.style.opacity = '0';
+    }, ms);
   }
 
   function dpSetModalAlert(alertId, errObj) {
@@ -25552,21 +25614,115 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     `);
   };
 
-  window.dpSubmitBatchDistribute = function(e) {
-    e.preventDefault();
-    const raw = (new FormData(e.target).get('rawData') || '').trim();
-    const ids = Array.from(dpTeacherCheckedIds);
-    if (!raw || !ids.length) return;
-    let totalAdded = 0;
-    if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
-      ids.forEach(sid => {
-        const res = window.LessonHub.addWordsToStudentFromPanel(sid, raw);
-        totalAdded += (res && res.count) ? res.count : 0;
-      });
+  let dpTeacherQuickWordNoticeMap = {}; // studentId -> { ok, title, detail, words, totalCount }
+  let dpTeacherQuickWordSubmitting = false;
+  let dpTeacherBatchNotice = null; // { ok, title, detail, words }
+
+  function dpGetStudentDisplayName(studentId) {
+    const sid = String(studentId || '');
+    const list = (window.AppAuth && typeof window.AppAuth.getStudents === 'function') ? window.AppAuth.getStudents() : [];
+    const found = list.find(s => s && String(s.id) === sid);
+    return (found && found.name) ? found.name : sid;
+  }
+
+  function dpGetStudentMylistCount(studentId) {
+    const sid = String(studentId || '').trim();
+    if (!sid) return 0;
+    try {
+      if (window.UserProgress && typeof window.UserProgress.getCurrentStudentId === 'function' &&
+          String(window.UserProgress.getCurrentStudentId()) === sid &&
+          typeof window.UserProgress.getUnifiedMylist === 'function') {
+        return window.UserProgress.getUnifiedMylist().length;
+      }
+      const fcIds = JSON.parse(localStorage.getItem('haku_mylist_' + sid) || '[]');
+      const prog = JSON.parse(localStorage.getItem('jlpt_progress_' + sid) || '{}');
+      const sv = Array.isArray(prog && prog.savedVocab) ? prog.savedVocab : [];
+      const uniqueIds = new Set(Array.isArray(fcIds) ? fcIds.filter(Boolean) : []);
+      sv.forEach(item => { if (item && (item.id || item.word)) uniqueIds.add(item.id || item.word); });
+      return uniqueIds.size;
+    } catch (e) {
+      return 0;
     }
-    dpCloseTmModal();
-    dpRenderTeacherStudentsPanel();
-    dpShowTmToast(`${ids.length}名のフラッシュカードへ追加しました（合計 ${totalAdded}件処理）`);
+  }
+
+  window.dpSubmitBatchDistribute = async function(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const formEl = e && e.target;
+    const raw = String(new FormData(formEl).get('rawData') || '').trim();
+    const ids = Array.from(dpTeacherCheckedIds);
+    if (!raw || !ids.length) return { ok: false };
+    const submitBtn = formEl && formEl.querySelector ? formEl.querySelector('button[type="submit"]') : null;
+    const origHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = '全員へ追加・同期中...';
+    }
+    let totalAdded = 0;
+    let firstParseError = '';
+    const sampleWords = [];
+    const failedNames = [];
+    try {
+      if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
+        const cloudJobs = [];
+        ids.forEach(sid => {
+          const res = window.LessonHub.addWordsToStudentFromPanel(sid, raw);
+          if (!res || !res.ok) {
+            if (!firstParseError && res && res.parseError) firstParseError = res.parseError;
+            return;
+          }
+          totalAdded += (res.count || 0);
+          if (!sampleWords.length && Array.isArray(res.addedWords)) {
+            sampleWords.push(...res.addedWords);
+          }
+          if (res.cloudPromise) {
+            cloudJobs.push(Promise.resolve(res.cloudPromise).then(ok => {
+              if (ok === false) failedNames.push(dpGetStudentDisplayName(sid));
+            }).catch(() => {
+              failedNames.push(dpGetStudentDisplayName(sid));
+            }));
+          }
+        });
+        if (firstParseError && totalAdded === 0) {
+          dpShowTmToast('⚠️ ' + firstParseError, 5200, 'error');
+          return { ok: false, parseError: firstParseError };
+        }
+        if (totalAdded === 0) {
+          dpShowTmToast('⚠️ 追加できる単語が見つかりませんでした。形式をご確認ください', 5200, 'error');
+          return { ok: false, count: 0 };
+        }
+        await Promise.all(cloudJobs);
+      }
+      const allCloudOk = failedNames.length === 0;
+      dpTeacherBatchNotice = allCloudOk
+        ? {
+            ok: true,
+            title: '追加が完了しました！',
+            detail: `選択した ${ids.length}名 のフラッシュカード（マイリスト）へ合計 ${totalAdded}件を追加し、クラウド同期が完了しました。`,
+            words: sampleWords
+          }
+        : {
+            ok: false,
+            title: '端末へ保存済み（一部クラウド同期エラー）',
+            detail: `${ids.length}名（合計 ${totalAdded}件）をローカル保存しましたが、一部（${failedNames.join('・')}）のクラウド同期に失敗しました。`,
+            words: sampleWords
+          };
+      dpCloseTmModal();
+      dpRenderTeacherStudentsPanel();
+      if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
+      dpShowTmToast(
+        allCloudOk
+          ? `✅ 追加が完了しました！${ids.length}名のマイリストへ合計 ${totalAdded}件を保存＆クラウド同期しました`
+          : `⚠️ ${ids.length}名へローカル保存しましたが、一部（${failedNames.join('・')}）のクラウド同期に失敗しました`,
+        allCloudOk ? 4500 : 5600,
+        allCloudOk ? 'success' : 'error'
+      );
+      return { ok: true, count: totalAdded, cloudOk: allCloudOk };
+    } finally {
+      if (submitBtn && document.body.contains(submitBtn)) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origHtml;
+      }
+    }
   };
 
   let dpTeacherReviewSubmitting = false;
@@ -25732,10 +25888,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         dpTeacherDraftPayload = '';
         const cardTxt = autoCard && res.vocabCount ? `・カード ${res.vocabCount}語` : '';
         const actionTxt = res.updatedExisting ? '上書き更新' : '保存';
-        const okMsg = `☁️ ${stuName} さんへ${actionTxt}＆クラウド同期完了（ログイン済み生徒が見られます${cardTxt}）`;
+        const okMsg = `✅ 追加が完了しました！☁️ ${stuName} さんへ${actionTxt}＆クラウド同期完了（ログイン済み生徒が見られます${cardTxt}）`;
         dpTeacherSyncNoticeMap[studentId] = { ok: true, msg: okMsg };
         dpRenderTeacherStudentsPanel();
-        dpShowTmToast(okMsg);
+        if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
+        dpShowTmToast(okMsg, 4500, 'success');
       } else {
         const reasonTxt = (cloudRes && cloudRes.reason === 'size_limit')
           ? '容量上限（1MB）に近づいています。不要な古い板書画像を整理してください'
@@ -25743,7 +25900,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         const warnMsg = `⚠️ ${stuName} さんの端末ローカルのみ保存（クラウド同期失敗：${reasonTxt}）`;
         dpTeacherSyncNoticeMap[studentId] = { ok: false, msg: warnMsg };
         dpRenderTeacherStudentsPanel();
-        dpShowTmToast(warnMsg);
+        dpShowTmToast(warnMsg, 5500, 'error');
       }
       return { ...res, cloudRes };
     } finally {
@@ -25758,14 +25915,31 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   window.dpRetryTeacherStudentCloudSync = async function(studentId) {
     if (!window.LessonHub || typeof window.LessonHub.retryCloudSync !== 'function') return;
-    dpShowTmToast('クラウド再同期を実行中...');
+    dpShowTmToast('クラウド再同期を実行中...', 2500, 'info');
     const res = await window.LessonHub.retryCloudSync(studentId);
+    const stuName = dpGetStudentDisplayName(studentId);
     if (res && res.ok) {
-      dpTeacherSyncNoticeMap[studentId] = { ok: true, msg: '☁️ クラウド再同期が完了しました' };
-      dpShowTmToast('☁️ クラウド再同期が完了しました');
+      dpTeacherSyncNoticeMap[studentId] = { ok: true, msg: '✅ クラウド再同期が完了しました' };
+      if (dpTeacherQuickWordNoticeMap[studentId]) {
+        dpTeacherQuickWordNoticeMap[studentId] = {
+          ...dpTeacherQuickWordNoticeMap[studentId],
+          ok: true,
+          title: 'クラウド再同期が完了しました！',
+          detail: `${stuName} さんのマイリストへの保存・クラウド同期が完了しました（現在合計 ${dpGetStudentMylistCount(studentId)}語）`
+        };
+      }
+      dpShowTmToast('✅ クラウド再同期が完了しました', 4200, 'success');
     } else {
       dpTeacherSyncNoticeMap[studentId] = { ok: false, msg: '⚠️ 再同期に失敗しました（通信または生徒パスコードをご確認ください）' };
-      dpShowTmToast('⚠️ 再同期に失敗しました');
+      if (dpTeacherQuickWordNoticeMap[studentId]) {
+        dpTeacherQuickWordNoticeMap[studentId] = {
+          ...dpTeacherQuickWordNoticeMap[studentId],
+          ok: false,
+          title: 'クラウド再同期に失敗しました',
+          detail: '通信環境または生徒パスコードを確認して、もう一度「再同期」を押してください。'
+        };
+      }
+      dpShowTmToast('⚠️ 再同期に失敗しました', 5200, 'error');
     }
     dpRenderTeacherStudentsPanel();
   };
@@ -25785,7 +25959,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const cr = await res.cloudPromise;
       const msg = (cr && cr.ok) ? '☁️ 復習ノートを削除しクラウドへ反映しました' : '⚠️ ローカル削除のみ完了（クラウド同期失敗）';
       dpTeacherSyncNoticeMap[studentId] = { ok: !!(cr && cr.ok), msg };
-      dpShowTmToast(msg);
+      dpShowTmToast(msg, 3800, (cr && cr.ok) ? 'info' : 'error');
       dpRenderTeacherStudentsPanel();
       return { ok: true, cloudOk: !!(cr && cr.ok) };
     }
@@ -25793,38 +25967,156 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   };
 
   window.dpSubmitTeacherQuickPaste = async function(e, studentId) {
-    e.preventDefault();
-    const raw = String(new FormData(e.target).get('rawData') || '').trim();
-    if (!raw) return;
-    if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    if (dpTeacherQuickWordSubmitting) return { ok: false, reason: 'busy' };
+    const formEl = e && e.target;
+    const raw = String(new FormData(formEl).get('rawData') || '').trim();
+    if (!raw) {
+      dpShowTmToast('⚠️ 追加する単語データを貼り付けてください', 4200, 'error');
+      return { ok: false, reason: 'empty' };
+    }
+    if (!window.LessonHub || typeof window.LessonHub.addWordsToStudentFromPanel !== 'function') {
+      return { ok: false, reason: 'no_hub' };
+    }
+    dpTeacherQuickWordSubmitting = true;
+    const submitBtn = formEl && formEl.querySelector ? formEl.querySelector('button[type="submit"]') : null;
+    const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+      submitBtn.textContent = '追加・クラウド同期中...';
+    }
+    try {
       const res = window.LessonHub.addWordsToStudentFromPanel(studentId, raw);
-      if (!res || !res.ok) {
-        dpShowTmToast((res && res.parseError) ? ('⚠️ ' + res.parseError) : 'データの形式を確認してください');
-        return;
+      if (!res || !res.ok || !(res.count > 0)) {
+        const errMsg = (res && res.parseError) ? res.parseError : '単語を認識できませんでした。データの形式をご確認ください。';
+        dpTeacherQuickWordNoticeMap[studentId] = {
+          ok: false,
+          title: '追加できませんでした',
+          detail: errMsg,
+          words: [],
+          canRetry: false
+        };
+        dpRenderTeacherStudentsPanel();
+        dpShowTmToast('⚠️ ' + errMsg, 5200, 'error');
+        return { ok: false, parseError: errMsg };
       }
       dpTouchRecentStudent(studentId);
       const okCloud = res.cloudPromise ? await res.cloudPromise : true;
-      dpTeacherQuickPaste = '';
-      dpRenderTeacherStudentsPanel();
-      dpShowTmToast(okCloud
-        ? `☁️ ${res.count || 0}語をフラッシュカードへ追加＆クラウド同期しました`
-        : `⚠️ ${res.count || 0}語をローカル追加しました（クラウド同期に失敗しました）`);
+      const stuName = dpGetStudentDisplayName(studentId);
+      const totalCount = dpGetStudentMylistCount(studentId);
+      const addedWords = Array.isArray(res.addedWords) ? res.addedWords : [];
+      if (okCloud) {
+        dpTeacherQuickPaste = '';
+        dpTeacherQuickWordNoticeMap[studentId] = {
+          ok: true,
+          title: '追加が完了しました！',
+          detail: `${stuName} さんのフラッシュカード（マイリスト）へ ${res.count}語を保存し、クラウド同期が完了しました（マイリスト合計 ${totalCount}語）`,
+          words: addedWords,
+          totalCount
+        };
+        dpRenderTeacherStudentsPanel();
+        if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
+        dpShowTmToast(`✅ 追加が完了しました！${stuName} さんのマイリストへ ${res.count}語を保存＆クラウド同期しました`, 4500, 'success');
+      } else {
+        dpTeacherQuickPaste = '';
+        dpTeacherQuickWordNoticeMap[studentId] = {
+          ok: false,
+          title: '端末へ保存済み（クラウド同期に失敗しました）',
+          detail: `${stuName} さんの端末ローカルへ ${res.count}語を保存しましたが、クラウド同期に失敗しました。通信環境を確認して「再同期」を押してください。`,
+          words: addedWords,
+          totalCount,
+          canRetry: true
+        };
+        dpRenderTeacherStudentsPanel();
+        if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
+        dpShowTmToast(`⚠️ ${stuName} さんへ ${res.count}語をローカル保存しましたが、クラウド同期に失敗しました`, 5500, 'error');
+      }
+      return { ...res, cloudOk: !!okCloud, totalCount };
+    } finally {
+      dpTeacherQuickWordSubmitting = false;
+      if (submitBtn && document.body.contains(submitBtn)) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '';
+        submitBtn.innerHTML = origBtnHtml;
+      }
     }
   };
 
-  window.dpSubmitTeacherQuickSingle = function(e, studentId) {
-    e.preventDefault();
-    const fd = new FormData(e.target);
+  window.dpSubmitTeacherQuickSingle = async function(e, studentId) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    if (dpTeacherQuickWordSubmitting) return { ok: false, reason: 'busy' };
+    const formEl = e && e.target;
+    const fd = new FormData(formEl);
     const jp = String(fd.get('jp') || '').trim();
     const reading = String(fd.get('reading') || '').trim();
     const meaning = String(fd.get('meaning') || '').trim();
-    if (!jp || !meaning) return;
-    if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
-      window.LessonHub.addWordsToStudentFromPanel(studentId, [{ word: jp, reading: reading || jp, native: meaning, en: meaning }]);
+    if (!jp || !meaning) {
+      dpShowTmToast('⚠️ 日本語と意味・訳の両方を入力してください', 4200, 'error');
+      return { ok: false, reason: 'empty' };
+    }
+    if (!window.LessonHub || typeof window.LessonHub.addWordsToStudentFromPanel !== 'function') {
+      return { ok: false, reason: 'no_hub' };
+    }
+    dpTeacherQuickWordSubmitting = true;
+    const submitBtn = formEl && formEl.querySelector ? formEl.querySelector('button[type="submit"]') : null;
+    const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+      submitBtn.textContent = '追加・クラウド同期中...';
+    }
+    try {
+      const res = window.LessonHub.addWordsToStudentFromPanel(studentId, [{ word: jp, reading: reading || jp, native: meaning, en: meaning }]);
+      if (!res || !res.ok || !(res.count > 0)) {
+        dpTeacherQuickWordNoticeMap[studentId] = {
+          ok: false,
+          title: '追加できませんでした',
+          detail: '入力内容をご確認の上、もう一度お試しください。',
+          words: [],
+          canRetry: false
+        };
+        dpRenderTeacherStudentsPanel();
+        dpShowTmToast('⚠️ 単語の追加に失敗しました。入力内容をご確認ください', 5000, 'error');
+        return { ok: false };
+      }
       dpTouchRecentStudent(studentId);
-      e.target.reset();
-      dpRenderTeacherStudentsPanel();
-      dpShowTmToast(`「${jp}」をフラッシュカードへ追加しました`);
+      const okCloud = res.cloudPromise ? await res.cloudPromise : true;
+      const stuName = dpGetStudentDisplayName(studentId);
+      const totalCount = dpGetStudentMylistCount(studentId);
+      if (formEl && typeof formEl.reset === 'function') formEl.reset();
+      if (okCloud) {
+        dpTeacherQuickWordNoticeMap[studentId] = {
+          ok: true,
+          title: '追加が完了しました！',
+          detail: `「${jp}」を ${stuName} さんのフラッシュカード（マイリスト）へ保存し、クラウド同期が完了しました（マイリスト合計 ${totalCount}語）`,
+          words: [jp],
+          totalCount
+        };
+        dpRenderTeacherStudentsPanel();
+        if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
+        dpShowTmToast(`✅ 追加が完了しました！「${jp}」を ${stuName} さんのマイリストへ保存＆クラウド同期しました`, 4500, 'success');
+      } else {
+        dpTeacherQuickWordNoticeMap[studentId] = {
+          ok: false,
+          title: '端末へ保存済み（クラウド同期に失敗しました）',
+          detail: `「${jp}」を ${stuName} さんの端末ローカルへ保存しましたが、クラウド同期に失敗しました。「再同期」を押してください。`,
+          words: [jp],
+          totalCount,
+          canRetry: true
+        };
+        dpRenderTeacherStudentsPanel();
+        if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
+        dpShowTmToast(`⚠️ 「${jp}」をローカル保存しましたが、クラウド同期に失敗しました`, 5500, 'error');
+      }
+      return { ...res, cloudOk: !!okCloud, totalCount };
+    } finally {
+      dpTeacherQuickWordSubmitting = false;
+      if (submitBtn && document.body.contains(submitBtn)) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '';
+        submitBtn.innerHTML = origBtnHtml;
+      }
     }
   };
 
@@ -25995,6 +26287,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               </div>
               ${dpTeacherCheckedIds.size > 0 ? `<button type="button" class="tm-btn-primary" onclick="dpOpenBatchDistributeModal()">${TM_ICONS.plus}<span>選択中の ${dpTeacherCheckedIds.size}名 にまとめて単語配布</span></button>` : `<span style="font-size:12px; color:#667085;">並び順：${sortLabel}</span>`}
             </div>
+            ${dpTeacherBatchNotice ? `
+              <div style="padding:12px 16px 0;">
+                <div id="dp-tm-batch-status" class="tm-done-banner ${dpTeacherBatchNotice.ok ? '' : 'is-error'}" role="status" aria-live="polite">
+                  <div class="tm-done-banner-head">
+                    <div class="tm-done-banner-title">${dpTeacherBatchNotice.ok ? TM_ICONS.check : TM_ICONS.alertTriangle}<span>${dpEscapeHtml(dpTeacherBatchNotice.title)}</span></div>
+                    <button type="button" onclick="dpTeacherBatchNotice=null; dpRenderTeacherStudentsPanel();" style="background:none;border:none;color:inherit;cursor:pointer;font-size:11.5px;font-weight:700;padding:2px 6px;">閉じる</button>
+                  </div>
+                  <div class="tm-done-banner-detail">${dpEscapeHtml(dpTeacherBatchNotice.detail)}</div>
+                  ${Array.isArray(dpTeacherBatchNotice.words) && dpTeacherBatchNotice.words.length ? `
+                    <div class="tm-done-banner-chips">
+                      ${dpTeacherBatchNotice.words.slice(0, 12).map(w => `<span class="tm-done-banner-chip">${dpEscapeHtml(w)}</span>`).join('')}
+                      ${dpTeacherBatchNotice.words.length > 12 ? `<span class="tm-done-banner-chip">ほか ${dpTeacherBatchNotice.words.length - 12}語</span>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            ` : ''}
             <div class="tm-table-wrap">
               <table class="tm-table">
                 <thead>
@@ -26164,10 +26473,32 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                         </div>
                         <div><label class="tm-label">意味・訳 *</label><input name="meaning" required class="tm-input" placeholder="例：好不容易 / with much trouble" /></div>
                         <div style="display:flex;justify-content:flex-end;">
-                          <button type="submit" class="tm-btn-primary">${TM_ICONS.plus}<span>カードに追加</span></button>
+                          <button type="submit" id="dp-tm-quick-single-btn" class="tm-btn-primary">${TM_ICONS.plus}<span>カードに追加</span></button>
                         </div>
                       </form>
                     `}
+                    ${(() => {
+                      const qn = dpTeacherQuickWordNoticeMap[curId];
+                      if (!qn) return '';
+                      const chips = Array.isArray(qn.words) ? qn.words : [];
+                      return `
+                        <div id="dp-tm-quickword-status" class="tm-done-banner ${qn.ok ? '' : 'is-error'}" role="status" aria-live="polite">
+                          <div class="tm-done-banner-head">
+                            <div class="tm-done-banner-title">${qn.ok ? TM_ICONS.check : TM_ICONS.alertTriangle}<span>${dpEscapeHtml(qn.title)}</span></div>
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                              ${qn.ok ? `<button type="button" onclick="dpOpenStudentCards('${dpEscapeHtml(curId)}')" style="background:#FFFFFF;border:1px solid #6EE7B7;color:#065F46;padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:800;cursor:pointer;">カードで確認 →</button>` : (qn.canRetry ? `<button type="button" onclick="dpRetryTeacherStudentCloudSync('${dpEscapeHtml(curId)}')" style="background:#FFFFFF;border:1px solid #DC2626;color:#B91C1C;padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:800;cursor:pointer;">再同期</button>` : '')}
+                            </div>
+                          </div>
+                          <div class="tm-done-banner-detail">${dpEscapeHtml(qn.detail)}</div>
+                          ${chips.length ? `
+                            <div class="tm-done-banner-chips">
+                              ${chips.slice(0, 12).map(w => `<span class="tm-done-banner-chip">${dpEscapeHtml(w)}</span>`).join('')}
+                              ${chips.length > 12 ? `<span class="tm-done-banner-chip">ほか ${chips.length - 12}語</span>` : ''}
+                            </div>
+                          ` : ''}
+                        </div>
+                      `;
+                    })()}
                   </div>
                 `}
               </div>

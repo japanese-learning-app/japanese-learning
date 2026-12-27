@@ -2332,18 +2332,43 @@
     }, null, 2);
   }
 
-  function showHubToast(msg) {
+  function showHubToast(msg, variant, durationMs) {
     let el = document.getElementById('hub-toast-banner');
     if (!el) {
       el = document.createElement('div');
       el.id = 'hub-toast-banner';
-      el.style.cssText = 'position:fixed; bottom:24px; right:24px; z-index:9999; background:#143D5E; color:#fff; padding:12px 20px; border-radius:12px; font-size:0.88rem; font-weight:700; box-shadow:0 8px 24px rgba(0,0,0,0.22); transition:opacity 0.25s;';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.style.cssText = 'position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:2147483000; background:#143D5E; color:#fff; border:1.5px solid #64748B; padding:11px 18px; border-radius:999px; font-size:0.84rem; font-weight:800; line-height:1.45; box-shadow:0 12px 30px rgba(15,23,42,0.28); transition:opacity 0.22s ease; pointer-events:none; opacity:0; max-width:min(560px, calc(100vw - 24px)); width:max-content; box-sizing:border-box; text-align:center; word-break:break-word;';
       document.body.appendChild(el);
     }
-    el.textContent = msg;
+    const text = String(msg || '');
+    let v = variant;
+    if (v !== 'success' && v !== 'error' && v !== 'info') {
+      if (/[⚠️❌]|失敗|エラー|入力してください/.test(text)) v = 'error';
+      else if (/削除|解除|同期中/.test(text)) v = 'info';
+      else if (/完了|追加|保存|反映|Saved|Added/.test(text)) v = 'success';
+      else v = 'info';
+    }
+    if (v === 'success') {
+      el.style.background = '#065F46';
+      el.style.borderColor = '#34D399';
+      el.style.boxShadow = '0 12px 30px rgba(6,95,70,0.32)';
+    } else if (v === 'error') {
+      el.style.background = '#991B1B';
+      el.style.borderColor = '#FCA5A5';
+      el.style.boxShadow = '0 12px 30px rgba(153,27,27,0.30)';
+    } else {
+      el.style.background = '#143D5E';
+      el.style.borderColor = '#64748B';
+      el.style.boxShadow = '0 12px 30px rgba(15,23,42,0.28)';
+    }
+    el.setAttribute('data-variant', v);
+    el.textContent = text;
     el.style.opacity = '1';
     clearTimeout(el._timer);
-    el._timer = setTimeout(() => { el.style.opacity = '0'; }, 3000);
+    const ms = Number(durationMs) > 0 ? Number(durationMs) : (v === 'error' ? 5000 : 3800);
+    el._timer = setTimeout(() => { el.style.opacity = '0'; }, ms);
   }
 
   // ---- Parse TSV / Pipe Lines into Lesson Vocab Array ----
@@ -4317,8 +4342,8 @@
       if (typeof window.updateProfileUI === 'function') window.updateProfileUI();
       const en = isReviewUiEn();
       showHubToast(res.added
-        ? (en ? `Saved "${rev.vocab[idx].word}" to My List.` : `「${rev.vocab[idx].word}」をマイリスト『授業で習った言葉』に追加しました`)
-        : (en ? `"${rev.vocab[idx].word}" is already saved in My List.` : `「${rev.vocab[idx].word}」はすでにマイリストに保存済みです（重複なし）`));
+        ? (en ? `✅ Added! Saved "${rev.vocab[idx].word}" to My List.` : `✅ 追加が完了しました！「${rev.vocab[idx].word}」をマイリスト『授業で習った言葉』に保存しました`)
+        : (en ? `"${rev.vocab[idx].word}" is already saved in My List.` : `「${rev.vocab[idx].word}」はすでにマイリストに保存済みです（重複なし）`), res.added ? 'success' : 'info');
     },
 
     addAllCurrentVocabToMylist() {
@@ -4347,8 +4372,8 @@
       if (typeof window.updateProfileUI === 'function') window.updateProfileUI();
       const en = isReviewUiEn();
       showHubToast(addedCount > 0
-        ? (en ? `Saved ${addedCount} word(s) to My List.` : `${addedCount} 語をマイリスト『授業で習った言葉』に追加しました`)
-        : (en ? 'All words are already in your My List.' : 'すべての単語はすでにマイリストに保存済みです'));
+        ? (en ? `✅ Added! Saved ${addedCount} word(s) to My List.` : `✅ 追加が完了しました！${addedCount} 語をマイリスト『授業で習った言葉』に保存しました`)
+        : (en ? 'All words are already in your My List.' : 'すべての単語はすでにマイリストに保存済みです'), addedCount > 0 ? 'success' : 'info');
     },
 
     // ---- Whiteboard Controls ----
@@ -5129,12 +5154,15 @@
         list = parsed.vocab || [];
       }
       let count = 0;
+      const addedWords = [];
       _batchDeferCardCloudSync = true;
       try {
         list.forEach(v => {
           if (v && v.word) {
+            const cleanW = normalizeJpWord(v.word);
             addWordToStudentClassMylist(sid, v);
             count++;
+            if (cleanW && !addedWords.includes(cleanW)) addedWords.push(cleanW);
           }
         });
       } finally {
@@ -5152,7 +5180,7 @@
       if (list.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
         window.SmartDictionary.harvestLessonVocabulary(list, { source: 'teacher_panel_words' });
       }
-      return { ok: true, count: count, cloudPromise };
+      return { ok: true, count: count, addedWords, cloudPromise };
     },
 
     getEffectiveLessonSummary(optStudentId) {

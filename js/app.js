@@ -6279,16 +6279,37 @@
   }
 
   // --- Toast Notification ---
-  function showToast(msg) {
+  function showToast(msg, durationMs) {
     const toast = document.getElementById('toastNotification');
     if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.remove('opacity-0', 'pointer-events-none');
-    toast.classList.add('opacity-100');
-    setTimeout(() => {
+    const raw = String(msg || '');
+    const isErr = /[⚠️❌]|エラー|失敗|検出されません|入力してください|見つかりません/.test(raw);
+    const isInfo = !isErr && /解除|削除|シャッフル|ログアウト|切り替|設定|開始|表示|非表示|有効|同期中|Removed|Shuffled|Logged out|Loaded|Reviewing/.test(raw);
+    const isSuccess = !isErr && !isInfo && /追加|保存|完了|登録|同期|作成|Added|Saved/.test(raw);
+    const displayText = (isSuccess && !/^[✅✨⭐☁️💾🎉]/.test(raw)) ? `✅ ${raw}` : raw;
+    toast.textContent = displayText;
+    toast.setAttribute('data-variant', isErr ? 'error' : (isSuccess ? 'success' : 'info'));
+    if (isErr) {
+      toast.style.background = '#991B1B';
+      toast.style.borderColor = '#FCA5A5';
+      toast.style.boxShadow = '0 12px 30px rgba(153, 27, 27, 0.30)';
+    } else if (isSuccess) {
+      toast.style.background = '#065F46';
+      toast.style.borderColor = '#34D399';
+      toast.style.boxShadow = '0 12px 30px rgba(6, 95, 70, 0.32)';
+    } else {
+      toast.style.background = '#1E293B';
+      toast.style.borderColor = '#64748B';
+      toast.style.boxShadow = '0 10px 26px rgba(15, 23, 42, 0.28)';
+    }
+    toast.classList.remove('opacity-0');
+    toast.classList.add('opacity-100', 'pointer-events-none');
+    clearTimeout(toast._toastTimer);
+    const ms = Number(durationMs) > 0 ? Number(durationMs) : (isErr ? 4800 : (isSuccess ? 3800 : 2800));
+    toast._toastTimer = setTimeout(() => {
       toast.classList.remove('opacity-100');
       toast.classList.add('opacity-0', 'pointer-events-none');
-    }, 2000);
+    }, ms);
   }
 
   // --- Kana / Romaji Normalizer for Search ---
@@ -16157,12 +16178,16 @@
         const warnTitle = `追加完了（一部クラウド同期エラー: ${syncErrors.join(', ')}）`;
         const warnMsg = `生徒「${targetName}」の端末保存は完了しましたが、Firebaseクラウド同期で一部通信エラーが発生しました。通信環境をご確認ください。`;
         showImportBanner(false, warnTitle, warnMsg, addedWords, targetStudentObj);
-        showToast(warnTitle);
+        showToast(warnTitle, 5200);
       } else {
-        const successTitle = `追加できました（全${addedCount}件）`;
+        const successTitle = `追加が完了しました！（全${addedCount}件）`;
         const successMsg = `追加先：生徒「${targetName}」のマイリスト（授業で習った言葉）へ反映・クラウド同期が完了しました。`;
         showImportBanner(true, successTitle, successMsg, addedWords, targetStudentObj);
-        showToast(successTitle);
+        const bannerEl = document.getElementById('adminImportResultBanner');
+        if (bannerEl && typeof bannerEl.scrollIntoView === 'function') {
+          try { bannerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+        }
+        showToast(`追加が完了しました！生徒「${targetName}」へ全${addedCount}件を保存＆クラウド同期しました`, 4500);
       }
 
       if (typeof renderAdminStudentList === 'function') {
@@ -19912,7 +19937,7 @@
       if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
         window.UserProgress.updateMylistItemMeta(w.word || cardId, { addedAt: new Date().toISOString() });
       }
-      showToast(currentLang === 'ja' ? `「${w.word}」をマイリストに追加しました ⭐` : `Added "${w.word}" to My List ⭐`);
+      showToast(currentLang === 'ja' ? `追加が完了しました！「${w.word}」をマイリストに保存しました` : `Added "${w.word}" to My List ⭐`);
     }
 
     updateJlptHeaderSavedCount();
@@ -20213,7 +20238,7 @@
       if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
         window.UserProgress.updateMylistItemMeta(word || cardId, { addedAt: new Date().toISOString() });
       }
-      showToast(currentLang === 'ja' ? `「${word}」をマイリストに追加しました ⭐` : `Added "${word}" to My List ⭐`);
+      showToast(currentLang === 'ja' ? `追加が完了しました！「${word}」をマイリストに保存しました` : `Added "${word}" to My List ⭐`);
     }
 
     updateJlptModalSaveBtn();
