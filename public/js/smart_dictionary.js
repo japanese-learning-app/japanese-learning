@@ -743,20 +743,47 @@
     return out;
   }
 
-  // ---- Layer 3: Online Dictionary Auto-Fetch (Jotoba / Wiktionary) with 5-Gate Safety ----
+  // ---- Layer 3: Online Dictionary Auto-Fetch (Workers R2 Cache Relay -> Jotoba fallback) with 5-Gate Safety ----
+  const TABITO_API_BASE = (typeof window !== 'undefined' && window.TABITO_API_BASE_URL)
+    ? String(window.TABITO_API_BASE_URL).replace(/\/+$/, '')
+    : 'https://api.tabitojapanese.com';
+  const SHARED_DICT_TTL_KEY = 'haku_shared_dict_r2_ts_v1';
+  const SHARED_DICT_TTL_MS = 6 * 60 * 60 * 1000; // 6-hour client TTL cache
+
   async function fetchFromJotoba(word) {
     try {
-      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), 7000) : null;
-      const resp = await fetch('https://jotoba.de/api/search/words', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: word, language: 'English', no_english: false }),
-        signal: controller ? controller.signal : undefined
-      });
-      if (timer) clearTimeout(timer);
-      if (!resp.ok) return null;
-      const data = await resp.json();
+      let data = null;
+      // 1) Prefer Cloudflare Workers R2 permanent cache relay (0 Jotoba 429 rate-limit risk at 10k scale)
+      if (!isE2ESandbox()) {
+        try {
+          const c1 = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const t1 = c1 ? setTimeout(() => c1.abort(), 5500) : null;
+          const r1 = await fetch(`${TABITO_API_BASE}/api/dict/lookup?q=${encodeURIComponent(word)}`, {
+            method: 'GET',
+            signal: c1 ? c1.signal : undefined
+          });
+          if (t1) clearTimeout(t1);
+          if (r1 && r1.ok) {
+            const j1 = await r1.json();
+            if (j1 && j1.ok && Array.isArray(j1.words)) data = j1;
+          }
+        } catch (e) {}
+      }
+
+      // 2) Fallback to direct Jotoba API only if Workers relay is unavailable
+      if (!data) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 7000) : null;
+        const resp = await fetch('https://jotoba.de/api/search/words', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: word, language: 'English', no_english: false }),
+          signal: controller ? controller.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        if (!resp.ok) return null;
+        data = await resp.json();
+      }
       const words = Array.isArray(data && data.words) ? data.words : [];
       if (words.length === 0) return null;
 
@@ -973,7 +1000,7 @@
         })
       });
 
-      // 2. Timing A: Publish immediately to shared_dictionary ONLY if passed all 5 strict safety gates (or added by teacher)
+      // 2. Timing A: Publish to shared_dictionary (Firestore + Workers R2 static cache) ONLY if passed all 5 strict safety gates
       if (allowSharedPublish) {
         try {
           const sharedUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary/${sharedDocIdFor(compactEntry.w)}`;
@@ -995,6 +1022,13 @@
                 safetyVerified: toFsVal(true)
               }
             })
+          });
+        } catch (e) {}
+        try {
+          await fetch(`${TABITO_API_BASE}/api/dict/publish`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ entry: compactEntry })
           });
         } catch (e) {}
       }
@@ -1024,6 +1058,13 @@
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields: { w: toFsVal(w), blockedAt: toFsVal(new Date().toISOString()) } })
       });
+      try {
+        await fetch(`${TABITO_API_BASE}/api/dict/block`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ word: w })
+        });
+      } catch (e) {}
     } catch (e) {}
     return true;
   }
@@ -1037,35 +1078,79 @@
     _cloudLoadedForStudent = sid;
 
     let pulled = [];
+    let loadedSharedFromR2 = false;
     try {
-      const token = await window.UserProgress.getRestIdToken(sid);
-      if (!token) return 0;
-
-      // 0. Pull teacher blocklist if available
-      try {
-        const blUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary_blocklist?pageSize=200`;
-        const blResp = await fetch(blUrl, { headers: { Authorization: `Bearer ${token}` } });
-        if (blResp.ok) {
-          const blJson = await blResp.json();
-          (blJson.documents || []).forEach(d => {
-            const bw = d && d.fields && fromFsVal(d.fields.w);
-            if (bw) addToBlocklist(bw);
-          });
-        }
-      } catch (e) {}
-
-      // 1. Pull student's own autoDictEntries
-      const studentUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
-      const resp = await fetch(studentUrl, { headers: { Authorization: `Bearer ${token}` } });
-      if (resp.ok) {
-        const doc = await resp.json();
-        const arr = doc && doc.fields && doc.fields.autoDictEntries ? fromFsVal(doc.fields.autoDictEntries) : [];
-        if (Array.isArray(arr)) pulled = pulled.concat(arr);
-      }
-
-      // 2. Pull shared_dictionary (all students benefit in real time — Timing A!)
+      // 0. 10,000+ scale optimization: pull shared_dictionary + blocklist from 1 static R2 JSON via Workers
+      //    (0 Firestore reads, $0 egress, 6-hour client TTL cache!)
       if (!_sharedLoaded) {
         _sharedLoaded = true;
+        let withinTtl = false;
+        try {
+          const lastTs = Number(localStorage.getItem(SHARED_DICT_TTL_KEY) || '0');
+          if (lastTs > 0 && (Date.now() - lastTs) < SHARED_DICT_TTL_MS && loadAutoAddedEntries().length > 0) {
+            withinTtl = true;
+            loadedSharedFromR2 = true;
+          }
+        } catch (e) {}
+
+        if (!withinTtl) {
+          try {
+            const cR2 = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const tR2 = cR2 ? setTimeout(() => cR2.abort(), 5000) : null;
+            const r2Resp = await fetch(`${TABITO_API_BASE}/api/dict/shared`, {
+              method: 'GET',
+              signal: cR2 ? cR2.signal : undefined
+            });
+            if (tR2) clearTimeout(tR2);
+            if (r2Resp && r2Resp.ok) {
+              const r2Json = await r2Resp.json();
+              if (r2Json && r2Json.ok) {
+                loadedSharedFromR2 = true;
+                (Array.isArray(r2Json.blocklist) ? r2Json.blocklist : []).forEach(bw => {
+                  if (bw) addToBlocklist(bw);
+                });
+                (Array.isArray(r2Json.entries) ? r2Json.entries : []).forEach(entry => {
+                  if (entry && entry.w && !isBlocklisted(entry.w) && !BLOCKED_JA_TERM_RE.test(entry.w) && Array.isArray(entry.m) && entry.m.length > 0 && !BLOCKED_EN_DEF_RE.test(entry.m.join(' '))) {
+                    entry.autoAdded = true;
+                    pulled.push(entry);
+                  }
+                });
+                try { localStorage.setItem(SHARED_DICT_TTL_KEY, String(Date.now())); } catch (e) {}
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      const token = await window.UserProgress.getRestIdToken(sid);
+      if (!token && pulled.length === 0) return 0;
+
+      // 1. Pull student's own autoDictEntries (1 lightweight doc read only when signed in)
+      if (token) {
+        try {
+          const studentUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
+          const resp = await fetch(studentUrl, { headers: { Authorization: `Bearer ${token}` } });
+          if (resp.ok) {
+            const doc = await resp.json();
+            const arr = doc && doc.fields && doc.fields.autoDictEntries ? fromFsVal(doc.fields.autoDictEntries) : [];
+            if (Array.isArray(arr)) pulled = pulled.concat(arr);
+          }
+        } catch (e) {}
+      }
+
+      // 2. Fallback to Firestore shared_dictionary ONLY if R2 static JSON was unreachable
+      if (!loadedSharedFromR2 && token) {
+        try {
+          const blUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary_blocklist?pageSize=200`;
+          const blResp = await fetch(blUrl, { headers: { Authorization: `Bearer ${token}` } });
+          if (blResp.ok) {
+            const blJson = await blResp.json();
+            (blJson.documents || []).forEach(d => {
+              const bw = d && d.fields && fromFsVal(d.fields.w);
+              if (bw) addToBlocklist(bw);
+            });
+          }
+        } catch (e) {}
         try {
           const sharedUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/shared_dictionary?pageSize=300`;
           const sResp = await fetch(sharedUrl, { headers: { Authorization: `Bearer ${token}` } });

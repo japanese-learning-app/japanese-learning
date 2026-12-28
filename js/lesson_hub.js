@@ -278,25 +278,64 @@
 
   const TEST_DEMO_STUDENT_ID = '0022';
 
+  function safeHubGet(key) {
+    try {
+      if (window.UserProgress && typeof window.UserProgress.safeLocalGet === 'function') {
+        return window.UserProgress.safeLocalGet(key);
+      }
+      const v = localStorage.getItem(key);
+      if (v !== null) return v;
+      if (window.TabitoStorage && typeof window.TabitoStorage.getItemSync === 'function') {
+        return window.TabitoStorage.getItemSync(key);
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function safeHubSet(key, value, studentId) {
+    const str = (typeof value === 'string') ? value : JSON.stringify(value);
+    if (window.UserProgress && typeof window.UserProgress.safeLocalSet === 'function') {
+      return window.UserProgress.safeLocalSet(key, str, studentId);
+    }
+    try {
+      if (window.TabitoStorage && typeof window.TabitoStorage.setItem === 'function') {
+        window.TabitoStorage.setItem(key, str, { mirrorLocalStorage: false, activeStudentId: studentId }).catch(() => {});
+      }
+      localStorage.setItem(key, str);
+      return { ok: true, mirroredToLocalStorage: true };
+    } catch (err) {
+      if (window.TabitoStorage && typeof window.TabitoStorage.evictRedundantLocalStorage === 'function') {
+        window.TabitoStorage.evictRedundantLocalStorage(studentId);
+      }
+      try {
+        localStorage.setItem(key, str);
+        return { ok: true, mirroredToLocalStorage: true };
+      } catch (err2) {
+        try { localStorage.removeItem(key); } catch (_) {}
+        return { ok: true, mirroredToLocalStorage: false, storedInIdb: true };
+      }
+    }
+  }
+
   function purgeAccidentalSampleFromRealStudents() {
     // Ensure Eason (0002) and all real students (except test account 0022) never keep sample demo entries in localStorage
     const realIds = ['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008', '0009', '0010', '0011', '0012', '0013', '0014', '0015', '0016', '0017', '0018', '0019', '0020', '0021', '0023', '0024', '0025', '0026', '0027', '0028'];
     for (const sid of realIds) {
       try {
-        const revRaw = localStorage.getItem(STORAGE_REVIEWS_PREFIX + sid);
+        const revRaw = safeHubGet(STORAGE_REVIEWS_PREFIX + sid);
         if (revRaw && revRaw.indexOf('rev_sample_20261129') >= 0) {
           const filtered = JSON.parse(revRaw).filter(r => r && r.id !== 'rev_sample_20261129' && !r.isSample);
-          localStorage.setItem(STORAGE_REVIEWS_PREFIX + sid, JSON.stringify(filtered));
+          safeHubSet(STORAGE_REVIEWS_PREFIX + sid, JSON.stringify(filtered), sid);
         }
-        const hwRaw = localStorage.getItem(STORAGE_HOMEWORK_PREFIX + sid);
+        const hwRaw = safeHubGet(STORAGE_HOMEWORK_PREFIX + sid);
         if (hwRaw && (hwRaw.indexOf('hw_sample_quiz_1129') >= 0 || hwRaw.indexOf('hw_sample_diary_prompt') >= 0)) {
           const filteredHw = JSON.parse(hwRaw).filter(h => h && h.id !== 'hw_sample_quiz_1129' && h.id !== 'hw_sample_diary_prompt');
-          localStorage.setItem(STORAGE_HOMEWORK_PREFIX + sid, JSON.stringify(filteredHw));
+          safeHubSet(STORAGE_HOMEWORK_PREFIX + sid, JSON.stringify(filteredHw), sid);
         }
-        const dyRaw = localStorage.getItem(STORAGE_DIARIES_PREFIX + sid);
+        const dyRaw = safeHubGet(STORAGE_DIARIES_PREFIX + sid);
         if (dyRaw && dyRaw.indexOf('diary_sample_1') >= 0) {
           const filteredDy = JSON.parse(dyRaw).filter(d => d && d.id !== 'diary_sample_1');
-          localStorage.setItem(STORAGE_DIARIES_PREFIX + sid, JSON.stringify(filteredDy));
+          safeHubSet(STORAGE_DIARIES_PREFIX + sid, JSON.stringify(filteredDy), sid);
         }
       } catch (e) {}
     }
@@ -398,7 +437,7 @@
   }
 
   function getStoredReviewsOnly(studentId, allowDraftSample = true) {
-    const raw = localStorage.getItem(STORAGE_REVIEWS_PREFIX + studentId);
+    const raw = safeHubGet(STORAGE_REVIEWS_PREFIX + studentId);
     const delSet = getDeletedReviewIdSet(studentId);
     let stored = [];
     let hasRaw = false;
@@ -434,12 +473,12 @@
       cleanList = cleanList.filter(r => !r.isSample && !isSampleEntryId(r.id));
     }
     cleanList = sortReviewsLatestFirst(cleanList);
-    localStorage.setItem(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(cleanList));
+    safeHubSet(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(cleanList), studentId);
     return pushLessonHubCloud(studentId);
   }
 
   function getHomeworkList(studentId, allowDraftSample = true) {
-    const raw = localStorage.getItem(STORAGE_HOMEWORK_PREFIX + studentId);
+    const raw = safeHubGet(STORAGE_HOMEWORK_PREFIX + studentId);
     let stored = [];
     let hasRaw = false;
     if (raw !== null) {
@@ -465,12 +504,12 @@
       cleanList = cleanList.filter(h => h && !isSampleEntryId(h.id));
     }
     cleanList = sortReviewsLatestFirst(cleanList);
-    localStorage.setItem(STORAGE_HOMEWORK_PREFIX + studentId, JSON.stringify(cleanList));
+    safeHubSet(STORAGE_HOMEWORK_PREFIX + studentId, JSON.stringify(cleanList), studentId);
     pushLessonHubCloud(studentId);
   }
 
   function getDiaries(studentId, allowDraftSample = true) {
-    const raw = localStorage.getItem(STORAGE_DIARIES_PREFIX + studentId);
+    const raw = safeHubGet(STORAGE_DIARIES_PREFIX + studentId);
     let stored = [];
     let hasRaw = false;
     if (raw !== null) {
@@ -496,7 +535,7 @@
       cleanList = cleanList.filter(d => d && !isSampleEntryId(d.id));
     }
     cleanList = sortReviewsLatestFirst(cleanList);
-    localStorage.setItem(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(cleanList));
+    safeHubSet(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(cleanList), studentId);
     pushLessonHubCloud(studentId);
   }
 
@@ -552,16 +591,16 @@
         if (!doc || !doc.exists) return false;
         const data = doc.data() || {};
         let changed = false;
-        if (Array.isArray(data.lessonReviews) && localStorage.getItem(STORAGE_REVIEWS_PREFIX + studentId) === null) {
-          localStorage.setItem(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(data.lessonReviews));
+        if (Array.isArray(data.lessonReviews) && safeHubGet(STORAGE_REVIEWS_PREFIX + studentId) === null) {
+          safeHubSet(STORAGE_REVIEWS_PREFIX + studentId, JSON.stringify(data.lessonReviews), studentId);
           changed = true;
         }
-        if (Array.isArray(data.lessonHomework) && localStorage.getItem(STORAGE_HOMEWORK_PREFIX + studentId) === null) {
-          localStorage.setItem(STORAGE_HOMEWORK_PREFIX + studentId, JSON.stringify(data.lessonHomework));
+        if (Array.isArray(data.lessonHomework) && safeHubGet(STORAGE_HOMEWORK_PREFIX + studentId) === null) {
+          safeHubSet(STORAGE_HOMEWORK_PREFIX + studentId, JSON.stringify(data.lessonHomework), studentId);
           changed = true;
         }
-        if (Array.isArray(data.lessonDiaries) && localStorage.getItem(STORAGE_DIARIES_PREFIX + studentId) === null) {
-          localStorage.setItem(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(data.lessonDiaries));
+        if (Array.isArray(data.lessonDiaries) && safeHubGet(STORAGE_DIARIES_PREFIX + studentId) === null) {
+          safeHubSet(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(data.lessonDiaries), studentId);
           changed = true;
         }
         if (typeof data.lessonHubHiddenV2 === 'boolean') {
@@ -682,11 +721,11 @@
 
     // 1. Ensure custom card exists (reuse ID if word already exists -> zero duplicates!)
     let allCustom = [];
-    try { allCustom = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]'); } catch (e) {}
+    try { allCustom = JSON.parse(safeHubGet('haku_all_custom_cards') || '[]'); } catch (e) {}
     if (!Array.isArray(allCustom)) allCustom = [];
 
     let studentCustom = [];
-    try { studentCustom = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentId}`) || '[]'); } catch (e) {}
+    try { studentCustom = JSON.parse(safeHubGet(`haku_custom_cards_${studentId}`) || '[]'); } catch (e) {}
     if (!Array.isArray(studentCustom)) studentCustom = [];
 
     const existing = studentCustom.find(c => c && normalizeJpWord(c.word) === cleanWord) ||
@@ -756,19 +795,19 @@
       const sIdx = studentCustom.findIndex(c => c && (c.id === cardId || normalizeJpWord(c.word) === cleanWord));
       if (sIdx >= 0) studentCustom[sIdx] = cardObj;
       else studentCustom.unshift(cardObj);
-      localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(studentCustom));
+      safeHubSet(`haku_custom_cards_${studentId}`, JSON.stringify(studentCustom), studentId);
 
       const aIdx = allCustom.findIndex(c => c && c.id === cardId);
       if (aIdx >= 0) allCustom[aIdx] = cardObj;
       else allCustom.unshift(cardObj);
-      localStorage.setItem('haku_all_custom_cards', JSON.stringify(allCustom));
+      safeHubSet('haku_all_custom_cards', JSON.stringify(allCustom), studentId);
 
       try {
-        const archive = JSON.parse(localStorage.getItem('haku_permanent_custom_archive') || '[]');
+        const archive = JSON.parse(safeHubGet('haku_permanent_custom_archive') || '[]');
         const arIdx = archive.findIndex(c => c && c.id === cardId);
         if (arIdx >= 0) archive[arIdx] = cardObj;
         else archive.push(cardObj);
-        localStorage.setItem('haku_permanent_custom_archive', JSON.stringify(archive));
+        safeHubSet('haku_permanent_custom_archive', JSON.stringify(archive), studentId);
       } catch (e) {}
     }
 
@@ -819,7 +858,7 @@
     // 3. Sync unified portal savedVocab (deduplicating by normalized word!)
     try {
       const progKey = `jlpt_progress_${studentId}`;
-      const prog = JSON.parse(localStorage.getItem(progKey) || '{}');
+      const prog = JSON.parse(safeHubGet(progKey) || '{}');
       if (!Array.isArray(prog.savedVocab)) prog.savedVocab = [];
       const prevSv = prog.savedVocab.find(v => v && normalizeJpWord(v.word) === cleanWord);
       prog.savedVocab = prog.savedVocab.filter(v => v && normalizeJpWord(v.word) !== cleanWord);
@@ -836,7 +875,7 @@
         addedAt: (prevSv && prevSv.addedAt) || resolvedAddedAtIso,
         savedDate: (prevSv && prevSv.savedDate) || resolvedDateKey
       });
-      localStorage.setItem(progKey, JSON.stringify(prog));
+      safeHubSet(progKey, JSON.stringify(prog), studentId);
       if (window.UserProgress && typeof window.UserProgress.init === 'function') {
         window.UserProgress.init();
         if (!skipCloudSync && typeof window.UserProgress.syncToCloud === 'function') {

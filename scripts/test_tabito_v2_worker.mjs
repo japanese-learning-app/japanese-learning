@@ -47,11 +47,14 @@ function createMockEnvAndDeps() {
   const fsStore = new Map();
   const deletedAuthUids = [];
   let nowMs = Date.parse('2026-12-28T03:00:00.000Z');
+  let firestoreListCalls = 0;
+  let jotobaFetchCalls = 0;
 
   const r2 = {
     async put(key, value, meta) {
       r2Store.set(key, {
         body: new Uint8Array(value),
+        async text() { return new TextDecoder().decode(this.body); },
         httpMetadata: (meta && meta.httpMetadata) || { contentType: 'image/webp' },
         customMetadata: (meta && meta.customMetadata) || {}
       });
@@ -90,6 +93,7 @@ function createMockEnvAndDeps() {
       return true;
     },
     async listDocs(colPath) {
+      firestoreListCalls += 1;
       const prefix = colPath.endsWith('/') ? colPath : `${colPath}/`;
       const out = [];
       for (const [k, v] of fsStore.entries()) {
@@ -132,6 +136,15 @@ function createMockEnvAndDeps() {
   const handler = createWorkerHandler({
     db,
     now: () => nowMs,
+    fetch: async (url) => {
+      if (String(url).includes('jotoba.de/api/search/words')) {
+        jotobaFetchCalls += 1;
+        return new Response(JSON.stringify({
+          words: [{ reading: { kanji: '推し', kana: 'おし' }, senses: [{ glosses: ['favorite', 'bias'], pos: ['Noun'] }] }]
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response('{}', { status: 404 });
+    },
     verifyFirebaseIdToken: async (tok) => {
       if (!tokenUsers[tok]) throw new Error('bad token');
       return tokenUsers[tok];
@@ -141,6 +154,7 @@ function createMockEnvAndDeps() {
 
   return {
     handler, env, r2Store, fsStore, deletedAuthUids,
+    getCounts: () => ({ firestoreListCalls, jotobaFetchCalls }),
     advanceTimeMs: (delta) => { nowMs += delta; }
   };
 }
@@ -189,13 +203,15 @@ export async function runTabitoV2WorkerTests() {
   eq(entAfterRevoke.selfPaid.active, true, 'selfPaid preserved');
   deepEq(evaluateProEntitlements(entAfterRevoke).activeReasons, ['selfPaid'], 'pro stays active via selfPaid');
 
-  const { handler, env, r2Store, fsStore, deletedAuthUids, advanceTimeMs } = createMockEnvAndDeps();
+  const { handler, env, r2Store, fsStore, deletedAuthUids, getCounts, advanceTimeMs } = createMockEnvAndDeps();
 
-  // Seed teacher A (seatLimit = 1), unrelated teacher B, students, and legacy 0020
+  // Seed teacher A (seatLimit = 1), unrelated teacher B, students, shared_dictionary, and legacy 0020 (with FIX-222 mylist_chunks!)
   fsStore.set('users/teacher_a', { uid: 'teacher_a', role: 'teacher', displayName: 'Teacher A', teacherBilling: { seatLimit: 1 } });
   fsStore.set('users/teacher_b', { uid: 'teacher_b', role: 'teacher', displayName: 'Teacher B', teacherBilling: { seatLimit: 5 } });
   fsStore.set('users/student_1', { uid: 'student_1', role: 'student', teacherIds: [], entitlements: { selfPaid: { active: true } } });
   fsStore.set('users/student_2', { uid: 'student_2', role: 'student', teacherIds: [], entitlements: {} });
+  fsStore.set('shared_dictionary/w_oshi', { w: '推し', r: 'おし', m: ['favorite', 'bias'], addedSource: 'teacher' });
+  fsStore.set('shared_dictionary_blocklist/w_bad', { w: '禁止語テスト' });
 
   const sampleWebpB64 = bytesToBase64(makeValidWebp(40));
   fsStore.set('students/0020', {
@@ -208,6 +224,9 @@ export async function runTabitoV2WorkerTests() {
     lessonDiaries: [{ id: 'd1', date: '2026-12-21', text: '日記テスト', photoDataUrl: `data:image/webp;base64,${sampleWebpB64}` }],
     lessonHomework: [{ id: 'hw1', date: '2026-12-21', title: 'Stage 6-1' }]
   });
+  // FIX-222 split legacy chunks under students/0020/mylist_chunks/*
+  fsStore.set('students/0020/mylist_chunks/cc_0', { customCards: [{ id: 'c2', word: '共働き' }, { id: 'c3', word: '割り勘' }] });
+  fsStore.set('students/0020/mylist_chunks/cc_1', { customCards: [{ id: 'c4', word: '推し活' }] });
 
   // 1. Health & CORS checks
   const hOk = await callWorker(handler, env, '/api/health', { origin: 'https://tabitojapanese.com' });
@@ -358,6 +377,10 @@ export async function runTabitoV2WorkerTests() {
   eq(migJson.migratedCounts.diaries, 1, 'migrated 1 diary');
   eq(migJson.migratedCounts.homework, 1, 'migrated 1 homework');
   eq(migJson.migratedCounts.mediaMovedToR2, 2, 'moved 2 base64 images to private R2');
+  eq(migJson.migratedCounts.customCards, 4, 'merged root + FIX-222 mylist_chunks (1+2+1=4 cards)');
+  eq(migJson.migratedCounts.mylistChunks, 1, 'stored cleanly in chunk_000');
+  const migChunk0 = fsStore.get('users/google_colin/mylist_chunks/chunk_000');
+  eq(migChunk0.customCards.length, 4, 'all 4 customCards intact after chunk merge');
   const migRev = fsStore.get('users/google_colin/reviews/rev1');
   ok(migRev.boards[0].startsWith('private/users/google_colin/boards/'), 'board converted to R2 key');
   deepEq(migRev.unitIds, [], 'unitIds initialized');
@@ -395,7 +418,56 @@ export async function runTabitoV2WorkerTests() {
   eq(fsStore.has('teachers/owner_uid/seats/google_colin'), false, 'seat doc deleted');
   ok(deletedAuthUids.includes('google_colin'), 'auth user deleted');
 
-  return { ok: true, scenariosPassed: 12 };
+  // 10. Shared Dictionary R2 Static Cache (0 Firestore reads after warm-up) + Publish + Teacher Block (#14)
+  const sd1 = await callWorker(handler, env, '/api/dict/shared');
+  eq(sd1.status, 200, 'shared dict cold build 200');
+  const sd1Json = await sd1.json();
+  eq(sd1Json.entries.length, 1, 'cold build pulled 1 shared entry');
+  eq(sd1Json.blocklist[0], '禁止語テスト', 'cold build pulled blocklist');
+  const listBeforeHit = getCounts().firestoreListCalls;
+
+  const sd2 = await callWorker(handler, env, '/api/dict/shared');
+  eq(sd2.status, 200, 'shared dict R2 hit 200');
+  eq(getCounts().firestoreListCalls, listBeforeHit, '0 Firestore reads on R2 hit');
+
+  const pubOk = await callWorker(handler, env, '/api/dict/publish', {
+    method: 'POST', token: 'tok-student1', contentType: 'application/json',
+    body: JSON.stringify({ entry: { w: 'タイパ', r: 'たいぱ', m: ['time performance'] } })
+  });
+  eq(pubOk.status, 200, 'publish to R2 cache ok');
+  eq((await pubOk.json()).totalEntries, 2, 'shared dict grew to 2');
+
+  const stuBlk = await callWorker(handler, env, '/api/dict/block', {
+    method: 'POST', token: 'tok-student1', contentType: 'application/json',
+    body: JSON.stringify({ word: 'タイパ' })
+  });
+  eq(stuBlk.status, 403, 'student cannot block shared dict words');
+
+  const tchBlk = await callWorker(handler, env, '/api/dict/block', {
+    method: 'POST', token: 'tok-teacherA', contentType: 'application/json',
+    body: JSON.stringify({ word: 'タイパ' })
+  });
+  eq(tchBlk.status, 200, 'teacher blocked word');
+  eq((await tchBlk.json()).totalEntries, 1, 'blocked word removed from R2 cache');
+
+  const pubBlocked = await callWorker(handler, env, '/api/dict/publish', {
+    method: 'POST', token: 'tok-student1', contentType: 'application/json',
+    body: JSON.stringify({ entry: { w: 'タイパ', r: 'たいぱ', m: ['time performance'] } })
+  });
+  eq(pubBlocked.status, 403, 're-publishing blocked word rejected');
+
+  // 11. Jotoba Workers R2 Permanent Cache Relay (1 upstream call for 10,000 students!) (#14)
+  const lk1 = await callWorker(handler, env, '/api/dict/lookup?q=' + encodeURIComponent('推し'));
+  eq(lk1.status, 200, 'lookup MISS 200');
+  eq(lk1.headers.get('X-Tabito-Dict-Cache'), 'MISS', 'first lookup MISS');
+  eq(getCounts().jotobaFetchCalls, 1, '1 upstream Jotoba call');
+
+  const lk2 = await callWorker(handler, env, '/api/dict/lookup?q=' + encodeURIComponent('推し'));
+  eq(lk2.status, 200, 'lookup HIT 200');
+  eq(lk2.headers.get('X-Tabito-Dict-Cache'), 'HIT', 'second lookup R2 HIT');
+  eq(getCounts().jotobaFetchCalls, 1, 'still only 1 upstream Jotoba call');
+
+  return { ok: true, scenariosPassed: 12, totalScenariosPassed: 15 };
 }
 
 if (typeof process !== 'undefined' && process.versions && process.versions.node) {

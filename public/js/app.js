@@ -2,24 +2,56 @@
 // State management, multi-language switching, 3D card flipping, TTS speech, Quiz mode, Mylist, and Admin batch import
 
 (function() {
-  // 🛡️ Safe localStorage writer: prevents QuotaExceededError (e.g. when whiteboard/student data fills 5MB limit) from ever crashing flashcards startup
+  // 🛡️ Safe localStorage reader/writer (IndexedDB overflow backed via TabitoStorage / UserProgress):
+  // prevents QuotaExceededError (e.g. iPhone Safari 5MB ceiling when student vocabulary or whiteboard data grows)
+  function safeLocalStorageGet(key) {
+    try {
+      if (window.UserProgress && typeof window.UserProgress.safeLocalGet === 'function') {
+        return window.UserProgress.safeLocalGet(key);
+      }
+      const v = localStorage.getItem(key);
+      if (v !== null) return v;
+      if (window.TabitoStorage && typeof window.TabitoStorage.getItemSync === 'function') {
+        return window.TabitoStorage.getItemSync(key);
+      }
+    } catch (e) {}
+    return null;
+  }
+
   function safeLocalStorageSet(key, value) {
     // Never store redundant ~3.3MB seed copy 'haku_vocab_data' in 5MB localStorage quota (seed cards always load from js/data.js; custom cards live in haku_all_custom_cards / haku_permanent_custom_archive)
     if (key === 'haku_vocab_data') {
       try { localStorage.removeItem('haku_vocab_data'); } catch (e) {}
       return false;
     }
+    const activeSid = (currentStudent && currentStudent.id) ? currentStudent.id : (localStorage.getItem('haku_current_student_id') || '');
+    if (window.UserProgress && typeof window.UserProgress.safeLocalSet === 'function') {
+      const r = window.UserProgress.safeLocalSet(key, value, activeSid);
+      return !!(r && r.ok);
+    }
     try {
+      if (window.TabitoStorage && typeof window.TabitoStorage.setItem === 'function' && (String(value || '').length > 50000 || key.startsWith('haku_custom_cards_') || key === 'haku_all_custom_cards' || key === 'haku_permanent_custom_archive')) {
+        window.TabitoStorage.setItem(key, value, { mirrorLocalStorage: false, activeStudentId: activeSid }).catch(() => {});
+      }
       localStorage.setItem(key, value);
       return true;
     } catch (e) {
-      // Auto-reclaim space from redundant caches and retry once
-      try { localStorage.removeItem('haku_vocab_data'); } catch (_) {}
-      try { localStorage.removeItem('haku_lost_cards_report'); } catch (_) {}
+      // Auto-reclaim space from redundant caches (persisting to IndexedDB first!) and retry once
+      if (window.TabitoStorage && typeof window.TabitoStorage.evictRedundantLocalStorage === 'function') {
+        window.TabitoStorage.evictRedundantLocalStorage(activeSid);
+      } else {
+        try { localStorage.removeItem('haku_vocab_data'); } catch (_) {}
+        try { localStorage.removeItem('haku_lost_cards_report'); } catch (_) {}
+      }
       try {
         localStorage.setItem(key, value);
         return true;
       } catch (e2) {
+        if (window.TabitoStorage && typeof window.TabitoStorage.setItem === 'function') {
+          window.TabitoStorage.setItem(key, value, { mirrorLocalStorage: false, activeStudentId: activeSid }).catch(() => {});
+          try { localStorage.removeItem(key); } catch (_) {}
+          return true;
+        }
         console.warn('[Storage Quota Guard] Skipped writing', key, e2 && e2.message);
         return false;
       }
@@ -6922,7 +6954,7 @@
     // Load and preserve ALL custom cards across all students (strictly excluding seed/curriculum cards)
     let allCustomCards = [];
     try {
-      const fromArchive = JSON.parse(localStorage.getItem('haku_permanent_custom_archive') || '[]');
+      const fromArchive = JSON.parse(safeLocalStorageGet('haku_permanent_custom_archive') || '[]');
       if (Array.isArray(fromArchive)) {
         fromArchive.forEach(c => {
           if (c && c.id && !seedCardMap.has(c.id) && c.section_num === undefined && isCustomCardId(c.id)) {
@@ -6932,7 +6964,7 @@
       }
     } catch(e) {}
     try {
-      const fromAll = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
+      const fromAll = JSON.parse(safeLocalStorageGet('haku_all_custom_cards') || '[]');
       if (Array.isArray(fromAll)) {
         fromAll.forEach(c => {
           if (c && c.id && !seedCardMap.has(c.id) && c.section_num === undefined && isCustomCardId(c.id)) {
@@ -6964,7 +6996,7 @@
       const studentKeysToCheck = Array.from(new Set([activeSid, 'guest']));
       studentKeysToCheck.forEach(sid => {
         const removedSet = new Set(JSON.parse(localStorage.getItem(`haku_removed_ids_${sid}`) || '[]'));
-        const stCustom = JSON.parse(localStorage.getItem(`haku_custom_cards_${sid}`) || '[]');
+        const stCustom = JSON.parse(safeLocalStorageGet(`haku_custom_cards_${sid}`) || '[]');
         if (Array.isArray(stCustom)) {
           stCustom.forEach(c => {
             if (c && c.id && c.word && !removedSet.has(c.id) && !removedSet.has(c.word) && !seedCardMap.has(c.id) && c.section_num === undefined && isCustomCardId(c.id)) {
@@ -9011,7 +9043,7 @@
 
     // Sync any items saved in JLPT / Portal (jlpt_progress_{studentPrefix}.savedVocab) into mylistSet & vocabList
     try {
-      const stCustom = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentPrefix}`) || '[]');
+      const stCustom = JSON.parse(safeLocalStorageGet(`haku_custom_cards_${studentPrefix}`) || '[]');
       if (Array.isArray(stCustom)) {
         stCustom.forEach(c => {
           if (c && c.id && c.word && !removedSet.has(c.id) && !removedSet.has(c.word) && !isCorruptedCard(c) && !isForeignExclusiveCardIdForStudent(studentPrefix, c.id)) {

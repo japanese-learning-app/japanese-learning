@@ -524,6 +524,127 @@ export function createWorkerHandler(deps = {}) {
         }, 200, cors);
       }
 
+      // ------------------------------------------------------------------
+      // Public Cache Endpoint A: GET /api/dict/shared
+      // Serves shared_dictionary + blocklist from 1 static R2 JSON ($0 egress, 0 Firestore reads at 10k scale!)
+      // ------------------------------------------------------------------
+      if (path === '/api/dict/shared' && request.method === 'GET') {
+        try {
+          const SHARED_R2_KEY = 'public_cache/shared_dictionary.json';
+          let payload = null;
+          if (r2) {
+            const cachedObj = await r2.get(SHARED_R2_KEY);
+            if (cachedObj) {
+              const rawText = cachedObj.text ? await cachedObj.text() : new TextDecoder().decode(cachedObj.body);
+              payload = JSON.parse(rawText);
+            }
+          }
+          if (!payload) {
+            // Cold-start build once from Firestore, then cache permanently in R2
+            let entries = [];
+            let blocklist = [];
+            try {
+              const blDocs = await db.listDocs('shared_dictionary_blocklist', 200);
+              blocklist = blDocs.map((d) => d && d.w).filter(Boolean);
+              const blSet = new Set(blocklist);
+              const sdDocs = await db.listDocs('shared_dictionary', 300);
+              entries = sdDocs
+                .filter((d) => d && d.w && !blSet.has(d.w) && Array.isArray(d.m) && d.m.length > 0)
+                .map((d) => ({
+                  w: d.w,
+                  r: d.r || '',
+                  m: d.m.slice(0, 5),
+                  zh: Array.isArray(d.zh) ? d.zh.slice(0, 3) : [],
+                  fr: Array.isArray(d.fr) ? d.fr.slice(0, 3) : [],
+                  p: d.p || '',
+                  l: d.l || '',
+                  autoAdded: true,
+                  addedSource: d.addedSource || 'shared',
+                  addedAt: d.addedAt || ''
+                }));
+            } catch (e) {
+              entries = [];
+              blocklist = [];
+            }
+            payload = { ok: true, versionUtc: nowIso, entries, blocklist };
+            if (r2) {
+              await r2.put(SHARED_R2_KEY, new TextEncoder().encode(JSON.stringify(payload)), {
+                httpMetadata: { contentType: 'application/json; charset=utf-8' }
+              });
+            }
+          }
+          return new Response(JSON.stringify(payload), {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+              ...cors
+            }
+          });
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'shared_dict_failed', message: String(err.message || err) }, 500, cors);
+        }
+      }
+
+      // ------------------------------------------------------------------
+      // Public Cache Endpoint B: GET /api/dict/lookup?q=...
+      // Proxies Jotoba external dictionary through R2 permanent cache (prevents 429 rate-limit blocks at 10k scale!)
+      // ------------------------------------------------------------------
+      if (path === '/api/dict/lookup' && request.method === 'GET') {
+        try {
+          const q = String(url.searchParams.get('q') || '').trim();
+          if (!q || q.length > 24) {
+            return jsonResponse({ ok: false, error: 'invalid_query' }, 400, cors);
+          }
+          const hashBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(q));
+          const qHash = bytesToHex(hashBuf).slice(0, 32);
+          const cacheKey = `public_cache/jotoba_cache/${qHash}.json`;
+
+          if (r2) {
+            const hit = await r2.get(cacheKey);
+            if (hit) {
+              const rawText = hit.text ? await hit.text() : new TextDecoder().decode(hit.body);
+              return new Response(rawText, {
+                status: 200,
+                headers: {
+                  'Content-Type': 'application/json; charset=utf-8',
+                  'Cache-Control': 'public, max-age=86400',
+                  'X-Tabito-Dict-Cache': 'HIT',
+                  ...cors
+                }
+              });
+            }
+          }
+
+          const upResp = await fetcher('https://jotoba.de/api/search/words', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: q, language: 'English', no_english: false })
+          });
+          if (!upResp.ok) {
+            return jsonResponse({ ok: false, error: 'upstream_dict_error', status: upResp.status }, 502, cors);
+          }
+          const upJson = await upResp.json();
+          const outPayload = JSON.stringify({ ok: true, query: q, cachedAtUtc: nowIso, words: Array.isArray(upJson && upJson.words) ? upJson.words.slice(0, 12) : [] });
+          if (r2) {
+            await r2.put(cacheKey, new TextEncoder().encode(outPayload), {
+              httpMetadata: { contentType: 'application/json; charset=utf-8' }
+            });
+          }
+          return new Response(outPayload, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=86400',
+              'X-Tabito-Dict-Cache': 'MISS',
+              ...cors
+            }
+          });
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'dict_lookup_failed', message: String(err.message || err) }, 502, cors);
+        }
+      }
+
       // Signed private media GET (allows <img> tags with HMAC-signed short-lived URL OR Bearer token)
       if (path === '/api/media/file' && request.method === 'GET') {
         try {
@@ -1073,20 +1194,48 @@ export function createWorkerHandler(deps = {}) {
             migratedCounts.homework += 1;
           }
 
-          // Migrate My List & custom cards into chunked subcollection (scales beyond 1MB)
+          // Migrate My List & custom cards (including FIX-222 legacy mylist_chunks/* subcollection!) into chunked users/{uid}/mylist_chunks
           const mylistIds = Array.isArray(legacyDoc.mylist) ? legacyDoc.mylist : [];
-          const customCards = Array.isArray(legacyDoc.customCards) ? legacyDoc.customCards : [];
+          const rootCustomCards = Array.isArray(legacyDoc.customCards) ? legacyDoc.customCards : [];
           const savedVocab = Array.isArray(legacyDoc.savedVocab) ? legacyDoc.savedVocab : [];
-          await db.setDoc(`users/${actor.uid}/mylist_chunks/chunk_000`, {
-            chunkIndex: 0,
-            mylist: mylistIds,
-            customCards,
-            savedVocab,
-            cardFolderMap: legacyDoc.cardFolderMap || {},
-            mylistMeta: legacyDoc.mylistMeta || {},
-            removedIds: Array.isArray(legacyDoc.removedIds) ? legacyDoc.removedIds : [],
-            updatedAtUtc: nowIso
+
+          let chunkCards = [];
+          try {
+            const legacyChunks = await db.listDocs(`students/${legacyId}/mylist_chunks`, 100);
+            legacyChunks
+              .sort((a, b) => String((a && a._docId) || '').localeCompare(String((b && b._docId) || '')))
+              .forEach((ch) => {
+                if (ch && Array.isArray(ch.customCards)) {
+                  chunkCards = chunkCards.concat(ch.customCards);
+                }
+              });
+          } catch (e) {}
+
+          const mergedCustomById = new Map();
+          [...rootCustomCards, ...chunkCards].forEach((c) => {
+            if (!c || typeof c !== 'object') return;
+            const cid = String(c.id || c.word || '');
+            if (cid) mergedCustomById.set(cid, c);
           });
+          const allCustomCards = Array.from(mergedCustomById.values());
+          const CHUNK_CARD_SIZE = 250;
+          const totalCardChunks = Math.max(1, Math.ceil(allCustomCards.length / CHUNK_CARD_SIZE));
+          for (let ci = 0; ci < totalCardChunks; ci++) {
+            const slice = allCustomCards.slice(ci * CHUNK_CARD_SIZE, (ci + 1) * CHUNK_CARD_SIZE);
+            const chunkId = `chunk_${String(ci).padStart(3, '0')}`;
+            await db.setDoc(`users/${actor.uid}/mylist_chunks/${chunkId}`, {
+              chunkIndex: ci,
+              mylist: ci === 0 ? mylistIds : [],
+              customCards: slice,
+              savedVocab: ci === 0 ? savedVocab : [],
+              cardFolderMap: ci === 0 ? (legacyDoc.cardFolderMap || {}) : {},
+              mylistMeta: ci === 0 ? (legacyDoc.mylistMeta || {}) : {},
+              removedIds: ci === 0 && Array.isArray(legacyDoc.removedIds) ? legacyDoc.removedIds : [],
+              updatedAtUtc: nowIso
+            });
+          }
+          migratedCounts.customCards = allCustomCards.length;
+          migratedCounts.mylistChunks = totalCardChunks;
 
           const prevTeacherIds = Array.isArray(actorDoc.teacherIds) ? actorDoc.teacherIds : [];
           const nextTeacherIds = Array.from(new Set([...prevTeacherIds, ownerTeacherUid]));
@@ -1218,6 +1367,86 @@ export function createWorkerHandler(deps = {}) {
           aiCalls: Number(usageDoc.aiCalls || 0),
           proStatus: evaluateProEntitlements(actorDoc.entitlements, nowMs)
         }, 200, cors);
+      }
+
+      // ------------------------------------------------------------------
+      // 10. POST /api/dict/publish & /api/dict/block — Keep R2 static shared_dictionary.json in sync
+      // ------------------------------------------------------------------
+      if (path === '/api/dict/publish' && request.method === 'POST') {
+        try {
+          const body = await request.json();
+          const entry = body && body.entry;
+          if (!entry || typeof entry.w !== 'string' || !entry.w.trim() || !Array.isArray(entry.m) || entry.m.length === 0) {
+            return jsonResponse({ ok: false, error: 'invalid_dict_entry' }, 400, cors);
+          }
+          const clean = {
+            w: entry.w.trim().slice(0, 32),
+            r: String(entry.r || '').trim().slice(0, 48),
+            m: entry.m.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 5),
+            zh: Array.isArray(entry.zh) ? entry.zh.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 3) : [],
+            fr: Array.isArray(entry.fr) ? entry.fr.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 3) : [],
+            p: String(entry.p || '').trim().slice(0, 24),
+            l: String(entry.l || '').trim().slice(0, 8),
+            autoAdded: true,
+            addedSource: String(entry.addedSource || 'shared').slice(0, 24),
+            addedAt: nowIso
+          };
+          const SHARED_R2_KEY = 'public_cache/shared_dictionary.json';
+          let payload = { ok: true, versionUtc: nowIso, entries: [], blocklist: [] };
+          if (r2) {
+            const cur = await r2.get(SHARED_R2_KEY);
+            if (cur) {
+              const rawText = cur.text ? await cur.text() : new TextDecoder().decode(cur.body);
+              payload = JSON.parse(rawText);
+            }
+          }
+          const blSet = new Set(Array.isArray(payload.blocklist) ? payload.blocklist : []);
+          if (blSet.has(clean.w)) {
+            return jsonResponse({ ok: false, error: 'word_blocklisted' }, 403, cors);
+          }
+          const nextEntries = [clean, ...(Array.isArray(payload.entries) ? payload.entries.filter((e) => e && e.w !== clean.w) : [])].slice(0, 2000);
+          const nextPayload = { ok: true, versionUtc: nowIso, entries: nextEntries, blocklist: Array.from(blSet) };
+          if (r2) {
+            await r2.put(SHARED_R2_KEY, new TextEncoder().encode(JSON.stringify(nextPayload)), {
+              httpMetadata: { contentType: 'application/json; charset=utf-8' }
+            });
+          }
+          return jsonResponse({ ok: true, totalEntries: nextEntries.length, versionUtc: nowIso }, 200, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'dict_publish_failed', message: String(err.message || err) }, 500, cors);
+        }
+      }
+
+      if (path === '/api/dict/block' && request.method === 'POST') {
+        try {
+          if (actorRole !== 'owner' && actorRole !== 'teacher') {
+            return jsonResponse({ ok: false, error: 'teacher_role_required' }, 403, cors);
+          }
+          const body = await request.json();
+          const w = String((body && body.word) || '').trim();
+          if (!w) return jsonResponse({ ok: false, error: 'invalid_word' }, 400, cors);
+          const SHARED_R2_KEY = 'public_cache/shared_dictionary.json';
+          let payload = { ok: true, versionUtc: nowIso, entries: [], blocklist: [] };
+          if (r2) {
+            const cur = await r2.get(SHARED_R2_KEY);
+            if (cur) {
+              const rawText = cur.text ? await cur.text() : new TextDecoder().decode(cur.body);
+              payload = JSON.parse(rawText);
+            }
+          }
+          const blSet = new Set(Array.isArray(payload.blocklist) ? payload.blocklist : []);
+          blSet.add(w);
+          const nextEntries = (Array.isArray(payload.entries) ? payload.entries : []).filter((e) => e && e.w !== w);
+          const nextPayload = { ok: true, versionUtc: nowIso, entries: nextEntries, blocklist: Array.from(blSet) };
+          if (r2) {
+            await r2.put(SHARED_R2_KEY, new TextEncoder().encode(JSON.stringify(nextPayload)), {
+              httpMetadata: { contentType: 'application/json; charset=utf-8' }
+            });
+          }
+          return jsonResponse({ ok: true, blocked: w, totalEntries: nextEntries.length }, 200, cors);
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'dict_block_failed', message: String(err.message || err) }, 500, cors);
+        }
       }
 
       return jsonResponse({ ok: false, error: 'not_found' }, 404, cors);

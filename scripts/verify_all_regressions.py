@@ -20275,6 +20275,240 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G208: 大量語彙マイリスト爆速化(user_progress.js 15,000語静的辞書キャッシュ＋index/app/mypage全3画面の初期50件描画＆イベント委譲＆もっと見る50->100＆全300語検索・開閉・件数300維持＆PC1280/スマホ390横はみ出し0px)実Chrome E2E OK (FIX-224)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G209] 1万人規模ボトルネック根治（共有辞書R2静的配信＆Jotobaプロキシキャッシュ＋IndexedDB 5MB上限突破＆オフライン再送キュー＋FIX-222チャンク引継ぎ＋404ページ）＋実Chrome E2E (FIX-225)
+    # -----------------------------------------------------------------
+    g209_issues = []
+    _idb209 = read_text('js/tabito_idb_storage.js')
+    _idb209_pub = read_text('public/js/tabito_idb_storage.js')
+    _sd209 = read_text('js/smart_dictionary.js')
+    _sd209_pub = read_text('public/js/smart_dictionary.js')
+    _up209 = read_text('user_progress.js')
+    _up209_pub = read_text('public/user_progress.js')
+    _lh209 = read_text('js/lesson_hub.js')
+    _lh209_pub = read_text('public/js/lesson_hub.js')
+    _fa209 = read_text('js/app.js')
+    _fa209_pub = read_text('public/js/app.js')
+    _w209 = read_text('workers/tabito-api/src/index.js')
+    _nf209 = read_text('404.html')
+    _nf209_pub = read_text('public/404.html')
+    _ap209 = read_text('app.html')
+    _ix209 = read_text('index.html')
+    _mp209 = read_text('mypage.html')
+
+    if not _idb209 or _idb209 != _idb209_pub: g209_issues.append("js/tabito_idb_storage.js と public/js/tabito_idb_storage.js が不一致または欠落")
+    if _sd209 != _sd209_pub: g209_issues.append("js/smart_dictionary.js と public/js/smart_dictionary.js が不一致")
+    if _up209 != _up209_pub: g209_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _lh209 != _lh209_pub: g209_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if _fa209 != _fa209_pub: g209_issues.append("js/app.js と public/js/app.js が不一致")
+    if not _nf209 or _nf209 != _nf209_pub: g209_issues.append("404.html と public/404.html が不一致または欠落")
+
+    for _tok209 in ('/api/dict/shared', '/api/dict/lookup', '/api/dict/publish', '/api/dict/block', 'public_cache/shared_dictionary.json', 'mylist_chunks'):
+        if _tok209 not in _w209: g209_issues.append(f"workers/tabito-api/src/index.js に '{_tok209}' が欠落")
+    for _tok209 in ('https://api.tabitojapanese.com', '/api/dict/shared', '/api/dict/lookup', 'haku_shared_dict_r2_ts_v1'):
+        if _tok209 not in _sd209: g209_issues.append(f"js/smart_dictionary.js に R2/Workers辞書配信 '{_tok209}' が欠落")
+    for _tok209 in ('tabito_japanese_storage_v1', 'evictRedundantLocalStorage', 'enqueueOfflineJob', 'flushOfflineQueue'):
+        if _tok209 not in _idb209: g209_issues.append(f"js/tabito_idb_storage.js に '{_tok209}' が欠落")
+    for _tok209 in ('safeLocalGet', 'safeLocalSet', 'evictRedundantLocalStorageFallback', 'enqueueOfflineJob'):
+        if _tok209 not in _up209: g209_issues.append(f"user_progress.js に IndexedDB/5MB保護 '{_tok209}' が欠落")
+    for _tok209 in ('safeHubGet', 'safeHubSet'):
+        if _tok209 not in _lh209: g209_issues.append(f"js/lesson_hub.js に 5MB保護 '{_tok209}' が欠落")
+    for _tok209 in ('safeLocalStorageGet', 'TabitoStorage'):
+        if _tok209 not in _fa209: g209_issues.append(f"js/app.js に 5MB保護 '{_tok209}' が欠落")
+    for _pn209, _pt209 in (('app.html', _ap209), ('index.html', _ix209), ('mypage.html', _mp209)):
+        _i_idb = _pt209.find('js/tabito_idb_storage.js')
+        _i_up = _pt209.find('user_progress.js')
+        if _i_idb < 0 or _i_up < 0 or _i_idb > _i_up:
+            g209_issues.append(f"{_pn209} で js/tabito_idb_storage.js が user_progress.js より前に読み込まれていません")
+    if 'name="referrer" content="no-referrer"' not in _nf209 or '#283655' not in _nf209:
+        g209_issues.append("404.html に no-referrer または確定インディゴネイビー(#283655)が欠落")
+
+    def _e2e_run_G209(g209_issues=g209_issues):
+        import http.server as _hs209, threading as _th209, urllib.parse as _up209_url, shutil as _sh209
+
+        _g209_harness = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script src="/js/tabito_idb_storage.js"></script>
+<script src="/js/smart_dictionary.js"></script>
+<script src="/user_progress.js"></script>
+</head><body>
+<script type="module">
+import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    // 1. Workers 15 scenarios (incl. R2 shared dict 0 Firestore reads, Jotoba R2 cache HIT, FIX-222 mylist_chunks merge)
+    const wRes = await runTabitoV2WorkerTests();
+    out.workerOk = !!(wRes && wRes.ok && wRes.totalScenariosPassed === 15);
+    out.workerTotal = wRes ? wRes.totalScenariosPassed : 0;
+
+    // 2. Real Chrome IndexedDB persistence + redundant cache eviction + offline retry queue
+    localStorage.clear();
+    const initRes = await window.TabitoStorage.init();
+    const bigVal = JSON.stringify(Array.from({ length: 120 }, (_, i) => ({ id: 'idb_' + i, word: '語彙' + i, reading: 'ごい' + i })));
+    const setRes = await window.TabitoStorage.setItem('haku_custom_cards_0012', bigVal, { activeStudentId: '0012' });
+    localStorage.setItem('haku_permanent_custom_archive', '[{"id":"dup1"}]');
+    localStorage.setItem('haku_all_custom_cards', '[{"id":"dup2"}]');
+    localStorage.setItem('haku_custom_cards_0099', '[{"id":"other_student_99"}]');
+    const evRes = window.TabitoStorage.evictRedundantLocalStorage('0012');
+    const evictedSafeInIdb = (await window.TabitoStorage.getItem('haku_custom_cards_0099')) === '[{"id":"other_student_99"}]';
+    const activeStillInLs = localStorage.getItem('haku_custom_cards_0012') !== null;
+
+    await window.TabitoStorage.enqueueOfflineJob({ id: 'g209_q1', type: 'mylist_sync', studentId: '0012', payload: { forceDeltaCardIds: ['c1'] } });
+    const qFlush = await window.TabitoStorage.flushOfflineQueue(async (job) => job && job.id === 'g209_q1');
+    out.idbOk = !!(initRes && initRes.ok && setRes && setRes.storedInIdb && evRes.removedKeys.length >= 3 && evictedSafeInIdb && activeStillInLs && qFlush.processed === 1 && qFlush.remaining === 0);
+
+    // 3. UserProgress.safeLocalSet survives QuotaExceededError without throwing and preserves new data via IDB + safeLocalGet
+    localStorage.setItem('haku_custom_cards_0012', '[{"id":"stale_old"}]');
+    const origSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function() { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); };
+    let quotaSetRes = null;
+    try {
+      quotaSetRes = window.UserProgress.safeLocalSet('haku_custom_cards_0012', '[{"id":"fresh_after_quota"}]', '0012');
+    } finally {
+      Storage.prototype.setItem = origSetItem;
+    }
+    await new Promise(r => setTimeout(r, 80));
+    const readBack = window.UserProgress.safeLocalGet('haku_custom_cards_0012');
+    const idbReadBack = await window.TabitoStorage.getItem('haku_custom_cards_0012');
+    out.quotaSurviveOk = !!(quotaSetRes && quotaSetRes.ok && quotaSetRes.mirroredToLocalStorage === false && readBack === '[{"id":"fresh_after_quota"}]' && idbReadBack === '[{"id":"fresh_after_quota"}]');
+
+    // 4. SmartDictionary.pullAutoDictFromCloud fetches from Workers R2 endpoint with 0 Firestore reads & stamps TTL
+    localStorage.setItem('haku_current_student_id', '0012');
+    localStorage.removeItem('haku_shared_dict_r2_ts_v1');
+    localStorage.removeItem('haku_auto_dict_entries_v1');
+    const origGetToken = window.UserProgress.getRestIdToken;
+    window.UserProgress.getRestIdToken = async () => null;
+    const origFetch = window.fetch.bind(window);
+    let r2Calls = 0, fsCalls = 0;
+    window.fetch = async (url, opts) => {
+      const u = String(url || '');
+      if (u.startsWith('https://api.tabitojapanese.com/api/dict/shared')) {
+        r2Calls++;
+        return new Response(JSON.stringify({
+          ok: true,
+          version: '2026-12-28',
+          count: 1,
+          entries: [{ w: '旅人', r: 'たびびと', m: ['traveler'], zh: ['旅人'] }],
+          blocklist: []
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      if (u.includes('firestore.googleapis.com')) {
+        fsCalls++;
+        return new Response('{}', { status: 500 });
+      }
+      return origFetch(url, opts);
+    };
+    try {
+      await window.SmartDictionary.pullAutoDictFromCloud();
+    } finally {
+      window.fetch = origFetch;
+      window.UserProgress.getRestIdToken = origGetToken;
+    }
+    const ttlSet = Number(localStorage.getItem('haku_shared_dict_r2_ts_v1') || 0) > 0;
+    const importedDict = window.SmartDictionary.getAutoAddedEntries();
+    const hasTabibito = Array.isArray(importedDict) && importedDict.some(e => e && e.w === '旅人');
+    out.smartDictR2Ok = (r2Calls === 1 && fsCalls === 0 && ttlSet && hasTabibito);
+
+    out.ok = out.workerOk && out.idbOk && out.quotaSurviveOk && out.smartDictR2Ok;
+  } catch (e) {
+    out.errs.push(String(e && e.stack ? e.stack : e));
+  }
+  await fetch('/__g209_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _g209_404_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: [] };
+    try {
+      const refMeta = document.querySelector('meta[name="referrer"]');
+      const cta = document.querySelector('a.btn-primary, a[href="/"]');
+      const bg = cta ? getComputedStyle(cta).backgroundColor : '';
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      const hasEmoji = /[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}]/u.test(document.body.innerText || '');
+      out.refOk = !!(refMeta && refMeta.getAttribute('content') === 'no-referrer');
+      out.bg = bg;
+      out.overflow = overflow;
+      out.hasEmoji = hasEmoji;
+      out.ok = out.refOk && overflow <= 2 && !hasEmoji && (bg.includes('40, 54, 85') || document.documentElement.innerHTML.includes('#283655'));
+    } catch (e) { out.errs.push(String(e)); }
+    await fetch('/__g209_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 200);
+});
+</script>"""
+
+        _g209_state = {'event': None, 'result': None}
+
+        class _G209Handler(_hs209.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def end_headers(self):
+                if self.path.split('?', 1)[0].endswith('.mjs'):
+                    self.send_header('X-Content-Type-Options', 'nosniff')
+                super().end_headers()
+            def guess_type(self, path):
+                if path.endswith('.mjs'): return 'application/javascript; charset=utf-8'
+                return super().guess_type(path)
+            def do_GET(self):
+                _p = _up209_url.urlparse(self.path).path
+                if _p == '/g209_test.html':
+                    b = _g209_harness.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                if _p == '/g209_404.html':
+                    b = read_text('404.html').replace('</body>', _g209_404_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up209_url.urlparse(self.path).path == '/__g209_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g209_state['result'] = json.loads(raw)
+                    except Exception: _g209_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    if _g209_state['event']: _g209_state['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+
+        _srv209 = _hs209.ThreadingHTTPServer(('127.0.0.1', 0), _G209Handler)
+        _port209 = _srv209.server_address[1]
+        _th209.Thread(target=_srv209.serve_forever, daemon=True).start()
+        try:
+            for _pg209, _ws209 in (('g209_test.html', '1280,800'), ('g209_404.html', '1280,800'), ('g209_404.html', '390,844')):
+                _g209_state['event'] = _th209.Event()
+                _g209_state['result'] = None
+                _pd209 = tempfile.mkdtemp(prefix='g209_chrome_')
+                _proc209 = None
+                try:
+                    _proc209 = subprocess.Popen(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws209}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd209}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                         f'http://127.0.0.1:{_port209}/{_pg209}'],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                    )
+                    _g209_state['event'].wait(timeout=20)
+                finally:
+                    if _proc209 and _proc209.poll() is None:
+                        _proc209.terminate()
+                        try: _proc209.wait(timeout=3)
+                        except Exception: _proc209.kill()
+                    _sh209.rmtree(_pd209, ignore_errors=True)
+                _res209 = _g209_state['result']
+                if not _res209 or not _res209.get('ok') or _res209.get('errs'):
+                    g209_issues.append(f"実Chrome E2E G209({_pg209}/{_ws209}): {_res209}")
+        finally:
+            _srv209.shutdown()
+
+    _register_g_e2e(
+        'G209', tags=('portal', 'mylist', 'flashcards', 'mypage', 'lesson_hub', 'dictionary', 'auth'),
+        hints=('js/tabito_idb_storage.js', 'js/smart_dictionary.js', 'user_progress.js', 'js/lesson_hub.js', 'js/app.js', 'workers/tabito-api/src/index.js', '404.html'),
+        issues=g209_issues, run_fn=_e2e_run_G209,
+        only_if_static_ok=True,
+        fail_fn=lambda g209_issues=g209_issues: fail("G209: 1万人規模ボトルネック根治（共有辞書R2静的配信・IndexedDB 5MB保護・オフライン再送・404ページ）＋実Chrome E2E (FIX-225)", "; ".join(g209_issues[:5])),
+        ok_fn=lambda: ok("G209: 1万人規模ボトルネック根治(Workers全15シナリオ実Chrome検証：共有辞書R2静的配信0Firestore課金＆JotobaプロキシR2キャッシュ＆FIX-222チャンク引継ぎ / Real IndexedDB 5MB上限突破・重複キャッシュ自動退避・QuotaExceededError耐性・オフライン再送キュー / SmartDictionary R2優先＋6h TTL / 確定ネイビー404ページPC1280＆スマホ390横はみ出し0px)実Chrome E2E OK (FIX-225)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

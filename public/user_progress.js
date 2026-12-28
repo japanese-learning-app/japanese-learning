@@ -110,6 +110,139 @@
     : {};
   let lastAuthQuotaError = false;
 
+  // =========================================================================
+  // 💾 5MB localStorage 上限突破（IndexedDB自動退避 ＋ 重複キャッシュ自動整理）
+  //    iPhone Safari / 700語以上の生徒 / 先生の多数生徒切替で QuotaExceededError を永久防止
+  // =========================================================================
+  const __HAKU_HEAVY_MEM__ = (typeof window !== 'undefined')
+    ? (window.__HAKU_HEAVY_MEM__ = window.__HAKU_HEAVY_MEM__ || new Map())
+    : new Map();
+  const REDUNDANT_LS_EVICT_KEYS = [
+    'haku_permanent_custom_archive',
+    'haku_all_custom_cards',
+    'haku_vocab_data',
+    'haku_auto_dict_entries_v1',
+    'haku_auto_added_dict_v1'
+  ];
+  const HEAVY_IDB_PREFIXES = [
+    'haku_custom_cards_',
+    'haku_lesson_reviews_',
+    'haku_student_diaries_',
+    'haku_student_homework_',
+    'jlpt_progress_',
+    'haku_mylist_meta_'
+  ];
+
+  function isHeavyStorageKey(key) {
+    const k = String(key || '');
+    if (REDUNDANT_LS_EVICT_KEYS.includes(k)) return true;
+    return HEAVY_IDB_PREFIXES.some(p => k.startsWith(p));
+  }
+
+  function evictRedundantLocalStorageFallback(activeSid) {
+    if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.evictRedundantLocalStorage === 'function') {
+      return window.TabitoStorage.evictRedundantLocalStorage(activeSid);
+    }
+    let freedBytes = 0;
+    const removedKeys = [];
+    if (typeof localStorage === 'undefined') return { freedBytes, removedKeys };
+    for (const rk of REDUNDANT_LS_EVICT_KEYS) {
+      try {
+        const v = localStorage.getItem(rk);
+        if (v !== null) {
+          __HAKU_HEAVY_MEM__.set(rk, v);
+          freedBytes += (rk.length + v.length) * 2;
+          localStorage.removeItem(rk);
+          removedKeys.push(rk);
+        }
+      } catch (_) {}
+    }
+    const sid = String(activeSid || '');
+    try {
+      const allKeys = [];
+      for (let i = 0; i < localStorage.length; i++) allKeys.push(localStorage.key(i));
+      for (const k of allKeys) {
+        if (!k) continue;
+        if (!['haku_custom_cards_', 'haku_lesson_reviews_', 'haku_student_diaries_', 'haku_student_homework_'].some(p => k.startsWith(p))) continue;
+        if (sid && k.endsWith(`_${sid}`)) continue;
+        const v = localStorage.getItem(k);
+        if (v !== null) {
+          __HAKU_HEAVY_MEM__.set(k, v);
+          freedBytes += (k.length + v.length) * 2;
+          localStorage.removeItem(k);
+          removedKeys.push(k);
+        }
+      }
+    } catch (_) {}
+    return { freedBytes, removedKeys };
+  }
+
+  function safeLocalGet(key) {
+    const k = String(key || '');
+    if (!k) return null;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const v = localStorage.getItem(k);
+        if (v !== null) return v;
+      }
+    } catch (_) {}
+    if (__HAKU_HEAVY_MEM__.has(k)) return __HAKU_HEAVY_MEM__.get(k);
+    try {
+      if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.getItemSync === 'function') {
+        const v = window.TabitoStorage.getItemSync(k);
+        if (v !== null) return v;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function safeLocalSet(key, value, activeSid) {
+    const k = String(key || '');
+    if (!k) return { ok: false, mirroredToLocalStorage: false, storedInIdb: false };
+    const str = (typeof value === 'string') ? value : JSON.stringify(value);
+    const heavy = isHeavyStorageKey(k) || str.length > 50000;
+    if (heavy) {
+      __HAKU_HEAVY_MEM__.set(k, str);
+      try {
+        if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.setItem === 'function') {
+          window.TabitoStorage.setItem(k, str, { mirrorLocalStorage: false, activeStudentId: activeSid }).catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    let mirrored = false;
+    if (typeof localStorage !== 'undefined') {
+      try {
+        if (str.length > 50000 && typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.measureLocalStorageUsage === 'function') {
+          const usage = window.TabitoStorage.measureLocalStorageUsage();
+          if (usage.totalBytes + (str.length * 2) > 3800000) {
+            evictRedundantLocalStorageFallback(activeSid);
+          }
+        }
+        localStorage.setItem(k, str);
+        mirrored = true;
+      } catch (err) {
+        // QuotaExceededError 等: 重複キャッシュをIndexedDBへ安全退避してから1回だけ再試行
+        __HAKU_HEAVY_MEM__.set(k, str);
+        try {
+          if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.setItem === 'function') {
+            window.TabitoStorage.setItem(k, str, { mirrorLocalStorage: false, activeStudentId: activeSid }).catch(() => {});
+          }
+        } catch (_) {}
+        evictRedundantLocalStorageFallback(activeSid);
+        try {
+          localStorage.setItem(k, str);
+          mirrored = true;
+        } catch (err2) {
+          // 5MB超でもクラッシュさせず、古いLS残骸を消してIndexedDB＋メモリ正本に完全退避
+          try { localStorage.removeItem(k); } catch (_) {}
+          mirrored = false;
+        }
+      }
+    }
+    return { ok: mirrored || heavy || __HAKU_HEAVY_MEM__.has(k), mirroredToLocalStorage: mirrored, storedInIdb: heavy || !mirrored };
+  }
+
   function isQuotaOrRateLimitMsg(errMsg) {
     const m = String(errMsg || '').toUpperCase();
     return m.includes('TOO_MANY_ATTEMPTS_TRY_LATER') || m.includes('QUOTA_EXCEEDED');
@@ -701,6 +834,32 @@
 
       this.init();
 
+      // IndexedDB 永続キャッシュを非同期復元＆オンライン自動リトライキューを接続
+      if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.init === 'function') {
+        window.TabitoStorage.init().then((res) => {
+          if (res && res.count > 0) {
+            this.init();
+            this.notify();
+          }
+        }).catch(() => {});
+        if (typeof window.TabitoStorage.registerOnlineFlushHandler === 'function') {
+          window.TabitoStorage.registerOnlineFlushHandler(async (job) => {
+            if (!job || !job.studentId) return true;
+            if (job.type === 'mylist_sync') {
+              const ok = await this.syncToCloud(job.studentId, {
+                forceDeltaCardIds: (job.payload && Array.isArray(job.payload.forceDeltaCardIds)) ? job.payload.forceDeltaCardIds : []
+              });
+              return ok === true;
+            }
+            if (job.type === 'lesson_hub_sync') {
+              const r = await this.syncLessonHubForStudent(job.studentId);
+              return !!(r && r.ok);
+            }
+            return true;
+          });
+        }
+      }
+
       initFirebase();
       this.syncFromCloud();
       this.setupRealtimeListener();
@@ -750,9 +909,20 @@
           if (sid && sid !== 'guest' && this.hasPendingLessonSync(sid)) {
             this.syncCompletedLessonsToCloud(sid);
           }
+          if (window.TabitoStorage && typeof window.TabitoStorage.flushOfflineQueue === 'function') {
+            window.TabitoStorage.flushOfflineQueue().catch(() => {});
+          }
           this.syncFromCloud();
         });
       }
+    }
+
+    safeLocalGet(key) {
+      return safeLocalGet(key);
+    }
+
+    safeLocalSet(key, value, activeSid) {
+      return safeLocalSet(key, value, activeSid || this.getCurrentStudentId());
     }
 
     onExternalStorageUpdate(shouldPushCloud = false) {
@@ -1192,7 +1362,7 @@
       this.ensureStudentBaselineMylist(studentId);
 
       const key = this.getStorageKey();
-      const raw = localStorage.getItem(key);
+      const raw = safeLocalGet(key);
       if (raw) {
         try {
           this.data = JSON.parse(raw);
@@ -1241,7 +1411,7 @@
 
     save() {
       const key = this.getStorageKey();
-      localStorage.setItem(key, JSON.stringify(this.data));
+      safeLocalSet(key, JSON.stringify(this.data), this.getCurrentStudentId());
       this.notify();
       this.syncToCloud();
     }
@@ -1293,16 +1463,16 @@
           ? cloudData.folders
           : (Array.isArray(cloudData.mylistFolders) && cloudData.mylistFolders.length > 0 ? cloudData.mylistFolders : []);
 
-        localStorage.setItem(`haku_removed_ids_${studentId}`, JSON.stringify(cleanRemoved));
-        localStorage.setItem(`haku_mylist_${studentId}`, JSON.stringify(cleanMylist));
-        localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(cleanCc));
-        localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(cleanMap));
+        safeLocalSet(`haku_removed_ids_${studentId}`, JSON.stringify(cleanRemoved), studentId);
+        safeLocalSet(`haku_mylist_${studentId}`, JSON.stringify(cleanMylist), studentId);
+        safeLocalSet(`haku_custom_cards_${studentId}`, JSON.stringify(cleanCc), studentId);
+        safeLocalSet(`haku_mylist_card_map_${studentId}`, JSON.stringify(cleanMap), studentId);
         if (cleanFolders.length > 0) {
-          localStorage.setItem(`haku_mylist_folders_${studentId}`, JSON.stringify(cleanFolders));
+          safeLocalSet(`haku_mylist_folders_${studentId}`, JSON.stringify(cleanFolders), studentId);
         }
         if (cloudData.mylistMeta && typeof cloudData.mylistMeta === 'object' && !Array.isArray(cloudData.mylistMeta)) {
           try {
-            const localMeta = JSON.parse(localStorage.getItem(`haku_mylist_meta_${studentId}`) || '{}') || {};
+            const localMeta = JSON.parse(safeLocalGet(`haku_mylist_meta_${studentId}`) || '{}') || {};
             const mergedMeta = { ...(localMeta || {}) };
             Object.keys(cloudData.mylistMeta).forEach(k => {
               const cm = cloudData.mylistMeta[k];
@@ -1315,11 +1485,11 @@
                 ...(lm && lm.savedDate && !cm.savedDate ? { savedDate: lm.savedDate } : {})
               };
             });
-            localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mergedMeta));
+            safeLocalSet(`haku_mylist_meta_${studentId}`, JSON.stringify(mergedMeta), studentId);
           } catch (e) {}
         }
         try {
-          const allCc = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
+          const allCc = JSON.parse(safeLocalGet('haku_all_custom_cards') || '[]');
           const byId = new Map();
           (Array.isArray(allCc) ? allCc : []).forEach(c => {
             if (c && c.id && !isStubCard(c) && !isCorruptedCard(c)) byId.set(c.id, c);
@@ -1330,7 +1500,7 @@
               byId.set(c.id, prev ? { ...prev, ...c } : c);
             }
           });
-          localStorage.setItem('haku_all_custom_cards', JSON.stringify(Array.from(byId.values())));
+          safeLocalSet('haku_all_custom_cards', JSON.stringify(Array.from(byId.values())), studentId);
         } catch (e) {}
         if (cloudData.wordNames && typeof cloudData.wordNames === 'object') {
           try {
@@ -1352,8 +1522,8 @@
         }
         this.applyLessonHubCloudFields(studentId, cloudData);
         this.ensureStudentBaselineMylist(studentId);
-        localStorage.setItem(targetProgKey, JSON.stringify(targetProg));
-        localStorage.setItem(revKey, String(cloudRev));
+        safeLocalSet(targetProgKey, JSON.stringify(targetProg), studentId);
+        safeLocalSet(revKey, String(cloudRev), studentId);
         if (isActiveStudent) {
           this.data = targetProg;
           this.notify();
@@ -1381,7 +1551,7 @@
       if (Array.isArray(cloudData.customCards)) {
         const ccKey = `haku_custom_cards_${studentId}`;
         let localCc = [];
-        try { localCc = JSON.parse(localStorage.getItem(ccKey) || '[]'); } catch (e) { localCc = []; }
+        try { localCc = JSON.parse(safeLocalGet(ccKey) || '[]'); } catch (e) { localCc = []; }
         const beforeCount = Array.isArray(localCc) ? localCc.length : 0;
         const beforeIdsSig = (Array.isArray(localCc) ? localCc.map(c => c && c.id).join('|') : '');
 
@@ -1392,15 +1562,15 @@
 
         const afterIdsSig = combinedCc.map(c => c.id).join('|');
         if (combinedCc.length !== beforeCount || afterIdsSig !== beforeIdsSig) {
-          localStorage.setItem(ccKey, JSON.stringify(combinedCc));
+          safeLocalSet(ccKey, JSON.stringify(combinedCc), studentId);
           modified = true;
         }
 
         // haku_all_custom_cards にも反映（index.html 側で即解決できるよう同期）
         try {
-          const allCc = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
+          const allCc = JSON.parse(safeLocalGet('haku_all_custom_cards') || '[]');
           const mergedAll = dedupeCustomCardsArray([...(Array.isArray(allCc) ? allCc : []), ...combinedCc]);
-          localStorage.setItem('haku_all_custom_cards', JSON.stringify(mergedAll));
+          safeLocalSet('haku_all_custom_cards', JSON.stringify(mergedAll), studentId);
         } catch (e) {}
       }
 
@@ -2131,7 +2301,7 @@
       fcMylist = Array.from(new Set((Array.isArray(fcMylist) ? fcMylist : []).filter(id => id && !removedSet.has(id) && !isForeignExclusiveCardIdForStudent(studentId, id))));
 
       let customCards = [];
-      try { customCards = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentId}`) || '[]'); } catch (e) { customCards = []; }
+      try { customCards = JSON.parse(safeLocalGet(`haku_custom_cards_${studentId}`) || '[]'); } catch (e) { customCards = []; }
       customCards = dedupeCustomCardsArray(customCards).filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)) && !isForeignExclusiveCardIdForStudent(studentId, c.id));
 
       let folderMap = {};
@@ -2170,7 +2340,7 @@
       let targetProg = this.data;
       if (studentId !== activeId) {
         try {
-          targetProg = JSON.parse(localStorage.getItem(`jlpt_progress_${studentId}`) || '{}') || {};
+          targetProg = JSON.parse(safeLocalGet(`jlpt_progress_${studentId}`) || '{}') || {};
         } catch (e) { targetProg = {}; }
       }
       let cleanSavedVocab = (targetProg.savedVocab || []).filter(
@@ -2293,16 +2463,16 @@
           cleanSavedVocab = mergeSavedVocabLists(deltaSavedVocab, existingDoc.savedVocab, removedSet);
 
           try {
-            localStorage.setItem(`haku_removed_ids_${studentId}`, JSON.stringify(Array.from(removedSet)));
-            localStorage.setItem(`haku_mylist_${studentId}`, JSON.stringify(fcMylist));
-            localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(customCards));
-            localStorage.setItem(`haku_mylist_card_map_${studentId}`, JSON.stringify(folderMap));
-            localStorage.setItem(`haku_mylist_folders_${studentId}`, JSON.stringify(mylistFolders));
-            localStorage.setItem(`haku_mylist_meta_${studentId}`, JSON.stringify(mylistMeta));
+            safeLocalSet(`haku_removed_ids_${studentId}`, JSON.stringify(Array.from(removedSet)), studentId);
+            safeLocalSet(`haku_mylist_${studentId}`, JSON.stringify(fcMylist), studentId);
+            safeLocalSet(`haku_custom_cards_${studentId}`, JSON.stringify(customCards), studentId);
+            safeLocalSet(`haku_mylist_card_map_${studentId}`, JSON.stringify(folderMap), studentId);
+            safeLocalSet(`haku_mylist_folders_${studentId}`, JSON.stringify(mylistFolders), studentId);
+            safeLocalSet(`haku_mylist_meta_${studentId}`, JSON.stringify(mylistMeta), studentId);
             const pKey = `jlpt_progress_${studentId}`;
-            const curP = JSON.parse(localStorage.getItem(pKey) || '{}') || {};
+            const curP = JSON.parse(safeLocalGet(pKey) || '{}') || {};
             curP.savedVocab = cleanSavedVocab;
-            localStorage.setItem(pKey, JSON.stringify(curP));
+            safeLocalSet(pKey, JSON.stringify(curP), studentId);
             if (studentId === this.getCurrentStudentId() && this.data) {
               this.data.savedVocab = cleanSavedVocab;
             }
@@ -2314,12 +2484,12 @@
           const mSet = new Set(fcMylist);
           existingDoc.mylist.forEach(id => { if (id && !removedSet.has(id) && !isForeignExclusiveCardIdForStudent(studentId, id)) mSet.add(id); });
           fcMylist = Array.from(mSet);
-          try { localStorage.setItem(`haku_mylist_${studentId}`, JSON.stringify(fcMylist)); } catch (e) {}
+          try { safeLocalSet(`haku_mylist_${studentId}`, JSON.stringify(fcMylist), studentId); } catch (e) {}
         }
         if (Array.isArray(existingDoc.customCards)) {
           customCards = dedupeCustomCardsArray([...customCards, ...existingDoc.customCards])
             .filter(c => !removedSet.has(c.id) && !removedSet.has(normalizeWordKey(c.word)) && !isForeignExclusiveCardIdForStudent(studentId, c.id));
-          try { localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(customCards)); } catch (e) {}
+          try { safeLocalSet(`haku_custom_cards_${studentId}`, JSON.stringify(customCards), studentId); } catch (e) {}
         }
         if (Array.isArray(existingDoc.savedVocab)) {
           cleanSavedVocab = mergeSavedVocabLists(cleanSavedVocab, existingDoc.savedVocab, removedSet);
@@ -2540,6 +2710,14 @@
           reason: 'network_error',
           message: String((err && err.message) || err || '')
         });
+        if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.enqueueOfflineJob === 'function') {
+          window.TabitoStorage.enqueueOfflineJob({
+            id: `mylist_sync_${studentId}`,
+            type: 'mylist_sync',
+            studentId,
+            payload: { forceDeltaCardIds: Array.from(forceDeltaSet) }
+          }).catch(() => {});
+        }
         console.warn('Cloud sync push REST notice:', err);
         return false;
       }
@@ -2685,11 +2863,11 @@
       if (Array.isArray(cloudData.lessonHomework)) {
         const hwKey = `haku_student_homework_${sid}`;
         let localHw = [];
-        try { localHw = JSON.parse(localStorage.getItem(hwKey) || '[]'); } catch (e) { localHw = []; }
+        try { localHw = JSON.parse(safeLocalGet(hwKey) || '[]'); } catch (e) { localHw = []; }
         const mergedHw = this.mergeStudentHomeworkArrays(sid, localHw, cloudData.lessonHomework);
         const nextJson = JSON.stringify(mergedHw);
-        if (nextJson !== localStorage.getItem(hwKey)) {
-          localStorage.setItem(hwKey, nextJson);
+        if (nextJson !== safeLocalGet(hwKey)) {
+          safeLocalSet(hwKey, nextJson, sid);
           hubChanged = true;
         }
       }
@@ -2697,11 +2875,11 @@
       if (Array.isArray(cloudData.lessonDiaries)) {
         const dyKey = `haku_student_diaries_${sid}`;
         let localDy = [];
-        try { localDy = JSON.parse(localStorage.getItem(dyKey) || '[]'); } catch (e) { localDy = []; }
+        try { localDy = JSON.parse(safeLocalGet(dyKey) || '[]'); } catch (e) { localDy = []; }
         const mergedDy = this.mergeStudentDiaryArrays(sid, localDy, cloudData.lessonDiaries);
         const nextJson = JSON.stringify(mergedDy);
-        if (nextJson !== localStorage.getItem(dyKey)) {
-          localStorage.setItem(dyKey, nextJson);
+        if (nextJson !== safeLocalGet(dyKey)) {
+          safeLocalSet(dyKey, nextJson, sid);
           hubChanged = true;
         }
       }
@@ -2709,7 +2887,7 @@
       // 削除済み復習ノートID（墓石）を先に和集合マージしてゾンビ復活を完全防止
       const delKey = `haku_deleted_lesson_reviews_${sid}`;
       let localDel = [];
-      try { localDel = JSON.parse(localStorage.getItem(delKey) || '[]'); } catch (e) { localDel = []; }
+      try { localDel = JSON.parse(safeLocalGet(delKey) || '[]'); } catch (e) { localDel = []; }
       const mergedDelSet = new Set([
         ...(Array.isArray(localDel) ? localDel : []),
         ...(Array.isArray(cloudData.deletedReviewIds) ? cloudData.deletedReviewIds : [])
@@ -2717,8 +2895,8 @@
       const mergedDel = Array.from(mergedDelSet);
       if (mergedDel.length > 0 || Array.isArray(cloudData.deletedReviewIds)) {
         const delJson = JSON.stringify(mergedDel);
-        if (delJson !== localStorage.getItem(delKey)) {
-          localStorage.setItem(delKey, delJson);
+        if (delJson !== safeLocalGet(delKey)) {
+          safeLocalSet(delKey, delJson, sid);
           hubChanged = true;
         }
       }
@@ -2726,11 +2904,11 @@
       if (Array.isArray(cloudData.lessonReviews)) {
         const rvKey = `haku_lesson_reviews_${sid}`;
         let localRv = [];
-        try { localRv = JSON.parse(localStorage.getItem(rvKey) || '[]'); } catch (e) { localRv = []; }
+        try { localRv = JSON.parse(safeLocalGet(rvKey) || '[]'); } catch (e) { localRv = []; }
         const mergedRv = this.mergeStudentReviewArrays(sid, localRv, cloudData.lessonReviews, mergedDel);
         const nextJson = JSON.stringify(mergedRv);
-        if (nextJson !== localStorage.getItem(rvKey)) {
-          localStorage.setItem(rvKey, nextJson);
+        if (nextJson !== safeLocalGet(rvKey)) {
+          safeLocalSet(rvKey, nextJson, sid);
           hubChanged = true;
         }
       }
@@ -2838,10 +3016,10 @@
         let localDy = [];
         let localRv = [];
         let localDel = [];
-        try { localHw = JSON.parse(localStorage.getItem(`haku_student_homework_${sid}`) || '[]'); } catch (e) {}
-        try { localDy = JSON.parse(localStorage.getItem(`haku_student_diaries_${sid}`) || '[]'); } catch (e) {}
-        try { localRv = JSON.parse(localStorage.getItem(`haku_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
-        try { localDel = JSON.parse(localStorage.getItem(`haku_deleted_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
+        try { localHw = JSON.parse(safeLocalGet(`haku_student_homework_${sid}`) || '[]'); } catch (e) {}
+        try { localDy = JSON.parse(safeLocalGet(`haku_student_diaries_${sid}`) || '[]'); } catch (e) {}
+        try { localRv = JSON.parse(safeLocalGet(`haku_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
+        try { localDel = JSON.parse(safeLocalGet(`haku_deleted_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
 
         // クラウド上の相手側更新（生徒の完了・先生の添削・削除墓石）を消さないよう送信前に事前マージ
         try {
@@ -2857,10 +3035,10 @@
               localHw = this.mergeStudentHomeworkArrays(sid, localHw, cd.lessonHomework);
               localDy = this.mergeStudentDiaryArrays(sid, localDy, cd.lessonDiaries);
               localRv = this.mergeStudentReviewArrays(sid, localRv, cd.lessonReviews, localDel);
-              localStorage.setItem(`haku_student_homework_${sid}`, JSON.stringify(localHw));
-              localStorage.setItem(`haku_student_diaries_${sid}`, JSON.stringify(localDy));
-              localStorage.setItem(`haku_lesson_reviews_${sid}`, JSON.stringify(localRv));
-              localStorage.setItem(`haku_deleted_lesson_reviews_${sid}`, JSON.stringify(localDel));
+              safeLocalSet(`haku_student_homework_${sid}`, JSON.stringify(localHw), sid);
+              safeLocalSet(`haku_student_diaries_${sid}`, JSON.stringify(localDy), sid);
+              safeLocalSet(`haku_lesson_reviews_${sid}`, JSON.stringify(localRv), sid);
+              safeLocalSet(`haku_deleted_lesson_reviews_${sid}`, JSON.stringify(localDel), sid);
             }
           }
         } catch (e) {}
@@ -2895,6 +3073,14 @@
         }
         return { ok: false, reason: 'http_error', status: patchResp ? patchResp.status : 0 };
       } catch (e) {
+        if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.enqueueOfflineJob === 'function') {
+          window.TabitoStorage.enqueueOfflineJob({
+            id: `lesson_hub_sync_${sid}`,
+            type: 'lesson_hub_sync',
+            studentId: sid,
+            payload: {}
+          }).catch(() => {});
+        }
         return { ok: false, reason: 'network_error', message: String((e && e.message) || e) };
       }
     }
@@ -2917,7 +3103,7 @@
     buildMasterVocabMaps(studentId) {
       const parseCachedJsonArray = (storageKey) => {
         let raw = null;
-        try { raw = localStorage.getItem(storageKey); } catch (e) {}
+        try { raw = safeLocalGet(storageKey); } catch (e) {}
         if (!raw) return [];
         this._parsedJsonCache = this._parsedJsonCache || {};
         const hit = this._parsedJsonCache[storageKey];
@@ -3208,7 +3394,7 @@
       const fcSet = new Set(fcIds);
       let ccModified = false;
       let customCards = [];
-      try { customCards = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentId}`) || '[]'); } catch (e) {}
+      try { customCards = JSON.parse(safeLocalGet(`haku_custom_cards_${studentId}`) || '[]'); } catch (e) {}
       if (!Array.isArray(customCards)) customCards = [];
 
       (this.data.savedVocab || []).forEach(item => {
@@ -3265,10 +3451,10 @@
       });
 
       if (fcIdsAdded) {
-        try { localStorage.setItem(fcKey, JSON.stringify(Array.from(fcSet))); } catch (e) {}
+        try { safeLocalSet(fcKey, JSON.stringify(Array.from(fcSet)), studentId); } catch (e) {}
       }
       if (ccModified) {
-        try { localStorage.setItem(`haku_custom_cards_${studentId}`, JSON.stringify(dedupeCustomCardsArray(customCards))); } catch (e) {}
+        try { safeLocalSet(`haku_custom_cards_${studentId}`, JSON.stringify(dedupeCustomCardsArray(customCards)), studentId); } catch (e) {}
       }
 
       const finalList = Array.from(unifiedMap.values());
@@ -3726,21 +3912,21 @@
           };
 
           const ccKey = `haku_custom_cards_${studentId}`;
-          const customCards = JSON.parse(localStorage.getItem(ccKey) || '[]');
+          const customCards = JSON.parse(safeLocalGet(ccKey) || '[]');
           const existingIdx = (Array.isArray(customCards) ? customCards : []).findIndex(
             c => c && (c.id === newItem.id || normalizeWordKey(c.word) === wordKey)
           );
           if (existingIdx >= 0) customCards[existingIdx] = cardObj;
           else customCards.unshift(cardObj);
-          localStorage.setItem(ccKey, JSON.stringify(dedupeCustomCardsArray(customCards)));
+          safeLocalSet(ccKey, JSON.stringify(dedupeCustomCardsArray(customCards)), studentId);
 
-          const allCc = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]');
+          const allCc = JSON.parse(safeLocalGet('haku_all_custom_cards') || '[]');
           const allIdx = (Array.isArray(allCc) ? allCc : []).findIndex(
             c => c && (c.id === newItem.id || normalizeWordKey(c.word) === wordKey)
           );
           if (allIdx >= 0) allCc[allIdx] = cardObj;
           else allCc.unshift(cardObj);
-          localStorage.setItem('haku_all_custom_cards', JSON.stringify(dedupeCustomCardsArray(allCc)));
+          safeLocalSet('haku_all_custom_cards', JSON.stringify(dedupeCustomCardsArray(allCc)), studentId);
         }
       } catch (err) {
         console.warn('Sync to flashcard storage warning:', err);
@@ -3795,10 +3981,10 @@
       // 2. フラッシュカードのマイリスト・カスタムカードからも削除
       try {
         const ccKey = `haku_custom_cards_${studentId}`;
-        const customCards = JSON.parse(localStorage.getItem(ccKey) || '[]');
+        const customCards = JSON.parse(safeLocalGet(ccKey) || '[]');
         if (Array.isArray(customCards)) {
           const nextCc = customCards.filter(c => c && normalizeWordKey(c.word) !== cleanWord && !matchingIds.has(c.id));
-          localStorage.setItem(ccKey, JSON.stringify(nextCc));
+          safeLocalSet(ccKey, JSON.stringify(nextCc), studentId);
         }
 
         const fcKey = `haku_mylist_${studentId}`;
