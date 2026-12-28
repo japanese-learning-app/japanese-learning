@@ -1147,8 +1147,8 @@
           statusEl.className = 'tv2-status is-ok';
           if (typeof o.onDeleted === 'function') o.onDeleted(res);
         } catch (err) {
-          statusEl.textContent = (err && (err.message === 'Not signed in' || err.code === 'teacher_role_required'))
-            ? (langJa ? '先生用 Google アカウントでログインしてから発行してください（前の画面の「先生用 Google でログイン」を押してください）。' : 'Please sign in with your Teacher Google account first.')
+          statusEl.textContent = (err && err.message === 'Not signed in')
+            ? (langJa ? '先に Google またはメールアカウントでログインしてください。' : 'Please sign in first.')
             : (err.message || String(err));
           statusEl.className = 'tv2-status is-error';
         }
@@ -1182,7 +1182,13 @@
             <div style="background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:12px 14px;margin-bottom:14px;">
               <div style="font-size:12px;font-weight:700;color:#475467;margin-bottom:6px;">${langJa ? '1. 先生用 Google アカウント接続状態' : '1. Teacher Google Account'}</div>
               ${realUser ? `
-                <div style="font-size:13px;font-weight:700;color:#065F46;margin-bottom:6px;">${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <div style="font-size:13px;font-weight:700;color:#065F46;word-break:break-all;">${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</div>
+                  <div style="display:flex;gap:6px;flex-shrink:0;">
+                    <button type="button" id="tv2-switch-google-btn" style="background:#FFFFFF;border:1px solid #D9DFEA;color:#283655;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;">${langJa ? '別のGoogleに切替' : 'Switch'}</button>
+                    <button type="button" id="tv2-signout-google-btn" style="background:#FFFFFF;border:1px solid #D9DFEA;color:#475467;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;">${langJa ? 'ログアウト' : 'Sign out'}</button>
+                  </div>
+                </div>
                 <div style="font-size:11.5px;color:#475467;margin-bottom:4px;">${langJa ? '先生 UID（Cloudflare の OWNER_TEACHER_UID に設定する値）' : 'Teacher UID (for OWNER_TEACHER_UID)'}</div>
                 <div class="tv2-copy-box" style="margin-top:4px;">
                   <input class="tv2-input" id="tv2-teacher-uid-out" type="text" readonly value="${escapeHtml(realUser.uid)}" />
@@ -1244,6 +1250,30 @@
             const val = backdrop.querySelector('#tv2-teacher-uid-out')?.value || '';
             try { await navigator.clipboard.writeText(val); } catch (e) {}
             copyUidBtn.innerHTML = `${SVG_ICONS.check}<span>${langJa ? '完了' : 'Copied'}</span>`;
+          };
+        }
+        const switchBtn = backdrop.querySelector('#tv2-switch-google-btn');
+        if (switchBtn) {
+          switchBtn.onclick = async () => {
+            try {
+              await this.signInWithGoogle();
+              render();
+              setStatus(langJa ? 'Google アカウントを切り替えました。' : 'Switched Google account.', true);
+            } catch (err) {
+              setStatus(err.message || String(err), false);
+            }
+          };
+        }
+        const signOutBtn = backdrop.querySelector('#tv2-signout-google-btn');
+        if (signOutBtn) {
+          signOutBtn.onclick = async () => {
+            try {
+              await this.signOut();
+              render();
+              setStatus(langJa ? 'Google アカウントからログアウトしました。別のアカウントでログインできます。' : 'Signed out of Google.', true);
+            } catch (err) {
+              setStatus(err.message || String(err), false);
+            }
           };
         }
         backdrop.querySelector('#tv2-open-invite-modal-btn').onclick = () => this.openTeacherInviteModal({ lang: o.lang });

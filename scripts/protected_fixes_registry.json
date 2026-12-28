@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 230,
-  "min_regression_checks": 243,
+  "min_protected_fixes": 231,
+  "min_regression_checks": 244,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1384,6 +1384,12 @@
       "category": "Tabito v2 Google/メール認証の専用Firebaseアプリ完全分離（tabito_v2_auth）による旧@haku.localセッション上書きバグの永久根治",
       "requirement": "js/tabito_platform_v2.js(+public/)で、既存のauth.js/user_progress.jsが使用する[DEFAULT]Firebaseアプリ(haku@haku.local / 0012@haku.local)とは完全に分離した名前付きFirebaseアプリ(tabito_v2_auth)でAuth・Firestoreを初期化し、生徒切替や画面リロード時に旧@haku.local認証が先生のGoogleログインセッションを上書きしてteacher_role_requiredになる問題を永久根治すること。また@haku.localトークンはTabito v2 APIへ一切送信しないガードと、未ログイン時の分かりやすい日本語案内を備えること",
       "automated_check": "verify_all_regressions.py:G214 (Static/Mirror Audit + Real Chrome E2E verifying Named Firebase App tabito_v2_auth Isolation From [DEFAULT] haku@haku.local, Real Google Token Preservation, and Legacy Token Blocking)"
+    },
+    {
+      "id": "FIX-231",
+      "category": "Googleアカウント誤ログイン時の1クリック「別のGoogleに切替」「ログアウト」ボタン追加（講師設定モーダル＆通常ログインモーダル）",
+      "requirement": "js/tabito_platform_v2.js(+public/)のopenTeacherCloudSetupModal()に「別のGoogleに切替」(#tv2-switch-google-btn)と「ログアウト」(#tv2-signout-google-btn)ボタンを、auth.js(+public/)の#uauth-tabito-v2-sectionに「Google切替」(#uauth-tabito-v2-signout-btn)ボタンを実装し、アカウント完全削除に触れることなく1クリックで安全にGoogleアカウントを切り替えられること（スマホ390px横はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G215 (Static/Mirror Audit + Mobile 390px Real Chrome E2E verifying Switch Google Account UID Update, Sign Out -> Login Button Recovery, and Zero Overflow)"
     }
   ]
 }

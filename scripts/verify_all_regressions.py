@@ -21282,6 +21282,113 @@ window.addEventListener('load', () => {
     )
 
     # -----------------------------------------------------------------
+    # [G215] Googleアカウント誤ログイン時の1クリック切替＆ログアウトボタン（講師設定モーダル＆通常ログインモーダル）＋実Chrome E2E (FIX-231)
+    # -----------------------------------------------------------------
+    g215_issues = []
+    _v2_215 = read_text('js/tabito_platform_v2.js')
+    _v2_215_pub = read_text('public/js/tabito_platform_v2.js')
+    _au215 = read_text('auth.js')
+    _au215_pub = read_text('public/auth.js')
+    if _v2_215 != _v2_215_pub: g215_issues.append("js/tabito_platform_v2.js と public/ が不一致")
+    if _au215 != _au215_pub: g215_issues.append("auth.js と public/auth.js が不一致")
+    for _tok215 in ('tv2-switch-google-btn', 'tv2-signout-google-btn', '別のGoogleに切替'):
+        if _tok215 not in _v2_215: g215_issues.append(f"js/tabito_platform_v2.js に '{_tok215}' が欠落")
+    if 'uauth-tabito-v2-signout-btn' not in _au215:
+        g215_issues.append("auth.js に 'uauth-tabito-v2-signout-btn' が欠落")
+
+    def _e2e_run_G215(g215_issues=g215_issues):
+        import http.server as _hs215, threading as _th215, urllib.parse as _up215_url, shutil as _sh215
+
+        _g215_harness = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script src="/js/tabito_platform_v2.js"></script>
+</head><body>
+<script>
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    let cur = { uid: 'uid_wrong_acc', email: 'wrong@example.com', displayName: 'Wrong' };
+    window.TabitoPlatformV2.registerAuthAdapter({
+      getCurrentUser: () => cur,
+      getIdToken: async () => (cur ? 'tok' : null),
+      signInWithGoogle: async () => { cur = { uid: 'uid_right_acc', email: 'contact@tabitojapanese.com', displayName: 'Right' }; return { user: cur }; },
+      signOut: async () => { cur = null; }
+    });
+    window.TabitoPlatformV2.openTeacherCloudSetupModal({ lang: 'ja' });
+    const hasSwitch = !!document.getElementById('tv2-switch-google-btn');
+    const hasSignout = !!document.getElementById('tv2-signout-google-btn');
+    document.getElementById('tv2-switch-google-btn').click();
+    await new Promise(r => setTimeout(r, 50));
+    const afterSwitchUid = document.getElementById('tv2-teacher-uid-out')?.value || '';
+    document.getElementById('tv2-signout-google-btn').click();
+    await new Promise(r => setTimeout(r, 50));
+    const afterSignoutHasLoginBtn = !!document.getElementById('tv2-teacher-google-btn');
+    const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    out.hasSwitch = hasSwitch;
+    out.hasSignout = hasSignout;
+    out.afterSwitchUid = afterSwitchUid;
+    out.afterSignoutHasLoginBtn = afterSignoutHasLoginBtn;
+    out.overflow = overflow;
+    out.ok = hasSwitch && hasSignout && afterSwitchUid === 'uid_right_acc' && afterSignoutHasLoginBtn && overflow <= 2;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g215_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _g215_state = {'event': _th215.Event(), 'result': None}
+
+        class _G215Handler(_hs215.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up215_url.urlparse(self.path).path == '/g215_test.html':
+                    b = _g215_harness.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up215_url.urlparse(self.path).path == '/__g215_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g215_state['result'] = json.loads(raw)
+                    except Exception: _g215_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    _g215_state['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+
+        _srv215 = _hs215.ThreadingHTTPServer(('127.0.0.1', 0), _G215Handler)
+        _port215 = _srv215.server_address[1]
+        _th215.Thread(target=_srv215.serve_forever, daemon=True).start()
+        _pd215 = tempfile.mkdtemp(prefix='g215_chrome_')
+        _proc215 = None
+        try:
+            _proc215 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd215}',
+                 f'http://127.0.0.1:{_port215}/g215_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _g215_state['event'].wait(timeout=18)
+        finally:
+            if _proc215 and _proc215.poll() is None:
+                _proc215.terminate()
+                try: _proc215.wait(timeout=3)
+                except Exception: _proc215.kill()
+            _sh215.rmtree(_pd215, ignore_errors=True)
+            _srv215.shutdown()
+        _res215 = _g215_state['result']
+        if not _res215 or not _res215.get('ok') or _res215.get('errs'):
+            g215_issues.append(f"実Chrome E2E G215: {_res215}")
+
+    _register_g_e2e(
+        'G215', tags=('auth', 'portal'),
+        hints=('js/tabito_platform_v2.js', 'auth.js'),
+        issues=g215_issues, run_fn=_e2e_run_G215,
+        only_if_static_ok=True,
+        fail_fn=lambda g215_issues=g215_issues: fail("G215: Googleアカウント誤ログイン時の1クリック切替＆ログアウトボタン＋実Chrome E2E (FIX-231)", "; ".join(g215_issues[:5])),
+        ok_fn=lambda: ok("G215: Googleアカウント1クリック切替＆ログアウト(講師設定モーダル: 別のGoogleに切替/ログアウト & ログインモーダル: Google切替 & スマホ390横はみ出し0px)実Chrome E2E OK (FIX-231)"),
+    )
+
+    # -----------------------------------------------------------------
     # [G212] 先生管理画面「単語だけ追加」（貼り付け／1語ずつ）＆「まとめて単語配布」授業日選択＋ローカル日付統一＋マイリストカレンダー連動 (FIX-228)
     # -----------------------------------------------------------------
     g212_issues = []

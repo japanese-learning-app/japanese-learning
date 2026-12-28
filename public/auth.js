@@ -2374,8 +2374,13 @@
       if (realUser) {
         box.innerHTML = `
           <div style="background:#F6F8FC; border:1px solid #D9DFEA; border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:0.76rem; font-weight:700; color:#065F46; word-break:break-all;">
-              ${isEn ? 'Google / Tabito Account: ' : 'Google / Tabito 連携済み: '}${String(realUser.email || realUser.displayName || '').replace(/</g, '&lt;')}
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <div style="font-size:0.76rem; font-weight:700; color:#065F46; word-break:break-all;">
+                ${isEn ? 'Google / Tabito Account: ' : 'Google / Tabito 連携済み: '}${String(realUser.email || realUser.displayName || '').replace(/</g, '&lt;')}
+              </div>
+              <button type="button" id="uauth-tabito-v2-signout-btn" onclick="window.TabitoPlatformV2.signOut().then(() => window.AppAuth.refreshTabitoV2ModalSection()).catch(() => {});" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#475467; font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:6px; cursor:pointer;">
+                ${isEn ? 'Switch / Sign out' : 'Google切替'}
+              </button>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" id="uauth-tabito-v2-migrate-btn" onclick="window.AppAuth.closeLoginModal(); window.TabitoPlatformV2.openAuthModal({ mode: 'legacy_claim', lang: window.AppAuth.isEnglishUi() ? 'en' : 'ja' });" style="flex:1; min-width:120px; background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; font-size:0.76rem; font-weight:700; padding:7px 10px; border-radius:8px; cursor:pointer;">
