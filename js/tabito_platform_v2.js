@@ -136,18 +136,70 @@
 
   // ==========================================================================
   // #7 Pluggable Web Auth Adapter (cleanly swappable for Capacitor native later)
+  //    Uses dedicated named Firebase App ('tabito_v2_auth') so legacy auth.js
+  //    (@haku.local) sessions NEVER overwrite or evict the user's real Google/Email Auth!
   // ==========================================================================
+
+  const V2_FIREBASE_APP_NAME = 'tabito_v2_auth';
+
+  function getIsolatedV2FirebaseApp() {
+    if (typeof firebase === 'undefined') return null;
+    const apps = Array.isArray(firebase.apps) ? firebase.apps : [];
+    const existing = apps.find((a) => a && a.name === V2_FIREBASE_APP_NAME);
+    if (existing) return existing;
+    const defApp = apps.find((a) => a && a.name === '[DEFAULT]') || apps[0];
+    const cfg = (defApp && defApp.options) ? defApp.options : null;
+    if (cfg && cfg.apiKey && typeof firebase.initializeApp === 'function') {
+      try {
+        return firebase.initializeApp(cfg, V2_FIREBASE_APP_NAME);
+      } catch (e) {
+        const retry = (Array.isArray(firebase.apps) ? firebase.apps : []).find((a) => a && a.name === V2_FIREBASE_APP_NAME);
+        if (retry) return retry;
+      }
+    }
+    return defApp || null;
+  }
+
+  function isLegacyLocalEmail(email) {
+    const e = String(email || '').toLowerCase();
+    return e.endsWith('@haku.local') || e.endsWith('@student.haku.local');
+  }
 
   function createWebFirebaseAuthAdapter() {
     const getAuth = () => {
       if (typeof firebase === 'undefined' || typeof firebase.auth !== 'function') {
         throw new Error('Firebase Auth SDK is not loaded on this page.');
       }
-      return firebase.auth();
+      const v2App = getIsolatedV2FirebaseApp();
+      return (v2App && typeof v2App.auth === 'function') ? v2App.auth() : firebase.auth();
+    };
+
+    const waitForInitialUser = (auth) => {
+      if (!auth || auth.currentUser) return Promise.resolve(auth ? auth.currentUser : null);
+      if (typeof auth.onAuthStateChanged !== 'function') return Promise.resolve(null);
+      return new Promise((resolve) => {
+        let settled = false;
+        let unsub = null;
+        const done = (u) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { if (typeof unsub === 'function') unsub(); } catch (_) {}
+          resolve(u || null);
+        };
+        const timer = setTimeout(() => done(auth.currentUser || null), 1500);
+        try {
+          unsub = auth.onAuthStateChanged((u) => done(u || null));
+        } catch (_) {
+          done(auth.currentUser || null);
+        }
+      });
     };
 
     return {
-      name: 'web-firebase',
+      name: 'web-firebase-isolated',
+      appName: V2_FIREBASE_APP_NAME,
+      getAuthInstance: getAuth,
       async signInWithGoogle() {
         const auth = getAuth();
         const provider = new firebase.auth.GoogleAuthProvider();
@@ -183,12 +235,26 @@
         return getAuth().signOut();
       },
       async getIdToken(forceRefresh) {
-        const user = getAuth().currentUser;
-        if (!user) return null;
+        const auth = getAuth();
+        const user = auth.currentUser || (await waitForInitialUser(auth));
+        if (!user || isLegacyLocalEmail(user.email)) return null;
         return user.getIdToken(!!forceRefresh);
       },
       getCurrentUser() {
-        try { return getAuth().currentUser || null; } catch (e) { return null; }
+        try {
+          const u = getAuth().currentUser || null;
+          if (!u || isLegacyLocalEmail(u.email)) return null;
+          return u;
+        } catch (e) { return null; }
+      },
+      onAuthStateChanged(cb) {
+        try {
+          const auth = getAuth();
+          if (typeof auth.onAuthStateChanged === 'function') {
+            return auth.onAuthStateChanged((u) => cb((u && !isLegacyLocalEmail(u.email)) ? u : null));
+          }
+        } catch (e) {}
+        return () => {};
       }
     };
   }
@@ -222,7 +288,8 @@
       if (typeof firebase === 'undefined' || typeof firebase.firestore !== 'function') {
         throw new Error('Firebase Firestore SDK is not loaded on this page.');
       }
-      return firebase.firestore();
+      const v2App = getIsolatedV2FirebaseApp();
+      return (v2App && typeof v2App.firestore === 'function') ? v2App.firestore() : firebase.firestore();
     }
 
     // ------------------------------------------------------------------------
@@ -1012,7 +1079,9 @@
           statusEl.className = 'tv2-status is-ok';
           if (typeof o.onCreated === 'function') o.onCreated(res);
         } catch (err) {
-          statusEl.textContent = err.message || String(err);
+          statusEl.textContent = (err && (err.message === 'Not signed in' || err.code === 'teacher_role_required'))
+            ? (langJa ? '先生用 Google アカウントでログインしてから発行してください（前の画面の「先生用 Google でログイン」を押してください）。' : 'Please sign in with your Teacher Google account first.')
+            : (err.message || String(err));
           statusEl.className = 'tv2-status is-error';
         }
       };
@@ -1078,7 +1147,9 @@
           statusEl.className = 'tv2-status is-ok';
           if (typeof o.onDeleted === 'function') o.onDeleted(res);
         } catch (err) {
-          statusEl.textContent = err.message || String(err);
+          statusEl.textContent = (err && (err.message === 'Not signed in' || err.code === 'teacher_role_required'))
+            ? (langJa ? '先生用 Google アカウントでログインしてから発行してください（前の画面の「先生用 Google でログイン」を押してください）。' : 'Please sign in with your Teacher Google account first.')
+            : (err.message || String(err));
           statusEl.className = 'tv2-status is-error';
         }
       };
@@ -1184,6 +1255,12 @@
       backdrop.addEventListener('click', (e) => { if (e.target === backdrop) this.closeActiveModal(); });
       render();
       document.body.appendChild(backdrop);
+      if (this.authAdapter && typeof this.authAdapter.onAuthStateChanged === 'function') {
+        const unsub = this.authAdapter.onAuthStateChanged(() => {
+          if (document.body.contains(backdrop)) render();
+          else try { unsub(); } catch (_) {}
+        });
+      }
       return backdrop;
     }
   }

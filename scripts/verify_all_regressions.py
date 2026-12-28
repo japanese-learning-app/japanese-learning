@@ -21159,6 +21159,129 @@ window.addEventListener('load', () => {
     )
 
     # -----------------------------------------------------------------
+    # [G214] Tabito v2 専用Firebaseアプリ分離(tabito_v2_auth)で旧@haku.localセッションによるGoogleログイン上書きを完全根治＋実Chrome E2E (FIX-230)
+    # -----------------------------------------------------------------
+    g214_issues = []
+    _v2_214 = read_text('js/tabito_platform_v2.js')
+    _v2_214_pub = read_text('public/js/tabito_platform_v2.js')
+    if _v2_214 != _v2_214_pub:
+        g214_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    for _tok214 in ('V2_FIREBASE_APP_NAME', 'tabito_v2_auth', 'getIsolatedV2FirebaseApp', 'isLegacyLocalEmail', 'web-firebase-isolated'):
+        if _tok214 not in _v2_214:
+            g214_issues.append(f"js/tabito_platform_v2.js にセッション分離機構 '{_tok214}' が欠落")
+
+    def _e2e_run_G214(g214_issues=g214_issues):
+        import http.server as _hs214, threading as _th214, urllib.parse as _up214_url, shutil as _sh214
+
+        _g214_harness = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer"></head><body>
+<script>
+// Simulate Firebase compat SDK with [DEFAULT] app signed into legacy haku@haku.local
+// and verify TabitoPlatformV2 initializes separate named app 'tabito_v2_auth' that is NEVER overwritten!
+(function() {
+  const createdApps = [];
+  const defaultAuth = {
+    currentUser: { uid: 'legacy_haku_uid', email: 'haku@haku.local', getIdToken: async () => 'legacy-haku-token' }
+  };
+  const v2Auth = {
+    currentUser: { uid: 'real_google_owner_uid', email: 'contact@tabitojapanese.com', displayName: 'Owner', getIdToken: async () => 'real-google-token' },
+    onAuthStateChanged: (cb) => { cb(v2Auth.currentUser); return () => {}; }
+  };
+  const defApp = { name: '[DEFAULT]', options: { apiKey: 'test-key', projectId: 'japanese-learning-e8a53' }, auth: () => defaultAuth, firestore: () => ({ _src: 'default' }) };
+  createdApps.push(defApp);
+  window.firebase = {
+    apps: createdApps,
+    auth: () => defaultAuth,
+    firestore: () => ({ _src: 'default' }),
+    initializeApp: (cfg, name) => {
+      const appObj = { name: name || '[DEFAULT]', options: cfg, auth: () => (name === 'tabito_v2_auth' ? v2Auth : defaultAuth), firestore: () => ({ _src: name || 'default' }) };
+      createdApps.push(appObj);
+      return appObj;
+    }
+  };
+})();
+</script>
+<script src="/js/tabito_platform_v2.js"></script>
+<script>
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    const v2 = window.TabitoPlatformV2;
+    const realUser = v2.getRealSignedInUser();
+    const tok = await v2.authAdapter.getIdToken(false);
+    const db = v2.getDb();
+    const hasNamedApp = window.firebase.apps.some(a => a && a.name === 'tabito_v2_auth');
+    // Also verify if v2Auth somehow held a legacy @haku.local user, getIdToken rejects it (returns null)
+    const savedUser = window.firebase.apps.find(a => a.name === 'tabito_v2_auth').auth().currentUser;
+    window.firebase.apps.find(a => a.name === 'tabito_v2_auth').auth().currentUser = { uid: 'leg', email: '0012@haku.local', getIdToken: async () => 'bad' };
+    const legacyBlockedTok = await v2.authAdapter.getIdToken(false);
+    window.firebase.apps.find(a => a.name === 'tabito_v2_auth').auth().currentUser = savedUser;
+
+    out.hasNamedApp = hasNamedApp;
+    out.realUid = realUser ? realUser.uid : '';
+    out.tok = tok;
+    out.dbSrc = db ? db._src : '';
+    out.legacyBlocked = (legacyBlockedTok === null);
+    out.ok = hasNamedApp && out.realUid === 'real_google_owner_uid' && tok === 'real-google-token' && out.dbSrc === 'tabito_v2_auth' && out.legacyBlocked;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g214_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _g214_state = {'event': _th214.Event(), 'result': None}
+
+        class _G214Handler(_hs214.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up214_url.urlparse(self.path).path == '/g214_test.html':
+                    b = _g214_harness.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up214_url.urlparse(self.path).path == '/__g214_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g214_state['result'] = json.loads(raw)
+                    except Exception: _g214_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    _g214_state['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+
+        _srv214 = _hs214.ThreadingHTTPServer(('127.0.0.1', 0), _G214Handler)
+        _port214 = _srv214.server_address[1]
+        _th214.Thread(target=_srv214.serve_forever, daemon=True).start()
+        _pd214 = tempfile.mkdtemp(prefix='g214_chrome_')
+        _proc214 = None
+        try:
+            _proc214 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd214}',
+                 f'http://127.0.0.1:{_port214}/g214_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _g214_state['event'].wait(timeout=18)
+        finally:
+            if _proc214 and _proc214.poll() is None:
+                _proc214.terminate()
+                try: _proc214.wait(timeout=3)
+                except Exception: _proc214.kill()
+            _sh214.rmtree(_pd214, ignore_errors=True)
+            _srv214.shutdown()
+        _res214 = _g214_state['result']
+        if not _res214 or not _res214.get('ok') or _res214.get('errs'):
+            g214_issues.append(f"実Chrome E2E G214: {_res214}")
+
+    _register_g_e2e(
+        'G214', tags=('auth', 'portal'),
+        hints=('js/tabito_platform_v2.js',),
+        issues=g214_issues, run_fn=_e2e_run_G214,
+        only_if_static_ok=True,
+        fail_fn=lambda g214_issues=g214_issues: fail("G214: Tabito v2 専用Firebaseアプリ分離(tabito_v2_auth)で旧@haku.localによるGoogleセッション上書き防止＋実Chrome E2E (FIX-230)", "; ".join(g214_issues[:5])),
+        ok_fn=lambda: ok("G214: Tabito v2 専用Firebaseアプリ分離(tabito_v2_auth: [DEFAULT]のhaku@haku.localと完全独立・Google認証UID/トークン不干渉・@haku.localトークン送信遮断)実Chrome E2E OK (FIX-230)"),
+    )
+
+    # -----------------------------------------------------------------
     # [G212] 先生管理画面「単語だけ追加」（貼り付け／1語ずつ）＆「まとめて単語配布」授業日選択＋ローカル日付統一＋マイリストカレンダー連動 (FIX-228)
     # -----------------------------------------------------------------
     g212_issues = []

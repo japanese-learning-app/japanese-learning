@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 229,
-  "min_regression_checks": 242,
+  "min_protected_fixes": 230,
+  "min_regression_checks": 243,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1378,6 +1378,12 @@
       "category": "Cloudflare Workers OWNER_TEACHER_UID 自動オーナー昇格（初回Firestoreドキュメント自動生成）＆ /join?invite=... 専用招待リダイレクトページ(join.html)",
       "requirement": "①workers/tabito-api/src/index.jsで、環境変数OWNER_TEACHER_UIDに一致するFirebase Authユーザー(actor.uid)は初回アクセス時にFirestore users/{uid}が未作成またはrole未設定でも自動でactorRole='owner'として許可し、users/{uid}(role='owner', seatLimit=999)をFirestoreへ自動保存すること。②join.html(+public/)にno-referrer・確定インディゴネイビー(#283655)・絵文字ゼロの招待リダイレクト画面を配置し、/join?invite=<TOKEN>から/app?invite=<TOKEN>へシームレスに遷移させること",
       "automated_check": "verify_all_regressions.py:G213 (Static/Mirror Audit + Real Chrome E2E verifying Fresh OWNER_TEACHER_UID Auto-Bootstrap to Owner + 201 Invite Creation + Firestore Role Persistence, and join.html /app?invite=... Redirect + Mobile 390px Zero Overflow)"
+    },
+    {
+      "id": "FIX-230",
+      "category": "Tabito v2 Google/メール認証の専用Firebaseアプリ完全分離（tabito_v2_auth）による旧@haku.localセッション上書きバグの永久根治",
+      "requirement": "js/tabito_platform_v2.js(+public/)で、既存のauth.js/user_progress.jsが使用する[DEFAULT]Firebaseアプリ(haku@haku.local / 0012@haku.local)とは完全に分離した名前付きFirebaseアプリ(tabito_v2_auth)でAuth・Firestoreを初期化し、生徒切替や画面リロード時に旧@haku.local認証が先生のGoogleログインセッションを上書きしてteacher_role_requiredになる問題を永久根治すること。また@haku.localトークンはTabito v2 APIへ一切送信しないガードと、未ログイン時の分かりやすい日本語案内を備えること",
+      "automated_check": "verify_all_regressions.py:G214 (Static/Mirror Audit + Real Chrome E2E verifying Named Firebase App tabito_v2_auth Isolation From [DEFAULT] haku@haku.local, Real Google Token Preservation, and Legacy Token Blocking)"
     }
   ]
 }
