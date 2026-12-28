@@ -840,6 +840,9 @@
       if (window.UserProgress && typeof window.UserProgress.init === 'function') {
         window.UserProgress.init();
         if (!skipCloudSync && typeof window.UserProgress.syncToCloud === 'function') {
+          if (typeof window.UserProgress.queueForceDeltaCardIds === 'function') {
+            window.UserProgress.queueForceDeltaCardIds(studentId, [cardId]);
+          }
           window.UserProgress.syncToCloud(studentId);
         }
         if (!skipCloudSync && typeof window.UserProgress.broadcastMylistChange === 'function') {
@@ -4352,10 +4355,12 @@
       const rev = revs.find(r => r.id === selectedReviewId);
       if (!rev || !Array.isArray(rev.vocab)) return;
       let addedCount = 0;
+      const addedCardIds = [];
       _batchDeferCardCloudSync = true;
       try {
         rev.vocab.forEach(v => {
           const res = addWordToStudentClassMylist(stId, v, rev.date);
+          if (res && res.cardId) addedCardIds.push(res.cardId);
           if (res.added) addedCount++;
         });
       } finally {
@@ -4363,7 +4368,9 @@
       }
       if (window.UserProgress) {
         if (typeof window.UserProgress.init === 'function') window.UserProgress.init();
-        if (typeof window.UserProgress.syncToCloud === 'function') window.UserProgress.syncToCloud(stId);
+        if (typeof window.UserProgress.syncToCloud === 'function') {
+          window.UserProgress.syncToCloud(stId, { forceDeltaCardIds: addedCardIds });
+        }
         if (typeof window.UserProgress.broadcastMylistChange === 'function') {
           try { window.UserProgress.broadcastMylistChange(stId, false); } catch (e) {}
         }
@@ -5032,19 +5039,21 @@
       const reviewCloudPromise = saveReviews(sid, nextRevs);
 
       let addedCount = 0;
+      const addedCardIds = [];
       let cardsCloudPromise = Promise.resolve(true);
       if (o.autoSaveCards !== false && parsed.vocab.length > 0) {
         _batchDeferCardCloudSync = true;
         try {
           parsed.vocab.forEach(v => {
-            addWordToStudentClassMylist(sid, v, dateVal);
+            const r = addWordToStudentClassMylist(sid, v, dateVal);
+            if (r && r.cardId) addedCardIds.push(r.cardId);
             addedCount++;
           });
         } finally {
           _batchDeferCardCloudSync = false;
         }
         if (window.UserProgress && typeof window.UserProgress.syncToCloud === 'function') {
-          cardsCloudPromise = Promise.resolve(window.UserProgress.syncToCloud(sid)).then(r => r !== false).catch(() => false);
+          cardsCloudPromise = Promise.resolve(window.UserProgress.syncToCloud(sid, { forceDeltaCardIds: addedCardIds })).then(r => r === true).catch(() => false);
         }
         if (window.UserProgress && typeof window.UserProgress.broadcastMylistChange === 'function') {
           try { window.UserProgress.broadcastMylistChange(sid, false); } catch (e) {}
@@ -5127,17 +5136,32 @@
     retryCloudSync(studentId) {
       const sid = String(studentId || getTargetStudentId() || '').trim();
       if (!sid) return Promise.resolve({ ok: false });
+      let localDeltaIds = [];
+      try {
+        const localCc = JSON.parse(localStorage.getItem(`haku_custom_cards_${sid}`) || '[]');
+        if (Array.isArray(localCc)) {
+          localDeltaIds = localCc
+            .filter(c => c && c.id && (!c.studentId || String(c.studentId) === sid))
+            .map(c => String(c.id));
+        }
+      } catch (e) {}
       return Promise.all([
         pushLessonHubCloud(sid),
         (window.UserProgress && typeof window.UserProgress.syncToCloud === 'function')
-          ? Promise.resolve(window.UserProgress.syncToCloud(sid)).then(r => r !== false).catch(() => false)
+          ? Promise.resolve(window.UserProgress.syncToCloud(sid, { forceDeltaCardIds: localDeltaIds })).then(r => r === true).catch(() => false)
           : Promise.resolve(true)
-      ]).then(([revRes, cardOk]) => ({
-        ok: !!(revRes && revRes.ok !== false) && cardOk !== false,
-        reviewOk: !!(revRes && revRes.ok !== false),
-        cardsOk: cardOk !== false,
-        reason: (revRes && revRes.reason) || ''
-      }));
+      ]).then(([revRes, cardOk]) => {
+        const cardsErrorJa = (!cardOk && window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function')
+          ? window.UserProgress.getLastCloudSyncErrorJa(sid)
+          : '';
+        return {
+          ok: !!(revRes && revRes.ok !== false) && cardOk === true,
+          reviewOk: !!(revRes && revRes.ok !== false),
+          cardsOk: cardOk === true,
+          reason: (revRes && revRes.reason) || (!cardOk ? 'cards_sync_failed' : ''),
+          cardsErrorJa
+        };
+      });
     },
 
     addWordsToStudentFromPanel(studentId, rawOrList) {
@@ -5155,12 +5179,14 @@
       }
       let count = 0;
       const addedWords = [];
+      const addedCardIds = [];
       _batchDeferCardCloudSync = true;
       try {
         list.forEach(v => {
           if (v && v.word) {
             const cleanW = normalizeJpWord(v.word);
-            addWordToStudentClassMylist(sid, v);
+            const r = addWordToStudentClassMylist(sid, v);
+            if (r && r.cardId) addedCardIds.push(r.cardId);
             count++;
             if (cleanW && !addedWords.includes(cleanW)) addedWords.push(cleanW);
           }
@@ -5171,7 +5197,7 @@
       let cloudPromise = Promise.resolve(true);
       if (count > 0 && window.UserProgress) {
         if (typeof window.UserProgress.syncToCloud === 'function') {
-          cloudPromise = Promise.resolve(window.UserProgress.syncToCloud(sid)).then(r => r !== false).catch(() => false);
+          cloudPromise = Promise.resolve(window.UserProgress.syncToCloud(sid, { forceDeltaCardIds: addedCardIds })).then(r => r === true).catch(() => false);
         }
         if (typeof window.UserProgress.broadcastMylistChange === 'function') {
           try { window.UserProgress.broadcastMylistChange(sid, false); } catch (e) {}
@@ -5180,7 +5206,7 @@
       if (list.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
         window.SmartDictionary.harvestLessonVocabulary(list, { source: 'teacher_panel_words' });
       }
-      return { ok: true, count: count, addedWords, cloudPromise };
+      return { ok: true, count: count, addedWords, addedCardIds, cloudPromise };
     },
 
     getEffectiveLessonSummary(optStudentId) {

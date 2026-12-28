@@ -9656,6 +9656,313 @@
     return null;
   }
 
+  // =========================================================================
+  // 🛡️ Firestore 1MB上限永久回避（user_progress.js と完全共通スキーマ：mylist_chunks/cc_0..）
+  // =========================================================================
+  const FC_CLOUD_DOC_SAFE_BYTES = 650000;
+  const FC_CLOUD_CHUNK_TARGET_BYTES = 240000;
+  const FC_CLOUD_HEAD_CARDS_BYTES = 120000;
+  const FC_CLOUD_CHUNKS_COL = 'mylist_chunks';
+
+  function fcUtf8ByteLength(str) {
+    const s = String(str || '');
+    if (typeof TextEncoder !== 'undefined') {
+      try { return new TextEncoder().encode(s).length; } catch (e) {}
+    }
+    return unescape(encodeURIComponent(s)).length;
+  }
+
+  function fcEstimateFirestoreBytes(val) {
+    if (val === null || val === undefined || typeof val === 'boolean') return 1;
+    if (typeof val === 'number') return 8;
+    if (typeof val === 'string') return fcUtf8ByteLength(val) + 1;
+    if (Array.isArray(val)) {
+      let sum = 0;
+      for (let i = 0; i < val.length; i++) sum += fcEstimateFirestoreBytes(val[i]);
+      return sum;
+    }
+    if (typeof val === 'object') {
+      let sum = 0;
+      const keys = Object.keys(val);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        if (val[k] === undefined) continue;
+        sum += fcUtf8ByteLength(k) + 1 + fcEstimateFirestoreBytes(val[k]);
+      }
+      return sum;
+    }
+    return 8;
+  }
+
+  function fcToFsValueShared(val) {
+    if (val === null || val === undefined) return { nullValue: null };
+    if (typeof val === 'string') return { stringValue: val };
+    if (typeof val === 'boolean') return { booleanValue: val };
+    if (typeof val === 'number') return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+    if (Array.isArray(val)) {
+      if (val.length === 0) return { arrayValue: {} };
+      return { arrayValue: { values: val.map(fcToFsValueShared) } };
+    }
+    if (typeof val === 'object') {
+      const fields = {};
+      for (const [k, v] of Object.entries(val)) {
+        if (v !== undefined) fields[k] = fcToFsValueShared(v);
+      }
+      if (Object.keys(fields).length === 0) return { mapValue: {} };
+      return { mapValue: { fields } };
+    }
+    return { stringValue: String(val) };
+  }
+
+  function fcGetStudentLang(studentId) {
+    const st = (Array.isArray(students) ? students.find(s => s && String(s.id) === String(studentId)) : null)
+      || (currentStudent && String(currentStudent.id) === String(studentId) ? currentStudent : null)
+      || (window.AppAuth && typeof window.AppAuth.getStudents === 'function' ? window.AppAuth.getStudents().find(s => s && String(s.id) === String(studentId)) : null);
+    return (st && st.lang) || 'en';
+  }
+
+  function fcCompactCustomCardForCloud(card, studentLang) {
+    if (!card || typeof card !== 'object') return card;
+    const lang = studentLang || 'en';
+    const out = { ...card };
+    if (out.meaning && typeof out.meaning === 'object' && !Array.isArray(out.meaning)) {
+      const m = out.meaning;
+      const en = (typeof m.en === 'string') ? m.en : '';
+      const nat = (lang && typeof m[lang] === 'string') ? m[lang] : '';
+      const ja = (typeof m.ja === 'string') ? m.ja : '';
+      const nm = {};
+      if (en) nm.en = en;
+      if (lang && lang !== 'en' && nat && nat !== en) nm[lang] = nat;
+      else if (lang && lang !== 'en' && nat && !en) nm[lang] = nat;
+      if (ja && ja !== en && ja !== nat) nm.ja = ja;
+      Object.keys(m).forEach(k => {
+        if (k === 'en' || k === 'ja' || k === lang) return;
+        const v = m[k];
+        if (!v || typeof v !== 'string') return;
+        if (v !== en && v !== nat) nm[k] = v;
+      });
+      if (Object.keys(nm).length === 0) {
+        if (en) nm.en = en;
+        else if (nat) nm[lang] = nat;
+        else if (ja) nm.ja = ja;
+      }
+      out.meaning = nm;
+    }
+    if (out.example && typeof out.example === 'object' && !Array.isArray(out.example)) {
+      const ex = out.example;
+      const ja = (typeof ex.ja === 'string') ? ex.ja : '';
+      const en = (typeof ex.en === 'string') ? ex.en : '';
+      const nat = (lang && typeof ex[lang] === 'string') ? ex[lang] : '';
+      const ne = {};
+      if (ja) ne.ja = ja;
+      if (en) ne.en = en;
+      if (lang && lang !== 'en' && lang !== 'ja' && nat && nat !== en && nat !== ja) ne[lang] = nat;
+      else if (lang && lang !== 'en' && lang !== 'ja' && nat && !en && nat !== ja) ne[lang] = nat;
+      Object.keys(ex).forEach(k => {
+        if (k === 'ja' || k === 'en' || k === lang) return;
+        const v = ex[k];
+        if (!v || typeof v !== 'string') return;
+        if (v !== en && v !== nat && v !== ja) ne[k] = v;
+      });
+      out.example = ne;
+    }
+    return out;
+  }
+
+  function fcCompactSavedVocabForCloud(savedVocabArr, customCardsArr) {
+    if (!Array.isArray(savedVocabArr) || savedVocabArr.length === 0) return [];
+    const ccIds = new Set();
+    const ccWords = new Set();
+    (Array.isArray(customCardsArr) ? customCardsArr : []).forEach(c => {
+      if (!c || typeof c !== 'object') return;
+      if (c.id) ccIds.add(String(c.id));
+      const w = String(c.word || '').trim();
+      if (w) ccWords.add(w);
+    });
+    return savedVocabArr.map(sv => {
+      if (!sv || typeof sv !== 'object') return sv;
+      const sid = sv.id ? String(sv.id) : '';
+      const w = String(sv.word || '').trim();
+      if (!((sid && ccIds.has(sid)) || (w && ccWords.has(w)))) return sv;
+      const compact = {};
+      if (sv.id) compact.id = sv.id;
+      if (sv.cardId && sv.cardId !== sv.id) compact.cardId = sv.cardId;
+      if (sv.word) compact.word = sv.word;
+      if (sv.reading) compact.reading = sv.reading;
+      if (sv.meaning) {
+        const mStr = String(sv.meaning);
+        compact.meaning = mStr.length > 140 ? mStr.slice(0, 140) : mStr;
+      }
+      if (sv.level) compact.level = sv.level;
+      if (sv.source) compact.source = sv.source;
+      if (sv.isFlashcard) compact.isFlashcard = true;
+      if (sv.addedAt) compact.addedAt = sv.addedAt;
+      if (sv.savedDate) compact.savedDate = sv.savedDate;
+      if (sv.savedAt && !sv.addedAt) compact.savedAt = sv.savedAt;
+      return compact;
+    });
+  }
+
+  function fcSplitCustomCardsIntoChunks(cards, headLimitBytes, chunkLimitBytes) {
+    const list = Array.isArray(cards) ? cards : [];
+    const hLim = (typeof headLimitBytes === 'number' && headLimitBytes >= 0) ? headLimitBytes : FC_CLOUD_HEAD_CARDS_BYTES;
+    const cLim = (typeof chunkLimitBytes === 'number' && chunkLimitBytes > 20000) ? chunkLimitBytes : FC_CLOUD_CHUNK_TARGET_BYTES;
+    const headCards = [];
+    let headBytes = 0;
+    let idx = 0;
+    while (idx < list.length && hLim > 0) {
+      const card = list[idx];
+      const b = fcEstimateFirestoreBytes(card) + 16;
+      if (headBytes + b > hLim) break;
+      headCards.push(card);
+      headBytes += b;
+      idx++;
+    }
+    const chunks = [];
+    let curChunk = [];
+    let curBytes = 0;
+    for (; idx < list.length; idx++) {
+      const card = list[idx];
+      const b = fcEstimateFirestoreBytes(card) + 16;
+      if (curChunk.length > 0 && curBytes + b > cLim) {
+        chunks.push(curChunk);
+        curChunk = [];
+        curBytes = 0;
+      }
+      curChunk.push(card);
+      curBytes += b;
+    }
+    if (curChunk.length > 0) chunks.push(curChunk);
+    return { headCards, chunks };
+  }
+
+  function fcIsSizeError(status, rawText) {
+    const txt = String(rawText || '').toLowerCase();
+    return status === 400 && (
+      txt.includes('maximum size') || txt.includes('1048576') ||
+      txt.includes('too large') || txt.includes('exceeds') || txt.includes('invalid_argument')
+    );
+  }
+
+  function fcDedupeCards(arr) {
+    const out = [];
+    const seenIds = new Set();
+    (Array.isArray(arr) ? arr : []).forEach(c => {
+      if (c && c.id && !seenIds.has(c.id)) {
+        seenIds.add(c.id);
+        out.push(c);
+      }
+    });
+    return out;
+  }
+
+  async function fcHydrateChunksViaRest(studentId, idToken, parsedDoc) {
+    if (!parsedDoc || typeof parsedDoc !== 'object') return { ok: true, data: parsedDoc };
+    const chunkCount = Number(parsedDoc.customCardsChunkCount || 0);
+    if (!(chunkCount > 0)) return { ok: true, data: parsedDoc };
+    const baseChunksUrl = `https://firestore.googleapis.com/v1/projects/${FC_FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${encodeURIComponent(studentId)}/${FC_CLOUD_CHUNKS_COL}`;
+    const byIdx = new Array(chunkCount);
+    let failed = false;
+    await Promise.all(Array.from({ length: chunkCount }, (_, i) => (async () => {
+      try {
+        const res = await fetch(`${baseChunksUrl}/cc_${i}`, { headers: { 'Authorization': `Bearer ${idToken}` } });
+        if (res.status === 404) { byIdx[i] = []; return; }
+        if (!res.ok) { failed = true; byIdx[i] = []; return; }
+        const raw = await res.json();
+        const cardsField = raw && raw.fields && raw.fields.cards;
+        const cards = cardsField ? fromFsValueShared(cardsField) : [];
+        byIdx[i] = Array.isArray(cards) ? cards : [];
+      } catch (e) {
+        failed = true;
+        byIdx[i] = [];
+      }
+    })()));
+    const merged = [...(Array.isArray(parsedDoc.customCards) ? parsedDoc.customCards : [])];
+    for (let i = 0; i < chunkCount; i++) {
+      if (Array.isArray(byIdx[i]) && byIdx[i].length > 0) merged.push(...byIdx[i]);
+    }
+    const nextDoc = { ...parsedDoc, customCards: fcDedupeCards(merged) };
+    if (failed) nextDoc._customCardsIncomplete = true;
+    return { ok: !failed, data: nextDoc };
+  }
+
+  async function fcHydrateChunksViaSdk(docRef, parsedDoc) {
+    if (!parsedDoc || typeof parsedDoc !== 'object') return { ok: true, data: parsedDoc };
+    const chunkCount = Number(parsedDoc.customCardsChunkCount || 0);
+    if (!(chunkCount > 0) || !docRef || typeof docRef.collection !== 'function') return { ok: true, data: parsedDoc };
+    const byIdx = new Array(chunkCount);
+    let failed = false;
+    await Promise.all(Array.from({ length: chunkCount }, (_, i) => (async () => {
+      try {
+        const snap = await docRef.collection(FC_CLOUD_CHUNKS_COL).doc(`cc_${i}`).get();
+        if (snap && snap.exists) {
+          const d = snap.data() || {};
+          byIdx[i] = Array.isArray(d.cards) ? d.cards : [];
+        } else {
+          byIdx[i] = [];
+        }
+      } catch (e) {
+        failed = true;
+        byIdx[i] = [];
+      }
+    })()));
+    const merged = [...(Array.isArray(parsedDoc.customCards) ? parsedDoc.customCards : [])];
+    for (let i = 0; i < chunkCount; i++) {
+      if (Array.isArray(byIdx[i]) && byIdx[i].length > 0) merged.push(...byIdx[i]);
+    }
+    const nextDoc = { ...parsedDoc, customCards: fcDedupeCards(merged) };
+    if (failed) nextDoc._customCardsIncomplete = true;
+    return { ok: !failed, data: nextDoc };
+  }
+
+  async function fcWriteChunksViaRest(studentId, idToken, chunks, oldChunkCount) {
+    const baseChunksUrl = `https://firestore.googleapis.com/v1/projects/${FC_FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${encodeURIComponent(studentId)}/${FC_CLOUD_CHUNKS_COL}`;
+    const nowMs = Date.now();
+    for (let i = 0; i < chunks.length; i++) {
+      const payload = { chunkIndex: i, cards: chunks[i], updatedAtMs: nowMs };
+      const fields = {};
+      const mask = [];
+      for (const [k, v] of Object.entries(payload)) {
+        fields[k] = fcToFsValueShared(v);
+        mask.push(`updateMask.fieldPaths=${encodeURIComponent(k)}`);
+      }
+      const res = await fetch(`${baseChunksUrl}/cc_${i}?${mask.join('&')}`, {
+        method: 'PATCH',
+        headers: { 'Authorization': `Bearer ${idToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields })
+      });
+      if (!res.ok) {
+        let txt = '';
+        try { txt = await res.text(); } catch (e) {}
+        return { ok: false, reason: 'chunk_write_failed', status: res.status, message: txt };
+      }
+    }
+    const oldN = Number(oldChunkCount || 0);
+    for (let i = chunks.length; i < oldN; i++) {
+      try {
+        await fetch(`${baseChunksUrl}/cc_${i}?updateMask.fieldPaths=chunkIndex&updateMask.fieldPaths=cards&updateMask.fieldPaths=updatedAtMs`, {
+          method: 'PATCH',
+          headers: { 'Authorization': `Bearer ${idToken}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { chunkIndex: fcToFsValueShared(i), cards: fcToFsValueShared([]), updatedAtMs: fcToFsValueShared(nowMs) } })
+        });
+      } catch (e) {}
+    }
+    return { ok: true, count: chunks.length };
+  }
+
+  async function fcWriteChunksViaSdk(docRef, chunks, oldChunkCount) {
+    const nowMs = Date.now();
+    const col = docRef.collection(FC_CLOUD_CHUNKS_COL);
+    for (let i = 0; i < chunks.length; i++) {
+      await col.doc(`cc_${i}`).set({ chunkIndex: i, cards: chunks[i], updatedAtMs: nowMs }, { merge: true });
+    }
+    const oldN = Number(oldChunkCount || 0);
+    for (let i = chunks.length; i < oldN; i++) {
+      try { await col.doc(`cc_${i}`).set({ chunkIndex: i, cards: [], updatedAtMs: nowMs }, { merge: true }); } catch (e) {}
+    }
+    return { ok: true, count: chunks.length };
+  }
+
   async function fetchStudentDocViaRest(studentId, passcode) {
     const idToken = await getStudentRestIdToken(studentId, passcode);
     if (!idToken) return { ok: false, exists: false, data: null };
@@ -9669,7 +9976,8 @@
       for (const [k, fv] of Object.entries((rawDoc && rawDoc.fields) || {})) {
         parsed[k] = fromFsValueShared(fv);
       }
-      return { ok: true, exists: true, data: parsed };
+      const hyd = await fcHydrateChunksViaRest(studentId, idToken, parsed);
+      return { ok: true, exists: true, data: hyd.data || parsed };
     } catch (e) {
       return { ok: false, exists: false, data: null };
     }
@@ -9681,46 +9989,44 @@
     const idToken = await getStudentRestIdToken(studentId, passcode);
     if (!idToken) {
       console.warn(`REST auth failed for ${studentId} with candidate passes`);
+      window.__hakuLastFcSyncError = { studentId, reason: 'no_auth_token', status: 401, message: '' };
       return false;
     }
 
-    function toFsValue(val) {
-      if (val === null || val === undefined) return { nullValue: null };
-      if (typeof val === 'string') return { stringValue: val };
-      if (typeof val === 'boolean') return { booleanValue: val };
-      if (typeof val === 'number') return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
-      if (Array.isArray(val)) {
-        if (val.length === 0) return { arrayValue: {} };
-        return { arrayValue: { values: val.map(toFsValue) } };
-      }
-      if (typeof val === 'object') {
-        const fields = {};
-        for (const [k, v] of Object.entries(val)) {
-          if (v !== undefined) fields[k] = toFsValue(v);
-        }
-        if (Object.keys(fields).length === 0) return { mapValue: {} };
-        return { mapValue: { fields } };
-      }
-      return { stringValue: String(val) };
-    }
-
+    const toFsValue = fcToFsValueShared;
     const fromFsValue = fromFsValueShared;
 
-    // ★ 非破壊マージ保証: REST送信前にも必ずクラウド既存データを取得し、既存の mylist / customCards を絶対に上書き消失させない
+    // ★ 非破壊マージ保証: REST送信前にも必ずクラウド既存データ（チャンク含む）を取得し、既存の mylist / customCards を絶対に上書き消失させない
     // ★ さらにクラウド側に localResetRev がある未同期端末からの古い混入データ逆流も完全遮断する
     const forceDeltaIds = Array.isArray(dataToSync._forceDeltaCardIds) ? dataToSync._forceDeltaCardIds : null;
     if ('_forceDeltaCardIds' in dataToSync) {
       delete dataToSync._forceDeltaCardIds;
     }
     const baseDocUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/students/${studentId}`;
+    let oldChunkCount = 0;
+    let existingOtherBytes = 128;
     try {
       const getRes = await fetch(baseDocUrl, { headers: { 'Authorization': `Bearer ${idToken}` } });
       if (getRes.ok) {
         const rawDoc = await getRes.json();
-        const cloudData = {};
+        let cloudData = {};
         for (const [k, fv] of Object.entries((rawDoc && rawDoc.fields) || {})) {
           cloudData[k] = fromFsValue(fv);
         }
+        oldChunkCount = Number(cloudData.customCardsChunkCount || 0);
+        const hyd = await fcHydrateChunksViaRest(studentId, idToken, cloudData);
+        if (!hyd.ok) {
+          window.__hakuLastFcSyncError = { studentId, reason: 'chunk_read_failed', status: 0, message: 'Existing chunks could not be loaded' };
+          return false;
+        }
+        cloudData = hyd.data || cloudData;
+        const incomingKeys = new Set([...Object.keys(dataToSync), 'customCardsChunkCount', 'customCardsChunkVer', 'updatedAt', '_customCardsIncomplete']);
+        Object.keys(cloudData).forEach(k => {
+          if (!incomingKeys.has(k)) {
+            existingOtherBytes += fcUtf8ByteLength(k) + 1 + fcEstimateFirestoreBytes(cloudData[k]);
+          }
+        });
+
         const cloudRev = Number(cloudData.localResetRev || 0);
         const localRev = Number(localStorage.getItem(`haku_synced_rev_${studentId}`) || 0);
         if (cloudRev > 0 && localRev < cloudRev) {
@@ -9803,16 +10109,52 @@
       console.warn(`REST pre-merge note for ${studentId}:`, mergeErr);
     }
 
-    const fields = {};
-    const fieldPaths = [];
-    for (const [k, v] of Object.entries(dataToSync)) {
-      if (k === 'updatedAt') continue;
-      fields[k] = toFsValue(v);
-      fieldPaths.push(`updateMask.fieldPaths=${encodeURIComponent(k)}`);
+    // 非破壊コンパクト化 ＋ 650KB超過時のサブコレクション自動チャンク分割
+    const stuLang = fcGetStudentLang(studentId);
+    const fullCompactedCards = Array.isArray(dataToSync.customCards)
+      ? dataToSync.customCards.map(c => fcCompactCustomCardForCloud(c, stuLang))
+      : null;
+    if (fullCompactedCards !== null) {
+      dataToSync.customCards = fullCompactedCards;
+    }
+    if (Array.isArray(dataToSync.savedVocab)) {
+      dataToSync.savedVocab = fcCompactSavedVocabForCloud(dataToSync.savedVocab, fullCompactedCards || []);
     }
 
-    const docUrl = `${baseDocUrl}?${fieldPaths.join('&')}`;
-    try {
+    const executePatch = async (forceAllToChunks) => {
+      const payloadToSend = { ...dataToSync };
+      delete payloadToSend.updatedAt;
+      let chunks = [];
+      if (Array.isArray(fullCompactedCards)) {
+        const estMain = existingOtherBytes + fcEstimateFirestoreBytes(payloadToSend);
+        const needChunking = !!forceAllToChunks || (estMain > FC_CLOUD_DOC_SAFE_BYTES && fullCompactedCards.length > 0);
+        if (needChunking) {
+          const headBudget = forceAllToChunks ? 0 : Math.max(0, Math.min(FC_CLOUD_HEAD_CARDS_BYTES, FC_CLOUD_DOC_SAFE_BYTES - (estMain - fcEstimateFirestoreBytes(fullCompactedCards)) - 80000));
+          const splitRes = fcSplitCustomCardsIntoChunks(fullCompactedCards, headBudget, FC_CLOUD_CHUNK_TARGET_BYTES);
+          chunks = splitRes.chunks;
+          payloadToSend.customCards = splitRes.headCards;
+          payloadToSend.customCardsChunkCount = chunks.length;
+          payloadToSend.customCardsChunkVer = Date.now();
+        } else {
+          payloadToSend.customCardsChunkCount = 0;
+        }
+      }
+
+      if (chunks.length > 0) {
+        const chRes = await fcWriteChunksViaRest(studentId, idToken, chunks, oldChunkCount);
+        if (!chRes.ok) return { ok: false, status: chRes.status || 0, text: chRes.message || '', reason: chRes.reason || 'chunk_write_failed', chunked: true };
+      } else if (oldChunkCount > 0 && Array.isArray(fullCompactedCards)) {
+        await fcWriteChunksViaRest(studentId, idToken, [], oldChunkCount);
+      }
+
+      const fields = {};
+      const fieldPaths = [];
+      for (const [k, v] of Object.entries(payloadToSend)) {
+        if (k === 'updatedAt') continue;
+        fields[k] = toFsValue(v);
+        fieldPaths.push(`updateMask.fieldPaths=${encodeURIComponent(k)}`);
+      }
+      const docUrl = `${baseDocUrl}?${fieldPaths.join('&')}`;
       const patchRes = await fetch(docUrl, {
         method: 'PATCH',
         headers: {
@@ -9821,8 +10163,27 @@
         },
         body: JSON.stringify({ fields })
       });
-      return patchRes.ok;
-    } catch(err) {
+      if (patchRes.ok) return { ok: true, status: patchRes.status };
+      let errTxt = '';
+      try { errTxt = await patchRes.text(); } catch (e) {}
+      return { ok: false, status: patchRes.status, text: errTxt, chunked: chunks.length > 0 };
+    };
+
+    try {
+      let res = await executePatch(false);
+      if (!res.ok && fcIsSizeError(res.status, res.text) && !res.chunked && Array.isArray(fullCompactedCards) && fullCompactedCards.length > 0) {
+        res = await executePatch(true);
+      }
+      if (res.ok) {
+        window.__hakuLastFcSyncError = null;
+        return true;
+      }
+      const reason = res.reason || (fcIsSizeError(res.status, res.text) ? 'size_limit' : (res.status === 403 ? 'permission_denied' : (res.status === 401 ? 'no_auth_token' : 'http_error')));
+      window.__hakuLastFcSyncError = { studentId, reason, status: res.status || 0, message: String(res.text || '').slice(0, 300) };
+      console.warn(`REST PATCH failed for ${studentId}: status=${res.status}, reason=${reason}`);
+      return false;
+    } catch (err) {
+      window.__hakuLastFcSyncError = { studentId, reason: 'network_error', status: 0, message: String((err && err.message) || err || '') };
       console.warn(`REST PATCH error for ${studentId}:`, err);
       return false;
     }
@@ -9860,10 +10221,20 @@
           // Authenticate as target student to satisfy Firestore security rules
           await ensureStudentCloudAuth(studentId, (targetStudent && targetStudent.passcode) || effectivePasscode);
           const docRef = fbDb.collection('students').doc(studentId);
+          let oldChunkCount = 0;
+          let existingOtherBytes = 128;
           try {
             const snap = await docRef.get();
             if (snap.exists) {
-              const cloudData = snap.data() || {};
+              const rawCloudData = snap.data() || {};
+              oldChunkCount = Number(rawCloudData.customCardsChunkCount || 0);
+              const hyd = await fcHydrateChunksViaSdk(docRef, rawCloudData);
+              if (!hyd.ok) throw new Error('SDK chunk read failed');
+              const cloudData = hyd.data || rawCloudData;
+              const managedK = new Set([...Object.keys(payloadToWrite), 'customCardsChunkCount', 'customCardsChunkVer', 'updatedAt', '_customCardsIncomplete']);
+              Object.keys(cloudData).forEach(k => {
+                if (!managedK.has(k)) existingOtherBytes += fcUtf8ByteLength(k) + 1 + fcEstimateFirestoreBytes(cloudData[k]);
+              });
               const cloudRev = Number(cloudData.localResetRev || 0);
               const localRev = Number(localStorage.getItem(`haku_synced_rev_${studentId}`) || 0);
               if (cloudRev > 0 && localRev < cloudRev) {
@@ -9943,6 +10314,26 @@
             }
           } catch (e) {
             console.warn('Pre-push cloud direct merge note:', e);
+          }
+          const stuLangDirect = fcGetStudentLang(studentId);
+          if (Array.isArray(payloadToWrite.customCards)) {
+            payloadToWrite.customCards = payloadToWrite.customCards.map(c => fcCompactCustomCardForCloud(c, stuLangDirect));
+          }
+          if (Array.isArray(payloadToWrite.savedVocab)) {
+            payloadToWrite.savedVocab = fcCompactSavedVocabForCloud(payloadToWrite.savedVocab, payloadToWrite.customCards || []);
+          }
+          const directCardsAll = Array.isArray(payloadToWrite.customCards) ? payloadToWrite.customCards : null;
+          const directEst = existingOtherBytes + fcEstimateFirestoreBytes(payloadToWrite);
+          if (directCardsAll && directEst > FC_CLOUD_DOC_SAFE_BYTES && directCardsAll.length > 0) {
+            const headB = Math.max(0, Math.min(FC_CLOUD_HEAD_CARDS_BYTES, FC_CLOUD_DOC_SAFE_BYTES - (directEst - fcEstimateFirestoreBytes(directCardsAll)) - 80000));
+            const sp = fcSplitCustomCardsIntoChunks(directCardsAll, headB, FC_CLOUD_CHUNK_TARGET_BYTES);
+            await fcWriteChunksViaSdk(docRef, sp.chunks, oldChunkCount);
+            payloadToWrite.customCards = sp.headCards;
+            payloadToWrite.customCardsChunkCount = sp.chunks.length;
+            payloadToWrite.customCardsChunkVer = Date.now();
+          } else if (directCardsAll) {
+            if (oldChunkCount > 0) await fcWriteChunksViaSdk(docRef, [], oldChunkCount);
+            payloadToWrite.customCardsChunkCount = 0;
           }
           await docRef.set(payloadToWrite, { merge: true });
           console.log(`Cloud sync direct pushed for student ${studentId} ☁️`);
@@ -10088,11 +10479,21 @@
         let mergedFolders = targetFolders.slice();
         let mergedMylistMeta = { ...localMylistMeta };
 
-        // ★ クラウドに既にある正しいカード定義を消さないよう、必ずマージしてから保存
+        // ★ クラウドに既にある正しいカード定義（チャンク含む）を消さないよう、必ずマージしてから保存
+        let oldChunkCount = 0;
+        let existingOtherBytes = 128;
         try {
           const snap = await docRef.get();
           if (snap.exists) {
-            const cloudData = snap.data() || {};
+            const rawCloudData = snap.data() || {};
+            oldChunkCount = Number(rawCloudData.customCardsChunkCount || 0);
+            const hyd = await fcHydrateChunksViaSdk(docRef, rawCloudData);
+            if (!hyd.ok) throw new Error('SDK chunk read failed');
+            const cloudData = hyd.data || rawCloudData;
+            const managedSet = new Set(['mylist', 'folders', 'cardFolderMap', 'mylistMeta', 'customCards', 'customCardsChunkCount', 'customCardsChunkVer', 'savedVocab', 'removedIds', 'wordNames', 'updatedAt', '_customCardsIncomplete']);
+            Object.keys(cloudData).forEach(k => {
+              if (!managedSet.has(k)) existingOtherBytes += fcUtf8ByteLength(k) + 1 + fcEstimateFirestoreBytes(cloudData[k]);
+            });
             // ★ サーバー側で混入浄化 (localResetRev) が実施済みなら、古いローカルからの逆流プッシュを即中止し正本を取り込む
             const cloudRev = Number(cloudData.localResetRev || 0);
             const localRev = Number(localStorage.getItem(`haku_synced_rev_${studentId}`) || 0);
@@ -10175,18 +10576,37 @@
           console.warn('Pre-push cloud merge note:', e);
         }
 
+        const stuLangPush = fcGetStudentLang(studentId);
+        const compactedPushCards = customCardsToSync
+          .filter(c => !isCorruptedCard(c) && !isForeignExclusiveCardIdForStudent(studentId, c.id))
+          .map(c => fcCompactCustomCardForCloud(c, stuLangPush));
+        const compactedPushSaved = fcCompactSavedVocabForCloud(mergedSavedVocab, compactedPushCards);
         const payload = {
           mylist: Array.from(targetMylistSet),
           folders: mergedFolders,
           cardFolderMap: mergedFolderMap,
           mylistMeta: mergedMylistMeta,
-          customCards: customCardsToSync.filter(c => !isCorruptedCard(c) && !isForeignExclusiveCardIdForStudent(studentId, c.id)),
-          savedVocab: mergedSavedVocab,
+          customCards: compactedPushCards,
+          customCardsChunkCount: 0,
+          savedVocab: compactedPushSaved,
           removedIds: Array.from(removedSet),
-          wordNames: wordNamesToSync,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          wordNames: wordNamesToSync
         };
-        await docRef.set(payload, { merge: true });
+        const estPushBytes = existingOtherBytes + fcEstimateFirestoreBytes(payload);
+        if (estPushBytes > FC_CLOUD_DOC_SAFE_BYTES && compactedPushCards.length > 0) {
+          const headB = Math.max(0, Math.min(FC_CLOUD_HEAD_CARDS_BYTES, FC_CLOUD_DOC_SAFE_BYTES - (estPushBytes - fcEstimateFirestoreBytes(compactedPushCards)) - 80000));
+          const sp = fcSplitCustomCardsIntoChunks(compactedPushCards, headB, FC_CLOUD_CHUNK_TARGET_BYTES);
+          await fcWriteChunksViaSdk(docRef, sp.chunks, oldChunkCount);
+          payload.customCards = sp.headCards;
+          payload.customCardsChunkCount = sp.chunks.length;
+          payload.customCardsChunkVer = Date.now();
+        } else if (oldChunkCount > 0) {
+          await fcWriteChunksViaSdk(docRef, [], oldChunkCount);
+        }
+        await docRef.set({
+          ...payload,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
         if (currentStudent && currentStudent.id === studentId) {
           loadMylistForCurrentStudent();
         }
@@ -10238,7 +10658,9 @@
           const snap = await docRef.get();
           if (snap.exists) {
             docExists = true;
-            data = snap.data() || {};
+            const rawSdk = snap.data() || {};
+            const hyd = await fcHydrateChunksViaSdk(docRef, rawSdk);
+            data = hyd.data || rawSdk;
           }
         }
 
@@ -16176,7 +16598,10 @@
       const targetName = (target && target !== 'all' && targetStudentObj) ? targetStudentObj.name : '全員共有デッキ';
       if (syncErrors.length > 0) {
         const warnTitle = `追加完了（一部クラウド同期エラー: ${syncErrors.join(', ')}）`;
-        const warnMsg = `生徒「${targetName}」の端末保存は完了しましたが、Firebaseクラウド同期で一部通信エラーが発生しました。通信環境をご確認ください。`;
+        const errDetail = (window.UserProgress && typeof window.UserProgress.formatCloudSyncErrorJa === 'function' && window.__hakuLastFcSyncError)
+          ? window.UserProgress.formatCloudSyncErrorJa(window.__hakuLastFcSyncError)
+          : 'Firebaseクラウド同期で一部通信エラーが発生しました。通信環境をご確認ください。';
+        const warnMsg = `生徒「${targetName}」の端末保存は完了しましたが、クラウド同期に失敗しました。原因：${errDetail}`;
         showImportBanner(false, warnTitle, warnMsg, addedWords, targetStudentObj);
         showToast(warnTitle, 5200);
       } else {

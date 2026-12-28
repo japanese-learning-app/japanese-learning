@@ -170,14 +170,45 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 4. Transitional Legacy Collection (students/{sid})
+    // 4. Shared Classroom & Self-Evolving Dictionary Collections
+    // =========================================================================
+    match /class_words/{wordId} {
+      allow read: if true;
+      allow write: if isSignedIn()
+        && (request.auth.token.email in ['haku@haku.local', 'admin@haku.local'] || isTeacher());
+    }
+
+    match /shared_dictionary/{wordId} {
+      allow read: if true;
+      allow create, update: if isSignedIn();
+      allow delete: if isSignedIn()
+        && (request.auth.token.email in ['haku@haku.local', 'admin@haku.local'] || isTeacher());
+    }
+
+    match /shared_dictionary_blocklist/{wordId} {
+      allow read: if true;
+      allow write: if isSignedIn()
+        && (request.auth.token.email in ['haku@haku.local', 'admin@haku.local'] || isTeacher());
+    }
+
+    // =========================================================================
+    // 5. Transitional Legacy Collection (students/{sid})
     //    KEEP during student migration window; lock to `if false` once all
     //    existing students have completed 1-tap migration to users/{uid}!
     // =========================================================================
     match /students/{studentId} {
       allow read, write: if isSignedIn()
         && (
-          request.auth.token.email == (studentId + '@student.haku.local')
+          request.auth.token.email == (studentId + '@haku.local')
+          || request.auth.token.email in ['haku@haku.local', 'admin@haku.local']
+          || isOwner()
+        );
+    }
+
+    match /students/{studentId}/{document=**} {
+      allow read, write: if isSignedIn()
+        && (
+          request.auth.token.email == (studentId + '@haku.local')
           || request.auth.token.email in ['haku@haku.local', 'admin@haku.local']
           || isOwner()
         );

@@ -467,7 +467,7 @@ function createDefaultFirestoreAdmin(env, fetcher = fetch) {
 async function verifyLegacyStudentPasscode(env, legacyStudentId, passcode, fetcher = fetch) {
   const apiKey = env.FIREBASE_WEB_API_KEY;
   if (!apiKey) throw new Error('Server missing FIREBASE_WEB_API_KEY');
-  const email = `${legacyStudentId}@student.haku.local`;
+  const email = `${String(legacyStudentId).toLowerCase()}@haku.local`;
   const resp = await fetcher(
     `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`,
     {

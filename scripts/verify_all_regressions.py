@@ -19521,6 +19521,382 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G205: Tabito 1万人規模＆複数講師 本番基盤 Step 1(tabitojapanese.com / Workers全12シナリオ実Chrome検証：非公開R2認証・500KB WebP・日次上限429・複数講師403完全隔離・ワンタイム招待＆再利用409＆席上限402＆先生負担vs生徒自腹非干渉・既存生徒1タップ引継ぎ＆Base64->R2自動変換・削除時R2同時掃除・1ボタン完全退会 / Firestore本ロック＆複合Index / 確定ネイビー3モーダルPC1280＆スマホ390横はみ出し0px) OK (FIX-221)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G206] Firestore 1MB上限永久回避（非破壊コンパクト化＋mylist_chunks自動分割保存/合体読込）＆ localResetRev サイレント破棄根治＆実Chrome E2E (FIX-222)
+    # -----------------------------------------------------------------
+    g206_issues = []
+    _up206 = read_text('user_progress.js')
+    _up206_pub = read_text('public/user_progress.js')
+    _fa206 = read_text('js/app.js')
+    _fa206_pub = read_text('public/js/app.js')
+    _lh206 = read_text('js/lesson_hub.js')
+    _lh206_pub = read_text('public/js/lesson_hub.js')
+    _ap206 = read_text('app.html')
+    _ap206_pub = read_text('public/app.html')
+    _ap206_mob = read_text('📱_日本語学習アプリ.html')
+
+    if _up206 != _up206_pub:
+        g206_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _fa206 != _fa206_pub:
+        g206_issues.append("js/app.js と public/js/app.js が不一致")
+    if _lh206 != _lh206_pub:
+        g206_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if _ap206 != _ap206_pub or _ap206 != _ap206_mob:
+        g206_issues.append("app.html と public/app.html / 📱_日本語学習アプリ.html が不一致")
+
+    for _tok206 in (
+        'CLOUD_DOC_SAFE_BYTES', 'compactCustomCardForCloud', 'compactSavedVocabForCloud',
+        'splitCustomCardsIntoChunks', 'hydrateCloudDocChunksViaRest', 'writeCustomCardChunksViaRest',
+        'queueForceDeltaCardIds', 'formatCloudSyncErrorJa', 'getLastCloudSyncErrorJa', 'isFirestoreSizeError'
+    ):
+        if _tok206 not in _up206:
+            g206_issues.append(f"user_progress.js に必須機能 '{_tok206}' が欠落")
+
+    for _tok206 in (
+        'FC_CLOUD_DOC_SAFE_BYTES', 'fcCompactCustomCardForCloud', 'fcCompactSavedVocabForCloud',
+        'fcSplitCustomCardsIntoChunks', 'fcHydrateChunksViaRest', 'fcWriteChunksViaRest', 'fcIsSizeError'
+    ):
+        if _tok206 not in _fa206:
+            g206_issues.append(f"js/app.js に必須機能 '{_tok206}' が欠落")
+
+    for _tok206 in ('forceDeltaCardIds', 'queueForceDeltaCardIds', 'r === true', 'cardsErrorJa'):
+        if _tok206 not in _lh206:
+            g206_issues.append(f"js/lesson_hub.js に必須機能 '{_tok206}' が欠落")
+
+    if 'getLastCloudSyncErrorJa' not in _ap206:
+        g206_issues.append("app.html にクラウド同期失敗時の日本語原因表示(getLastCloudSyncErrorJa)が欠落")
+
+    def _e2e_run_G206(g206_issues=g206_issues):
+        import http.server as _hs206, threading as _th206, html as _html206, urllib.parse as _up206_url
+
+        def _to_fs_206(v):
+            if v is None: return {'nullValue': None}
+            if isinstance(v, bool): return {'booleanValue': v}
+            if isinstance(v, int): return {'integerValue': str(v)}
+            if isinstance(v, float): return {'doubleValue': v}
+            if isinstance(v, str): return {'stringValue': v}
+            if isinstance(v, list):
+                return {'arrayValue': {}} if not v else {'arrayValue': {'values': [_to_fs_206(x) for x in v]}}
+            if isinstance(v, dict):
+                f = {k: _to_fs_206(val) for k, val in v.items() if val is not None}
+                return {'mapValue': {'fields': f}} if f else {'mapValue': {}}
+            return {'stringValue': str(v)}
+
+        def _from_fs_206(v):
+            if not isinstance(v, dict): return None
+            if 'stringValue' in v: return v['stringValue']
+            if 'booleanValue' in v: return bool(v['booleanValue'])
+            if 'integerValue' in v: return int(v['integerValue'])
+            if 'doubleValue' in v: return float(v['doubleValue'])
+            if 'nullValue' in v: return None
+            if 'arrayValue' in v: return [_from_fs_206(x) for x in v['arrayValue'].get('values', [])]
+            if 'mapValue' in v: return {k: _from_fs_206(val) for k, val in v['mapValue'].get('fields', {}).items()}
+            return None
+
+        def _fs_bytes_206(v):
+            if v is None or isinstance(v, bool): return 1
+            if isinstance(v, (int, float)): return 8
+            if isinstance(v, str): return len(v.encode('utf-8')) + 1
+            if isinstance(v, list): return sum(_fs_bytes_206(x) for x in v)
+            if isinstance(v, dict): return sum(len(k.encode('utf-8')) + 1 + _fs_bytes_206(val) for k, val in v.items())
+            return 8
+
+        # Build Midori-class 450-card bloated Firestore doc (> 1MB if uncompacted/unchunked, with localResetRev=2)
+        _seed_cards_206 = []
+        _seed_sv_206 = []
+        _seed_ml_206 = []
+        _seed_map_206 = {}
+        for _i206 in range(450):
+            _w206 = f"模擬単語{_i206:03d}"
+            _cid206 = f"card_1797000{_i206:06d}_abcde__{_w206}"
+            _m_nat = f"繁體中文意思説明_{_i206:03d}_詳細例句與 nuance 解說文字" * 2
+            _m_en = f"English meaning {_i206:03d} with nuance and context details"
+            _ex_ja = f"<ruby>今日<rt>きょう</rt></ruby>は{_w206}を<ruby>勉強<rt>べんきょう</rt></ruby>して、とても<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>ちました。"
+            _ex_nat = f"今天學習了{_w206}這個實用的日文表達，在日常對話裡非常常出現，老師也仔細說明了使用場景。 ({_i206})" * 2
+            _rel = f"關聯詞與用法說明：{_w206} 的詳細語感、同義詞辨析、口語與書面語差別以及常見搭配範例。 " * 3
+            _seed_cards_206.append({
+                'id': _cid206, 'word': _w206, 'reading': f"もぎたんご{_i206:03d}",
+                'category': '授業で習った言葉', 'studentId': '0012', 'isCustom': True,
+                'meaning': {'ja': _m_nat, 'en': _m_en, 'zh_TW': _m_nat, 'zh_CN': _m_nat, 'zh_HK': _m_nat, 'ko': _m_nat, 'fr': _m_en},
+                'example': {'ja': _ex_ja, 'en': _ex_nat, 'zh_TW': _ex_nat, 'zh_CN': _ex_nat, 'zh_HK': _ex_nat, 'ko': _ex_nat, 'fr': _ex_nat},
+                'related': _rel, 'createdAt': 1797000000000 + _i206
+            })
+            _seed_sv_206.append({
+                'id': _cid206, 'word': _w206, 'reading': f"もぎたんご{_i206:03d}",
+                'meaning': _m_nat, 'level': '授業で習った言葉', 'source': 'flashcard', 'isFlashcard': True,
+                'exampleJa': _ex_ja, 'exampleNative': _ex_nat
+            })
+            _seed_ml_206.append(_cid206)
+            _seed_map_206[_cid206] = 'folder_class_words'
+
+        _mock_store_206 = {
+            'students/0012': {
+                'localResetRev': 2,
+                'mylist': _seed_ml_206,
+                'customCards': _seed_cards_206,
+                'savedVocab': _seed_sv_206,
+                'cardFolderMap': _seed_map_206,
+                'folders': [{'id': 'folder_class_words', 'name': '授業で習った言葉'}],
+                'mylistFolders': [{'id': 'folder_class_words', 'name': '授業で習った言葉'}],
+                'removedIds': [],
+                'mylistMeta': {},
+                'lessonReviews': [{'id': 'rev_pad', 'title': 'padding', 'note': 'x' * 120000}]
+            }
+        }
+        _mock_state_206 = {'failChunks': False, 'maxMainBytes': 0, 'sizeRejects': 0, 'chunkWrites': 0}
+
+        _g206_fetch_bridge = """<script>
+window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+window.__HAKU_ALLOW_MOCK_CLOUD_PULL__ = true;
+(function() {
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    if (url.includes('identitytoolkit.googleapis.com')) {
+      return new Response(JSON.stringify({ idToken: 'mock_tok_0012', localId: 'uid_0012', email: '0012@haku.local', expiresIn: '3600' }), {
+        status: 200, headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    if (url.includes('firestore.googleapis.com')) {
+      const u = new URL(url);
+      const m = u.pathname.match(/\\/documents\\/(.+)$/);
+      const docPath = m ? m[1] : '';
+      return origFetch('/__g206_fs/' + docPath + u.search, {
+        method: (init && init.method) || 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        body: init && init.body ? init.body : undefined
+      });
+    }
+    return origFetch(input, init);
+  };
+})();
+</script>"""
+
+        _g206_teacher_inj = """<script>
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  window.addEventListener('error', e => out.errs.push(String(e.message || e)));
+  try {
+    localStorage.clear();
+    // Simulate teacher on fresh browser where haku_synced_rev_0012 is NOT set (0 < localResetRev=2)
+    await window.AppAuth.login('haku', 'ppooiillkk');
+    await new Promise(r => setTimeout(r, 300));
+    const pasteText = [
+      '想像以上（そうぞういじょう）\\t超出想像 (more than expected)\\t<ruby>京都<rt>きょうと</rt></ruby>の<ruby>紅葉<rt>こうよう</rt></ruby>は<ruby>想像以上<rt>そうぞういじょう</rt></ruby>にきれいでした。\\t京都的紅葉比想像中還要美。\\tよく使う表現',
+      'ほんの一部（ほんのいちぶ）\\t僅僅一小部分 (only a tiny part)\\tこれは<ruby>問題<rt>もんだい</rt></ruby>のほんの<ruby>一部<rt>いちぶ</rt></ruby>にすぎません。\\t這只是問題的一小部分而已。\\t強調表現',
+      '福男（ふくおとこ）\\t福男 (Lucky Man)\\t<ruby>今年<rt>ことし</rt></ruby>の<ruby>福男<rt>ふくおとこ</rt></ruby>が<ruby>決<rt>き</rt></ruby>まりました。\\t今年的福男決定了。\\t日本の行事'
+    ].join('\\n');
+    const res = window.LessonHub.addWordsToStudentFromPanel('0012', pasteText);
+    out.addCount = res ? res.count : 0;
+    out.cloudOk = res && res.cloudPromise ? await res.cloudPromise : false;
+    out.syncedRevAfter = localStorage.getItem('haku_synced_rev_0012');
+    const st = await (await fetch('/__g206_state')).json();
+    out.serverState = st;
+
+    // Step C: Simulate chunk write failure -> must return false & produce Japanese error banner
+    await fetch('/__g206_fail_chunks/1');
+    const form = document.createElement('form');
+    const ta = document.createElement('textarea');
+    ta.name = 'rawData';
+    ta.value = '失敗検証語（しっぱいけんしょうご）\\tFailure Test (test)\\tテストです。\\tTest.\\t注記';
+    form.appendChild(ta);
+    const failRes = await window.dpSubmitTeacherQuickPaste({ preventDefault() {}, target: form }, '0012');
+    out.failCloudOk = failRes ? failRes.cloudOk : null;
+    out.failErrJa = window.UserProgress.getLastCloudSyncErrorJa('0012');
+    await fetch('/__g206_fail_chunks/0');
+
+    out.ok = (
+      out.addCount === 3 &&
+      out.cloudOk === true &&
+      out.syncedRevAfter === '2' &&
+      st.chunkCount >= 1 &&
+      st.mainBytes > 0 && st.mainBytes <= 660000 &&
+      st.totalCards >= 453 &&
+      st.hasNewWords === true &&
+      out.failCloudOk === false &&
+      typeof out.failErrJa === 'string' && out.failErrJa.indexOf('分割クラウド保存') >= 0
+    );
+  } catch (e) {
+    out.errs.push(String(e && e.stack ? e.stack : e));
+  }
+  const d = document.createElement('div');
+  d.id = '__g206_res__';
+  d.textContent = JSON.stringify(out);
+  document.body.appendChild(d);
+});
+</script>"""
+
+        _g206_student_idx_inj = """<script>
+localStorage.clear();
+localStorage.setItem('haku_current_student_id', '0012');
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: [] };
+    window.addEventListener('error', e => out.errs.push(String(e.message || e)));
+    try {
+      if (window.__hakuSyncStudentFromCloud) await window.__hakuSyncStudentFromCloud('0012');
+      if (window.UserProgress && window.UserProgress.syncFromCloud) await window.UserProgress.syncFromCloud();
+      await new Promise(r => setTimeout(r, 400));
+      const navMl = document.getElementById('navMylist');
+      if (navMl) navMl.click();
+      await new Promise(r => setTimeout(r, 300));
+      const unified = window.UserProgress ? window.UserProgress.getUnifiedMylist() : [];
+      const words = new Set(unified.map(u => u && u.word));
+      const mlText = (document.getElementById('viewMylist') || document.body).innerText || '';
+      out.unifiedCount = unified.length;
+      out.hasNew3 = words.has('想像以上') && words.has('ほんの一部') && words.has('福男');
+      out.hasOldEndpoints = words.has('模擬単語000') && words.has('模擬単語449');
+      out.domHasNew3 = mlText.includes('想像以上') && mlText.includes('ほんの一部') && mlText.includes('福男');
+      out.ok = out.hasNew3 && out.hasOldEndpoints && out.domHasNew3 && out.unifiedCount >= 453;
+    } catch (e) {
+      out.errs.push(String(e && e.stack ? e.stack : e));
+    }
+    const d = document.createElement('div');
+    d.id = '__g206_res__';
+    d.textContent = JSON.stringify(out);
+    document.body.appendChild(d);
+  }, 900);
+});
+</script>"""
+
+        _g206_student_app_inj = """<script>
+localStorage.clear();
+localStorage.setItem('haku_current_student_id', '0012');
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: [] };
+    window.addEventListener('error', e => out.errs.push(String(e.message || e)));
+    try {
+      if (window.UserProgress && window.UserProgress.syncFromCloud) await window.UserProgress.syncFromCloud();
+      await new Promise(r => setTimeout(r, 400));
+      const unified = window.UserProgress ? window.UserProgress.getUnifiedMylist() : [];
+      const words = new Set(unified.map(u => u && u.word));
+      out.unifiedCount = unified.length;
+      out.hasNew3 = words.has('想像以上') && words.has('ほんの一部') && words.has('福男');
+      out.hasOldEndpoints = words.has('模擬単語000') && words.has('模擬単語449');
+      out.ok = out.hasNew3 && out.hasOldEndpoints && out.unifiedCount >= 453;
+    } catch (e) {
+      out.errs.push(String(e && e.stack ? e.stack : e));
+    }
+    const d = document.createElement('div');
+    d.id = '__g206_res__';
+    d.textContent = JSON.stringify(out);
+    document.body.appendChild(d);
+  }, 900);
+});
+</script>"""
+
+        class _G206Handler(_hs206.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args):
+                pass
+            def _send_json(self, code, obj):
+                b = json.dumps(obj, ensure_ascii=False).encode('utf-8')
+                self.send_response(code); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+            def do_GET(self):
+                _pu = _up206_url.urlparse(self.path)
+                if _pu.path == '/__g206_fail_chunks/1':
+                    _mock_state_206['failChunks'] = True
+                    return self._send_json(200, {'ok': True})
+                if _pu.path == '/__g206_fail_chunks/0':
+                    _mock_state_206['failChunks'] = False
+                    return self._send_json(200, {'ok': True})
+                if _pu.path == '/__g206_state':
+                    main_d = _mock_store_206.get('students/0012', {})
+                    cc_cnt = int(main_d.get('customCardsChunkCount') or 0)
+                    all_c = list(main_d.get('customCards') or [])
+                    for _ci in range(cc_cnt):
+                        ch = _mock_store_206.get(f'students/0012/mylist_chunks/cc_{_ci}') or {}
+                        all_c.extend(ch.get('cards') or [])
+                    ws = {c.get('word') for c in all_c if isinstance(c, dict)}
+                    return self._send_json(200, {
+                        'chunkCount': cc_cnt,
+                        'mainBytes': _fs_bytes_206(main_d) + 64,
+                        'totalCards': len(ws),
+                        'hasNewWords': all(w in ws for w in ('想像以上', 'ほんの一部', '福男')),
+                        'sizeRejects': _mock_state_206['sizeRejects'],
+                        'chunkWrites': _mock_state_206['chunkWrites']
+                    })
+                if _pu.path.startswith('/__g206_fs/'):
+                    doc_path = _up206_url.unquote(_pu.path[len('/__g206_fs/'):])
+                    doc = _mock_store_206.get(doc_path)
+                    if doc is None:
+                        return self._send_json(404, {'error': {'code': 404, 'message': 'Not found'}})
+                    return self._send_json(200, {'fields': {k: _to_fs_206(v) for k, v in doc.items()}})
+                if _pu.path == '/app_g206_teacher.html':
+                    body = read_text('app.html').replace('<head>', '<head>\n' + _g206_fetch_bridge, 1).replace('</body>', _g206_teacher_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
+                if _pu.path == '/index_g206_stu.html':
+                    body = read_text('index.html').replace('<head>', '<head>\n' + _g206_fetch_bridge, 1).replace('</body>', _g206_student_idx_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
+                if _pu.path == '/app_g206_stu.html':
+                    body = read_text('app.html').replace('<head>', '<head>\n' + _g206_fetch_bridge, 1).replace('</body>', _g206_student_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
+                super().do_GET()
+            def do_PATCH(self):
+                _pu = _up206_url.urlparse(self.path)
+                if not _pu.path.startswith('/__g206_fs/'):
+                    return self._send_json(404, {'error': 'unknown'})
+                doc_path = _up206_url.unquote(_pu.path[len('/__g206_fs/'):])
+                if '/mylist_chunks/' in doc_path and _mock_state_206['failChunks']:
+                    return self._send_json(403, {'error': {'code': 403, 'message': 'Simulated chunk write denied'}})
+                clen = int(self.headers.get('Content-Length', '0'))
+                raw = self.rfile.read(clen).decode('utf-8')
+                payload = json.loads(raw)
+                fields = payload.get('fields') or {}
+                cur = dict(_mock_store_206.get(doc_path) or {})
+                for k, fv in fields.items():
+                    cur[k] = _from_fs_206(fv)
+                sz = _fs_bytes_206(cur) + 64
+                if sz > 1048576:
+                    _mock_state_206['sizeRejects'] += 1
+                    return self._send_json(400, {'error': {'code': 400, 'status': 'INVALID_ARGUMENT', 'message': f'Document exceeds maximum size of 1048576 bytes (got {sz})'}})
+                _mock_store_206[doc_path] = cur
+                if '/mylist_chunks/' in doc_path:
+                    _mock_state_206['chunkWrites'] += 1
+                else:
+                    _mock_state_206['maxMainBytes'] = max(_mock_state_206['maxMainBytes'], sz)
+                return self._send_json(200, {'fields': {k: _to_fs_206(v) for k, v in cur.items()}})
+
+        _srv206 = _hs206.ThreadingHTTPServer(('127.0.0.1', 0), _G206Handler)
+        _port206 = _srv206.server_address[1]
+        _th206.Thread(target=_srv206.serve_forever, daemon=True).start()
+        try:
+            def _run206_page(rel, ws):
+                with tempfile.TemporaryDirectory() as _pd206:
+                    _rr = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={ws}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd206}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=11000', '--dump-dom', f'http://127.0.0.1:{_port206}/{rel}?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=40
+                    )
+                _mm = re.search(r'<div id="__g206_res__">([\s\S]*?)</div>', _rr.stdout)
+                return json.loads(_html206.unescape(_mm.group(1))) if _mm else None
+
+            _r_t = _run206_page('app_g206_teacher.html', '1280,800')
+            if not _r_t or not _r_t.get('ok') or _r_t.get('errs'):
+                g206_issues.append(f"実Chrome E2E G206 先生450語超1MB回避＋localResetRevマージ＋エラー表示: {_r_t}")
+            else:
+                _r_si = _run206_page('index_g206_stu.html', '390,844')
+                _r_sa = _run206_page('app_g206_stu.html', '390,844')
+                if not _r_si or not _r_si.get('ok') or _r_si.get('errs'):
+                    g206_issues.append(f"実Chrome E2E G206 生徒フラッシュカード(index.html)チャンク合体表示: {_r_si}")
+                if not _r_sa or not _r_sa.get('ok') or _r_sa.get('errs'):
+                    g206_issues.append(f"実Chrome E2E G206 生徒ホーム(app.html)チャンク合体表示: {_r_sa}")
+        finally:
+            _srv206.shutdown()
+
+    _register_g_e2e(
+        'G206', tags=('portal', 'mylist', 'flashcards', 'lesson_hub'),
+        hints=('user_progress.js', 'js/app.js', 'js/lesson_hub.js', 'app.html'),
+        issues=g206_issues, run_fn=_e2e_run_G206,
+        only_if_static_ok=True,
+        fail_fn=lambda g206_issues=g206_issues: fail("G206: Firestore 1MB上限永久回避（非破壊コンパクト化＋mylist_chunks自動分割/合体）＆ localResetRev サイレント破棄根治＋実Chrome E2E (FIX-222)", "; ".join(g206_issues[:5])),
+        ok_fn=lambda: ok("G206: Firestore 1MB上限永久回避(非破壊コンパクト化＋650KB超過時 students/{sid}/mylist_chunks/cc_N 自動分割書込＆全画面自動合体読込)・localResetRev サイレント破棄根治(450語+新規3語＝453語をまっさら生徒端末index/appで100%表示)・チャンク失敗時原子保護＆日本語原因バナー実Chrome E2E OK (FIX-222)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

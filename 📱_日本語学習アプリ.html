@@ -10803,8 +10803,8 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="js/smart_dictionary.js?v=6740101230"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=7071414110"></script>
-<script src="user_progress.js?v=2361059381"></script>
-<script src="js/lesson_hub.js?v=3671144196"></script>
+<script src="user_progress.js?v=0910210788"></script>
+<script src="js/lesson_hub.js?v=6333542470"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -25715,7 +25715,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           }
           if (res.cloudPromise) {
             cloudJobs.push(Promise.resolve(res.cloudPromise).then(ok => {
-              if (ok === false) failedNames.push(dpGetStudentDisplayName(sid));
+              if (ok !== true) failedNames.push(dpGetStudentDisplayName(sid));
             }).catch(() => {
               failedNames.push(dpGetStudentDisplayName(sid));
             }));
@@ -25969,16 +25969,20 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       }
       dpShowTmToast('✅ クラウド再同期が完了しました', 4200, 'success');
     } else {
-      dpTeacherSyncNoticeMap[studentId] = { ok: false, msg: '⚠️ 再同期に失敗しました（通信または生徒パスコードをご確認ください）' };
+      const errReasonJa = (res && res.cardsErrorJa)
+        || (window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function' ? window.UserProgress.getLastCloudSyncErrorJa(studentId) : '')
+        || '通信環境または生徒パスコードを確認して、もう一度「再同期」を押してください。';
+      dpTeacherSyncNoticeMap[studentId] = { ok: false, msg: `⚠️ 再同期に失敗しました：${errReasonJa}` };
       if (dpTeacherQuickWordNoticeMap[studentId]) {
         dpTeacherQuickWordNoticeMap[studentId] = {
           ...dpTeacherQuickWordNoticeMap[studentId],
           ok: false,
           title: 'クラウド再同期に失敗しました',
-          detail: '通信環境または生徒パスコードを確認して、もう一度「再同期」を押してください。'
+          detail: errReasonJa,
+          canRetry: true
         };
       }
-      dpShowTmToast('⚠️ 再同期に失敗しました', 5200, 'error');
+      dpShowTmToast(`⚠️ 再同期に失敗しました：${errReasonJa}`, 5800, 'error');
     }
     dpRenderTeacherStudentsPanel();
   };
@@ -26058,18 +26062,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
         dpShowTmToast(`✅ 追加が完了しました！${stuName} さんのマイリストへ ${res.count}語を保存＆クラウド同期しました`, 4500, 'success');
       } else {
+        const errReasonJa = (window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function')
+          ? window.UserProgress.getLastCloudSyncErrorJa(studentId)
+          : '通信環境を確認して「再同期」を押してください。';
         dpTeacherQuickPaste = '';
         dpTeacherQuickWordNoticeMap[studentId] = {
           ok: false,
           title: '端末へ保存済み（クラウド同期に失敗しました）',
-          detail: `${stuName} さんの端末ローカルへ ${res.count}語を保存しましたが、クラウド同期に失敗しました。通信環境を確認して「再同期」を押してください。`,
+          detail: `${stuName} さんの端末ローカルへ ${res.count}語を保存しましたが、クラウド同期に失敗しました。原因：${errReasonJa}`,
           words: addedWords,
           totalCount,
           canRetry: true
         };
         dpRenderTeacherStudentsPanel();
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
-        dpShowTmToast(`⚠️ ${stuName} さんへ ${res.count}語をローカル保存しましたが、クラウド同期に失敗しました`, 5500, 'error');
+        dpShowTmToast(`⚠️ ${stuName} さんへ ${res.count}語をローカル保存しましたが、クラウド同期に失敗しました`, 5800, 'error');
       }
       return { ...res, cloudOk: !!okCloud, totalCount };
     } finally {
@@ -26136,17 +26143,20 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
         dpShowTmToast(`✅ 追加が完了しました！「${jp}」を ${stuName} さんのマイリストへ保存＆クラウド同期しました`, 4500, 'success');
       } else {
+        const errReasonJa = (window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function')
+          ? window.UserProgress.getLastCloudSyncErrorJa(studentId)
+          : '「再同期」を押してください。';
         dpTeacherQuickWordNoticeMap[studentId] = {
           ok: false,
           title: '端末へ保存済み（クラウド同期に失敗しました）',
-          detail: `「${jp}」を ${stuName} さんの端末ローカルへ保存しましたが、クラウド同期に失敗しました。「再同期」を押してください。`,
+          detail: `「${jp}」を ${stuName} さんの端末ローカルへ保存しましたが、クラウド同期に失敗しました。原因：${errReasonJa}`,
           words: [jp],
           totalCount,
           canRetry: true
         };
         dpRenderTeacherStudentsPanel();
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
-        dpShowTmToast(`⚠️ 「${jp}」をローカル保存しましたが、クラウド同期に失敗しました`, 5500, 'error');
+        dpShowTmToast(`⚠️ 「${jp}」をローカル保存しましたが、クラウド同期に失敗しました`, 5800, 'error');
       }
       return { ...res, cloudOk: !!okCloud, totalCount };
     } finally {
