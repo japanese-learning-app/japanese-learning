@@ -716,8 +716,26 @@ export function createWorkerHandler(deps = {}) {
         return jsonResponse({ ok: false, error: 'invalid_token', message: String(err.message || err) }, 401, cors);
       }
 
-      const actorDoc = (await db.getDoc(`users/${actor.uid}`)) || {};
-      const actorRole = actorDoc.role || actor.role || 'student';
+      const ownerUid = String(env.OWNER_TEACHER_UID || '').trim();
+      const isEnvOwner = Boolean(ownerUid && ownerUid !== 'owner_pending' && actor.uid === ownerUid);
+      let actorDoc = (await db.getDoc(`users/${actor.uid}`)) || {};
+      if (isEnvOwner && actorDoc.role !== 'owner') {
+        const ownerPatch = {
+          uid: actor.uid,
+          email: actor.email || actorDoc.email || '',
+          displayName: actor.name || actorDoc.displayName || 'Owner Teacher',
+          role: 'owner',
+          teacherBilling: (actorDoc.teacherBilling && typeof actorDoc.teacherBilling === 'object')
+            ? actorDoc.teacherBilling
+            : { billingMode: 'owner', seatLimit: 999 },
+          updatedAtUtc: nowIso
+        };
+        try {
+          await db.setDoc(`users/${actor.uid}`, ownerPatch, Object.keys(ownerPatch));
+        } catch (_) {}
+        actorDoc = Object.assign({}, actorDoc, ownerPatch);
+      }
+      const actorRole = isEnvOwner ? 'owner' : (actorDoc.role || actor.role || 'student');
 
       // ------------------------------------------------------------------
       // 1. POST /api/media/upload — Private R2 WebP upload with auth + 500KB + daily counter

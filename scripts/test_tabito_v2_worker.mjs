@@ -111,6 +111,7 @@ function createMockEnvAndDeps() {
 
   const tokenUsers = {
     'tok-owner': { uid: 'owner_uid', email: 'owner@tabitojapanese.com', name: 'Owner', role: 'owner' },
+    'tok-env-owner': { uid: 'owner_uid', email: 'contact@tabitojapanese.com', name: 'Owner' },
     'tok-teacherA': { uid: 'teacher_a', email: 'ta@example.com', name: 'Teacher A', role: 'teacher' },
     'tok-teacherB': { uid: 'teacher_b', email: 'tb@example.com', name: 'Teacher B', role: 'teacher' },
     'tok-student1': { uid: 'student_1', email: 's1@example.com', name: 'Student One', role: 'student' },
@@ -467,7 +468,17 @@ export async function runTabitoV2WorkerTests() {
   eq(lk2.headers.get('X-Tabito-Dict-Cache'), 'HIT', 'second lookup R2 HIT');
   eq(getCounts().jotobaFetchCalls, 1, 'still only 1 upstream Jotoba call');
 
-  return { ok: true, scenariosPassed: 12, totalScenariosPassed: 15 };
+  // 12. OWNER_TEACHER_UID auto-bootstrap (fresh Google sign-in with no role claim & no Firestore users/{uid} doc yet!)
+  fsStore.delete('users/owner_uid');
+  const ownerInv = await callWorker(handler, env, '/api/invites/create', {
+    method: 'POST', token: 'tok-env-owner', contentType: 'application/json',
+    body: JSON.stringify({ billingMode: 'teacher_seat', studentLabel: 'Beta Student', studentLang: 'en' })
+  });
+  eq(ownerInv.status, 201, 'env OWNER_TEACHER_UID auto-bootstraps to owner & creates invite 201');
+  const ownerDocAfter = fsStore.get('users/owner_uid');
+  eq(ownerDocAfter && ownerDocAfter.role, 'owner', 'owner doc persisted to Firestore with role=owner');
+
+  return { ok: true, scenariosPassed: 12, totalScenariosPassed: 15, ownerAutoBootstrapPassed: true };
 }
 
 if (typeof process !== 'undefined' && process.versions && process.versions.node) {

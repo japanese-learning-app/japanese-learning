@@ -5326,9 +5326,13 @@
       });
     },
 
-    addWordsToStudentFromPanel(studentId, rawOrList) {
+    addWordsToStudentFromPanel(studentId, rawOrList, explicitDate) {
       const sid = String(studentId || '').trim();
       if (!sid || sid === 'guest') return { ok: false, count: 0 };
+      const rawDate = (explicitDate && typeof explicitDate === 'object')
+        ? String(explicitDate.date || '').trim()
+        : String(explicitDate || '').trim();
+      const dateVal = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : '';
       let list = [];
       if (Array.isArray(rawOrList)) {
         list = rawOrList;
@@ -5347,7 +5351,7 @@
         list.forEach(v => {
           if (v && v.word) {
             const cleanW = normalizeJpWord(v.word);
-            const r = addWordToStudentClassMylist(sid, v);
+            const r = addWordToStudentClassMylist(sid, v, dateVal || undefined);
             if (r && r.cardId) addedCardIds.push(r.cardId);
             count++;
             if (cleanW && !addedWords.includes(cleanW)) addedWords.push(cleanW);
@@ -5368,7 +5372,7 @@
       if (list.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
         window.SmartDictionary.harvestLessonVocabulary(list, { source: 'teacher_panel_words' });
       }
-      return { ok: true, count: count, addedWords, addedCardIds, cloudPromise };
+      return { ok: true, count: count, addedWords, addedCardIds, lessonDate: dateVal || getLocalYmd(new Date()), cloudPromise };
     },
 
     getEffectiveLessonSummary(optStudentId) {

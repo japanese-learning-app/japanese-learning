@@ -21040,6 +21040,325 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G211: Tabito v2 Step 3-B 画面統合(?invite自動起動・ログイン内Google/引継ぎ/退会導線・先生Tabito設定UIDコピー＆招待モーダル・45名生徒の30名ページ送り＆全件検索・LessonHub非公開R2アップロード/署名URL描画/削除時R2同時掃除＆PC1280/スマホ390横はみ出し0px)実Chrome E2E OK (FIX-227)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G213] OWNER_TEACHER_UID 自動オーナー昇格・Firestore初回プロファイル生成 ＆ /join?invite=... リダイレクトページ整備＋実Chrome E2E (FIX-229)
+    # -----------------------------------------------------------------
+    g213_issues = []
+    _w213 = read_text('workers/tabito-api/src/index.js')
+    _jn213 = read_text('join.html')
+    _jn213_pub = read_text('public/join.html')
+    if not _jn213 or _jn213 != _jn213_pub:
+        g213_issues.append("join.html と public/join.html が欠落または不一致")
+    if 'name="referrer" content="no-referrer"' not in _jn213 or '#283655' not in _jn213 or '/app' not in _jn213:
+        g213_issues.append("join.html に no-referrer / #283655 / /app リダイレクトが欠落")
+    for _tok213 in ('isEnvOwner', "ownerUid !== 'owner_pending'", "role: 'owner'", 'seatLimit: 999'):
+        if _tok213 not in _w213:
+            g213_issues.append(f"workers/tabito-api/src/index.js に OWNER自動昇格ロジック '{_tok213}' が欠落")
+
+    def _e2e_run_G213(g213_issues=g213_issues):
+        import http.server as _hs213, threading as _th213, urllib.parse as _up213_url, shutil as _sh213
+
+        _g213_harness = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer"></head><body>
+<script type="module">
+import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    const res = await runTabitoV2WorkerTests();
+    out.workerOk = !!(res && res.ok && res.ownerAutoBootstrapPassed === true);
+    out.ok = out.workerOk;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g213_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _g213_join_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: [] };
+    try {
+      const a = document.getElementById('join-continue-link');
+      const href = a ? a.getAttribute('href') : '';
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.href = href;
+      out.overflow = overflow;
+      out.ok = href.startsWith('/app?') && href.includes('invite=0123456789abcdef0123456789abcdef') && overflow <= 2;
+    } catch (e) { out.errs.push(String(e)); }
+    await fetch('/__g213_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 150);
+});
+</script>"""
+
+        _g213_state = {'event': None, 'result': None}
+
+        class _G213Handler(_hs213.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def guess_type(self, path):
+                if path.endswith('.mjs'): return 'application/javascript; charset=utf-8'
+                return super().guess_type(path)
+            def do_GET(self):
+                _p = _up213_url.urlparse(self.path).path
+                if _p == '/g213_worker.html':
+                    b = _g213_harness.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                if _p == '/g213_join.html':
+                    b = read_text('join.html').replace('</body>', _g213_join_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up213_url.urlparse(self.path).path == '/__g213_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g213_state['result'] = json.loads(raw)
+                    except Exception: _g213_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    if _g213_state['event']: _g213_state['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+
+        _srv213 = _hs213.ThreadingHTTPServer(('127.0.0.1', 0), _G213Handler)
+        _port213 = _srv213.server_address[1]
+        _th213.Thread(target=_srv213.serve_forever, daemon=True).start()
+        try:
+            for _pg213, _ws213 in (
+                ('g213_worker.html', '1280,800'),
+                ('g213_join.html?invite=0123456789abcdef0123456789abcdef&__no_redirect=1', '390,844'),
+            ):
+                _g213_state['event'] = _th213.Event()
+                _g213_state['result'] = None
+                _pd213 = tempfile.mkdtemp(prefix='g213_chrome_')
+                _proc213 = None
+                try:
+                    _proc213 = subprocess.Popen(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws213}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd213}',
+                         f'http://127.0.0.1:{_port213}/{_pg213}'],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                    )
+                    _g213_state['event'].wait(timeout=20)
+                finally:
+                    if _proc213 and _proc213.poll() is None:
+                        _proc213.terminate()
+                        try: _proc213.wait(timeout=3)
+                        except Exception: _proc213.kill()
+                    _sh213.rmtree(_pd213, ignore_errors=True)
+                _res213 = _g213_state['result']
+                if not _res213 or not _res213.get('ok') or _res213.get('errs'):
+                    g213_issues.append(f"実Chrome E2E G213({_pg213.split('?')[0]}/{_ws213}): {_res213}")
+        finally:
+            _srv213.shutdown()
+
+    _register_g_e2e(
+        'G213', tags=('auth', 'portal'),
+        hints=('workers/tabito-api/src/index.js', 'scripts/test_tabito_v2_worker.mjs', 'join.html'),
+        issues=g213_issues, run_fn=_e2e_run_G213,
+        only_if_static_ok=True,
+        fail_fn=lambda g213_issues=g213_issues: fail("G213: OWNER_TEACHER_UID 自動オーナー昇格＆/join招待リダイレクトページ＋実Chrome E2E (FIX-229)", "; ".join(g213_issues[:5])),
+        ok_fn=lambda: ok("G213: OWNER_TEACHER_UID 自動オーナー昇格(初回Firestore未登録＆roleクレーム無しでも自動でowner判定＋users/{uid}自動生成し1回限り招待201発行)＆join.html(/join?invite=...->/app?invite=...・no-referrer・#283655・スマホ390横はみ出し0px)実Chrome E2E OK (FIX-229)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G212] 先生管理画面「単語だけ追加」（貼り付け／1語ずつ）＆「まとめて単語配布」授業日選択＋ローカル日付統一＋マイリストカレンダー連動 (FIX-228)
+    # -----------------------------------------------------------------
+    g212_issues = []
+    _app212 = read_text('app.html')
+    _lh212 = read_text('js/lesson_hub.js')
+    for _r212, _m212 in (
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('js/lesson_hub.js', 'public/js/lesson_hub.js'),
+    ):
+        if read_text(_r212) != read_text(_m212):
+            g212_issues.append(f"{_r212} と {_m212} が不一致")
+    for _tok212_app in (
+        'function dpGetLocalTodayYmd(',
+        'let dpTeacherQuickWordDate = dpGetLocalTodayYmd();',
+        'function dpResolveQuickWordDate(',
+        'id="dp-tm-quickword-date"',
+        'id="dp-tm-batch-date"',
+        'window.LessonHub.addWordsToStudentFromPanel(studentId, raw, dateVal)',
+        'window.LessonHub.addWordsToStudentFromPanel(studentId, [{ word: jp, reading: reading || jp, native: meaning, en: meaning }], dateVal)',
+        'window.LessonHub.addWordsToStudentFromPanel(sid, raw, dateVal)',
+    ):
+        if _tok212_app not in _app212:
+            g212_issues.append(f"app.html に単語だけ追加の日付選択処理 '{_tok212_app}' が欠落")
+    for _tok212_lh in (
+        'addWordsToStudentFromPanel(studentId, rawOrList, explicitDate)',
+        'addWordToStudentClassMylist(sid, v, dateVal || undefined)',
+        'lessonDate: dateVal || getLocalYmd(new Date())',
+    ):
+        if _tok212_lh not in _lh212:
+            g212_issues.append(f"js/lesson_hub.js に単語追加の日付伝播処理 '{_tok212_lh}' が欠落")
+
+    def _e2e_run_G212(g212_issues=g212_issues):
+        import http.server as _hs212, threading as _th212, shutil as _sh212, urllib.parse as _up212
+        _g212_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: [] };
+    try {
+      const auth = window.AppAuth;
+      if (!auth) throw new Error('AppAuth missing');
+      localStorage.clear();
+      await auth.login('haku', 'ppooii0099');
+      if (typeof auth.switchTeacherTargetStudent === 'function') auth.switchTeacherTargetStudent('0020');
+      if (window.UserProgress) {
+        window.UserProgress.syncToCloud = async () => true;
+      }
+      if (typeof window.dpSyncTeacherModeUI === 'function') window.dpSyncTeacherModeUI();
+      if (typeof window.dpOpenHub === 'function') window.dpOpenHub('teacher_students');
+      await new Promise(r => setTimeout(r, 80));
+
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const localToday = `${y}-${m}-${String(now.getDate()).padStart(2, '0')}`;
+      const d05 = `${y}-${m}-05`;
+      const d11 = `${y}-${m}-11`;
+      const d14 = `${y}-${m}-14`;
+
+      // 1) Open quickWord tab -> check default local date & paste with custom date d05
+      window.dpSetTeacherRightTab('quickWord');
+      window.dpSetTeacherQuickWordMode('paste');
+      await new Promise(r => setTimeout(r, 50));
+      const dateInput1 = document.getElementById('dp-tm-quickword-date');
+      out.defaultDateIsLocalToday = !!(dateInput1 && dateInput1.value === localToday);
+      const ovPaste = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      dateInput1.value = d05;
+      dateInput1.dispatchEvent(new Event('change', { bubbles: true }));
+      const pasteForm = document.querySelector('#dp-panel-teacher_students form');
+      pasteForm.querySelector('textarea[name="rawData"]').value = '手土産テスト語\\tてみやげてすとご\\tsmall gift\\n差し入れテスト語\\tさしいれてすとご\\trefreshments';
+      const pasteRes = await window.dpSubmitTeacherQuickPaste({ preventDefault() {}, target: pasteForm }, '0020');
+      await new Promise(r => setTimeout(r, 50));
+      const banner1 = document.getElementById('dp-tm-quickword-status');
+      out.pasteOk = !!(pasteRes && pasteRes.ok && pasteRes.count === 2 && pasteRes.lessonDate === d05);
+      out.pasteBannerHasDate = !!(banner1 && banner1.textContent.includes(d05) && banner1.textContent.includes('手土産テスト語'));
+
+      // 2) Switch to single mode -> verify date d05 persisted, then change to d11 and add 1 word
+      window.dpSetTeacherQuickWordMode('single');
+      await new Promise(r => setTimeout(r, 50));
+      const dateInput2 = document.getElementById('dp-tm-quickword-date');
+      out.datePersistedAcrossMode = !!(dateInput2 && dateInput2.value === d05);
+      const ovSingle = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      dateInput2.value = d11;
+      dateInput2.dispatchEvent(new Event('change', { bubbles: true }));
+      const singleForm = document.querySelector('#dp-panel-teacher_students form');
+      singleForm.querySelector('input[name="jp"]').value = '割り勘テスト語';
+      singleForm.querySelector('input[name="reading"]').value = 'わりかんてすとご';
+      singleForm.querySelector('input[name="meaning"]').value = 'splitting the bill';
+      const singleRes = await window.dpSubmitTeacherQuickSingle({ preventDefault() {}, target: singleForm }, '0020');
+      await new Promise(r => setTimeout(r, 50));
+      const banner2 = document.getElementById('dp-tm-quickword-status');
+      out.singleOk = !!(singleRes && singleRes.ok && singleRes.count === 1 && singleRes.lessonDate === d11);
+      out.singleBannerHasDate = !!(banner2 && banner2.textContent.includes(d11) && banner2.textContent.includes('割り勘テスト語'));
+
+      // 3) Table batch distribute modal -> set d14 and distribute
+      window.dpSetTeacherLayoutMode('C');
+      window.dpToggleTableStudentCheck('0020');
+      window.dpOpenBatchDistributeModal();
+      await new Promise(r => setTimeout(r, 50));
+      const batchDateInput = document.getElementById('dp-tm-batch-date');
+      const ovBatch = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      batchDateInput.value = d14;
+      batchDateInput.dispatchEvent(new Event('change', { bubbles: true }));
+      const batchForm = document.querySelector('#tm-modal-overlay form');
+      batchForm.querySelector('textarea[name="rawData"]').value = '気配りテスト語\\tきくばりてすとご\\tthoughtfulness';
+      const batchRes = await window.dpSubmitBatchDistribute({ preventDefault() {}, target: batchForm });
+      await new Promise(r => setTimeout(r, 50));
+      out.batchOk = !!(batchRes && batchRes.ok && batchRes.count >= 1 && batchRes.lessonDate === d14);
+
+      // 4) Verify savedDate in mylistMeta, UserProgress unified mylist, and Mylist Calendar filtering
+      const meta0020 = JSON.parse(localStorage.getItem('haku_mylist_meta_0020') || '{}');
+      out.metaD05Ok = (meta0020['手土産テスト語']?.savedDate === d05 && meta0020['差し入れテスト語']?.savedDate === d05);
+      out.metaD11Ok = (meta0020['割り勘テスト語']?.savedDate === d11);
+      out.metaD14Ok = (meta0020['気配りテスト語']?.savedDate === d14);
+
+      window.UserProgress.init();
+      const unified = window.UserProgress.getUnifiedMylist();
+      const findDate = (w) => (unified.find(i => i && i.word === w) || {}).savedDate || '';
+      out.unifiedDatesOk = (findDate('手土産テスト語') === d05 && findDate('割り勘テスト語') === d11 && findDate('気配りテスト語') === d14);
+
+      if (typeof openModal === 'function') openModal('mylist');
+      await new Promise(r => setTimeout(r, 60));
+      const c05 = document.querySelector(`.um2-cal-cell[data-um2-date="${d05}"]`);
+      const c11 = document.querySelector(`.um2-cal-cell[data-um2-date="${d11}"]`);
+      const c14 = document.querySelector(`.um2-cal-cell[data-um2-date="${d14}"]`);
+      out.calendarDotsOk = !!(c05 && c05.classList.contains('saved') && c11 && c11.classList.contains('saved') && c14 && c14.classList.contains('saved'));
+      if (c11) c11.click();
+      await new Promise(r => setTimeout(r, 40));
+      const titles11 = Array.from(document.querySelectorAll('#unified-mylist-items-container .um2-row-title')).map(e => e.textContent.trim());
+      out.calendarFilterD11Ok = (titles11.includes('割り勘テスト語') && !titles11.includes('手土産テスト語'));
+
+      out.overflow = Math.max(ovPaste, ovSingle, ovBatch);
+      out.ok = out.defaultDateIsLocalToday && out.pasteOk && out.pasteBannerHasDate && out.datePersistedAcrossMode && out.singleOk && out.singleBannerHasDate && out.batchOk && out.metaD05Ok && out.metaD11Ok && out.metaD14Ok && out.unifiedDatesOk && out.calendarDotsOk && out.calendarFilterD11Ok && out.overflow <= 2;
+      localStorage.clear();
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g212_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 500);
+});
+</script>"""
+        _g212_state = {'event': None, 'result': None}
+
+        class _G212Handler(_hs212.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up212.urlparse(self.path).path == '/g212_test.html':
+                    b = read_text('app.html').replace('</body>', _g212_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up212.urlparse(self.path).path == '/__g212_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g212_state['result'] = json.loads(raw)
+                    except Exception: _g212_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    if _g212_state['event']: _g212_state['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+
+        _srv212 = _hs212.ThreadingHTTPServer(('127.0.0.1', 0), _G212Handler)
+        _port212 = _srv212.server_address[1]
+        _th212.Thread(target=_srv212.serve_forever, daemon=True).start()
+        try:
+            for _ws212 in ('1280,800', '390,844'):
+                _g212_state['event'] = _th212.Event()
+                _g212_state['result'] = None
+                _pd212 = tempfile.mkdtemp(prefix='g212_chrome_')
+                _proc212 = None
+                try:
+                    _proc212 = subprocess.Popen(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws212}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd212}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                         f'http://127.0.0.1:{_port212}/g212_test.html?__e2e_test=1'],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                    )
+                    _g212_state['event'].wait(timeout=22)
+                finally:
+                    if _proc212 and _proc212.poll() is None:
+                        _proc212.terminate()
+                        try: _proc212.wait(timeout=3)
+                        except Exception: _proc212.kill()
+                    _sh212.rmtree(_pd212, ignore_errors=True)
+                _res212 = _g212_state['result']
+                if not _res212 or not _res212.get('ok') or _res212.get('errs'):
+                    g212_issues.append(f"実Chrome E2E G212({_ws212}): {_res212}")
+        finally:
+            _srv212.shutdown()
+
+    _register_g_e2e(
+        'G212', tags=('portal', 'lesson_hub'),
+        hints=('app.html', 'js/lesson_hub.js'),
+        issues=g212_issues, run_fn=_e2e_run_G212,
+        only_if_static_ok=True,
+        fail_fn=lambda g212_issues=g212_issues: fail("G212: 「単語だけ追加」＆「まとめて単語配布」授業日選択＋ローカル日付統一＋カレンダー連動＋実Chrome E2E (FIX-228)", "; ".join(g212_issues[:5])),
+        ok_fn=lambda: ok("G212: 「単語だけ追加」(貼り付け/1語ずつ)＆「まとめて単語配布」授業日選択(#dp-tm-quickword-date/#dp-tm-batch-date)・ローカル今日デフォルト・指定日savedDate/カレンダー連動＆PC1280/スマホ390横はみ出し0px 実Chrome E2E OK (FIX-228)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

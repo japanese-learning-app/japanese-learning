@@ -10806,7 +10806,7 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="js/tabito_platform_v2.js"></script>
 <script src="js/tabito_idb_storage.js"></script>
 <script src="user_progress.js?v=8191102886"></script>
-<script src="js/lesson_hub.js?v=4827158857"></script>
+<script src="js/lesson_hub.js?v=0403139977"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -25196,15 +25196,42 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   let dpTmRosterPage = 1;
   const DP_TM_PAGE_SIZE = 30;
   let dpTeacherLayoutMode = 'A'; // A (default 2-pane) | C (table)
+  function dpGetLocalTodayYmd(d) {
+    const dt = (d instanceof Date && !isNaN(d.getTime())) ? d : new Date();
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
   let dpTeacherRightTab = 'review'; // review | quickWord
   let dpTeacherQuickWordMode = 'paste'; // paste | single
-  let dpTeacherDraftDate = new Date().toISOString().slice(0, 10);
+  let dpTeacherDraftDate = dpGetLocalTodayYmd();
+  let dpTeacherQuickWordDate = dpGetLocalTodayYmd();
   let dpTeacherDraftTitle = '';
   let dpTeacherDraftComment = '';
   let dpTeacherDraftPayload = '';
   let dpTeacherQuickPaste = '';
   const dpTeacherCheckedIds = new Set();
   const dpMemoSaveTimers = {};
+
+  function dpResolveQuickWordDate(formEl) {
+    const fromForm = (formEl && typeof FormData === 'function')
+      ? String(new FormData(formEl).get('date') || '').trim()
+      : '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fromForm)) {
+      dpTeacherQuickWordDate = fromForm;
+      return fromForm;
+    }
+    const dateInput = document.getElementById('dp-tm-quickword-date');
+    const fromInput = dateInput ? String(dateInput.value || '').trim() : '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fromInput)) {
+      dpTeacherQuickWordDate = fromInput;
+      return fromInput;
+    }
+    const fromState = String(dpTeacherQuickWordDate || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fromState)) return fromState;
+    const today = dpGetLocalTodayYmd();
+    dpTeacherQuickWordDate = today;
+    return today;
+  }
 
   function dpShowTmToast(msg, durationMs, variant) {
     let el = document.getElementById('tm-live-toast');
@@ -25724,6 +25751,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#475467;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
       </div>
       <form onsubmit="dpSubmitBatchDistribute(event)" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+        <div style="max-width:190px;">
+          <label class="tm-label" for="dp-tm-batch-date">授業日</label>
+          <input type="date" id="dp-tm-batch-date" name="date" value="${dpEscapeHtml(dpTeacherQuickWordDate)}" onchange="dpTeacherQuickWordDate=this.value" oninput="dpTeacherQuickWordDate=this.value" class="tm-input" />
+        </div>
         <div class="tm-label" style="margin-bottom:0;">
           <span>データ貼り付け</span>
           <button type="button" class="tm-help-btn" onclick="dpOpenPasteHelpModal()" title="使い方">${TM_ICONS.helpCircle}</button>
@@ -25771,7 +25802,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   window.dpSubmitBatchDistribute = async function(e) {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
     const formEl = e && e.target;
-    const raw = String(new FormData(formEl).get('rawData') || '').trim();
+    const fd = new FormData(formEl);
+    const raw = String(fd.get('rawData') || '').trim();
+    const rawDate = String(fd.get('date') || '').trim();
+    const dateVal = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : dpResolveQuickWordDate(formEl);
     const ids = Array.from(dpTeacherCheckedIds);
     if (!raw || !ids.length) return { ok: false };
     const submitBtn = formEl && formEl.querySelector ? formEl.querySelector('button[type="submit"]') : null;
@@ -25788,7 +25822,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (window.LessonHub && typeof window.LessonHub.addWordsToStudentFromPanel === 'function') {
         const cloudJobs = [];
         ids.forEach(sid => {
-          const res = window.LessonHub.addWordsToStudentFromPanel(sid, raw);
+          const res = window.LessonHub.addWordsToStudentFromPanel(sid, raw, dateVal);
           if (!res || !res.ok) {
             if (!firstParseError && res && res.parseError) firstParseError = res.parseError;
             return;
@@ -25820,13 +25854,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         ? {
             ok: true,
             title: '追加が完了しました！',
-            detail: `選択した ${ids.length}名 のフラッシュカード（マイリスト）へ合計 ${totalAdded}件を追加し、クラウド同期が完了しました。`,
+            detail: `選択した ${ids.length}名 のフラッシュカード（マイリスト）へ合計 ${totalAdded}件を追加し、クラウド同期が完了しました（授業日：${dateVal}）。`,
             words: sampleWords
           }
         : {
             ok: false,
             title: '端末へ保存済み（一部クラウド同期エラー）',
-            detail: `${ids.length}名（合計 ${totalAdded}件）をローカル保存しましたが、一部（${failedNames.join('・')}）のクラウド同期に失敗しました。`,
+            detail: `${ids.length}名（合計 ${totalAdded}件・授業日：${dateVal}）をローカル保存しましたが、一部（${failedNames.join('・')}）のクラウド同期に失敗しました。`,
             words: sampleWords
           };
       dpCloseTmModal();
@@ -25834,12 +25868,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
       dpShowTmToast(
         allCloudOk
-          ? `✅ 追加が完了しました！${ids.length}名のマイリストへ合計 ${totalAdded}件を保存＆クラウド同期しました`
+          ? `✅ 追加が完了しました！${ids.length}名のマイリストへ合計 ${totalAdded}件を保存＆クラウド同期しました（${dateVal}）`
           : `⚠️ ${ids.length}名へローカル保存しましたが、一部（${failedNames.join('・')}）のクラウド同期に失敗しました`,
         allCloudOk ? 4500 : 5600,
         allCloudOk ? 'success' : 'error'
       );
-      return { ok: true, count: totalAdded, cloudOk: allCloudOk };
+      return { ok: true, count: totalAdded, lessonDate: dateVal, cloudOk: allCloudOk };
     } finally {
       if (submitBtn && document.body.contains(submitBtn)) {
         submitBtn.disabled = false;
@@ -25864,7 +25898,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     dpEditingReviewId = rid;
     dpEditingReviewStudentId = sid;
     dpTeacherRightTab = 'review';
-    dpTeacherDraftDate = String(rev.date || new Date().toISOString().slice(0, 10)).trim();
+    dpTeacherDraftDate = String(rev.date || dpGetLocalTodayYmd()).trim();
     dpTeacherDraftTitle = String(rev.title || '').trim();
     dpTeacherDraftComment = String(rev.teacherComment || '').trim();
     dpTeacherDraftPayload = (typeof window.LessonHub.exportReviewAsJson === 'function')
@@ -25885,7 +25919,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   window.dpCancelEditStudentReview = function() {
     dpEditingReviewId = '';
     dpEditingReviewStudentId = '';
-    dpTeacherDraftDate = new Date().toISOString().slice(0, 10);
+    dpTeacherDraftDate = dpGetLocalTodayYmd();
     dpTeacherDraftTitle = '';
     dpTeacherDraftComment = '';
     dpTeacherDraftPayload = '';
@@ -25944,7 +25978,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
     if (dpTeacherReviewSubmitting) return { ok: false, reason: 'busy' };
     const fd = new FormData(e.target);
-    const dateVal = String(fd.get('date') || new Date().toISOString().slice(0, 10)).trim();
+    const dateVal = String(fd.get('date') || dpGetLocalTodayYmd()).trim();
     const titleVal = String(fd.get('title') || '').trim();
     const commentVal = String(fd.get('teacherComment') || '').trim();
     const rawVal = String(fd.get('rawData') || '').trim();
@@ -26098,6 +26132,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (dpTeacherQuickWordSubmitting) return { ok: false, reason: 'busy' };
     const formEl = e && e.target;
     const raw = String(new FormData(formEl).get('rawData') || '').trim();
+    const dateVal = dpResolveQuickWordDate(formEl);
     if (!raw) {
       dpShowTmToast('⚠️ 追加する単語データを貼り付けてください', 4200, 'error');
       return { ok: false, reason: 'empty' };
@@ -26114,7 +26149,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       submitBtn.textContent = '追加・クラウド同期中...';
     }
     try {
-      const res = window.LessonHub.addWordsToStudentFromPanel(studentId, raw);
+      const res = window.LessonHub.addWordsToStudentFromPanel(studentId, raw, dateVal);
       if (!res || !res.ok || !(res.count > 0)) {
         const errMsg = (res && res.parseError) ? res.parseError : '単語を認識できませんでした。データの形式をご確認ください。';
         dpTeacherQuickWordNoticeMap[studentId] = {
@@ -26138,13 +26173,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         dpTeacherQuickWordNoticeMap[studentId] = {
           ok: true,
           title: '追加が完了しました！',
-          detail: `${stuName} さんのフラッシュカード（マイリスト）へ ${res.count}語を保存し、クラウド同期が完了しました（マイリスト合計 ${totalCount}語）`,
+          detail: `${stuName} さんのフラッシュカード（マイリスト）へ ${res.count}語を保存し、クラウド同期が完了しました（授業日：${dateVal} ／ マイリスト合計 ${totalCount}語）`,
           words: addedWords,
           totalCount
         };
         dpRenderTeacherStudentsPanel();
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
-        dpShowTmToast(`✅ 追加が完了しました！${stuName} さんのマイリストへ ${res.count}語を保存＆クラウド同期しました`, 4500, 'success');
+        dpShowTmToast(`✅ 追加が完了しました！${stuName} さんのマイリストへ ${res.count}語を保存＆クラウド同期しました（${dateVal}）`, 4500, 'success');
       } else {
         const errReasonJa = (window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function')
           ? window.UserProgress.getLastCloudSyncErrorJa(studentId)
@@ -26153,7 +26188,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         dpTeacherQuickWordNoticeMap[studentId] = {
           ok: false,
           title: '端末へ保存済み（クラウド同期に失敗しました）',
-          detail: `${stuName} さんの端末ローカルへ ${res.count}語を保存しましたが、クラウド同期に失敗しました。原因：${errReasonJa}`,
+          detail: `${stuName} さんの端末ローカルへ ${res.count}語を保存しましたが、クラウド同期に失敗しました（授業日：${dateVal}）。原因：${errReasonJa}`,
           words: addedWords,
           totalCount,
           canRetry: true
@@ -26162,7 +26197,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
         dpShowTmToast(`⚠️ ${stuName} さんへ ${res.count}語をローカル保存しましたが、クラウド同期に失敗しました`, 5800, 'error');
       }
-      return { ...res, cloudOk: !!okCloud, totalCount };
+      return { ...res, lessonDate: dateVal, cloudOk: !!okCloud, totalCount };
     } finally {
       dpTeacherQuickWordSubmitting = false;
       if (submitBtn && document.body.contains(submitBtn)) {
@@ -26181,6 +26216,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const jp = String(fd.get('jp') || '').trim();
     const reading = String(fd.get('reading') || '').trim();
     const meaning = String(fd.get('meaning') || '').trim();
+    const dateVal = dpResolveQuickWordDate(formEl);
     if (!jp || !meaning) {
       dpShowTmToast('⚠️ 日本語と意味・訳の両方を入力してください', 4200, 'error');
       return { ok: false, reason: 'empty' };
@@ -26197,7 +26233,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       submitBtn.textContent = '追加・クラウド同期中...';
     }
     try {
-      const res = window.LessonHub.addWordsToStudentFromPanel(studentId, [{ word: jp, reading: reading || jp, native: meaning, en: meaning }]);
+      const res = window.LessonHub.addWordsToStudentFromPanel(studentId, [{ word: jp, reading: reading || jp, native: meaning, en: meaning }], dateVal);
       if (!res || !res.ok || !(res.count > 0)) {
         dpTeacherQuickWordNoticeMap[studentId] = {
           ok: false,
@@ -26219,13 +26255,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         dpTeacherQuickWordNoticeMap[studentId] = {
           ok: true,
           title: '追加が完了しました！',
-          detail: `「${jp}」を ${stuName} さんのフラッシュカード（マイリスト）へ保存し、クラウド同期が完了しました（マイリスト合計 ${totalCount}語）`,
+          detail: `「${jp}」を ${stuName} さんのフラッシュカード（マイリスト）へ保存し、クラウド同期が完了しました（授業日：${dateVal} ／ マイリスト合計 ${totalCount}語）`,
           words: [jp],
           totalCount
         };
         dpRenderTeacherStudentsPanel();
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
-        dpShowTmToast(`✅ 追加が完了しました！「${jp}」を ${stuName} さんのマイリストへ保存＆クラウド同期しました`, 4500, 'success');
+        dpShowTmToast(`✅ 追加が完了しました！「${jp}」を ${stuName} さんのマイリストへ保存＆クラウド同期しました（${dateVal}）`, 4500, 'success');
       } else {
         const errReasonJa = (window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function')
           ? window.UserProgress.getLastCloudSyncErrorJa(studentId)
@@ -26233,7 +26269,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         dpTeacherQuickWordNoticeMap[studentId] = {
           ok: false,
           title: '端末へ保存済み（クラウド同期に失敗しました）',
-          detail: `「${jp}」を ${stuName} さんの端末ローカルへ保存しましたが、クラウド同期に失敗しました。原因：${errReasonJa}`,
+          detail: `「${jp}」を ${stuName} さんの端末ローカルへ保存しましたが、クラウド同期に失敗しました（授業日：${dateVal}）。原因：${errReasonJa}`,
           words: [jp],
           totalCount,
           canRetry: true
@@ -26242,7 +26278,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
         dpShowTmToast(`⚠️ 「${jp}」をローカル保存しましたが、クラウド同期に失敗しました`, 5800, 'error');
       }
-      return { ...res, cloudOk: !!okCloud, totalCount };
+      return { ...res, lessonDate: dateVal, cloudOk: !!okCloud, totalCount };
     } finally {
       dpTeacherQuickWordSubmitting = false;
       if (submitBtn && document.body.contains(submitBtn)) {
@@ -26612,9 +26648,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                   </form>
                 ` : `
                   <div style="display:flex;flex-direction:column;gap:14px;">
-                    <div class="tm-seg" style="align-self:flex-start;">
-                      <button type="button" class="tm-seg-btn ${dpTeacherQuickWordMode === 'paste' ? 'is-active' : ''}" onclick="dpSetTeacherQuickWordMode('paste')">データ貼り付け（まとめて追加）</button>
-                      <button type="button" class="tm-seg-btn ${dpTeacherQuickWordMode === 'single' ? 'is-active' : ''}" onclick="dpSetTeacherQuickWordMode('single')">1語ずつ入力</button>
+                    <div class="tm-field-row" style="align-items:end;">
+                      <div>
+                        <label class="tm-label" for="dp-tm-quickword-date">授業日</label>
+                        <input type="date" id="dp-tm-quickword-date" name="date" value="${dpEscapeHtml(dpTeacherQuickWordDate)}" onchange="dpTeacherQuickWordDate=this.value" oninput="dpTeacherQuickWordDate=this.value" class="tm-input" />
+                      </div>
+                      <div style="min-width:0;">
+                        <label class="tm-label">追加方法</label>
+                        <div class="tm-seg" style="max-width:100%;flex-wrap:wrap;">
+                          <button type="button" class="tm-seg-btn ${dpTeacherQuickWordMode === 'paste' ? 'is-active' : ''}" onclick="dpSetTeacherQuickWordMode('paste')">データ貼り付け（まとめて追加）</button>
+                          <button type="button" class="tm-seg-btn ${dpTeacherQuickWordMode === 'single' ? 'is-active' : ''}" onclick="dpSetTeacherQuickWordMode('single')">1語ずつ入力</button>
+                        </div>
+                      </div>
                     </div>
                     ${dpTeacherQuickWordMode === 'paste' ? `
                       <form onsubmit="dpSubmitTeacherQuickPaste(event, '${dpEscapeHtml(curId)}')" class="tm-paste-box">

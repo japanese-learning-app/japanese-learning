@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 227,
-  "min_regression_checks": 240,
+  "min_protected_fixes": 229,
+  "min_regression_checks": 242,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1366,6 +1366,18 @@
       "category": "Tabito v2 Step 3-B 画面統合（招待URL自動起動・ログインモーダル内Google/引継ぎ/完全退会導線・先生Tabito設定＆UIDコピー＆1回限り招待発行・30名ページ送り生徒名簿・LessonHub非公開R2写真圧縮アップロード＆署名URL描画＆削除時R2同時掃除）",
       "requirement": "①js/tabito_platform_v2.js(+public/)へgetRealSignedInUser()（旧@haku.localと完全分離）・uploadDataUrlOrBlobToPrivateR2()・hydratePrivateMediaElements()・autoHandleUrlEntry()（?invite= / ?tabito_auth=1 / ?tabito_migrate=1自動起動）・openTeacherCloudSetupModal()（先生Googleログイン・OWNER_TEACHER_UID用UIDワンクリックコピー・1回限り招待モーダル直結）を追加し、app.html/index.html/mypage.html(+public/+📱_日本語学習アプリ.html)へ読み込むこと。②auth.js(+public/)のログインモーダル(#unified-auth-modal)下部にTabito v2非破壊導線(#uauth-tabito-v2-section：Googleログイン/既存ID引継ぎ/連携済み時のアカウント削除)を実装すること。③app.html先生管理画面へ「生徒招待・クラウド設定」ボタン(#dp-tm-cloud-invite-btn)と30名ごとのページ送り(DP_TM_PAGE_SIZE=30・#dp-tm-pagination-bar・全件検索)を実装すること。④js/lesson_hub.js(+public/)で板書・手書き日記・赤ペン添削の非公開R2自動アップロード、署名URL非同期描画(data-r2-media-key)、復習ノート削除時のR2実ファイル同時削除(cleanupDeletedPrivateMediaKeys)を旧@haku.local生徒非破壊で統合すること（PC1280px・スマホ390px横はみ出し0px）",
       "automated_check": "verify_all_regressions.py:G211 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E verifying ?invite Auto-Open Auth Modal, 45-Student Roster 30-Item Pagination + Full Search + Teacher Tabito UID/Invite Modal + Auth Modal V2 Footer, and LessonHub Private R2 WebP Upload -> Signed URL DOM Hydration -> Review Delete R2 Cleanup)"
+    },
+    {
+      "id": "FIX-228",
+      "category": "先生管理画面「単語だけ追加」（まとめて貼り付け／1語ずつ入力）＆「まとめて単語配布」モーダルへの授業日選択(<input type=\"date\">)追加 ＆ ローカル日付デフォルト統一",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の先生管理画面「単語だけ追加」タブに、「復習ノート＋単語を一括登録」と同一デザインの授業日選択(#dp-tm-quickword-date: .tm-field-row + <input type=\"date\">)を「データ貼り付け（まとめて追加）」と「1語ずつ入力」共通で配置し、テーブルビューの「まとめて単語配布」モーダルにも授業日選択(#dp-tm-batch-date)を配置すること。②初期日付はUTCではなくローカル日付(dpGetLocalTodayYmd)とし、深夜時間帯(JST 0:00〜8:59)の前日ズレを防止すること。③js/lesson_hub.js(+public/)のaddWordsToStudentFromPanel(studentId, rawOrList, explicitDate)で指定授業日をaddWordToStudentClassMylist(sid, v, dateVal)へ伝播し、haku_mylist_meta / savedVocab / customCards / マイリストカレンダーへ選択した授業日で正確に保存・同期・日付絞り込みできること（PC1280px・スマホ390px横はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G212 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E verifying Quick-Word Paste Date Picker, Single-Word Date Preservation & Switch, Batch-Distribute Modal Date Picker, Mylist Calendar Date Filtering, Completion Banner Lesson Date Display, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-229",
+      "category": "Cloudflare Workers OWNER_TEACHER_UID 自動オーナー昇格（初回Firestoreドキュメント自動生成）＆ /join?invite=... 専用招待リダイレクトページ(join.html)",
+      "requirement": "①workers/tabito-api/src/index.jsで、環境変数OWNER_TEACHER_UIDに一致するFirebase Authユーザー(actor.uid)は初回アクセス時にFirestore users/{uid}が未作成またはrole未設定でも自動でactorRole='owner'として許可し、users/{uid}(role='owner', seatLimit=999)をFirestoreへ自動保存すること。②join.html(+public/)にno-referrer・確定インディゴネイビー(#283655)・絵文字ゼロの招待リダイレクト画面を配置し、/join?invite=<TOKEN>から/app?invite=<TOKEN>へシームレスに遷移させること",
+      "automated_check": "verify_all_regressions.py:G213 (Static/Mirror Audit + Real Chrome E2E verifying Fresh OWNER_TEACHER_UID Auto-Bootstrap to Owner + 201 Invite Creation + Firestore Role Persistence, and join.html /app?invite=... Redirect + Mobile 390px Zero Overflow)"
     }
   ]
 }
