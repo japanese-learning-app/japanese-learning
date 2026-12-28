@@ -10144,12 +10144,25 @@
     return { ok: true, count: chunks.length };
   }
 
+  const FC_REST_TIMEOUT_MS = 15000;
+  function fcFetchWithTimeout(url, opts, timeoutMs) {
+    const ms = (typeof timeoutMs === 'number' && timeoutMs > 0)
+      ? timeoutMs
+      : ((typeof window !== 'undefined' && Number(window.__HAKU_REST_TIMEOUT_MS__) > 0) ? Number(window.__HAKU_REST_TIMEOUT_MS__) : FC_REST_TIMEOUT_MS);
+    const nextOpts = { ...(opts || {}) };
+    if (nextOpts.signal || typeof AbortController === 'undefined') return fetch(url, nextOpts);
+    const ctrl = new AbortController();
+    nextOpts.signal = ctrl.signal;
+    const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, ms);
+    return fetch(url, nextOpts).finally(() => clearTimeout(timer));
+  }
+
   async function fetchStudentDocViaRest(studentId, passcode) {
     const idToken = await getStudentRestIdToken(studentId, passcode);
     if (!idToken) return { ok: false, exists: false, data: null };
     const docUrl = `https://firestore.googleapis.com/v1/projects/${FC_FIREBASE_PROJECT_ID}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
     try {
-      const res = await fetch(docUrl, { headers: { 'Authorization': `Bearer ${idToken}` } });
+      const res = await fcFetchWithTimeout(docUrl, { headers: { 'Authorization': `Bearer ${idToken}` } });
       if (res.status === 404) return { ok: true, exists: false, data: null };
       if (!res.ok) return { ok: false, exists: false, data: null };
       const rawDoc = await res.json();
@@ -10187,7 +10200,7 @@
     let oldChunkCount = 0;
     let existingOtherBytes = 128;
     try {
-      const getRes = await fetch(baseDocUrl, { headers: { 'Authorization': `Bearer ${idToken}` } });
+      const getRes = await fcFetchWithTimeout(baseDocUrl, { headers: { 'Authorization': `Bearer ${idToken}` } });
       if (getRes.ok) {
         const rawDoc = await getRes.json();
         let cloudData = {};
@@ -10336,7 +10349,7 @@
         fieldPaths.push(`updateMask.fieldPaths=${encodeURIComponent(k)}`);
       }
       const docUrl = `${baseDocUrl}?${fieldPaths.join('&')}`;
-      const patchRes = await fetch(docUrl, {
+      const patchRes = await fcFetchWithTimeout(docUrl, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${idToken}`,
@@ -10364,7 +10377,8 @@
       console.warn(`REST PATCH failed for ${studentId}: status=${res.status}, reason=${reason}`);
       return false;
     } catch (err) {
-      window.__hakuLastFcSyncError = { studentId, reason: 'network_error', status: 0, message: String((err && err.message) || err || '') };
+      const isAbort = Boolean(err && (err.name === 'AbortError' || err.code === 'timeout' || String(err.message || '').toLowerCase().includes('abort')));
+      window.__hakuLastFcSyncError = { studentId, reason: isAbort ? 'timeout' : 'network_error', status: 0, message: String((err && err.message) || err || '') };
       console.warn(`REST PATCH error for ${studentId}:`, err);
       return false;
     }
@@ -10629,19 +10643,33 @@
       }
     });
 
+    // ★ 高速 REST API 最優先（600KB超ドキュメントでのSDK WebChannel 2分半フリーズを完全根治）
+    recordWordNames(customCardsToSync);
+    const wordNamesToSyncFast = buildWordNamesFor(Array.from(targetMylistSet));
+    const restDirectPayload = {
+      mylist: Array.from(targetMylistSet),
+      folders: targetFolders,
+      cardFolderMap: targetFolderMap,
+      mylistMeta: localMylistMeta,
+      customCards: customCardsToSync.filter(c => !isCorruptedCard(c) && !isForeignExclusiveCardIdForStudent(studentId, c.id)),
+      savedVocab: localSavedVocab,
+      removedIds: Array.from(removedSet),
+      wordNames: wordNamesToSyncFast
+    };
+    const restFastOk = await syncStudentViaRest(studentId, passcode, restDirectPayload);
+    if (restFastOk) {
+      if (currentStudent && currentStudent.id === studentId) {
+        loadMylistForCurrentStudent();
+      }
+      console.log(`Cloud sync REST-first succeeded instantly for student ${studentId} ☁️`);
+      return;
+    }
+
     if (!isFirebaseReady || !fbDb) {
-      recordWordNames(customCardsToSync);
-      const wordNamesToSync = buildWordNamesFor(Array.from(targetMylistSet));
-      await syncStudentViaRest(studentId, passcode, {
-        mylist: Array.from(targetMylistSet),
-        folders: targetFolders,
-        cardFolderMap: targetFolderMap,
-        mylistMeta: localMylistMeta,
-        customCards: customCardsToSync.filter(c => !isCorruptedCard(c)),
-        savedVocab: localSavedVocab,
-        removedIds: Array.from(removedSet),
-        wordNames: wordNamesToSync
-      });
+      return;
+    }
+    const lastFcErr = window.__hakuLastFcSyncError;
+    if (lastFcErr && (lastFcErr.reason === 'quota_exceeded' || lastFcErr.reason === 'size_limit' || lastFcErr.reason === 'permission_denied' || lastFcErr.reason === 'no_auth_token' || lastFcErr.reason === 'timeout')) {
       return;
     }
 

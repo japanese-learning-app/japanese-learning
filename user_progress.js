@@ -778,6 +778,56 @@
     );
   }
 
+  const CLOUD_REST_TIMEOUT_MS = 15000;
+  const CLOUD_SDK_TIMEOUT_MS = 12000;
+  const AUTO_HEAL_COOLDOWN_MS = 60000;
+
+  function getEffectiveRestTimeoutMs() {
+    if (typeof window !== 'undefined' && Number(window.__HAKU_REST_TIMEOUT_MS__) > 0) {
+      return Number(window.__HAKU_REST_TIMEOUT_MS__);
+    }
+    return CLOUD_REST_TIMEOUT_MS;
+  }
+
+  function getEffectiveSdkTimeoutMs() {
+    if (typeof window !== 'undefined' && Number(window.__HAKU_SDK_TIMEOUT_MS__) > 0) {
+      return Number(window.__HAKU_SDK_TIMEOUT_MS__);
+    }
+    return CLOUD_SDK_TIMEOUT_MS;
+  }
+
+  function fetchWithTimeout(url, opts, timeoutMs) {
+    const ms = (typeof timeoutMs === 'number' && timeoutMs > 0) ? timeoutMs : getEffectiveRestTimeoutMs();
+    const nextOpts = { ...(opts || {}) };
+    if (nextOpts.signal || typeof AbortController === 'undefined') {
+      return fetch(url, nextOpts);
+    }
+    const ctrl = new AbortController();
+    nextOpts.signal = ctrl.signal;
+    const timer = setTimeout(() => {
+      try { ctrl.abort(); } catch (e) {}
+    }, ms);
+    return fetch(url, nextOpts).finally(() => clearTimeout(timer));
+  }
+
+  function withTimeoutPromise(promise, timeoutMs, label) {
+    const ms = (typeof timeoutMs === 'number' && timeoutMs > 0) ? timeoutMs : getEffectiveSdkTimeoutMs();
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        const err = new Error(label || 'cloud_sync_timeout');
+        err.code = 'timeout';
+        reject(err);
+      }, ms);
+      Promise.resolve(promise).then(
+        (v) => { if (!settled) { settled = true; clearTimeout(timer); resolve(v); } },
+        (e) => { if (!settled) { settled = true; clearTimeout(timer); reject(e); } }
+      );
+    });
+  }
+
   function formatCloudSyncErrorJa(err) {
     if (!err) return '通信エラーのためクラウドへ保存できませんでした。通信環境をご確認の上「再同期」を押してください。';
     const reason = String(err.reason || '').toLowerCase();
@@ -785,6 +835,9 @@
     const msg = String(err.message || '');
     if (reason === 'size_limit' || isFirestoreSizeError(status, msg)) {
       return 'クラウド容量上限（1MB）を超過しました。自動分割保存の再試行が必要です。「再同期」を押してください。';
+    }
+    if (reason === 'timeout') {
+      return 'クラウドサーバーからの応答がタイムアウトしました（15秒）。通信環境をご確認の上「再同期」を押してください。';
     }
     if (reason === 'chunk_read_failed') {
       return '既存クラウド分割データの読み込みに失敗したため、安全のため上書きを中止しました。通信確認後に「再同期」を押してください。';
@@ -818,6 +871,11 @@
       this._completedLessonsSyncChains = {};
       this._completedLessonsSyncQueued = {};
       this._syncFromCloudInFlight = {};
+      this._syncToCloudInFlight = {};
+      this._syncToCloudPending = {};
+      this._autoHealLastAttemptByStudent = {};
+      this._lastAutoHealResultByStudent = {};
+      this._lastAutoHealPromiseByStudent = {};
       this._queuedForceDeltaIds = {};
       this.lastCloudSyncError = null;
       this._lastCloudSyncErrorByStudent = {};
@@ -1728,8 +1786,124 @@
       return modified;
     }
 
+    // ローカルにクラウド未反映のユーザー／先生追加単語が残っているか安全に検知する（削除済み・他生徒ID・初期ベースラインIDは除外）
+    captureLocalMylistSnapshotForAutoHeal(studentId) {
+      const sid = String(studentId || '').trim();
+      if (!sid || sid === 'guest') return null;
+      let mylist = [];
+      let customCards = [];
+      let removedIds = [];
+      let savedVocab = [];
+      const localRev = Number(localStorage.getItem(`haku_synced_rev_${sid}`) || 0);
+      try { mylist = JSON.parse(localStorage.getItem(`haku_mylist_${sid}`) || '[]'); } catch (e) { mylist = []; }
+      try { customCards = JSON.parse(safeLocalGet(`haku_custom_cards_${sid}`) || '[]'); } catch (e) { customCards = []; }
+      try { removedIds = JSON.parse(localStorage.getItem(`haku_removed_ids_${sid}`) || '[]'); } catch (e) { removedIds = []; }
+      try {
+        const prog = JSON.parse(safeLocalGet(`jlpt_progress_${sid}`) || 'null');
+        if (prog && Array.isArray(prog.savedVocab)) savedVocab = prog.savedVocab;
+      } catch (e) { savedVocab = []; }
+      return {
+        localRev,
+        mylist: Array.isArray(mylist) ? mylist : [],
+        customCards: Array.isArray(customCards) ? customCards : [],
+        removedIds: Array.isArray(removedIds) ? removedIds : [],
+        savedVocab: Array.isArray(savedVocab) ? savedVocab : []
+      };
+    }
+
+    detectUnsyncedLocalMylistDelta(studentId, cloudData, localSnap) {
+      const sid = String(studentId || '').trim();
+      if (!sid || sid === 'guest' || !cloudData || typeof cloudData !== 'object' || !localSnap) return [];
+      if (cloudData._customCardsIncomplete) return [];
+      // サーバー側 localResetRev によるクリーンアップが走った場合は絶対に逆流させない
+      const cloudRev = Number(cloudData.localResetRev || 0);
+      if (cloudRev > 0 && Number(localSnap.localRev || 0) < cloudRev) return [];
+      // 部分モック／未初期化ドキュメントでは誤発火させない
+      const hasCloudMylist = Array.isArray(cloudData.mylist);
+      const hasCloudCards = Array.isArray(cloudData.customCards);
+      if (!hasCloudMylist && !hasCloudCards) return [];
+
+      const removedSet = new Set([
+        ...(Array.isArray(localSnap.removedIds) ? localSnap.removedIds : []),
+        ...(Array.isArray(cloudData.removedIds) ? cloudData.removedIds : [])
+      ]);
+      const cloudMylistSet = new Set(hasCloudMylist ? cloudData.mylist : []);
+      const cloudCardIdSet = new Set();
+      const cloudCardWordSet = new Set();
+      (hasCloudCards ? cloudData.customCards : []).forEach(c => {
+        if (!c || typeof c !== 'object') return;
+        if (c.id) cloudCardIdSet.add(c.id);
+        const wk = normalizeWordKey(c.word);
+        if (wk) cloudCardWordSet.add(wk);
+      });
+
+      const isStaticBaselineId = (id) => {
+        if (!id || typeof id !== 'string') return true;
+        if (id.startsWith('class_word_')) return true;
+        if (sid === '0012' && id === 'card_1791393927923_pd4xbi') return true;
+        return false;
+      };
+
+      const missingIds = new Set();
+      (localSnap.customCards || []).forEach(c => {
+        if (!c || !c.id || isStubCard(c) || isCorruptedCard(c)) return;
+        if (isForeignExclusiveCardIdForStudent(sid, c.id)) return;
+        const wk = normalizeWordKey(c.word);
+        if (removedSet.has(c.id) || (wk && removedSet.has(wk))) return;
+        if (!cloudCardIdSet.has(c.id) && (!wk || !cloudCardWordSet.has(wk))) {
+          missingIds.add(c.id);
+        }
+      });
+
+      if (hasCloudMylist) {
+        (localSnap.mylist || []).forEach(id => {
+          if (typeof id !== 'string' || !id) return;
+          if (isStaticBaselineId(id)) return;
+          if (removedSet.has(id) || isForeignExclusiveCardIdForStudent(sid, id)) return;
+          if (!cloudMylistSet.has(id)) {
+            missingIds.add(id);
+          }
+        });
+      }
+
+      return Array.from(missingIds);
+    }
+
+    maybeAutoHealUnsyncedLocal(studentId, cloudData, localSnap) {
+      const sid = String(studentId || '').trim();
+      if (!sid || sid === 'guest') return null;
+      if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) return null;
+      const missingIds = this.detectUnsyncedLocalMylistDelta(sid, cloudData, localSnap);
+      if (!missingIds.length) return null;
+      const now = Date.now();
+      const lastTry = Number(this._autoHealLastAttemptByStudent[sid] || 0);
+      if (now - lastTry < AUTO_HEAL_COOLDOWN_MS) return null;
+      this._autoHealLastAttemptByStudent[sid] = now;
+      const healPromise = Promise.resolve(
+        this.syncToCloud(sid, { forceDeltaCardIds: missingIds, isAutoHeal: true })
+      ).then((ok) => {
+        this._lastAutoHealResultByStudent[sid] = {
+          ts: Date.now(),
+          count: missingIds.length,
+          ids: missingIds.slice(0, 30),
+          ok: ok === true
+        };
+        return ok === true;
+      }).catch(() => {
+        this._lastAutoHealResultByStudent[sid] = {
+          ts: Date.now(),
+          count: missingIds.length,
+          ids: missingIds.slice(0, 30),
+          ok: false
+        };
+        return false;
+      });
+      this._lastAutoHealPromiseByStudent[sid] = healPromise;
+      return healPromise;
+    }
+
     // ==========================================
-    // 🌐 Firebase Cloud Firestore 双方向同期 (REST最優先でAuth切替衝突ゼロ ＋ SDK フォールバック完備)
+    // 🌐 Firebase Cloud Firestore 双方向同期 (REST最優先でAuth切替衝突ゼロ ＋ タイムアウト保護 ＋ SDK フォールバック完備)
     // ==========================================
     async syncFromCloud() {
       if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PULL__)) return;
@@ -1738,16 +1912,17 @@
       if (this._syncFromCloudInFlight[studentId]) return this._syncFromCloudInFlight[studentId];
 
       const runPull = async () => {
-        // 1) 最優先: 生徒別独立トークンの REST 直接取得（先生の連続生徒切替でも PERMISSION_DENIED ゼロ！）
+        const localSnapBeforePull = this.captureLocalMylistSnapshotForAutoHeal(studentId);
+        // 1) 最優先: 生徒別独立トークンの REST 直接取得（先生の連続生徒切替でも PERMISSION_DENIED ゼロ＆15秒タイムアウト保護！）
         try {
           let token = await this.getRestIdToken(studentId);
           if (token) {
             const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
-            let resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+            let resp = await fetchWithTimeout(url, { headers: { 'Authorization': `Bearer ${token}` } });
             if (resp.status === 401 || resp.status === 403) {
               token = await this.refreshRestTokenAfterHttpError(studentId, resp.status);
               if (token) {
-                resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+                resp = await fetchWithTimeout(url, { headers: { 'Authorization': `Bearer ${token}` } });
               }
             }
             if (resp.status === 404) {
@@ -1760,8 +1935,10 @@
               const doc = await resp.json();
               const cloudData = fromFirestoreDoc(doc);
               if (cloudData) {
-                const hydrated = await this.hydrateCloudDocChunksViaRest(studentId, cloudData, (u, o) => fetch(u, { ...(o || {}), headers: { ...((o && o.headers) || {}), 'Authorization': `Bearer ${token}` } }));
-                this.applyCloudStudentData(studentId, hydrated.data || cloudData);
+                const hydrated = await this.hydrateCloudDocChunksViaRest(studentId, cloudData, (u, o) => fetchWithTimeout(u, { ...(o || {}), headers: { ...((o && o.headers) || {}), 'Authorization': `Bearer ${token}` } }));
+                const resolvedCloud = hydrated.data || cloudData;
+                this.applyCloudStudentData(studentId, resolvedCloud);
+                this.maybeAutoHealUnsyncedLocal(studentId, resolvedCloud, localSnapBeforePull);
               }
               if (this.hasPendingLessonSync(studentId)) {
                 this.syncCompletedLessonsToCloud(studentId);
@@ -1773,20 +1950,22 @@
           console.warn('Cloud sync pull REST notice, trying SDK fallback:', e);
         }
 
-        // 2) フォールバック: Firebase JS SDK（REST認証が失敗/ロックでクールダウン中の場合は重複失敗を避けて即終了）
+        // 2) フォールバック: Firebase JS SDK（REST認証が失敗/ロックでクールダウン中の場合は重複失敗を避けて即終了＋タイムアウト保護）
         const curPass = this.getStudentPasscode(studentId);
         if (isStudentAuthCoolingDown(studentId, curPass)) return;
         initFirebase();
         if (isFirebaseReady && fbDb) {
           try {
-            const okAuth = await this.ensureAuthenticatedForStudent(studentId);
+            const okAuth = await withTimeoutPromise(this.ensureAuthenticatedForStudent(studentId), getEffectiveSdkTimeoutMs(), 'sdk_pull_auth_timeout');
             if (!okAuth) return;
             const docRef = fbDb.collection('students').doc(studentId);
-            const snap = await docRef.get();
+            const snap = await withTimeoutPromise(docRef.get(), getEffectiveSdkTimeoutMs(), 'sdk_pull_get_timeout');
             if (snap.exists) {
               const rawSdk = snap.data() || {};
-              const hydrated = await this.hydrateCloudDocChunksViaSdk(docRef, rawSdk);
-              this.applyCloudStudentData(studentId, hydrated.data || rawSdk);
+              const hydrated = await withTimeoutPromise(this.hydrateCloudDocChunksViaSdk(docRef, rawSdk), getEffectiveSdkTimeoutMs(), 'sdk_pull_chunks_timeout');
+              const resolvedCloud = hydrated.data || rawSdk;
+              this.applyCloudStudentData(studentId, resolvedCloud);
+              this.maybeAutoHealUnsyncedLocal(studentId, resolvedCloud, localSnapBeforePull);
             }
             if (this.hasPendingLessonSync(studentId)) {
               this.syncCompletedLessonsToCloud(studentId);
@@ -2287,7 +2466,36 @@
       const studentId = explicitStudentId || activeId;
       if (!studentId || studentId === 'guest') return false;
 
-      const forceDeltaList = this.consumeForceDeltaCardIds(studentId, syncOpts.forceDeltaCardIds);
+      // 同一生徒への並列書き込みを直列化・合流（連続クリックや自動復旧との競合による遅延・上書きを完全防止）
+      if (this._syncToCloudInFlight[studentId]) {
+        if (Array.isArray(syncOpts.forceDeltaCardIds) && syncOpts.forceDeltaCardIds.length > 0) {
+          this.queueForceDeltaCardIds(studentId, syncOpts.forceDeltaCardIds);
+        }
+        if (this._syncToCloudPending[studentId]) {
+          return this._syncToCloudPending[studentId];
+        }
+        const pendingRun = this._syncToCloudInFlight[studentId]
+          .catch(() => false)
+          .then(() => {
+            delete this._syncToCloudPending[studentId];
+            return this._executeSyncToCloudNow(studentId, syncOpts);
+          });
+        this._syncToCloudPending[studentId] = pendingRun;
+        return pendingRun;
+      }
+
+      const runPromise = this._executeSyncToCloudNow(studentId, syncOpts).finally(() => {
+        if (this._syncToCloudInFlight[studentId] === runPromise) {
+          delete this._syncToCloudInFlight[studentId];
+        }
+      });
+      this._syncToCloudInFlight[studentId] = runPromise;
+      return runPromise;
+    }
+
+    async _executeSyncToCloudNow(studentId, syncOpts) {
+      const activeId = this.getCurrentStudentId();
+      const forceDeltaList = this.consumeForceDeltaCardIds(studentId, syncOpts && syncOpts.forceDeltaCardIds);
       const forceDeltaSet = new Set(forceDeltaList.filter(id => id && !isForeignExclusiveCardIdForStudent(studentId, id)));
 
       this.ensureStudentBaselineMylist(studentId);
@@ -2547,66 +2755,8 @@
         return { mainPayload: chunkedPayload, chunks, estBytes: chunkedEstBytes, chunked: chunks.length > 0 };
       };
 
-      // 先生が別生徒向けに代理保存した場合は現在の先生Authセッションを壊さないようREST経路を優先使用
-      initFirebase();
-      if (isFirebaseReady && fbDb && studentId === activeId && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) {
-        try {
-          await this.ensureAuthenticatedForStudent(studentId);
-          const docRef = fbDb.collection('students').doc(studentId);
-          let oldChunkCount = 0;
-          let existingOtherBytes = 128;
-
-          try {
-            const snap = await docRef.get();
-            if (snap.exists) {
-              const rawCd = snap.data() || {};
-              const hyd = await this.hydrateCloudDocChunksViaSdk(docRef, rawCd);
-              if (!hyd.ok) {
-                this.recordCloudSyncError(studentId, { reason: 'chunk_read_failed', message: 'SDK chunk read failed' });
-                return false;
-              }
-              const mr = mergeWithExistingCloudDoc(hyd.data);
-              oldChunkCount = mr.oldChunkCount;
-              existingOtherBytes = mr.existingOtherBytes;
-              if (mr.abortReturn !== null) {
-                this.clearCloudSyncError(studentId);
-                return mr.abortReturn;
-              }
-            }
-          } catch (e) {}
-
-          const commitSdkPlan = async (forceAllToChunks) => {
-            const plan = buildCompactedPayloadPlan(existingOtherBytes, forceAllToChunks);
-            if (plan.chunks.length > 0) {
-              await this.writeCustomCardChunksViaSdk(docRef, plan.chunks, oldChunkCount);
-            } else if (oldChunkCount > 0) {
-              await this.writeCustomCardChunksViaSdk(docRef, [], oldChunkCount);
-            }
-            await docRef.set({
-              ...plan.mainPayload,
-              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
-            return true;
-          };
-
-          try {
-            await commitSdkPlan(false);
-          } catch (sdkWriteErr) {
-            const msg = String((sdkWriteErr && sdkWriteErr.message) || sdkWriteErr || '');
-            if (isFirestoreSizeError(400, msg) || msg.toLowerCase().includes('maximum size') || msg.toLowerCase().includes('exceeds')) {
-              await commitSdkPlan(true);
-            } else {
-              throw sdkWriteErr;
-            }
-          }
-          this.clearCloudSyncError(studentId);
-          return true;
-        } catch (err) {
-          console.warn('Cloud sync push SDK notice, trying REST fallback:', err.message);
-        }
-      }
-
-      // REST API 経路（先生代理保存・単体テキストページ・SDKフォールバックのすべてを100%確実に保存）
+      // ★ 高速 REST API 最優先経路（全生徒・全画面で1〜2秒保存！Firebase JS SDK WebChannel での600KB超渋滞・2分半フリーズを完全根治）
+      let shouldTrySdkFallback = false;
       try {
         let token = await this.getRestIdToken(studentId);
         if (!token) {
@@ -2615,14 +2765,14 @@
         }
         const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
         const fetchRest = async (url, opts) => {
-          let res = await fetch(url, {
+          let res = await fetchWithTimeout(url, {
             ...(opts || {}),
             headers: { ...((opts && opts.headers) || {}), 'Authorization': `Bearer ${token}` }
           });
           if (res.status === 401 || res.status === 403) {
             token = await this.refreshRestTokenAfterHttpError(studentId, res.status);
             if (!token) return res;
-            res = await fetch(url, {
+            res = await fetchWithTimeout(url, {
               ...(opts || {}),
               headers: { ...((opts && opts.headers) || {}), 'Authorization': `Bearer ${token}` }
             });
@@ -2704,23 +2854,96 @@
           bytes: commitRes.bytes || 0
         });
         console.warn(`Cloud sync push REST failed for ${studentId}: status=${commitRes.status}, reason=${reason}`, String(commitRes.text || '').slice(0, 200));
-        return false;
+        // 5xx一時障害のみSDKフォールバックを許可（400容量/401/403/チャンク失敗は即返却）
+        if (commitRes.status >= 500 && commitRes.status < 600) {
+          shouldTrySdkFallback = true;
+        }
       } catch (err) {
+        const isAbort = Boolean(err && (err.name === 'AbortError' || err.code === 'timeout' || String(err.message || '').toLowerCase().includes('abort')));
         this.recordCloudSyncError(studentId, {
-          reason: 'network_error',
+          reason: isAbort ? 'timeout' : 'network_error',
           message: String((err && err.message) || err || '')
         });
-        if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.enqueueOfflineJob === 'function') {
-          window.TabitoStorage.enqueueOfflineJob({
-            id: `mylist_sync_${studentId}`,
-            type: 'mylist_sync',
-            studentId,
-            payload: { forceDeltaCardIds: Array.from(forceDeltaSet) }
-          }).catch(() => {});
-        }
+        shouldTrySdkFallback = !isAbort;
         console.warn('Cloud sync push REST notice:', err);
-        return false;
       }
+
+      // 2) タイムアウト保護付き Firebase JS SDK フォールバック（REST一時障害かつ本人アクティブ時のみ・最大12秒で打ち切りフリーズ永久防止）
+      if (shouldTrySdkFallback && studentId === activeId && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) {
+        initFirebase();
+        if (isFirebaseReady && fbDb) {
+          try {
+            const okAuth = await withTimeoutPromise(this.ensureAuthenticatedForStudent(studentId), getEffectiveSdkTimeoutMs(), 'sdk_auth_timeout');
+            if (okAuth) {
+              const docRef = fbDb.collection('students').doc(studentId);
+              let oldChunkCount = 0;
+              let existingOtherBytes = 128;
+
+              try {
+                const snap = await withTimeoutPromise(docRef.get(), getEffectiveSdkTimeoutMs(), 'sdk_get_timeout');
+                if (snap.exists) {
+                  const rawCd = snap.data() || {};
+                  const hyd = await withTimeoutPromise(this.hydrateCloudDocChunksViaSdk(docRef, rawCd), getEffectiveSdkTimeoutMs(), 'sdk_chunk_read_timeout');
+                  if (!hyd.ok) {
+                    this.recordCloudSyncError(studentId, { reason: 'chunk_read_failed', message: 'SDK chunk read failed' });
+                    return false;
+                  }
+                  const mr = mergeWithExistingCloudDoc(hyd.data);
+                  oldChunkCount = mr.oldChunkCount;
+                  existingOtherBytes = mr.existingOtherBytes;
+                  if (mr.abortReturn !== null) {
+                    this.clearCloudSyncError(studentId);
+                    return mr.abortReturn;
+                  }
+                }
+              } catch (e) {}
+
+              const commitSdkPlan = async (forceAllToChunks) => {
+                const plan = buildCompactedPayloadPlan(existingOtherBytes, forceAllToChunks);
+                if (plan.chunks.length > 0) {
+                  await withTimeoutPromise(this.writeCustomCardChunksViaSdk(docRef, plan.chunks, oldChunkCount), getEffectiveSdkTimeoutMs(), 'sdk_chunk_write_timeout');
+                } else if (oldChunkCount > 0) {
+                  await withTimeoutPromise(this.writeCustomCardChunksViaSdk(docRef, [], oldChunkCount), getEffectiveSdkTimeoutMs(), 'sdk_chunk_clear_timeout');
+                }
+                await withTimeoutPromise(docRef.set({
+                  ...plan.mainPayload,
+                  updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true }), getEffectiveSdkTimeoutMs(), 'sdk_set_timeout');
+                return true;
+              };
+
+              try {
+                await commitSdkPlan(false);
+              } catch (sdkWriteErr) {
+                const msg = String((sdkWriteErr && sdkWriteErr.message) || sdkWriteErr || '');
+                if (isFirestoreSizeError(400, msg) || msg.toLowerCase().includes('maximum size') || msg.toLowerCase().includes('exceeds')) {
+                  await commitSdkPlan(true);
+                } else {
+                  throw sdkWriteErr;
+                }
+              }
+              this.clearCloudSyncError(studentId);
+              return true;
+            }
+          } catch (err) {
+            console.warn('Cloud sync push SDK fallback notice:', err && err.message ? err.message : err);
+          }
+        }
+      }
+
+      // 通信失敗・タイムアウト時はオフライン自動再送キューへ登録
+      const lastErr = this.getLastCloudSyncError(studentId);
+      const errReason = lastErr ? String(lastErr.reason || '') : '';
+      if ((errReason === 'network_error' || errReason === 'timeout' || errReason === 'http_error') &&
+          typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.enqueueOfflineJob === 'function') {
+        window.TabitoStorage.enqueueOfflineJob({
+          id: `mylist_sync_${studentId}`,
+          type: 'mylist_sync',
+          studentId,
+          payload: { forceDeltaCardIds: Array.from(forceDeltaSet) }
+        }).catch(() => {});
+      }
+      return false;
     }
 
     // 生徒別の宿題配列をID単位で非破壊マージ（生徒の完了状態・先生の確認済状態を両方保持、実在生徒への見本混入も除外）

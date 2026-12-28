@@ -20509,6 +20509,264 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G209: 1万人規模ボトルネック根治(Workers全15シナリオ実Chrome検証：共有辞書R2静的配信0Firestore課金＆JotobaプロキシR2キャッシュ＆FIX-222チャンク引継ぎ / Real IndexedDB 5MB上限突破・重複キャッシュ自動退避・QuotaExceededError耐性・オフライン再送キュー / SmartDictionary R2優先＋6h TTL / 確定ネイビー404ページPC1280＆スマホ390横はみ出し0px)実Chrome E2E OK (FIX-225)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G210] クラウド同期2分半フリーズ根治（全生徒REST API最優先＋15秒/12秒タイムアウト保護＋並列直列合流）＆ 未送信ローカル単語の自動復旧＋実Chrome E2E (FIX-226)
+    # -----------------------------------------------------------------
+    g210_issues = []
+    _up210 = read_text('user_progress.js')
+    _up210_pub = read_text('public/user_progress.js')
+    _fa210 = read_text('js/app.js')
+    _fa210_pub = read_text('public/js/app.js')
+    if _up210 != _up210_pub:
+        g210_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _fa210 != _fa210_pub:
+        g210_issues.append("js/app.js と public/js/app.js が不一致")
+    for _tok210 in ('CLOUD_REST_TIMEOUT_MS', 'CLOUD_SDK_TIMEOUT_MS', 'AUTO_HEAL_COOLDOWN_MS', 'fetchWithTimeout', 'withTimeoutPromise', 'captureLocalMylistSnapshotForAutoHeal', 'detectUnsyncedLocalMylistDelta', 'maybeAutoHealUnsyncedLocal', '_executeSyncToCloudNow', "reason === 'timeout'"):
+        if _tok210 not in _up210:
+            g210_issues.append(f"user_progress.js に必須高速同期・自動復旧機能 '{_tok210}' が欠落")
+    for _tok210 in ('fcFetchWithTimeout', 'Cloud sync REST-first succeeded instantly'):
+        if _tok210 not in _fa210:
+            g210_issues.append(f"js/app.js に必須REST最優先同期機能 '{_tok210}' が欠落")
+    _idx_rest210 = _up210.find('const commitRestPlan = async')
+    _idx_sdk210 = _up210.find('const commitSdkPlan = async')
+    if _idx_rest210 == -1 or _idx_sdk210 == -1 or _idx_rest210 > _idx_sdk210:
+        g210_issues.append("user_progress.js の syncToCloud で REST 経路が SDK フォールバックより先に配置されていません")
+
+    def _e2e_run_G210(g210_issues=g210_issues):
+        import http.server as _hs210, threading as _th210, urllib.parse as _up210_url, shutil as _sh210, time as _time210
+
+        def _to_fs_210(v):
+            if v is None: return {'nullValue': None}
+            if isinstance(v, bool): return {'booleanValue': v}
+            if isinstance(v, int): return {'integerValue': str(v)}
+            if isinstance(v, float): return {'doubleValue': v}
+            if isinstance(v, str): return {'stringValue': v}
+            if isinstance(v, list): return {'arrayValue': {'values': [_to_fs_210(x) for x in v]}}
+            if isinstance(v, dict): return {'mapValue': {'fields': {str(k): _to_fs_210(val) for k, val in v.items()}}}
+            return {'stringValue': str(v)}
+
+        def _from_fs_210(fv):
+            if not isinstance(fv, dict): return None
+            if 'stringValue' in fv: return fv['stringValue']
+            if 'integerValue' in fv: return int(fv['integerValue'])
+            if 'doubleValue' in fv: return float(fv['doubleValue'])
+            if 'booleanValue' in fv: return bool(fv['booleanValue'])
+            if 'nullValue' in fv: return None
+            if 'arrayValue' in fv: return [_from_fs_210(x) for x in fv['arrayValue'].get('values', [])]
+            if 'mapValue' in fv: return {k: _from_fs_210(val) for k, val in fv['mapValue'].get('fields', {}).items()}
+            return None
+
+        _g210_store = {
+            'students/0012': {
+                'localResetRev': 2,
+                'removedIds': ['card_deleted_1'],
+                'mylist': ['card_cloud_1__既存在1', 'card_cloud_2__既存在2'],
+                'customCards': [
+                    {'id': 'card_cloud_1__既存在1', 'word': '既存在1', 'reading': 'きそんざい1', 'meaning': {'zh_TW': '既存在1'}},
+                    {'id': 'card_cloud_2__既存在2', 'word': '既存在2', 'reading': 'きそんざい2', 'meaning': {'zh_TW': '既存在2'}}
+                ],
+                'savedVocab': [],
+                'cardFolderMap': {},
+                'mylistFolders': [{'id': 'folder_class_words', 'name': '授業で習った言葉'}],
+                'mylistMeta': {},
+                'customCardsChunkCount': 0
+            }
+        }
+        _g210_state = {'event': None, 'result': None, 'patchCount': 0, 'hangPatch': False}
+
+        _g210_harness = """<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script>
+window.__HAKU_ALLOW_MOCK_CLOUD_PULL__ = true;
+window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+(function() {
+  localStorage.clear();
+  sessionStorage.clear();
+  localStorage.setItem('haku_teacher_session', 'true');
+  localStorage.setItem('haku_current_student_id', '0012');
+  localStorage.setItem('haku_synced_rev_0012', '2');
+  // クラウドには2語しかないが、ローカルに未送信2語＋削除済み1語＋ベースライン1語がある状態
+  localStorage.setItem('haku_mylist_0012', JSON.stringify([
+    'card_cloud_1__既存在1', 'card_cloud_2__既存在2',
+    'card_unsynced_A__未送信語A', 'card_unsynced_B__未送信語B',
+    'card_deleted_1', 'class_word_0999'
+  ]));
+  localStorage.setItem('haku_custom_cards_0012', JSON.stringify([
+    { id: 'card_cloud_1__既存在1', word: '既存在1', reading: 'きそんざい1', meaning: { zh_TW: '既存在1' } },
+    { id: 'card_cloud_2__既存在2', word: '既存在2', reading: 'きそんざい2', meaning: { zh_TW: '既存在2' } },
+    { id: 'card_unsynced_A__未送信語A', word: '未送信語A', reading: 'みそうしんごA', meaning: { zh_TW: '未同步A' }, isCustom: true },
+    { id: 'card_unsynced_B__未送信語B', word: '未送信語B', reading: 'みそうしんごB', meaning: { zh_TW: '未同步B' }, isCustom: true },
+    { id: 'card_deleted_1', word: '削除済み語', reading: 'さくじょずみご', meaning: { zh_TW: '已刪除' }, isCustom: true }
+  ]));
+  sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
+    haku: { token: 'mock_teacher_tok_g210', refreshToken: 'mock_ref', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+  }));
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    const url = (typeof input === 'string') ? input : (input && input.url ? input.url : '');
+    if (url.includes('firestore.googleapis.com/v1/') && url.includes('/documents/')) {
+      const restPath = url.split('/documents/')[1];
+      return origFetch('/__g210_fs/' + restPath, init);
+    }
+    return origFetch(input, init);
+  };
+})();
+</script>
+<script src="user_progress.js"></script>
+</head><body><script>
+(async () => {
+  const out = { ok: false, errs: [] };
+  window.addEventListener('error', e => out.errs.push(String(e.message || e)));
+  try {
+    const UP = window.UserProgress;
+    // 0) localResetRev 安全チェック（localRev < cloudRev のときは未送信扱いせず空配列）
+    const revResetCheck = UP.detectUnsyncedLocalMylistDelta('0012', { localResetRev: 2, mylist: ['card_cloud_1__既存在1'], customCards: [] }, {
+      localRev: 1, mylist: ['card_stale_old'], customCards: [{ id: 'card_stale_old', word: '古い語' }], removedIds: []
+    });
+    out.revResetEmpty = Array.isArray(revResetCheck) && revResetCheck.length === 0;
+
+    // 1) syncFromCloud で未送信2語（未送信語A/B）だけ自動検知＆自動クラウド復旧（削除済み・class_word除外）
+    await UP.syncFromCloud();
+    if (UP._lastAutoHealPromiseByStudent && UP._lastAutoHealPromiseByStudent['0012']) {
+      await UP._lastAutoHealPromiseByStudent['0012'];
+    }
+    const healInfo = UP._lastAutoHealResultByStudent && UP._lastAutoHealResultByStudent['0012'];
+    out.healInfo = healInfo || null;
+    const st1 = await (await fetch('/__g210_state')).json();
+    out.afterHealCloudWords = st1.words;
+    out.afterHealPatchCount = st1.patchCount;
+    out.healHasBoth = st1.words.includes('未送信語A') && st1.words.includes('未送信語B');
+    out.healExcludesDeleted = !st1.words.includes('削除済み語') && !st1.mylist.includes('card_deleted_1');
+    out.healExcludesBaselineOnly = !((healInfo && healInfo.ids || []).includes('class_word_0999'));
+
+    // 2) アクティブ生徒(studentId===activeId='0012')への直接追加でもREST最優先で即完了
+    const curMl = JSON.parse(localStorage.getItem('haku_mylist_0012') || '[]');
+    const curCc = JSON.parse(localStorage.getItem('haku_custom_cards_0012') || '[]');
+    curMl.push('card_fast_rest__即保存語');
+    curCc.push({ id: 'card_fast_rest__即保存語', word: '即保存語', reading: 'そくほぞんご', meaning: { zh_TW: '即時同步' }, isCustom: true });
+    localStorage.setItem('haku_mylist_0012', JSON.stringify(curMl));
+    localStorage.setItem('haku_custom_cards_0012', JSON.stringify(curCc));
+    const t0 = performance.now();
+    const okFast = await UP.syncToCloud('0012', { forceDeltaCardIds: ['card_fast_rest__即保存語'] });
+    out.fastElapsedMs = Math.round(performance.now() - t0);
+    out.okFast = okFast === true;
+    const st2 = await (await fetch('/__g210_state')).json();
+    out.hasFastWord = st2.words.includes('即保存語');
+
+    // 3) サーバー無応答(ハング)時は AbortController タイムアウトで即座に打ち切り＋日本語エラー通知
+    await fetch('/__g210_hang/1');
+    window.__HAKU_REST_TIMEOUT_MS__ = 350;
+    const t1 = performance.now();
+    const okHung = await UP.syncToCloud('0012');
+    out.hungElapsedMs = Math.round(performance.now() - t1);
+    out.okHungFalse = okHung === false;
+    const lastErr = UP.getLastCloudSyncError('0012');
+    const lastErrJa = UP.getLastCloudSyncErrorJa('0012');
+    out.timeoutReason = lastErr ? lastErr.reason : '';
+    out.timeoutJaOk = String(lastErrJa || '').includes('タイムアウト');
+    await fetch('/__g210_hang/0');
+
+    out.ok = out.revResetEmpty && out.healHasBoth && out.healExcludesDeleted && out.healExcludesBaselineOnly &&
+      out.okFast && out.hasFastWord && out.fastElapsedMs < 2000 &&
+      out.okHungFalse && out.timeoutReason === 'timeout' && out.timeoutJaOk && out.hungElapsedMs < 2000;
+  } catch (e) {
+    out.errs.push(String(e && e.stack || e));
+  }
+  await fetch('/__g210_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        class _G210Handler(_hs210.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def _send_json(self, code, obj):
+                b = json.dumps(obj, ensure_ascii=False).encode('utf-8')
+                self.send_response(code); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+            def do_GET(self):
+                _p = _up210_url.urlparse(self.path).path
+                if _p == '/g210_test.html':
+                    b = _g210_harness.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                if _p == '/__g210_hang/1':
+                    _g210_state['hangPatch'] = True; return self._send_json(200, {'ok': True})
+                if _p == '/__g210_hang/0':
+                    _g210_state['hangPatch'] = False; return self._send_json(200, {'ok': True})
+                if _p == '/__g210_state':
+                    d = _g210_store.get('students/0012', {})
+                    return self._send_json(200, {
+                        'patchCount': _g210_state['patchCount'],
+                        'mylist': list(d.get('mylist') or []),
+                        'words': [c.get('word') for c in (d.get('customCards') or []) if isinstance(c, dict)]
+                    })
+                if _p.startswith('/__g210_fs/'):
+                    doc_path = _up210_url.unquote(_p[len('/__g210_fs/'):])
+                    doc = _g210_store.get(doc_path)
+                    if doc is None: return self._send_json(404, {'error': {'code': 404, 'message': 'Not found'}})
+                    return self._send_json(200, {'fields': {k: _to_fs_210(v) for k, v in doc.items()}})
+                super().do_GET()
+            def do_PATCH(self):
+                _p = _up210_url.urlparse(self.path).path
+                if not _p.startswith('/__g210_fs/'): return self._send_json(404, {'error': 'unknown'})
+                if _g210_state['hangPatch']:
+                    _time210.sleep(2.5)
+                    try: return self._send_json(200, {'ok': True})
+                    except Exception: return
+                doc_path = _up210_url.unquote(_p[len('/__g210_fs/'):])
+                n = int(self.headers.get('Content-Length', '0') or '0')
+                payload = json.loads(self.rfile.read(n).decode('utf-8'))
+                cur = dict(_g210_store.get(doc_path) or {})
+                for k, fv in (payload.get('fields') or {}).items():
+                    cur[k] = _from_fs_210(fv)
+                _g210_store[doc_path] = cur
+                _g210_state['patchCount'] += 1
+                return self._send_json(200, {'fields': {k: _to_fs_210(v) for k, v in cur.items()}})
+            def do_POST(self):
+                if _up210_url.urlparse(self.path).path == '/__g210_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g210_state['result'] = json.loads(raw)
+                    except Exception: _g210_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    if _g210_state['event']: _g210_state['event'].set()
+                    return self._send_json(200, {'ok': True})
+                self.send_response(404); self.end_headers()
+
+        _srv210 = _hs210.ThreadingHTTPServer(('127.0.0.1', 0), _G210Handler)
+        _port210 = _srv210.server_address[1]
+        _th210.Thread(target=_srv210.serve_forever, daemon=True).start()
+        try:
+            _g210_state['event'] = _th210.Event()
+            _g210_state['result'] = None
+            _pd210 = tempfile.mkdtemp(prefix='g210_chrome_')
+            _proc210 = None
+            try:
+                _proc210 = subprocess.Popen(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd210}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                     f'http://127.0.0.1:{_port210}/g210_test.html?__e2e_test=1'],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                )
+                _g210_state['event'].wait(timeout=20)
+            finally:
+                if _proc210 and _proc210.poll() is None:
+                    _proc210.terminate()
+                    try: _proc210.wait(timeout=3)
+                    except Exception: _proc210.kill()
+                _sh210.rmtree(_pd210, ignore_errors=True)
+            _res210 = _g210_state['result']
+            if not _res210 or not _res210.get('ok') or _res210.get('errs'):
+                g210_issues.append(f"実Chrome E2E G210: {_res210}")
+        finally:
+            _srv210.shutdown()
+
+    _register_g_e2e(
+        'G210', tags=('portal', 'mylist', 'flashcards', 'auth'),
+        hints=('user_progress.js', 'js/app.js'),
+        issues=g210_issues, run_fn=_e2e_run_G210,
+        only_if_static_ok=True,
+        fail_fn=lambda g210_issues=g210_issues: fail("G210: クラウド同期REST最優先＋15秒/12秒タイムアウト保護＆未送信ローカル単語自動復旧＋実Chrome E2E (FIX-226)", "; ".join(g210_issues[:5])),
+        ok_fn=lambda: ok("G210: クラウド同期2分半フリーズ根治(user_progress.js & js/app.js 全生徒REST最優先・15秒AbortController＆12秒SDKタイムアウト保護・並列保存直列合流)＆未送信ローカル単語自動復旧(removedIds/ベースライン/localResetRev厳格保護)実Chrome E2E OK (FIX-226)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

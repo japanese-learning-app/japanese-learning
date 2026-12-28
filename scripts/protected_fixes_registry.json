@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-28",
-  "min_protected_fixes": 225,
-  "min_regression_checks": 238,
+  "version": "2026-12-29",
+  "min_protected_fixes": 226,
+  "min_regression_checks": 239,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1354,6 +1354,12 @@
       "category": "1万人規模ボトルネック根治（共有辞書のCloudflare R2静的配信＆Jotobaプロキシ永続キャッシュ＋IndexedDB 5MB上限突破・重複キャッシュ自動退避・オフライン再送キュー＋FIX-222 mylist_chunks引継ぎ対応＋確定ネイビー404ページ）",
       "requirement": "①workers/tabito-api/src/index.jsへGET /api/dict/shared（R2 public_cache/shared_dictionary.json静的配信で1万人アクセスでもFirestore読み取り0回）・GET /api/dict/lookup（Jotobaプロキシ＋R2永続キャッシュで429ブロック根治）・POST /api/dict/publish＆/api/dict/block（講師同期）および/api/migration/claim-legacy-student時のFIX-222 students/{sid}/mylist_chunks/*完全合体引継ぎを実装し、js/smart_dictionary.js(+public/)をR2優先＋6時間TTL(haku_shared_dict_r2_ts_v1)へ接続すること。②js/tabito_idb_storage.js(+public/)でIndexedDB(tabito_japanese_storage_v1)無制限保存・重複キャッシュ自動退避(evictRedundantLocalStorage)・オフライン自動再送キュー(offline_sync_queue)を実装し、user_progress.js(+public/)・js/lesson_hub.js(+public/)・js/app.js(+public/)の重い読み書きをsafeLocalSet/safeLocalGet(safeHubSet/safeHubGet)経由にしてQuotaExceededErrorでも絶対に落ちずデータ欠損ゼロとし、app.html/index.html/mypage.html(+public/+📱_日本語学習アプリ.html)へuser_progress.jsより前に読み込むこと。③確定インディゴネイビー(#283655・絵文字ゼロ・no-referrer)の404.html(+public/)を整備すること",
       "automated_check": "verify_all_regressions.py:G209 (Static/Mirror Audit + Real Chrome E2E without virtual-time-budget verifying Workers all 15 Scenarios incl. R2 Shared Dict 0-Firestore-Read / Jotoba Cache HIT / FIX-222 Chunk Merge, Real IndexedDB Storage + Redundant Cache Eviction + Offline Queue Flush, UserProgress.safeLocalSet QuotaExceededError Survival, SmartDictionary R2 Pull + 6h TTL, and 404.html PC1280/Mobile390 Zero Overflow)"
+    },
+    {
+      "id": "FIX-226",
+      "category": "単語追加・クラウド同期の2分半フリーズ根治（user_progress.js & js/app.js の全生徒REST API最優先化＋15秒/12秒タイムアウト保護＋並列書き込み直列合流）＆ 未送信ローカル単語の自動復旧機能",
+      "requirement": "①user_progress.js(+public/)のsyncToCloud()およびjs/app.js(+public/)のsyncStudentToCloud()を、アクティブ生徒(studentId===activeId)を含め全生徒で高速REST API最優先(fetchWithTimeout 15秒保護)へ切り替え、600KB超ドキュメントでのFirebase JS SDK WebChannel渋滞による2分半フリーズを根治し1〜2秒で完了させること（SDKは一時障害時のタイムアウト12秒保護付きフォールバックのみ＆同一生徒の並列保存を直列合流）。②user_progress.jsのsyncFromCloud()でクラウド取得前にローカルスナップショット(captureLocalMylistSnapshotForAutoHeal)を採取し、localResetRevリセット時・チャンク読込不完全時・削除済みremovedIds・他生徒専用ID・静的ベースラインID(class_word_*)をすべて厳格除外した上で、クラウド未反映のローカル追加単語(detectUnsyncedLocalMylistDelta)があれば60秒クールダウン付きで自動再送信復旧(maybeAutoHealUnsyncedLocal)すること。③タイムアウト時は15秒で確実に打ち切り日本語エラー(formatCloudSyncErrorJa: タイムアウト)＋オフライン再送キュー登録を行うこと",
+      "automated_check": "verify_all_regressions.py:G210 (Static/Mirror/Order Audit + Real Chrome E2E verifying REST-First Push Even When studentId===activeId, Unsynced Local Word Auto-Heal on syncFromCloud Excluding removedIds/Baseline/localResetRev, and Real AbortController Timeout Recovery with Japanese Timeout Message)"
     }
   ]
 }
