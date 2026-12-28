@@ -20767,6 +20767,279 @@ window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
         ok_fn=lambda: ok("G210: クラウド同期2分半フリーズ根治(user_progress.js & js/app.js 全生徒REST最優先・15秒AbortController＆12秒SDKタイムアウト保護・並列保存直列合流)＆未送信ローカル単語自動復旧(removedIds/ベースライン/localResetRev厳格保護)実Chrome E2E OK (FIX-226)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G211] Tabito v2 Step 3-B 画面統合（?invite自動起動・ログイン内Google/引継ぎ/退会導線・先生Tabito設定＆UIDコピー＆招待発行・30名ページ送り生徒名簿・LessonHub非公開R2写真圧縮/署名表示/削除時同時掃除）＋実Chrome E2E (FIX-227)
+    # -----------------------------------------------------------------
+    g211_issues = []
+    _v2_211 = read_text('js/tabito_platform_v2.js')
+    _v2_211_pub = read_text('public/js/tabito_platform_v2.js')
+    _au211 = read_text('auth.js')
+    _au211_pub = read_text('public/auth.js')
+    _lh211 = read_text('js/lesson_hub.js')
+    _lh211_pub = read_text('public/js/lesson_hub.js')
+    _ap211 = read_text('app.html')
+    _ap211_pub = read_text('public/app.html')
+    _ap211_mob = read_text('📱_日本語学習アプリ.html')
+    _ix211 = read_text('index.html')
+    _ix211_pub = read_text('public/index.html')
+    _mp211 = read_text('mypage.html')
+    _mp211_pub = read_text('public/mypage.html')
+
+    if _v2_211 != _v2_211_pub: g211_issues.append("js/tabito_platform_v2.js と public/ が不一致")
+    if _au211 != _au211_pub: g211_issues.append("auth.js と public/auth.js が不一致")
+    if _lh211 != _lh211_pub: g211_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if _ap211 != _ap211_pub or _ap211 != _ap211_mob: g211_issues.append("app.html と public/・モバイル版が不一致")
+    if _ix211 != _ix211_pub: g211_issues.append("index.html と public/index.html が不一致")
+    if _mp211 != _mp211_pub: g211_issues.append("mypage.html と public/mypage.html が不一致")
+
+    for _tok211 in ('getRealSignedInUser', 'uploadDataUrlOrBlobToPrivateR2', 'hydratePrivateMediaElements', 'autoHandleUrlEntry', 'openTeacherCloudSetupModal'):
+        if _tok211 not in _v2_211: g211_issues.append(f"js/tabito_platform_v2.js に '{_tok211}' が欠落")
+    for _tok211 in ('refreshTabitoV2ModalSection', 'uauth-tabito-v2-section'):
+        if _tok211 not in _au211: g211_issues.append(f"auth.js に '{_tok211}' が欠落")
+    for _tok211 in ('DP_TM_PAGE_SIZE', 'dpSetTmRosterPage', 'dp-tm-pagination-bar', 'dp-tm-cloud-invite-btn', 'dpOpenCloudInviteTools'):
+        if _tok211 not in _ap211: g211_issues.append(f"app.html に Step 3-B 要素 '{_tok211}' が欠落")
+    for _tok211 in ('isPrivateR2Key', 'buildMediaImgAttrs', 'hydrateRenderedPrivateMedia', 'upgradeMediaSrcToPrivateR2', 'cleanupDeletedPrivateMediaKeys'):
+        if _tok211 not in _lh211: g211_issues.append(f"js/lesson_hub.js に非公開R2連携 '{_tok211}' が欠落")
+    for _pn211, _pt211 in (('app.html', _ap211), ('index.html', _ix211), ('mypage.html', _mp211)):
+        if 'js/tabito_platform_v2.js' not in _pt211:
+            g211_issues.append(f"{_pn211} に js/tabito_platform_v2.js の読み込みが欠落")
+
+    def _e2e_run_G211(g211_issues=g211_issues):
+        import http.server as _hs211, threading as _th211, urllib.parse as _up211_url, shutil as _sh211
+
+        _g211_invite_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: [] };
+    try {
+      const card = document.getElementById('tabito-v2-auth-card');
+      const gBtn = document.getElementById('tv2-google-btn');
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.hasAuthCard = !!card;
+      out.hasGoogleBtn = !!gBtn;
+      out.overflow = overflow;
+      out.ok = out.hasAuthCard && out.hasGoogleBtn && overflow <= 2;
+    } catch (e) { out.errs.push(String(e)); }
+    await fetch('/__g211_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        _g211_teacher_seed = """<script>
+(function() {
+  localStorage.clear();
+  localStorage.setItem('haku_teacher_session', 'true');
+  localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+  localStorage.setItem('haku_current_student_id', '0001');
+  const extras = [];
+  for (let i = 1; i <= 45; i++) {
+    const sid = '8' + String(i).padStart(3, '0');
+    extras.push({ id: sid, name: '検証生徒' + String(i).padStart(2, '0'), lang: 'en', passcode: '1234', hidden: false });
+  }
+  localStorage.setItem('haku_students', JSON.stringify(extras));
+})();
+</script>"""
+
+        _g211_teacher_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: [] };
+    try {
+      window.TabitoPlatformV2.registerAuthAdapter({
+        getCurrentUser: () => ({ uid: 'uid_owner_teacher_99', email: 'contact@tabitojapanese.com', displayName: 'Haku', providerData: [{ providerId: 'google.com' }] }),
+        getIdToken: async () => 'mock-id-tok'
+      });
+      if (typeof window.dpSetStudentSortMode === 'function') window.dpSetStudentSortMode('id');
+      if (typeof window.openModal === 'function') window.openModal('teacher-students');
+      if (typeof window.dpRenderTeacherStudentsPanel === 'function') window.dpRenderTeacherStudentsPanel();
+      await new Promise(r => setTimeout(r, 150));
+
+      const page1Rows = document.querySelectorAll('#dp-tm-roster-list .tm-roster-row').length;
+      const pagInfo1 = document.getElementById('dp-tm-pagination-info')?.textContent || '';
+      document.getElementById('dp-tm-page-next')?.click();
+      await new Promise(r => setTimeout(r, 60));
+      const page2Rows = document.querySelectorAll('#dp-tm-roster-list .tm-roster-row').length;
+      const searchEl = document.getElementById('dp-teacher-student-search');
+      if (searchEl) { searchEl.value = '検証生徒44'; searchEl.dispatchEvent(new Event('input', { bubbles: true })); }
+      await new Promise(r => setTimeout(r, 60));
+      const searchHit44 = (document.getElementById('dp-tm-roster-list')?.innerText || '').includes('検証生徒44');
+
+      // Open Tabito v2 Teacher Tools modal & verify UID copy box + Invite modal transition
+      document.getElementById('dp-tm-cloud-invite-btn')?.click();
+      await new Promise(r => setTimeout(r, 60));
+      const uidVal = document.getElementById('tv2-teacher-uid-out')?.value || '';
+      const overflowTeacher = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      document.getElementById('tv2-open-invite-modal-btn')?.click();
+      await new Promise(r => setTimeout(r, 60));
+      const hasInviteCard = !!document.getElementById('tabito-v2-invite-card');
+      window.TabitoPlatformV2.closeActiveModal();
+
+      // Open AppAuth login modal & verify Tabito v2 Google/Delete footer section
+      window.AppAuth.openLoginModal();
+      await new Promise(r => setTimeout(r, 60));
+      const hasV2Footer = !!document.getElementById('uauth-tabito-v2-delete-btn');
+      const overflowAuth = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      out.page1Rows = page1Rows;
+      out.page2Rows = page2Rows;
+      out.pagInfo1 = pagInfo1;
+      out.searchHit44 = searchHit44;
+      out.uidVal = uidVal;
+      out.hasInviteCard = hasInviteCard;
+      out.hasV2Footer = hasV2Footer;
+      out.overflow = Math.max(overflowTeacher, overflowAuth);
+      out.ok = page1Rows === 30 && page2Rows >= 15 && pagInfo1.includes('1〜30名') && searchHit44 && uidVal === 'uid_owner_teacher_99' && hasInviteCard && hasV2Footer && out.overflow <= 2;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g211_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 500);
+});
+</script>"""
+
+        _g211_r2_seed = """<script>
+(function() {
+  localStorage.clear();
+  localStorage.setItem('haku_current_student_id', '0012');
+  localStorage.setItem('haku_lesson_hub_hidden_v2_0012', 'false');
+})();
+</script>"""
+
+        _g211_r2_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: [] };
+    try {
+      window.__TABITO_FORCE_R2_MEDIA__ = true;
+      window.TabitoPlatformV2.registerAuthAdapter({
+        getCurrentUser: () => ({ uid: 'u_beta_midori', email: 'midori@example.com', displayName: 'Midori', providerData: [{ providerId: 'google.com' }] }),
+        getIdToken: async () => 'mock-beta-token'
+      });
+
+      let uploadCalls = 0, signCalls = 0, deleteCalls = 0, deletedKeysSeen = [];
+      const tinyCanvas = document.createElement('canvas');
+      tinyCanvas.width = 24; tinyCanvas.height = 24;
+      tinyCanvas.getContext('2d').fillStyle = '#283655';
+      tinyCanvas.getContext('2d').fillRect(0, 0, 24, 24);
+      const tinyDataUrl = tinyCanvas.toDataURL('image/png');
+      const mockSignedDataUrl = tinyCanvas.toDataURL('image/webp');
+      const origFetch = window.fetch.bind(window);
+      window.fetch = async (url, opts) => {
+        const u = String(url || '');
+        if (u.startsWith('https://api.tabitojapanese.com/api/media/upload')) {
+          uploadCalls++;
+          return new Response(JSON.stringify({ ok: true, key: 'private/users/u_beta_midori/boards/2026-12-28/b1.webp', signedUrl: mockSignedDataUrl, bytes: 120 }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        if (u.startsWith('https://api.tabitojapanese.com/api/media/sign')) {
+          signCalls++;
+          return new Response(JSON.stringify({ ok: true, expSec: Math.floor(Date.now()/1000) + 900, urls: { 'private/users/u_beta_midori/boards/2026-12-28/b1.webp': mockSignedDataUrl } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        if (u.startsWith('https://api.tabitojapanese.com/api/media/delete')) {
+          deleteCalls++;
+          try { deletedKeysSeen = (JSON.parse(opts && opts.body || '{}').keys) || []; } catch (_) {}
+          return new Response(JSON.stringify({ ok: true, deleted: deletedKeysSeen }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return origFetch(url, opts);
+      };
+
+      const upRes = await window.LessonHub.upgradeMediaToPrivateR2(tinyDataUrl, { category: 'boards', lessonDate: '2026-12-28' });
+      // Clear signedUrl cache so hydratePrivateMedia explicitly exercises /api/media/sign
+      window.TabitoPlatformV2.signedUrlCache.clear();
+      const revId = 'rev_r2_e2e_1';
+      localStorage.setItem('haku_lesson_reviews_0012', JSON.stringify([{
+        id: revId, date: '2026-12-28', title: 'R2板書テスト', vocab: [], grammar: [], boards: [upRes.value]
+      }]));
+      if (typeof window.switchMypageTab === 'function') window.switchMypageTab('board');
+      window.LessonHub.renderBoardAlbumSection();
+      await new Promise(r => setTimeout(r, 200));
+      const hydratedImg = document.querySelector('#sec-board img[data-r2-hydrated="1"]');
+
+      const delRes = window.LessonHub.deleteReview(revId, '0012');
+      await new Promise(r => setTimeout(r, 100));
+
+      out.uploadCalls = uploadCalls;
+      out.signCalls = signCalls;
+      out.deleteCalls = deleteCalls;
+      out.upgradedKey = upRes && upRes.value;
+      out.hydratedOk = !!(hydratedImg && hydratedImg.src && hydratedImg.src.startsWith('data:image/'));
+      out.deletedKeysCount = deletedKeysSeen.length;
+      out.ok = uploadCalls === 1 && signCalls >= 1 && signCalls <= 2 && deleteCalls === 1 && out.hydratedOk && out.upgradedKey === 'private/users/u_beta_midori/boards/2026-12-28/b1.webp' && delRes && delRes.ok && deletedKeysSeen.includes(out.upgradedKey);
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g211_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 500);
+});
+</script>"""
+
+        _g211_state = {'event': None, 'result': None}
+
+        class _G211Handler(_hs211.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                _p = _up211_url.urlparse(self.path).path
+                if _p == '/g211_invite.html':
+                    b = read_text('app.html').replace('</body>', _g211_invite_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                if _p == '/g211_teacher.html':
+                    b = read_text('app.html').replace('<head>', '<head>\n' + _g211_teacher_seed, 1).replace('</body>', _g211_teacher_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                if _p == '/g211_r2.html':
+                    b = read_text('mypage.html').replace('<head>', '<head>\n' + _g211_r2_seed, 1).replace('</body>', _g211_r2_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up211_url.urlparse(self.path).path == '/__g211_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g211_state['result'] = json.loads(raw)
+                    except Exception: _g211_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    if _g211_state['event']: _g211_state['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+
+        _srv211 = _hs211.ThreadingHTTPServer(('127.0.0.1', 0), _G211Handler)
+        _port211 = _srv211.server_address[1]
+        _th211.Thread(target=_srv211.serve_forever, daemon=True).start()
+        try:
+            _cases211 = (
+                ('g211_invite.html?invite=0123456789abcdef0123456789abcdef&__e2e_test=1', '390,844'),
+                ('g211_teacher.html?__e2e_test=1', '1280,800'),
+                ('g211_teacher.html?__e2e_test=1', '390,844'),
+                ('g211_r2.html?__e2e_test=1', '1280,800'),
+            )
+            for _pg211, _ws211 in _cases211:
+                _g211_state['event'] = _th211.Event()
+                _g211_state['result'] = None
+                _pd211 = tempfile.mkdtemp(prefix='g211_chrome_')
+                _proc211 = None
+                try:
+                    _proc211 = subprocess.Popen(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws211}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd211}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                         f'http://127.0.0.1:{_port211}/{_pg211}'],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                    )
+                    _g211_state['event'].wait(timeout=22)
+                finally:
+                    if _proc211 and _proc211.poll() is None:
+                        _proc211.terminate()
+                        try: _proc211.wait(timeout=3)
+                        except Exception: _proc211.kill()
+                    _sh211.rmtree(_pd211, ignore_errors=True)
+                _res211 = _g211_state['result']
+                if not _res211 or not _res211.get('ok') or _res211.get('errs'):
+                    g211_issues.append(f"実Chrome E2E G211({_pg211.split('?')[0]}/{_ws211}): {_res211}")
+        finally:
+            _srv211.shutdown()
+
+    _register_g_e2e(
+        'G211', tags=('portal', 'auth', 'lesson_hub', 'mypage'),
+        hints=('js/tabito_platform_v2.js', 'auth.js', 'js/lesson_hub.js', 'app.html', 'mypage.html', 'index.html'),
+        issues=g211_issues, run_fn=_e2e_run_G211,
+        only_if_static_ok=True,
+        fail_fn=lambda g211_issues=g211_issues: fail("G211: Tabito v2 Step 3-B 画面統合（招待自動起動・ログイン内Google/引継ぎ/退会・先生設定＆30名ページ送り・非公開R2写真）＋実Chrome E2E (FIX-227)", "; ".join(g211_issues[:5])),
+        ok_fn=lambda: ok("G211: Tabito v2 Step 3-B 画面統合(?invite自動起動・ログイン内Google/引継ぎ/退会導線・先生Tabito設定UIDコピー＆招待モーダル・45名生徒の30名ページ送り＆全件検索・LessonHub非公開R2アップロード/署名URL描画/削除時R2同時掃除＆PC1280/スマホ390横はみ出し0px)実Chrome E2E OK (FIX-227)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

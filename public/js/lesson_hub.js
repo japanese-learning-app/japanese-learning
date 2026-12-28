@@ -317,6 +317,56 @@
     }
   }
 
+  // ---- Tabito v2 Private R2 Media Helpers (Checklist #2, #4, #6, #9) ----
+  const R2_TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+  function isPrivateR2Key(val) {
+    return typeof val === 'string' && val.startsWith('private/users/');
+  }
+
+  function buildMediaImgAttrs(src) {
+    if (isPrivateR2Key(src)) {
+      return `src="${R2_TRANSPARENT_PIXEL}" data-r2-media-key="${escapeHtml(src)}" style="opacity:0.45;transition:opacity 0.18s ease;"`;
+    }
+    return `src="${src}"`;
+  }
+
+  function buildMediaHrefAttrs(src) {
+    if (isPrivateR2Key(src)) {
+      return `href="#" data-r2-media-key="${escapeHtml(src)}"`;
+    }
+    return `href="${src}"`;
+  }
+
+  function hydrateRenderedPrivateMedia(containerEl) {
+    if (!containerEl || !window.TabitoPlatformV2 || typeof window.TabitoPlatformV2.hydratePrivateMediaElements !== 'function') {
+      return Promise.resolve(0);
+    }
+    if (!containerEl.querySelector('[data-r2-media-key]')) return Promise.resolve(0);
+    return window.TabitoPlatformV2.hydratePrivateMediaElements(containerEl).catch(() => 0);
+  }
+
+  async function upgradeMediaSrcToPrivateR2(src, opts) {
+    if (!src || isPrivateR2Key(src)) return { ok: true, value: src, upgraded: false };
+    if (!window.TabitoPlatformV2 || typeof window.TabitoPlatformV2.uploadDataUrlOrBlobToPrivateR2 !== 'function') {
+      return { ok: false, value: src, upgraded: false };
+    }
+    const res = await window.TabitoPlatformV2.uploadDataUrlOrBlobToPrivateR2(src, opts || {});
+    if (res && res.ok && res.key) {
+      return { ok: true, value: res.key, signedUrl: res.signedUrl || '', upgraded: true };
+    }
+    return { ok: false, value: src, upgraded: false };
+  }
+
+  function cleanupDeletedPrivateMediaKeys(keys) {
+    const r2Keys = (Array.isArray(keys) ? keys : []).filter(isPrivateR2Key);
+    if (!r2Keys.length) return Promise.resolve({ ok: true, deleted: [] });
+    if (!window.TabitoPlatformV2 || typeof window.TabitoPlatformV2.deletePrivateMedia !== 'function') {
+      return Promise.resolve({ ok: false, deleted: [] });
+    }
+    return window.TabitoPlatformV2.deletePrivateMedia(r2Keys).catch(() => ({ ok: false, deleted: [] }));
+  }
+
   function purgeAccidentalSampleFromRealStudents() {
     // Ensure Eason (0002) and all real students (except test account 0022) never keep sample demo entries in localStorage
     const realIds = ['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008', '0009', '0010', '0011', '0012', '0013', '0014', '0015', '0016', '0017', '0018', '0019', '0020', '0021', '0023', '0024', '0025', '0026', '0027', '0028'];
@@ -2867,11 +2917,11 @@
               <button type="button" class="lh-slide-btn" onclick="window.LessonHub.prevBoardSlide()" ${activeBoardSlideIdx === 0 ? 'disabled' : ''}>${en ? 'Prev' : '前の板書'}</button>
               <span style="font-size:12px; font-weight:700; color:#475467;">${activeBoardSlideIdx + 1} / ${boards.length}</span>
               <button type="button" class="lh-slide-btn" onclick="window.LessonHub.nextBoardSlide(${boards.length})" ${activeBoardSlideIdx >= boards.length - 1 ? 'disabled' : ''}>${en ? 'Next' : '次の板書'}</button>
-              <a href="${boards[activeBoardSlideIdx]}" download="lesson_board_${currentRev.date}_${activeBoardSlideIdx + 1}.webp" class="lh-slide-btn" style="text-decoration:none;">${en ? 'Save image' : '板書画像を保存'}</a>
+              <a ${buildMediaHrefAttrs(boards[activeBoardSlideIdx])} download="lesson_board_${currentRev.date}_${activeBoardSlideIdx + 1}.webp" class="lh-slide-btn" style="text-decoration:none;">${en ? 'Save image' : '板書画像を保存'}</a>
             </div>
           </div>
           <div class="lh-board-frame" style="border:1px solid #DDE2EB; border-radius:0;">
-            <img src="${boards[activeBoardSlideIdx]}" alt="授業の板書スライド" />
+            <img ${buildMediaImgAttrs(boards[activeBoardSlideIdx])} alt="授業の板書スライド" />
           </div>
         </div>
       ` : '';
@@ -3048,6 +3098,7 @@
         </section>
       </div>
     `;
+    hydrateRenderedPrivateMedia(container);
   }
 
   // =========================================================================
@@ -3458,7 +3509,7 @@
                         <div>
                           <div style="font-size:11.5px; font-weight:700; color:#667085; margin-bottom:5px;">${en ? 'Submitted Photo' : '提出したノート'}</div>
                           <div class="lhr-photo-frame" onclick="window.LessonHub.openMediaLightbox(${origLbIdx})">
-                            <img src="${d.photoDataUrl}" alt="${en ? 'Submitted notebook' : '提出ノート'}" />
+                            <img ${buildMediaImgAttrs(d.photoDataUrl)} alt="${en ? 'Submitted notebook' : '提出ノート'}" />
                           </div>
                         </div>
                         ${d.teacherAnnotatedDataUrl ? `
@@ -3468,7 +3519,7 @@
                               <button type="button" onclick="window.LessonHub.openMediaLightbox(${annLbIdx})" style="background:none; border:none; color:#1E5A99; font-size:11.5px; font-weight:700; cursor:pointer; padding:0;">${en ? 'Zoom' : '拡大'}</button>
                             </div>
                             <div class="lhr-photo-frame is-redpen" onclick="window.LessonHub.openMediaLightbox(${annLbIdx})">
-                              <img src="${d.teacherAnnotatedDataUrl}" alt="${en ? 'Teacher red-pen correction' : '先生の赤ペン添削'}" />
+                              <img ${buildMediaImgAttrs(d.teacherAnnotatedDataUrl)} alt="${en ? 'Teacher red-pen correction' : '先生の赤ペン添削'}" />
                             </div>
                           </div>
                         ` : ''}
@@ -3586,6 +3637,7 @@
         </section>
       </div>
     `;
+    hydrateRenderedPrivateMedia(container);
   }
 
   // =========================================================================
@@ -3725,13 +3777,13 @@
             </div>
             <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
               <button type="button" class="lhr-btn-outline" onclick="window.LessonHub.openMediaLightbox(${lbIdx})">${LH_LINE_ICONS.expand}<span>${en ? 'Zoom' : '拡大'}</span></button>
-              <a href="${curSlide.img}" download="${escapeHtml(dlName)}" class="lhr-btn-outline">${LH_LINE_ICONS.download}<span>${en ? 'Save image' : '保存'}</span></a>
+              <a ${buildMediaHrefAttrs(curSlide.img)} download="${escapeHtml(dlName)}" class="lhr-btn-outline">${LH_LINE_ICONS.download}<span>${en ? 'Save image' : '保存'}</span></a>
             </div>
           </div>
 
           <div class="lhr-wb-stage">
             <div class="lhr-wb-stage-canvas" onclick="window.LessonHub.openMediaLightbox(${lbIdx})">
-              <img src="${curSlide.img}" alt="${escapeHtml(currentDay.title)} ${curSlide.idx}" />
+              <img ${buildMediaImgAttrs(curSlide.img)} alt="${escapeHtml(currentDay.title)} ${curSlide.idx}" />
             </div>
             <div class="lhr-wb-stage-bar">
               <div style="font-size:12.5px; font-weight:700; color:#283655;">
@@ -3748,7 +3800,7 @@
             <div class="lhr-wb-thumbs">
               ${currentDay.slides.map((sl, i) => `
                 <button type="button" class="lhr-wb-thumb ${i === wbSlideIdx ? 'active' : ''}" onclick="window.LessonHub.selectWbSlide(${i})">
-                  <img src="${sl.img}" alt="${en ? `Slide ${i + 1}` : `板書 ${i + 1}`}" />
+                  <img ${buildMediaImgAttrs(sl.img)} alt="${en ? `Slide ${i + 1}` : `板書 ${i + 1}`}" />
                   <div class="lhr-wb-thumb-cap">${en ? `Slide #${i + 1}` : `板書 #${i + 1}`}</div>
                 </button>
               `).join('')}
@@ -3783,6 +3835,7 @@
         </section>
       </div>
     `;
+    hydrateRenderedPrivateMedia(container);
   }
 
   // =========================================================================
@@ -4302,6 +4355,20 @@
         });
       }
       saveReviews(stId, stored);
+      const targetRevRef = existingSameDay || stored[0];
+      if (targetRevRef && Array.isArray(targetRevRef.boards) && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
+        Promise.all(targetRevRef.boards.map((b) => upgradeMediaSrcToPrivateR2(b, { category: 'boards', lessonDate: dateVal })))
+          .then((results) => {
+            if (results.some((r) => r && r.upgraded)) {
+              const latest = getStoredReviewsOnly(stId, false);
+              const hit = latest.find((r) => r && r.id === targetRevRef.id);
+              if (hit) {
+                hit.boards = results.map((r) => r.value);
+                saveReviews(stId, latest);
+              }
+            }
+          }).catch(() => {});
+      }
       const p = getStudentProfile(stId);
       return { ok: true, studentName: p.name, count: pages.length };
     },
@@ -4818,16 +4885,17 @@
           <div class="lhr-lightbox-head">
             <div style="font-size:13px; font-weight:800; color:#1F3B5C;">${escapeHtml(item.title)}</div>
             <div style="display:flex; align-items:center; gap:7px;">
-              <a href="${item.src}" download="${escapeHtml(item.downloadName)}" class="lhr-btn-outline">${LH_LINE_ICONS.download}<span>${en ? 'Save image' : '保存'}</span></a>
+              <a ${buildMediaHrefAttrs(item.src)} download="${escapeHtml(item.downloadName)}" class="lhr-btn-outline">${LH_LINE_ICONS.download}<span>${en ? 'Save image' : '保存'}</span></a>
               <button type="button" class="lhr-btn-ghost" onclick="window.LessonHub.closeMediaLightbox()">${en ? 'Close' : '閉じる'}</button>
             </div>
           </div>
           <div class="lhr-lightbox-body">
-            <img src="${item.src}" alt="${escapeHtml(item.title)}" />
+            <img ${buildMediaImgAttrs(item.src)} alt="${escapeHtml(item.title)}" />
           </div>
         </div>
       `;
       modal.style.display = 'flex';
+      hydrateRenderedPrivateMedia(modal);
     },
 
     closeMediaLightbox() {
@@ -4943,6 +5011,23 @@
       diaries.unshift(entry);
       saveDiaries(stId, diaries);
 
+      // Tabito v2 Google/Email認証時は手書き写真を非公開R2へ自動退避してFirestore肥大を防止
+      if (entry.photoDataUrl && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
+        const entryId = entry.id;
+        upgradeMediaSrcToPrivateR2(entry.photoDataUrl, { category: 'diaries', lessonDate: dateStr })
+          .then((up) => {
+            if (up && up.upgraded && up.value) {
+              const latest = getDiaries(stId, false);
+              const hit = latest.find((x) => x && x.id === entryId);
+              if (hit) {
+                hit.photoDataUrl = up.value;
+                saveDiaries(stId, latest);
+                renderHomeworkSection();
+              }
+            }
+          }).catch(() => {});
+      }
+
       // Mark diary homework prompt done if present
       const hwList = getHomeworkList(stId);
       hwList.forEach(h => { if (h.type === 'diary_task') h.completed = true; });
@@ -4962,7 +5047,14 @@
       renderAllHubViews();
       mainWhiteboard.tool = 'pen';
       mainWhiteboard.color = '#E11D48';
-      mainWhiteboard.loadImageDataUrl(d.photoDataUrl);
+      if (isPrivateR2Key(d.photoDataUrl) && window.TabitoPlatformV2 && typeof window.TabitoPlatformV2.resolveSignedMediaUrls === 'function') {
+        window.TabitoPlatformV2.resolveSignedMediaUrls([d.photoDataUrl]).then((map) => {
+          const signed = map && map[d.photoDataUrl];
+          if (signed) mainWhiteboard.loadImageDataUrl(signed);
+        }).catch(() => {});
+      } else {
+        mainWhiteboard.loadImageDataUrl(d.photoDataUrl);
+      }
       document.getElementById('teacher-studio-panel')?.scrollIntoView({ behavior: 'smooth' });
       showHubToast('🖊️ 生徒の手書きノートを黒板に読み込みました！赤ペンで添削して返却ボタンを押してください');
     },
@@ -4974,13 +5066,30 @@
       const d = diaries.find(x => x.id === activeAnnotatingDiaryId);
       if (!d) return;
       mainWhiteboard.saveCurrentPageSnapshot();
-      d.teacherAnnotatedDataUrl = mainWhiteboard.pages[mainWhiteboard.currentPageIdx];
+      const rawRedpen = mainWhiteboard.pages[mainWhiteboard.currentPageIdx];
+      d.teacherAnnotatedDataUrl = rawRedpen;
       d.status = 'reviewed';
       const comment = prompt('生徒へのひとことコメント（任意）：', d.teacherComment || '手書きで丁寧に書けていますね。赤ペン部分だけ確認してみてください！');
       if (comment !== null) d.teacherComment = comment;
       d.stamp = '先生の赤ペン添削済';
+      const savedDiaryId = d.id;
+      const savedDate = d.date || new Date().toISOString().slice(0, 10);
       activeAnnotatingDiaryId = null;
       saveDiaries(stId, diaries);
+      if (rawRedpen && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
+        upgradeMediaSrcToPrivateR2(rawRedpen, { category: 'redpen', lessonDate: savedDate })
+          .then((up) => {
+            if (up && up.upgraded && up.value) {
+              const latest = getDiaries(stId, false);
+              const hit = latest.find((x) => x && x.id === savedDiaryId);
+              if (hit) {
+                hit.teacherAnnotatedDataUrl = up.value;
+                saveDiaries(stId, latest);
+                renderHomeworkSection();
+              }
+            }
+          }).catch(() => {});
+      }
       renderAllHubViews();
       showHubToast('赤ペン添削画像つきで生徒の日記帳へ返却しました');
     },
@@ -5148,16 +5257,30 @@
       const sid = String(optStudentId || getTargetStudentId() || '').trim();
       const rid = String(revId || '').trim();
       if (!sid || !rid) return { ok: false, cloudPromise: Promise.resolve({ ok: false }) };
+      const allExisting = getStoredReviewsOnly(sid, false);
+      const targetRev = allExisting.find(r => r && String(r.id) === rid);
+      const r2KeysToDelete = (targetRev && Array.isArray(targetRev.boards)) ? targetRev.boards.filter(isPrivateR2Key) : [];
       const delSet = getDeletedReviewIdSet(sid);
       delSet.add(rid);
       try {
         localStorage.setItem(STORAGE_DELETED_REVIEWS_PREFIX + sid, JSON.stringify(Array.from(delSet)));
       } catch (e) {}
-      const remaining = getStoredReviewsOnly(sid, false).filter(r => r && String(r.id) !== rid);
+      const remaining = allExisting.filter(r => r && String(r.id) !== rid);
       const cloudPromise = saveReviews(sid, remaining);
+      if (r2KeysToDelete.length > 0) {
+        cleanupDeletedPrivateMediaKeys(r2KeysToDelete);
+      }
       if (selectedReviewId === rid) selectedReviewId = null;
       renderAllHubViews();
-      return { ok: true, cloudPromise };
+      return { ok: true, cloudPromise, deletedR2Keys: r2KeysToDelete };
+    },
+
+    upgradeMediaToPrivateR2(src, opts) {
+      return upgradeMediaSrcToPrivateR2(src, opts);
+    },
+
+    hydratePrivateMedia(el) {
+      return hydrateRenderedPrivateMedia(el || document);
     },
 
     promptDeleteReview(revId) {

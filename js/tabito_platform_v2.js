@@ -293,6 +293,115 @@
       }
     }
 
+    getRealSignedInUser() {
+      const u = this.authAdapter && typeof this.authAdapter.getCurrentUser === 'function'
+        ? this.authAdapter.getCurrentUser()
+        : null;
+      if (!u || !u.uid) return null;
+      const email = String(u.email || '').toLowerCase();
+      if (email.endsWith('@haku.local') || email.endsWith('@student.haku.local')) return null;
+      return {
+        uid: String(u.uid),
+        email: String(u.email || ''),
+        displayName: String(u.displayName || ''),
+        providerId: (Array.isArray(u.providerData) && u.providerData[0] && u.providerData[0].providerId) || 'password'
+      };
+    }
+
+    isRealGoogleOrEmailUser() {
+      return !!this.getRealSignedInUser();
+    }
+
+    isPrivateMediaKey(val) {
+      return typeof val === 'string' && val.startsWith('private/users/');
+    }
+
+    async uploadDataUrlOrBlobToPrivateR2(source, opts) {
+      const o = opts && typeof opts === 'object' ? opts : {};
+      const realUser = this.getRealSignedInUser();
+      const forceMock = (typeof window !== 'undefined' && !!window.__TABITO_FORCE_R2_MEDIA__);
+      if (!realUser && !forceMock) {
+        return { ok: false, skippedLegacy: true, fallbackDataUrl: typeof source === 'string' ? source : '' };
+      }
+      if (!source) return { ok: false, reason: 'empty_source' };
+      try {
+        let blob = null;
+        if (typeof Blob !== 'undefined' && source instanceof Blob && source.type === 'image/webp' && source.size <= this.config.maxImageBytes) {
+          blob = source;
+        } else {
+          blob = await this.compressToWebpUnder500KB(source, {
+            maxWidth: Number(o.maxWidth || 1600),
+            maxBytes: Number(o.maxBytes || this.config.maxImageBytes || 500000)
+          });
+        }
+        const uploaded = await this.uploadPrivateMedia({
+          targetUid: o.targetUid || (realUser ? realUser.uid : ''),
+          category: o.category || 'boards',
+          lessonDate: o.lessonDate || getLocalDateString(),
+          blob
+        });
+        return {
+          ok: !!(uploaded && uploaded.key),
+          key: uploaded.key,
+          signedUrl: uploaded.signedUrl || '',
+          bytes: uploaded.bytes || (blob ? blob.size : 0)
+        };
+      } catch (err) {
+        return { ok: false, reason: err && err.code ? err.code : 'upload_failed', message: String((err && err.message) || err) };
+      }
+    }
+
+    async hydratePrivateMediaElements(rootEl) {
+      if (typeof document === 'undefined') return 0;
+      const scope = rootEl && typeof rootEl.querySelectorAll === 'function' ? rootEl : document;
+      const nodes = Array.from(scope.querySelectorAll('[data-r2-media-key]'));
+      if (!nodes.length) return 0;
+      const keys = Array.from(new Set(nodes.map((el) => el.getAttribute('data-r2-media-key')).filter((k) => this.isPrivateMediaKey(k))));
+      if (!keys.length) return 0;
+      try {
+        const urlMap = await this.resolveSignedMediaUrls(keys);
+        let updated = 0;
+        nodes.forEach((el) => {
+          const k = el.getAttribute('data-r2-media-key');
+          const signed = k && urlMap[k];
+          if (!signed) return;
+          const tag = String(el.tagName || '').toUpperCase();
+          if (tag === 'IMG') {
+            el.src = signed;
+            el.style.opacity = '1';
+          } else if (tag === 'A') {
+            el.href = signed;
+          }
+          el.setAttribute('data-r2-hydrated', '1');
+          updated++;
+        });
+        return updated;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    autoHandleUrlEntry() {
+      if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+      try {
+        const u = new URL(window.location.href);
+        const inviteToken = this.extractInviteTokenFromUrl(u.href);
+        if (inviteToken) {
+          this.openAuthModal({ mode: 'login', inviteToken });
+          return true;
+        }
+        if (u.searchParams.get('tabito_auth') === '1') {
+          this.openAuthModal({ mode: 'login' });
+          return true;
+        }
+        if (u.searchParams.get('tabito_migrate') === '1') {
+          this.openAuthModal({ mode: 'legacy_claim' });
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
     // ------------------------------------------------------------------------
     // #1, #7 Invites, Teacher Seats & 1-Tap Legacy Migration
     // ------------------------------------------------------------------------
@@ -450,10 +559,17 @@
       }
 
       if (missing.length > 0) {
-        const res = await this.apiFetch('/api/media/sign', {
-          method: 'POST',
-          json: { keys: missing }
-        });
+        const reqKey = missing.slice().sort().join('|');
+        this._signInflight = this._signInflight || new Map();
+        let inflight = this._signInflight.get(reqKey);
+        if (!inflight) {
+          inflight = this.apiFetch('/api/media/sign', {
+            method: 'POST',
+            json: { keys: missing }
+          }).finally(() => { this._signInflight.delete(reqKey); });
+          this._signInflight.set(reqKey, inflight);
+        }
+        const res = await inflight;
         const expSec = Number(res.expSec || (nowSec + 900));
         Object.entries(res.urls || {}).forEach(([k, u]) => {
           this.signedUrlCache.set(k, { url: u, expSec });
@@ -970,6 +1086,106 @@
       document.body.appendChild(backdrop);
       return backdrop;
     }
+
+    openTeacherCloudSetupModal(opts) {
+      if (typeof document === 'undefined') return null;
+      this.ensureModalStyles();
+      this.closeActiveModal();
+
+      const o = opts && typeof opts === 'object' ? opts : {};
+      const langJa = o.lang !== 'en';
+      const backdrop = document.createElement('div');
+      backdrop.id = 'tabito-v2-modal-backdrop';
+      backdrop.className = 'tv2-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+
+      const render = () => {
+        const realUser = this.getRealSignedInUser();
+        backdrop.innerHTML = `
+          <div class="tv2-card" id="tabito-v2-teacher-setup-card" style="max-width:460px;">
+            <div class="tv2-head">
+              <h2 class="tv2-title">${langJa ? 'Tabito v2 講師・招待設定' : 'Tabito v2 Teacher & Invite Tools'}</h2>
+              <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
+            </div>
+            <div style="background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:12px 14px;margin-bottom:14px;">
+              <div style="font-size:12px;font-weight:700;color:#475467;margin-bottom:6px;">${langJa ? '1. 先生用 Google アカウント接続状態' : '1. Teacher Google Account'}</div>
+              ${realUser ? `
+                <div style="font-size:13px;font-weight:700;color:#065F46;margin-bottom:6px;">${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</div>
+                <div style="font-size:11.5px;color:#475467;margin-bottom:4px;">${langJa ? '先生 UID（Cloudflare の OWNER_TEACHER_UID に設定する値）' : 'Teacher UID (for OWNER_TEACHER_UID)'}</div>
+                <div class="tv2-copy-box" style="margin-top:4px;">
+                  <input class="tv2-input" id="tv2-teacher-uid-out" type="text" readonly value="${escapeHtml(realUser.uid)}" />
+                  <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-copy-uid-btn">${SVG_ICONS.copy}<span>${langJa ? 'コピー' : 'Copy'}</span></button>
+                </div>
+              ` : `
+                <div style="font-size:12.5px;color:#475467;line-height:1.5;margin-bottom:10px;">
+                  ${langJa ? 'Googleアカウントでログインすると、1回限り招待リンクの発行と非公開R2写真の保存が使えるようになります。' : 'Sign in with Google to issue one-time student invite links and store private R2 photos.'}
+                </div>
+                <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-teacher-google-btn">
+                  ${SVG_ICONS.google}
+                  <span>${langJa ? '先生用 Google でログイン' : 'Sign in with Teacher Google'}</span>
+                </button>
+              `}
+            </div>
+
+            <div class="tv2-stack">
+              <button type="button" class="tv2-btn tv2-btn-primary" id="tv2-open-invite-modal-btn">
+                ${SVG_ICONS.link}
+                <span>${langJa ? '生徒の1回限り招待リンクを発行する' : 'Issue One-Time Student Invite Link'}</span>
+              </button>
+              <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-open-legacy-migrate-btn">
+                <span>${langJa ? '既存生徒の引き継ぎ画面をプレビュー' : 'Preview Legacy Student Migration'}</span>
+              </button>
+              ${realUser ? `
+                <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-open-delete-account-btn" style="color:#9E2A2B;border-color:#FECACA;">
+                  ${SVG_ICONS.trash}
+                  <span>${langJa ? 'アカウント完全削除画面を開く' : 'Open Account Deletion'}</span>
+                </button>
+              ` : ''}
+            </div>
+            <div class="tv2-status" id="tv2-teacher-setup-status" role="status"></div>
+          </div>
+        `;
+
+        const statusEl = backdrop.querySelector('#tv2-teacher-setup-status');
+        const setStatus = (msg, ok) => {
+          if (!statusEl) return;
+          statusEl.textContent = msg;
+          statusEl.className = `tv2-status ${ok ? 'is-ok' : 'is-error'}`;
+        };
+
+        backdrop.querySelector('#tv2-close-btn').onclick = () => this.closeActiveModal();
+        const gBtn = backdrop.querySelector('#tv2-teacher-google-btn');
+        if (gBtn) {
+          gBtn.onclick = async () => {
+            try {
+              await this.signInWithGoogle();
+              render();
+              setStatus(langJa ? '先生用 Google アカウントでログインしました。UID をコピーして Cloudflare に設定できます。' : 'Signed in with Google.', true);
+            } catch (err) {
+              setStatus(err.message || String(err), false);
+            }
+          };
+        }
+        const copyUidBtn = backdrop.querySelector('#tv2-copy-uid-btn');
+        if (copyUidBtn) {
+          copyUidBtn.onclick = async () => {
+            const val = backdrop.querySelector('#tv2-teacher-uid-out')?.value || '';
+            try { await navigator.clipboard.writeText(val); } catch (e) {}
+            copyUidBtn.innerHTML = `${SVG_ICONS.check}<span>${langJa ? '完了' : 'Copied'}</span>`;
+          };
+        }
+        backdrop.querySelector('#tv2-open-invite-modal-btn').onclick = () => this.openTeacherInviteModal({ lang: o.lang });
+        backdrop.querySelector('#tv2-open-legacy-migrate-btn').onclick = () => this.openAuthModal({ mode: 'legacy_claim', lang: o.lang });
+        const delBtn = backdrop.querySelector('#tv2-open-delete-account-btn');
+        if (delBtn) delBtn.onclick = () => this.openAccountDeleteModal({ lang: o.lang });
+      };
+
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) this.closeActiveModal(); });
+      render();
+      document.body.appendChild(backdrop);
+      return backdrop;
+    }
   }
 
   const instance = new TabitoPlatformV2Client();
@@ -978,6 +1194,15 @@
   instance.getUserTimezone = getUserTimezone;
   instance.getLocalDateString = getLocalDateString;
   instance.buildLessonRecordMeta = buildLessonRecordMeta;
+
+  if (typeof document !== 'undefined') {
+    const _bootV2 = () => { instance.autoHandleUrlEntry(); };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', _bootV2);
+    } else {
+      setTimeout(_bootV2, 0);
+    }
+  }
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = instance;

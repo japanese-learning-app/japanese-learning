@@ -2356,7 +2356,45 @@
         setTimeout(() => (idInput.value ? passInput.focus() : idInput.focus()), 80);
       }
       if (passInput) passInput.value = '';
+      this.refreshTabitoV2ModalSection();
       modal.style.display = 'flex';
+    }
+
+    refreshTabitoV2ModalSection() {
+      const box = document.getElementById('uauth-tabito-v2-section');
+      if (!box) return;
+      const v2 = (typeof window !== 'undefined') ? window.TabitoPlatformV2 : null;
+      if (!v2 || typeof v2.openAuthModal !== 'function') {
+        box.style.display = 'none';
+        return;
+      }
+      const isEn = this.isEnglishUi();
+      const realUser = (typeof v2.getRealSignedInUser === 'function') ? v2.getRealSignedInUser() : null;
+      box.style.display = 'block';
+      if (realUser) {
+        box.innerHTML = `
+          <div style="background:#F6F8FC; border:1px solid #D9DFEA; border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:0.76rem; font-weight:700; color:#065F46; word-break:break-all;">
+              ${isEn ? 'Google / Tabito Account: ' : 'Google / Tabito 連携済み: '}${String(realUser.email || realUser.displayName || '').replace(/</g, '&lt;')}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="uauth-tabito-v2-migrate-btn" onclick="window.AppAuth.closeLoginModal(); window.TabitoPlatformV2.openAuthModal({ mode: 'legacy_claim', lang: window.AppAuth.isEnglishUi() ? 'en' : 'ja' });" style="flex:1; min-width:120px; background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; font-size:0.76rem; font-weight:700; padding:7px 10px; border-radius:8px; cursor:pointer;">
+                ${isEn ? 'Migrate Student ID' : '生徒IDを引き継ぐ'}
+              </button>
+              <button type="button" id="uauth-tabito-v2-delete-btn" onclick="window.AppAuth.closeLoginModal(); window.TabitoPlatformV2.openAccountDeleteModal({ lang: window.AppAuth.isEnglishUi() ? 'en' : 'ja' });" style="background:#FFFFFF; border:1px solid #FECACA; color:#9E2A2B; font-size:0.76rem; font-weight:700; padding:7px 10px; border-radius:8px; cursor:pointer;">
+                ${isEn ? 'Delete Account' : 'アカウント削除'}
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <button type="button" id="uauth-tabito-v2-btn" onclick="window.AppAuth.closeLoginModal(); window.TabitoPlatformV2.openAuthModal({ mode: 'login', lang: window.AppAuth.isEnglishUi() ? 'en' : 'ja' });" style="width:100%; background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; font-size:0.82rem; font-weight:700; padding:9px 12px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; box-sizing:border-box;">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.3A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.58.38-2.3V6.6H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.94 1.19 15.23 0 12 0A12 12 0 0 0 1.28 6.6l4 3.1c.95-2.84 3.6-4.95 6.72-4.95z"/></svg>
+            <span>${isEn ? 'Continue with Google / Migrate ID' : 'Googleでログイン・既存ID引き継ぎ'}</span>
+          </button>
+        `;
+      }
     }
 
     refreshLoginModalLang() {
@@ -2430,6 +2468,8 @@
               ログイン
             </button>
           </form>
+
+          <div id="uauth-tabito-v2-section" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid #E4E7EC;"></div>
         </div>
       `;
       return wrap;

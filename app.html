@@ -10802,10 +10802,11 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=5937004436"></script>
+<script src="auth.js?v=6397823571"></script>
+<script src="js/tabito_platform_v2.js"></script>
 <script src="js/tabito_idb_storage.js"></script>
 <script src="user_progress.js?v=8191102886"></script>
-<script src="js/lesson_hub.js?v=0881334216"></script>
+<script src="js/lesson_hub.js?v=4827158857"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -25192,6 +25193,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   let dpStudentFilterMode = 'active'; // active | hw | hidden | all
   let dpStudentSortMode = 'recent'; // recent (default!) | name | id
   let dpStudentSearchQuery = '';
+  let dpTmRosterPage = 1;
+  const DP_TM_PAGE_SIZE = 30;
   let dpTeacherLayoutMode = 'A'; // A (default 2-pane) | C (table)
   let dpTeacherRightTab = 'review'; // review | quickWord
   let dpTeacherQuickWordMode = 'paste'; // paste | single
@@ -25256,12 +25259,35 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   window.dpSetStudentFilterMode = function(mode) {
     dpStudentFilterMode = ['active', 'hw', 'hidden', 'all'].includes(mode) ? mode : 'active';
+    dpTmRosterPage = 1;
     dpRenderTeacherStudentsPanel();
   };
 
   window.dpSetStudentSortMode = function(mode) {
     dpStudentSortMode = ['recent', 'name', 'id'].includes(mode) ? mode : 'recent';
+    dpTmRosterPage = 1;
     dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpSetTmRosterPage = function(page) {
+    dpTmRosterPage = Math.max(1, Number(page) || 1);
+    const roster = document.getElementById('dp-tm-roster-list');
+    const tbody = document.getElementById('dp-tm-table-body');
+    if (roster) {
+      roster.innerHTML = dpBuildTmRosterRowsHtml();
+    } else if (tbody) {
+      tbody.innerHTML = dpBuildTmTableRowsHtml();
+      const pagBox = document.getElementById('dp-tm-table-pagination');
+      if (pagBox) pagBox.innerHTML = dpBuildTmPaginationHtml(dpGetFilteredTeacherStudents().length);
+    } else {
+      dpRenderTeacherStudentsPanel();
+    }
+  };
+
+  window.dpOpenCloudInviteTools = function() {
+    if (window.TabitoPlatformV2 && typeof window.TabitoPlatformV2.openTeacherCloudSetupModal === 'function') {
+      window.TabitoPlatformV2.openTeacherCloudSetupModal({ lang: 'ja' });
+    }
   };
 
   window.dpToggleTeacherLayoutMode = function() {
@@ -25294,12 +25320,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   window.dpFilterTeacherStudents = function(q) {
     dpStudentSearchQuery = String(q || '');
+    dpTmRosterPage = 1;
     const roster = document.getElementById('dp-tm-roster-list');
     const tbody = document.getElementById('dp-tm-table-body');
     if (roster) {
       roster.innerHTML = dpBuildTmRosterRowsHtml();
     } else if (tbody) {
       tbody.innerHTML = dpBuildTmTableRowsHtml();
+      const pagBox = document.getElementById('dp-tm-table-pagination');
+      if (pagBox) pagBox.innerHTML = dpBuildTmPaginationHtml(dpGetFilteredTeacherStudents().length);
     } else {
       dpRenderTeacherStudentsPanel();
     }
@@ -26224,6 +26253,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   };
 
+  function dpBuildTmPaginationHtml(totalCount) {
+    if (totalCount <= DP_TM_PAGE_SIZE) return '';
+    const totalPages = Math.max(1, Math.ceil(totalCount / DP_TM_PAGE_SIZE));
+    const page = Math.min(Math.max(1, dpTmRosterPage), totalPages);
+    const startIdx = (page - 1) * DP_TM_PAGE_SIZE + 1;
+    const endIdx = Math.min(totalCount, page * DP_TM_PAGE_SIZE);
+    return `
+      <div id="dp-tm-pagination-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid #E4E7EC;background:#FAFBFD;font-size:12px;color:#475467;flex-wrap:wrap;">
+        <span id="dp-tm-pagination-info" style="font-weight:700;color:#283655;">${startIdx}〜${endIdx}名 / 全${totalCount}名（${page}/${totalPages}ページ）</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="dp-tm-page-prev" class="tm-btn-outline" style="padding:4px 10px;font-size:11.5px;" onclick="dpSetTmRosterPage(${page - 1})" ${page <= 1 ? 'disabled' : ''}>前へ</button>
+          <button type="button" id="dp-tm-page-next" class="tm-btn-outline" style="padding:4px 10px;font-size:11.5px;" onclick="dpSetTmRosterPage(${page + 1})" ${page >= totalPages ? 'disabled' : ''}>次へ</button>
+        </div>
+      </div>
+    `;
+  }
+
   function dpBuildTmRosterRowsHtml() {
     const rows = dpGetFilteredTeacherStudents();
     const cur = window.AppAuth && window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
@@ -26231,7 +26277,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!rows.length) {
       return '<div style="padding:24px;text-align:center;font-size:12px;color:#667085;">一致する生徒が見つかりません</div>';
     }
-    return rows.map(({ s, hasHw, hwCount, lastUsedLabel }) => {
+    const totalPages = Math.max(1, Math.ceil(rows.length / DP_TM_PAGE_SIZE));
+    dpTmRosterPage = Math.min(Math.max(1, dpTmRosterPage), totalPages);
+    const pageRows = rows.slice((dpTmRosterPage - 1) * DP_TM_PAGE_SIZE, dpTmRosterPage * DP_TM_PAGE_SIZE);
+    const itemsHtml = pageRows.map(({ s, hasHw, hwCount, lastUsedLabel }) => {
       const sid = String(s.id);
       const lm = TM_LANG_META[s.lang] || TM_LANG_META.en;
       const isSel = curId === sid;
@@ -26252,6 +26301,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         </div>
       `;
     }).join('');
+    return itemsHtml + dpBuildTmPaginationHtml(rows.length);
   }
 
   function dpBuildTeacherStudentsGridHtml() {
@@ -26263,7 +26313,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!rows.length) {
       return '<tr><td colspan="6" style="padding:24px;text-align:center;color:#667085;">一致する生徒が見つかりません</td></tr>';
     }
-    return rows.map(({ s, hasHw, hwCount, memo, lastUsedLabel }) => {
+    const totalPages = Math.max(1, Math.ceil(rows.length / DP_TM_PAGE_SIZE));
+    dpTmRosterPage = Math.min(Math.max(1, dpTmRosterPage), totalPages);
+    const pageRows = rows.slice((dpTmRosterPage - 1) * DP_TM_PAGE_SIZE, dpTmRosterPage * DP_TM_PAGE_SIZE);
+    return pageRows.map(({ s, hasHw, hwCount, memo, lastUsedLabel }) => {
       const sid = String(s.id);
       const lm = TM_LANG_META[s.lang] || TM_LANG_META.en;
       return `
@@ -26377,6 +26430,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           </div>
 
           <div class="tm-toolbar-right">
+            <button type="button" id="dp-tm-cloud-invite-btn" class="tm-btn-outline" onclick="dpOpenCloudInviteTools()" title="1回限り招待リンク発行・Google講師設定">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>生徒招待・クラウド設定</span>
+            </button>
             <button type="button" class="tm-btn-teal" onclick="dpOpenAddStudentModal()">${TM_ICONS.plus}<span>新規生徒を追加</span></button>
             <button type="button" class="tm-btn-danger-outline" onclick="dpTeacherLogout()">${TM_ICONS.logout}<span>先生ログアウト</span></button>
           </div>
@@ -26423,6 +26480,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 <tbody id="dp-tm-table-body">${dpBuildTmTableRowsHtml()}</tbody>
               </table>
             </div>
+            <div id="dp-tm-table-pagination">${dpBuildTmPaginationHtml(rows.length)}</div>
           </div>
         ` : `
           <div class="tm-split">

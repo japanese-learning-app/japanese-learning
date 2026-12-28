@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 226,
-  "min_regression_checks": 239,
+  "min_protected_fixes": 227,
+  "min_regression_checks": 240,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1360,6 +1360,12 @@
       "category": "単語追加・クラウド同期の2分半フリーズ根治（user_progress.js & js/app.js の全生徒REST API最優先化＋15秒/12秒タイムアウト保護＋並列書き込み直列合流）＆ 未送信ローカル単語の自動復旧機能",
       "requirement": "①user_progress.js(+public/)のsyncToCloud()およびjs/app.js(+public/)のsyncStudentToCloud()を、アクティブ生徒(studentId===activeId)を含め全生徒で高速REST API最優先(fetchWithTimeout 15秒保護)へ切り替え、600KB超ドキュメントでのFirebase JS SDK WebChannel渋滞による2分半フリーズを根治し1〜2秒で完了させること（SDKは一時障害時のタイムアウト12秒保護付きフォールバックのみ＆同一生徒の並列保存を直列合流）。②user_progress.jsのsyncFromCloud()でクラウド取得前にローカルスナップショット(captureLocalMylistSnapshotForAutoHeal)を採取し、localResetRevリセット時・チャンク読込不完全時・削除済みremovedIds・他生徒専用ID・静的ベースラインID(class_word_*)をすべて厳格除外した上で、クラウド未反映のローカル追加単語(detectUnsyncedLocalMylistDelta)があれば60秒クールダウン付きで自動再送信復旧(maybeAutoHealUnsyncedLocal)すること。③タイムアウト時は15秒で確実に打ち切り日本語エラー(formatCloudSyncErrorJa: タイムアウト)＋オフライン再送キュー登録を行うこと",
       "automated_check": "verify_all_regressions.py:G210 (Static/Mirror/Order Audit + Real Chrome E2E verifying REST-First Push Even When studentId===activeId, Unsynced Local Word Auto-Heal on syncFromCloud Excluding removedIds/Baseline/localResetRev, and Real AbortController Timeout Recovery with Japanese Timeout Message)"
+    },
+    {
+      "id": "FIX-227",
+      "category": "Tabito v2 Step 3-B 画面統合（招待URL自動起動・ログインモーダル内Google/引継ぎ/完全退会導線・先生Tabito設定＆UIDコピー＆1回限り招待発行・30名ページ送り生徒名簿・LessonHub非公開R2写真圧縮アップロード＆署名URL描画＆削除時R2同時掃除）",
+      "requirement": "①js/tabito_platform_v2.js(+public/)へgetRealSignedInUser()（旧@haku.localと完全分離）・uploadDataUrlOrBlobToPrivateR2()・hydratePrivateMediaElements()・autoHandleUrlEntry()（?invite= / ?tabito_auth=1 / ?tabito_migrate=1自動起動）・openTeacherCloudSetupModal()（先生Googleログイン・OWNER_TEACHER_UID用UIDワンクリックコピー・1回限り招待モーダル直結）を追加し、app.html/index.html/mypage.html(+public/+📱_日本語学習アプリ.html)へ読み込むこと。②auth.js(+public/)のログインモーダル(#unified-auth-modal)下部にTabito v2非破壊導線(#uauth-tabito-v2-section：Googleログイン/既存ID引継ぎ/連携済み時のアカウント削除)を実装すること。③app.html先生管理画面へ「生徒招待・クラウド設定」ボタン(#dp-tm-cloud-invite-btn)と30名ごとのページ送り(DP_TM_PAGE_SIZE=30・#dp-tm-pagination-bar・全件検索)を実装すること。④js/lesson_hub.js(+public/)で板書・手書き日記・赤ペン添削の非公開R2自動アップロード、署名URL非同期描画(data-r2-media-key)、復習ノート削除時のR2実ファイル同時削除(cleanupDeletedPrivateMediaKeys)を旧@haku.local生徒非破壊で統合すること（PC1280px・スマホ390px横はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G211 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E verifying ?invite Auto-Open Auth Modal, 45-Student Roster 30-Item Pagination + Full Search + Teacher Tabito UID/Invite Modal + Auth Modal V2 Footer, and LessonHub Private R2 WebP Upload -> Signed URL DOM Hydration -> Review Delete R2 Cleanup)"
     }
   ]
 }
