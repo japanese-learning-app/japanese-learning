@@ -19897,6 +19897,209 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G206: Firestore 1MB上限永久回避(非破壊コンパクト化＋650KB超過時 students/{sid}/mylist_chunks/cc_N 自動分割書込＆全画面自動合体読込)・localResetRev サイレント破棄根治(450語+新規3語＝453語をまっさら生徒端末index/appで100%表示)・チャンク失敗時原子保護＆日本語原因バナー実Chrome E2E OK (FIX-222)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G207] Firebase QUOTA_EXCEEDED 根治（先生トークン1本最優先＋共通sessionStorageキャッシュ＋refreshToken更新＋in-flight 1本化）＋実Chrome E2E (FIX-223)
+    # -----------------------------------------------------------------
+    g207_issues = []
+    _au207 = read_text('auth.js')
+    _au207_pub = read_text('public/auth.js')
+    _up207 = read_text('user_progress.js')
+    _up207_pub = read_text('public/user_progress.js')
+    _fa207 = read_text('js/app.js')
+    _fa207_pub = read_text('public/js/app.js')
+
+    if _au207 != _au207_pub:
+        g207_issues.append("auth.js と public/auth.js が不一致")
+    if _up207 != _up207_pub:
+        g207_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _fa207 != _fa207_pub:
+        g207_issues.append("js/app.js と public/js/app.js が不一致")
+
+    for _tok207 in ('haku_shared_rest_tokens_v1', '__HAKU_REST_TOKEN_INFLIGHT__', 'securetoken.googleapis.com', 'QUOTA_EXCEEDED', 'clearAllSharedRestTokens'):
+        if _tok207 not in _au207:
+            g207_issues.append(f"auth.js に必須クォータ保護機能 '{_tok207}' が欠落")
+    for _tok207 in ('haku_shared_rest_tokens_v1', '__HAKU_REST_TOKEN_INFLIGHT__', 'securetoken.googleapis.com', 'getTeacherRestIdToken', 'refreshRestTokenAfterHttpError', 'QUOTA_EXCEEDED', 'quota_exceeded'):
+        if _tok207 not in _up207:
+            g207_issues.append(f"user_progress.js に必須クォータ保護機能 '{_tok207}' が欠落")
+    for _tok207 in ('haku_shared_rest_tokens_v1', '__HAKU_REST_TOKEN_INFLIGHT__', 'securetoken.googleapis.com', 'fcIsTeacherSessionNow', 'QUOTA_EXCEEDED'):
+        if _tok207 not in _fa207:
+            g207_issues.append(f"js/app.js に必須クォータ保護機能 '{_tok207}' が欠落")
+
+    def _e2e_run_G207(g207_issues=g207_issues):
+        import http.server as _hs207, threading as _th207, html as _html207, urllib.parse as _up207_url
+
+        _g207_bridge = """<script>
+window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+window.__HAKU_ALLOW_MOCK_CLOUD_PULL__ = true;
+window.__g207_stats = { signInByEmail: {}, refreshCalls: 0, fsWrites: [], teacherAuthHeaderUsed: false };
+(function() {
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    if (url.includes('accounts:signInWithPassword')) {
+      const body = JSON.parse((init && init.body) || '{}');
+      const em = String(body.email || '').toLowerCase();
+      window.__g207_stats.signInByEmail[em] = (window.__g207_stats.signInByEmail[em] || 0) + 1;
+      if (em === '0012@haku.local') {
+        return new Response(JSON.stringify({ error: { code: 400, message: 'QUOTA_EXCEEDED : Exceeded quota for verifying passwords.' } }), {
+          status: 400, headers: { 'Content-Type': 'application/json' }
+        });
+      }
+      if (em === 'haku@haku.local' && body.password === 'haku_ppooii0099_sec') {
+        return new Response(JSON.stringify({ idToken: 'tok_haku_initial', refreshToken: 'ref_haku_1', email: em, expiresIn: '3600' }), {
+          status: 200, headers: { 'Content-Type': 'application/json' }
+        });
+      }
+      return new Response(JSON.stringify({ error: { code: 400, message: 'INVALID_LOGIN_CREDENTIALS' } }), {
+        status: 400, headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    if (url.includes('securetoken.googleapis.com/v1/token')) {
+      window.__g207_stats.refreshCalls++;
+      return new Response(JSON.stringify({ id_token: 'tok_haku_refreshed', refresh_token: 'ref_haku_2', expires_in: '3600' }), {
+        status: 200, headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    if (url.includes('firestore.googleapis.com')) {
+      const hdrs = (init && init.headers) || {};
+      const auth = String(hdrs.Authorization || hdrs.authorization || '');
+      if (auth.startsWith('Bearer tok_haku_')) {
+        window.__g207_stats.teacherAuthHeaderUsed = true;
+      } else {
+        return new Response(JSON.stringify({ error: { code: 403, message: 'PERMISSION_DENIED' } }), {
+          status: 403, headers: { 'Content-Type': 'application/json' }
+        });
+      }
+      const method = String((init && init.method) || 'GET').toUpperCase();
+      if (method === 'PATCH') {
+        window.__g207_stats.fsWrites.push(url);
+        return new Response(JSON.stringify({ fields: {} }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({ fields: { mylist: { arrayValue: {} }, customCards: { arrayValue: {} }, savedVocab: { arrayValue: {} } } }), {
+        status: 200, headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    return origFetch(input, init);
+  };
+})();
+</script>"""
+
+        _g207_inj = """<script>
+window.addEventListener('load', async () => {
+  const out = { ok: false, errs: [] };
+  window.addEventListener('error', e => out.errs.push(String(e.message || e)));
+  try {
+    localStorage.clear();
+    sessionStorage.clear();
+    if (window.__HAKU_SHARED_REST_TOKENS__) {
+      Object.keys(window.__HAKU_SHARED_REST_TOKENS__).forEach(k => delete window.__HAKU_SHARED_REST_TOKENS__[k]);
+    }
+    // 1. Login as teacher (with legacy ppooiiillkk) -> must use haku@haku.local ppooii0099 first & 0 student signIns
+    await window.AppAuth.login('haku', 'ppooiillkk');
+    await new Promise(r => setTimeout(r, 150));
+
+    // 2. Concurrent parallel calls for multiple students (including QUOTA_EXCEEDED-locked 0012!)
+    const toks = await Promise.all([
+      window.UserProgress.getRestIdToken('0012'),
+      window.UserProgress.getRestIdToken('0012'),
+      window.UserProgress.getRestIdToken('0030'),
+      window.UserProgress.getRestIdToken('0011'),
+      window.UserProgress.getRestIdToken('0020')
+    ]);
+    out.allGotTeacherTok = toks.every(t => t === 'tok_haku_initial');
+
+    // 3. Add words to QUOTA_EXCEEDED-locked 0012 -> succeeds via teacher token!
+    const res = window.LessonHub.addWordsToStudentFromPanel('0012', '表情が硬い（ひょうじょうがかたい）\\t表情僵硬 (stiff expression)\\t緊張して表情が硬いです。\\t因為緊張表情有點僵硬。\\t日常会話');
+    out.addOk = !!(res && res.ok && res.count === 1);
+    out.cloudOk = res && res.cloudPromise ? await res.cloudPromise : false;
+
+    const ssRaw = sessionStorage.getItem('haku_shared_rest_tokens_v1');
+    const ssMap = ssRaw ? JSON.parse(ssRaw) : {};
+    out.sessionCached = !!(ssMap.haku && ssMap.haku.token === 'tok_haku_initial' && ssMap.haku.refreshToken === 'ref_haku_1');
+
+    // 4. Expire token in cache -> must renew via securetoken refresh_token (0 extra signInWithPassword!)
+    ssMap.haku.expiresAt = Date.now() - 5000;
+    sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify(ssMap));
+    if (window.__HAKU_SHARED_REST_TOKENS__ && window.__HAKU_SHARED_REST_TOKENS__.haku) {
+      window.__HAKU_SHARED_REST_TOKENS__.haku.expiresAt = Date.now() - 5000;
+    }
+    const refreshedTok = await window.UserProgress.getRestIdToken('0012');
+    out.refreshedTok = refreshedTok;
+
+    // 5. Logout clears shared sessionStorage cache; student 0012 hitting QUOTA_EXCEEDED gets clear Japanese error
+    window.AppAuth.logout();
+    out.clearedAfterLogout = !sessionStorage.getItem('haku_shared_rest_tokens_v1');
+    localStorage.setItem('haku_current_student_id', '0012');
+    const stuSyncOk = await window.UserProgress.syncToCloud('0012');
+    out.stuQuotaSyncOk = stuSyncOk;
+    out.stuQuotaErrJa = window.UserProgress.getLastCloudSyncErrorJa('0012');
+
+    out.stats = window.__g207_stats;
+    const hakuSignIns = (window.__g207_stats.signInByEmail['haku@haku.local'] || 0);
+    const midoriSignInsBeforeLogout = (window.__g207_stats.signInByEmail['0012@haku.local'] || 0);
+    out.ok = (
+      out.allGotTeacherTok === true &&
+      out.addOk === true &&
+      out.cloudOk === true &&
+      out.sessionCached === true &&
+      out.refreshedTok === 'tok_haku_refreshed' &&
+      out.clearedAfterLogout === true &&
+      out.stuQuotaSyncOk === false &&
+      typeof out.stuQuotaErrJa === 'string' && out.stuQuotaErrJa.includes('QUOTA_EXCEEDED') &&
+      hakuSignIns === 1 &&
+      window.__g207_stats.refreshCalls === 1 &&
+      window.__g207_stats.teacherAuthHeaderUsed === true &&
+      midoriSignInsBeforeLogout === 1
+    );
+  } catch (e) {
+    out.errs.push(String(e && e.stack ? e.stack : e));
+  }
+  const d = document.createElement('div');
+  d.id = '__g207_res__';
+  d.textContent = JSON.stringify(out);
+  document.body.appendChild(d);
+});
+</script>"""
+
+        class _G207Handler(_hs207.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                _pu = _up207_url.urlparse(self.path)
+                if _pu.path == '/app_g207.html':
+                    body = read_text('app.html').replace('<head>', '<head>\n' + _g207_bridge, 1).replace('</body>', _g207_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
+                super().do_GET()
+
+        _srv207 = _hs207.ThreadingHTTPServer(('127.0.0.1', 0), _G207Handler)
+        _port207 = _srv207.server_address[1]
+        _th207.Thread(target=_srv207.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd207:
+                _r207 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd207}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port207}/app_g207.html?__e2e_test=1'],
+                    capture_output=True, text=True, errors='replace', timeout=35
+                )
+            _m207 = re.search(r'<div id="__g207_res__">([\s\S]*?)</div>', _r207.stdout)
+            _res207 = json.loads(_html207.unescape(_m207.group(1))) if _m207 else None
+            if not _res207 or not _res207.get('ok') or _res207.get('errs'):
+                g207_issues.append(f"実Chrome E2E G207 QUOTA_EXCEEDED完全根治＆先生トークン1本化: {_res207}")
+        finally:
+            _srv207.shutdown()
+
+    _register_g_e2e(
+        'G207', tags=('auth', 'portal', 'mylist', 'flashcards'),
+        hints=('auth.js', 'user_progress.js', 'js/app.js'),
+        issues=g207_issues, run_fn=_e2e_run_G207,
+        only_if_static_ok=True,
+        fail_fn=lambda g207_issues=g207_issues: fail("G207: Firebase QUOTA_EXCEEDED 根治（先生トークン1本最優先・共通sessionStorageキャッシュ・refreshToken自動更新・in-flight 1本化）＋実Chrome E2E (FIX-223)", "; ".join(g207_issues[:5])),
+        ok_fn=lambda: ok("G207: Firebase QUOTA_EXCEEDED 完全根治(先生ログイン中はhaku@haku.localトークン1本のみでQUOTA_EXCEEDEDロック中の0012へも即保存＆生徒認証0回 / 全ファイル共通sessionStorageキャッシュ＆並列in-flight 1本化でsignIn 1回のみ / 期限切れ時はrefreshToken更新でsignIn追加0回 / 生徒単体QUOTA_EXCEEDED時日本語エラー＆ログアウト時キャッシュ全消去)実Chrome E2E OK (FIX-223)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

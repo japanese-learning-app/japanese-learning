@@ -9501,19 +9501,24 @@
   // This satisfies Gemini's security rule: request.auth.token.email == studentId + '@haku.local'
   async function ensureStudentCloudAuth(studentId, passcode, options = {}) {
     if (!isFirebaseReady || !fbAuth || !studentId) return false;
-    const virtualEmail = `${studentId.toLowerCase()}@haku.local`;
+    const lowerSid = String(studentId).toLowerCase();
+    const curEmail = (fbAuth.currentUser && fbAuth.currentUser.email) ? String(fbAuth.currentUser.email).toLowerCase() : '';
+    if (fcIsTeacherSessionNow() && lowerSid !== 'haku' && lowerSid !== 'admin' && !options.forceStudentSelf) {
+      if (curEmail === 'haku@haku.local' || curEmail === 'admin@haku.local') return true;
+      return ensureStudentCloudAuth('haku', 'ppooii0099', { allowCreate: false });
+    }
+    const virtualEmail = `${lowerSid}@haku.local`;
     const masterPass = (typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '';
-    const allowCreate = (typeof options.allowCreate === 'boolean') ? options.allowCreate : true;
+    const allowCreate = (typeof options.allowCreate === 'boolean') ? options.allowCreate : (lowerSid !== 'haku' && lowerSid !== 'admin');
     let passList = Array.from(new Set([passcode, masterPass].filter(Boolean)));
-    if (studentId === 'haku' || studentId === 'admin') {
-      passList = ['ppooii0099', 'ppooiillkk'];
-      if (passcode && !passList.includes(passcode)) passList.unshift(passcode);
-    } else if (studentId === 'guest') {
+    if (lowerSid === 'haku' || lowerSid === 'admin') {
+      passList = Array.from(new Set(['ppooii0099', 'ppooiillkk', passcode].filter(Boolean)));
+    } else if (lowerSid === 'guest') {
       passList = ['0000', '1122'];
     }
 
     try {
-      if (fbAuth.currentUser && fbAuth.currentUser.email === virtualEmail) {
+      if (curEmail === virtualEmail && !options.force) {
         return true;
       }
       // Try sign in with candidate passcodes
@@ -9525,6 +9530,11 @@
           return true;
         } catch (signInErr) {
           const code = (signInErr && signInErr.code) || '';
+          const msg = String((signInErr && signInErr.message) || '').toUpperCase();
+          if (code === 'auth/too-many-requests' || msg.includes('TOO_MANY_ATTEMPTS') || msg.includes('QUOTA_EXCEEDED')) {
+            markFcAuthCooldown(studentId, curPass, 15 * 60 * 1000, true);
+            return false;
+          }
           if (code === 'auth/too-many-requests') {
             markFcAuthCooldown(studentId, curPass, 15 * 60 * 1000, true);
             return false;
@@ -9563,10 +9573,91 @@
     return next;
   }
 
-  // Direct REST API helpers for student cloud sync (per-student independent idToken cache; NEVER collides with browser fbAuth switches!)
-  const fcRestTokenCache = {}; // studentId -> { token, expiresAt }
+  // Direct REST API helpers for student cloud sync (shared sessionStorage cache + refreshToken + teacher-first token -> ZERO QUOTA_EXCEEDED!)
+  const FC_SHARED_TOKENS_KEY = 'haku_shared_rest_tokens_v1';
+  const fcRestTokenCache = (typeof window !== 'undefined')
+    ? (window.__HAKU_SHARED_REST_TOKENS__ = window.__HAKU_SHARED_REST_TOKENS__ || {})
+    : {}; // sid.toLowerCase() -> { token, refreshToken, passcode, expiresAt }
+  const fcRestTokenInflight = (typeof window !== 'undefined')
+    ? (window.__HAKU_REST_TOKEN_INFLIGHT__ = window.__HAKU_REST_TOKEN_INFLIGHT__ || {})
+    : {};
   const FC_FIREBASE_API_KEY = "AIzaSyBNsrBL1xRErsuOHgvI7xNs15cai-auoSE";
   const FC_FIREBASE_PROJECT_ID = "japanese-learning-e8a53";
+
+  function fcIsTeacherSessionNow() {
+    try {
+      if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function') {
+        return !!window.AppAuth.hasTeacherSession();
+      }
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('haku_teacher_session') === 'true') {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function fcReadSharedToken(cacheKey) {
+    const key = String(cacheKey || '').toLowerCase();
+    if (!key) return null;
+    if (fcRestTokenCache[key] && fcRestTokenCache[key].token) return fcRestTokenCache[key];
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        const raw = sessionStorage.getItem(FC_SHARED_TOKENS_KEY);
+        if (raw) {
+          const map = JSON.parse(raw);
+          if (map && typeof map === 'object' && map[key] && typeof map[key] === 'object') {
+            fcRestTokenCache[key] = map[key];
+            return map[key];
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function fcWriteSharedToken(cacheKey, entry) {
+    const key = String(cacheKey || '').toLowerCase();
+    if (!key || !entry || !entry.token) return;
+    fcRestTokenCache[key] = entry;
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        let map = {};
+        try {
+          const raw = sessionStorage.getItem(FC_SHARED_TOKENS_KEY);
+          if (raw) map = JSON.parse(raw) || {};
+        } catch (_) { map = {}; }
+        if (!map || typeof map !== 'object' || Array.isArray(map)) map = {};
+        map[key] = entry;
+        sessionStorage.setItem(FC_SHARED_TOKENS_KEY, JSON.stringify(map));
+      }
+    } catch (e) {}
+  }
+
+  async function fcRefreshWithRefreshToken(cacheKey, refreshToken, passcode) {
+    if (!refreshToken) return null;
+    try {
+      const resp = await fetch(`https://securetoken.googleapis.com/v1/token?key=${FC_FIREBASE_API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(refreshToken)}`
+      });
+      if (resp && resp.ok) {
+        const json = await resp.json();
+        const newTok = json && (json.id_token || json.idToken);
+        const newRef = (json && (json.refresh_token || json.refreshToken)) || refreshToken;
+        if (newTok) {
+          fcWriteSharedToken(cacheKey, {
+            token: newTok,
+            refreshToken: newRef,
+            passcode: passcode || '',
+            expiresAt: Date.now() + 45 * 60 * 1000
+          });
+          return newTok;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
 
   function fromFsValueShared(v) {
     if (!v || typeof v !== 'object') return null;
@@ -9588,72 +9679,130 @@
 
   async function getStudentRestIdToken(studentId, passcode) {
     if (!studentId || studentId === 'guest') return null;
-    const cached = fcRestTokenCache[studentId];
-    if (cached && cached.token && cached.expiresAt > Date.now()) {
+    const opts = (arguments.length > 2 && arguments[2] && typeof arguments[2] === 'object') ? arguments[2] : {};
+
+    // ★ 先生ログイン中は haku@haku.local のトークン1本を最優先使用（生徒アカウントのパスワード検証クォータ消費ゼロ！）
+    if (!opts.forceStudentSelf && studentId !== 'haku' && studentId !== 'admin' && fcIsTeacherSessionNow()) {
+      if (window.UserProgress && typeof window.UserProgress.getTeacherRestIdToken === 'function') {
+        const tTok = await window.UserProgress.getTeacherRestIdToken({ force: !!opts.force });
+        if (tTok) return tTok;
+      } else {
+        const tTok = await getStudentRestIdToken('haku', 'ppooii0099', { forceStudentSelf: true, force: !!opts.force });
+        if (tTok) return tTok;
+      }
+    }
+
+    const cacheKey = String(studentId).toLowerCase();
+    const cached = fcReadSharedToken(cacheKey);
+    if (!opts.force && cached && cached.token && cached.expiresAt > Date.now() + 60000) {
       return cached.token;
     }
-    const authUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FC_FIREBASE_API_KEY}`;
-    const masterPass = (typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '';
-    const candidatePasses = Array.from(new Set([passcode, masterPass].filter(Boolean)));
-    if (studentId === 'haku' || studentId === 'admin') {
-      candidatePasses.unshift('ppooii0099', 'ppooiillkk');
+    if (!opts.force && fcRestTokenInflight[cacheKey]) {
+      return fcRestTokenInflight[cacheKey];
     }
-    for (const p of candidatePasses) {
-      if (isFcAuthCoolingDown(studentId, p)) continue;
+
+    const runFetch = async () => {
+      // 1) Firebase Auth SDK セッション再利用（パスワード検証ゼロ）
       try {
-        const authRes = await fetch(authUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: `${studentId.toLowerCase()}@haku.local`,
-            password: `haku_${p}_sec`,
-            returnSecureToken: true
-          })
-        });
-        if (authRes.ok) {
-          const authData = await authRes.json();
-          if (authData && authData.idToken) {
-            fcRestTokenCache[studentId] = { token: authData.idToken, expiresAt: Date.now() + 45 * 60 * 1000 };
-            return authData.idToken;
+        if (!opts.force && fbAuth && fbAuth.currentUser && String(fbAuth.currentUser.email || '').toLowerCase() === `${cacheKey}@haku.local`) {
+          const sdkTok = await fbAuth.currentUser.getIdToken(false);
+          if (sdkTok) {
+            fcWriteSharedToken(cacheKey, {
+              token: sdkTok,
+              refreshToken: fbAuth.currentUser.refreshToken || (cached && cached.refreshToken) || '',
+              passcode: passcode || (cached && cached.passcode) || '',
+              expiresAt: Date.now() + 45 * 60 * 1000
+            });
+            return sdkTok;
           }
-        } else {
-          try {
-            const errData = await authRes.json();
-            const errMsg = errData.error && errData.error.message;
-            if (errMsg === 'TOO_MANY_ATTEMPTS_TRY_LATER') {
-              markFcAuthCooldown(studentId, p, 15 * 60 * 1000, true);
-              return null;
-            }
-            if (errMsg === 'EMAIL_NOT_FOUND' || (errMsg === 'INVALID_LOGIN_CREDENTIALS' && !!MASTER_STUDENT_PASSCODES[studentId])) {
-              const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FC_FIREBASE_API_KEY}`;
-              const signUpRes = await fetch(signUpUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  email: `${studentId.toLowerCase()}@haku.local`,
-                  password: `haku_${p}_sec`,
-                  returnSecureToken: true
-                })
+        }
+      } catch (e) {}
+
+      // 2) refreshToken 更新（パスワード検証クォータ消費ゼロ）
+      if (cached && cached.refreshToken) {
+        const refreshed = await fcRefreshWithRefreshToken(cacheKey, cached.refreshToken, passcode || cached.passcode || '');
+        if (refreshed) return refreshed;
+      }
+
+      const authUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FC_FIREBASE_API_KEY}`;
+      const masterPass = (typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '';
+      const candidatePasses = (studentId === 'haku' || studentId === 'admin')
+        ? Array.from(new Set(['ppooii0099', 'ppooiillkk', passcode, masterPass].filter(Boolean)))
+        : Array.from(new Set([passcode, masterPass].filter(Boolean)));
+      for (const p of candidatePasses) {
+        if (!opts.force && isFcAuthCoolingDown(studentId, p)) continue;
+        try {
+          const authRes = await fetch(authUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: `${cacheKey}@haku.local`,
+              password: `haku_${p}_sec`,
+              returnSecureToken: true
+            })
+          });
+          if (authRes.ok) {
+            const authData = await authRes.json();
+            if (authData && authData.idToken) {
+              fcWriteSharedToken(cacheKey, {
+                token: authData.idToken,
+                refreshToken: authData.refreshToken || '',
+                passcode: p,
+                expiresAt: Date.now() + 45 * 60 * 1000
               });
-              if (signUpRes.ok) {
-                const signUpData = await signUpRes.json();
-                if (signUpData && signUpData.idToken) {
-                  fcRestTokenCache[studentId] = { token: signUpData.idToken, expiresAt: Date.now() + 45 * 60 * 1000 };
-                  return signUpData.idToken;
+              return authData.idToken;
+            }
+          } else {
+            try {
+              const errData = await authRes.json();
+              const errMsg = String((errData && errData.error && errData.error.message) || '');
+              if (errMsg.toUpperCase().includes('TOO_MANY_ATTEMPTS_TRY_LATER') || errMsg.toUpperCase().includes('QUOTA_EXCEEDED')) {
+                markFcAuthCooldown(studentId, p, 15 * 60 * 1000, true);
+                window.__hakuLastFcSyncError = { studentId, reason: 'quota_exceeded', status: 429, message: errMsg };
+                return null;
+              }
+              if (errMsg === 'EMAIL_NOT_FOUND' || (errMsg === 'INVALID_LOGIN_CREDENTIALS' && !!MASTER_STUDENT_PASSCODES[studentId])) {
+                const signUpUrl = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FC_FIREBASE_API_KEY}`;
+                const signUpRes = await fetch(signUpUrl, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    email: `${cacheKey}@haku.local`,
+                    password: `haku_${p}_sec`,
+                    returnSecureToken: true
+                  })
+                });
+                if (signUpRes.ok) {
+                  const signUpData = await signUpRes.json();
+                  if (signUpData && signUpData.idToken) {
+                    fcWriteSharedToken(cacheKey, {
+                      token: signUpData.idToken,
+                      refreshToken: signUpData.refreshToken || '',
+                      passcode: p,
+                      expiresAt: Date.now() + 45 * 60 * 1000
+                    });
+                    return signUpData.idToken;
+                  }
+                } else {
+                  markFcAuthCooldown(studentId, p, 5 * 60 * 1000, false);
                 }
               } else {
                 markFcAuthCooldown(studentId, p, 5 * 60 * 1000, false);
               }
-            } else {
+            } catch (errJson) {
               markFcAuthCooldown(studentId, p, 5 * 60 * 1000, false);
             }
-          } catch (errJson) {
-            markFcAuthCooldown(studentId, p, 5 * 60 * 1000, false);
           }
-        }
-      } catch (e) {}
-    }
-    return null;
+        } catch (e) {}
+      }
+      return null;
+    };
+
+    const p = runFetch().finally(() => {
+      if (fcRestTokenInflight[cacheKey] === p) delete fcRestTokenInflight[cacheKey];
+    });
+    fcRestTokenInflight[cacheKey] = p;
+    return p;
   }
 
   // =========================================================================

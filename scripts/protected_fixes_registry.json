@@ -1,7 +1,7 @@
 {
   "version": "2026-12-28",
-  "min_protected_fixes": 222,
-  "min_regression_checks": 235,
+  "min_protected_fixes": 223,
+  "min_regression_checks": 236,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1336,6 +1336,12 @@
       "category": "Firestore 1MBドキュメント上限の永久回避（非破壊コンパクト化＋サブコレクション mylist_chunks 自動分割保存/合体読込）＆ localResetRev サイレント破棄バグ根治＆同期失敗時の日本語原因表示",
       "requirement": "①user_progress.js(+public/)およびjs/app.js(+public/)で、クラウド保存前にcustomCardsの同一文字列6言語重複コピーとsavedVocabの巨大重複フィールドを1文字の表示情報も欠損させず非破壊コンパクト化し、既存ドキュメント他フィールドを含めた推定Firestoreサイズが650KB安全ラインを超えた場合（またはHTTP 400サイズ超過返却時）はstudents/{sid}/mylist_chunks/cc_0..へ先に全チャンク原子保存してからメインドキュメントへcustomCardsChunkCount付きで更新すること。読込側(syncFromCloud/setupRealtimeListener/fetchStudentDocViaRest/syncStudentFromCloud)および送信前マージ側で全チャンクを自動合体し、チャンク読込失敗時はデータ消失防止のため上書きを安全中止すること。②user_progress.jsのsyncToCloud()でforceDeltaCardIdsを受け付け、cloudRev>localRev(localResetRev)でも先生パネル等からの新規追加単語をサイレント破棄せず浄化済みクラウド正本へ安全マージして確実に保存し、戻り値を厳格boolean(成功true/失敗false)＋日本語エラー詳細(formatCloudSyncErrorJa)に統一すること。③js/lesson_hub.js(+public/)のaddWordsToStudentFromPanel()/saveTeacherPanelReview()/retryCloudSync()でaddedCardIdsをforceDeltaCardIdsとして渡しr===true厳格判定とし、app.html(+public/+📱_日本語学習アプリ.html)およびjs/app.jsで失敗時に日本語の原因・対処法を明示すること",
       "automated_check": "verify_all_regressions.py:G206 (Static/Mirror Audit + Real Chrome E2E on Strict 1MB-Enforcing Mock Firestore Server verifying Midori-class 450-card + localResetRev=2 Teacher Addition Auto-Compaction & mylist_chunks Subcollection Split, Fresh Student Device Seamless Chunk Hydration across index.html & app.html with Zero Missing Words, and Atomic Abort + Japanese Error Banner on Chunk Write Failure)"
+    },
+    {
+      "id": "FIX-223",
+      "category": "Firebase パスワード検証クォータ超過(QUOTA_EXCEEDED)の完全根治（先生ログイン時の先生トークン1本化＋全スクリプト共通sessionStorageキャッシュ＋Firebase SDK再利用＋refreshToken自動更新＋同時並列in-flight 1本化）",
+      "requirement": "①auth.js(+public/)・user_progress.js(+public/)・js/app.js(+public/)で共通のsessionStorageキャッシュ(haku_shared_rest_tokens_v1)とwindow.__HAKU_REST_TOKEN_INFLIGHT__を共有し、同時並列のトークン要求を1回の通信に合流(in-flight dedup)すること。②先生ログイン中(hasTeacherSession)は生徒アカウント(0012@haku.local等)へのsignInWithPassword/SDK切替を一切行わず、haku@haku.localのトークン1本（本番パスワードppooii0099最優先・Firestoreルールで全生徒読み書き許可済み）で全生徒の保存・読込を行うこと（403時のみ生徒本人へフォールバック）。③既にFirebase Auth SDKでログイン済みならcurrentUser.getIdToken()を再利用し、期限切れ時はパスワード検証クォータを消費しないsecuretoken.googleapis.com/v1/token(grant_type=refresh_token)で自動更新すること。④QUOTA_EXCEEDED検知時は15分クールダウン＋日本語エラー表示(formatCloudSyncErrorJa)を行い、ログアウト時は共有トークンキャッシュを全消去すること",
+      "automated_check": "verify_all_regressions.py:G207 (Static/Mirror Audit + Real Chrome E2E verifying Teacher Login saves to QUOTA_EXCEEDED-locked Student 0012 with 0 Student signInWithPassword Calls and 1 Deduplicated Teacher Call, Automatic refresh_token Renewal with 0 Extra signInWithPassword Calls, Shared sessionStorage Cache, and Student-side QUOTA_EXCEEDED Japanese Error Message)"
     }
   ]
 }
