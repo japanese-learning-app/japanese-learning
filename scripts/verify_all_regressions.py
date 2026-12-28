@@ -20100,6 +20100,181 @@ window.addEventListener('load', async () => {
         ok_fn=lambda: ok("G207: Firebase QUOTA_EXCEEDED 完全根治(先生ログイン中はhaku@haku.localトークン1本のみでQUOTA_EXCEEDEDロック中の0012へも即保存＆生徒認証0回 / 全ファイル共通sessionStorageキャッシュ＆並列in-flight 1本化でsignIn 1回のみ / 期限切れ時はrefreshToken更新でsignIn追加0回 / 生徒単体QUOTA_EXCEEDED時日本語エラー＆ログアウト時キャッシュ全消去)実Chrome E2E OK (FIX-223)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G208] 大量語彙マイリスト爆速化（静的辞書キャッシュ＋全3画面50件自動追加表示＆イベント委譲）＋実Chrome E2E (FIX-224)
+    # -----------------------------------------------------------------
+    g208_issues = []
+    _up208 = read_text('user_progress.js')
+    _up208_pub = read_text('public/user_progress.js')
+    _fa208 = read_text('js/app.js')
+    _fa208_pub = read_text('public/js/app.js')
+    _ap208 = read_text('app.html')
+    _ap208_pub = read_text('public/app.html')
+    _ap208_mob = read_text('📱_日本語学習アプリ.html')
+    _mp208 = read_text('mypage.html')
+    _mp208_pub = read_text('public/mypage.html')
+
+    if _up208 != _up208_pub: g208_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _fa208 != _fa208_pub: g208_issues.append("js/app.js と public/js/app.js が不一致")
+    if _ap208 != _ap208_pub or _ap208 != _ap208_mob: g208_issues.append("app.html と public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _mp208 != _mp208_pub: g208_issues.append("mypage.html と public/mypage.html が不一致")
+
+    for _tok208 in ('_staticVocabPoolCache', 'makeLayeredMap', 'parseCachedJsonArray'):
+        if _tok208 not in _up208: g208_issues.append(f"user_progress.js に高速化キャッシュ '{_tok208}' が欠落")
+    for _tok208 in ('FC_MYLIST_PAGE_SIZE', 'ensureFcMylistDelegation', 'btnFcMlLoadMore', 'btnFcMlLoadAll'):
+        if _tok208 not in _fa208: g208_issues.append(f"js/app.js にマイリスト高速化 '{_tok208}' が欠落")
+    for _tok208 in ('UM2_PAGE_SIZE', 'loadMoreUm2Items', 'um2-load-more-btn', 'um2-load-all-btn'):
+        if _tok208 not in _ap208: g208_issues.append(f"app.html にマイリスト高速化 '{_tok208}' が欠落")
+    for _tok208 in ('MP_VOCAB_PAGE_SIZE', 'loadMoreSavedVocab', 'mp-vocab-load-more-btn', 'mp-vocab-load-all-btn'):
+        if _tok208 not in _mp208: g208_issues.append(f"mypage.html にマイリスト高速化 '{_tok208}' が欠落")
+
+    def _e2e_run_G208(g208_issues=g208_issues):
+        import http.server as _hs208, threading as _th208, html as _html208, urllib.parse as _up208_url
+
+        _g208_seed = """<script>
+(function() {
+  localStorage.clear();
+  localStorage.setItem('haku_current_student_id', '0030');
+  const cc = [];
+  const ml = [];
+  const fmap = {};
+  const sv = [];
+  for (let i = 0; i < 300; i++) {
+    const id = 'card_1798000' + String(i).padStart(6, '0') + '_perf__高速検証語' + String(i).padStart(3, '0');
+    const w = '高速検証語' + String(i).padStart(3, '0');
+    cc.push({
+      id, word: w, reading: 'こうそくけんしょうご' + i,
+      category: '授業で習った言葉', studentId: '0030', isCustom: true,
+      meaning: { en: 'Fast word ' + i, zh_TW: '高速測試詞 ' + i },
+      example: { ja: w + 'の例文です。', en: 'Example for ' + i },
+      createdAt: 1798000000000 + i
+    });
+    ml.push(id);
+    fmap[id] = 'folder_class_words';
+    sv.push({ id, word: w, reading: 'こうそくけんしょうご' + i, meaning: '高速測試詞 ' + i, level: '授業で習った言葉', source: 'flashcard', isFlashcard: true });
+  }
+  localStorage.setItem('haku_custom_cards_0030', JSON.stringify(cc));
+  localStorage.setItem('haku_mylist_0030', JSON.stringify(ml));
+  localStorage.setItem('haku_mylist_card_map_0030', JSON.stringify(fmap));
+  localStorage.setItem('haku_mylist_folders_0030', JSON.stringify([{ id: 'folder_class_words', name: '授業で習った言葉' }]));
+  localStorage.setItem('jlpt_progress_0030', JSON.stringify({ savedVocab: sv, completedLessons: [], allUnlocked: true }));
+})();
+</script>"""
+
+        _g208_idx_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: [] };
+    window.addEventListener('error', e => out.errs.push(String(e.message || e)));
+    try {
+      document.getElementById('navMylist')?.click();
+      out.initRows = document.querySelectorAll('#mylistItemsContainer .fcml-row').length;
+      out.hasMore = !!document.getElementById('btnFcMlLoadMore');
+      out.totalBadge = document.getElementById('mylistWordCountText')?.textContent || '';
+      out.studyLbl = document.getElementById('btnStudyMylistLabel')?.textContent || '';
+      document.getElementById('btnFcMlLoadMore')?.click();
+      out.afterMoreRows = document.querySelectorAll('#mylistItemsContainer .fcml-row').length;
+      document.querySelector('#mylistItemsContainer .fcml-row .fcml-row-head')?.click();
+      out.rowExpanded = !!document.querySelector('#mylistItemsContainer .fcml-row .fcml-row-detail');
+      const inp = document.getElementById('fcMylistSearchInput');
+      if (inp) { inp.value = '高速検証語260'; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+      out.searchHit260 = (document.getElementById('mylistItemsContainer')?.innerText || '').includes('高速検証語260');
+      out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.ok = out.initRows === 50 && out.hasMore && out.afterMoreRows === 100 && out.rowExpanded && out.searchHit260 && /300/.test(out.studyLbl) && out.overflow <= 2;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g208_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 600);
+});
+</script>"""
+
+        _g208_app_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: [] };
+    window.addEventListener('error', e => out.errs.push(String(e.message || e)));
+    try {
+      if (typeof window.openModal === 'function') window.openModal('mylist');
+      out.initRows = document.querySelectorAll('#unified-mylist-items-container .um2-row').length;
+      out.hasMore = !!document.getElementById('um2-load-more-btn');
+      out.countText = document.getElementById('um2-view-count')?.textContent || '';
+      document.getElementById('um2-load-more-btn')?.click();
+      out.afterMoreRows = document.querySelectorAll('#unified-mylist-items-container .um2-row').length;
+      document.querySelector('#unified-mylist-items-container .um2-row .um2-row-head')?.click();
+      out.rowExpanded = !!document.querySelector('#unified-mylist-items-container .um2-row .um2-row-detail');
+      const inp = document.getElementById('unified-mylist-search');
+      if (inp) { inp.value = '高速検証語260'; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+      out.searchRows = document.querySelectorAll('#unified-mylist-items-container .um2-row').length;
+      out.searchHit260 = (document.getElementById('unified-mylist-items-container')?.textContent || '').includes('高速検証語260');
+      out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.ok = out.initRows === 50 && out.hasMore && out.afterMoreRows === 100 && out.rowExpanded && out.searchRows === 1 && out.searchHit260 && /300/.test(out.countText) && out.overflow <= 2;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g208_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 600);
+});
+</script>"""
+
+        _g208_mp_inj = """<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: [] };
+    window.addEventListener('error', e => out.errs.push(String(e.message || e)));
+    try {
+      if (typeof window.renderSavedVocab === 'function') window.renderSavedVocab('');
+      out.initCards = document.querySelectorAll('#vocab-cards-container .vocab-saved-card').length;
+      out.hasMore = !!document.getElementById('mp-vocab-load-more-btn');
+      document.getElementById('mp-vocab-load-more-btn')?.click();
+      out.afterMoreCards = document.querySelectorAll('#vocab-cards-container .vocab-saved-card').length;
+      if (typeof window.renderSavedVocab === 'function') window.renderSavedVocab('高速検証語260');
+      out.searchHit260 = (document.getElementById('vocab-cards-container')?.innerText || '').includes('高速検証語260');
+      out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.ok = out.initCards === 50 && out.hasMore && out.afterMoreCards === 100 && out.searchHit260 && out.overflow <= 2;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g208_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 600);
+});
+</script>"""
+
+        class _G208Handler(_hs208.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                _p = _up208_url.urlparse(self.path).path
+                _map = {'/idx_g208.html': ('index.html', _g208_idx_inj), '/app_g208.html': ('app.html', _g208_app_inj), '/mp_g208.html': ('mypage.html', _g208_mp_inj)}
+                if _p in _map:
+                    _src, _inj = _map[_p]
+                    body = read_text(_src).replace('<head>', '<head>\n' + _g208_seed, 1).replace('</body>', _inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
+                super().do_GET()
+
+        _srv208 = _hs208.ThreadingHTTPServer(('127.0.0.1', 0), _G208Handler)
+        _port208 = _srv208.server_address[1]
+        _th208.Thread(target=_srv208.serve_forever, daemon=True).start()
+        try:
+            for _pg208, _ws208 in (('idx_g208.html', '1280,800'), ('app_g208.html', '390,844'), ('mp_g208.html', '1280,800')):
+                with tempfile.TemporaryDirectory() as _pd208:
+                    _rr = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws208}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd208}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=10000', '--dump-dom', f'http://127.0.0.1:{_port208}/{_pg208}?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _mm = re.search(r'<div id="__g208_res__">([\s\S]*?)</div>', _rr.stdout)
+                _res = json.loads(_html208.unescape(_mm.group(1))) if _mm else None
+                if not _res or not _res.get('ok') or _res.get('errs'):
+                    g208_issues.append(f"実Chrome E2E G208({_pg208}/{_ws208}): {_res}")
+        finally:
+            _srv208.shutdown()
+
+    _register_g_e2e(
+        'G208', tags=('portal', 'mylist', 'flashcards', 'mypage'),
+        hints=('user_progress.js', 'js/app.js', 'app.html', 'mypage.html'),
+        issues=g208_issues, run_fn=_e2e_run_G208,
+        only_if_static_ok=True,
+        fail_fn=lambda g208_issues=g208_issues: fail("G208: 大量語彙マイリスト爆速化（静的辞書キャッシュ＋全3画面50件ずつ自動追加＆イベント委譲）＋実Chrome E2E (FIX-224)", "; ".join(g208_issues[:5])),
+        ok_fn=lambda: ok("G208: 大量語彙マイリスト爆速化(user_progress.js 15,000語静的辞書キャッシュ＋index/app/mypage全3画面の初期50件描画＆イベント委譲＆もっと見る50->100＆全300語検索・開閉・件数300維持＆PC1280/スマホ390横はみ出し0px)実Chrome E2E OK (FIX-224)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

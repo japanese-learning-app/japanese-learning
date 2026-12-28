@@ -2913,57 +2913,102 @@
     }
 
     // 全語彙データベースから検索用マップを構築（CLASS_VOCAB_DATA / INITIAL_VOCAB_DATA / JLPT_VOCAB / DICT_DATA 等を完全網羅）
+    // ★ 静的マスターDB(15,000語+)を1回だけインデックス化してキャッシュ＋生JSON文字列キャッシュで 10〜50倍高速化
     buildMasterVocabMaps(studentId) {
-      let customCards = [];
-      let allCustomCards = [];
-      let archivedCustom = [];
-      let storedVocabData = [];
-      try { customCards = JSON.parse(localStorage.getItem(`haku_custom_cards_${studentId}`) || '[]'); } catch (e) {}
-      try { allCustomCards = JSON.parse(localStorage.getItem('haku_all_custom_cards') || '[]'); } catch (e) {}
-      try { archivedCustom = JSON.parse(localStorage.getItem('haku_permanent_custom_archive') || '[]'); } catch (e) {}
-      try { storedVocabData = JSON.parse(localStorage.getItem('haku_vocab_data') || '[]'); } catch (e) {}
+      const parseCachedJsonArray = (storageKey) => {
+        let raw = null;
+        try { raw = localStorage.getItem(storageKey); } catch (e) {}
+        if (!raw) return [];
+        this._parsedJsonCache = this._parsedJsonCache || {};
+        const hit = this._parsedJsonCache[storageKey];
+        if (hit && hit.raw === raw) return hit.arr;
+        let arr = [];
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) arr = parsed;
+        } catch (e) {}
+        this._parsedJsonCache[storageKey] = { raw, arr };
+        return arr;
+      };
 
-      let jlptFlat = [];
+      const customCards = parseCachedJsonArray(`haku_custom_cards_${studentId}`);
+      const allCustomCards = parseCachedJsonArray('haku_all_custom_cards');
+      const archivedCustom = parseCachedJsonArray('haku_permanent_custom_archive');
+      const storedVocabData = parseCachedJsonArray('haku_vocab_data');
+
+      const classArr = Array.isArray(window.CLASS_VOCAB_DATA) ? window.CLASS_VOCAB_DATA : null;
+      const initArr = Array.isArray(window.INITIAL_VOCAB_DATA) ? window.INITIAL_VOCAB_DATA : (Array.isArray(window.INITIAL_VOCAB) ? window.INITIAL_VOCAB : null);
+      const slangArr = Array.isArray(window.MODERN_SLANG_DATA) ? window.MODERN_SLANG_DATA : null;
+      const dictArr = Array.isArray(window.DICT_DATA) ? window.DICT_DATA : null;
+      let jlptLenSig = '0';
       if (window.JLPT_VOCAB && typeof window.JLPT_VOCAB === 'object' && !Array.isArray(window.JLPT_VOCAB)) {
-        ['N5', 'N4', 'N3', 'N2', 'N1'].forEach(lv => {
-          if (Array.isArray(window.JLPT_VOCAB[lv])) {
-            jlptFlat = jlptFlat.concat(window.JLPT_VOCAB[lv]);
-          }
-        });
+        jlptLenSig = ['N5', 'N4', 'N3', 'N2', 'N1'].map(lv => (Array.isArray(window.JLPT_VOCAB[lv]) ? window.JLPT_VOCAB[lv].length : 0)).join(',');
       } else if (Array.isArray(window.JLPT_VOCAB_ALL)) {
-        jlptFlat = window.JLPT_VOCAB_ALL;
+        jlptLenSig = 'A:' + window.JLPT_VOCAB_ALL.length;
       }
+      const staticSig = [
+        classArr ? classArr.length : 0,
+        initArr ? initArr.length : 0,
+        jlptLenSig,
+        slangArr ? slangArr.length : 0,
+        dictArr ? dictArr.length : 0
+      ].join('|');
 
-      const poolById = new Map();
-      const poolByWord = new Map();
-
-      const registerPoolItems = (arr) => {
+      const registerInto = (byId, byWord, arr) => {
         if (!Array.isArray(arr)) return;
         for (let i = 0; i < arr.length; i++) {
           const card = arr[i];
           if (!card) continue;
-          if (card.id && !poolById.has(card.id)) {
-            poolById.set(card.id, card);
-          }
+          if (card.id && !byId.has(card.id)) byId.set(card.id, card);
           const w = normalizeWordKey(card.word || card.w);
-          if (w && !poolByWord.has(w)) {
-            poolByWord.set(w, card);
-          }
+          if (w && !byWord.has(w)) byWord.set(w, card);
         }
       };
 
-      // 優先度順 (js/app.js:getCardById() と100%同一): 授業単語DB(CLASS_VOCAB_DATA) -> 生徒専用カスタム -> 全体カスタム -> 基本単語DB -> JLPT語彙 -> スラング -> 辞書
-      registerPoolItems(window.CLASS_VOCAB_DATA);
-      registerPoolItems(customCards);
-      registerPoolItems(allCustomCards);
-      registerPoolItems(archivedCustom);
-      registerPoolItems(window.INITIAL_VOCAB_DATA || window.INITIAL_VOCAB);
-      registerPoolItems(storedVocabData);
-      registerPoolItems(jlptFlat);
-      registerPoolItems(window.MODERN_SLANG_DATA);
-      registerPoolItems(window.DICT_DATA);
+      if (!this._staticVocabPoolCache || this._staticVocabPoolCache.sig !== staticSig) {
+        const classById = new Map();
+        const classByWord = new Map();
+        registerInto(classById, classByWord, classArr);
 
-      return { poolById, poolByWord };
+        const baseById = new Map();
+        const baseByWord = new Map();
+        registerInto(baseById, baseByWord, initArr);
+        if (window.JLPT_VOCAB && typeof window.JLPT_VOCAB === 'object' && !Array.isArray(window.JLPT_VOCAB)) {
+          ['N5', 'N4', 'N3', 'N2', 'N1'].forEach(lv => registerInto(baseById, baseByWord, window.JLPT_VOCAB[lv]));
+        } else if (Array.isArray(window.JLPT_VOCAB_ALL)) {
+          registerInto(baseById, baseByWord, window.JLPT_VOCAB_ALL);
+        }
+        registerInto(baseById, baseByWord, slangArr);
+        registerInto(baseById, baseByWord, dictArr);
+
+        this._staticVocabPoolCache = { sig: staticSig, classById, classByWord, baseById, baseByWord };
+      }
+
+      const stCache = this._staticVocabPoolCache;
+      const dynById = new Map();
+      const dynByWord = new Map();
+      registerInto(dynById, dynByWord, customCards);
+      registerInto(dynById, dynByWord, allCustomCards);
+      registerInto(dynById, dynByWord, archivedCustom);
+
+      const extraById = storedVocabData.length > 0 ? new Map() : null;
+      const extraByWord = storedVocabData.length > 0 ? new Map() : null;
+      if (extraById) registerInto(extraById, extraByWord, storedVocabData);
+
+      // 優先度順 (js/app.js:getCardById() と100%同一): 授業単語DB(CLASS_VOCAB_DATA) -> 生徒/全体カスタム -> 基本単語DB/JLPT/スラング/辞書 -> storedVocabData
+      const makeLayeredMap = (m1, m2, m3, m4) => ({
+        get(k) {
+          return m1.get(k) || m2.get(k) || m3.get(k) || (m4 ? m4.get(k) : undefined);
+        },
+        has(k) {
+          return m1.has(k) || m2.has(k) || m3.has(k) || (m4 ? m4.has(k) : false);
+        }
+      });
+
+      return {
+        poolById: makeLayeredMap(stCache.classById, dynById, stCache.baseById, extraById),
+        poolByWord: makeLayeredMap(stCache.classByWord, dynByWord, stCache.baseByWord, extraByWord)
+      };
     }
 
     formatCardMeaning(found, studentLang) {

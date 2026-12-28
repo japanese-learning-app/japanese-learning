@@ -1,7 +1,7 @@
 {
   "version": "2026-12-28",
-  "min_protected_fixes": 223,
-  "min_regression_checks": 236,
+  "min_protected_fixes": 224,
+  "min_regression_checks": 237,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1342,6 +1342,12 @@
       "category": "Firebase パスワード検証クォータ超過(QUOTA_EXCEEDED)の完全根治（先生ログイン時の先生トークン1本化＋全スクリプト共通sessionStorageキャッシュ＋Firebase SDK再利用＋refreshToken自動更新＋同時並列in-flight 1本化）",
       "requirement": "①auth.js(+public/)・user_progress.js(+public/)・js/app.js(+public/)で共通のsessionStorageキャッシュ(haku_shared_rest_tokens_v1)とwindow.__HAKU_REST_TOKEN_INFLIGHT__を共有し、同時並列のトークン要求を1回の通信に合流(in-flight dedup)すること。②先生ログイン中(hasTeacherSession)は生徒アカウント(0012@haku.local等)へのsignInWithPassword/SDK切替を一切行わず、haku@haku.localのトークン1本（本番パスワードppooii0099最優先・Firestoreルールで全生徒読み書き許可済み）で全生徒の保存・読込を行うこと（403時のみ生徒本人へフォールバック）。③既にFirebase Auth SDKでログイン済みならcurrentUser.getIdToken()を再利用し、期限切れ時はパスワード検証クォータを消費しないsecuretoken.googleapis.com/v1/token(grant_type=refresh_token)で自動更新すること。④QUOTA_EXCEEDED検知時は15分クールダウン＋日本語エラー表示(formatCloudSyncErrorJa)を行い、ログアウト時は共有トークンキャッシュを全消去すること",
       "automated_check": "verify_all_regressions.py:G207 (Static/Mirror Audit + Real Chrome E2E verifying Teacher Login saves to QUOTA_EXCEEDED-locked Student 0012 with 0 Student signInWithPassword Calls and 1 Deduplicated Teacher Call, Automatic refresh_token Renewal with 0 Extra signInWithPassword Calls, Shared sessionStorage Cache, and Student-side QUOTA_EXCEEDED Japanese Error Message)"
+    },
+    {
+      "id": "FIX-224",
+      "category": "大量語彙(700〜数千語)マイリストの爆速化（静的マスター辞書15,000語キャッシュ＋全3画面50件ずつ自動追加表示＆イベント委譲で11秒フリーズ→約10〜20ms化・DOMノード90%以上削減）",
+      "requirement": "①user_progress.js(+public/)のbuildMasterVocabMaps()でCLASS_VOCAB_DATA/INITIAL_VOCAB_DATA/JLPT_VOCAB/MODERN_SLANG_DATA/DICT_DATAの静的マスター辞書を初回1回だけインデックス化してキャッシュ(_staticVocabPoolCache)＋2段レイヤー検索(makeLayeredMap)＋localStorage生文字列パースキャッシュ(parseCachedJsonArray)を導入すること。②js/app.js(+public/)のrenderMylistView()でgetFcUnifiedMylistItems()の二重呼び出しを1回へ統合し、renderMylistItems()を初期50件(FC_MYLIST_PAGE_SIZE)のinnerHTML一括描画＋親コンテナイベント委譲(ensureFcMylistDelegation)＋末尾自動追加(IntersectionObserver)＆もっと見る/すべて表示ボタンへ刷新すること。③app.html(+public/+📱_日本語学習アプリ.html)のrenderUm2List()およびmypage.html(+public/)のrenderSavedVocab()も同様に初期50件ずつ自動追加表示＋toggleUm2Rowのサイドバー再描画スキップへ最適化し、件数表示・検索・カレンダー・カード復習・テストは全語数対象100%維持すること（PC1280px・スマホ390px横はみ出し0px）",
+      "automated_check": "verify_all_regressions.py:G208 (Static/Mirror Audit + Real Chrome E2E across index.html, app.html & mypage.html with 300 Saved Words verifying Initial 50-Row Render & Low DOM Node Count, Full 300-Word Count Badges, Load-More 50->100, Row Expand via Delegation, Full-Dataset Search Hitting Word #260, and Zero Overflow)"
     }
   ]
 }

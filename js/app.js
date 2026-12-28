@@ -15334,10 +15334,21 @@
     if (bd) bd.classList.remove('show');
   }
 
+  const FC_MYLIST_PAGE_SIZE = 50;
+  let _fcMlRenderedItems = [];
+  let _fcMlRenderedHeading = '';
+  let _fcMlLoadObserver = null;
+  let _fcMlDelegatedBound = false;
+
+  function fcMlResetVisibleCount() {
+    fcMlState.visibleCount = FC_MYLIST_PAGE_SIZE;
+  }
+
   function fcMlSelectNav(type, value) {
     fcMlState.navType = type;
     fcMlState.navValue = value;
     fcMlState.selectedDate = (type === 'date') ? value : null;
+    fcMlResetVisibleCount();
     if (type === 'folder') {
       activeMylistFolderId = value;
     } else {
@@ -15356,6 +15367,7 @@
     fcMlState.navType = 'date';
     fcMlState.navValue = dateStr;
     fcMlState.selectedDate = dateStr;
+    fcMlResetVisibleCount();
     activeMylistFolderId = 'all';
     fcMlCloseMobileSidebar();
     renderMylistView();
@@ -15363,6 +15375,7 @@
 
   function fcMlClearDate() {
     fcMlState.selectedDate = null;
+    fcMlResetVisibleCount();
     if (fcMlState.navType === 'date') {
       fcMlState.navType = 'status';
       fcMlState.navValue = 'all';
@@ -15530,13 +15543,14 @@
   }
 
   function renderMylistView() {
-    renderMylistFolderTabs();
-    renderMylistItems();
+    const unified = getFcUnifiedMylistItems();
+    renderMylistFolderTabs(unified);
+    renderMylistItems(unified);
   }
 
-  function renderMylistFolderTabs() {
+  function renderMylistFolderTabs(precomputedUnified) {
     const isJa = (currentLang === 'ja');
-    const unified = getFcUnifiedMylistItems();
+    const unified = Array.isArray(precomputedUnified) ? precomputedUnified : getFcUnifiedMylistItems();
 
     const totalEl = document.getElementById('fcMylistTotalCount');
     if (totalEl) totalEl.textContent = String(unified.length);
@@ -15615,14 +15629,169 @@
     }
   }
 
-  function renderMylistItems() {
+  function ensureFcMylistDelegation(container) {
+    if (_fcMlDelegatedBound || !container) return;
+    _fcMlDelegatedBound = true;
+
+    container.addEventListener('click', (e) => {
+      const moreBtn = e.target.closest('#btnFcMlLoadMore');
+      if (moreBtn) {
+        fcMlState.visibleCount = (fcMlState.visibleCount || FC_MYLIST_PAGE_SIZE) + FC_MYLIST_PAGE_SIZE;
+        renderMylistItems();
+        return;
+      }
+      const allBtn = e.target.closest('#btnFcMlLoadAll');
+      if (allBtn) {
+        fcMlState.visibleCount = Math.max(_fcMlRenderedItems.length, FC_MYLIST_PAGE_SIZE);
+        renderMylistItems();
+        return;
+      }
+      const row = e.target.closest('.fcml-row[data-fcml-idx]');
+      if (!row) return;
+      const idx = Number(row.getAttribute('data-fcml-idx'));
+      const item = _fcMlRenderedItems[idx];
+      if (!item) return;
+      const k = String(item.word || item.id || '').trim();
+
+      if (e.target.closest('.fcml-speak-word')) {
+        e.stopPropagation();
+        const playable = resolveUnifiedItemToPlayableCard(item);
+        toggleJapaneseSpeech(playable || item.word);
+        return;
+      }
+      if (e.target.closest('.fcml-speak-ex')) {
+        e.stopPropagation();
+        toggleJapaneseSpeech(item.exampleJa);
+        return;
+      }
+      if (e.target.closest('.fcml-set-review')) {
+        e.stopPropagation();
+        knownSet.delete(item.cardId || item.id);
+        if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+          window.UserProgress.updateMylistItemMeta(k, { status: 'review' });
+        }
+        renderMylistView();
+        return;
+      }
+      if (e.target.closest('.fcml-set-known')) {
+        e.stopPropagation();
+        knownSet.add(item.cardId || item.id);
+        if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+          window.UserProgress.updateMylistItemMeta(k, { status: 'known' });
+        }
+        renderMylistView();
+        return;
+      }
+      if (e.target.closest('.fcml-toggle-ask')) {
+        e.stopPropagation();
+        const nextAsk = !item.askTeacher;
+        if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+          window.UserProgress.updateMylistItemMeta(k, { askTeacher: nextAsk });
+        }
+        fcMlState.editingMemoKey = nextAsk ? k : null;
+        renderMylistView();
+        return;
+      }
+      if (e.target.closest('.fcml-memo-edit')) {
+        e.stopPropagation();
+        fcMlState.editingMemoKey = k;
+        renderMylistItems();
+        return;
+      }
+      if (e.target.closest('.fcml-memo-cancel')) {
+        e.stopPropagation();
+        fcMlState.editingMemoKey = null;
+        renderMylistItems();
+        return;
+      }
+      if (e.target.closest('.fcml-memo-save')) {
+        e.stopPropagation();
+        const val = row.querySelector('.fcml-memo-inp')?.value || '';
+        if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+          window.UserProgress.updateMylistItemMeta(k, { askTeacher: true, askMemo: val });
+        }
+        fcMlState.editingMemoKey = null;
+        renderMylistView();
+        return;
+      }
+      if (e.target.closest('.fcml-memo-resolve')) {
+        e.stopPropagation();
+        if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+          window.UserProgress.updateMylistItemMeta(k, { askTeacher: false });
+        }
+        fcMlState.editingMemoKey = null;
+        renderMylistView();
+        return;
+      }
+      if (e.target.closest('.fcml-open-card')) {
+        e.stopPropagation();
+        const deck = _fcMlRenderedItems.map(resolveUnifiedItemToPlayableCard).filter(Boolean);
+        if (deck.length === 0) return;
+        activeDeck = deck;
+        currentIndex = Math.min(idx, deck.length - 1);
+        isSearchStudyMode = true;
+        isMylistStudyMode = true;
+        switchView('flashcards');
+        document.getElementById('folderOverviewPanel')?.classList.add('hidden');
+        document.getElementById('unitListPanel')?.classList.add('hidden');
+        document.getElementById('activeStudyHeader')?.classList.add('hidden');
+        const secEl = document.getElementById('activeStudySectionName');
+        if (secEl) secEl.textContent = _fcMlRenderedHeading;
+        const mobLbl = document.getElementById('mobileFolderToggleLabel');
+        if (mobLbl) mobLbl.textContent = _fcMlRenderedHeading;
+        renderCurrentCard();
+        return;
+      }
+      if (e.target.closest('.fcml-del-item')) {
+        e.stopPropagation();
+        const playable = resolveUnifiedItemToPlayableCard(item);
+        removeCardFromUnifiedMylist(playable || item.cardId || item.id, item.word);
+        if (window.UserProgress && typeof window.UserProgress.removeSavedVocab === 'function') {
+          window.UserProgress.removeSavedVocab(item.word);
+        }
+        saveMylistForCurrentStudent();
+        fcMlState.openKeys.delete(k);
+        renderMylistView();
+        renderCurrentCard();
+        return;
+      }
+      if (e.target.closest('.fcml-row-head')) {
+        if (fcMlState.openKeys.has(k)) fcMlState.openKeys.delete(k);
+        else fcMlState.openKeys.add(k);
+        renderMylistItems();
+      }
+    });
+
+    container.addEventListener('change', (e) => {
+      const sel = e.target.closest('.fcml-folder-sel');
+      if (!sel) return;
+      const row = sel.closest('.fcml-row[data-fcml-idx]');
+      if (!row) return;
+      const idx = Number(row.getAttribute('data-fcml-idx'));
+      const item = _fcMlRenderedItems[idx];
+      if (!item) return;
+      const k = String(item.word || item.id || '').trim();
+      const nextFid = sel.value;
+      if (nextFid) mylistCardFolderMap[item.cardId || item.id] = nextFid;
+      if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
+        window.UserProgress.updateMylistItemMeta(k, { folderId: nextFid });
+      }
+      saveMylistForCurrentStudent();
+      renderMylistView();
+    });
+  }
+
+  function renderMylistItems(precomputedUnified) {
     const container = document.getElementById('mylistItemsContainer');
     if (!container) return;
+    ensureFcMylistDelegation(container);
 
     const isJa = (currentLang === 'ja');
-    const unified = getFcUnifiedMylistItems();
+    const unified = Array.isArray(precomputedUnified) ? precomputedUnified : getFcUnifiedMylistItems();
     const items = getFcMylistSortedFilteredItems(unified);
     const heading = getFcMylistHeadingText(isJa);
+    _fcMlRenderedItems = items;
+    _fcMlRenderedHeading = heading;
 
     const hEl = document.getElementById('fcMylistHeading');
     if (hEl) hEl.textContent = heading;
@@ -15678,8 +15847,8 @@
           subs.map(s => `<button type="button" class="fcml-chip ${fcMlState.jlptSub === s.id ? 'active' : ''}" data-jlpt-sub="${s.id}">${s.label}</button>`).join('') +
           '<span style="width:1px; height:16px; background:#E2E8F0; margin:0 2px;"></span>' +
           lvls.map(l => `<button type="button" class="fcml-chip ${fcMlState.jlptLevel === l ? 'active' : ''}" data-jlpt-lvl="${l}">${l === 'all' ? (isJa ? '全級' : 'All Levels') : l}</button>`).join('');
-        jlptBar.querySelectorAll('[data-jlpt-sub]').forEach(b => b.addEventListener('click', () => { fcMlState.jlptSub = b.getAttribute('data-jlpt-sub'); renderMylistItems(); }));
-        jlptBar.querySelectorAll('[data-jlpt-lvl]').forEach(b => b.addEventListener('click', () => { fcMlState.jlptLevel = b.getAttribute('data-jlpt-lvl'); renderMylistItems(); }));
+        jlptBar.querySelectorAll('[data-jlpt-sub]').forEach(b => b.addEventListener('click', () => { fcMlState.jlptSub = b.getAttribute('data-jlpt-sub'); fcMlResetVisibleCount(); renderMylistItems(); }));
+        jlptBar.querySelectorAll('[data-jlpt-lvl]').forEach(b => b.addEventListener('click', () => { fcMlState.jlptLevel = b.getAttribute('data-jlpt-lvl'); fcMlResetVisibleCount(); renderMylistItems(); }));
       } else {
         jlptBar.classList.remove('show');
         jlptBar.innerHTML = '';
@@ -15689,6 +15858,11 @@
     const selectSortElem = document.getElementById('selectMylistSort');
     if (selectSortElem && selectSortElem.value !== mylistSortOrder) {
       selectSortElem.value = mylistSortOrder;
+    }
+
+    if (_fcMlLoadObserver) {
+      try { _fcMlLoadObserver.disconnect(); } catch (e) {}
+      _fcMlLoadObserver = null;
     }
 
     if (items.length === 0) {
@@ -15719,8 +15893,14 @@
       ? window.UserProgress.getMylistFolders()
       : [{ id: 'folder_class_words', name: '授業で習った言葉' }];
 
-    container.innerHTML = '';
-    items.forEach((item, idx) => {
+    if (!fcMlState.visibleCount || fcMlState.visibleCount < FC_MYLIST_PAGE_SIZE) {
+      fcMlState.visibleCount = FC_MYLIST_PAGE_SIZE;
+    }
+    const visibleLimit = Math.min(items.length, fcMlState.visibleCount);
+    const htmlParts = new Array(visibleLimit);
+
+    for (let idx = 0; idx < visibleLimit; idx++) {
+      const item = items[idx];
       const k = String(item.word || item.id || '').trim();
       const isOpen = fcMlState.openKeys.has(k);
       const isKnown = item.status === 'known';
@@ -15739,48 +15919,33 @@
         ? `<span class="fcml-pill fcml-st-wrong">${fcMlIco('xCircle', 11)}<span>${isJa ? '不正解' : 'Missed'}</span></span>`
         : '';
 
-      const row = document.createElement('div');
-      row.className = 'fcml-row';
-
-      let memoHtml = '';
-      if (item.askTeacher || isEditingMemo) {
-        if (isEditingMemo) {
-          memoHtml = `
-            <div style="display:flex; gap:6px; align-items:center;" class="fcml-stop">
-              <input type="text" class="fcml-memo-inp" value="${escapeHtml(item.askMemo || '')}" placeholder="${isJa ? '先生に聞きたいことを一言メモ...' : 'Add a quick note to ask your teacher...'}" style="flex:1; padding:7px 10px; border-radius:10px; border:1.25px solid #B9DFBD; background:#FFFFFF; font-size:0.8rem; outline:none;">
-              <button type="button" class="fcml-navy-btn fcml-memo-save" style="padding:6px 12px;">${isJa ? '保存' : 'Save'}</button>
-              <button type="button" class="fcml-util-btn fcml-memo-cancel">${isJa ? '取消' : 'Cancel'}</button>
-            </div>`;
-        } else {
-          memoHtml = `
-            <div class="fcml-ask-box fcml-stop">
-              <div style="display:flex; align-items:center; gap:6px; min-width:0;">
-                ${fcMlIco('help', 14)}
-                <span>${escapeHtml(item.askMemo || (isJa ? '質問メモ未入力（編集から追記できます）' : 'No note yet (click Edit to add)'))}</span>
-              </div>
-              <div style="display:flex; gap:6px; flex-shrink:0;">
-                <button type="button" class="fcml-util-btn fcml-memo-edit" style="padding:3px 9px; font-size:0.72rem;">${isJa ? '編集' : 'Edit'}</button>
-                <button type="button" class="fcml-act-btn on-known fcml-memo-resolve" style="padding:3px 9px; font-size:0.72rem;">${isJa ? '解決' : 'Resolved'}</button>
-              </div>
-            </div>`;
+      let detailHtml = '';
+      if (isOpen) {
+        let memoHtml = '';
+        if (item.askTeacher || isEditingMemo) {
+          if (isEditingMemo) {
+            memoHtml = `
+              <div style="display:flex; gap:6px; align-items:center;" class="fcml-stop">
+                <input type="text" class="fcml-memo-inp" value="${escapeHtml(item.askMemo || '')}" placeholder="${isJa ? '先生に聞きたいことを一言メモ...' : 'Add a quick note to ask your teacher...'}" style="flex:1; padding:7px 10px; border-radius:10px; border:1.25px solid #B9DFBD; background:#FFFFFF; font-size:0.8rem; outline:none;">
+                <button type="button" class="fcml-navy-btn fcml-memo-save" style="padding:6px 12px;">${isJa ? '保存' : 'Save'}</button>
+                <button type="button" class="fcml-util-btn fcml-memo-cancel">${isJa ? '取消' : 'Cancel'}</button>
+              </div>`;
+          } else {
+            memoHtml = `
+              <div class="fcml-ask-box fcml-stop">
+                <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                  ${fcMlIco('help', 14)}
+                  <span>${escapeHtml(item.askMemo || (isJa ? '質問メモ未入力（編集から追記できます）' : 'No note yet (click Edit to add)'))}</span>
+                </div>
+                <div style="display:flex; gap:6px; flex-shrink:0;">
+                  <button type="button" class="fcml-util-btn fcml-memo-edit" style="padding:3px 9px; font-size:0.72rem;">${isJa ? '編集' : 'Edit'}</button>
+                  <button type="button" class="fcml-act-btn on-known fcml-memo-resolve" style="padding:3px 9px; font-size:0.72rem;">${isJa ? '解決' : 'Resolved'}</button>
+                </div>
+              </div>`;
+          }
         }
-      }
-
-      const exNatClean = String(item.exampleNative || '').replace(/<br\s*\/?>/gi, '\n');
-
-      row.innerHTML = `
-        <div class="fcml-row-head">
-          <div style="min-width:0;">
-            <div class="fcml-row-title jp-font ${isKnown ? 'known' : ''}">${escapeHtml(item.word || '')}</div>
-            <div class="fcml-row-meta">${escapeHtml(subMeta)}</div>
-          </div>
-          <div class="fcml-row-right">
-            ${wrongPill}${askPill}${statusPill}
-            <button type="button" class="fcml-icon-btn fcml-speak-word" title="${isJa ? '発音を再生' : 'Play audio'}">${fcMlIco('volume', 15)}</button>
-            <span style="color:#94A3B8; display:inline-flex; transition:transform 0.14s; ${isOpen ? 'transform:rotate(180deg);' : ''}">${fcMlIco('chevronDown', 15)}</span>
-          </div>
-        </div>
-        ${isOpen ? `
+        const exNatClean = String(item.exampleNative || '').replace(/<br\s*\/?>/gi, '\n');
+        detailHtml = `
           <div class="fcml-row-detail fcml-stop">
             <div>
               ${item.reading ? `<div class="card-reading-text" style="font-size:0.78rem; color:#64748B; font-weight:600;">${escapeHtml(item.reading)}</div>` : ''}
@@ -15810,114 +15975,55 @@
               </div>
               <button type="button" class="fcml-icon-btn fcml-del-item" title="${isJa ? '削除' : 'Remove'}">${fcMlIco('trash', 15)}</button>
             </div>
-          </div>
-        ` : ''}
-      `;
-
-      row.querySelector('.fcml-row-head').addEventListener('click', () => {
-        if (fcMlState.openKeys.has(k)) fcMlState.openKeys.delete(k);
-        else fcMlState.openKeys.add(k);
-        renderMylistItems();
-      });
-
-      row.querySelector('.fcml-speak-word').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const playable = resolveUnifiedItemToPlayableCard(item);
-        toggleJapaneseSpeech(playable || item.word);
-      });
-
-      row.querySelectorAll('.fcml-stop').forEach(el => el.addEventListener('click', e => e.stopPropagation()));
-
-      if (isOpen) {
-        row.querySelector('.fcml-speak-ex')?.addEventListener('click', () => {
-          toggleJapaneseSpeech(item.exampleJa);
-        });
-        row.querySelector('.fcml-set-review')?.addEventListener('click', () => {
-          knownSet.delete(item.cardId || item.id);
-          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
-            window.UserProgress.updateMylistItemMeta(k, { status: 'review' });
-          }
-          renderMylistView();
-        });
-        row.querySelector('.fcml-set-known')?.addEventListener('click', () => {
-          knownSet.add(item.cardId || item.id);
-          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
-            window.UserProgress.updateMylistItemMeta(k, { status: 'known' });
-          }
-          renderMylistView();
-        });
-        row.querySelector('.fcml-toggle-ask')?.addEventListener('click', () => {
-          const nextAsk = !item.askTeacher;
-          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
-            window.UserProgress.updateMylistItemMeta(k, { askTeacher: nextAsk });
-          }
-          fcMlState.editingMemoKey = nextAsk ? k : null;
-          renderMylistView();
-        });
-        row.querySelector('.fcml-memo-edit')?.addEventListener('click', () => {
-          fcMlState.editingMemoKey = k;
-          renderMylistItems();
-        });
-        row.querySelector('.fcml-memo-cancel')?.addEventListener('click', () => {
-          fcMlState.editingMemoKey = null;
-          renderMylistItems();
-        });
-        row.querySelector('.fcml-memo-save')?.addEventListener('click', () => {
-          const val = row.querySelector('.fcml-memo-inp')?.value || '';
-          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
-            window.UserProgress.updateMylistItemMeta(k, { askTeacher: true, askMemo: val });
-          }
-          fcMlState.editingMemoKey = null;
-          renderMylistView();
-        });
-        row.querySelector('.fcml-memo-resolve')?.addEventListener('click', () => {
-          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
-            window.UserProgress.updateMylistItemMeta(k, { askTeacher: false });
-          }
-          fcMlState.editingMemoKey = null;
-          renderMylistView();
-        });
-        row.querySelector('.fcml-folder-sel')?.addEventListener('change', (e) => {
-          const nextFid = e.target.value;
-          if (nextFid) mylistCardFolderMap[item.cardId || item.id] = nextFid;
-          if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
-            window.UserProgress.updateMylistItemMeta(k, { folderId: nextFid });
-          }
-          saveMylistForCurrentStudent();
-          renderMylistView();
-        });
-        row.querySelector('.fcml-open-card')?.addEventListener('click', () => {
-          const deck = items.map(resolveUnifiedItemToPlayableCard).filter(Boolean);
-          if (deck.length === 0) return;
-          activeDeck = deck;
-          currentIndex = Math.min(idx, deck.length - 1);
-          isSearchStudyMode = true;
-          isMylistStudyMode = true;
-          switchView('flashcards');
-          document.getElementById('folderOverviewPanel')?.classList.add('hidden');
-          document.getElementById('unitListPanel')?.classList.add('hidden');
-          document.getElementById('activeStudyHeader')?.classList.add('hidden');
-          const secEl = document.getElementById('activeStudySectionName');
-          if (secEl) secEl.textContent = heading;
-          const mobLbl = document.getElementById('mobileFolderToggleLabel');
-          if (mobLbl) mobLbl.textContent = heading;
-          renderCurrentCard();
-        });
-        row.querySelector('.fcml-del-item')?.addEventListener('click', () => {
-          const playable = resolveUnifiedItemToPlayableCard(item);
-          removeCardFromUnifiedMylist(playable || item.cardId || item.id, item.word);
-          if (window.UserProgress && typeof window.UserProgress.removeSavedVocab === 'function') {
-            window.UserProgress.removeSavedVocab(item.word);
-          }
-          saveMylistForCurrentStudent();
-          fcMlState.openKeys.delete(k);
-          renderMylistView();
-          renderCurrentCard();
-        });
+          </div>`;
       }
 
-      container.appendChild(row);
-    });
+      htmlParts[idx] = `
+        <div class="fcml-row" data-fcml-idx="${idx}">
+          <div class="fcml-row-head">
+            <div style="min-width:0;">
+              <div class="fcml-row-title jp-font ${isKnown ? 'known' : ''}">${escapeHtml(item.word || '')}</div>
+              <div class="fcml-row-meta">${escapeHtml(subMeta)}</div>
+            </div>
+            <div class="fcml-row-right">
+              ${wrongPill}${askPill}${statusPill}
+              <button type="button" class="fcml-icon-btn fcml-speak-word" title="${isJa ? '発音を再生' : 'Play audio'}">${fcMlIco('volume', 15)}</button>
+              <span style="color:#94A3B8; display:inline-flex; transition:transform 0.14s; ${isOpen ? 'transform:rotate(180deg);' : ''}">${fcMlIco('chevronDown', 15)}</span>
+            </div>
+          </div>
+          ${detailHtml}
+        </div>`;
+    }
+
+    const remaining = items.length - visibleLimit;
+    if (remaining > 0) {
+      const nextStep = Math.min(FC_MYLIST_PAGE_SIZE, remaining);
+      htmlParts.push(`
+        <div id="fcMlLoadMoreSentinel" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; padding:18px 12px 24px;">
+          <button type="button" id="btnFcMlLoadMore" class="fcml-util-btn" style="font-weight:700; padding:8px 16px;">
+            ${isJa ? `さらに ${nextStep}件 を表示（残り ${remaining}件）` : `Show ${nextStep} more (${remaining} left)`}
+          </button>
+          <button type="button" id="btnFcMlLoadAll" class="fcml-util-btn" style="padding:8px 14px; color:#64748B;">
+            ${isJa ? `すべて表示 (${items.length}件)` : `Show all (${items.length})`}
+          </button>
+        </div>`);
+    }
+
+    container.innerHTML = htmlParts.join('');
+
+    if (remaining > 0 && typeof IntersectionObserver !== 'undefined') {
+      const sentinel = document.getElementById('fcMlLoadMoreSentinel');
+      if (sentinel) {
+        _fcMlLoadObserver = new IntersectionObserver((entries) => {
+          if (entries.some(en => en.isIntersecting)) {
+            if (_fcMlLoadObserver) { _fcMlLoadObserver.disconnect(); _fcMlLoadObserver = null; }
+            fcMlState.visibleCount = Math.min(items.length, (fcMlState.visibleCount || FC_MYLIST_PAGE_SIZE) + FC_MYLIST_PAGE_SIZE);
+            renderMylistItems();
+          }
+        }, { rootMargin: '240px' });
+        _fcMlLoadObserver.observe(sentinel);
+      }
+    }
   }
 
   // --- Admin Student Management Rendering ---
