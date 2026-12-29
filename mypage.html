@@ -2339,10 +2339,6 @@
         <span style="width:6px;height:6px;border-radius:999px;background:#BE899B;display:inline-block;"></span>
         <span id="mp-th-google-pill-txt">Google接続中</span>
       </span>
-      <button type="button" id="mp-th-invite-btn" class="mp-th-header-pill is-primary" onclick="window.TeacherMypageHub && window.TeacherMypageHub.openInviteModal()">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        <span class="mp-th-invite-lbl-full">招待リンク発行</span><span class="mp-th-invite-lbl-short">招待</span>
-      </button>
       <button type="button" id="btn-toggle-teacher-preview" data-teacher-display="inline-flex" class="nav-btn teacher-only-lesson-hub teacher-strict-only" onclick="window.LessonHub ? window.LessonHub.toggleTeacherPreview() : null" style="display:none;">
         板書・復習を作成
       </button>
@@ -2552,7 +2548,7 @@
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=7569491627"></script>
-<script src="js/tabito_platform_v2.js?v=2236226084"></script>
+<script src="js/tabito_platform_v2.js?v=9787588357"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=8191102886"></script>
 
@@ -4478,13 +4474,9 @@
   function syncHeaderPills(active, d) {
     const gPill = document.getElementById('mp-th-google-pill');
     const gTxt = document.getElementById('mp-th-google-pill-txt');
-    const invBtn = document.getElementById('mp-th-invite-btn');
     if (gPill) {
       gPill.classList.toggle('is-shown', active);
       if (gTxt) gTxt.textContent = (d && d.realGoogleUser) ? 'Google接続中' : 'Google未接続';
-    }
-    if (invBtn) {
-      invBtn.classList.toggle('is-shown', active);
     }
     const backBar = document.getElementById('mp-back-to-teacher-hub-bar');
     if (backBar) {

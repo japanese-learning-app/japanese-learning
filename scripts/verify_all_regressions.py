@@ -22136,7 +22136,7 @@ import { verifyLegacyStudentPasscode } from '/workers/tabito-api/src/index.js';
     for _tok221 in ('teacherNotifications', 'assignedStudentId', "path === '/api/me'", "legacyId === '0022'", 'teacherRoster'):
         if _tok221 not in _w221:
             g221_issues.append(f"workers/tabito-api/src/index.js に '{_tok221}' が欠落")
-    for _tok221 in ('tv2-lang-toggle', 'activateLinkedStudentLocally', 'getMyProfile', 'Migrate Existing Student ID', 'Join Your Teacher'):
+    for _tok221 in ('activateLinkedStudentLocally', 'getMyProfile', 'Migrate Existing Student ID', 'Join Your Teacher'):
         if _tok221 not in _v2_221:
             g221_issues.append(f"js/tabito_platform_v2.js に '{_tok221}' が欠落")
     for _tok221 in ('haku_teacher_notifications_v1', 'getTeacherNotifications', 'markTeacherNotificationsRead', 'haku-notifications-synced'):
@@ -22253,12 +22253,8 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
     const enTitle = document.querySelector('#tabito-v2-auth-card .tv2-title')?.textContent || '';
     const enBtnText = document.querySelector('#tv2-legacy-google-btn')?.textContent || '';
     const overflowEn = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
-    document.getElementById('tv2-lang-toggle').click();
-    const jaTitle = document.querySelector('#tabito-v2-auth-card .tv2-title')?.textContent || '';
-    document.getElementById('tv2-lang-toggle').click();
-    const backEnTitle = document.querySelector('#tabito-v2-auth-card .tv2-title')?.textContent || '';
     out.defaultEnglishOk = (enTitle === 'Migrate Existing Student ID' && enBtnText.includes('Sign in with Google first'));
-    out.toggleLangOk = (jaTitle === '既存生徒データの引き継ぎ' && backEnTitle === 'Migrate Existing Student ID');
+    out.noLangToggleOk = !document.getElementById('tv2-lang-toggle');
     out.overflowEn = overflowEn;
 
     // 2B. Invite modal defaults English + auto-activates 0033 in localStorage
@@ -22286,7 +22282,7 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
     const unreadAfter = window.AppAuth.getUnreadTeacherNotificationCount();
     out.authNotifHelpersOk = (unreadBefore === 1 && unreadAfter === 0);
 
-    out.ok = out.demo0022Ok && out.roster0032Ok && out.wrongPin401 && out.assignedSlot0033 && out.rosterHas0033 && out.notifCreated && out.meRestores0033 && out.defaultEnglishOk && out.toggleLangOk && out.overflowEn <= 2 && out.inviteEnglishOk && out.autoActivated0033 && out.authNotifHelpersOk;
+    out.ok = out.demo0022Ok && out.roster0032Ok && out.wrongPin401 && out.assignedSlot0033 && out.rosterHas0033 && out.notifCreated && out.meRestores0033 && out.defaultEnglishOk && out.noLangToggleOk && out.overflowEn <= 2 && out.inviteEnglishOk && out.autoActivated0033 && out.authNotifHelpersOk;
   } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
   await fetch('/__g221_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
 })();
@@ -22863,6 +22859,139 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g224_issues=g224_issues: fail("G224: 招待モーダル接続アカウント表示・forceRefresh・原因別エラー診断＋実Chrome E2E (FIX-240)", "; ".join(g224_issues[:5])),
         ok_fn=lambda: ok("G224: 招待リンク発行モーダル(接続Googleアカウント常時表示＆1タップ切替 / forceRefresh最新トークン強制取得 / teacher_role_required時メール＆UID明示 / 非本番ドメイン案内 / スマホ390pxはみ出し0px)実Chrome E2E OK (FIX-240)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G225] 先生招待・クラウド設定モーダル(案A)＆生徒Google画面(案1・英語専用/トグル廃止)デザイン完全統一＋マイページ右上2ボタン削除＋実Chrome E2E (FIX-241)
+    # -----------------------------------------------------------------
+    g225_issues = []
+    _v2_225 = read_text('js/tabito_platform_v2.js')
+    _app225 = read_text('app.html')
+    _mp225 = read_text('mypage.html')
+    if _v2_225 != read_text('public/js/tabito_platform_v2.js'):
+        g225_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    if _app225 != read_text('public/app.html') or _app225 != read_text('📱_日本語学習アプリ.html'):
+        g225_issues.append("app.html と public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _mp225 != read_text('public/mypage.html'):
+        g225_issues.append("mypage.html と public/mypage.html が不一致")
+    for _tok225 in ('生徒の名前', '※生徒には表示されません', 'クラウド・招待設定', '初期設定・先生UIDを表示', 'tv2-toggle-uid-btn', 'tv2-uid-panel', '#24527A', '#FCF6F8'):
+        if _tok225 not in _v2_225:
+            g225_issues.append(f"js/tabito_platform_v2.js に '{_tok225}' が欠落")
+    for _forb225 in ('生徒のお名前メモ', 'Tabito v2 講師・招待設定', 'tv2-lang-toggle'):
+        if _forb225 in _v2_225:
+            g225_issues.append(f"js/tabito_platform_v2.js に廃止要素 '{_forb225}' が残存")
+    if 'id="dp-th-invite-btn"' in _app225 or '生徒管理へ</button>' in _app225:
+        g225_issues.append("app.html 先生マイページ右上に廃止ボタン（招待リンク発行 / 生徒管理へ）が残存")
+    if 'id="mp-th-invite-btn"' in _mp225:
+        g225_issues.append("mypage.html 先生マイページ右上に廃止ボタン（招待リンク発行）が残存")
+
+    def _e2e_run_G225(g225_issues=g225_issues):
+        import http.server as _hs225, threading as _th225, urllib.parse as _up225_url, shutil as _sh225
+
+        _g225_html = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script src="/js/tabito_platform_v2.js"></script>
+</head><body>
+<script>
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    let cur = { uid: 'SSpBdWb6K6Nv4bJpjpglhg9Qgi62', email: 'contact@tabitojapanese.com', displayName: 'Owner' };
+    window.TabitoPlatformV2.registerAuthAdapter({
+      getCurrentUser: () => cur,
+      getIdToken: async () => (cur ? 'mock_tok' : null),
+      signInWithGoogle: async () => ({ user: cur }),
+      signOut: async () => { cur = null; }
+    });
+
+    // 1. Student Auth Modal (Plan 1: 2px card, rounded pill primary #24527A, English-only, NO #tv2-lang-toggle)
+    window.TabitoPlatformV2.openAuthModal({ mode: 'login', inviteToken: 'abcd1234abcd1234', lang: 'ja' });
+    const authCard = document.getElementById('tabito-v2-auth-card');
+    const authRadius = authCard ? getComputedStyle(authCard).borderRadius : '';
+    const authBtn = document.getElementById('tv2-submit-btn');
+    const authBtnRadius = authBtn ? getComputedStyle(authBtn).borderRadius : '';
+    const authBtnBg = authBtn ? getComputedStyle(authBtn).backgroundColor : '';
+    const authNoToggle = !document.getElementById('tv2-lang-toggle');
+    const authEnglishOnly = (authCard?.querySelector('.tv2-title')?.textContent || '') === 'Join Your Teacher';
+    const ovAuth = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+    // 2. Teacher Invite Modal (Plan A: 2px card, Pale Dusty Pink strip, 生徒の名前 + ※生徒には表示されません)
+    window.TabitoPlatformV2.openTeacherInviteModal({ lang: 'ja' });
+    const invCard = document.getElementById('tabito-v2-invite-card');
+    const invText = invCard ? invCard.textContent : '';
+    const invRadius = invCard ? getComputedStyle(invCard).borderRadius : '';
+    const invStripBg = getComputedStyle(document.getElementById('tv2-inv-account-bar')).backgroundColor;
+    const ovInv = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+    // 3. Teacher Cloud Setup Modal (Plan A: クラウド・招待設定, UID collapsed by default -> expands on click)
+    window.TabitoPlatformV2.openTeacherCloudSetupModal({ lang: 'ja' });
+    const setCard = document.getElementById('tabito-v2-teacher-setup-card');
+    const setTitle = setCard?.querySelector('.tv2-title')?.textContent || '';
+    const uidPanel = document.getElementById('tv2-uid-panel');
+    const uidHiddenDefault = uidPanel ? getComputedStyle(uidPanel).display === 'none' : false;
+    document.getElementById('tv2-toggle-uid-btn')?.click();
+    const uidShownAfterClick = uidPanel ? getComputedStyle(uidPanel).display !== 'none' : false;
+    const uidVal = document.getElementById('tv2-teacher-uid-out')?.value || '';
+    const ovSet = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+    out.authStyleOk = (authRadius === '2px' && parseInt(authBtnRadius, 10) >= 99 && authBtnBg === 'rgb(36, 82, 122)' && authNoToggle && authEnglishOnly);
+    out.invStyleOk = (invRadius === '2px' && invStripBg === 'rgb(252, 246, 248)' && invText.includes('生徒の名前') && invText.includes('※生徒には表示されません') && !invText.includes('生徒のお名前メモ'));
+    out.setStyleOk = (setTitle === 'クラウド・招待設定' && !setTitle.includes('Tabito') && uidHiddenDefault && uidShownAfterClick && uidVal === 'SSpBdWb6K6Nv4bJpjpglhg9Qgi62');
+    out.overflow = Math.max(ovAuth, ovInv, ovSet);
+    out.ok = out.authStyleOk && out.invStyleOk && out.setStyleOk && out.overflow <= 2;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g225_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _st225 = {'event': _th225.Event(), 'result': None}
+        class _H225(_hs225.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up225_url.urlparse(self.path).path == '/g225_test.html':
+                    b = _g225_html.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up225_url.urlparse(self.path).path == '/__g225_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _st225['result'] = json.loads(raw)
+                    except Exception: _st225['result'] = {'ok': False, 'raw': raw[:200]}
+                    _st225['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+        _srv225 = _hs225.ThreadingHTTPServer(('127.0.0.1', 0), _H225)
+        _port225 = _srv225.server_address[1]
+        _th225.Thread(target=_srv225.serve_forever, daemon=True).start()
+        _pd225 = tempfile.mkdtemp(prefix='g225_chrome_')
+        _proc225 = None
+        try:
+            _proc225 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd225}', f'http://127.0.0.1:{_port225}/g225_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _st225['event'].wait(timeout=18)
+        finally:
+            if _proc225 and _proc225.poll() is None:
+                _proc225.terminate()
+                try: _proc225.wait(timeout=3)
+                except Exception: _proc225.kill()
+            _sh225.rmtree(_pd225, ignore_errors=True)
+            _srv225.shutdown()
+        _res225 = _st225['result']
+        if not _res225 or not _res225.get('ok') or _res225.get('errs'):
+            g225_issues.append(f"実Chrome E2E G225: {_res225}")
+
+    _register_g_e2e(
+        'G225', tags=('auth', 'portal', 'mypage'),
+        hints=('js/tabito_platform_v2.js', 'app.html', 'mypage.html'),
+        issues=g225_issues, run_fn=_e2e_run_G225,
+        only_if_static_ok=True,
+        fail_fn=lambda g225_issues=g225_issues: fail("G225: 先生招待・クラウド設定(案A)＆生徒Google画面(案1・英語専用)統一＋マイページ右上2ボタン削除＋実Chrome E2E (FIX-241)", "; ".join(g225_issues[:5])),
+        ok_fn=lambda: ok("G225: 先生招待(案A・『生徒の名前 ※生徒には表示されません』)＆クラウド設定(案A・UID折りたたみ)＆生徒Google画面(案1・2px四角枠×神戸ブルー丸ピル・英語専用/トグル廃止)＋マイページ右上2ボタン削除 実Chrome E2E OK (FIX-241)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

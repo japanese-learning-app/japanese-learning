@@ -33,7 +33,9 @@
     link: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
     copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
-    trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'
+    trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+    eye: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    chevDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
   };
 
   function escapeHtml(str) {
@@ -780,8 +782,9 @@
     }
 
     // ========================================================================
-    // Locked Indigo Navy Auth / Invite / Legacy-Claim / Account-Delete UI Modals
-    // (Design spec: #283655, 12px card / 8px inputs, zero emojis, thin SVG icons)
+    // Unified Boutique Studio Auth / Invite / Cloud Setup / Account-Delete UI
+    // (Plan A & Plan 1: Ice Mist #F4F8FB x Kobe Blue #24527A x Pale Dusty Pink
+    //  #FCF6F8/#946174, 2px square frames x rounded pill buttons, zero emojis)
     // ========================================================================
     ensureModalStyles() {
       if (this._styleInjected || typeof document === 'undefined') return;
@@ -794,92 +797,176 @@
       style.textContent = `
         .tv2-backdrop {
           position: fixed; inset: 0; z-index: 2147482000;
-          background: rgba(30, 31, 38, 0.56);
+          background: rgba(24, 36, 48, 0.52);
           display: flex; align-items: center; justify-content: center;
           padding: 16px; box-sizing: border-box;
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+          font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          -webkit-font-smoothing: antialiased;
         }
         .tv2-card {
-          width: 100%; max-width: 420px; max-height: 92vh; overflow-y: auto;
-          background: #FFFFFF; color: #1E1F26;
-          border: 1px solid #D9DFEA; border-top: 3px solid #283655;
-          border-radius: 12px; padding: 24px; box-sizing: border-box;
-          box-shadow: 0 20px 50px rgba(30, 31, 38, 0.22);
+          width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+          background: #FFFFFF; color: #182430;
+          border: 1px solid #D6E1EC;
+          border-radius: 2px; padding: 22px 24px 24px; box-sizing: border-box;
+          box-shadow: 0 18px 44px rgba(24, 36, 48, 0.16);
         }
         .tv2-head {
-          display: flex; align-items: center; justify-content: space-between;
-          gap: 12px; margin-bottom: 18px;
+          display: flex; align-items: flex-start; justify-content: space-between;
+          gap: 12px; margin-bottom: 16px;
         }
         .tv2-title {
-          margin: 0; font-size: 18px; font-weight: 700; color: #1E1F26; letter-spacing: -0.01em;
+          margin: 0; font-size: 16.5px; font-weight: 700; color: #182430; letter-spacing: -0.01em; line-height: 1.3;
+        }
+        .tv2-subtitle {
+          margin: 3px 0 0; font-size: 11.5px; color: #7B8FA3; line-height: 1.45; font-weight: 500;
         }
         .tv2-close {
-          width: 34px; height: 34px; border-radius: 8px; border: 1px solid #D9DFEA;
-          background: #FFFFFF; color: #475467; cursor: pointer;
+          width: 30px; height: 30px; border-radius: 999px; border: 1px solid #DCE6F0;
+          background: #FFFFFF; color: #6B7F93; cursor: pointer; flex-shrink: 0;
           display: inline-flex; align-items: center; justify-content: center;
+          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
-        .tv2-close:hover { background: #F4F6FA; color: #1E1F26; }
-        .tv2-head-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-        .tv2-lang-pill {
-          height: 30px; padding: 0 9px; border-radius: 7px; border: 1px solid #D9DFEA;
-          background: #F6F8FC; color: #283655; font-size: 11.5px; font-weight: 700;
-          cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-        }
-        .tv2-lang-pill:hover { background: #E9EEF8; border-color: #283655; }
+        .tv2-close:hover { background: #F2F8FC; color: #182430; border-color: #C0D3E4; }
         .tv2-btn {
-          width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 8px;
-          font-size: 14px; font-weight: 600; cursor: pointer;
-          display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-          box-sizing: border-box; transition: background 0.15s ease, border-color 0.15s ease;
+          width: 100%; min-height: 42px; padding: 9px 16px; border-radius: 999px;
+          font-size: 13.5px; font-weight: 700; cursor: pointer;
+          display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+          box-sizing: border-box; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
-        .tv2-btn-primary { background: #283655; color: #FFFFFF; border: 1px solid #283655; }
-        .tv2-btn-primary:hover { background: #1E1F26; border-color: #1E1F26; }
-        .tv2-btn-oauth { background: #FFFFFF; color: #1E1F26; border: 1px solid #D9DFEA; }
-        .tv2-btn-oauth:hover { background: #F6F8FC; border-color: #283655; }
-        .tv2-btn-danger { background: #9E2A2B; color: #FFFFFF; border: 1px solid #9E2A2B; }
-        .tv2-btn-danger:hover { background: #7D1F20; }
-        .tv2-stack { display: flex; flex-direction: column; gap: 10px; }
+        .tv2-btn-primary { background: #24527A; color: #FFFFFF; border: 1px solid #24527A; }
+        .tv2-btn-primary:hover { background: #1B3F5E; border-color: #1B3F5E; }
+        .tv2-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .tv2-btn-oauth {
+          background: #FFFFFF; color: #182430; border: 1px solid #C8D8E6;
+          box-shadow: 0 1px 2px rgba(24, 36, 48, 0.04);
+        }
+        .tv2-btn-oauth:hover { background: #F4F8FB; border-color: #24527A; color: #24527A; }
+        .tv2-btn-ghost {
+          background: #FFFFFF; color: #24527A; border: 1px solid #DCE6F0; min-height: 38px; font-size: 12.5px;
+        }
+        .tv2-btn-ghost:hover { background: #F2F8FC; border-color: #24527A; }
+        .tv2-btn-danger { background: #A84452; color: #FFFFFF; border: 1px solid #A84452; }
+        .tv2-btn-danger:hover { background: #8B3441; border-color: #8B3441; }
+        .tv2-pill-sm {
+          border-radius: 999px; font-size: 11px; font-weight: 700; padding: 3px 10px;
+          cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+          transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .tv2-pill-pink { background: #FFFFFF; border: 1px solid #E9D6DD; color: #946174; }
+        .tv2-pill-pink:hover { background: #F7EAEF; }
+        .tv2-pill-ghost { background: #FFFFFF; border: 1px solid #DCE6F0; color: #24527A; }
+        .tv2-pill-ghost:hover { background: #F2F8FC; border-color: #24527A; }
+        .tv2-pill-muted { background: #FFFFFF; border: 1px solid #DCE6F0; color: #526273; }
+        .tv2-pill-muted:hover { background: #F4F6F8; border-color: #BAC7D4; }
+        .tv2-stack { display: flex; flex-direction: column; gap: 9px; }
         .tv2-divider {
-          display: flex; align-items: center; gap: 10px; margin: 16px 0;
-          color: #667085; font-size: 12px;
+          display: flex; align-items: center; gap: 10px; margin: 15px 0;
+          color: #7B8FA3; font-size: 11.5px;
         }
         .tv2-divider::before, .tv2-divider::after {
-          content: ''; flex: 1; height: 1px; background: #E4E7EC;
+          content: ''; flex: 1; height: 1px; background: #ECF2F8;
         }
-        .tv2-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-        .tv2-label { font-size: 13px; font-weight: 600; color: #344054; }
+        .tv2-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 360px) { .tv2-grid-2 { grid-template-columns: 1fr; } }
+        .tv2-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+        .tv2-label {
+          font-size: 12px; font-weight: 700; color: #4A5D70;
+          display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px;
+        }
+        .tv2-label-note { font-size: 10.5px; font-weight: 500; color: #7B8FA3; }
         .tv2-input, .tv2-select {
-          width: 100%; min-height: 42px; padding: 9px 12px;
-          border: 1px solid #D9DFEA; border-radius: 8px;
-          font-size: 14px; color: #1E1F26; background: #FFFFFF; box-sizing: border-box;
+          width: 100%; height: 40px; padding: 0 12px;
+          border: 1px solid #D6E1EC; border-radius: 2px;
+          font-size: 13.5px; color: #182430; background: #FFFFFF; box-sizing: border-box;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
         .tv2-input:focus, .tv2-select:focus {
-          outline: none; border-color: #283655; box-shadow: 0 0 0 3px rgba(40, 54, 85, 0.12);
+          outline: none; border-color: #24527A; box-shadow: 0 0 0 2px rgba(36, 82, 122, 0.10);
         }
-        .tv2-radio-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+        .tv2-account-strip {
+          display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+          padding: 8px 12px; border-radius: 2px; margin-bottom: 15px; font-size: 12px;
+          background: #FCF6F8; border: 1px solid #E9D6DD; color: #946174;
+        }
+        .tv2-account-strip.is-disconnected {
+          background: #FDF4F5; border-color: #EED4D8; color: #A84452;
+        }
+        .tv2-pink-badge {
+          display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px;
+          border-radius: 999px; background: #FCF6F8; border: 1px solid #E9D6DD;
+          color: #946174; font-size: 10.5px; font-weight: 700;
+        }
+        .tv2-dot { width: 6px; height: 6px; border-radius: 999px; background: #BE899B; display: inline-block; flex-shrink: 0; }
+        .tv2-radio-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
         .tv2-radio-card {
-          display: flex; align-items: flex-start; gap: 10px; padding: 12px;
-          border: 1px solid #D9DFEA; border-radius: 8px; cursor: pointer; background: #FFFFFF;
+          display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+          border: 1px solid #DCE6F0; border-radius: 2px; cursor: pointer; background: #FFFFFF;
+          transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
         }
-        .tv2-radio-card input { margin-top: 3px; accent-color: #283655; }
-        .tv2-radio-title { font-size: 13px; font-weight: 700; color: #1E1F26; }
-        .tv2-radio-sub { font-size: 12px; color: #475467; margin-top: 2px; line-height: 1.4; }
+        .tv2-radio-card.is-selected {
+          border-color: #24527A; background: #F4F8FB; box-shadow: inset 2px 0 0 #24527A;
+        }
+        .tv2-radio-card input { margin-top: 3px; accent-color: #24527A; flex-shrink: 0; }
+        .tv2-radio-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .tv2-radio-title { font-size: 13px; font-weight: 700; color: #182430; }
+        .tv2-radio-pill {
+          font-size: 10.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+        }
+        .tv2-radio-pill.is-blue { background: #EFF6FB; color: #24527A; border: 1px solid #C7DCEB; }
+        .tv2-radio-pill.is-gray { background: #F4F6F8; color: #526273; border: 1px solid #D8E0E8; }
+        .tv2-radio-sub { font-size: 11.5px; color: #4A5D70; margin-top: 3px; line-height: 1.45; }
         .tv2-link-btn {
-          background: none; border: none; padding: 6px 0; color: #283655;
-          font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline;
+          background: none; border: none; padding: 4px 0; color: #24527A;
+          font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none;
         }
-        .tv2-foot { margin-top: 14px; text-align: center; }
+        .tv2-link-btn:hover { text-decoration: underline; }
+        .tv2-link-muted {
+          background: none; border: none; padding: 4px 0; color: #7B8FA3;
+          font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none;
+        }
+        .tv2-link-muted:hover { color: #24527A; text-decoration: underline; }
+        .tv2-foot {
+          margin-top: 15px; padding-top: 12px; border-top: 1px solid #ECF2F8;
+          display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+        }
         .tv2-status {
-          margin-top: 12px; padding: 10px 12px; border-radius: 8px;
-          font-size: 13px; line-height: 1.45; display: none; word-break: break-word;
+          margin-top: 12px; padding: 10px 12px; border-radius: 2px;
+          font-size: 12px; line-height: 1.5; display: none; word-break: break-word; font-weight: 600;
         }
-        .tv2-status.is-error { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
-        .tv2-status.is-ok { display: block; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+        .tv2-status.is-error { display: block; background: #FDF4F5; color: #A84452; border: 1px solid #EED4D8; }
+        .tv2-status.is-ok { display: block; background: #F2F8F5; color: #3B6B5A; border: 1px solid #CDE0D7; }
+        .tv2-result-box {
+          margin-top: 14px; padding: 12px; background: #F2F8F5; border: 1px solid #CDE0D7; border-radius: 2px;
+        }
+        .tv2-result-head {
+          display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+          color: #3B6B5A; margin-bottom: 8px;
+        }
         .tv2-copy-box {
-          display: flex; gap: 8px; margin-top: 10px; align-items: center;
+          display: flex; gap: 8px; align-items: center;
         }
-        .tv2-copy-box input { flex: 1; min-width: 0; font-size: 12px; }
-        .tv2-copy-box button { width: auto; min-width: 82px; flex-shrink: 0; }
+        .tv2-copy-box input { flex: 1; min-width: 0; height: 36px; font-size: 12px; background: #FFFFFF; }
+        .tv2-copy-box button { width: auto; min-height: 36px; padding: 0 14px; font-size: 12px; flex-shrink: 0; }
+        .tv2-step-badge {
+          width: 18px; height: 18px; border-radius: 999px; color: #FFFFFF;
+          font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .tv2-uid-acc {
+          margin-top: 10px; padding-top: 9px; border-top: 1px solid #DCE6F0;
+        }
+        .tv2-uid-toggle {
+          width: 100%; display: flex; align-items: center; justify-content: space-between;
+          background: none; border: none; padding: 0; cursor: pointer;
+          font-size: 11.5px; font-weight: 600; color: #7B8FA3;
+        }
+        .tv2-uid-toggle:hover { color: #24527A; }
+        .tv2-uid-panel { display: none; margin-top: 8px; }
+        .tv2-uid-panel.is-open { display: block; }
+        .tv2-danger-link {
+          background: none; border: none; color: #A84452; font-size: 11.5px; font-weight: 600;
+          cursor: pointer; display: inline-flex; align-items: center; gap: 5px; opacity: 0.85; padding: 2px 6px;
+        }
+        .tv2-danger-link:hover { opacity: 1; text-decoration: underline; }
       `;
       document.head.appendChild(style);
       this._styleInjected = true;
@@ -899,8 +986,9 @@
       const o = opts && typeof opts === 'object' ? opts : {};
       let mode = o.mode || 'login'; // 'login' | 'signup' | 'legacy_claim'
       const inviteToken = o.inviteToken || this.extractInviteTokenFromUrl();
-      // Default to English for student-facing migration & invite screens unless caller explicitly requests 'ja'
-      let langJa = (o.lang === 'ja') ? true : (o.lang === 'en' ? false : !(mode === 'legacy_claim' || !!inviteToken));
+      // Student-facing auth screens stay clean English-only for now (no EN/JA toggle button);
+      // will automatically follow first-visit language selection once onboarding i18n is added.
+      const langJa = false;
 
       const backdrop = document.createElement('div');
       backdrop.id = 'tabito-v2-modal-backdrop';
@@ -911,19 +999,19 @@
       const formatAuthErr = (err) => {
         const code = String((err && err.code) || (err && err.message) || '');
         if (code === 'invalid_legacy_passcode') {
-          return langJa ? '生徒IDまたは4桁パスコードが一致しません。入力内容をご確認ください。' : 'Student ID or 4-digit passcode did not match. Please double-check and try again.';
+          return 'Student ID or 4-digit passcode did not match. Please double-check and try again.';
         }
         if (code === 'legacy_id_already_claimed') {
-          return langJa ? 'この生徒IDはすでに別のGoogleアカウントへ引き継ぎ済みです。' : 'This Student ID has already been linked to another Google account.';
+          return 'This Student ID has already been linked to another Google account.';
         }
         if (code === 'invite_already_used') {
-          return langJa ? 'この招待リンクはすでに使用済みです（1人1回限り）。先生に新しいリンクを依頼してください。' : 'This one-time invite link has already been used. Please ask your teacher for a new link.';
+          return 'This one-time invite link has already been used. Please ask your teacher for a new link.';
         }
         if (code === 'invite_expired') {
-          return langJa ? 'この招待リンクの有効期限（7日間）が切れています。先生に新しいリンクを依頼してください。' : 'This invite link has expired (7-day limit). Please ask your teacher for a new link.';
+          return 'This invite link has expired (7-day limit). Please ask your teacher for a new link.';
         }
         if (code === 'Not signed in') {
-          return langJa ? '先に Step 1 の「Googleでログイン」を完了してください。' : 'Please complete Step 1 (Sign in with Google) first.';
+          return 'Please complete Step 1 (Sign in with Google) first.';
         }
         return (err && err.message) || String(err);
       };
@@ -933,100 +1021,111 @@
         const isSignup = mode === 'signup';
         const realUser = this.getRealSignedInUser();
         const heading = isLegacy
-          ? (langJa ? '既存生徒データの引き継ぎ' : 'Migrate Existing Student ID')
+          ? 'Migrate Existing Student ID'
           : (inviteToken
-            ? (langJa ? '先生からの招待を受け入れる' : 'Join Your Teacher')
-            : (isSignup ? (langJa ? '新規登録' : 'Create Account') : (langJa ? 'ログイン' : 'Log In')));
+            ? 'Join Your Teacher'
+            : (isSignup ? 'Create Account' : 'Log In'));
+        const subheading = isLegacy
+          ? 'Move all your flashcards & notes to Google sign-in'
+          : (inviteToken
+            ? 'One-time class invitation · Free to start'
+            : (isSignup ? 'Create an account to sync your progress' : 'Sign in to sync your study progress'));
 
         backdrop.innerHTML = `
           <div class="tv2-card" id="tabito-v2-auth-card">
             <div class="tv2-head">
-              <h2 class="tv2-title">${escapeHtml(heading)}</h2>
-              <div class="tv2-head-actions">
-                <button type="button" class="tv2-lang-pill" id="tv2-lang-toggle" title="Switch language">${langJa ? 'EN' : '日本語'}</button>
-                <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
+              <div>
+                <h2 class="tv2-title">${escapeHtml(heading)}</h2>
+                <p class="tv2-subtitle">${escapeHtml(subheading)}</p>
               </div>
+              <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
             </div>
             ${!isLegacy ? `
               ${inviteToken ? `
-                <div style="background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;color:#344054;line-height:1.5;">
-                  ${langJa ? 'Googleまたはメールアドレスでログインすると、自動で先生のクラスと連携され、そのまま学習を始められます。' : 'Sign in with Google or email to join your teacher\'s class and start studying right away — no Student ID required.'}
+                <div style="background:#EFF6FB;border:1px solid #C7DCEB;border-radius:2px;padding:10px 12px;margin-bottom:16px;font-size:12px;color:#24527A;line-height:1.5;">
+                  Sign in with Google or email to automatically connect to your teacher's class — no Student ID required.
                 </div>
               ` : ''}
               <div class="tv2-stack">
                 <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-google-btn">
                   ${SVG_ICONS.google}
-                  <span>${langJa ? 'Googleで続ける' : 'Continue with Google'}</span>
+                  <span>Continue with Google</span>
                 </button>
                 ${this.config.enableAppleSignIn ? `
                   <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-apple-btn">
                     ${SVG_ICONS.apple}
-                    <span>${langJa ? 'Appleで続ける' : 'Continue with Apple'}</span>
+                    <span>Continue with Apple</span>
                   </button>
                 ` : ''}
               </div>
-              <div class="tv2-divider">${langJa ? 'またはメールアドレス' : 'or email'}</div>
+              <div class="tv2-divider">or sign in with email</div>
               <form id="tv2-email-form">
                 ${isSignup ? `
                   <div class="tv2-field">
-                    <label class="tv2-label" for="tv2-name">${langJa ? 'ニックネーム' : 'Nickname'}</label>
+                    <label class="tv2-label" for="tv2-name">Nickname</label>
                     <input class="tv2-input" id="tv2-name" type="text" autocomplete="nickname" required />
                   </div>
                 ` : ''}
                 <div class="tv2-field">
-                  <label class="tv2-label" for="tv2-email">${langJa ? 'メールアドレス' : 'Email'}</label>
-                  <input class="tv2-input" id="tv2-email" type="email" autocomplete="email" required />
+                  <label class="tv2-label" for="tv2-email">Email</label>
+                  <input class="tv2-input" id="tv2-email" type="email" autocomplete="email" placeholder="you@example.com" required />
                 </div>
-                <div class="tv2-field">
-                  <label class="tv2-label" for="tv2-password">${langJa ? 'パスワード' : 'Password'}</label>
-                  <input class="tv2-input" id="tv2-password" type="password" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="6" required />
+                <div class="tv2-field" style="margin-bottom:16px;">
+                  <label class="tv2-label" for="tv2-password">Password</label>
+                  <input class="tv2-input" id="tv2-password" type="password" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="••••••••" minlength="6" required />
                 </div>
                 <button type="submit" class="tv2-btn tv2-btn-primary" id="tv2-submit-btn">
-                  ${isSignup ? (langJa ? '登録する' : 'Sign Up') : (langJa ? 'ログイン' : 'Log In')}
+                  ${isSignup ? 'Sign Up' : 'Log In'}
                 </button>
               </form>
               <div class="tv2-foot">
                 <button type="button" class="tv2-link-btn" id="tv2-toggle-mode">
-                  ${isSignup ? (langJa ? 'すでにアカウントをお持ちの方はこちら' : 'Already have an account? Log in') : (langJa ? '新しくアカウントを作成する' : 'Create a new account')}
+                  ${isSignup ? 'Already have an account? Log in' : 'Create a new account'}
                 </button>
-                <div style="margin-top:6px;">
-                  <button type="button" class="tv2-link-btn" id="tv2-to-legacy" style="color:#475467;font-weight:500;">
-                    ${langJa ? '発行された生徒IDで引き継ぐ（移行用）' : 'Migrate with legacy Student ID'}
-                  </button>
-                </div>
+                <button type="button" class="tv2-link-muted" id="tv2-to-legacy">
+                  Have a 4-digit Student ID? Migrate here
+                </button>
               </div>
             ` : `
-              <div style="background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:12px;margin-bottom:14px;">
-                <div style="font-size:12px;font-weight:700;color:#283655;margin-bottom:6px;">${langJa ? 'Step 1：新しいログイン用 Google アカウント' : 'Step 1: Sign in with Google'}</div>
+              <div style="background:${realUser ? '#FCF6F8' : '#F4F8FB'};border:1px solid ${realUser ? '#E9D6DD' : '#DCE6F0'};border-radius:2px;padding:12px 14px;margin-bottom:14px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                  <span style="font-size:11.5px;font-weight:700;color:${realUser ? '#946174' : '#24527A'};display:inline-flex;align-items:center;gap:6px;">
+                    <span class="tv2-step-badge" style="background:${realUser ? '#BE899B' : '#24527A'};">${realUser ? SVG_ICONS.check : '1'}</span>
+                    Step 1 · Google Account
+                  </span>
+                  ${realUser ? `<button type="button" class="tv2-pill-sm tv2-pill-pink" id="tv2-legacy-switch-google">Switch</button>` : ''}
+                </div>
                 ${realUser ? `
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                    <span id="tv2-legacy-google-ok" style="font-size:12.5px;font-weight:700;color:#065F46;word-break:break-all;">${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</span>
-                    <button type="button" id="tv2-legacy-switch-google" style="background:#FFFFFF;border:1px solid #D9DFEA;color:#475467;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer;">${langJa ? '切替' : 'Switch'}</button>
-                  </div>
+                  <div id="tv2-legacy-google-ok" style="font-size:13px;font-weight:700;color:#182430;word-break:break-all;">${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</div>
                 ` : `
                   <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-legacy-google-btn">
                     ${SVG_ICONS.google}
-                    <span>${langJa ? 'まず Google でログインする' : 'Sign in with Google first'}</span>
+                    <span>Sign in with Google first</span>
                   </button>
                 `}
               </div>
-              <form id="tv2-legacy-form" style="${realUser ? '' : 'opacity:0.55;'}">
-                <div style="font-size:12px;font-weight:700;color:#283655;margin-bottom:8px;">${langJa ? 'Step 2：今までの生徒ID・パスコードを入力（初回のみ）' : 'Step 2: Enter your current Student ID & Passcode (once)'}</div>
-                <div class="tv2-field">
-                  <label class="tv2-label" for="tv2-legacy-id">${langJa ? '生徒ID（例: 0020）' : 'Student ID (e.g. 0020)'}</label>
-                  <input class="tv2-input" id="tv2-legacy-id" type="text" placeholder="0020" ${realUser ? '' : 'disabled'} required />
+              <form id="tv2-legacy-form" style="${realUser ? '' : 'opacity:0.48;'}">
+                <div style="font-size:11.5px;font-weight:700;color:#24527A;display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+                  <span class="tv2-step-badge" style="background:#24527A;">2</span>
+                  Step 2 · Current Student ID (once only)
                 </div>
-                <div class="tv2-field">
-                  <label class="tv2-label" for="tv2-legacy-pass">${langJa ? 'これまでのパスコード（4桁）' : '4-Digit Passcode'}</label>
-                  <input class="tv2-input" id="tv2-legacy-pass" type="password" placeholder="••••" ${realUser ? '' : 'disabled'} required />
+                <div class="tv2-grid-2" style="margin-bottom:14px;">
+                  <div class="tv2-field" style="margin-bottom:0;">
+                    <label class="tv2-label" for="tv2-legacy-id">Student ID</label>
+                    <input class="tv2-input" id="tv2-legacy-id" type="text" placeholder="0020" ${realUser ? '' : 'disabled'} required />
+                  </div>
+                  <div class="tv2-field" style="margin-bottom:0;">
+                    <label class="tv2-label" for="tv2-legacy-pass">4-Digit Passcode</label>
+                    <input class="tv2-input" id="tv2-legacy-pass" type="password" placeholder="••••" ${realUser ? '' : 'disabled'} required />
+                  </div>
                 </div>
                 <button type="submit" class="tv2-btn tv2-btn-primary" id="tv2-legacy-submit" ${realUser ? '' : 'disabled'}>
-                  ${langJa ? 'Googleアカウントへ全データを引き継ぐ' : 'Transfer All Data to My Account'}
+                  Transfer All Data to Google
                 </button>
               </form>
               <div class="tv2-foot">
-                <button type="button" class="tv2-link-btn" id="tv2-back-login">
-                  ${langJa ? '通常ログインへ戻る' : 'Back to Login'}
+                <button type="button" class="tv2-link-muted" id="tv2-back-login">
+                  ← Back to Login
                 </button>
               </div>
             `}
@@ -1078,10 +1177,6 @@
         };
 
         backdrop.querySelector('#tv2-close-btn').onclick = () => this.closeActiveModal();
-        const langToggleBtn = backdrop.querySelector('#tv2-lang-toggle');
-        if (langToggleBtn) {
-          langToggleBtn.onclick = () => { langJa = !langJa; render(); };
-        }
 
         const gBtn = backdrop.querySelector('#tv2-google-btn');
         if (gBtn) {
@@ -1093,8 +1188,8 @@
               await handlePostSignInActivation(redeemRes);
               stripUrlAuthParams();
               setStatus(inviteToken
-                ? (langJa ? '先生との連携が完了しました！そのまま学習を始められます。' : 'Connected to your teacher! You are all set to start studying.')
-                : (langJa ? 'ログインが完了しました。' : 'Signed in successfully.'), true);
+                ? 'Connected to your teacher! You are all set to start studying.'
+                : 'Signed in successfully.', true);
               if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'google', inviteToken, redeemRes });
               else setTimeout(() => this.closeActiveModal(), 1200);
             } catch (err) {
@@ -1109,7 +1204,7 @@
             try {
               await this.signInWithGoogle();
               render();
-              setStatus(langJa ? 'Step 1 完了！下の Step 2 に今までの生徒IDと4桁パスコードを入力してください。' : 'Step 1 complete! Now enter your Student ID & 4-digit passcode below.', true);
+              setStatus('Step 1 complete! Now enter your Student ID & 4-digit passcode below.', true);
             } catch (err) {
               setStatus(formatAuthErr(err), false);
             }
@@ -1145,8 +1240,8 @@
               await handlePostSignInActivation(redeemRes);
               stripUrlAuthParams();
               setStatus(inviteToken
-                ? (langJa ? '先生との連携が完了しました！そのまま学習を始められます。' : 'Connected to your teacher! You are all set to start studying.')
-                : (langJa ? '認証が完了しました。' : 'Authenticated successfully.'), true);
+                ? 'Connected to your teacher! You are all set to start studying.'
+                : 'Authenticated successfully.', true);
               if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'email', inviteToken, redeemRes });
               else setTimeout(() => this.closeActiveModal(), 1200);
             } catch (err) {
@@ -1186,7 +1281,7 @@
                 }
               } catch (_) {}
               stripUrlAuthParams();
-              setStatus(langJa ? '全データの引き継ぎが完了しました！そのまま学習を始められます。' : 'All your study data has been transferred! You can start studying now.', true);
+              setStatus('All your study data has been transferred! You can start studying now.', true);
               if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'legacy_claim', result: res });
               else setTimeout(() => this.closeActiveModal(), 1300);
             } catch (err) {
@@ -1230,14 +1325,20 @@
       backdrop.innerHTML = `
         <div class="tv2-card" id="tabito-v2-invite-card">
           <div class="tv2-head">
-            <h2 class="tv2-title">${langJa ? '生徒を招待（1回限りリンク）' : 'Invite Student (One-Time Link)'}</h2>
+            <div>
+              <h2 class="tv2-title">${langJa ? '生徒を招待' : 'Invite Student'}</h2>
+              <p class="tv2-subtitle">${langJa ? '1人1回限り・7日間有効の招待リンクを発行' : 'Generate a one-time invite link valid for 7 days'}</p>
+            </div>
             <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
           </div>
-          <div id="tv2-inv-account-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:8px 11px;margin-bottom:12px;font-size:12px;"></div>
+          <div id="tv2-inv-account-bar" class="tv2-account-strip"></div>
           <form id="tv2-invite-form">
             <div class="tv2-field">
-              <label class="tv2-label" for="tv2-inv-label">${langJa ? '生徒のお名前メモ（任意）' : 'Student Name Note (Optional)'}</label>
-              <input class="tv2-input" id="tv2-inv-label" type="text" placeholder="${langJa ? '例: Ken / 台湾' : 'e.g. Ken'}" />
+              <label class="tv2-label" for="tv2-inv-label">
+                <span>${langJa ? '生徒の名前' : 'Student Name'}</span>
+                <span class="tv2-label-note">${langJa ? '※生徒には表示されません' : '*Not shown to the student'}</span>
+              </label>
+              <input class="tv2-input" id="tv2-inv-label" type="text" placeholder="${langJa ? '例: SIN LIN / Ken' : 'e.g. Ken'}" />
             </div>
             <div class="tv2-field">
               <label class="tv2-label" for="tv2-inv-lang">${langJa ? '生徒の母国語' : 'Student Language'}</label>
@@ -1250,46 +1351,70 @@
                 <option value="fr">Français</option>
               </select>
             </div>
-            <div class="tv2-label" style="margin-bottom:6px;">${langJa ? 'プラン負担方法を選択' : 'Billing Mode'}</div>
-            <div class="tv2-radio-grid">
-              <label class="tv2-radio-card">
+            <div class="tv2-label" style="margin-bottom:6px;">${langJa ? 'プラン負担方法' : 'Billing Mode'}</div>
+            <div class="tv2-radio-grid" id="tv2-billing-grid">
+              <label class="tv2-radio-card is-selected" data-billing-card="teacher_seat">
                 <input type="radio" name="tv2BillingMode" value="teacher_seat" checked />
-                <div>
-                  <div class="tv2-radio-title">${langJa ? '先生負担VIP枠を使う（生徒は無料）' : 'Use Teacher Seat (Free for Student)'}</div>
+                <div style="flex:1;min-width:0;">
+                  <div class="tv2-radio-head">
+                    <span class="tv2-radio-title">${langJa ? '先生負担VIP枠を使う' : 'Use Teacher VIP Seat'}</span>
+                    <span class="tv2-radio-pill is-blue">${langJa ? '生徒は無料' : 'Free for Student'}</span>
+                  </div>
                   <div class="tv2-radio-sub">${langJa ? '先生の席枠から1席を割り当て、全教材・授業タブを解放します。' : 'Assigns 1 seat from your teacher quota.'}</div>
                 </div>
               </label>
-              <label class="tv2-radio-card">
+              <label class="tv2-radio-card" data-billing-card="student_self">
                 <input type="radio" name="tv2BillingMode" value="student_self" />
-                <div>
-                  <div class="tv2-radio-title">${langJa ? '生徒自身がプラン契約（先生は0円）' : 'Student Self-Paid (Free for Teacher)'}</div>
+                <div style="flex:1;min-width:0;">
+                  <div class="tv2-radio-head">
+                    <span class="tv2-radio-title">${langJa ? '生徒自身がプラン契約' : 'Student Self-Paid'}</span>
+                    <span class="tv2-radio-pill is-gray">${langJa ? '先生は0円' : 'Free for Teacher'}</span>
+                  </div>
                   <div class="tv2-radio-sub">${langJa ? '生徒自身のアカウントで契約し、授業タブのみ連携します。' : 'Student manages their own plan; links classroom tab.'}</div>
                 </div>
               </label>
             </div>
             <button type="submit" class="tv2-btn tv2-btn-primary" id="tv2-inv-create-btn">
               ${SVG_ICONS.link}
-              <span>${langJa ? '1回限り招待リンクを発行（7日間有効）' : 'Generate One-Time Invite Link (7d)'}</span>
+              <span>${langJa ? '1回限り招待リンクを発行' : 'Generate One-Time Invite Link'}</span>
             </button>
           </form>
-          <div id="tv2-inv-result" style="display:none;">
+          <div id="tv2-inv-result" class="tv2-result-box" style="display:none;">
+            <div class="tv2-result-head">
+              ${SVG_ICONS.check}
+              <span>${langJa ? '招待リンクを発行しました（1人1回限り・7日間有効）' : 'One-time invite link generated (valid 7 days)'}</span>
+            </div>
             <div class="tv2-copy-box">
               <input class="tv2-input" id="tv2-inv-url-out" type="text" readonly />
-              <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-inv-copy-btn">${SVG_ICONS.copy}<span>${langJa ? 'コピー' : 'Copy'}</span></button>
+              <button type="button" class="tv2-btn tv2-btn-primary" id="tv2-inv-copy-btn">${SVG_ICONS.copy}<span>${langJa ? 'コピー' : 'Copy'}</span></button>
             </div>
           </div>
           <div class="tv2-status" id="tv2-inv-status" role="status"></div>
         </div>
       `;
 
+      const syncBillingCards = () => {
+        const checkedVal = (backdrop.querySelector('input[name="tv2BillingMode"]:checked') || {}).value || 'teacher_seat';
+        backdrop.querySelectorAll('[data-billing-card]').forEach((el) => {
+          el.classList.toggle('is-selected', el.getAttribute('data-billing-card') === checkedVal);
+        });
+      };
+      backdrop.querySelectorAll('input[name="tv2BillingMode"]').forEach((r) => {
+        r.addEventListener('change', syncBillingCards);
+      });
+
       const renderAccountBar = () => {
         const bar = backdrop.querySelector('#tv2-inv-account-bar');
         if (!bar) return;
         const u = this.getRealSignedInUser();
         if (u) {
+          bar.classList.remove('is-disconnected');
           bar.innerHTML = `
-            <span style="min-width:0;color:#065F46;font-weight:700;word-break:break-all;">${langJa ? '先生：' : 'Teacher: '}${escapeHtml(u.email || u.displayName || u.uid)}</span>
-            <button type="button" id="tv2-inv-switch-google" style="background:#FFFFFF;border:1px solid #D9DFEA;color:#283655;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;cursor:pointer;flex-shrink:0;">${langJa ? '切替' : 'Switch'}</button>
+            <span style="display:inline-flex;align-items:center;gap:7px;min-width:0;font-weight:700;color:#946174;word-break:break-all;">
+              <span class="tv2-dot"></span>
+              <span>${escapeHtml(u.email || u.displayName || u.uid)}</span>
+            </span>
+            <button type="button" id="tv2-inv-switch-google" class="tv2-pill-sm tv2-pill-pink">${langJa ? '切替' : 'Switch'}</button>
           `;
           const sw = bar.querySelector('#tv2-inv-switch-google');
           if (sw) {
@@ -1305,9 +1430,10 @@
             };
           }
         } else {
+          bar.classList.add('is-disconnected');
           bar.innerHTML = `
-            <span style="color:#991B1B;font-weight:700;">${langJa ? 'Google未ログイン' : 'Not signed in'}</span>
-            <button type="button" id="tv2-inv-signin-google" style="background:#283655;border:1px solid #283655;color:#FFFFFF;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;flex-shrink:0;">${langJa ? 'Googleでログイン' : 'Sign in with Google'}</button>
+            <span style="font-weight:700;">${langJa ? 'Google未ログイン' : 'Not signed in'}</span>
+            <button type="button" id="tv2-inv-signin-google" class="tv2-pill-sm" style="background:#24527A;border:1px solid #24527A;color:#FFFFFF;padding:4px 11px;">${langJa ? 'Googleでログイン' : 'Sign in with Google'}</button>
           `;
           const si = bar.querySelector('#tv2-inv-signin-google');
           if (si) {
@@ -1360,8 +1486,8 @@
           } catch (_) {}
           backdrop.querySelector('#tv2-inv-url-out').value = res.inviteUrl;
           backdrop.querySelector('#tv2-inv-result').style.display = 'block';
-          statusEl.textContent = langJa ? '招待リンクを発行しました（1人1回限り・7日間有効）。' : 'One-time invite link generated.';
-          statusEl.className = 'tv2-status is-ok';
+          backdrop.querySelector('#tv2-inv-copy-btn').innerHTML = `${SVG_ICONS.copy}<span>${langJa ? 'コピー' : 'Copy'}</span>`;
+          if (statusEl) { statusEl.className = 'tv2-status'; statusEl.textContent = ''; }
           if (typeof o.onCreated === 'function') o.onCreated(res);
         } catch (err) {
           const curU = this.getRealSignedInUser();
@@ -1420,10 +1546,13 @@
       backdrop.innerHTML = `
         <div class="tv2-card" id="tabito-v2-delete-card">
           <div class="tv2-head">
-            <h2 class="tv2-title">${langJa ? 'アカウントと全データの完全削除' : 'Delete Account & All Data'}</h2>
+            <div>
+              <h2 class="tv2-title">${langJa ? 'アカウントと全データの完全削除' : 'Delete Account & All Data'}</h2>
+              <p class="tv2-subtitle">${langJa ? 'この操作は元に戻せません' : 'This action cannot be undone'}</p>
+            </div>
             <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
           </div>
-          <p style="font-size:13px;color:#475467;line-height:1.55;margin:0 0 14px;">
+          <p style="font-size:12.5px;color:#4A5D70;line-height:1.55;margin:0 0 14px;background:#FDF4F5;border:1px solid #EED4D8;border-radius:2px;padding:10px 12px;">
             ${langJa
               ? '復習ノート・宿題・日記・マイリスト・非公開R2上の板書/写真画像を含め、すべてのデータが完全に削除され元に戻せません。'
               : 'All lesson reviews, homework, diaries, My List cards, and private R2 images will be permanently erased.'}
@@ -1473,6 +1602,7 @@
 
       const o = opts && typeof opts === 'object' ? opts : {};
       const langJa = o.lang !== 'en';
+      let uidOpen = false;
       const backdrop = document.createElement('div');
       backdrop.id = 'tabito-v2-modal-backdrop';
       backdrop.className = 'tv2-backdrop';
@@ -1482,29 +1612,39 @@
       const render = () => {
         const realUser = this.getRealSignedInUser();
         backdrop.innerHTML = `
-          <div class="tv2-card" id="tabito-v2-teacher-setup-card" style="max-width:460px;">
+          <div class="tv2-card" id="tabito-v2-teacher-setup-card">
             <div class="tv2-head">
-              <h2 class="tv2-title">${langJa ? 'Tabito v2 講師・招待設定' : 'Tabito v2 Teacher & Invite Tools'}</h2>
+              <div>
+                <h2 class="tv2-title">${langJa ? 'クラウド・招待設定' : 'Cloud & Invite Settings'}</h2>
+                <p class="tv2-subtitle">${langJa ? '先生用Google連携と生徒の招待管理' : 'Manage teacher Google sign-in and student invitations'}</p>
+              </div>
               <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
             </div>
-            <div style="background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:12px 14px;margin-bottom:14px;">
-              <div style="font-size:12px;font-weight:700;color:#475467;margin-bottom:6px;">${langJa ? '1. 先生用 Google アカウント接続状態' : '1. Teacher Google Account'}</div>
+            <div style="background:#F4F8FB;border:1px solid #DCE6F0;border-radius:2px;padding:13px 14px;margin-bottom:16px;">
               ${realUser ? `
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                  <div style="font-size:13px;font-weight:700;color:#065F46;word-break:break-all;">${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</div>
+                  <span class="tv2-pink-badge"><span class="tv2-dot"></span>${langJa ? 'Google 接続中' : 'Google Connected'}</span>
                   <div style="display:flex;gap:6px;flex-shrink:0;">
-                    <button type="button" id="tv2-switch-google-btn" style="background:#FFFFFF;border:1px solid #D9DFEA;color:#283655;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;">${langJa ? '別のGoogleに切替' : 'Switch'}</button>
-                    <button type="button" id="tv2-signout-google-btn" style="background:#FFFFFF;border:1px solid #D9DFEA;color:#475467;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;">${langJa ? 'ログアウト' : 'Sign out'}</button>
+                    <button type="button" id="tv2-switch-google-btn" class="tv2-pill-sm tv2-pill-ghost">${langJa ? '別のGoogleに切替' : 'Switch'}</button>
+                    <button type="button" id="tv2-signout-google-btn" class="tv2-pill-sm tv2-pill-muted">${langJa ? 'ログアウト' : 'Sign out'}</button>
                   </div>
                 </div>
-                <div style="font-size:11.5px;color:#475467;margin-bottom:4px;">${langJa ? '先生 UID（Cloudflare の OWNER_TEACHER_UID に設定する値）' : 'Teacher UID (for OWNER_TEACHER_UID)'}</div>
-                <div class="tv2-copy-box" style="margin-top:4px;">
-                  <input class="tv2-input" id="tv2-teacher-uid-out" type="text" readonly value="${escapeHtml(realUser.uid)}" />
-                  <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-copy-uid-btn">${SVG_ICONS.copy}<span>${langJa ? 'コピー' : 'Copy'}</span></button>
+                <div style="font-size:13.5px;font-weight:700;color:#182430;word-break:break-all;">${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</div>
+                <div class="tv2-uid-acc">
+                  <button type="button" id="tv2-toggle-uid-btn" class="tv2-uid-toggle" aria-expanded="${uidOpen ? 'true' : 'false'}">
+                    <span>${langJa ? '初期設定・先生UIDを表示' : 'Show Teacher UID (Initial Setup)'}</span>
+                    <span style="display:inline-flex;transition:transform 0.15s ease;transform:${uidOpen ? 'rotate(180deg)' : 'none'};">${SVG_ICONS.chevDown}</span>
+                  </button>
+                  <div class="tv2-uid-panel ${uidOpen ? 'is-open' : ''}" id="tv2-uid-panel">
+                    <div class="tv2-copy-box">
+                      <input class="tv2-input" id="tv2-teacher-uid-out" type="text" readonly value="${escapeHtml(realUser.uid)}" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#4A5D70;" />
+                      <button type="button" class="tv2-btn tv2-btn-ghost" id="tv2-copy-uid-btn">${SVG_ICONS.copy}<span>${langJa ? 'コピー' : 'Copy'}</span></button>
+                    </div>
+                  </div>
                 </div>
               ` : `
-                <div style="font-size:12.5px;color:#475467;line-height:1.5;margin-bottom:10px;">
-                  ${langJa ? 'Googleアカウントでログインすると、1回限り招待リンクの発行と非公開R2写真の保存が使えるようになります。' : 'Sign in with Google to issue one-time student invite links and store private R2 photos.'}
+                <div style="font-size:12px;color:#4A5D70;line-height:1.55;margin-bottom:11px;">
+                  ${langJa ? '先生用Googleアカウントでログインすると、1回限り招待リンクの発行と非公開R2写真の保存が使えるようになります。' : 'Sign in with Google to issue one-time student invite links and store private R2 photos.'}
                 </div>
                 <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-teacher-google-btn">
                   ${SVG_ICONS.google}
@@ -1518,16 +1658,19 @@
                 ${SVG_ICONS.link}
                 <span>${langJa ? '生徒の1回限り招待リンクを発行する' : 'Issue One-Time Student Invite Link'}</span>
               </button>
-              <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-open-legacy-migrate-btn">
+              <button type="button" class="tv2-btn tv2-btn-ghost" id="tv2-open-legacy-migrate-btn">
+                ${SVG_ICONS.eye}
                 <span>${langJa ? '既存生徒の引き継ぎ画面をプレビュー' : 'Preview Legacy Student Migration'}</span>
               </button>
-              ${realUser ? `
-                <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-open-delete-account-btn" style="color:#9E2A2B;border-color:#FECACA;">
+            </div>
+            ${realUser ? `
+              <div class="tv2-foot" style="margin-top:16px;padding-top:12px;">
+                <button type="button" class="tv2-danger-link" id="tv2-open-delete-account-btn">
                   ${SVG_ICONS.trash}
                   <span>${langJa ? 'アカウント完全削除画面を開く' : 'Open Account Deletion'}</span>
                 </button>
-              ` : ''}
-            </div>
+              </div>
+            ` : ''}
             <div class="tv2-status" id="tv2-teacher-setup-status" role="status"></div>
           </div>
         `;
@@ -1540,13 +1683,24 @@
         };
 
         backdrop.querySelector('#tv2-close-btn').onclick = () => this.closeActiveModal();
+        const uidToggle = backdrop.querySelector('#tv2-toggle-uid-btn');
+        if (uidToggle) {
+          uidToggle.onclick = () => {
+            uidOpen = !uidOpen;
+            const panel = backdrop.querySelector('#tv2-uid-panel');
+            if (panel) panel.classList.toggle('is-open', uidOpen);
+            uidToggle.setAttribute('aria-expanded', uidOpen ? 'true' : 'false');
+            const ic = uidToggle.querySelector('span:last-child');
+            if (ic) ic.style.transform = uidOpen ? 'rotate(180deg)' : 'none';
+          };
+        }
         const gBtn = backdrop.querySelector('#tv2-teacher-google-btn');
         if (gBtn) {
           gBtn.onclick = async () => {
             try {
               await this.signInWithGoogle();
               render();
-              setStatus(langJa ? '先生用 Google アカウントでログインしました。UID をコピーして Cloudflare に設定できます。' : 'Signed in with Google.', true);
+              setStatus(langJa ? '先生用 Google アカウントでログインしました。' : 'Signed in with Google.', true);
             } catch (err) {
               setStatus(err.message || String(err), false);
             }
