@@ -21565,6 +21565,96 @@ window.addEventListener('load', () => {
     )
 
     # -----------------------------------------------------------------
+    # [G217] フラッシュカード「マイリスト」タブ切替時クラウド同期コールバック ReferenceError(data is not defined) 根治＋自動再描画保証＋実Chrome E2E (FIX-233)
+    # -----------------------------------------------------------------
+    g217_issues = []
+    _js217 = read_text('js/app.js')
+    _js217_pub = read_text('public/js/app.js')
+    if _js217 != _js217_pub:
+        g217_issues.append("js/app.js と public/js/app.js が不一致")
+    _sv217_s = _js217.find("} else if (viewName === 'mylist') {")
+    _sv217_e = _js217.find("} else if (viewName === 'jlpt') {", _sv217_s) if _sv217_s != -1 else -1
+    _sv217_blk = _js217[_sv217_s:_sv217_e] if (_sv217_s != -1 and _sv217_e != -1) else ''
+    if not _sv217_blk:
+        g217_issues.append("js/app.js の switchView('mylist') ブロックが見つかりません")
+    else:
+        if 'data.mylistMeta' in _sv217_blk or 'haku_mylist_meta_${studentId}' in _sv217_blk:
+            g217_issues.append("js/app.js の switchView('mylist') 内に未定義参照(data.mylistMeta / studentId)が再混入しています")
+        if 'updateMylistBadge' not in _sv217_blk or 'renderMylistView()' not in _sv217_blk:
+            g217_issues.append("js/app.js の switchView('mylist') 内にクラウド同期後の再描画処理が欠落しています")
+    if _js217.count('if (data.mylistMeta && typeof data.mylistMeta') != 1:
+        g217_issues.append(f"js/app.js 内の data.mylistMeta チェック数が1箇所(syncStudentFromCloud内のみ)ではありません (actual={_js217.count('if (data.mylistMeta && typeof data.mylistMeta')})")
+
+    def _e2e_run_G217(g217_issues=g217_issues):
+        import http.server as _hs217, threading as _th217, html as _html217
+        _g217_inj = """<script>
+        window.__g217Errs = [];
+        window.addEventListener('error', (e) => window.__g217Errs.push(String(e.message || e)));
+        window.addEventListener('unhandledrejection', (e) => window.__g217Errs.push('P:' + String(e.reason)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g217Errs };
+            try {
+              localStorage.setItem('haku_current_student_id', '0012');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof setStudent === 'function' && typeof students !== 'undefined') {
+                const st = students.find(s => s.id === '0012');
+                if (st) await setStudent(st, { fromExternalSync: true });
+              }
+              await new Promise(r => setTimeout(r, 250));
+              document.getElementById('navMylist')?.click();
+              await new Promise(r => setTimeout(r, 450));
+              out.mylistVisible = !document.getElementById('viewMylist').classList.contains('hidden');
+              out.badgeCount = Number((document.getElementById('mylistCountBadge')?.textContent || '0').trim());
+              out.hasCustomDeck = !!document.getElementById('btnCustomDeckBanner');
+              out.customDeckBg = document.getElementById('btnCustomDeckBanner') ? getComputedStyle(document.getElementById('btnCustomDeckBanner')).backgroundColor : '';
+              out.ok = out.mylistVisible && out.badgeCount >= 300 && out.hasCustomDeck && out.customDeckBg === 'rgb(255, 253, 240)';
+            } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+            const d = document.createElement('div'); d.id = '__g217_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        class _G217Handler(_hs217.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def do_GET(self):
+                if self.path.split('?')[0] == '/index.html':
+                    raw = read_text('index.html')
+                    data = raw.replace('</body>', _g217_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args): pass
+
+        _srv217 = _hs217.ThreadingHTTPServer(('127.0.0.1', 0), _G217Handler)
+        _port217 = _srv217.server_address[1]
+        _th217.Thread(target=_srv217.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd217:
+                _r217 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--window-size=375,667', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd217}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port217}/index.html?__e2e_test=1'],
+                    capture_output=True, text=True, errors='replace', timeout=30
+                )
+            _m217 = re.search(r'<div id="__g217_res__">([\s\S]*?)</div>', _r217.stdout)
+            _res217 = json.loads(_html217.unescape(_m217.group(1))) if _m217 else None
+            if not _res217 or not _res217.get('ok') or _res217.get('errs'):
+                g217_issues.append(f"実Chrome E2E G217: {_res217}")
+        finally:
+            _srv217.shutdown()
+
+    _register_g_e2e(
+        'G217', tags=('flashcards', 'mylist'),
+        hints=('js/app.js', 'index.html'),
+        issues=g217_issues, run_fn=_e2e_run_G217,
+        only_if_static_ok=True,
+        fail_fn=lambda g217_issues=g217_issues: fail("G217: フラッシュカード「マイリスト」タブ切替時クラウド同期コールバック ReferenceError根治＋自動再描画保証＋実Chrome E2E (FIX-233)", "; ".join(g217_issues[:5])),
+        ok_fn=lambda: ok("G217: フラッシュカード『マイリスト』タブ切替時クラウド同期コールバック ReferenceError(data is not defined)完全除去・生徒0012実ログインUnhandledRejection 0件＆自動再描画・薄黄CustomDeck実Chrome E2E OK (FIX-233)"),
+    )
+
+    # -----------------------------------------------------------------
     # [G212] 先生管理画面「単語だけ追加」（貼り付け／1語ずつ）＆「まとめて単語配布」授業日選択＋ローカル日付統一＋マイリストカレンダー連動 (FIX-228)
     # -----------------------------------------------------------------
     g212_issues = []

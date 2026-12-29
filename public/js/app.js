@@ -17174,27 +17174,16 @@
     } else if (viewName === 'mylist') {
       document.getElementById('viewMylist').classList.remove('hidden');
       renderMylistView();
-      // Instantly pull any new data from cloud when opening My List
+      // Instantly pull any new data from cloud when opening My List (FIX-233: clean cloud pull re-render)
       if (currentStudent && currentStudent.id !== 'guest') {
-        syncStudentFromCloud(currentStudent.id).then(changed => {
-          if (data.mylistMeta && typeof data.mylistMeta === 'object' && !Array.isArray(data.mylistMeta)) {
-            try {
-              const metaKey = `haku_mylist_meta_${studentId}`;
-              const prevMetaStr = localStorage.getItem(metaKey) || '{}';
-              const prevMeta = JSON.parse(prevMetaStr) || {};
-              const nextMeta = mergeMylistMetaMaps(data.mylistMeta, prevMeta);
-              const nextMetaStr = JSON.stringify(nextMeta);
-              if (nextMetaStr !== prevMetaStr) {
-                safeLocalStorageSet(metaKey, nextMetaStr);
-                changed = true;
-              }
-            } catch (e) {}
-          }
-
-          if (changed) {
+        const pullSid = currentStudent.id;
+        syncStudentFromCloud(pullSid).then(changed => {
+          if (changed && currentStudent && currentStudent.id === pullSid) {
+            if (typeof updateMylistBadge === 'function') updateMylistBadge();
             renderMylistView();
+            if (typeof renderFolderOverview === 'function') renderFolderOverview();
           }
-        });
+        }).catch(() => {});
       }
     } else if (viewName === 'jlpt') {
       if (viewJlptEl) {
