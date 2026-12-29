@@ -22093,6 +22093,25 @@ import { verifyLegacyStudentPasscode } from '/workers/tabito-api/src/index.js';
         ok_fn=lambda: ok("G219: 既存生徒1タップ引き継ぎ(Workers全角補正＆haku_PIN_sec最優先照合 / Step1 Google->Step2 生徒ID＆4桁パスコード->自動AppAuthログイン・日本語エラー整備＆スマホ390横はみ出し0px)実Chrome E2E OK (FIX-235)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G220] js/tabito_platform_v2.js & js/tabito_idb_storage.js の自動?v=キャッシュバスター保護（Safari/Chrome旧キャッシュ防止） (FIX-236)
+    # -----------------------------------------------------------------
+    g220_issues = []
+    _cb220 = read_text('scripts/update_cache_busting.py')
+    for _tok220 in ('js/tabito_platform_v2', 'js/tabito_idb_storage'):
+        if _tok220 not in _cb220:
+            g220_issues.append(f"scripts/update_cache_busting.py に '{_tok220}' が未登録")
+    for _hp220 in ('app.html', 'public/app.html', 'index.html', 'public/index.html', 'mypage.html', 'public/mypage.html', '📱_日本語学習アプリ.html'):
+        _ht220 = read_text(_hp220)
+        if not re.search(r'js/tabito_platform_v2\.js\?v=[0-9_]+', _ht220):
+            g220_issues.append(f"{_hp220} の js/tabito_platform_v2.js に ?v= キャッシュバスターが欠落")
+        if not re.search(r'js/tabito_idb_storage\.js\?v=[0-9_]+', _ht220):
+            g220_issues.append(f"{_hp220} の js/tabito_idb_storage.js に ?v= キャッシュバスターが欠落")
+    if g220_issues:
+        fail("G220: Tabito v2 / IndexedDB スクリプト自動?v=キャッシュバスター保護 (FIX-236)", "; ".join(g220_issues[:5]))
+    else:
+        ok("G220: Tabito v2 (js/tabito_platform_v2.js) & IndexedDB (js/tabito_idb_storage.js) 全7HTML自動?v=ハッシュ付与・Safari/Chrome旧キャッシュ根治 OK (FIX-236)")
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

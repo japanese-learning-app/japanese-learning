@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 235,
-  "min_regression_checks": 248,
+  "min_protected_fixes": 236,
+  "min_regression_checks": 249,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1414,6 +1414,12 @@
       "category": "既存生徒1タップ引き継ぎの本番4桁パスコード(haku_PIN_sec)照合修正＆2ステップ誘導UI(Step 1 Googleログイン -> Step 2 生徒ID/パスコード -> 自動画面ログイン)",
       "requirement": "①workers/tabito-api/src/index.jsのverifyLegacyStudentPasscode()で全角数字を半角へ正規化した上で、Firebase Auth本番パスワード形式(haku_${pin}_sec)を最優先照合（生パスワードもフォールバック許可）し、既存生徒が通常の4桁パスコードで確実に引き継ぎ認証を通過できること。②js/tabito_platform_v2.js(+public/)の引き継ぎモーダルを「Step 1: Googleでログイン -> Step 2: 生徒ID＆4桁パスコード入力」の2ステップ誘導UIにし、引き継ぎ完了時は自動でAppAuth.login()＋URLパラメータ除去＋わかりやすい日英エラー翻訳を行うこと（スマホ390px横はみ出し0px）",
       "automated_check": "verify_all_regressions.py:G219 (Static/Mirror Audit + Mobile 390px Real Chrome E2E verifying Full-Width 4-Digit Passcode haku_PIN_sec Verification, Step 1 Google -> Step 2 Legacy Claim Flow, Auto AppAuth Login, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-236",
+      "category": "js/tabito_platform_v2.js ＆ js/tabito_idb_storage.js の自動?v=コンテンツハッシュ付与（Safari/Chrome旧モーダルキャッシュ永久防止）",
+      "requirement": "scripts/update_cache_busting.py の bare_sync_re に js/tabito_platform_v2 と js/tabito_idb_storage を追加し、app.html・index.html・mypage.html（+public/+📱_日本語学習アプリ.html）のすべての参照へSHA-256ベースの?v=ハッシュを自動付与して、更新直後のSafari/Chromeで古いキャッシュが残り続ける現象を根治すること",
+      "automated_check": "verify_all_regressions.py:G220 (Static/Mirror Audit verifying update_cache_busting.py registration and ?v= content-hash query strings across all 7 main HTML files)"
     }
   ]
 }

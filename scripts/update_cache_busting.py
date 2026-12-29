@@ -127,7 +127,7 @@ def update_cache_busting():
     src_re = re.compile(r'((?:src|href)=["\'])([^"\']+?\.js)\?v=[0-9_]+(["\'])')
     # Also ensure bare references (without ?v=) to shared dictionary & repaired JLPT DBs get content-hashed
     bare_sync_re = re.compile(
-        r'((?:src|href)=["\'])((?:database/dictionary_data|js/smart_dictionary|database/jlpt_n2_vocab_quiz_data|database/jlpt_similar_grammar_dict|database/jlpt_all_grammar_dict)\.js)(["\'])'
+        r'((?:src|href)=["\'])((?:database/dictionary_data|js/smart_dictionary|js/tabito_platform_v2|js/tabito_idb_storage|database/jlpt_n2_vocab_quiz_data|database/jlpt_similar_grammar_dict|database/jlpt_all_grammar_dict)\.js)(["\'])'
     )
 
     for hf in html_files:
