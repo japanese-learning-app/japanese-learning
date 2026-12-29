@@ -21424,7 +21424,7 @@ window.addEventListener('load', () => {
     ):
         if _tok216 not in _idx216:
             g216_issues.append(f"index.html に FIX-232 必須要素 '{_tok216}' が欠落")
-    for _jtok216 in ('function syncFlashcardStepUI()', 'activeDirectoryFolderId', 'bg-[#FFFDF0] border-[#EFE29E]', 'bg-[#E8EFF8]'):
+    for _jtok216 in ('function syncFlashcardStepUI()', 'activeDirectoryFolderId', 'bg-[#FFF5F8] border-[#F0C6D4]', 'bg-[#E8EFF8]'):
         if _jtok216 not in _js216:
             g216_issues.append(f"js/app.js に FIX-232 必須ロジック '{_jtok216}' が欠落")
     _custom_banner_m216 = re.search(r'function createStudentCustomDeckBanner[\s\S]{0,1800}', _js216)
@@ -21608,7 +21608,7 @@ window.addEventListener('load', () => {
               out.badgeCount = Number((document.getElementById('mylistCountBadge')?.textContent || '0').trim());
               out.hasCustomDeck = !!document.getElementById('btnCustomDeckBanner');
               out.customDeckBg = document.getElementById('btnCustomDeckBanner') ? getComputedStyle(document.getElementById('btnCustomDeckBanner')).backgroundColor : '';
-              out.ok = out.mylistVisible && out.badgeCount >= 300 && out.hasCustomDeck && out.customDeckBg === 'rgb(255, 253, 240)';
+              out.ok = out.mylistVisible && out.badgeCount >= 300 && out.hasCustomDeck && out.customDeckBg === 'rgb(255, 245, 248)';
             } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
             const d = document.createElement('div'); d.id = '__g217_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
           }, 700);
@@ -21651,7 +21651,110 @@ window.addEventListener('load', () => {
         issues=g217_issues, run_fn=_e2e_run_G217,
         only_if_static_ok=True,
         fail_fn=lambda g217_issues=g217_issues: fail("G217: フラッシュカード「マイリスト」タブ切替時クラウド同期コールバック ReferenceError根治＋自動再描画保証＋実Chrome E2E (FIX-233)", "; ".join(g217_issues[:5])),
-        ok_fn=lambda: ok("G217: フラッシュカード『マイリスト』タブ切替時クラウド同期コールバック ReferenceError(data is not defined)完全除去・生徒0012実ログインUnhandledRejection 0件＆自動再描画・薄黄CustomDeck実Chrome E2E OK (FIX-233)"),
+        ok_fn=lambda: ok("G217: フラッシュカード『マイリスト』タブ切替時クラウド同期コールバック ReferenceError(data is not defined)完全除去・生徒0012実ログインUnhandledRejection 0件＆自動再描画・薄さくらピンクCustomDeck実Chrome E2E OK (FIX-233)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G218] My Custom Deck薄さくらピンク(#FFF5F8/#F0C6D4)＆カード上言語ボタン(#cardLangSelect)非表示化（PCヘッダー／スマホ≡メニュー一本化）＋実Chrome E2E (FIX-234)
+    # -----------------------------------------------------------------
+    g218_issues = []
+    _idx218 = read_text('index.html')
+    _idx218_pub = read_text('public/index.html')
+    _js218 = read_text('js/app.js')
+    _js218_pub = read_text('public/js/app.js')
+    if _idx218 != _idx218_pub:
+        g218_issues.append("index.html と public/index.html が不一致")
+    if _js218 != _js218_pub:
+        g218_issues.append("js/app.js と public/js/app.js が不一致")
+    if not re.search(r'<select\s+id="cardLangSelect"[^>]*class="[^"]*\bhidden\b', _idx218):
+        g218_issues.append("index.html のカード上 #cardLangSelect が非表示(hidden)になっていません")
+    for _tok218 in ('bg-[#FFF5F8] border-[#F0C6D4]', 'text-[#8C3555]'):
+        if _tok218 not in _js218:
+            g218_issues.append(f"js/app.js に薄さくらピンクCustomDeckトークン '{_tok218}' が欠落")
+
+    def _e2e_run_G218(g218_issues=g218_issues):
+        import http.server as _hs218, threading as _th218, html as _html218
+        _g218_inj = """<script>
+        window.__g218Errs = [];
+        window.addEventListener('error', (e) => window.__g218Errs.push(String(e.message || e)));
+        window.addEventListener('unhandledrejection', (e) => window.__g218Errs.push('P:' + String(e.reason)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g218Errs };
+            try {
+              const isMob = window.innerWidth < 768;
+              localStorage.setItem('haku_current_student_id', '0012');
+              if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+              if (typeof setStudent === 'function' && typeof students !== 'undefined') {
+                const st = students.find(s => s.id === '0012');
+                if (st) await setStudent(st, { fromExternalSync: true });
+              }
+              await new Promise(r => setTimeout(r, 250));
+              const cd = document.getElementById('btnCustomDeckBanner');
+              out.cdBg = cd ? getComputedStyle(cd).backgroundColor : '';
+              out.cdNoSparkles = !(cd && cd.querySelector('[data-lucide="sparkles"], .lucide-sparkles'));
+              document.querySelector('#fcUnitsList [data-section-num="1"]')?.click();
+              await new Promise(r => setTimeout(r, 120));
+              const cls = document.getElementById('cardLangSelect');
+              const hls = document.getElementById('headerLangSelect');
+              const dls = document.getElementById('drawerLangSelect');
+              out.cardLangHidden = !!(cls && getComputedStyle(cls).display === 'none');
+              out.headerLangVis = !!(hls && getComputedStyle(hls).display !== 'none');
+              out.drawerLangExists = !!(dls && dls.options && dls.options.length === 12);
+              const targetSel = isMob ? dls : hls;
+              if (targetSel) {
+                targetSel.value = 'ko';
+                targetSel.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+              out.syncedReverseKo = (document.getElementById('reverseModeLabel')?.textContent || '').includes('한국어');
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = (out.cdBg === 'rgb(255, 245, 248)' && out.cdNoSparkles && out.cardLangHidden
+                && (isMob ? !out.headerLangVis : out.headerLangVis)
+                && out.drawerLangExists && out.syncedReverseKo && out.overflow <= 2);
+            } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+            const d = document.createElement('div'); d.id = '__g218_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script>"""
+
+        class _G218Handler(_hs218.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def do_GET(self):
+                if self.path.split('?')[0] == '/index.html':
+                    raw = read_text('index.html')
+                    data = raw.replace('</body>', _g218_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args): pass
+
+        _srv218 = _hs218.ThreadingHTTPServer(('127.0.0.1', 0), _G218Handler)
+        _port218 = _srv218.server_address[1]
+        _th218.Thread(target=_srv218.serve_forever, daemon=True).start()
+        try:
+            for _ws218 in ('1280,820', '375,667'):
+                with tempfile.TemporaryDirectory() as _pd218:
+                    _r218 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws218}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd218}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port218}/index.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m218 = re.search(r'<div id="__g218_res__">([\s\S]*?)</div>', _r218.stdout)
+                _res218 = json.loads(_html218.unescape(_m218.group(1))) if _m218 else None
+                if not _res218 or not _res218.get('ok') or _res218.get('errs'):
+                    g218_issues.append(f"実Chrome E2E G218({_ws218}): {_res218}")
+        finally:
+            _srv218.shutdown()
+
+    _register_g_e2e(
+        'G218', tags=('flashcards',),
+        hints=('index.html', 'js/app.js'),
+        issues=g218_issues, run_fn=_e2e_run_G218,
+        only_if_static_ok=True,
+        fail_fn=lambda g218_issues=g218_issues: fail("G218: My Custom Deck薄さくらピンク＆カード上言語ボタン非表示化（PCヘッダー／スマホ≡メニュー一本化）＋実Chrome E2E (FIX-234)", "; ".join(g218_issues[:5])),
+        ok_fn=lambda: ok("G218: My Custom Deck薄さくらピンク(#FFF5F8/#F0C6D4・キラキラなし)＆カード上#cardLangSelect非表示(PCヘッダー/スマホ≡メニューへ一本化・言語連動OK・PC1280/スマホ375横はみ出し0px)実Chrome E2E OK (FIX-234)"),
     )
 
     # -----------------------------------------------------------------

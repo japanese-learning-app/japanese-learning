@@ -12031,11 +12031,11 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'btnCustomDeckBanner';
-    // FIX-232: No sparkles icon; bright soft light yellow (#FFFDF0 / #EFE29E); sharp square corners; 1-row ultra-compact on mobile
+    // FIX-234: No sparkles icon; soft sakura pink (#FFF5F8 / #F0C6D4); sharp square corners; 1-row ultra-compact on mobile
     btn.className = `w-full h-[36px] md:h-auto px-2.5 md:px-4 md:py-2.5 rounded-md border-[1.5px] transition flex items-center justify-between text-left cursor-pointer ${
       isSelected
-        ? 'bg-[#FFF9DC] border-[#283655]'
-        : 'bg-[#FFFDF0] border-[#EFE29E] hover:border-[#283655] hover:bg-[#FFF9DC]'
+        ? 'bg-[#FFEBF1] border-[#283655]'
+        : 'bg-[#FFF5F8] border-[#F0C6D4] hover:border-[#283655] hover:bg-[#FFEBF1]'
     }`;
     const title = isJa ? 'あなた専用の単語帳' : 'My Custom Deck';
     const sub = isJa ? '授業で追加された専用カード' : 'Personal lesson vocabulary';
@@ -12046,8 +12046,8 @@
         <div class="hidden md:block text-[11px] text-[#667085] font-medium truncate mt-0.5">${sub}</div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0 ml-2">
-        <span class="text-[10px] md:text-xs font-extrabold px-1.5 md:px-2.5 py-0.5 rounded-[4px] bg-white text-[#283655] border border-[#EBE0A0]">${countLabel}</span>
-        <i data-lucide="chevron-right" class="w-3.5 h-3.5 md:w-4 md:h-4 text-[#283655]"></i>
+        <span class="text-[10px] md:text-xs font-extrabold px-1.5 md:px-2.5 py-0.5 rounded-[4px] bg-white text-[#8C3555] border border-[#EFC3D2]">${countLabel}</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 md:w-4 md:h-4 text-[#8C3555]"></i>
       </div>
     `;
     btn.addEventListener('click', () => {

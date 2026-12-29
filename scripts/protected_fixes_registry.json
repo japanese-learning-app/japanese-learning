@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 233,
-  "min_regression_checks": 246,
+  "min_protected_fixes": 234,
+  "min_regression_checks": 247,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1402,6 +1402,12 @@
       "category": "フラッシュカード画面『マイリスト』タブ切替時のクラウド同期自動再描画バグ（ReferenceError: data is not defined）完全修正",
       "requirement": "js/app.js(+public/)のswitchView('mylist')内 syncStudentFromCloud(pullSid).then(changed => ...) から、FIX-196時に誤って重複混入していた未定義変数参照ブロック(data.mylistMeta / studentId)を完全除去し、ログイン中の生徒がマイリストタブを開いた直後にクラウドから新着単語を取得した際、UnhandledPromiseRejection(ReferenceError)ゼロで確実にupdateMylistBadge()/renderMylistView()/renderFolderOverview()が自動再描画されることを保証する",
       "automated_check": "verify_all_regressions.py:G217 (Static/Mirror Audit ensuring zero stray data.mylistMeta outside syncStudentFromCloud + Real Chrome E2E logging in as student 0012, opening My List tab, verifying zero unhandledrejection/ReferenceError and live re-render after cloud pull)"
+    },
+    {
+      "id": "FIX-234",
+      "category": "My Custom Deckの薄さくらピンク化(#FFF5F8/#F0C6D4)＆カード上言語ボタン非表示化（PCヘッダー／スマホ≡メニューに一本化）",
+      "requirement": "①js/app.js(+public/)のMy Custom Deckバナーをキラキラなしの明るく上品な薄さくらピンク(#FFF5F8 / 枠#F0C6D4 / バッジ文字#8C3555)へ変更する。②index.html(+public/)のカード右上#cardLangSelectをPC・スマホともに非表示(hidden)としてカード上部バーを『← 一覧に戻る』＋『Shuffle』『英⇄日』だけにすっきり整理し、言語切替はPCヘッダー右上(#headerLangSelect)およびスマホの左上≡メニュー内(#drawerLangSelect)に一本化する",
+      "automated_check": "verify_all_regressions.py:G218 (Static/Mirror Audit + PC 1280px & Mobile 375px Real Chrome E2E verifying Hidden #cardLangSelect on Card Bar, PC #headerLangSelect & Mobile #drawerLangSelect Language Switch, Sakura Pink Custom Deck rgb(255,245,248) Without Sparkles, and Zero Overflow)"
     }
   ]
 }
