@@ -22748,6 +22748,123 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G223: app.htmlメインポータル内「マイページ」タブ(#dp-teacher-mypage-view)へ先生ハイブリッド司令塔統合(PC左レール初期空+追加ショートカット/指導ナビ収納/スマホ390&340px4等分はみ出し0px/4色通知＆直下チャット1行/リボン未読ドット/G141両立)実Chrome E2E OK (FIX-239)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G224] 招待リンク発行モーダル内の接続Googleアカウント明示＋1タップ切替・forceRefresh・原因別エラー診断＋実Chrome E2E (FIX-240)
+    # -----------------------------------------------------------------
+    g224_issues = []
+    _v2_224 = read_text('js/tabito_platform_v2.js')
+    if _v2_224 != read_text('public/js/tabito_platform_v2.js'):
+        g224_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    for _tok224 in ('tv2-inv-account-bar', 'tv2-inv-switch-google', 'tv2-inv-signin-google', 'forceRefresh: true'):
+        if _tok224 not in _v2_224:
+            g224_issues.append(f"js/tabito_platform_v2.js に '{_tok224}' が欠落")
+
+    def _e2e_run_G224(g224_issues=g224_issues):
+        import http.server as _hs224, threading as _th224, urllib.parse as _up224_url, shutil as _sh224
+
+        _g224_html = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script src="/js/tabito_platform_v2.js"></script>
+</head><body>
+<script>
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    let cur = { uid: 'uid_wrong_99', email: 'wrong@gmail.com', displayName: 'Wrong' };
+    let sawForceRefresh = false;
+    window.TabitoPlatformV2.registerAuthAdapter({
+      getCurrentUser: () => cur,
+      getIdToken: async (force) => { if (force) sawForceRefresh = true; return cur ? 'tok_' + cur.uid : null; },
+      signInWithGoogle: async () => { cur = { uid: 'SSpBdWb6K6Nv4bJpjpglhg9Qgi62', email: 'contact@tabitojapanese.com', displayName: 'Owner' }; return { user: cur }; }
+    });
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async (url, opts) => {
+      if (String(url).includes('/api/invites/create')) {
+        const authHdr = (opts && opts.headers && opts.headers.Authorization) || '';
+        if (authHdr.includes('uid_wrong_99')) {
+          return new Response(JSON.stringify({ ok: false, error: 'teacher_role_required' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
+        }
+        return new Response(JSON.stringify({ ok: true, token: 'abcd1234abcd1234', inviteUrl: 'https://tabitojapanese.com/join?invite=abcd1234abcd1234' }), { status: 201, headers: { 'Content-Type': 'application/json' } });
+      }
+      return origFetch(url, opts);
+    };
+
+    window.TabitoPlatformV2.openTeacherInviteModal({ lang: 'ja' });
+    const bar1 = document.getElementById('tv2-inv-account-bar')?.textContent || '';
+    document.getElementById('tv2-invite-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await new Promise(r => setTimeout(r, 60));
+    const errMsg = document.getElementById('tv2-inv-status')?.textContent || '';
+
+    document.getElementById('tv2-inv-switch-google').click();
+    await new Promise(r => setTimeout(r, 60));
+    const bar2 = document.getElementById('tv2-inv-account-bar')?.textContent || '';
+    document.getElementById('tv2-invite-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await new Promise(r => setTimeout(r, 60));
+    const okUrl = document.getElementById('tv2-inv-url-out')?.value || '';
+    const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+    out.barShowsWrong = bar1.includes('wrong@gmail.com');
+    out.errShowsExactEmailAndUid = errMsg.includes('wrong@gmail.com') && errMsg.includes('uid_wrong_99');
+    out.sawForceRefresh = sawForceRefresh;
+    out.switchedToContact = bar2.includes('contact@tabitojapanese.com');
+    out.issuedOk = okUrl.includes('https://tabitojapanese.com/join?invite=');
+    out.overflow = overflow;
+    out.ok = out.barShowsWrong && out.errShowsExactEmailAndUid && out.sawForceRefresh && out.switchedToContact && out.issuedOk && overflow <= 2;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g224_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _st224 = {'event': _th224.Event(), 'result': None}
+        class _H224(_hs224.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up224_url.urlparse(self.path).path == '/g224_test.html':
+                    b = _g224_html.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up224_url.urlparse(self.path).path == '/__g224_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _st224['result'] = json.loads(raw)
+                    except Exception: _st224['result'] = {'ok': False, 'raw': raw[:200]}
+                    _st224['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+        _srv224 = _hs224.ThreadingHTTPServer(('127.0.0.1', 0), _H224)
+        _port224 = _srv224.server_address[1]
+        _th224.Thread(target=_srv224.serve_forever, daemon=True).start()
+        _pd224 = tempfile.mkdtemp(prefix='g224_chrome_')
+        _proc224 = None
+        try:
+            _proc224 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd224}', f'http://127.0.0.1:{_port224}/g224_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _st224['event'].wait(timeout=18)
+        finally:
+            if _proc224 and _proc224.poll() is None:
+                _proc224.terminate()
+                try: _proc224.wait(timeout=3)
+                except Exception: _proc224.kill()
+            _sh224.rmtree(_pd224, ignore_errors=True)
+            _srv224.shutdown()
+        _res224 = _st224['result']
+        if not _res224 or not _res224.get('ok') or _res224.get('errs'):
+            g224_issues.append(f"実Chrome E2E G224: {_res224}")
+
+    _register_g_e2e(
+        'G224', tags=('auth', 'portal'),
+        hints=('js/tabito_platform_v2.js',),
+        issues=g224_issues, run_fn=_e2e_run_G224,
+        only_if_static_ok=True,
+        fail_fn=lambda g224_issues=g224_issues: fail("G224: 招待モーダル接続アカウント表示・forceRefresh・原因別エラー診断＋実Chrome E2E (FIX-240)", "; ".join(g224_issues[:5])),
+        ok_fn=lambda: ok("G224: 招待リンク発行モーダル(接続Googleアカウント常時表示＆1タップ切替 / forceRefresh最新トークン強制取得 / teacher_role_required時メール＆UID明示 / 非本番ドメイン案内 / スマホ390pxはみ出し0px)実Chrome E2E OK (FIX-240)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

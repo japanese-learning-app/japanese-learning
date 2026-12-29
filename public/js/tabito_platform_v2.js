@@ -297,7 +297,7 @@
     // ------------------------------------------------------------------------
     async apiFetch(path, opts) {
       const o = opts && typeof opts === 'object' ? opts : {};
-      const token = o.idToken || (await this.authAdapter.getIdToken(false));
+      const token = o.idToken || (await this.authAdapter.getIdToken(!!o.forceRefresh));
       if (!token && !o.allowAnonymous) {
         throw new Error('Not signed in');
       }
@@ -475,6 +475,7 @@
     async createStudentInvite({ billingMode = 'student_self', studentLabel = '', studentLang = 'en' } = {}) {
       return this.apiFetch('/api/invites/create', {
         method: 'POST',
+        forceRefresh: true,
         json: { billingMode, studentLabel, studentLang }
       });
     }
@@ -1232,6 +1233,7 @@
             <h2 class="tv2-title">${langJa ? '生徒を招待（1回限りリンク）' : 'Invite Student (One-Time Link)'}</h2>
             <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
           </div>
+          <div id="tv2-inv-account-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:8px 11px;margin-bottom:12px;font-size:12px;"></div>
           <form id="tv2-invite-form">
             <div class="tv2-field">
               <label class="tv2-label" for="tv2-inv-label">${langJa ? '生徒のお名前メモ（任意）' : 'Student Name Note (Optional)'}</label>
@@ -1280,6 +1282,50 @@
         </div>
       `;
 
+      const renderAccountBar = () => {
+        const bar = backdrop.querySelector('#tv2-inv-account-bar');
+        if (!bar) return;
+        const u = this.getRealSignedInUser();
+        if (u) {
+          bar.innerHTML = `
+            <span style="min-width:0;color:#065F46;font-weight:700;word-break:break-all;">${langJa ? '先生：' : 'Teacher: '}${escapeHtml(u.email || u.displayName || u.uid)}</span>
+            <button type="button" id="tv2-inv-switch-google" style="background:#FFFFFF;border:1px solid #D9DFEA;color:#283655;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;cursor:pointer;flex-shrink:0;">${langJa ? '切替' : 'Switch'}</button>
+          `;
+          const sw = bar.querySelector('#tv2-inv-switch-google');
+          if (sw) {
+            sw.onclick = async () => {
+              const statusEl = backdrop.querySelector('#tv2-inv-status');
+              try {
+                await this.signInWithGoogle();
+                renderAccountBar();
+                if (statusEl) { statusEl.className = 'tv2-status'; statusEl.textContent = ''; }
+              } catch (err) {
+                if (statusEl) { statusEl.textContent = (err && err.message) || String(err); statusEl.className = 'tv2-status is-error'; }
+              }
+            };
+          }
+        } else {
+          bar.innerHTML = `
+            <span style="color:#991B1B;font-weight:700;">${langJa ? 'Google未ログイン' : 'Not signed in'}</span>
+            <button type="button" id="tv2-inv-signin-google" style="background:#283655;border:1px solid #283655;color:#FFFFFF;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;flex-shrink:0;">${langJa ? 'Googleでログイン' : 'Sign in with Google'}</button>
+          `;
+          const si = bar.querySelector('#tv2-inv-signin-google');
+          if (si) {
+            si.onclick = async () => {
+              const statusEl = backdrop.querySelector('#tv2-inv-status');
+              try {
+                await this.signInWithGoogle();
+                renderAccountBar();
+                if (statusEl) { statusEl.className = 'tv2-status'; statusEl.textContent = ''; }
+              } catch (err) {
+                if (statusEl) { statusEl.textContent = (err && err.message) || String(err); statusEl.className = 'tv2-status is-error'; }
+              }
+            };
+          }
+        }
+      };
+      renderAccountBar();
+
       backdrop.querySelector('#tv2-close-btn').onclick = () => this.closeActiveModal();
       backdrop.addEventListener('click', (e) => { if (e.target === backdrop) this.closeActiveModal(); });
 
@@ -1318,10 +1364,27 @@
           statusEl.className = 'tv2-status is-ok';
           if (typeof o.onCreated === 'function') o.onCreated(res);
         } catch (err) {
-          statusEl.textContent = (err && (err.message === 'Not signed in' || err.code === 'teacher_role_required'))
-            ? (langJa ? '先生用 Google アカウントでログインしてから発行してください（前の画面の「先生用 Google でログイン」を押してください）。' : 'Please sign in with your Teacher Google account first.')
-            : (err.message || String(err));
+          const curU = this.getRealSignedInUser();
+          const msgRaw = String((err && err.message) || err || '');
+          const isCorsOrNet = /failed to fetch|load failed|networkerror/i.test(msgRaw);
+          if (isCorsOrNet && typeof window !== 'undefined' && window.location && !/tabitojapanese\.com$/i.test(window.location.hostname || '')) {
+            statusEl.textContent = langJa
+              ? '招待リンクの発行は本番サイト（https://tabitojapanese.com/app）から実行してください。'
+              : 'Please open https://tabitojapanese.com/app to generate invite links.';
+          } else if (err && err.code === 'teacher_role_required') {
+            const who = curU ? `${curU.email || curU.uid}（UID: ${curU.uid}）` : '不明';
+            statusEl.textContent = langJa
+              ? `現在のアカウント（${who}）には先生権限がありません。上の「切替」からオーナー先生用アカウント（contact@tabitojapanese.com）へ切り替えてください。`
+              : `Account (${who}) does not have teacher permissions. Click Switch above to select your owner teacher account.`;
+          } else if (err && err.message === 'Not signed in') {
+            statusEl.textContent = langJa
+              ? 'Googleアカウントが未ログイン状態です。上の「Googleでログイン」を押してから発行してください。'
+              : 'Not signed in. Click "Sign in with Google" above first.';
+          } else {
+            statusEl.textContent = msgRaw;
+          }
           statusEl.className = 'tv2-status is-error';
+          renderAccountBar();
         }
       };
 
@@ -1332,6 +1395,12 @@
       };
 
       document.body.appendChild(backdrop);
+      if (this.authAdapter && typeof this.authAdapter.onAuthStateChanged === 'function') {
+        const unsub = this.authAdapter.onAuthStateChanged(() => {
+          if (document.body.contains(backdrop)) renderAccountBar();
+          else try { unsub(); } catch (_) {}
+        });
+      }
       return backdrop;
     }
 

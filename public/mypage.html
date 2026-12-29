@@ -2552,7 +2552,7 @@
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=7569491627"></script>
-<script src="js/tabito_platform_v2.js?v=9459360204"></script>
+<script src="js/tabito_platform_v2.js?v=2236226084"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=8191102886"></script>
 
@@ -4647,7 +4647,11 @@
     },
     async switchGoogle() {
       if (window.TabitoPlatformV2 && typeof window.TabitoPlatformV2.signInWithGoogle === 'function') {
-        try { await window.TabitoPlatformV2.signInWithGoogle(); } catch (_) {}
+        try {
+          await window.TabitoPlatformV2.signInWithGoogle();
+        } catch (err) {
+          alert('Googleアカウント切替に失敗しました: ' + ((err && err.message) || String(err)));
+        }
         renderHub();
       }
     },

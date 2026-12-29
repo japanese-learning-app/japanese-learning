@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 239,
-  "min_regression_checks": 252,
+  "min_protected_fixes": 240,
+  "min_regression_checks": 253,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1438,6 +1438,12 @@
       "category": "app.html（メインポータル内「マイページ」タブ #dp-teacher-mypage-view）へ先生ハイブリッド司令塔UIを完全統合（mypage.htmlと同一デザイン・指導ナビ/台本収納・リボン未読ピンクドット・G141完全両立）",
       "requirement": "app.html(+public/+📱_日本語学習アプリ.html)のヘッダー『マイページ』タブ(#dp-rib-mypage)で開く先生専用ビュー(#dp-teacher-mypage-view)自体にも、mypage.htmlと完全同一のハイブリッド司令塔UI(#dp-th-shell: PC左レール×スマホ4等分下線タブ・アイスミスト×ブルー×ペールくすみピンク・2px四角枠×角丸ボタン・初期0件+追加ショートカット・4色通知＆直下チャット1行)を統合し、既存の『指導ナビ・台本・よく使う教材・ペンタブFAQ』(#dp-th-legacy-tools-wrap)を左レール『指導ナビ・台本』へ整理収容しつつG141互換および未読ピンクドット(#dp-rib-mypage-dot)を保証すること",
       "automated_check": "verify_all_regressions.py:G223 (Static/Mirror Audit + PC 1280px & Mobile 390px/340px Real Chrome E2E clicking #dp-rib-mypage on app.html, verifying #dp-th-shell, empty-default +add/+remove shortcuts, 4-color notifications, inline Chat row, legacy guide tab switch, #dp-rib-mypage-dot unread indicator, and 0px overflow)"
+    },
+    {
+      "id": "FIX-240",
+      "category": "招待リンク発行モーダル内の接続中Googleアカウント明示＋1タップ切替・最新トークン強制更新(forceRefresh)・原因別エラー詳細表示（権限不一致アカウント/未ログイン/別ドメインCORSの即時判別）",
+      "requirement": "①js/tabito_platform_v2.js(+public/)のopenTeacherInviteModal()最上部に接続中のGoogleアカウントバー(#tv2-inv-account-bar)と『切替』(#tv2-inv-switch-google)／『Googleでログイン』(#tv2-inv-signin-google)ボタンを常時表示すること。②createStudentInvite()でgetIdToken(true)を強制リフレッシュし、Googleアカウント切替直後に旧トークンが送信される現象を防ぐこと。③teacher_role_required時は送信された実際のメールアドレスとUIDを明示し、Not signed inや非本番ドメインCORSエラーも正確に区別して表示すること。④app.html/mypage.htmlのswitchGoogle()でエラーを握りつぶさず通知すること",
+      "automated_check": "verify_all_regressions.py:G224 (Static/Mirror Audit + Mobile 390px Real Chrome E2E verifying #tv2-inv-account-bar, forceRefresh token call on createStudentInvite, exact email/UID diagnostic on teacher_role_required, #tv2-inv-switch-google switching live, and 0px overflow)"
     }
   ]
 }
