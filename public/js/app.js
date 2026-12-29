@@ -6362,6 +6362,8 @@
     if (syncDrawerLangSel && syncDrawerLangSel.value !== lang) syncDrawerLangSel.value = lang;
     const syncCardLangSel = document.getElementById('cardLangSelect');
     if (syncCardLangSel && syncCardLangSel.value !== lang) syncCardLangSel.value = lang;
+    const syncHeaderLangSel = document.getElementById('headerLangSelect');
+    if (syncHeaderLangSel && syncHeaderLangSel.value !== lang) syncHeaderLangSel.value = lang;
     loadFlashcardLangPack(lang);
     if (lang && lang !== 'en' && lang !== 'ja') {
       loadJlptTabLangPack(currentJlptLevel || 'N5', lang);
@@ -6430,11 +6432,33 @@
       }
     }
 
-    // 5. Folder & Unit Panels
+    // 5. Folder & Unit Panels (FIX-232: 2-Pane Directory + Back Button i18n)
     const folderOverTitle = document.getElementById('folderOverviewTitle');
-    if (folderOverTitle) folderOverTitle.textContent = isJa ? 'フォルダを選択' : 'Select Folder';
+    if (folderOverTitle) folderOverTitle.textContent = isJa ? '単元を選択' : 'Select Unit';
+    const fcDirSub = document.getElementById('fcDirectorySubtitle');
+    if (fcDirSub) {
+      const dirSubs = {
+        ja: '学習する単元を選んでください',
+        en: 'Choose a unit to start studying',
+        zh_TW: '請選擇要學習的單元',
+        zh_CN: '请选择要学习的单元',
+        zh_HK: '請揀想學嘅單元',
+        ko: '학습할 단원을 선택하세요',
+        fr: 'Choisissez une unité à étudier',
+        es: 'Elige una unidad para estudiar',
+        de: 'Wähle eine Einheit zum Lernen',
+        id: 'Pilih unit untuk mulai belajar',
+        vi: 'Chọn bài học để bắt đầu',
+        th: 'เลือกบทเรียนที่ต้องการฝึก'
+      };
+      fcDirSub.textContent = dirSubs[lang] || dirSubs.en;
+    }
+    const fcMobFallback = document.getElementById('fcMobileTitleFallback');
+    if (fcMobFallback) fcMobFallback.textContent = isJa ? '単元を選択' : 'Select Unit';
     const btnShuffleAllLabel = document.getElementById('btnShuffleAllLabel');
-    if (btnShuffleAllLabel) btnShuffleAllLabel.textContent = isJa ? '全単元シャッフル' : 'Shuffle All Units';
+    if (btnShuffleAllLabel) btnShuffleAllLabel.textContent = isJa ? '全単元シャッフル' : 'Shuffle All';
+    if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
+    if (typeof renderFolderOverview === 'function') renderFolderOverview();
 
     const btnBackToFoldersLabel = document.getElementById('btnBackToFoldersLabel');
     if (btnBackToFoldersLabel) btnBackToFoldersLabel.textContent = isJa ? 'フォルダ一覧に戻る' : 'Back to Folders';
@@ -8439,11 +8463,13 @@
           if (dropdownContainer) dropdownContainer.classList.add('hidden');
           // Switch activeDeck to focus on this card
           isSearchStudyMode = true;
+          currentNavLevel = 'study';
           activeDeck = [card];
           currentIndex = 0;
           switchView('flashcards');
-          document.getElementById('folderOverviewPanel').classList.add('hidden');
-          document.getElementById('unitListPanel').classList.add('hidden');
+          if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
+          document.getElementById('folderOverviewPanel')?.classList.add('hidden');
+          document.getElementById('unitListPanel')?.classList.add('hidden');
           document.getElementById('activeStudyHeader')?.classList.add('hidden');
           document.getElementById('activeStudySectionName').textContent = card.word;
           let studyCat = displayCategory || (currentLang === 'ja' ? '検索単語' : 'Search Word');
@@ -8518,34 +8544,20 @@
     function applyLayout() {
       const isDesktop = isTabletOrDesktop();
 
-      // 1. Sidebar & Main Container (2-Column on Desktop & Tablet)
-      if (sidebar) {
-        if (isDesktop) {
-          sidebar.classList.remove('hidden');
-          sidebar.classList.add('block');
-        } else {
-          sidebar.classList.add('hidden');
-          sidebar.classList.remove('block');
-        }
-      }
+      // 1. FIX-232: Layout is cleanly controlled by #fcAppShell (PC left rail / Mobile top 4-tab bar)
+      // Keep mainContainer full-width inside #fcAppShell on pure white canvas
       if (mainContainer) {
         mainContainer.className = isDesktop
-          ? 'flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 pt-2.5 pb-3 transition-all'
-          : 'flex-1 w-full max-w-md mx-auto px-3 pt-2.5 pb-4 transition-all';
+          ? 'flex-1 min-w-0 w-full bg-white px-6 pt-5 pb-5 transition-all'
+          : 'flex-1 min-w-0 w-full bg-white px-2 pt-1.5 pb-3 transition-all';
       }
 
-      // 2. Flashcard side-by-side flex layout on PC & Tablet
+      // 2. Keep #viewFlashcards as clean block wrapper for 2-step Directory → Front Study Stage
       if (viewFlashcards) {
-        if (isDesktop) {
-          viewFlashcards.classList.remove('flex-col');
-          viewFlashcards.classList.add('flex-row', 'items-start');
-        } else {
-          viewFlashcards.classList.remove('flex-row', 'items-start');
-          viewFlashcards.classList.add('flex-col');
-        }
+        viewFlashcards.classList.remove('flex-row', 'items-start', 'flex-col');
       }
 
-      // 3. Plan A & Mobile Option 2: 「あとで復習」「覚えた」は全デバイスで常時表示、左右丸矢印はPC/タブレットのみ、極小ページャー＆スワイプ案内はスマホのみ
+      // 3. 「あとで復習」「覚えた」は全デバイスで常時表示、左右矢印はPC/タブレットのみ、スワイプ案内はスマホのみ
       if (btnMarkReview) {
         btnMarkReview.classList.remove('hidden');
         btnMarkReview.classList.add('flex');
@@ -8574,7 +8586,7 @@
         mobileSwipeHintEl.classList.toggle('hidden', isDesktop);
       }
 
-      // 4. Header Audio & Furigana Switches
+      // 4. Header Audio, Furigana & PC Language Switches
       if (containerToggleAutoAudio) {
         if (isDesktop) {
           containerToggleAutoAudio.classList.remove('hidden');
@@ -8593,6 +8605,10 @@
           containerToggleFurigana.classList.remove('flex');
         }
       }
+      const headerLangSel = document.getElementById('headerLangSelect');
+      if (headerLangSel) {
+        headerLangSel.classList.toggle('hidden', !isDesktop);
+      }
       if (btnToggleAutoAudioMobile) {
         if (isDesktop) btnToggleAutoAudioMobile.classList.add('hidden');
         else btnToggleAutoAudioMobile.classList.remove('hidden');
@@ -8602,26 +8618,8 @@
         else btnToggleFuriganaMobile.classList.remove('hidden');
       }
 
-      // 5. Mobile-first card view: keep folder panel collapsed by default until toggled
-      const mobileFolderToggleBar = document.getElementById('mobileFolderToggleBar');
-      const mobileFolderToggleChev = document.getElementById('mobileFolderToggleChev');
-      if (folderOverviewPanel) {
-        if (isDesktop) {
-          folderOverviewPanel.classList.add('hidden');
-        } else if (currentNavLevel === 'folders') {
-          folderOverviewPanel.classList.toggle('hidden', !mobileFolderPickerOpen);
-        } else {
-          folderOverviewPanel.classList.add('hidden');
-        }
-      }
-      if (mobileFolderToggleBar) {
-        const showBar = !isDesktop && currentNavLevel !== 'units';
-        mobileFolderToggleBar.classList.toggle('hidden', !showBar);
-        mobileFolderToggleBar.setAttribute('aria-expanded', mobileFolderPickerOpen ? 'true' : 'false');
-        if (mobileFolderToggleChev) {
-          mobileFolderToggleChev.style.transform = mobileFolderPickerOpen ? 'rotate(180deg)' : '';
-        }
-      }
+      // 5. Sync 2-step Directory ↔ Front Flashcard visibility
+      if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
     }
 
     let mobileFolderPickerOpen = false;
@@ -8730,6 +8728,8 @@
       if (drawerLangSelect) drawerLangSelect.value = currentLang;
       const cardLangSelect = document.getElementById('cardLangSelect');
       if (cardLangSelect) cardLangSelect.value = currentLang;
+      const headerLangSelect = document.getElementById('headerLangSelect');
+      if (headerLangSelect) headerLangSelect.value = currentLang;
 
       if (!isTeacher && !fromExternalSync) {
         showToast(`Logged in as ${student.name}`);
@@ -8798,6 +8798,8 @@
         if (drawerLangSelect) drawerLangSelect.value = currentLang;
         const cardLangSelect = document.getElementById('cardLangSelect');
         if (cardLangSelect) cardLangSelect.value = currentLang;
+        const headerLangSelect = document.getElementById('headerLangSelect');
+        if (headerLangSelect) headerLangSelect.value = currentLang;
       }
       loadMylistForCurrentStudent();
       applyUiLanguage(currentLang);
@@ -11983,32 +11985,69 @@
     return folderWrapper;
   }
 
+  let activeDirectoryFolderId = 'folder_1'; // FIX-232: Always default to N5 基本 1-10 so Basic Phrases is visible immediately
+
+  function syncFlashcardStepUI() {
+    const dirView = document.getElementById('fcDirectoryView');
+    const studyStage = document.getElementById('fcStudyStage');
+    const isStudy = (currentNavLevel === 'study');
+    if (dirView) {
+      dirView.classList.toggle('hidden', isStudy);
+    }
+    if (studyStage) {
+      studyStage.classList.toggle('hidden', !isStudy);
+      studyStage.classList.toggle('flex', isStudy);
+    }
+    const backLbl = document.getElementById('btnBackToUnitDirectoryLabel');
+    if (backLbl) {
+      const isJa = (currentLang === 'ja');
+      if (isMylistStudyMode) {
+        backLbl.textContent = isJa ? 'マイリストに戻る' : 'Back to My List';
+      } else if (currentDeckFilter === 'jlpt') {
+        backLbl.textContent = isJa ? 'JLPTに戻る' : 'Back to JLPT';
+      } else {
+        const backLabels = {
+          ja: '一覧に戻る',
+          en: 'Back to Units',
+          zh_TW: '返回單元列表',
+          zh_CN: '返回单元列表',
+          zh_HK: '返回單元列表',
+          ko: '단원 목록으로',
+          fr: 'Retour aux unités',
+          es: 'Volver a unidades',
+          de: 'Zur Übersicht',
+          id: 'Kembali ke daftar',
+          vi: 'Quay lại danh sách',
+          th: 'กลับไปรายการ'
+        };
+        backLbl.textContent = backLabels[currentLang] || backLabels.en;
+      }
+    }
+  }
+
   function createStudentCustomDeckBanner(myCardsCount) {
     const isJa = currentLang === 'ja';
     const isSelected = (currentDeckFilter === 'mine');
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `w-full p-2.5 rounded-2xl border-[1.5px] transition flex items-center justify-between text-left ${
+    btn.id = 'btnCustomDeckBanner';
+    // FIX-232: No sparkles icon; bright soft light yellow (#FFFDF0 / #EFE29E); sharp square corners; 1-row ultra-compact on mobile
+    btn.className = `w-full h-[36px] md:h-auto px-2.5 md:px-4 md:py-2.5 rounded-md border-[1.5px] transition flex items-center justify-between text-left cursor-pointer ${
       isSelected
-        ? 'bg-[#FFF4C2] border-[#283655] shadow-xs'
-        : 'bg-[#FFF8E6] border-[#DEC96F] hover:border-[#283655] hover:bg-[#FFF4C2]'
+        ? 'bg-[#FFF9DC] border-[#283655]'
+        : 'bg-[#FFFDF0] border-[#EFE29E] hover:border-[#283655] hover:bg-[#FFF9DC]'
     }`;
     const title = isJa ? 'あなた専用の単語帳' : 'My Custom Deck';
     const sub = isJa ? '授業で追加された専用カード' : 'Personal lesson vocabulary';
     const countLabel = isJa ? `${myCardsCount}語` : `${myCardsCount}`;
     btn.innerHTML = `
-      <div class="flex items-center space-x-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-deepNavy text-[#FFF4C2] flex items-center justify-center shrink-0">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="text-xs font-extrabold text-darkNavyText truncate">${title}</div>
-          <div class="text-[10px] text-[#6E7B91] font-semibold truncate">${sub}</div>
-        </div>
+      <div class="min-w-0 leading-tight">
+        <div class="text-[11.5px] md:text-sm font-extrabold text-[#181C24] truncate">${title}</div>
+        <div class="hidden md:block text-[11px] text-[#667085] font-medium truncate mt-0.5">${sub}</div>
       </div>
-      <div class="flex items-center space-x-1.5 shrink-0">
-        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white text-deepNavy border border-[#DEC96F]">${countLabel}</span>
-        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-deepNavy"></i>
+      <div class="flex items-center gap-1.5 shrink-0 ml-2">
+        <span class="text-[10px] md:text-xs font-extrabold px-1.5 md:px-2.5 py-0.5 rounded-[4px] bg-white text-[#283655] border border-[#EBE0A0]">${countLabel}</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 md:w-4 md:h-4 text-[#283655]"></i>
       </div>
     `;
     btn.addEventListener('click', () => {
@@ -12022,46 +12061,170 @@
       const foldName = document.getElementById('activeStudyFolderName');
       if (secName) secName.textContent = title;
       if (foldName) foldName.textContent = currentStudent ? currentStudent.name : '';
-      const fPanel = document.getElementById('folderOverviewPanel');
-      const uPanel = document.getElementById('unitListPanel');
-      const aHeader = document.getElementById('activeStudyHeader');
-      if (fPanel) fPanel.classList.add('hidden');
-      if (uPanel) uPanel.classList.add('hidden');
-      if (aHeader) aHeader.classList.add('hidden');
+      document.getElementById('folderOverviewPanel')?.classList.add('hidden');
+      document.getElementById('unitListPanel')?.classList.add('hidden');
+      document.getElementById('activeStudyHeader')?.classList.add('hidden');
       quizScopeDetails = { type: 'current', id: 'lesson_vocab', title: title };
       const mobLblL = document.getElementById('mobileFolderToggleLabel');
       if (mobLblL) mobLblL.textContent = title;
-      if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(false);
+      syncFlashcardStepUI();
       updateActiveDeck();
       renderFolderOverview();
+      checkAndShowSwipeGuide();
     });
     return btn;
   }
 
   function renderFolderOverview() {
-    const pcContainer = document.getElementById('folderButtonsContainer');
-    const mobileContainer = document.getElementById('folderButtonsContainerMobile');
+    const customSlot = document.getElementById('fcCustomDeckSlot');
+    const mobFallback = document.getElementById('fcMobileTitleFallback');
+    const railEl = document.getElementById('fcLevelRail');
+    const headerEl = document.getElementById('fcFolderPaneHeader');
+    const unitsEl = document.getElementById('fcUnitsList');
 
-    const containers = [pcContainer, mobileContainer].filter(Boolean);
-    containers.forEach(c => { c.innerHTML = ''; });
-
-    // 生徒専用カードがある場合は、フォルダ一覧の一番上に直感的な専用デッキを統合表示（重複3択ピル不要）
-    if (currentStudent) {
-      const myCardsCount = vocabList.filter(c => c.studentId === currentStudent.id).length;
-      if (myCardsCount > 0) {
-        if (pcContainer) pcContainer.appendChild(createStudentCustomDeckBanner(myCardsCount));
-        if (mobileContainer) mobileContainer.appendChild(createStudentCustomDeckBanner(myCardsCount));
+    // 1. Student Custom Deck Banner (Bright light yellow, NO sparkles, auto-hidden when 0 cards)
+    let hasCustomDeck = false;
+    if (customSlot) {
+      customSlot.innerHTML = '';
+      if (currentStudent) {
+        const myCardsCount = vocabList.filter(c => c.studentId === currentStudent.id).length;
+        if (myCardsCount > 0) {
+          hasCustomDeck = true;
+          customSlot.appendChild(createStudentCustomDeckBanner(myCardsCount));
+        }
       }
     }
+    if (mobFallback) {
+      mobFallback.classList.toggle('hidden', hasCustomDeck);
+    }
 
+    if (!railEl || !headerEl || !unitsEl) return;
+
+    const activeFc = FOLDER_CONFIGS.find(f => f.id === activeDirectoryFolderId) || FOLDER_CONFIGS[0];
+    activeDirectoryFolderId = activeFc.id;
+
+    // 2. Left Level Rail (Style ② Clear Navy Blue #E8EFF8 / #CED8E6, NO thick dark left bar!)
+    railEl.innerHTML = '';
     FOLDER_CONFIGS.forEach(fc => {
-      if (pcContainer) pcContainer.appendChild(createFolderElement(fc));
-      if (mobileContainer) mobileContainer.appendChild(createFolderElement(fc));
+      const isSelected = (fc.id === activeFc.id);
+      const rangeStr = `${fc.range[0]}–${fc.range[1]}`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.folderId = fc.id;
+      btn.className = `w-full py-2 md:py-3 px-1 md:px-2 text-center transition cursor-pointer border-b border-[#CED8E6] last:border-b-0 ${
+        isSelected
+          ? 'bg-white text-[#283655] font-extrabold'
+          : 'bg-[#E8EFF8] text-[#5C6C84] hover:bg-[#DCE6F5] hover:text-[#283655] font-bold'
+      }`;
+      btn.innerHTML = `
+        <div class="text-[10.5px] md:text-xs leading-tight">${fc.badge}</div>
+        <div class="text-[9px] md:text-[10.5px] opacity-80 mt-0.5">${rangeStr}</div>
+      `;
+      btn.addEventListener('click', () => {
+        activeDirectoryFolderId = fc.id;
+        renderFolderOverview();
+      });
+      railEl.appendChild(btn);
     });
 
-    containers.forEach(c => {
-      if (window.lucide) lucide.createIcons({ root: c });
+    // 3. Right Pane Folder Header (Title + word count + Study All / Quiz buttons)
+    const folderCards = vocabList.filter(c => c.folder_id === activeFc.id);
+    const folderSubText = (currentLang && currentLang !== 'ja' && activeFc.trans)
+      ? formatDualSubText(activeFc.trans[currentLang] || activeFc.trans.en || '', activeFc.trans.en || '', currentLang)
+      : (activeFc.desc || '');
+    const isJa = (currentLang === 'ja');
+    const studyAllTxt = isJa ? '全部' : 'All';
+    const quizTxt = isJa ? 'テスト' : 'Quiz';
+
+    headerEl.innerHTML = `
+      <div class="min-w-0 flex-1 leading-tight">
+        <div class="flex items-baseline gap-1.5 flex-wrap">
+          <span class="text-[11.5px] md:text-sm font-extrabold text-[#283655] truncate">${activeFc.title}</span>
+          <span class="text-[9.5px] md:text-[11px] font-bold text-[#667085] shrink-0">${folderCards.length}語</span>
+        </div>
+        ${folderSubText && folderSubText !== activeFc.title ? `<div class="hidden md:block text-[10.5px] text-[#667085] font-medium truncate mt-0.5">${folderSubText}</div>` : ''}
+      </div>
+      <div class="flex items-center gap-1 md:gap-1.5 shrink-0">
+        <button type="button" id="btnDirStudyFolderAll" class="px-2 md:px-2.5 py-1 rounded-[4px] md:rounded-md bg-[#283655] hover:bg-[#1B253B] text-white text-[10px] md:text-[11px] font-bold flex items-center gap-1 cursor-pointer transition" title="${isJa ? 'このフォルダの全単語を学習' : 'Study all words in this folder'}">
+          <i data-lucide="play" class="w-2.5 h-2.5 md:w-3 md:h-3 fill-white text-white"></i>
+          <span>${studyAllTxt}</span>
+        </button>
+        <button type="button" id="btnDirQuizFolder" class="px-2 md:px-2.5 py-1 rounded-[4px] md:rounded-md bg-[#EDF7F5] hover:bg-[#D7EFEA] border border-[#A9D6CE] text-[#0E6B62] text-[10px] md:text-[11px] font-bold flex items-center gap-1 cursor-pointer transition" title="${isJa ? 'このフォルダのテストを開始' : 'Quiz this folder'}">
+          <i data-lucide="check-circle-2" class="w-3 h-3 text-[#0E6B62]"></i>
+          <span class="hidden md:inline">${quizTxt}</span>
+        </button>
+      </div>
+    `;
+
+    const btnStudyAll = document.getElementById('btnDirStudyFolderAll');
+    if (btnStudyAll) {
+      btnStudyAll.addEventListener('click', () => {
+        currentFolder = activeFc.id;
+        startStudyingEntireFolder();
+      });
+    }
+    const btnQuizFolder = document.getElementById('btnDirQuizFolder');
+    if (btnQuizFolder) {
+      btnQuizFolder.addEventListener('click', () => {
+        currentFolder = activeFc.id;
+        startQuizWithScope('folder', activeFc.id, activeFc.title);
+      });
+    }
+
+    // 4. Right Pane Units List (Style ① Sharp Rows + Style ② Blue Highlight for Active Unit)
+    unitsEl.innerHTML = '';
+    const [minSec, maxSec] = activeFc.range;
+    const secNumsToRender = [];
+    if (activeFc.id === 'folder_1') secNumsToRender.push(0);
+    for (let s = minSec; s <= maxSec; s++) secNumsToRender.push(s);
+
+    secNumsToRender.forEach(secNum => {
+      const secInfo = getCatalogSection(secNum);
+      const rawSecTitle = (secInfo && secInfo.title) || `${secNum}. 単元${secNum}`;
+      const secCards = vocabList.filter(c => Number(c.section_num) === Number(secNum));
+      const numDisplay = secNum === 0 ? '★' : `${secNum}`;
+      const isCurrentActive = (currentDeckFilter !== 'mine' && Number(currentSection) === Number(secNum) && currentFolder === activeFc.id);
+
+      const secTransMap = SECTION_TRANSLATIONS[secNum];
+      const secSubText = (currentLang && currentLang !== 'ja' && secTransMap)
+        ? formatDualSubText(secTransMap[currentLang] || secTransMap.en || '', secTransMap.en || '', currentLang)
+        : '';
+
+      const unitBtn = document.createElement('button');
+      unitBtn.type = 'button';
+      unitBtn.dataset.sectionNum = String(secNum);
+      unitBtn.className = `w-full group flex items-center justify-between px-2 py-1.5 md:px-3 md:py-2.5 rounded-[5px] md:rounded-md cursor-pointer transition text-left ${
+        isCurrentActive
+          ? 'bg-[#E6EEF8] border-[1.5px] border-[#283655] text-[#283655]'
+          : 'bg-white border border-transparent hover:border-[#DCDFE4] hover:bg-[#FAFAF8] text-[#181C24]'
+      }`;
+      unitBtn.innerHTML = `
+        <div class="flex items-center gap-2 md:gap-3 min-w-0 flex-1 pr-1.5">
+          <span class="w-6 h-6 md:w-8 md:h-8 rounded-[4px] font-extrabold text-[10.5px] md:text-xs flex items-center justify-center shrink-0 transition ${
+            isCurrentActive
+              ? 'bg-[#283655] text-white'
+              : 'bg-[#E6EEF8] text-[#283655] group-hover:bg-[#283655] group-hover:text-white'
+          }">${numDisplay}</span>
+          <div class="min-w-0 flex-1 leading-tight md:leading-snug">
+            <div class="text-[11.5px] md:text-[13.5px] font-extrabold truncate">${rawSecTitle}</div>
+            ${secSubText && secSubText !== rawSecTitle ? `<div class="text-[9.5px] md:text-[11px] text-[#667085] font-medium truncate md:mt-0.5">${secSubText}</div>` : ''}
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="text-[10px] md:text-xs font-bold ${isCurrentActive ? 'text-[#283655]' : 'text-[#667085]'}">${secCards.length}語</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 ${isCurrentActive ? 'text-[#283655]' : 'text-[#9BA7B8] group-hover:text-[#283655]'} transition"></i>
+        </div>
+      `;
+      unitBtn.addEventListener('click', () => {
+        currentFolder = activeFc.id;
+        activeDirectoryFolderId = activeFc.id;
+        startStudyingSection(secNum, rawSecTitle);
+      });
+      unitsEl.appendChild(unitBtn);
     });
+
+    const dirRoot = document.getElementById('fcDirectoryView');
+    if (window.lucide && dirRoot) lucide.createIcons({ root: dirRoot });
   }
 
   function openFolderUnits(folderId) {
@@ -12143,11 +12306,11 @@
     const mobLblSec = document.getElementById('mobileFolderToggleLabel');
     if (mobLblSec) mobLblSec.textContent = bilingualSec;
 
-    // Switch panels (keep activeStudyHeader permanently hidden)
-    document.getElementById('folderOverviewPanel').classList.add('hidden');
-    document.getElementById('unitListPanel').classList.add('hidden');
+    // Switch to Step 2: Front Flashcard Stage
+    document.getElementById('folderOverviewPanel')?.classList.add('hidden');
+    document.getElementById('unitListPanel')?.classList.add('hidden');
     document.getElementById('activeStudyHeader')?.classList.add('hidden');
-    if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(false);
+    if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
 
     updateActiveDeck();
     renderFolderOverview();
@@ -12165,6 +12328,7 @@
     isSearchStudyMode = false;
 
     const fc = FOLDER_CONFIGS.find(f => f.id === currentFolder);
+    if (fc) activeDirectoryFolderId = fc.id;
     const isJa = currentLang === 'ja';
     const entireFoldTitle = fc
       ? `${getBilingualFolderTitle(fc, currentLang)} (${isJa ? '全単元' : 'All Units'})`
@@ -12175,12 +12339,13 @@
     const mobLblFld = document.getElementById('mobileFolderToggleLabel');
     if (mobLblFld) mobLblFld.textContent = entireFoldTitle;
 
-    document.getElementById('folderOverviewPanel').classList.add('hidden');
-    document.getElementById('unitListPanel').classList.add('hidden');
+    document.getElementById('folderOverviewPanel')?.classList.add('hidden');
+    document.getElementById('unitListPanel')?.classList.add('hidden');
     document.getElementById('activeStudyHeader')?.classList.add('hidden');
-    if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(false);
+    if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
 
     updateActiveDeck();
+    renderFolderOverview();
     showToast(`${fc ? fc.title : 'このフォルダ'}の全単語を学習します`);
 
     // スマホ版ならスワイプ操作ガイドポップアップを表示
@@ -12188,21 +12353,29 @@
   }
 
   function backToFolderOverview() {
+    if (typeof stopJapaneseSpeech === 'function') stopJapaneseSpeech();
     currentNavLevel = 'folders';
     if (isMylistStudyMode) {
       isMylistStudyMode = false;
       isSearchStudyMode = false;
-      document.getElementById('activeStudyHeader').classList.add('hidden');
+      document.getElementById('activeStudyHeader')?.classList.add('hidden');
+      syncFlashcardStepUI();
       switchView('mylist');
       return;
     }
+    if (currentDeckFilter === 'jlpt') {
+      currentDeckFilter = 'all';
+      isSearchStudyMode = false;
+      document.getElementById('activeStudyHeader')?.classList.add('hidden');
+      syncFlashcardStepUI();
+      switchView('jlpt');
+      return;
+    }
     isSearchStudyMode = false;
-    document.getElementById('unitListPanel').classList.add('hidden');
-    document.getElementById('activeStudyHeader').classList.add('hidden');
-    if (typeof window.__syncMobileFolderPickerUI === 'function') window.__syncMobileFolderPickerUI(true);
-    else document.getElementById('folderOverviewPanel').classList.remove('hidden');
-    // Restore default deck so flashcards are not stuck on the search single card
-    updateActiveDeck();
+    document.getElementById('unitListPanel')?.classList.add('hidden');
+    document.getElementById('activeStudyHeader')?.classList.add('hidden');
+    syncFlashcardStepUI();
+    renderFolderOverview();
   }
 
   function makeSafeRubyWord(word, reading) {
@@ -15789,9 +15962,11 @@
         if (deck.length === 0) return;
         activeDeck = deck;
         currentIndex = Math.min(idx, deck.length - 1);
+        currentNavLevel = 'study';
         isSearchStudyMode = true;
         isMylistStudyMode = true;
         switchView('flashcards');
+        if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
         document.getElementById('folderOverviewPanel')?.classList.add('hidden');
         document.getElementById('unitListPanel')?.classList.add('hidden');
         document.getElementById('activeStudyHeader')?.classList.add('hidden');
@@ -16961,15 +17136,15 @@
     const navMylist = document.getElementById('navMylist');
     const navJlpt = document.getElementById('navJlpt');
 
-    const inactiveClass = 'flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap';
-    const activeClass = 'flex-1 max-w-[160px] py-1.5 sm:py-2 px-1.5 sm:px-3 rounded-lg text-white bg-white/20 border border-white/25 flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap';
+    const inactiveClass = 'fc-nav-btn whitespace-nowrap';
+    const activeClass = 'fc-nav-btn fc-nav-active whitespace-nowrap';
 
     if (navStudy) navStudy.className = (viewName === 'flashcards') ? activeClass : inactiveClass;
     if (navQuiz) navQuiz.className = (viewName === 'quiz' || viewName === 'test') ? activeClass : inactiveClass;
     if (navMylist) navMylist.className = (viewName === 'mylist') ? activeClass : inactiveClass;
     if (navJlpt) navJlpt.className = (viewName === 'jlpt') ? activeClass : inactiveClass;
 
-    // Context-aware ribbon card controls: hide Shuffle & EN⇄JP on non-card tabs, hide whole mobile 2nd bar on quiz/mylist
+    // Context-aware ribbon card controls: hide Shuffle & EN⇄JP on non-card tabs
     const _ribCtrl = document.getElementById('ribbonCardControls');
     const _revBtn = document.getElementById('btnToggleReverse');
     const _shufBtn = document.getElementById('btnShuffleCurrent');
@@ -16986,7 +17161,8 @@
 
     if (viewName === 'flashcards') {
       document.getElementById('viewFlashcards').classList.remove('hidden');
-      checkAndShowSwipeGuide();
+      if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
+      if (currentNavLevel === 'study') checkAndShowSwipeGuide();
     } else if (viewName === 'quiz') {
       setQuizMode('quiz');
       document.getElementById('viewQuiz').classList.remove('hidden');
@@ -17050,8 +17226,12 @@
       if (dropdown) dropdown.classList.add('hidden');
       sidebarSearchQuery = '';
 
-      // ★ 学習中（studyモード）なら、途中のカード（5枚目等）をリセットせずそのまま再開！
-      if (currentNavLevel === 'study' && activeDeck.length > 0) {
+      // ★ すでにCards画面の学習中にもう一度Cardsタブを押したら一覧に戻る。別タブからの切替時は途中位置を保持して再開！
+      const alreadyOnFlashcards = !document.getElementById('viewFlashcards').classList.contains('hidden');
+      if (alreadyOnFlashcards && currentNavLevel === 'study') {
+        backToFolderOverview();
+        switchView('flashcards');
+      } else if (currentNavLevel === 'study' && activeDeck.length > 0) {
         switchView('flashcards');
         renderCurrentCard();
       } else {
@@ -17059,6 +17239,10 @@
         switchView('flashcards');
       }
     });
+    const btnBackToDir = document.getElementById('btnBackToUnitDirectory');
+    if (btnBackToDir) {
+      btnBackToDir.addEventListener('click', () => backToFolderOverview());
+    }
     document.getElementById('navQuiz').addEventListener('click', () => switchView('quiz'));
     document.getElementById('navMylist').addEventListener('click', () => switchView('mylist'));
     const navJlptEl = document.getElementById('navJlpt');
@@ -17311,14 +17495,16 @@
       });
     }
 
-    // Language selectors in Drawer & Card Toolbar (母国語設定 — 両プルダウンを完全同期)
+    // Language selectors in Drawer, Header (PC) & Card Toolbar (母国語設定 — 全プルダウンを完全同期)
     const drawerLangSelect = document.getElementById('drawerLangSelect');
     const cardLangSelect = document.getElementById('cardLangSelect');
+    const headerLangSelect = document.getElementById('headerLangSelect');
     const handleFlashcardLanguageChange = (newLang) => {
       if (!newLang) return;
       currentLang = newLang;
       if (drawerLangSelect && drawerLangSelect.value !== newLang) drawerLangSelect.value = newLang;
       if (cardLangSelect && cardLangSelect.value !== newLang) cardLangSelect.value = newLang;
+      if (headerLangSelect && headerLangSelect.value !== newLang) headerLangSelect.value = newLang;
       applyUiLanguage(currentLang);
       renderCurrentCard();
       renderSidebarContent();
@@ -17330,6 +17516,9 @@
     }
     if (cardLangSelect) {
       cardLangSelect.addEventListener('change', (e) => handleFlashcardLanguageChange(e.target.value));
+    }
+    if (headerLangSelect) {
+      headerLangSelect.addEventListener('change', (e) => handleFlashcardLanguageChange(e.target.value));
     }
 
     // Deck toggle: Shared vs Student Dedicated vs JLPT
@@ -17449,6 +17638,9 @@
       currentDeckFilter = 'all';
       currentFolder = 'all';
       currentSection = 'all';
+      currentNavLevel = 'study';
+      isMylistStudyMode = false;
+      isSearchStudyMode = false;
       const isJa = currentLang === 'ja';
       const allShuf2 = isJa ? '全単元 (全シャッフル)' : 'All Units (Shuffle All)';
       document.getElementById('activeStudySectionName').textContent = allShuf2;
@@ -17456,9 +17648,10 @@
       quizScopeDetails = { type: 'current', id: 'all', title: allShuf2 };
       const mobLblAll = document.getElementById('mobileFolderToggleLabel');
       if (mobLblAll) mobLblAll.textContent = allShuf2;
-      document.getElementById('folderOverviewPanel').classList.add('hidden');
-      document.getElementById('unitListPanel').classList.add('hidden');
+      document.getElementById('folderOverviewPanel')?.classList.add('hidden');
+      document.getElementById('unitListPanel')?.classList.add('hidden');
       document.getElementById('activeStudyHeader')?.classList.add('hidden');
+      if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
 
       updateActiveDeck();
       activeDeck = shuffleArray(activeDeck);
@@ -18190,12 +18383,14 @@
 
       activeDeck = targetCards;
       currentIndex = 0;
+      currentNavLevel = 'study';
       isSearchStudyMode = true;
       isMylistStudyMode = true;
 
       switchView('flashcards');
+      if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
 
-      document.getElementById('folderOverviewPanel').classList.add('hidden');
+      document.getElementById('folderOverviewPanel')?.classList.add('hidden');
       document.getElementById('unitListPanel').classList.add('hidden');
       document.getElementById('activeStudyHeader')?.classList.add('hidden');
       document.getElementById('activeStudySectionName').textContent = scopeName;
@@ -21029,6 +21224,9 @@
   function selectJlptLevelForCards(level) {
     currentJlptDeckLevel = level;
     currentDeckFilter = 'jlpt';
+    currentNavLevel = 'study';
+    isMylistStudyMode = false;
+    isSearchStudyMode = false;
     closeJlptLevelSelectModal();
 
     // Update pill UI
@@ -21339,6 +21537,7 @@
 
     activeDeck = targetCards;
     currentIndex = 0;
+    currentNavLevel = 'study';
     isSearchStudyMode = true;
     isMylistStudyMode = true;
     if (effectiveDate) {

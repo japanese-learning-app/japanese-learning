@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 231,
-  "min_regression_checks": 244,
+  "min_protected_fixes": 232,
+  "min_regression_checks": 245,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1390,6 +1390,12 @@
       "category": "Googleアカウント誤ログイン時の1クリック「別のGoogleに切替」「ログアウト」ボタン追加（講師設定モーダル＆通常ログインモーダル）",
       "requirement": "js/tabito_platform_v2.js(+public/)のopenTeacherCloudSetupModal()に「別のGoogleに切替」(#tv2-switch-google-btn)と「ログアウト」(#tv2-signout-google-btn)ボタンを、auth.js(+public/)の#uauth-tabito-v2-sectionに「Google切替」(#uauth-tabito-v2-signout-btn)ボタンを実装し、アカウント完全削除に触れることなく1クリックで安全にGoogleアカウントを切り替えられること（スマホ390px横はみ出し0px）",
       "automated_check": "verify_all_regressions.py:G215 (Static/Mirror Audit + Mobile 390px Real Chrome E2E verifying Switch Google Account UID Update, Sign Out -> Login Button Recovery, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-232",
+      "category": "フラッシュカード画面(index.html) 直感2ペイン目次＋2ステップ前面カード遷移・PC純白左縦レール・スマホ4等分省スクロール下線タブ刷新",
+      "requirement": "新規生徒が『基本フレーズ』を迷わず0.5秒で見つけられるよう、index.html/js/app.js(+public/)のフラッシュカード画面を純白背景(#FFFFFF)・角四角辞書スタイル(rounded-md/8px)・レベル帯＆選択中クリア紺ブルー(#E8EFF8/#E6EEF8/#283655・左の濃い縦棒なし)へ刷新する。①PC(>=768px)はクリーンホワイト左縦レール(#fcMainNav: 92px)＋ヘッダー言語同期セレクト(#headerLangSelect)、スマホ(<768px)は340px〜375pxでもJLPTがはみ出ない4等分コンパクト下線タブ(高さ40px・My List件数のみ2行目)とする。②PC・スマホ共通で初期表示は『2ペイン目次(#fcDirectoryView: N5①〜N4完レール＋右単元一覧・初期表示で1基本フレーズ可視)』とし、単元選択で前面フラッシュカード(#fcStudyStage)へ切り替わり左上に『← 一覧に戻る(#btnBackToUnitDirectory)』を表示する。③My Custom Deckはキラキラアイコンなしで明るく薄い黄色(#FFFDF0/#EFE29E)とし、スマホではShuffle Allと1行横並びで1画面省スクロール設計とする",
+      "automated_check": "verify_all_regressions.py:G216 (Static/Mirror Audit + PC 1280px & Mobile 375px/340px Real Chrome E2E verifying Clean White Left Rail, 4-Col Non-Overflow Mobile Underline Tabs with 2nd-Line Mylist Count, Initial 2-Pane Directory Showing Basic Phrases, 2-Step Front Card Transition & Top-Left Back Button, Bright Light-Yellow No-Sparkles Custom Deck, and Zero Overflow)"
     }
   ]
 }

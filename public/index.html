@@ -692,7 +692,8 @@
     }
 
     /* ========================================================================
-       FIX-159: 案1-B 確定版（純白背景 × 元ヘッダー＆元タブバー維持 × カード部のみ角丸16px・影なし）
+       FIX-159 / FIX-232: 純白背景 × 角四角・辞書スタイル × クリア紺ブルー選択色
+       PC: 左クリーンホワイト縦レール / スマホ: 4等分コンパクト下線タブ / 2ペイン目次 → 前面カード
        ======================================================================== */
     body.bg-pageBg {
       background-color: #FFFFFF !important;
@@ -701,51 +702,174 @@
     a:focus:not(:focus-visible) {
       outline: none !important;
     }
+    #fcAppShell {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      background-color: #FFFFFF;
+    }
+    #fcMainNav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      background: #FFFFFF;
+      border-bottom: 1px solid #DCDFE4;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .fc-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 0 3px;
+      color: #667085;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .fc-nav-btn-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .fc-nav-btn-label {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .fc-nav-mylist-count {
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      margin-top: 2px;
+      color: #667085;
+      opacity: 0.88;
+    }
+    .fc-nav-btn.fc-nav-active {
+      color: #283655;
+    }
+    .fc-nav-btn.fc-nav-active .fc-nav-mylist-count {
+      color: #283655;
+    }
+    @media (max-width: 767px) {
+      .fc-nav-btn.fc-nav-active::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: 0;
+        height: 2.5px;
+        background: #283655;
+      }
+      .fc-nav-btn svg {
+        width: 14px !important;
+        height: 14px !important;
+      }
+    }
     @media (min-width: 768px) {
+      #fcAppShell {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      #fcMainNav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 92px;
+        height: auto;
+        background: #FFFFFF;
+        border-bottom: none;
+        border-right: 1px solid #DCDFE4;
+        padding: 16px 10px;
+        gap: 8px;
+      }
+      .fc-nav-btn {
+        height: auto;
+        width: 100%;
+        padding: 11px 6px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        gap: 4px;
+      }
+      .fc-nav-btn:hover {
+        background: #F5F7FA;
+        color: #283655;
+      }
+      .fc-nav-btn-row {
+        flex-direction: column;
+        gap: 5px;
+      }
+      .fc-nav-btn-label {
+        font-size: 11px;
+      }
+      .fc-nav-btn svg {
+        width: 18px !important;
+        height: 18px !important;
+      }
+      .fc-nav-mylist-count {
+        margin-top: 2px;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #FFFFFF;
+        color: #283655;
+        border: 1px solid #CED8E6;
+        opacity: 1;
+      }
+      .fc-nav-btn.fc-nav-active {
+        background: #E6EEF8;
+        color: #283655;
+        border: 1px solid #9BB1D0;
+      }
       body.bg-pageBg #mainContainer {
         width: 100% !important;
-        max-width: 1152px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
+        max-width: none !important;
         transition: none !important;
       }
       body.bg-pageBg #viewFlashcards:not(.hidden) {
         width: 100% !important;
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: flex-start !important;
-      }
-      body.bg-pageBg #viewFlashcards:not(.hidden) > section {
-        flex: 1 1 auto !important;
-        max-width: none !important;
-        min-width: 0 !important;
+        display: block !important;
       }
       body.bg-pageBg #flashcardElement {
         width: 100% !important;
       }
     }
+    .fc-thin-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+    .fc-thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .fc-thin-scroll::-webkit-scrollbar-thumb { background: #C2CEE0; border-radius: 3px; }
+
+    /* FIX-232: Sharp editorial square flashcard & buttons on pure white canvas */
     body.bg-pageBg #flashcardElement {
       border: none !important;
       background: transparent !important;
       box-shadow: none !important;
-      border-radius: 16px !important;
+      border-radius: 8px !important;
     }
     body.bg-pageBg #cardFront,
     body.bg-pageBg #cardBack {
-      border-radius: 16px !important;
+      border-radius: 8px !important;
       border: 1.5px solid #283655 !important;
       box-shadow: none !important;
       overflow: hidden !important;
     }
-    body.bg-pageBg #vocabSidebar > div {
-      border-radius: 2px !important;
-      border: 1px solid #DDE2EB !important;
-      border-top: 2px solid #283655 !important;
-      box-shadow: none !important;
-    }
     body.bg-pageBg #btnMarkReview,
     body.bg-pageBg #btnMarkKnown {
-      border-radius: 4px !important;
+      border-radius: 6px !important;
     }
 
     /* Unified Plan D Minimal White-Pill Text Selection Toolbar */
@@ -820,39 +944,39 @@
 </head>
 <body class="bg-pageBg text-darkNavyText min-h-screen flex flex-col antialiased select-none">
 
-  <!-- Top Navigation Header (Plan A: Home Unified White Header + Indigo Search Pill) -->
-  <header class="sticky top-0 z-40 bg-white text-darkNavyText border-b border-softBorder shadow-[0_1px_2px_rgba(30,31,38,0.03)]">
-    <div class="max-w-5xl mx-auto px-2 sm:px-4 h-[52px] sm:h-[62px] flex items-center justify-between gap-1.5 sm:gap-3">
+  <!-- Top Navigation Header (FIX-232: Pure White Editorial Sharp Header) -->
+  <header class="sticky top-0 z-40 bg-white text-darkNavyText border-b border-[#DCDFE4]">
+    <div class="w-full px-2 sm:px-4 h-[44px] md:h-[54px] flex items-center justify-between gap-1.5 sm:gap-2.5">
     <!-- Left Section: Hamburger Menu & Home Button -->
     <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
-      <button id="btnOpenMenuDrawer" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy flex items-center justify-center transition active:scale-95" title="Menu">
-        <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+      <button id="btnOpenMenuDrawer" class="w-7 h-7 md:w-8 md:h-8 rounded-md border border-[#DCDFE4] bg-white hover:border-deepNavy hover:bg-[#E6EEF8] text-darkNavyText hover:text-deepNavy flex items-center justify-center transition active:scale-95" title="Menu">
+        <i data-lucide="menu" class="w-4 h-4"></i>
       </button>
-      <a href="app.html" id="btnHeaderHome" class="h-8 sm:h-9 px-2 sm:px-3 rounded-xl border border-softBorder bg-white hover:border-deepNavy hover:bg-lightBlueBg text-darkNavyText hover:text-deepNavy text-xs font-bold flex items-center space-x-1.5 transition active:scale-95" style="text-decoration:none;" title="ホームに戻る (Back to Home)">
-        <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+      <a href="app.html" id="btnHeaderHome" class="h-7 md:h-8 px-2 sm:px-2.5 rounded-md border border-[#DCDFE4] bg-white hover:border-deepNavy hover:bg-[#E6EEF8] text-darkNavyText hover:text-deepNavy text-xs font-bold flex items-center space-x-1.5 transition active:scale-95" style="text-decoration:none;" title="ホームに戻る (Back to Home)">
+        <i data-lucide="home" class="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0"></i>
         <span id="btnHeaderHomeLabel" class="hidden sm:inline">ホーム</span>
       </a>
-      <span id="headerStudentBadge" class="hidden lg:inline-block text-[11px] text-indigoMid font-bold bg-lightBlueBg border border-pastelBorder px-2.5 py-0.5 rounded-full">Guest</span>
+      <span id="headerStudentBadge" class="hidden lg:inline-block text-[11px] text-deepNavy font-bold bg-[#E6EEF8] border border-[#CED8E6] px-2.5 py-0.5 rounded-[4px]">Guest</span>
     </div>
 
-    <!-- Center Section: Integrated Search Bar (Home-style Indigo Pill) -->
+    <!-- Center Section: Integrated Search Bar (Sharp Editorial Square) -->
     <div class="flex-1 min-w-0 max-w-md relative flex items-center">
-      <input type="text" id="globalTopSearchInput" placeholder="Search words..." class="w-full min-w-0 text-xs sm:text-sm py-1.5 sm:py-2 pl-7 sm:pl-[38px] pr-6 sm:pr-8 rounded-full border-[1.5px] sm:border-2 border-deepNavy bg-white text-darkNavyText placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lightBlueBg transition">
-      <i data-lucide="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-deepNavy absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-      <button id="btnClearTopSearch" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-deepNavy hidden" title="Clear">
-        <i data-lucide="x" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+      <input type="text" id="globalTopSearchInput" placeholder="Search words..." class="w-full min-w-0 text-[11.5px] md:text-xs h-7 md:h-8 pl-7 md:pl-8 pr-6 md:pr-8 rounded-md border-[1.5px] border-deepNavy bg-white text-darkNavyText placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E6EEF8] transition">
+      <i data-lucide="search" class="w-3.5 h-3.5 text-deepNavy absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+      <button id="btnClearTopSearch" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-deepNavy hidden" title="Clear">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
       </button>
 
       <!-- Search Results Floating Dropdown (スマホ画面では全幅で大きく表示し、PCでは検索窓真下に表示) -->
-      <div id="searchDropdownContainer" class="hidden fixed left-2 right-2 sm:left-4 sm:right-4 top-[54px] sm:top-[60px] md:absolute md:left-0 md:right-0 md:top-full mt-1.5 bg-white rounded-2xl border-2 border-pastelBorder shadow-2xl max-h-[72vh] overflow-y-auto z-50 p-2.5 sm:p-4 space-y-2.5">
+      <div id="searchDropdownContainer" class="hidden fixed left-2 right-2 sm:left-4 sm:right-4 top-[48px] md:absolute md:left-0 md:right-0 md:top-full mt-1.5 bg-white rounded-lg border-[1.5px] border-[#9BB1D0] shadow-xl max-h-[72vh] overflow-y-auto z-50 p-2.5 sm:p-4 space-y-2.5">
         <!-- Dynamically rendered search results -->
       </div>
     </div>
 
-    <!-- Right Section: Auto Audio, Furigana, Help Guide, Admin Settings -->
-    <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
+    <!-- Right Section: Auto Audio, Furigana, Header Lang (PC), Help Guide, Admin Settings -->
+    <div class="flex items-center space-x-1 sm:space-x-1.5 shrink-0">
       <!-- 【PC版】自動再生 (Auto Audio) Toggle Switch -->
-      <div class="hidden md:flex items-center space-x-2 px-2.5 py-1.5 rounded-xl border border-softBorder bg-[#F5F7FA] hover:border-pastelBorder hover:bg-lightBlueBg cursor-pointer select-none transition" id="containerToggleAutoAudio" title="自動再生 (ON / OFF)">
+      <div class="hidden md:flex items-center space-x-2 px-2.5 py-1 rounded-md border border-[#DCDFE4] bg-[#FAFAF8] hover:border-[#9BB1D0] hover:bg-[#E6EEF8] cursor-pointer select-none transition" id="containerToggleAutoAudio" title="自動再生 (ON / OFF)">
         <span class="text-[11px] font-bold text-darkNavyText tracking-tight hidden sm:inline">自動再生</span>
         <div id="btnToggleAutoAudio" class="toggle-pill-track is-off" role="switch" aria-checked="false">
           <span class="toggle-pill-text toggle-pill-text-on">ON</span>
@@ -862,8 +986,8 @@
       </div>
 
       <!-- 【PC版】ふりがな (Furigana) Toggle Switch -->
-      <div class="hidden md:flex items-center space-x-2 px-2.5 py-1.5 rounded-xl border border-softBorder bg-[#F5F7FA] hover:border-pastelBorder hover:bg-lightBlueBg cursor-pointer select-none transition" id="containerToggleFurigana" title="ふりがな (ON / OFF)">
-        <span class="text-[11px] font-bold text-darkNavyText tracking-tight hidden sm:inline">ふりがな</span>
+      <div class="hidden md:flex items-center space-x-2 px-2.5 py-1 rounded-md border border-[#CED8E6] bg-[#E6EEF8] hover:border-deepNavy cursor-pointer select-none transition" id="containerToggleFurigana" title="ふりがな (ON / OFF)">
+        <span class="text-[11px] font-bold text-deepNavy tracking-tight hidden sm:inline">ふりがな</span>
         <div id="btnToggleFurigana" class="toggle-pill-track is-on" role="switch" aria-checked="true">
           <span class="toggle-pill-text toggle-pill-text-on">ON</span>
           <span class="toggle-pill-text toggle-pill-text-off">OFF</span>
@@ -871,185 +995,200 @@
         </div>
       </div>
 
+      <!-- 【PC版】ヘッダー言語切替（単元一覧・全タブからも即切替可・#cardLangSelect と完全同期） -->
+      <select id="headerLangSelect" title="言語選択 (12言語対応)" aria-label="ヘッダー言語選択" class="hidden md:inline-block fc-lang-select-styled shrink-0 h-8 pl-2.5 pr-6 rounded-md border border-[#DCDFE4] bg-white text-deepNavy font-extrabold hover:border-deepNavy transition text-[11px] focus:outline-none cursor-pointer max-w-[120px]">
+        <option value="en">English</option>
+        <option value="id">Indonesia</option>
+        <option value="ko">한국어</option>
+        <option value="zh_HK">廣東話</option>
+        <option value="es">Español</option>
+        <option value="th">ภาษาไทย</option>
+        <option value="zh_CN">简体中文</option>
+        <option value="zh_TW">繁體中文</option>
+        <option value="de">Deutsch</option>
+        <option value="ja">日本語</option>
+        <option value="fr">Français</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+
       <!-- 【スマホ版】自動音声ボタン -->
-      <button id="btnToggleAutoAudioMobile" class="md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-softBorder bg-[#F5F7FA] hover:border-deepNavy text-slate-500 flex items-center justify-center transition active:scale-95" title="自動音声 (ON / OFF)">
+      <button id="btnToggleAutoAudioMobile" class="md:hidden w-7 h-7 rounded-[4px] border border-[#DCDFE4] bg-[#FAFAF8] hover:border-deepNavy text-slate-500 flex items-center justify-center transition active:scale-95" title="自動音声 (ON / OFF)">
         <i id="iconToggleAutoAudioMobile" data-lucide="volume-x" class="w-3.5 h-3.5 text-slate-400"></i>
       </button>
 
       <!-- 【スマホ版】ふりがなボタン（「あ」） -->
-      <button id="btnToggleFuriganaMobile" class="md:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-deepNavy bg-deepNavy text-white flex items-center justify-center transition active:scale-95" title="ふりがな (ON / OFF)">
-        <span id="labelToggleFuriganaMobile" class="text-xs font-black leading-none font-jp text-white">あ</span>
+      <button id="btnToggleFuriganaMobile" class="md:hidden w-7 h-7 rounded-[4px] border border-deepNavy bg-deepNavy text-white flex items-center justify-center transition active:scale-95" title="ふりがな (ON / OFF)">
+        <span id="labelToggleFuriganaMobile" class="text-[11px] font-black leading-none font-jp text-white">あ</span>
       </button>
 
       <!-- ? 使い方ガイド (Help Guide) Button -->
-      <button id="btnHelpGuide" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full border-[1.5px] border-indigoMid bg-white hover:bg-deepNavy hover:border-deepNavy text-darkNavyText hover:text-white flex items-center justify-center transition active:scale-95" title="使い方ガイド">
-        <span class="text-xs sm:text-sm font-black leading-none">?</span>
+      <button id="btnHelpGuide" class="w-7 h-7 md:w-8 md:h-8 rounded-[4px] md:rounded-md border border-deepNavy bg-white hover:bg-deepNavy text-darkNavyText hover:text-white flex items-center justify-center transition active:scale-95" title="使い方ガイド">
+        <span class="text-xs font-black leading-none">?</span>
       </button>
 
       <!-- Quick Action: Teacher Dashboard & Student Manager (先生ログイン時のみ表示・生徒はホームのログインを自動引き継ぎ) -->
-      <button id="userBtn" class="hidden w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-lightBlueBg hover:bg-deepNavy border border-pastelBorder hover:border-deepNavy text-deepNavy hover:text-white items-center justify-center transition active:scale-95" title="先生ダッシュボード・生徒管理">
+      <button id="userBtn" class="hidden w-7 h-7 md:w-8 md:h-8 rounded-[4px] md:rounded-md bg-[#E6EEF8] hover:bg-deepNavy border border-[#CED8E6] hover:border-deepNavy text-deepNavy hover:text-white items-center justify-center transition active:scale-95" title="先生ダッシュボード・生徒管理">
         <i data-lucide="settings" class="w-4 h-4"></i>
       </button>
     </div>
     </div>
   </header>
 
-  <!-- Navigation Tabs (Plan A: Home Unified Deep Indigo Ribbon Bar + Right Card Controls) -->
-  <div class="w-full bg-deepNavy text-white">
-    <div class="max-w-6xl mx-auto px-2 sm:px-4 py-1.5 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-3 w-full">
-      <nav class="flex justify-center md:justify-start text-[11px] sm:text-xs font-bold gap-1 sm:gap-2 flex-1 min-w-0 overflow-x-auto no-scrollbar">
-        <button id="navStudy" class="flex-1 md:flex-none md:min-w-[116px] max-w-[160px] py-1.5 px-2 sm:px-3.5 rounded-lg text-white bg-white/20 border border-white/25 flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
-          <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
-          <span id="navStudyLabel">カード</span>
-        </button>
-        <button id="navQuiz" class="flex-1 md:flex-none md:min-w-[104px] max-w-[160px] py-1.5 px-2 sm:px-3.5 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
-          <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
-          <span id="navQuizLabel">テスト</span>
-        </button>
-        <button id="navMylist" class="flex-1 md:flex-none md:min-w-[128px] max-w-[160px] py-1.5 px-2 sm:px-3.5 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
-          <i data-lucide="star" class="w-3.5 h-3.5 text-[#FFF4C2] shrink-0"></i>
-          <span><span id="navMylistLabel">マイリスト</span> (<span id="mylistCountBadge">0</span>)</span>
-        </button>
-        <button id="navJlpt" class="flex-1 md:flex-none md:min-w-[96px] max-w-[160px] py-1.5 px-2 sm:px-3.5 rounded-lg border border-transparent hover:bg-white/10 text-white/80 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition shrink-0 whitespace-nowrap">
-          <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
-          <span id="navJlptLabel">JLPT</span>
-        </button>
-      </nav>
-      <!-- 右横: シャッフル ＆ 英⇄日切替 ＆ 12言語プルダウン（カード上バーをなくして初期表示で下ボタンまで全表示・タブ連動） -->
-      <div id="ribbonCardControls" class="flex items-center justify-start md:justify-end gap-1.5 sm:gap-2 shrink-0 border-t border-white/10 pt-1.5 md:border-t-0 md:pt-0">
-        <button id="btnShuffleCurrent" type="button" class="shrink-0 h-8 flex items-center gap-1 px-2.5 sm:px-3 rounded-full border border-white/30 bg-white/15 hover:bg-white/25 text-white font-bold text-[11.5px] whitespace-nowrap transition active:scale-95 cursor-pointer" title="シャッフル">
-          <i data-lucide="shuffle" class="w-3.5 h-3.5 text-white shrink-0"></i>
-          <span id="btnShuffleCurrentLabel">シャッフル</span>
-        </button>
-        <button id="btnToggleReverse" type="button" class="shrink-0 h-8 flex items-center gap-1 px-2.5 sm:px-3 rounded-full border border-white/30 bg-white/15 hover:bg-white/25 text-white font-bold text-[11.5px] whitespace-nowrap transition active:scale-95 cursor-pointer" title="表裏切替">
-          <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 shrink-0"></i><span id="reverseModeLabel">英 ⇄ 日</span>
-        </button>
-        <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="fc-lang-select-styled shrink-0 h-8 pl-2.5 sm:pl-3 pr-6 sm:pr-7 rounded-full border border-white/30 bg-white text-darkNavyText font-bold hover:border-white transition text-[11px] sm:text-[11.5px] focus:outline-none focus:ring-1 focus:ring-white cursor-pointer max-w-[132px] ml-auto md:ml-0">
-          <option value="en">English</option>
-          <option value="id">Indonesia</option>
-          <option value="ko">한국어</option>
-          <option value="zh_HK">廣東話</option>
-          <option value="es">Español</option>
-          <option value="th">ภาษาไทย</option>
-          <option value="zh_CN">简体中文</option>
-          <option value="zh_TW">繁體中文</option>
-          <option value="de">Deutsch</option>
-          <option value="ja">日本語</option>
-          <option value="fr">Français</option>
-          <option value="vi">Tiếng Việt</option>
-        </select>
+  <!-- APP SHELL (PC: Clean White Left Vertical Rail + Main / Mobile: Compact 4-Col Underline Tabs + Main) -->
+  <div id="fcAppShell">
+    <nav id="fcMainNav" aria-label="学習モード切替">
+      <button id="navStudy" type="button" class="fc-nav-btn fc-nav-active whitespace-nowrap">
+        <span class="fc-nav-btn-row">
+          <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+          <span id="navStudyLabel" class="fc-nav-btn-label">カード</span>
+        </span>
+      </button>
+      <button id="navQuiz" type="button" class="fc-nav-btn whitespace-nowrap">
+        <span class="fc-nav-btn-row">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i>
+          <span id="navQuizLabel" class="fc-nav-btn-label">テスト</span>
+        </span>
+      </button>
+      <button id="navMylist" type="button" class="fc-nav-btn whitespace-nowrap">
+        <span class="fc-nav-btn-row">
+          <i data-lucide="star" class="w-4 h-4 shrink-0 text-[#D49B1A]"></i>
+          <span id="navMylistLabel" class="fc-nav-btn-label">マイリスト</span>
+        </span>
+        <span class="fc-nav-mylist-count">(<span id="mylistCountBadge">0</span>)</span>
+      </button>
+      <button id="navJlpt" type="button" class="fc-nav-btn whitespace-nowrap">
+        <span class="fc-nav-btn-row">
+          <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+          <span id="navJlptLabel" class="fc-nav-btn-label">JLPT</span>
+        </span>
+      </button>
+    </nav>
+
+  <!-- MAIN APP CONTAINER (PC & Mobile: Pure White Canvas, 2-Step Directory → Front Flashcard) -->
+  <main id="mainContainer" class="flex-1 min-w-0 w-full bg-white px-2 md:px-6 pt-2 md:pt-5 pb-4 transition-all">
+
+    <!-- ==================== VIEW 1: FLASHCARDS (STEP 1: 2-PANE DIRECTORY / STEP 2: FRONT FLASHCARD) ==================== -->
+    <div id="viewFlashcards" class="w-full">
+
+      <!-- Legacy DOM Compatibility Hooks (Hidden, zero visual height) -->
+      <aside id="vocabSidebar" class="hidden" aria-hidden="true" style="display:none !important;"></aside>
+      <button type="button" id="mobileFolderToggleBar" class="hidden" aria-hidden="true" style="display:none !important;">
+        <span id="mobileFolderToggleLabel">Select Folder</span>
+        <span id="mobileFolderToggleBadge">一覧</span>
+        <span id="mobileFolderToggleChev"></span>
+      </button>
+      <div id="folderOverviewPanel" class="hidden" aria-hidden="true" style="display:none !important;">
+        <div id="folderButtonsContainerMobile"></div>
       </div>
-    </div>
-  </div>
+      <div id="unitListPanel" class="hidden" aria-hidden="true" style="display:none !important;">
+        <button id="btnBackToFolders" type="button"><span id="btnBackToFoldersLabel">Back</span></button>
+        <span id="currentFolderTitle"></span>
+        <p id="unitSelectHint"></p>
+        <button id="btnStudyEntireFolder" type="button"><span id="btnStudyEntireFolderLabel">Study All</span></button>
+        <button id="btnTestEntireFolder" type="button"><span id="btnTestEntireFolderLabel">Test</span></button>
+        <div id="unitButtonsContainer"></div>
+      </div>
+      <div id="activeStudyHeader" class="hidden" aria-hidden="true" style="display:none !important;">
+        <span id="activeStudySectionName">Unit Name</span>
+        <span id="activeStudyFolderName">Stage</span>
+      </div>
 
-  <!-- MAIN APP CONTAINER (PC: 2-Column Responsive Layout / Mobile: 1-Column) -->
-  <main id="mainContainer" class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 pt-2.5 pb-28 sm:pb-4 transition-all">
-
-    <!-- ==================== VIEW 1: FLASHCARDS + VOCAB DICTIONARY ==================== -->
-    <div id="viewFlashcards" class="w-full flex flex-col md:flex-row md:items-start gap-4">
-
-      <!-- LEFT COLUMN: SIDEBAR FOLDERS & UNITS (Hidden on Mobile, Balanced on Tablet md:, Wider on Desktop lg:) -->
-      <aside id="vocabSidebar" class="hidden md:block w-full md:w-[292px] lg:w-80 xl:w-96 shrink-0 space-y-2">
-        <div class="bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2.5">
-          <div class="flex items-center justify-between pb-2 border-b border-softBorder">
-            <span id="folderOverviewTitle" class="text-xs font-extrabold text-darkNavyText">Select Folder</span>
-            <button id="btnShuffleAll" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:border-deepNavy hover:text-white flex items-center space-x-1 transition">
-              <i data-lucide="shuffle" class="w-3 h-3"></i>
-              <span id="btnShuffleAllLabel">Shuffle All Units</span>
+      <!-- STEP 1: 2-PANE CURRICULUM DIRECTORY (PC: Spacious Max-W-3XL / Mobile: Ultra-Compact Low-Scroll) -->
+      <div id="fcDirectoryView" class="w-full md:max-w-3xl md:mx-auto">
+        <div class="bg-white md:border md:border-[#DCDFE4] md:rounded-lg md:p-5 space-y-1.5 md:space-y-3.5">
+          <!-- PC Directory Header Row -->
+          <div class="hidden md:flex items-center justify-between gap-2 pb-2.5 border-b border-[#DCDFE4]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="folderOverviewTitle" class="text-base font-extrabold text-[#181C24]">Select Unit</span>
+              <span id="fcDirectorySubtitle" class="text-[11px] font-medium text-[#667085]">学習する単元を選んでください</span>
+            </div>
+            <button id="btnShuffleAll" type="button" class="px-3 py-1.5 text-xs font-extrabold rounded-md bg-[#E6EEF8] border border-[#CED8E6] text-[#283655] hover:bg-[#283655] hover:border-[#283655] hover:text-white flex items-center gap-1.5 transition cursor-pointer shrink-0">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span id="btnShuffleAllLabel">Shuffle All</span>
             </button>
           </div>
-          <div class="flex flex-col space-y-2.5 max-h-[calc(100vh-180px)] overflow-y-auto pr-1 pb-24" id="folderButtonsContainer">
-            <!-- Dynamically populated vertical accordion folders -->
-          </div>
-        </div>
-      </aside>
 
-      <!-- RIGHT COLUMN: INTERACTIVE FLASHCARD CORE -->
-      <section class="flex-1 w-full min-w-0 max-w-md mx-auto md:max-w-none flex flex-col justify-start">
-        
-        <!-- Folder / Unit Panels & Active Study Strip -->
-        <div class="mb-1.5 md:mb-0 space-y-2">
-          <!-- Mobile 1-Row Compact Folder Picker Bar (初期表示でカード本体をすぐ見せ、タップでフォルダ一覧を開閉) -->
-          <button type="button" id="mobileFolderToggleBar" class="md:hidden w-full bg-white hover:bg-[#F5F7FA] rounded-2xl px-3.5 py-2 border border-softBorder shadow-[0_2px_8px_rgba(30,31,38,0.03)] flex items-center justify-between gap-2 transition active:scale-[0.99] cursor-pointer" aria-expanded="false">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-7 h-7 rounded-xl bg-lightBlueBg border border-pastelBorder text-deepNavy flex items-center justify-center shrink-0">
-                <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
-              </span>
-              <span id="mobileFolderToggleLabel" class="text-xs font-extrabold text-darkNavyText truncate">Select Folder / Units</span>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span id="mobileFolderToggleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lightBlueBg text-deepNavy border border-pastelBorder whitespace-nowrap">一覧</span>
-              <i data-lucide="chevron-down" id="mobileFolderToggleChev" class="w-4 h-4 text-indigoMid transition-transform duration-200"></i>
-            </div>
-          </button>
-
-          <!-- LEVEL 1: Folder Card Grid (Mobile collapsible drawer panel) -->
-          <div id="folderOverviewPanel" class="hidden md:hidden bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2.5">
-            <div class="flex items-center justify-between pb-2 border-b border-softBorder">
-              <span id="folderOverviewTitleMobile" class="text-xs font-extrabold text-darkNavyText">Select Folder</span>
-              <button id="btnShuffleAllMobile" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:border-deepNavy hover:text-white flex items-center space-x-1 transition">
-                <i data-lucide="shuffle" class="w-3 h-3"></i>
-                <span>Shuffle All Units</span>
-              </button>
-            </div>
-            <div class="flex flex-col space-y-2.5 pb-1" id="folderButtonsContainerMobile">
-              <!-- Dynamically populated vertical accordion folders on mobile -->
-            </div>
+          <!-- Top Strip: Custom Deck + Mobile Shuffle All in 1 Ultra-Compact Row -->
+          <div id="fcDirTopStrip" class="flex items-center gap-1.5 md:block">
+            <div id="fcCustomDeckSlot" class="flex-1 min-w-0 empty:hidden"></div>
+            <div id="fcMobileTitleFallback" class="md:hidden flex-1 min-w-0 text-xs font-extrabold text-[#181C24] px-1 truncate">Select Unit</div>
+            <button id="btnShuffleAllMobile" type="button" class="md:hidden h-[36px] px-2.5 rounded-md bg-[#E6EEF8] border border-[#CED8E6] text-[#283655] hover:bg-[#283655] hover:text-white text-[11px] font-extrabold flex items-center gap-1 shrink-0 cursor-pointer transition">
+              <i data-lucide="shuffle" class="w-3 h-3"></i>
+              <span>All</span>
+            </button>
           </div>
 
-          <!-- LEVEL 2: Unit List Panel -->
-          <div id="unitListPanel" class="hidden bg-white rounded-2xl p-3.5 border border-softBorder shadow-[0_2px_10px_rgba(30,31,38,0.03)] space-y-2">
-            <div class="flex items-center justify-between pb-1.5 border-b border-softBorder">
-              <button id="btnBackToFolders" class="text-xs font-bold text-deepNavy hover:underline flex items-center space-x-1 transition">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                <span id="btnBackToFoldersLabel">Back to Folders</span>
-              </button>
-              <span id="currentFolderTitle" class="text-xs font-bold text-darkNavyText">Stage 1-10</span>
+          <!-- 2-Pane Index Box (Left Level Rail = Style ② Blue / Right Unit List = Style ① Sharp White) -->
+          <div id="folderButtonsContainer" class="flex border border-[#CED8E6] rounded-md overflow-hidden bg-white">
+            <!-- Left Level Rail (N5 ① 〜 N4 完) -->
+            <div id="fcLevelRail" class="w-[56px] md:w-[104px] shrink-0 bg-[#E8EFF8] border-r border-[#CED8E6] flex flex-col">
+              <!-- Populated dynamically by renderFolderOverview() -->
             </div>
-            <div class="flex items-center justify-between">
-              <p id="unitSelectHint" class="text-[11px] text-slate-500 font-medium">Select a unit to study</p>
-              <div class="flex items-center space-x-1">
-                <button id="btnStudyEntireFolder" class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-deepNavy text-white hover:bg-deepNavyHover flex items-center space-x-1 shadow-xs transition" title="Study all words in this folder">
-                  <i data-lucide="play" class="w-3 h-3 fill-white"></i>
-                  <span id="btnStudyEntireFolderLabel">Study All</span>
-                </button>
-                <button id="btnTestEntireFolder" class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-[#EAF7F5] border border-[#A7DCD7] text-[#0B6B63] hover:bg-[#DFF2EF] flex items-center space-x-1 transition" title="Quiz this folder">
-                  <i data-lucide="check-circle-2" class="w-3 h-3 text-[#0E877D]"></i>
-                  <span id="btnTestEntireFolderLabel">Test</span>
-                </button>
+            <!-- Right Folder Header + Unit Rows -->
+            <div class="flex-1 min-w-0 flex flex-col bg-white">
+              <div id="fcFolderPaneHeader" class="px-2 py-1.5 md:px-4 md:py-2.5 bg-[#FAFAF8] border-b border-[#DCDFE4] flex items-center justify-between gap-1.5 flex-wrap shrink-0">
+                <!-- Active folder title + Study All / Quiz buttons -->
+              </div>
+              <div id="fcUnitsList" class="p-1 md:p-2.5 space-y-0.5 md:space-y-1 max-h-[calc(100dvh-185px)] md:max-h-[450px] overflow-y-auto fc-thin-scroll">
+                <!-- Populated dynamically by renderFolderOverview() -->
               </div>
             </div>
-            <div id="unitButtonsContainer" class="space-y-1.5 max-h-[65vh] sm:max-h-[500px] overflow-y-auto pr-1 pb-24">
-              <!-- Dynamically populated units -->
-            </div>
           </div>
+        </div>
+      </div>
 
-          <!-- LEVEL 3: Active Card Study Header (カード上部バー＆テストボタンは撤去・現在単元名参照のDOM互換のみ非表示保持) -->
-          <div id="activeStudyHeader" class="hidden" aria-hidden="true" style="display:none !important;">
-            <span id="activeStudySectionName">Unit Name</span>
-            <span id="activeStudyFolderName">Stage</span>
+      <!-- STEP 2: FULL FRONT FLASHCARD STAGE (Hidden until user selects a unit / deck) -->
+      <section id="fcStudyStage" class="hidden w-full md:max-w-3xl md:mx-auto flex-col justify-start">
+
+        <!-- Top Study Action Bar: Left = ← Back to Unit Directory / Right = Card Controls (#ribbonCardControls) -->
+        <div class="w-full mb-2 md:mb-3 flex items-center justify-between gap-1.5 md:gap-2 flex-wrap">
+          <button id="btnBackToUnitDirectory" type="button" class="h-7 md:h-8 px-2.5 md:px-3 rounded-md bg-white border-[1.5px] border-[#283655] hover:bg-[#283655] text-[#283655] hover:text-white text-[11px] md:text-xs font-extrabold flex items-center gap-1 transition active:scale-95 cursor-pointer shrink-0 whitespace-nowrap">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0"></i>
+            <span id="btnBackToUnitDirectoryLabel">一覧に戻る</span>
+          </button>
+
+          <div id="ribbonCardControls" class="flex items-center justify-end gap-1 md:gap-1.5 shrink-0 flex-wrap">
+            <button id="btnShuffleCurrent" type="button" class="shrink-0 h-7 md:h-8 flex items-center gap-1 px-2 md:px-2.5 rounded-md border border-[#DCDFE4] bg-white hover:border-[#283655] hover:bg-[#E6EEF8] text-[#283655] font-bold text-[11px] md:text-xs whitespace-nowrap transition active:scale-95 cursor-pointer" title="シャッフル">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5 text-[#283655] shrink-0"></i>
+              <span id="btnShuffleCurrentLabel" class="hidden sm:inline">シャッフル</span>
+            </button>
+            <button id="btnToggleReverse" type="button" class="shrink-0 h-7 md:h-8 flex items-center gap-1 px-2 md:px-2.5 rounded-md border border-[#DCDFE4] bg-white hover:border-[#283655] hover:bg-[#E6EEF8] text-[#283655] font-bold text-[11px] md:text-xs whitespace-nowrap transition active:scale-95 cursor-pointer" title="表裏切替">
+              <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 shrink-0"></i><span id="reverseModeLabel">英 ⇄ 日</span>
+            </button>
+            <select id="cardLangSelect" title="言語選択 (12言語対応)" aria-label="言語選択" class="fc-lang-select-styled shrink-0 h-7 md:h-8 pl-2 md:pl-2.5 pr-6 rounded-md border border-[#CED8E6] bg-[#E6EEF8] text-[#283655] font-extrabold hover:border-[#283655] transition text-[10.5px] md:text-[11px] focus:outline-none cursor-pointer max-w-[116px] md:max-w-[130px]">
+              <option value="en">English</option>
+              <option value="id">Indonesia</option>
+              <option value="ko">한국어</option>
+              <option value="zh_HK">廣東話</option>
+              <option value="es">Español</option>
+              <option value="th">ภาษาไทย</option>
+              <option value="zh_CN">简体中文</option>
+              <option value="zh_TW">繁體中文</option>
+              <option value="de">Deutsch</option>
+              <option value="ja">日本語</option>
+              <option value="fr">Français</option>
+              <option value="vi">Tiếng Việt</option>
+            </select>
           </div>
         </div>
 
-        <!-- Compact Direction & Language Bar (1/2310・進捗バー非表示、裏表切り替え＋言語選択プルダウンをスッキリ配置) -->
-        <!-- Card Top Bar: Mobile Mini Pager only (PC版は英⇄日・言語をネイビーバー右横へ移設済みのため0px) -->
+        <!-- Compact Direction & Language Bar (DOM compat hidden) -->
         <span id="cardProgressText" class="hidden" aria-hidden="true">1 / 50</span>
         <div class="hidden" aria-hidden="true">
           <div id="cardProgressBar" style="width: 0%;"></div>
         </div>
         <div class="hidden" aria-hidden="true">
-          <!-- スマホ専用: 1/2280等の数字ページャーは非表示（左右スワイプで直感操作・DOM互換維持） -->
-          <div id="mobileCardPager" class="hidden items-center gap-1 rounded-full px-1.5 py-0.5 bg-[#F1F5F9] border border-softBorder shrink-0" aria-hidden="true">
-            <button id="btnPrevMobile" type="button" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Previous" aria-label="Previous card">‹</button>
+          <div id="mobileCardPager" class="hidden items-center gap-1 rounded-md px-1.5 py-0.5 bg-[#F1F5F9] border border-softBorder shrink-0" aria-hidden="true">
+            <button id="btnPrevMobile" type="button" class="w-6 h-6 rounded-md bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition" title="Previous" aria-label="Previous card">‹</button>
             <span id="mobileCardPagerText" class="text-[11px] font-extrabold text-indigoMid px-1 tabular-nums">1 / 50</span>
-            <button id="btnNextMobile" type="button" class="w-6 h-6 rounded-full bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition shadow-2xs" title="Next" aria-label="Next card">›</button>
+            <button id="btnNextMobile" type="button" class="w-6 h-6 rounded-md bg-white text-deepNavy font-extrabold text-sm leading-none flex items-center justify-center active:scale-90 transition" title="Next" aria-label="Next card">›</button>
           </div>
         </div>
 
-        <!-- 3D FLIP CARD STAGE (PC/Tablet: 左右丸矢印 + ビューポート適合の拡大枠 / Mobile: 全幅スワイプ対応) -->
+        <!-- 3D FLIP CARD STAGE (PC/Tablet: 左右角四角矢印 + 拡大枠 / Mobile: 1画面収まりスワイプ対応) -->
         <div class="flex items-center gap-3 lg:gap-4 mt-0 mb-1">
-          <!-- PC/Tablet Left Circular Arrow (前へ) -->
-          <button id="btnPrev" type="button" class="hidden md:flex relative z-20 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white border-[1.5px] border-softBorder hover:border-deepNavy hover:bg-lightBlueBg text-deepNavy items-center justify-center transition shadow-xs active:scale-95 shrink-0 cursor-pointer select-none" title="Previous [←]" aria-label="Previous card">
+          <!-- PC/Tablet Left Arrow (前へ) -->
+          <button id="btnPrev" type="button" class="hidden md:flex relative z-20 w-10 h-10 lg:w-11 lg:h-11 rounded-md bg-white border border-[#DCDFE4] hover:border-deepNavy hover:bg-[#E6EEF8] text-deepNavy items-center justify-center transition active:scale-95 shrink-0 cursor-pointer select-none" title="Previous [←]" aria-label="Previous card">
             <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.5] shrink-0 pointer-events-none"></i>
             <span id="btnPrevLabel" class="sr-only">前へ</span>
           </button>
@@ -1059,22 +1198,22 @@
             <div id="swipeBadgeReview" class="swipe-badge-review">Next →</div>
             <div id="swipeBadgeLearned" class="swipe-badge-learned">← Back</div>
 
-            <div id="flashcardElement" class="relative w-full h-[370px] sm:h-[395px] md:h-[min(510px,calc(100vh-195px))] lg:h-[min(530px,calc(100vh-195px))] md:min-h-[420px] rounded-2xl transition-transform duration-500 transform-style-3d shadow-[0_8px_28px_rgba(40,54,85,0.08)] bg-white select-none">
+            <div id="flashcardElement" class="relative w-full h-[350px] sm:h-[385px] md:h-[min(510px,calc(100vh-195px))] lg:h-[min(530px,calc(100vh-195px))] md:min-h-[410px] rounded-lg transition-transform duration-500 transform-style-3d bg-white select-none">
 
             <!-- FRONT FACE -->
-            <div id="cardFront" class="fc-card-front-plan-a absolute inset-0 w-full h-full rounded-2xl p-5 pt-6 bg-white border-[1.5px] border-pastelBorder flex flex-col justify-between backface-hidden overflow-hidden">
+            <div id="cardFront" class="fc-card-front-plan-a absolute inset-0 w-full h-full rounded-lg p-5 pt-6 bg-white border-[1.5px] border-deepNavy flex flex-col justify-between backface-hidden overflow-hidden">
               <!-- Top 5px Progress Fill (Plan A-1) -->
               <div id="cardFrontProgressBar" class="absolute top-0 left-0 h-[5px] bg-deepNavy transition-all duration-300 pointer-events-none z-[2]" style="width: 0%;"></div>
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span id="frontCategoryBadge" class="text-xs px-3 py-1 rounded-full font-extrabold bg-lightBlueBg border border-pastelBorder text-deepNavy truncate">Category</span>
+                  <span id="frontCategoryBadge" class="text-xs px-2.5 py-1 rounded-[4px] font-extrabold bg-[#E6EEF8] border border-[#CED8E6] text-deepNavy truncate">Category</span>
                   <span id="frontCardCounter" class="text-xs font-medium text-[#8B97AD] tabular-nums tracking-tight shrink-0"></span>
                 </div>
                 <div class="flex items-center space-x-2 shrink-0">
-                  <button id="btnStarCurrent" title="マイリストに保存 / 解除" class="p-2 rounded-full bg-[#F5F7FA] hover:bg-[#FFF9E0] border border-softBorder text-slate-300 transition active:scale-95">
+                  <button id="btnStarCurrent" title="マイリストに保存 / 解除" class="p-2 rounded-[4px] bg-[#FAFAF8] hover:bg-[#FFFDF0] border border-[#DCDFE4] text-slate-300 transition active:scale-95">
                     <i data-lucide="star" class="w-5 h-5"></i>
                   </button>
-                  <button id="btnSpeakFront" class="hidden p-2.5 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white shadow-sm active:scale-95 transition" title="Audio">
+                  <button id="btnSpeakFront" class="hidden p-2 rounded-[4px] bg-deepNavy hover:bg-deepNavyHover text-white active:scale-95 transition" title="Audio">
                     <i data-lucide="volume-2" class="w-5 h-5"></i>
                   </button>
                 </div>
@@ -1084,30 +1223,30 @@
               <div class="my-auto text-center px-2">
                 <p id="frontReading" class="text-base sm:text-lg font-bold text-indigoMid tracking-wider mb-1.5 font-jp min-h-[1.5rem]"></p>
                 <h2 id="frontWord" class="text-3xl sm:text-4xl font-extrabold text-darkNavyText tracking-tight leading-snug">単語</h2>
-                <p id="frontSubtextRow" class="inline-flex items-center justify-center gap-1.5 text-xs text-[#6E7B91] font-medium mt-2.5">
+                <p id="frontSubtextRow" class="inline-flex items-center justify-center gap-1.5 text-xs text-[#667085] font-medium mt-2.5">
                   <i data-lucide="rotate-cw" class="w-3.5 h-3.5 shrink-0"></i>
                   <span id="frontSubtext">Tap to show answer</span>
                 </p>
               </div>
 
-              <!-- Vertical optical balance spacer (duplicate Tap to flip removed) -->
+              <!-- Vertical optical balance spacer -->
               <div class="h-4 shrink-0" aria-hidden="true"></div>
             </div>
 
             <!-- BACK FACE -->
-            <div id="cardBack" class="absolute inset-0 w-full h-full rounded-2xl p-5 bg-white flex flex-col justify-between rotate-y-180 backface-hidden overflow-y-auto no-scrollbar border-2 border-deepNavy">
-              <div class="flex items-center justify-between gap-2 pb-2 border-b border-softBorder">
+            <div id="cardBack" class="absolute inset-0 w-full h-full rounded-lg p-5 bg-white flex flex-col justify-between rotate-y-180 backface-hidden overflow-y-auto no-scrollbar border-[1.5px] border-deepNavy">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#DCDFE4]">
                 <div class="min-w-0 truncate">
-                  <span id="backCategoryBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy">Category</span>
+                  <span id="backCategoryBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-[4px] bg-[#E6EEF8] border border-[#CED8E6] text-deepNavy">Category</span>
                   <span id="backCardCounter" class="text-[11px] font-medium text-[#8B97AD] tabular-nums ml-1.5"></span>
                   <span id="backWordHeader" class="text-sm font-extrabold text-darkNavyText ml-1.5">単語</span>
                   <span id="backReadingHeader" class="text-xs text-indigoMid font-semibold ml-1">（よみ）</span>
                 </div>
                 <div class="flex items-center space-x-1.5 shrink-0">
-                  <button id="btnStarBack" title="マイリストに保存 / 解除" class="p-2 rounded-full bg-[#F5F7FA] hover:bg-[#FFF9E0] border border-softBorder text-slate-300 transition active:scale-95">
+                  <button id="btnStarBack" title="マイリストに保存 / 解除" class="p-1.5 rounded-[4px] bg-[#FAFAF8] hover:bg-[#FFFDF0] border border-[#DCDFE4] text-slate-300 transition active:scale-95">
                     <i data-lucide="star" class="w-4 h-4"></i>
                   </button>
-                  <button id="btnSpeakBack" class="p-2 rounded-full bg-lightBlueBg border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="Audio">
+                  <button id="btnSpeakBack" class="p-1.5 rounded-[4px] bg-[#E6EEF8] border border-[#CED8E6] text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="Audio">
                     <i data-lucide="volume-2" class="w-5 h-5"></i>
                   </button>
                 </div>
@@ -1115,18 +1254,18 @@
 
               <!-- Meaning Section -->
               <div class="my-1.5">
-                <span id="backMeaningLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-[#6E7B91] block mb-0.5">Meaning / Translation</span>
+                <span id="backMeaningLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-[#667085] block mb-0.5">Meaning / Translation</span>
                 <p id="backMeaning" class="text-lg sm:text-xl font-extrabold text-darkNavyText">Translation</p>
               </div>
 
               <!-- Authentic Conversational Example Section with Ruby Furigana -->
-              <div class="p-3 rounded-2xl bg-lightBlueBg border border-pastelBorder my-1">
+              <div class="p-3 rounded-md bg-[#F6F9FD] border border-[#CED8E6] my-1">
                 <div class="flex items-center justify-between mb-1">
                   <span class="text-[10px] font-extrabold text-deepNavy flex items-center space-x-1">
                     <i data-lucide="message-square" class="w-3.5 h-3.5 text-deepNavy"></i>
                     <span id="backExampleLabel">Example</span>
                   </span>
-                  <button id="btnSpeakExample" class="p-1.5 rounded-full bg-white border border-pastelBorder text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="Play example audio">
+                  <button id="btnSpeakExample" class="p-1.5 rounded-[4px] bg-white border border-[#CED8E6] text-deepNavy hover:bg-deepNavy hover:text-white active:scale-95 transition" title="Play example audio">
                     <i data-lucide="volume-2" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -1141,11 +1280,11 @@
                     <div id="exampleWordChipsList" class="flex flex-wrap gap-1"></div>
                   </div>
                 </div>
-                <p id="backExampleTranslation" class="text-xs sm:text-sm text-indigoMid leading-relaxed whitespace-pre-line mt-2 pt-2 border-t border-pastelBorder">Example dialogue translation</p>
+                <p id="backExampleTranslation" class="text-xs sm:text-sm text-indigoMid leading-relaxed whitespace-pre-line mt-2 pt-2 border-t border-[#CED8E6]">Example dialogue translation</p>
               </div>
 
               <!-- Related / Conjugation / Variations -->
-              <div id="backRelatedContainer" class="p-2.5 rounded-xl bg-[#F5F7FA] border border-softBorder my-1">
+              <div id="backRelatedContainer" class="p-2.5 rounded-md bg-[#FAFAF8] border border-[#DCDFE4] my-1">
                 <span class="text-[10px] font-extrabold text-indigoMid flex items-center space-x-1 mb-0.5">
                   <i data-lucide="link" class="w-3 h-3 text-deepNavy"></i>
                   <span id="backRelatedLabel">Related / Conjugations</span>
@@ -1156,40 +1295,37 @@
               </div>
 
               <div class="text-center pt-0.5">
-                <span id="backFlipPrompt" class="text-[10px] text-[#6E7B91] font-medium">Tap to flip back</span>
+                <span id="backFlipPrompt" class="text-[10px] text-[#667085] font-medium">Tap to flip back</span>
               </div>
             </div>
 
             </div>
           </div>
 
-          <!-- PC/Tablet Right Circular Arrow (次へ) -->
-          <button id="btnNext" type="button" class="hidden md:flex relative z-20 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-deepNavy hover:bg-deepNavyHover text-white items-center justify-center transition shadow-sm active:scale-95 shrink-0 cursor-pointer select-none" title="Next [→]" aria-label="Next card">
+          <!-- PC/Tablet Right Arrow (次へ) -->
+          <button id="btnNext" type="button" class="hidden md:flex relative z-20 w-10 h-10 lg:w-11 lg:h-11 rounded-md bg-deepNavy hover:bg-deepNavyHover text-white items-center justify-center transition active:scale-95 shrink-0 cursor-pointer select-none" title="Next [→]" aria-label="Next card">
             <span id="btnNextLabel" class="sr-only">次へ</span>
             <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.5] shrink-0 pointer-events-none"></i>
           </button>
         </div>
 
-        <!-- Bottom Hero 2 Judgment Buttons (All Devices: あとで復習 / 覚えた — 初期画面でスクロールゼロ) -->
-        <div class="mt-2.5 max-w-lg mx-auto w-full grid grid-cols-2 gap-2.5 sm:gap-3">
-          <!-- あとで復習 (Y1: バニラクリーム系) -->
-          <button id="btnMarkReview" type="button" class="flex h-11 sm:h-12 px-4 rounded-full bg-[#FFFDF2] hover:bg-[#FBF4D4] border-[1.5px] border-[#E7DDA8] text-[#7C6A2A] font-extrabold items-center justify-center transition active:scale-95 text-sm whitespace-nowrap shadow-2xs cursor-pointer" title="Review later [1]">
+        <!-- Bottom Hero 2 Judgment Buttons (All Devices: あとで復習 / 覚えた — スクロールゼロ) -->
+        <div class="mt-2.5 max-w-lg mx-auto w-full grid grid-cols-2 gap-2 sm:gap-3">
+          <!-- あとで復習 (Y1: バニラクリーム統一) -->
+          <button id="btnMarkReview" type="button" class="flex h-10 sm:h-11 px-4 rounded-md bg-[#FFFDF2] hover:bg-[#FBF4D4] border-[1.5px] border-[#E7DDA8] text-[#7C6A2A] font-extrabold items-center justify-center transition active:scale-95 text-xs sm:text-sm whitespace-nowrap cursor-pointer" title="Review later [1]">
             <span id="btnMarkReviewLabel">あとで復習</span>
           </button>
 
-          <!-- 覚えた (案1: ティールブルー系) -->
-          <button id="btnMarkKnown" type="button" class="flex h-11 sm:h-12 px-4 rounded-full bg-[#EDF7F9] hover:bg-[#D8F0F4] border-[1.5px] border-[#8ECDD9] text-[#0F6B7D] font-extrabold items-center justify-center transition active:scale-95 text-sm whitespace-nowrap shadow-2xs cursor-pointer" title="Learned [2]">
+          <!-- 覚えた -->
+          <button id="btnMarkKnown" type="button" class="flex h-10 sm:h-11 px-4 rounded-md bg-[#EDF6F8] hover:bg-[#D8F0F4] border border-[#A4CFD9] text-[#155E70] font-extrabold items-center justify-center transition active:scale-95 text-xs sm:text-sm whitespace-nowrap cursor-pointer" title="Learned [2]">
             <span id="btnMarkKnownLabel">覚えた</span>
           </button>
         </div>
 
-        <!-- Mobile-only Swipe Navigation Hint (英語デフォルト＋他言語切替対応) -->
-        <p id="mobileSwipeHint" class="md:hidden text-center text-[11px] font-semibold text-slate-400 mt-2 select-none">
+        <!-- Mobile-only Swipe Navigation Hint -->
+        <p id="mobileSwipeHint" class="md:hidden text-center text-[10.5px] font-semibold text-slate-400 mt-1.5 select-none">
           ← Swipe left for Next · Swipe right for Back →
         </p>
-
-        <!-- Mobile Bottom Scroll Space (PC版は不要なので0px・スマホのみ下部余白) -->
-        <div class="h-36 sm:h-12 md:hidden w-full shrink-0 pointer-events-none" aria-hidden="true"></div>
       </section>
 
     </div>
@@ -1811,6 +1947,7 @@
     </div>
 
   </main>
+  </div><!-- /#fcAppShell -->
 
   <!-- ==================== SIDE SLIDING MENU DRAWER (2枚目写真完全再現) ==================== -->
   <div id="portalDrawerOverlay" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs transition-opacity duration-300 hidden opacity-0"></div>
@@ -2266,7 +2403,7 @@
   <script src="js/tabito_idb_storage.js" defer fetchpriority="high"></script>
   <script src="user_progress.js?v=8191102886" defer fetchpriority="high"></script>
   <script src="js/smart_dictionary.js?v=1755181988" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=4601061166" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=1533985496" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
   <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>

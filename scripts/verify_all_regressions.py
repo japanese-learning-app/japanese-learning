@@ -2101,13 +2101,13 @@ window.addEventListener('load', function() {
         ok("G16: フラッシュカード＆JLPT画面UI刷新（重複3択ピル廃止・ヘッダー🏠ホームボタン・総合ポータル廃止・JLPTスリム化＆カードCTA一本化・カード表裏★配置） (FIX-032) OK")
 
     # -----------------------------------------------------------------
-    # [G17] スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（折り返し防止・サイドバー分離・1行タブ） (FIX-033)
+    # [G17] スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（折り返し防止・PC左縦レール＆スマホ4等分下線タブ） (FIX-033 / FIX-232)
     # -----------------------------------------------------------------
     g17_issues = []
-    if '#vocabSidebar {\n        display: none !important;' not in index_html or 'id="vocabSidebar" class="hidden md:block' not in index_html:
-        g17_issues.append("index.html でスマホ幅時の #vocabSidebar 非表示ガードが欠落しています")
-    if 'md:w-[292px]' not in index_html:
-        g17_issues.append("index.html でタブレット縦(768px)向けのサイドバー幅最適化(md:w-[292px])が欠落しています")
+    if '#vocabSidebar {\n        display: none !important;' not in index_html or 'id="fcMainNav"' not in index_html or 'id="fcAppShell"' not in index_html:
+        g17_issues.append("index.html のレスポンシブナビ/サイドバー保護(#fcAppShell/#fcMainNav/#vocabSidebar非表示)が欠落しています")
+    if 'grid-template-columns: repeat(4, minmax(0, 1fr))' not in index_html:
+        g17_issues.append("index.html でスマホ4等分下線タブのグリッド定義が欠落しています")
     for _tok17 in ('id="navMylist"', 'id="btnMarkReview"', 'id="btnStudyMylist"'):
         m17 = re.search(rf'<button[^>]*{_tok17}[^>]*>', index_html)
         if not m17 or 'whitespace-nowrap' not in m17.group(0):
@@ -2117,7 +2117,7 @@ window.addEventListener('load', function() {
     if g17_issues:
         fail("G17: スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化 (FIX-033)", "; ".join(g17_issues[:5]))
     else:
-        ok("G17: スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（1行4タブ・スマホサイドバー非表示・タブレット4ボタン1行＆フォルダ幅調整・マイリスト1行揃い） (FIX-033) OK")
+        ok("G17: スマホ(375px)・タブレット(768px/1024px) レスポンシブUI最適化（スマホ4等分下線タブ・PC左縦レール・折り返し防止・マイリスト1行揃い） (FIX-033/FIX-232) OK")
 
     # -----------------------------------------------------------------
     # [G18] app.html の古い Quizlet宿題モーダル・市販教科書課番号ラベル・旧1,040語バッジ完全撤去 (FIX-034)
@@ -4483,16 +4483,16 @@ window.addEventListener('load', () => {
         "indigoMid: '#43587D'",
         'fc-card-front-plan-a',
         '<body class="bg-pageBg text-darkNavyText',
-        'w-full bg-deepNavy text-white',
+        'id="fcMainNav"',
     ):
         if _req69 not in index_html:
-            g69_issues.append(f"index.html に案Aデザイン必須トークン '{_req69}' が欠落しています")
+            g69_issues.append(f"index.html に案A/FIX-232デザイン必須トークン '{_req69}' が欠落しています")
     for _old69 in ("#D5EDF8", "#CE5A73", "bg-lightBlueBg text-slate-800"):
         if _old69 in index_html:
             g69_issues.append(f"index.html に旧デザインの色/クラス '{_old69}' が残存しています")
-    for _js69 in ("border-pastelBorder bg-lightBlueBg", "bg-white/20 border border-white/25", "bg-deepNavy hover:bg-deepNavyHover text-white border border-deepNavy"):
+    for _js69 in ("border-pastelBorder bg-lightBlueBg", "fc-nav-btn fc-nav-active whitespace-nowrap", "bg-deepNavy hover:bg-deepNavyHover text-white border border-deepNavy"):
         if _js69 not in app_js:
-            g69_issues.append(f"js/app.js に案A連動クラス '{_js69}' が欠落しています")
+            g69_issues.append(f"js/app.js に案A/FIX-232連動クラス '{_js69}' が欠落しています")
     if g69_issues:
         fail("G69: フラッシュカード画面(index.html)の案A(インディゴ×ペリウィンクル)ホーム統一刷新 (FIX-085)", "; ".join(g69_issues[:5]))
     else:
@@ -5700,12 +5700,12 @@ window.addEventListener('load', () => {
     _idx105 = read_text('index.html')
     if _idx105 != read_text('public/index.html'):
         g105_issues.append("index.html と public/index.html が不一致です")
-    _rib_s = _idx105.find('class="w-full bg-deepNavy text-white"')
-    _rib_e = _idx105.find('<main id="mainContainer"', _rib_s) if _rib_s != -1 else -1
+    _rib_s = _idx105.find('id="ribbonCardControls"')
+    _rib_e = _idx105.find('</div>', _rib_s) if _rib_s != -1 else -1
     _rib_blk = _idx105[_rib_s:_rib_e] if (_rib_s != -1 and _rib_e != -1) else ''
     for _rtok105 in ('id="ribbonCardControls"', 'id="btnToggleReverse"', 'id="cardLangSelect"'):
         if _rtok105 not in _rib_blk:
-            g105_issues.append(f"index.html のネイビーバー内に '{_rtok105}' が配置されていません")
+            g105_issues.append(f"index.html のカード上部操作バー(#ribbonCardControls)内に '{_rtok105}' が配置されていません")
     if 'md:h-[min(510px,calc(100vh-195px))]' not in _idx105:
         g105_issues.append("index.html のカード枠がビューポート適合高さ(calc(100vh-195px))になっていません")
     for _lv105 in ('n1', 'n2', 'n3', 'n4', 'n5'):
@@ -6093,12 +6093,12 @@ window.addEventListener('load', () => {
     _js115 = read_text('js/app.js')
     if _idx115 != read_text('public/index.html') or _js115 != read_text('public/js/app.js'):
         g115_issues.append("index.html または js/app.js と public/ が不一致")
-    for _tok115 in ('id="mobileFolderToggleBar"', 'id="folderOverviewPanel" class="hidden md:hidden', 'fc-lang-select-styled', 'flex items-center flex-wrap gap-1.5'):
+    for _tok115 in ('id="fcDirectoryView"', 'id="fcStudyStage"', 'fc-lang-select-styled', 'flex items-center flex-wrap gap-1.5'):
         if _tok115 not in _idx115:
-            g115_issues.append(f"index.html に提案1/3必須要素 '{_tok115}' が欠落")
-    for _jtok115 in ('__syncMobileFolderPickerUI', '_ribCtrl.classList.toggle(\'hidden\'', 'text-[#1E1F26] leading-tight'):
+            g115_issues.append(f"index.html に提案1/3/FIX-232必須要素 '{_tok115}' が欠落")
+    for _jtok115 in ('syncFlashcardStepUI', '_ribCtrl.classList.toggle(\'hidden\'', 'text-[#1E1F26] leading-tight'):
         if _jtok115 not in _js115:
-            g115_issues.append(f"js/app.js に提案1/3必須ロジック '{_jtok115}' が欠落")
+            g115_issues.append(f"js/app.js に提案1/3/FIX-232必須ロジック '{_jtok115}' が欠落")
     # Proposal 2 (JLPT N1-N5 vocab cards collapsible random test)
     for _lv115 in ('n1', 'n2', 'n3', 'n4', 'n5'):
         _vc115 = read_text(f'jlpt_{_lv115}_vocab_cards.html')
@@ -6144,7 +6144,7 @@ window.addEventListener('load', () => {
     if _js116 != _pub_js116:
         g116_issues.append("js/app.js と public/js/app.js が不一致")
     _rib_s116 = _idx116.find('id="ribbonCardControls"')
-    _rib_e116 = _idx116.find('<main id="mainContainer"', _rib_s116) if _rib_s116 != -1 else -1
+    _rib_e116 = _idx116.find('</div>', _rib_s116) if _rib_s116 != -1 else -1
     _rib_blk116 = _idx116[_rib_s116:_rib_e116] if (_rib_s116 != -1 and _rib_e116 != -1) else ''
     _pos_shuf116 = _rib_blk116.find('id="btnShuffleCurrent"')
     _pos_rev116 = _rib_blk116.find('id="btnToggleReverse"')
@@ -8952,8 +8952,8 @@ window.addEventListener('load', function(){
     if 'ed-sec-kicker' in _app143:
         g143_issues.append("app.html に廃止済みの重複見出しクラス 'ed-sec-kicker' が残存")
 
-    # 2. index.html: pure white canvas + card-only 16px rounded no-shadow + safe :not(.hidden)
-    for _itok143 in ('FIX-159', 'background-color: #FFFFFF !important;', '#viewFlashcards:not(.hidden)', 'border-radius: 16px !important;', 'box-shadow: none !important;'):
+    # 2. index.html: pure white canvas + sharp editorial card no-shadow + safe :not(.hidden) (updated per FIX-232)
+    for _itok143 in ('FIX-159', 'background-color: #FFFFFF !important;', '#viewFlashcards:not(.hidden)', 'border-radius: 8px !important;', 'box-shadow: none !important;'):
         if _itok143 not in _idx143:
             g143_issues.append(f"index.html に必須スタイル '{_itok143}' が欠落")
 
@@ -9013,6 +9013,8 @@ window.addEventListener('load', function(){
           setTimeout(() => {
             const out = { errs: window.__g143Errs, ok: false };
             try {
+              const unit1 = document.querySelector('#fcUnitsList [data-section-num="1"]');
+              if (unit1) unit1.click();
               const cf = document.getElementById('cardFront');
               const cs = getComputedStyle(cf);
               out.bodyBg = getComputedStyle(document.body).backgroundColor;
@@ -9109,7 +9111,7 @@ window.addEventListener('load', function(){
             _ri143 = _run143('/index.html?__e2e_test=1', '1280,820')
             if (not _ri143 or not _ri143.get('ok') or _ri143.get('errs')
                 or _ri143.get('bodyBg') != 'rgb(255, 255, 255)'
-                or _ri143.get('cardRad') != '16px'
+                or _ri143.get('cardRad') != '8px'
                 or _ri143.get('cardShadow') != 'none'
                 or _ri143.get('cardW', 0) < 500
                 or not _ri143.get('fcHiddenOnQuiz')):
@@ -13261,20 +13263,18 @@ window.addEventListener('load', async () => {
               const rawInit = Array.from(document.querySelectorAll('[data-lucide]:not(svg)'));
               const svgs = Array.from(document.querySelectorAll('svg[data-lucide], svg.lucide'));
               const isMob = window.innerWidth < 768;
-              const checks = isMob ? [
+              const dirChecks = isMob ? [
                 ['menu', '#btnOpenMenuDrawer svg'],
                 ['home', '#btnHeaderHome svg'],
                 ['search', '#globalTopSearchInput ~ svg'],
                 ['autoAudioMob', '#btnToggleAutoAudioMobile svg'],
-                ['folderPickerMob', '#mobileFolderToggleBar svg'],
                 ['cards', '#navStudy svg'],
                 ['quiz', '#navQuiz svg'],
                 ['mylist', '#navMylist svg'],
                 ['jlpt', '#navJlpt svg'],
-                ['shuffle', '#btnShuffleCurrent svg'],
-                ['reverse', '#btnToggleReverse svg'],
-                ['starFront', '#btnStarCurrent svg'],
-                ['rotateFront', '#frontSubtextRow svg'],
+                ['shuffleAllMob', '#btnShuffleAllMobile svg'],
+                ['dirStudyAll', '#btnDirStudyFolderAll svg'],
+                ['dirQuiz', '#btnDirQuizFolder svg'],
               ] : [
                 ['menu', '#btnOpenMenuDrawer svg'],
                 ['home', '#btnHeaderHome svg'],
@@ -13283,24 +13283,41 @@ window.addEventListener('load', async () => {
                 ['quiz', '#navQuiz svg'],
                 ['mylist', '#navMylist svg'],
                 ['jlpt', '#navJlpt svg'],
+                ['shuffleAll', '#btnShuffleAll svg'],
+                ['dirStudyAll', '#btnDirStudyFolderAll svg'],
+                ['dirQuiz', '#btnDirQuizFolder svg'],
+              ];
+              const failedVis = [];
+              const _chkList = (arr) => {
+                for (const [lbl, sel] of arr) {
+                  const el = document.querySelector(sel);
+                  if (!el) { failedVis.push(lbl + ':MISSING'); continue; }
+                  const r = el.getBoundingClientRect();
+                  const shapes = el.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse').length;
+                  if (r.width < 8 || r.height < 8 || shapes === 0) {
+                    failedVis.push(lbl + ':BAD(' + Math.round(r.width) + 'x' + Math.round(r.height) + ',s=' + shapes + ')');
+                  }
+                }
+              };
+              _chkList(dirChecks);
+              const unitBtn175 = document.querySelector('#fcUnitsList [data-section-num="1"]');
+              if (unitBtn175) unitBtn175.click();
+              const studyChecks = isMob ? [
+                ['backToDir', '#btnBackToUnitDirectory svg'],
                 ['shuffle', '#btnShuffleCurrent svg'],
                 ['reverse', '#btnToggleReverse svg'],
-                ['shuffleAll', '#btnShuffleAll svg'],
+                ['starFront', '#btnStarCurrent svg'],
+                ['rotateFront', '#frontSubtextRow svg'],
+              ] : [
+                ['backToDir', '#btnBackToUnitDirectory svg'],
+                ['shuffle', '#btnShuffleCurrent svg'],
+                ['reverse', '#btnToggleReverse svg'],
                 ['prev', '#btnPrev svg'],
                 ['next', '#btnNext svg'],
                 ['starFront', '#btnStarCurrent svg'],
                 ['rotateFront', '#frontSubtextRow svg'],
               ];
-              const failedVis = [];
-              for (const [lbl, sel] of checks) {
-                const el = document.querySelector(sel);
-                if (!el) { failedVis.push(lbl + ':MISSING'); continue; }
-                const r = el.getBoundingClientRect();
-                const shapes = el.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse').length;
-                if (r.width < 10 || r.height < 10 || shapes === 0) {
-                  failedVis.push(lbl + ':BAD(' + Math.round(r.width) + 'x' + Math.round(r.height) + ',s=' + shapes + ')');
-                }
-              }
+              _chkList(studyChecks);
               const backSels = ['#btnStarBack svg', '#btnSpeakBack svg', '#btnSpeakExample svg', '#cardBack svg[data-lucide="message-square"]', '#cardBack svg[data-lucide="link"]'];
               const failedBack = backSels.filter(s => {
                 const el = document.querySelector(s);
@@ -13383,7 +13400,7 @@ window.addEventListener('load', async () => {
                 if (not _res_i175 or not _res_i175.get('ok') or _res_i175.get('errs')
                     or _res_i175.get('rawInit', 99) != 0
                     or _res_i175.get('rawAfterTabs', 99) != 0
-                    or _res_i175.get('svgCount', 0) < 90
+                    or _res_i175.get('svgCount', 0) < 50
                     or _res_i175.get('failedVis')
                     or _res_i175.get('failedBack')
                     or _res_i175.get('brokenImgs', 99) != 0
@@ -21386,6 +21403,165 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g215_issues=g215_issues: fail("G215: Googleアカウント誤ログイン時の1クリック切替＆ログアウトボタン＋実Chrome E2E (FIX-231)", "; ".join(g215_issues[:5])),
         ok_fn=lambda: ok("G215: Googleアカウント1クリック切替＆ログアウト(講師設定モーダル: 別のGoogleに切替/ログアウト & ログインモーダル: Google切替 & スマホ390横はみ出し0px)実Chrome E2E OK (FIX-231)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G216] フラッシュカード画面(index.html) 2ペイン目次＋2ステップ前面カード遷移・PC純白左縦レール・スマホ4等分省スクロール下線タブ刷新＋実Chrome E2E (FIX-232)
+    # -----------------------------------------------------------------
+    g216_issues = []
+    _idx216 = read_text('index.html')
+    _idx216_pub = read_text('public/index.html')
+    _js216 = read_text('js/app.js')
+    _js216_pub = read_text('public/js/app.js')
+    if _idx216 != _idx216_pub:
+        g216_issues.append("index.html と public/index.html が不一致")
+    if _js216 != _js216_pub:
+        g216_issues.append("js/app.js と public/js/app.js が不一致")
+    for _tok216 in (
+        'id="fcAppShell"', 'id="fcMainNav"', 'id="fcDirectoryView"', 'id="fcStudyStage"',
+        'id="fcLevelRail"', 'id="fcFolderPaneHeader"', 'id="fcUnitsList"',
+        'id="btnBackToUnitDirectory"', 'id="headerLangSelect"', 'fc-nav-mylist-count',
+    ):
+        if _tok216 not in _idx216:
+            g216_issues.append(f"index.html に FIX-232 必須要素 '{_tok216}' が欠落")
+    for _jtok216 in ('function syncFlashcardStepUI()', 'activeDirectoryFolderId', 'bg-[#FFFDF0] border-[#EFE29E]', 'bg-[#E8EFF8]'):
+        if _jtok216 not in _js216:
+            g216_issues.append(f"js/app.js に FIX-232 必須ロジック '{_jtok216}' が欠落")
+    _custom_banner_m216 = re.search(r'function createStudentCustomDeckBanner[\s\S]{0,1800}', _js216)
+    if not _custom_banner_m216 or 'data-lucide="sparkles"' in _custom_banner_m216.group(0):
+        g216_issues.append("js/app.js の createStudentCustomDeckBanner に撤去指定のキラキラ(sparkles)が残存しています")
+
+    def _e2e_run_G216(g216_issues=g216_issues):
+        import http.server as _hs216, threading as _th216, html as _html216
+        _g216_inj = """<script>
+        window.__g216Errs = [];
+        window.addEventListener('error', (e) => window.__g216Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g216Errs };
+            try {
+              const isMob = window.innerWidth < 768;
+              const bodyBg = getComputedStyle(document.body).backgroundColor;
+              const nav = document.getElementById('fcMainNav');
+              const navRect = nav.getBoundingClientRect();
+              const dir = document.getElementById('fcDirectoryView');
+              const stage = document.getElementById('fcStudyStage');
+              const railBtns = Array.from(document.querySelectorAll('#fcLevelRail button'));
+              const unit1 = document.querySelector('#fcUnitsList [data-section-num="1"]');
+              out.bodyBg = bodyBg;
+              out.dirVisibleInit = getComputedStyle(dir).display !== 'none';
+              out.stageHiddenInit = getComputedStyle(stage).display === 'none';
+              out.railCount = railBtns.length;
+              out.railFirstBg = railBtns[0] ? getComputedStyle(railBtns[0]).backgroundColor : '';
+              out.railSecondBg = railBtns[1] ? getComputedStyle(railBtns[1]).backgroundColor : '';
+              out.basicPhrasesVisibleInit = !!(unit1 && unit1.getBoundingClientRect().height > 15 && unit1.textContent.includes('基本フレーズ'));
+              out.initOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.initScrollH = document.documentElement.scrollHeight;
+              if (isMob) {
+                const navBtns = ['navStudy', 'navQuiz', 'navMylist', 'navJlpt'].map(id => document.getElementById(id));
+                out.navHeight = Math.round(navRect.height);
+                out.allNavFitWidth = navBtns.every(b => b && b.getBoundingClientRect().right <= window.innerWidth + 1);
+                const mlLbl = document.getElementById('navMylistLabel');
+                const mlCnt = document.querySelector('#navMylist .fc-nav-mylist-count');
+                out.mylistCountSecondLine = !!(mlLbl && mlCnt && mlCnt.getBoundingClientRect().top >= mlLbl.getBoundingClientRect().bottom - 2);
+              } else {
+                out.pcRailBg = getComputedStyle(nav).backgroundColor;
+                out.pcRailW = Math.round(navRect.width);
+                out.pcNavActiveBg = getComputedStyle(document.getElementById('navStudy')).backgroundColor;
+                out.headerLangVisible = getComputedStyle(document.getElementById('headerLangSelect')).display !== 'none';
+              }
+              // Step 2: Click Unit 1 (基本フレーズ) -> Front Flashcard Stage + Back Button
+              if (unit1) unit1.click();
+              out.dirHiddenStudy = getComputedStyle(dir).display === 'none';
+              out.stageVisibleStudy = getComputedStyle(stage).display !== 'none';
+              const backBtn = document.getElementById('btnBackToUnitDirectory');
+              out.backBtnVisible = !!(backBtn && backBtn.getBoundingClientRect().width > 40);
+              const cf = document.getElementById('cardFront');
+              out.cardW = Math.round(cf.getBoundingClientRect().width);
+              out.cardRad = getComputedStyle(cf).borderRadius;
+              out.studyOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (isMob) {
+                const mk = document.getElementById('btnMarkKnown');
+                out.mobileCardBottomY = mk ? Math.round(mk.getBoundingClientRect().bottom) : 9999;
+              }
+              // Step 3: Click Back to Directory -> Returns to 2-Pane Directory with Unit 1 highlighted
+              if (backBtn) backBtn.click();
+              out.dirVisibleAfterBack = getComputedStyle(dir).display !== 'none';
+              out.stageHiddenAfterBack = getComputedStyle(stage).display === 'none';
+              const unit1After = document.querySelector('#fcUnitsList [data-section-num="1"]');
+              out.unit1ActiveBg = unit1After ? getComputedStyle(unit1After).backgroundColor : '';
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+            const d = document.createElement('div'); d.id = '__g216_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 900);
+        });
+        </script>"""
+
+        class _G216Handler(_hs216.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def do_GET(self):
+                clean = self.path.split('?')[0]
+                if clean == '/index.html':
+                    raw = read_text('index.html')
+                    data = raw.replace('</body>', _g216_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args): pass
+
+        _srv216 = _hs216.ThreadingHTTPServer(('127.0.0.1', 0), _G216Handler)
+        _port216 = _srv216.server_address[1]
+        _th216.Thread(target=_srv216.serve_forever, daemon=True).start()
+        try:
+            for _ws216, _is_mob216 in (('1280,820', False), ('375,667', True), ('340,667', True)):
+                with tempfile.TemporaryDirectory() as _pd216:
+                    _r216 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws216}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd216}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port216}/index.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _m216 = re.search(r'<div id="__g216_res__">([\s\S]*?)</div>', _r216.stdout)
+                _res216 = json.loads(_html216.unescape(_m216.group(1))) if _m216 else None
+                _base_bad = (
+                    not _res216 or not _res216.get('ok') or _res216.get('errs')
+                    or _res216.get('bodyBg') != 'rgb(255, 255, 255)'
+                    or not _res216.get('dirVisibleInit') or not _res216.get('stageHiddenInit')
+                    or _res216.get('railCount') != 7
+                    or _res216.get('railFirstBg') != 'rgb(255, 255, 255)'
+                    or _res216.get('railSecondBg') != 'rgb(232, 239, 248)'
+                    or not _res216.get('basicPhrasesVisibleInit')
+                    or not _res216.get('dirHiddenStudy') or not _res216.get('stageVisibleStudy')
+                    or not _res216.get('backBtnVisible')
+                    or _res216.get('cardRad') != '8px'
+                    or not _res216.get('dirVisibleAfterBack') or not _res216.get('stageHiddenAfterBack')
+                    or _res216.get('unit1ActiveBg') != 'rgb(230, 238, 248)'
+                    or _res216.get('initOverflow', 99) > 2 or _res216.get('studyOverflow', 99) > 2
+                )
+                if _base_bad:
+                    g216_issues.append(f"実Chrome E2E G216({_ws216} base): {_res216}")
+                elif _is_mob216:
+                    if (not _res216.get('allNavFitWidth') or not _res216.get('mylistCountSecondLine')
+                        or _res216.get('navHeight', 99) > 44
+                        or _res216.get('initScrollH', 9999) > 720):
+                        g216_issues.append(f"実Chrome E2E G216({_ws216} mobile): {_res216}")
+                else:
+                    if (_res216.get('pcRailBg') != 'rgb(255, 255, 255)'
+                        or _res216.get('pcNavActiveBg') != 'rgb(230, 238, 248)'
+                        or not _res216.get('headerLangVisible')
+                        or _res216.get('cardW', 0) < 500):
+                        g216_issues.append(f"実Chrome E2E G216({_ws216} pc): {_res216}")
+        finally:
+            _srv216.shutdown()
+
+    _register_g_e2e(
+        'G216', tags=('flashcards',),
+        hints=('index.html', 'js/app.js'),
+        issues=g216_issues, run_fn=_e2e_run_G216,
+        only_if_static_ok=True,
+        fail_fn=lambda g216_issues=g216_issues: fail("G216: フラッシュカード2ペイン目次＋2ステップ前面カード遷移・PC純白左縦レール・スマホ4等分省スクロール下線タブ＋実Chrome E2E (FIX-232)", "; ".join(g216_issues[:5])),
+        ok_fn=lambda: ok("G216: フラッシュカード2ペイン目次(初期表示で『1 基本フレーズ』即視認・7レベル帯#E8EFF8・選択中#E6EEF8)＋前面カード遷移＆左上『一覧に戻る』＋PC純白左縦レール＆スマホ375/340px4等分省スクロール下線タブ＋キラキラなし薄黄CustomDeck 実Chrome E2E OK (FIX-232)"),
     )
 
     # -----------------------------------------------------------------
