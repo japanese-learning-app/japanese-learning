@@ -21691,6 +21691,9 @@ window.addEventListener('load', () => {
               }
               await new Promise(r => setTimeout(r, 250));
               const cd = document.getElementById('btnCustomDeckBanner');
+              for (let _tw = 0; _tw < 15 && cd && getComputedStyle(cd).backgroundColor === 'rgba(0, 0, 0, 0)'; _tw++) {
+                await new Promise(r => setTimeout(r, 120));
+              }
               out.cdBg = cd ? getComputedStyle(cd).backgroundColor : '';
               out.cdNoSparkles = !(cd && cd.querySelector('[data-lucide="sparkles"], .lucide-sparkles'));
               document.querySelector('#fcUnitsList [data-section-num="1"]')?.click();
@@ -22111,6 +22114,236 @@ import { verifyLegacyStudentPasscode } from '/workers/tabito-api/src/index.js';
         fail("G220: Tabito v2 / IndexedDB スクリプト自動?v=キャッシュバスター保護 (FIX-236)", "; ".join(g220_issues[:5]))
     else:
         ok("G220: Tabito v2 (js/tabito_platform_v2.js) & IndexedDB (js/tabito_idb_storage.js) 全7HTML自動?v=ハッシュ付与・Safari/Chrome旧キャッシュ根治 OK (FIX-236)")
+
+    # -----------------------------------------------------------------
+    # [G221] 引き継ぎ画面の英語デフォルト＋EN/日本語トグル・0022/teacherRoster照合フォールバック・招待参加時の自動名簿採番(0033)＆先生新着通知＋実Chrome E2E (FIX-237)
+    # -----------------------------------------------------------------
+    g221_issues = []
+    _w221 = read_text('workers/tabito-api/src/index.js')
+    _v2_221 = read_text('js/tabito_platform_v2.js')
+    _v2_221_pub = read_text('public/js/tabito_platform_v2.js')
+    _auth221 = read_text('auth.js')
+    _auth221_pub = read_text('public/auth.js')
+    _app221 = read_text('app.html')
+    _app221_pub = read_text('public/app.html')
+    _app221_mob = read_text('📱_日本語学習アプリ.html')
+    if _v2_221 != _v2_221_pub:
+        g221_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    if _auth221 != _auth221_pub:
+        g221_issues.append("auth.js と public/auth.js が不一致")
+    if _app221 != _app221_pub or _app221 != _app221_mob:
+        g221_issues.append("app.html と public/app.html / 📱_日本語学習アプリ.html が不一致")
+    for _tok221 in ('teacherNotifications', 'assignedStudentId', "path === '/api/me'", "legacyId === '0022'", 'teacherRoster'):
+        if _tok221 not in _w221:
+            g221_issues.append(f"workers/tabito-api/src/index.js に '{_tok221}' が欠落")
+    for _tok221 in ('tv2-lang-toggle', 'activateLinkedStudentLocally', 'getMyProfile', 'Migrate Existing Student ID', 'Join Your Teacher'):
+        if _tok221 not in _v2_221:
+            g221_issues.append(f"js/tabito_platform_v2.js に '{_tok221}' が欠落")
+    for _tok221 in ('haku_teacher_notifications_v1', 'getTeacherNotifications', 'markTeacherNotificationsRead', 'haku-notifications-synced'):
+        if _tok221 not in _auth221:
+            g221_issues.append(f"auth.js に '{_tok221}' が欠落")
+    for _tok221 in ('dp-tm-invite-notif-banner', 'dpOpenStudentFromNotification', 'haku-notifications-synced'):
+        if _tok221 not in _app221:
+            g221_issues.append(f"app.html に '{_tok221}' が欠落")
+
+    def _e2e_run_G221(g221_issues=g221_issues):
+        import http.server as _hs221, threading as _th221, urllib.parse as _up221_url, shutil as _sh221
+
+        _g221_harness = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script>window.__E2E_BLOCK_FIRESTORE__ = true;</script>
+<script src="/auth.js"></script>
+<script src="/js/tabito_platform_v2.js"></script>
+</head><body>
+<script type="module">
+import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    // 1. Mock Worker DB with students/haku having up to 0032 (so next invite MUST become 0033!)
+    const fsStore = new Map();
+    fsStore.set('students/haku', {
+      teacherRoster: {
+        '0031': { id: '0031', name: 'Ken', lang: 'en', passcode: '1234', deleted: false },
+        '0032': { id: '0032', name: 'Mina', lang: 'ko', passcode: '4321', deleted: false }
+      },
+      teacherNotifications: []
+    });
+    const db = {
+      async getDoc(p) { const d = fsStore.get(p); return d ? JSON.parse(JSON.stringify(d)) : null; },
+      async setDoc(p, data, mergeFields = null) {
+        const prev = fsStore.get(p) || {};
+        const next = mergeFields ? { ...prev, ...JSON.parse(JSON.stringify(data)) } : JSON.parse(JSON.stringify(data));
+        fsStore.set(p, next);
+        return JSON.parse(JSON.stringify(next));
+      },
+      async deleteDoc(p) { fsStore.delete(p); return true; },
+      async listDocs(colPath) {
+        const pre = colPath.endsWith('/') ? colPath : colPath + '/';
+        const arr = [];
+        for (const [k, v] of fsStore.entries()) {
+          if (k.startsWith(pre) && !k.slice(pre.length).includes('/')) arr.push(JSON.parse(JSON.stringify({ ...v, _docId: k.slice(pre.length) })));
+        }
+        return arr;
+      }
+    };
+    const tokUsers = {
+      'tok-owner': { uid: 'owner_uid', email: 'contact@tabitojapanese.com', name: 'Haku' },
+      'tok-newstu': { uid: 'uid_alice', email: 'alice@gmail.com', name: 'Alice' },
+      'tok-demo22': { uid: 'uid_demo22', email: 'demo22@gmail.com', name: 'Demo 22' },
+      'tok-mina32': { uid: 'uid_mina32', email: 'mina@gmail.com', name: 'Mina' }
+    };
+    const env = {
+      APP_DOMAIN: 'tabitojapanese.com',
+      FIREBASE_PROJECT_ID: 'japanese-learning-e8a53',
+      ALLOWED_ORIGINS: 'https://tabitojapanese.com',
+      OWNER_TEACHER_UID: 'owner_uid',
+      INVITE_TTL_DAYS: '7',
+      MEDIA_SIGNING_SECRET: 'test-secret-0123456789'
+    };
+    const handler = createWorkerHandler({
+      db,
+      now: () => Date.parse('2026-12-29T15:00:00.000Z'),
+      verifyFirebaseIdToken: async (t) => { if (!tokUsers[t]) throw new Error('bad'); return tokUsers[t]; },
+      verifyLegacyStudentPasscode: async () => false // force fallback path!
+    });
+    const callW = (path, { method = 'GET', token = '', body = null } = {}) => {
+      const hdrs = new Map([['origin', 'https://tabitojapanese.com']]);
+      if (token) hdrs.set('authorization', 'Bearer ' + token);
+      if (body != null) hdrs.set('content-type', 'application/json');
+      return handler.fetch({
+        url: 'https://api.tabitojapanese.com' + path,
+        method,
+        headers: { get: (k) => hdrs.get(String(k).toLowerCase()) || null },
+        async json() { return typeof body === 'string' ? JSON.parse(body) : body; },
+        async arrayBuffer() { return new ArrayBuffer(0); }
+      }, env, {});
+    };
+
+    // 1A. Wrong PIN 401 first (before 0032 is claimed), then Demo 0022/5599 fallback & teacherRoster 0032/4321 fallback
+    const rBad = await callW('/api/migration/claim-legacy-student', { method: 'POST', token: 'tok-newstu', body: { legacyStudentId: '0032', passcode: '9999' } });
+    const r0022 = await callW('/api/migration/claim-legacy-student', { method: 'POST', token: 'tok-demo22', body: { legacyStudentId: '0022', passcode: '5599' } });
+    const r0032 = await callW('/api/migration/claim-legacy-student', { method: 'POST', token: 'tok-mina32', body: { legacyStudentId: '0032', passcode: '4321' } });
+    out.demo0022Ok = (r0022.status === 200);
+    out.roster0032Ok = (r0032.status === 200);
+    out.wrongPin401 = (rBad.status === 401);
+
+    // 1B. Owner invite create -> brand-new student redeem -> auto-assigned 0033 + unread notification + GET /api/me
+    const invCreate = await callW('/api/invites/create', { method: 'POST', token: 'tok-owner', body: { billingMode: 'teacher_seat', studentLabel: 'Alice', studentLang: 'en' } });
+    const invJson = await invCreate.json();
+    const invRedeem = await callW('/api/invites/redeem', { method: 'POST', token: 'tok-newstu', body: { token: invJson.token } });
+    const redJson = await invRedeem.json();
+    const hakuAfter = fsStore.get('students/haku');
+    const meResp = await callW('/api/me', { method: 'GET', token: 'tok-newstu' });
+    const meJson = await meResp.json();
+    out.assignedSlot0033 = (invRedeem.status === 200 && redJson.assignedStudentId === '0033' && /^\d{4}$/.test(redJson.assignedPasscode || ''));
+    out.rosterHas0033 = !!(hakuAfter && hakuAfter.teacherRoster && hakuAfter.teacherRoster['0033'] && hakuAfter.teacherRoster['0033'].name === 'Alice');
+    const inviteNotif = (hakuAfter && Array.isArray(hakuAfter.teacherNotifications)) ? hakuAfter.teacherNotifications.find(n => n.type === 'invite_joined' && n.studentId === '0033') : null;
+    out.notifCreated = !!(inviteNotif && inviteNotif.read === false);
+    out.meRestores0033 = (meResp.status === 200 && meJson.legacyStudentId === '0033' && meJson.assignedPasscode === redJson.assignedPasscode);
+
+    // 2. UI E2E: English-default legacy_claim modal + EN/JA toggle + invite auto-activation on 390px mobile
+    let cur = null;
+    window.TabitoPlatformV2.registerAuthAdapter({
+      getCurrentUser: () => cur,
+      getIdToken: async () => (cur ? 'mock-tok' : null),
+      signInWithGoogle: async () => { cur = { uid: 'uid_alice', email: 'alice@gmail.com', displayName: 'Alice' }; return { user: cur }; }
+    });
+    window.TabitoPlatformV2.openAuthModal({ mode: 'legacy_claim' });
+    const enTitle = document.querySelector('#tabito-v2-auth-card .tv2-title')?.textContent || '';
+    const enBtnText = document.querySelector('#tv2-legacy-google-btn')?.textContent || '';
+    const overflowEn = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    document.getElementById('tv2-lang-toggle').click();
+    const jaTitle = document.querySelector('#tabito-v2-auth-card .tv2-title')?.textContent || '';
+    document.getElementById('tv2-lang-toggle').click();
+    const backEnTitle = document.querySelector('#tabito-v2-auth-card .tv2-title')?.textContent || '';
+    out.defaultEnglishOk = (enTitle === 'Migrate Existing Student ID' && enBtnText.includes('Sign in with Google first'));
+    out.toggleLangOk = (jaTitle === '既存生徒データの引き継ぎ' && backEnTitle === 'Migrate Existing Student ID');
+    out.overflowEn = overflowEn;
+
+    // 2B. Invite modal defaults English + auto-activates 0033 in localStorage
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async (url, opts) => {
+      if (String(url).includes('/api/invites/redeem')) {
+        return new Response(JSON.stringify({
+          ok: true, teacherId: 'owner_uid', billingMode: 'teacher_seat',
+          assignedStudentId: '0033', assignedPasscode: '7412', studentName: 'Alice', studentLang: 'en'
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return origFetch(url, opts);
+    };
+    window.TabitoPlatformV2.openAuthModal({ mode: 'login', inviteToken: 'abcd1234abcd1234' });
+    const inviteTitleEn = document.querySelector('#tabito-v2-auth-card .tv2-title')?.textContent || '';
+    document.getElementById('tv2-google-btn').click();
+    await new Promise(r => setTimeout(r, 80));
+    out.inviteEnglishOk = (inviteTitleEn === 'Join Your Teacher');
+    out.autoActivated0033 = (localStorage.getItem('haku_current_student_id') === '0033');
+
+    // 3. auth.js teacher notification helpers
+    window.AppAuth.applyTeacherNotificationsFromCloud([inviteNotif]);
+    const unreadBefore = window.AppAuth.getUnreadTeacherNotificationCount();
+    await window.AppAuth.markTeacherNotificationsRead();
+    const unreadAfter = window.AppAuth.getUnreadTeacherNotificationCount();
+    out.authNotifHelpersOk = (unreadBefore === 1 && unreadAfter === 0);
+
+    out.ok = out.demo0022Ok && out.roster0032Ok && out.wrongPin401 && out.assignedSlot0033 && out.rosterHas0033 && out.notifCreated && out.meRestores0033 && out.defaultEnglishOk && out.toggleLangOk && out.overflowEn <= 2 && out.inviteEnglishOk && out.autoActivated0033 && out.authNotifHelpersOk;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g221_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _g221_state = {'event': _th221.Event(), 'result': None}
+
+        class _G221Handler(_hs221.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up221_url.urlparse(self.path).path == '/g221_test.html':
+                    b = _g221_harness.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up221_url.urlparse(self.path).path == '/__g221_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g221_state['result'] = json.loads(raw)
+                    except Exception: _g221_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    _g221_state['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+
+        _srv221 = _hs221.ThreadingHTTPServer(('127.0.0.1', 0), _G221Handler)
+        _port221 = _srv221.server_address[1]
+        _th221.Thread(target=_srv221.serve_forever, daemon=True).start()
+        _pd221 = tempfile.mkdtemp(prefix='g221_chrome_')
+        _proc221 = None
+        try:
+            _proc221 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd221}',
+                 f'http://127.0.0.1:{_port221}/g221_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _g221_state['event'].wait(timeout=18)
+        finally:
+            if _proc221 and _proc221.poll() is None:
+                _proc221.terminate()
+                try: _proc221.wait(timeout=3)
+                except Exception: _proc221.kill()
+            _sh221.rmtree(_pd221, ignore_errors=True)
+            _srv221.shutdown()
+        _res221 = _g221_state['result']
+        if not _res221 or not _res221.get('ok') or _res221.get('errs'):
+            g221_issues.append(f"実Chrome E2E G221: {_res221}")
+
+    _register_g_e2e(
+        'G221', tags=('auth', 'portal'),
+        hints=('workers/tabito-api/src/index.js', 'js/tabito_platform_v2.js', 'auth.js', 'app.html'),
+        issues=g221_issues, run_fn=_e2e_run_G221,
+        only_if_static_ok=True,
+        fail_fn=lambda g221_issues=g221_issues: fail("G221: 英語引き継ぎUI＋EN/日トグル・0022/teacherRosterフォールバック・招待0033自動追加＆通知バナー＋実Chrome E2E (FIX-237)", "; ".join(g221_issues[:5])),
+        ok_fn=lambda: ok("G221: 英語デフォルト引き継ぎ＆招待UI(EN/日トグル・390pxはみ出し0px) / Workers 0022＆teacherRoster照合フォールバック / 招待リンク自動0033採番＆teacherNotifications通知＆即時ログイン＆/api/me復元 実Chrome E2E OK (FIX-237)"),
+    )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)

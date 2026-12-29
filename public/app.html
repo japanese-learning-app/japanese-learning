@@ -10802,8 +10802,8 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=7620030051"></script>
-<script src="js/tabito_platform_v2.js?v=3758184542"></script>
+<script src="auth.js?v=2558387860"></script>
+<script src="js/tabito_platform_v2.js?v=4878290081"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=8191102886"></script>
 <script src="js/lesson_hub.js?v=0403139977"></script>
@@ -25317,6 +25317,26 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   };
 
+  window.dpDismissInviteNotification = function(notifId) {
+    if (window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
+      window.AppAuth.markTeacherNotificationsRead(notifId || null);
+    }
+    if (typeof dpRenderTeacherStudentsPanel === 'function') {
+      dpRenderTeacherStudentsPanel();
+    }
+  };
+
+  window.dpOpenStudentFromNotification = function(studentId, notifId) {
+    if (notifId && window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
+      window.AppAuth.markTeacherNotificationsRead(notifId);
+    }
+    if (studentId && typeof dpSwitchStudentFromPanel === 'function') {
+      dpSwitchStudentFromPanel(studentId);
+    } else if (typeof dpRenderTeacherStudentsPanel === 'function') {
+      dpRenderTeacherStudentsPanel();
+    }
+  };
+
   window.dpToggleTeacherLayoutMode = function() {
     dpTeacherLayoutMode = dpTeacherLayoutMode === 'C' ? 'A' : 'C';
     dpRenderTeacherStudentsPanel();
@@ -26475,6 +26495,31 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           </div>
         </div>
 
+        ${(() => {
+          const unreadNotifs = (window.AppAuth && typeof window.AppAuth.getTeacherNotifications === 'function')
+            ? window.AppAuth.getTeacherNotifications().filter(n => n && !n.read)
+            : [];
+          if (!unreadNotifs.length) return '';
+          const top = unreadNotifs[0];
+          const isMig = top.type === 'legacy_migrated';
+          const labelTxt = isMig
+            ? `${top.studentName || top.studentId || '生徒'}（${top.studentId || ''}）さんがGoogle引き継ぎを完了しました`
+            : `${top.studentName || top.studentId || '新しい生徒'}（${top.studentId || ''}）さんが招待リンクから参加しました`;
+          const extraTxt = unreadNotifs.length > 1 ? `（ほか新着 ${unreadNotifs.length - 1}件）` : '';
+          return `
+            <div id="dp-tm-invite-notif-banner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#F4F7FB;border:1px solid #C8D4E6;border-left:4px solid #283655;border-radius:10px;padding:10px 14px;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#283655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span style="font-size:13px;font-weight:700;color:#1E1F26;line-height:1.45;word-break:break-word;">新着：${dpEscapeHtml(labelTxt)}${dpEscapeHtml(extraTxt)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                ${top.studentId ? `<button type="button" class="tm-btn-primary" style="min-height:32px;padding:5px 11px;font-size:12px;" onclick="dpOpenStudentFromNotification('${dpEscapeHtml(top.studentId)}', '${dpEscapeHtml(top.id)}')">この生徒を開く</button>` : ''}
+                <button type="button" class="tm-btn-outline" style="min-height:32px;padding:5px 10px;font-size:12px;" onclick="dpDismissInviteNotification()">すべて既読</button>
+              </div>
+            </div>
+          `;
+        })()}
+
         ${dpTeacherLayoutMode === 'C' ? `
           <div class="tm-card-strong">
             <div class="tm-subband" style="background:#FAFBFD; border-bottom:1px solid #DDE2EB;">
@@ -27504,6 +27549,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     window.addEventListener('haku-auth-synced', dpSyncTeacherModeUI);
     window.addEventListener('haku-roster-synced', () => {
       dpSyncTeacherModeUI();
+      if (dpCurrentHub === 'teacher_students' && typeof dpRenderTeacherStudentsPanel === 'function') {
+        dpRenderTeacherStudentsPanel();
+      }
+    });
+    window.addEventListener('haku-notifications-synced', () => {
       if (dpCurrentHub === 'teacher_students' && typeof dpRenderTeacherStudentsPanel === 'function') {
         dpRenderTeacherStudentsPanel();
       }

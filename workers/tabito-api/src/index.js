@@ -464,16 +464,24 @@ function createDefaultFirestoreAdmin(env, fetcher = fetch) {
   };
 }
 
+function normalizeHalfWidthStr(str) {
+  return String(str || '')
+    .replace(/[０-９Ａ-Ｚａ-ｚ]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .trim();
+}
+
+function generateFourDigitPin() {
+  const bytes = new Uint8Array(2);
+  crypto.getRandomValues(bytes);
+  const val = ((bytes[0] << 8) | bytes[1]) % 9000;
+  return String(1000 + val);
+}
+
 export async function verifyLegacyStudentPasscode(env, legacyStudentId, passcode, fetcher = fetch) {
   const apiKey = env.FIREBASE_WEB_API_KEY;
   if (!apiKey) throw new Error('Server missing FIREBASE_WEB_API_KEY');
-  const normSid = String(legacyStudentId || '')
-    .replace(/[０-９Ａ-Ｚａ-ｚ]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-    .trim()
-    .toLowerCase();
-  const rawPin = String(passcode || '')
-    .replace(/[０-９Ａ-Ｚａ-ｚ]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-    .trim();
+  const normSid = normalizeHalfWidthStr(legacyStudentId).toLowerCase();
+  const rawPin = normalizeHalfWidthStr(passcode);
   if (!normSid || !rawPin) return false;
   const email = `${normSid}@haku.local`;
   const candidates = (rawPin.startsWith('haku_') && rawPin.endsWith('_sec'))
@@ -1019,13 +1027,121 @@ export function createWorkerHandler(deps = {}) {
             usedAtUtc: nowIso
           }, ['used', 'usedByUid', 'usedAtUtc']);
 
+          const resolvedDisplayName = String(
+            invite.studentLabel || actorDoc.displayName || actor.name || (actor.email ? actor.email.split('@')[0] : '') || 'Student'
+          ).trim().slice(0, 40);
+          const resolvedLang = String(invite.studentLang || actorDoc.lang || 'en').trim().slice(0, 16);
+
+          // Auto-assign 4-digit roster slot & push unread notification for Owner Teacher (students/haku)
+          // and write scalable per-teacher notification doc under teachers/{teacherId}/notifications/*
+          let assignedStudentId = actorDoc.legacyStudentId || null;
+          let assignedPasscode = null;
+          const notifId = `notif_${nowMs}_${randomTokenHex(3)}`;
+          const ownerUid = String(env.OWNER_TEACHER_UID || '').trim();
+          const isOwnerInvite = !!(ownerUid && teacherId === ownerUid);
+
+          if (isOwnerInvite) {
+            const hakuDoc = (await db.getDoc('students/haku')) || {};
+            const rosterMap = (hakuDoc.teacherRoster && typeof hakuDoc.teacherRoster === 'object')
+              ? { ...hakuDoc.teacherRoster }
+              : {};
+
+            // Idempotent lookup: reuse existing slot if this Google UID already has one
+            if (!assignedStudentId || !SAFE_LEGACY_ID_RE.test(String(assignedStudentId))) {
+              for (const [k, entry] of Object.entries(rosterMap)) {
+                if (entry && !entry.deleted && entry.tabitoUid === actor.uid) {
+                  assignedStudentId = String(entry.id || k);
+                  assignedPasscode = entry.passcode || null;
+                  break;
+                }
+              }
+            } else if (rosterMap[assignedStudentId] && rosterMap[assignedStudentId].passcode) {
+              assignedPasscode = rosterMap[assignedStudentId].passcode;
+            }
+
+            // Compute next free 4-digit slot above defaults (0001..0030) and existing teacherRoster entries (e.g. 0032 -> 0033)
+            if (!assignedStudentId) {
+              let maxSlot = 30;
+              for (const k of Object.keys(rosterMap)) {
+                if (/^\d{4}$/.test(k)) {
+                  const n = parseInt(k, 10);
+                  if (n > maxSlot && n < 9000) maxSlot = n;
+                }
+              }
+              assignedStudentId = String(maxSlot + 1).padStart(4, '0');
+            }
+            if (!assignedPasscode) {
+              assignedPasscode = generateFourDigitPin();
+            }
+
+            const prevRosterEntry = rosterMap[assignedStudentId] || {};
+            rosterMap[assignedStudentId] = {
+              ...prevRosterEntry,
+              id: assignedStudentId,
+              name: resolvedDisplayName,
+              lang: resolvedLang,
+              passcode: assignedPasscode,
+              profileNote: prevRosterEntry.profileNote || `招待リンクから参加 (${actor.email || actor.uid})`,
+              email: actor.email || actorDoc.email || '',
+              tabitoUid: actor.uid,
+              inviteBillingMode: invite.billingMode,
+              joinedViaInviteAt: prevRosterEntry.joinedViaInviteAt || nowIso,
+              hidden: false,
+              deleted: false,
+              updatedAt: nowMs
+            };
+
+            const prevNotifs = Array.isArray(hakuDoc.teacherNotifications) ? hakuDoc.teacherNotifications : [];
+            const newNotif = {
+              id: notifId,
+              type: 'invite_joined',
+              studentId: assignedStudentId,
+              studentName: resolvedDisplayName,
+              studentEmail: actor.email || actorDoc.email || '',
+              studentLang: resolvedLang,
+              billingMode: invite.billingMode,
+              createdAtUtc: nowIso,
+              read: false
+            };
+            const nextNotifications = [newNotif, ...prevNotifs.filter((n) => n && n.id !== notifId)].slice(0, 50);
+
+            await db.setDoc('students/haku', {
+              teacherRoster: rosterMap,
+              teacherNotifications: nextNotifications
+            }, ['teacherRoster', 'teacherNotifications']);
+
+            const existingStuDoc = (await db.getDoc(`students/${assignedStudentId}`)) || {};
+            await db.setDoc(`students/${assignedStudentId}`, {
+              name: existingStuDoc.name || resolvedDisplayName,
+              lang: existingStuDoc.lang || resolvedLang,
+              tabitoUid: actor.uid,
+              lessonHubVisibleToStudent: true,
+              autoClassMylist: true,
+              profileUpdatedAt: nowMs
+            }, ['name', 'lang', 'tabitoUid', 'lessonHubVisibleToStudent', 'autoClassMylist', 'profileUpdatedAt']);
+          }
+
+          await db.setDoc(`teachers/${teacherId}/notifications/${notifId}`, {
+            id: notifId,
+            type: 'invite_joined',
+            studentUid: actor.uid,
+            studentId: assignedStudentId || '',
+            studentName: resolvedDisplayName,
+            studentEmail: actor.email || actorDoc.email || '',
+            studentLang: resolvedLang,
+            billingMode: invite.billingMode,
+            createdAtUtc: nowIso,
+            read: false
+          });
+
           const nextUser = {
             uid: actor.uid,
             email: actor.email || actorDoc.email || '',
-            displayName: actorDoc.displayName || invite.studentLabel || actor.name || 'Student',
+            displayName: resolvedDisplayName,
             role: actorRole === 'owner' || actorRole === 'teacher' ? actorRole : 'student',
-            lang: actorDoc.lang || invite.studentLang || 'en',
+            lang: resolvedLang,
             timezone: actorDoc.timezone || 'UTC',
+            ...(assignedStudentId ? { legacyStudentId: assignedStudentId } : {}),
             teacherIds: nextTeacherIds,
             entitlements: nextEntitlements,
             lessonHubVisibleToStudent: true,
@@ -1040,7 +1156,11 @@ export function createWorkerHandler(deps = {}) {
             billingMode: invite.billingMode,
             teacherIds: nextTeacherIds,
             entitlements: nextEntitlements,
-            proStatus: evaluateProEntitlements(nextEntitlements, nowMs)
+            proStatus: evaluateProEntitlements(nextEntitlements, nowMs),
+            ...(assignedStudentId ? { assignedStudentId } : {}),
+            ...(assignedPasscode ? { assignedPasscode } : {}),
+            studentName: resolvedDisplayName,
+            studentLang: resolvedLang
           }, 200, cors);
         } catch (err) {
           return jsonResponse({ ok: false, error: 'invite_redeem_failed', message: String(err.message || err) }, 500, cors);
@@ -1118,8 +1238,11 @@ export function createWorkerHandler(deps = {}) {
       if (path === '/api/migration/claim-legacy-student' && request.method === 'POST') {
         try {
           const body = await request.json();
-          const legacyId = String((body && body.legacyStudentId) || '').trim();
-          const passcode = String((body && body.passcode) || '');
+          let legacyId = normalizeHalfWidthStr((body && body.legacyStudentId) || '').replace(/\s+/g, '');
+          if (/^[0-9]{1,3}$/.test(legacyId) && parseInt(legacyId, 10) > 0) {
+            legacyId = legacyId.padStart(4, '0');
+          }
+          const passcode = normalizeHalfWidthStr((body && body.passcode) || '').replace(/\s+/g, '');
           const timezone = String((body && body.timezone) || actorDoc.timezone || 'UTC').slice(0, 64);
 
           if (!SAFE_LEGACY_ID_RE.test(legacyId) || !passcode) {
@@ -1131,7 +1254,29 @@ export function createWorkerHandler(deps = {}) {
             return jsonResponse({ ok: false, error: 'legacy_id_already_claimed' }, 409, cors);
           }
 
-          const verified = await verifyLegacy(legacyId, passcode);
+          let verified = await verifyLegacy(legacyId, passcode);
+          let rosterMatchEntry = null;
+          let hakuDocForMig = null;
+          if (!verified) {
+            try {
+              hakuDocForMig = (await db.getDoc('students/haku')) || null;
+              const roster = (hakuDocForMig && hakuDocForMig.teacherRoster && typeof hakuDocForMig.teacherRoster === 'object')
+                ? hakuDocForMig.teacherRoster
+                : {};
+              const entry = roster[legacyId] || roster[legacyId.toLowerCase()] || null;
+              if (entry && !entry.deleted && entry.passcode) {
+                const rosterPin = normalizeHalfWidthStr(entry.passcode).replace(/\s+/g, '');
+                if (rosterPin && (passcode === rosterPin || passcode === `haku_${rosterPin}_sec`)) {
+                  verified = true;
+                  rosterMatchEntry = entry;
+                }
+              } else if (!entry && legacyId === '0022' && (passcode === '5599' || passcode === 'haku_5599_sec')) {
+                // Built-in demo test student 0022 (passcode 5599) before first Firebase Auth login
+                verified = true;
+                rosterMatchEntry = { id: '0022', name: '生徒22', lang: 'ja', passcode: '5599' };
+              }
+            } catch (_) {}
+          }
           if (!verified) {
             return jsonResponse({ ok: false, error: 'invalid_legacy_passcode' }, 401, cors);
           }
@@ -1280,9 +1425,9 @@ export function createWorkerHandler(deps = {}) {
           const userProfile = {
             uid: actor.uid,
             email: actor.email || actorDoc.email || '',
-            displayName: legacyDoc.name || actorDoc.displayName || actor.name || `Student ${legacyId}`,
+            displayName: legacyDoc.name || (rosterMatchEntry && rosterMatchEntry.name) || actorDoc.displayName || actor.name || `Student ${legacyId}`,
             role: actorRole === 'owner' || actorRole === 'teacher' ? actorRole : 'student',
-            lang: legacyDoc.lang || actorDoc.lang || 'en',
+            lang: legacyDoc.lang || (rosterMatchEntry && rosterMatchEntry.lang) || actorDoc.lang || 'en',
             timezone,
             legacyStudentId: legacyId,
             teacherIds: nextTeacherIds,
@@ -1312,10 +1457,33 @@ export function createWorkerHandler(deps = {}) {
             grantedAtUtc: nowIso
           });
 
+          // Record migration notification for owner teacher if students/haku exists
+          try {
+            const hDoc = hakuDocForMig || (await db.getDoc('students/haku'));
+            if (hDoc) {
+              const prevNotifs = Array.isArray(hDoc.teacherNotifications) ? hDoc.teacherNotifications : [];
+              const migNotif = {
+                id: `notif_${nowMs}_${randomTokenHex(3)}`,
+                type: 'legacy_migrated',
+                studentId: legacyId,
+                studentName: userProfile.displayName,
+                studentEmail: userProfile.email,
+                studentLang: userProfile.lang,
+                createdAtUtc: nowIso,
+                read: false
+              };
+              await db.setDoc('students/haku', {
+                teacherNotifications: [migNotif, ...prevNotifs].slice(0, 50)
+              }, ['teacherNotifications']);
+            }
+          } catch (_) {}
+
           return jsonResponse({
             ok: true,
             uid: actor.uid,
             legacyStudentId: legacyId,
+            studentName: userProfile.displayName,
+            studentLang: userProfile.lang,
             migratedCounts,
             teacherIds: nextTeacherIds,
             entitlements: nextEntitlements,
@@ -1384,8 +1552,38 @@ export function createWorkerHandler(deps = {}) {
       }
 
       // ------------------------------------------------------------------
-      // 9. GET /api/usage/today — Read today's server-enforced usage counters (#4)
+      // 9. GET /api/me & GET /api/usage/today — Current profile + today's server-enforced usage counters (#4)
       // ------------------------------------------------------------------
+      if (path === '/api/me' && request.method === 'GET') {
+        let assignedPasscode = null;
+        let studentName = actorDoc.displayName || actor.name || '';
+        let studentLang = actorDoc.lang || 'en';
+        const linkedSid = actorDoc.legacyStudentId ? String(actorDoc.legacyStudentId) : null;
+        if (linkedSid && actorRole === 'student') {
+          try {
+            const hDoc = await db.getDoc('students/haku');
+            const entry = hDoc && hDoc.teacherRoster && (hDoc.teacherRoster[linkedSid] || hDoc.teacherRoster[linkedSid.toLowerCase()]);
+            if (entry && !entry.deleted) {
+              if (entry.passcode) assignedPasscode = String(entry.passcode);
+              if (entry.name) studentName = String(entry.name);
+              if (entry.lang) studentLang = String(entry.lang);
+            }
+          } catch (_) {}
+        }
+        return jsonResponse({
+          ok: true,
+          uid: actor.uid,
+          email: actor.email || actorDoc.email || '',
+          role: actorRole,
+          displayName: studentName,
+          lang: studentLang,
+          legacyStudentId: linkedSid,
+          ...(assignedPasscode ? { assignedPasscode } : {}),
+          teacherIds: Array.isArray(actorDoc.teacherIds) ? actorDoc.teacherIds : [],
+          proStatus: evaluateProEntitlements(actorDoc.entitlements, nowMs)
+        }, 200, cors);
+      }
+
       if (path === '/api/usage/today' && request.method === 'GET') {
         const usageDoc = (await db.getDoc(`users/${actor.uid}/usage/${todayUtc}`)) || { date: todayUtc, uploads: 0, aiCalls: 0 };
         const dailyLimit = (actorRole === 'owner' || actorRole === 'teacher')

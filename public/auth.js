@@ -112,6 +112,7 @@
   const STORAGE_KEY_UI_LANG = 'haku_ui_lang';
   const STORAGE_KEY_TEACHER_UI_LANG = 'haku_teacher_ui_lang';
   const STORAGE_KEY_SHARED_REST_TOKENS = 'haku_shared_rest_tokens_v1';
+  const STORAGE_KEY_TEACHER_NOTIFICATIONS = 'haku_teacher_notifications_v1';
 
   const REST_TOKEN_CACHE = (typeof window !== 'undefined')
     ? (window.__HAKU_SHARED_REST_TOKENS__ = window.__HAKU_SHARED_REST_TOKENS__ || {})
@@ -1292,6 +1293,9 @@
           }
           const doc = fromFsDoc(await getResp.json());
           const cloudRoster = (doc && doc.teacherRoster && typeof doc.teacherRoster === 'object') ? doc.teacherRoster : {};
+          if (doc && Array.isArray(doc.teacherNotifications)) {
+            this.applyTeacherNotificationsFromCloud(doc.teacherNotifications);
+          }
           const localRoster = this.buildLocalTeacherRosterMap();
           const mergedRoster = this.mergeTeacherRosterMaps(localRoster, cloudRoster);
           const changed = this.applyMergedRosterToLocal(mergedRoster);
@@ -1325,6 +1329,76 @@
         }
       })();
       return this._rosterSyncInFlight;
+    }
+
+    // 先生向け新着通知（招待リンク参加・データ引き継ぎ完了など）をローカル保存＆取得＆既読化
+    applyTeacherNotificationsFromCloud(cloudNotifs) {
+      if (!Array.isArray(cloudNotifs)) return false;
+      const cleaned = cloudNotifs
+        .filter(n => n && typeof n === 'object' && n.id)
+        .slice(0, 50);
+      const prevJson = localStorage.getItem(STORAGE_KEY_TEACHER_NOTIFICATIONS) || '';
+      const nextJson = JSON.stringify(cleaned);
+      if (nextJson === prevJson) return false;
+      try { localStorage.setItem(STORAGE_KEY_TEACHER_NOTIFICATIONS, nextJson); } catch (e) {}
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-notifications-synced', { detail: { notifications: cleaned } })); } catch (e) {}
+      }
+      return true;
+    }
+
+    getTeacherNotifications() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_TEACHER_NOTIFICATIONS);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(n => n && typeof n === 'object' && n.id);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    getUnreadTeacherNotificationCount() {
+      return this.getTeacherNotifications().filter(n => !n.read).length;
+    }
+
+    async markTeacherNotificationsRead(targetNotifId = null) {
+      const list = this.getTeacherNotifications();
+      let changed = false;
+      const next = list.map(n => {
+        if (!n.read && (!targetNotifId || String(n.id) === String(targetNotifId))) {
+          changed = true;
+          return { ...n, read: true };
+        }
+        return n;
+      });
+      if (!changed) return { ok: true, changed: false };
+      try { localStorage.setItem(STORAGE_KEY_TEACHER_NOTIFICATIONS, JSON.stringify(next)); } catch (e) {}
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-notifications-synced', { detail: { notifications: next } })); } catch (e) {}
+      }
+      if (!isCloudSyncBlocked() && this.hasTeacherSession()) {
+        try {
+          const token = await this.getTeacherRestIdToken();
+          if (token) {
+            const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/haku`;
+            await authFetch(`${baseUrl}?updateMask.fieldPaths=teacherNotifications`, {
+              method: 'PATCH',
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                fields: {
+                  teacherNotifications: toFsValue(next)
+                }
+              })
+            }).catch(() => {});
+          }
+        } catch (e) {}
+      }
+      return { ok: true, changed: true };
     }
 
     // 生徒ログイン中、先生による名前・言語の更新をクラウドから生徒端末へ自動反映
@@ -2383,7 +2457,7 @@
               </button>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" id="uauth-tabito-v2-migrate-btn" onclick="window.AppAuth.closeLoginModal(); window.TabitoPlatformV2.openAuthModal({ mode: 'legacy_claim', lang: window.AppAuth.isEnglishUi() ? 'en' : 'ja' });" style="flex:1; min-width:120px; background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; font-size:0.76rem; font-weight:700; padding:7px 10px; border-radius:8px; cursor:pointer;">
+              <button type="button" id="uauth-tabito-v2-migrate-btn" onclick="window.AppAuth.closeLoginModal(); window.TabitoPlatformV2.openAuthModal({ mode: 'legacy_claim', lang: 'en' });" style="flex:1; min-width:120px; background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; font-size:0.76rem; font-weight:700; padding:7px 10px; border-radius:8px; cursor:pointer;">
                 ${isEn ? 'Migrate Student ID' : '生徒IDを引き継ぐ'}
               </button>
               <button type="button" id="uauth-tabito-v2-delete-btn" onclick="window.AppAuth.closeLoginModal(); window.TabitoPlatformV2.openAccountDeleteModal({ lang: window.AppAuth.isEnglishUi() ? 'en' : 'ja' });" style="background:#FFFFFF; border:1px solid #FECACA; color:#9E2A2B; font-size:0.76rem; font-weight:700; padding:7px 10px; border-radius:8px; cursor:pointer;">

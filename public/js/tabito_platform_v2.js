@@ -528,6 +528,68 @@
       return res;
     }
 
+    async getMyProfile() {
+      return this.apiFetch('/api/me', { method: 'GET' });
+    }
+
+    async activateLinkedStudentLocally({ studentId, passcode, name, lang } = {}) {
+      const sid = String(studentId || '').trim();
+      if (!sid || sid === 'haku' || sid === 'admin' || typeof window === 'undefined') return false;
+      try {
+        let list = [];
+        try {
+          const raw = localStorage.getItem('haku_students');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) list = parsed;
+          }
+        } catch (_) {}
+        const idx = list.findIndex((s) => s && String(s.id).toLowerCase() === sid.toLowerCase());
+        const existing = idx >= 0 ? list[idx] : {};
+        const merged = {
+          ...existing,
+          id: sid,
+          name: String(name || existing.name || `Student ${sid}`),
+          lang: String(lang || existing.lang || 'en'),
+          passcode: String(passcode || existing.passcode || ''),
+          hidden: false,
+          updatedAt: Date.now()
+        };
+        if (idx >= 0) list[idx] = merged;
+        else list.push(merged);
+        localStorage.setItem('haku_students', JSON.stringify(list));
+        localStorage.setItem('haku_current_student_id', sid);
+        localStorage.removeItem('haku_teacher_session');
+        localStorage.removeItem('haku_teacher_student_view_mode');
+        localStorage.removeItem('haku_teacher_preview_mode');
+        if (!localStorage.getItem('haku_ui_lang')) {
+          localStorage.setItem('haku_ui_lang', merged.lang === 'ja' ? 'ja' : 'en');
+        }
+        if (Array.isArray(window.INITIAL_STUDENTS)) {
+          const i2 = window.INITIAL_STUDENTS.findIndex((s) => s && String(s.id).toLowerCase() === sid.toLowerCase());
+          if (i2 >= 0) window.INITIAL_STUDENTS[i2] = { ...merged };
+          else window.INITIAL_STUDENTS.push({ ...merged });
+        }
+        const auth = window.AppAuth;
+        if (auth) {
+          if (typeof auth.refreshCurrentStudent === 'function') auth.refreshCurrentStudent();
+          if (merged.passcode && typeof auth.ensureCloudAuth === 'function') {
+            auth.ensureCloudAuth(sid, merged.passcode, { allowCreate: true, forceStudentSelf: true }).catch(() => {});
+          }
+          if (typeof auth.broadcastAuthSync === 'function') auth.broadcastAuthSync();
+          if (typeof auth.notify === 'function') auth.notify();
+          if (typeof auth.updateAllHeaderUI === 'function') auth.updateAllHeaderUI();
+        }
+        if (window.UserProgress) {
+          if (typeof window.UserProgress.init === 'function') window.UserProgress.init();
+          if (typeof window.UserProgress.syncFromCloud === 'function') window.UserProgress.syncFromCloud();
+        }
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
     async getTodayUsage() {
       return this.apiFetch('/api/usage/today', { method: 'GET' });
     }
@@ -756,6 +818,13 @@
           display: inline-flex; align-items: center; justify-content: center;
         }
         .tv2-close:hover { background: #F4F6FA; color: #1E1F26; }
+        .tv2-head-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .tv2-lang-pill {
+          height: 30px; padding: 0 9px; border-radius: 7px; border: 1px solid #D9DFEA;
+          background: #F6F8FC; color: #283655; font-size: 11.5px; font-weight: 700;
+          cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+        }
+        .tv2-lang-pill:hover { background: #E9EEF8; border-color: #283655; }
         .tv2-btn {
           width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 8px;
           font-size: 14px; font-weight: 600; cursor: pointer;
@@ -827,9 +896,10 @@
       this.closeActiveModal();
 
       const o = opts && typeof opts === 'object' ? opts : {};
-      const langJa = o.lang !== 'en';
       let mode = o.mode || 'login'; // 'login' | 'signup' | 'legacy_claim'
       const inviteToken = o.inviteToken || this.extractInviteTokenFromUrl();
+      // Default to English for student-facing migration & invite screens unless caller explicitly requests 'ja'
+      let langJa = (o.lang === 'ja') ? true : (o.lang === 'en' ? false : !(mode === 'legacy_claim' || !!inviteToken));
 
       const backdrop = document.createElement('div');
       backdrop.id = 'tabito-v2-modal-backdrop';
@@ -840,16 +910,16 @@
       const formatAuthErr = (err) => {
         const code = String((err && err.code) || (err && err.message) || '');
         if (code === 'invalid_legacy_passcode') {
-          return langJa ? '生徒IDまたは4桁パスコードが一致しません。入力内容をご確認ください。' : 'Student ID or passcode did not match. Please double-check.';
+          return langJa ? '生徒IDまたは4桁パスコードが一致しません。入力内容をご確認ください。' : 'Student ID or 4-digit passcode did not match. Please double-check and try again.';
         }
         if (code === 'legacy_id_already_claimed') {
-          return langJa ? 'この生徒IDはすでに別のGoogleアカウントへ引き継ぎ済みです。' : 'This Student ID has already been linked to another account.';
+          return langJa ? 'この生徒IDはすでに別のGoogleアカウントへ引き継ぎ済みです。' : 'This Student ID has already been linked to another Google account.';
         }
         if (code === 'invite_already_used') {
-          return langJa ? 'この招待リンクはすでに使用済みです（1人1回限り）。先生に新しいリンクを依頼してください。' : 'This one-time invite link has already been used.';
+          return langJa ? 'この招待リンクはすでに使用済みです（1人1回限り）。先生に新しいリンクを依頼してください。' : 'This one-time invite link has already been used. Please ask your teacher for a new link.';
         }
         if (code === 'invite_expired') {
-          return langJa ? 'この招待リンクの有効期限（7日間）が切れています。先生に新しいリンクを依頼してください。' : 'This invite link has expired (7-day limit).';
+          return langJa ? 'この招待リンクの有効期限（7日間）が切れています。先生に新しいリンクを依頼してください。' : 'This invite link has expired (7-day limit). Please ask your teacher for a new link.';
         }
         if (code === 'Not signed in') {
           return langJa ? '先に Step 1 の「Googleでログイン」を完了してください。' : 'Please complete Step 1 (Sign in with Google) first.';
@@ -864,19 +934,22 @@
         const heading = isLegacy
           ? (langJa ? '既存生徒データの引き継ぎ' : 'Migrate Existing Student ID')
           : (inviteToken
-            ? (langJa ? '先生からの招待を受け入れる' : 'Accept Teacher Invite')
+            ? (langJa ? '先生からの招待を受け入れる' : 'Join Your Teacher')
             : (isSignup ? (langJa ? '新規登録' : 'Create Account') : (langJa ? 'ログイン' : 'Log In')));
 
         backdrop.innerHTML = `
           <div class="tv2-card" id="tabito-v2-auth-card">
             <div class="tv2-head">
               <h2 class="tv2-title">${escapeHtml(heading)}</h2>
-              <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
+              <div class="tv2-head-actions">
+                <button type="button" class="tv2-lang-pill" id="tv2-lang-toggle" title="Switch language">${langJa ? 'EN' : '日本語'}</button>
+                <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
+              </div>
             </div>
             ${!isLegacy ? `
               ${inviteToken ? `
                 <div style="background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;color:#344054;line-height:1.5;">
-                  ${langJa ? 'Googleまたはメールアドレスでログインすると、自動で先生のクラスと連携されます。' : 'Sign in with Google or email to automatically connect to your teacher.'}
+                  ${langJa ? 'Googleまたはメールアドレスでログインすると、自動で先生のクラスと連携され、そのまま学習を始められます。' : 'Sign in with Google or email to join your teacher\'s class and start studying right away — no Student ID required.'}
                 </div>
               ` : ''}
               <div class="tv2-stack">
@@ -939,12 +1012,12 @@
               <form id="tv2-legacy-form" style="${realUser ? '' : 'opacity:0.55;'}">
                 <div style="font-size:12px;font-weight:700;color:#283655;margin-bottom:8px;">${langJa ? 'Step 2：今までの生徒ID・パスコードを入力（初回のみ）' : 'Step 2: Enter your current Student ID & Passcode (once)'}</div>
                 <div class="tv2-field">
-                  <label class="tv2-label" for="tv2-legacy-id">${langJa ? '生徒ID（例: 0020）' : 'Legacy Student ID (e.g. 0020)'}</label>
+                  <label class="tv2-label" for="tv2-legacy-id">${langJa ? '生徒ID（例: 0020）' : 'Student ID (e.g. 0020)'}</label>
                   <input class="tv2-input" id="tv2-legacy-id" type="text" placeholder="0020" ${realUser ? '' : 'disabled'} required />
                 </div>
                 <div class="tv2-field">
-                  <label class="tv2-label" for="tv2-legacy-pass">${langJa ? 'これまでのパスコード（4桁）' : 'Current Passcode (4 digits)'}</label>
-                  <input class="tv2-input" id="tv2-legacy-pass" type="password" ${realUser ? '' : 'disabled'} required />
+                  <label class="tv2-label" for="tv2-legacy-pass">${langJa ? 'これまでのパスコード（4桁）' : '4-Digit Passcode'}</label>
+                  <input class="tv2-input" id="tv2-legacy-pass" type="password" placeholder="••••" ${realUser ? '' : 'disabled'} required />
                 </div>
                 <button type="submit" class="tv2-btn tv2-btn-primary" id="tv2-legacy-submit" ${realUser ? '' : 'disabled'}>
                   ${langJa ? 'Googleアカウントへ全データを引き継ぐ' : 'Transfer All Data to My Account'}
@@ -979,19 +1052,49 @@
           } catch (_) {}
         };
 
+        const handlePostSignInActivation = async (redeemRes) => {
+          if (redeemRes && redeemRes.assignedStudentId) {
+            await this.activateLinkedStudentLocally({
+              studentId: redeemRes.assignedStudentId,
+              passcode: redeemRes.assignedPasscode,
+              name: redeemRes.studentName,
+              lang: redeemRes.studentLang
+            });
+            return;
+          }
+          // Returning student (already migrated or invited): restore linked student session automatically
+          try {
+            const me = await this.getMyProfile();
+            if (me && me.ok && me.role === 'student' && me.legacyStudentId) {
+              await this.activateLinkedStudentLocally({
+                studentId: me.legacyStudentId,
+                passcode: me.assignedPasscode,
+                name: me.displayName,
+                lang: me.lang
+              });
+            }
+          } catch (_) {}
+        };
+
         backdrop.querySelector('#tv2-close-btn').onclick = () => this.closeActiveModal();
+        const langToggleBtn = backdrop.querySelector('#tv2-lang-toggle');
+        if (langToggleBtn) {
+          langToggleBtn.onclick = () => { langJa = !langJa; render(); };
+        }
 
         const gBtn = backdrop.querySelector('#tv2-google-btn');
         if (gBtn) {
           gBtn.onclick = async () => {
             try {
               await this.signInWithGoogle();
-              if (inviteToken) await this.redeemStudentInvite(inviteToken);
+              let redeemRes = null;
+              if (inviteToken) redeemRes = await this.redeemStudentInvite(inviteToken);
+              await handlePostSignInActivation(redeemRes);
               stripUrlAuthParams();
               setStatus(inviteToken
-                ? (langJa ? '先生との連携が完了しました！' : 'Connected to your teacher!')
+                ? (langJa ? '先生との連携が完了しました！そのまま学習を始められます。' : 'Connected to your teacher! You are all set to start studying.')
                 : (langJa ? 'ログインが完了しました。' : 'Signed in successfully.'), true);
-              if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'google', inviteToken });
+              if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'google', inviteToken, redeemRes });
               else setTimeout(() => this.closeActiveModal(), 1200);
             } catch (err) {
               setStatus(formatAuthErr(err), false);
@@ -1005,7 +1108,7 @@
             try {
               await this.signInWithGoogle();
               render();
-              setStatus(langJa ? 'Step 1 完了！下の Step 2 に今までの生徒IDと4桁パスコードを入力してください。' : 'Step 1 done! Now enter your Student ID & passcode below.', true);
+              setStatus(langJa ? 'Step 1 完了！下の Step 2 に今までの生徒IDと4桁パスコードを入力してください。' : 'Step 1 complete! Now enter your Student ID & 4-digit passcode below.', true);
             } catch (err) {
               setStatus(formatAuthErr(err), false);
             }
@@ -1036,12 +1139,14 @@
               } else {
                 await this.signInWithEmail(email, pass);
               }
-              if (inviteToken) await this.redeemStudentInvite(inviteToken);
+              let redeemRes = null;
+              if (inviteToken) redeemRes = await this.redeemStudentInvite(inviteToken);
+              await handlePostSignInActivation(redeemRes);
               stripUrlAuthParams();
               setStatus(inviteToken
-                ? (langJa ? '先生との連携が完了しました！' : 'Connected to your teacher!')
+                ? (langJa ? '先生との連携が完了しました！そのまま学習を始められます。' : 'Connected to your teacher! You are all set to start studying.')
                 : (langJa ? '認証が完了しました。' : 'Authenticated successfully.'), true);
-              if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'email', inviteToken });
+              if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'email', inviteToken, redeemRes });
               else setTimeout(() => this.closeActiveModal(), 1200);
             } catch (err) {
               setStatus(formatAuthErr(err), false);
@@ -1061,15 +1166,26 @@
               const res = await this.claimLegacyStudent({ legacyStudentId: sid, passcode: pass });
               // Also log the student into the active screen so flashcards & review notes appear immediately!
               try {
+                const resolvedSid = (res && res.legacyStudentId) ? res.legacyStudentId : sid;
+                let loggedIn = false;
                 if (typeof window !== 'undefined' && window.AppAuth && typeof window.AppAuth.login === 'function') {
-                  await window.AppAuth.login(sid, pass);
+                  const loginRes = await window.AppAuth.login(resolvedSid, pass);
+                  loggedIn = (loginRes !== false);
+                }
+                if (!loggedIn || (typeof window !== 'undefined' && window.AppAuth && typeof window.AppAuth.getCurrentStudent === 'function' && (!window.AppAuth.getCurrentStudent() || String(window.AppAuth.getCurrentStudent().id) !== String(resolvedSid)))) {
+                  await this.activateLinkedStudentLocally({
+                    studentId: resolvedSid,
+                    passcode: pass,
+                    name: res && res.studentName,
+                    lang: res && res.studentLang
+                  });
                 }
                 if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncFromCloud === 'function') {
                   window.UserProgress.syncFromCloud();
                 }
               } catch (_) {}
               stripUrlAuthParams();
-              setStatus(langJa ? '全データの引き継ぎが完了しました！そのまま学習を始められます。' : 'All student data migrated! Ready to study.', true);
+              setStatus(langJa ? '全データの引き継ぎが完了しました！そのまま学習を始められます。' : 'All your study data has been transferred! You can start studying now.', true);
               if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'legacy_claim', result: res });
               else setTimeout(() => this.closeActiveModal(), 1300);
             } catch (err) {
@@ -1379,7 +1495,7 @@
           };
         }
         backdrop.querySelector('#tv2-open-invite-modal-btn').onclick = () => this.openTeacherInviteModal({ lang: o.lang });
-        backdrop.querySelector('#tv2-open-legacy-migrate-btn').onclick = () => this.openAuthModal({ mode: 'legacy_claim', lang: o.lang });
+        backdrop.querySelector('#tv2-open-legacy-migrate-btn').onclick = () => this.openAuthModal({ mode: 'legacy_claim', lang: 'en' });
         const delBtn = backdrop.querySelector('#tv2-open-delete-account-btn');
         if (delBtn) delBtn.onclick = () => this.openAccountDeleteModal({ lang: o.lang });
       };
