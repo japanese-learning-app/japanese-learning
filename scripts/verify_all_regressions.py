@@ -22587,6 +22587,167 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G222: 先生マイページ(mypage.html)ハイブリッド刷新(アイスミスト/ペールくすみピンク/2px四角枠×角丸ボタン/PC左レール初期空+追加ショートカット/スマホ390&340px4等分はみ出し0px/4色通知＆直下チャット1行/自分マイリスト切替＆生徒画面保護)＋招待0033→app.html生徒管理名簿＆新着通知バナー実Chrome E2E OK (FIX-238)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G223] app.html メインポータル内「マイページ」タブ(#dp-teacher-mypage-view)への先生ハイブリッド司令塔統合＋実Chrome E2E (FIX-239)
+    # -----------------------------------------------------------------
+    g223_issues = []
+    _app223 = read_text('app.html')
+    if _app223 != read_text('public/app.html') or _app223 != read_text('📱_日本語学習アプリ.html'):
+        g223_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if re.search(r'\btabito\b', _app223, re.IGNORECASE):
+        g223_issues.append("app.html に G167 違反の単独語 'tabito' が混入しています")
+    for _tok223 in ('dp-th-hub-mount', 'dp-th-shell', 'dp-th-pc-rail', 'dp-th-mob-tabbar', 'dp-th-chat-inline-row', 'dp-th-sc-add-btn', 'dp-rib-mypage-dot', 'window.DpTeacherMypageHub'):
+        if _tok223 not in _app223:
+            g223_issues.append(f"app.html に先生マイページ司令塔要素 '{_tok223}' が欠落")
+
+    def _e2e_run_G223(g223_issues=g223_issues):
+        import http.server as _hs223, threading as _th223, urllib.parse as _up223_url, shutil as _sh223
+
+        _g223_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g223Errs = [];
+window.addEventListener('error', (e) => window.__g223Errs.push(String(e.message || e)));
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.removeItem('haku_teacher_student_view_mode');
+localStorage.removeItem('haku_teacher_preview_mode');
+localStorage.removeItem('haku_teacher_mypage_shortcuts_v1');
+localStorage.setItem('haku_teacher_notifications_v1', JSON.stringify([
+  { id: 'n223_inv', type: 'invite_joined', studentId: '0033', studentName: 'Alice', studentLang: 'en', billingMode: 'teacher_seat', createdAtUtc: new Date().toISOString(), read: false }
+]));
+localStorage.setItem('haku_student_diaries_0012', JSON.stringify([
+  { id: 'd223_1', date: '2026-12-29', studentText: '新しいカフェ', status: 'pending' }
+]));
+localStorage.setItem('haku_mylist_meta_0030', JSON.stringify({
+  w223: { word: 'わけにはいかない', status: 'question', updatedAt: Date.now() - 4000 }
+}));
+localStorage.setItem('haku_teacher_student_recents', JSON.stringify({
+  '0018': Date.now() - 10 * 86400000
+}));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g223Errs, vw: window.innerWidth };
+    try {
+      const isMob = window.innerWidth < 768;
+      // Verify unread dot on top ribbon マイページ button before opening
+      const ribDotUnread = !!document.getElementById('dp-rib-mypage-dot')?.classList.contains('is-unread');
+      if (typeof window.dpOpenHub === 'function') window.dpOpenHub('mypage');
+      await new Promise(r => setTimeout(r, 120));
+
+      const shell = document.getElementById('dp-th-shell');
+      const rail = document.getElementById('dp-th-pc-rail');
+      const mobBar = document.getElementById('dp-th-mob-tabbar');
+      const railVis = !!(rail && getComputedStyle(rail).display !== 'none');
+      const mobVis = !!(mobBar && getComputedStyle(mobBar).display !== 'none');
+      const overflow0 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      if (isMob) {
+        document.querySelector('[data-dpth-mob="inbox"]')?.click();
+        await new Promise(r => setTimeout(r, 40));
+      }
+      const colors4 = !!(
+        document.querySelector('#dp-th-notif-list .dpth-b-blue') &&
+        document.querySelector('#dp-th-notif-list .dpth-b-yellow') &&
+        document.querySelector('#dp-th-notif-list .dpth-b-sage') &&
+        document.querySelector('#dp-th-notif-list .dpth-b-gray') &&
+        document.getElementById('dp-th-chat-inline-row')
+      );
+
+      let scOk = false, guideOk = false;
+      if (!isMob) {
+        const empty0 = document.querySelectorAll('#dp-th-rail-sc-list [data-dpsc-pinned]').length === 0 && !!document.getElementById('dp-th-sc-add-btn');
+        document.getElementById('dp-th-sc-add-btn')?.click();
+        await new Promise(r => setTimeout(r, 30));
+        document.querySelector('[data-dpsc-pick="fc"]')?.click();
+        await new Promise(r => setTimeout(r, 30));
+        const added1 = document.querySelectorAll('#dp-th-rail-sc-list [data-dpsc-pinned="fc"]').length === 1;
+        document.querySelector('#dp-th-rail-sc-list [data-dpsc-pinned="fc"] .dpth-sc-del')?.click();
+        await new Promise(r => setTimeout(r, 30));
+        const removed0 = document.querySelectorAll('#dp-th-rail-sc-list [data-dpsc-pinned]').length === 0;
+        scOk = empty0 && added1 && removed0;
+
+        document.querySelector('[data-dpth-nav="guide"]')?.click();
+        await new Promise(r => setTimeout(r, 40));
+        const gw = document.getElementById('dp-th-legacy-tools-wrap');
+        guideOk = !!(gw && getComputedStyle(gw).display !== 'none' && document.getElementById('dp-tguide-stage-sel'));
+      } else {
+        document.querySelector('[data-dpth-mob="tools"]')?.click();
+        await new Promise(r => setTimeout(r, 40));
+        scOk = document.querySelectorAll('#dp-th-mob-shortcuts-card .dpth-tile').length === 0 && !!document.querySelector('#dp-th-mob-shortcuts-card .dpth-sc-add-btn');
+        guideOk = true;
+      }
+
+      const overflowEnd = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.ribDotUnread = ribDotUnread;
+      out.shellOk = !!shell;
+      out.railMatch = isMob ? !railVis : railVis;
+      out.mobMatch = isMob ? (mobVis && mobBar.querySelectorAll('.dpth-mob-tab').length === 4) : !mobVis;
+      out.colors4 = colors4;
+      out.scOk = scOk;
+      out.guideOk = guideOk;
+      out.overflow = Math.max(overflow0, overflowEnd);
+      out.ok = ribDotUnread && out.shellOk && out.railMatch && out.mobMatch && colors4 && scOk && guideOk && out.overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g223_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        def _run_g223_vp(w, h):
+            st = {'event': _th223.Event(), 'result': None}
+            class _H223(_hs223.SimpleHTTPRequestHandler):
+                def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+                def log_message(self, *args): pass
+                def do_GET(self):
+                    if _up223_url.urlparse(self.path).path.lstrip('/') == 'app.html':
+                        raw = read_text('app.html').replace('<head>', '<head>\n' + _g223_inj, 1).encode('utf-8')
+                        self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(raw))); self.end_headers(); self.wfile.write(raw); return
+                    super().do_GET()
+                def do_POST(self):
+                    if _up223_url.urlparse(self.path).path == '/__g223_done__':
+                        n = int(self.headers.get('Content-Length', '0') or '0')
+                        raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                        try: st['result'] = json.loads(raw)
+                        except Exception: st['result'] = {'ok': False, 'raw': raw[:200]}
+                        st['event'].set()
+                        self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                    self.send_response(404); self.end_headers()
+            srv = _hs223.ThreadingHTTPServer(('127.0.0.1', 0), _H223)
+            port = srv.server_address[1]
+            _th223.Thread(target=srv.serve_forever, daemon=True).start()
+            pd = tempfile.mkdtemp(prefix='g223_chrome_')
+            proc = None
+            try:
+                proc = subprocess.Popen(
+                    [CHROME_BIN, '--headless=new', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     f'--user-data-dir={pd}', f'http://127.0.0.1:{port}/app.html'],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                )
+                st['event'].wait(timeout=20)
+            finally:
+                if proc and proc.poll() is None:
+                    proc.terminate()
+                    try: proc.wait(timeout=3)
+                    except Exception: proc.kill()
+                _sh223.rmtree(pd, ignore_errors=True)
+                srv.shutdown()
+            return st['result']
+
+        for _lbl, _w, _h in (('PC_1280', 1280, 820), ('Mob_390', 390, 844), ('Mob_340', 340, 740)):
+            _r = _run_g223_vp(_w, _h)
+            if not _r or not _r.get('ok'):
+                g223_issues.append(f"実Chrome E2E G223({_lbl}): {_r}")
+
+    _register_g_e2e(
+        'G223', tags=('portal', 'mypage'),
+        hints=('app.html',),
+        issues=g223_issues, run_fn=_e2e_run_G223,
+        only_if_static_ok=True,
+        fail_fn=lambda g223_issues=g223_issues: fail("G223: app.html内「マイページ」タブ先生ハイブリッド司令塔統合＋実Chrome E2E (FIX-239)", "; ".join(g223_issues[:5])),
+        ok_fn=lambda: ok("G223: app.htmlメインポータル内「マイページ」タブ(#dp-teacher-mypage-view)へ先生ハイブリッド司令塔統合(PC左レール初期空+追加ショートカット/指導ナビ収納/スマホ390&340px4等分はみ出し0px/4色通知＆直下チャット1行/リボン未読ドット/G141両立)実Chrome E2E OK (FIX-239)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

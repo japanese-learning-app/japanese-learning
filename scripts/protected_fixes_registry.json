@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 238,
-  "min_regression_checks": 251,
+  "min_protected_fixes": 239,
+  "min_regression_checks": 252,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1432,6 +1432,12 @@
       "category": "先生画面「マイページ(mypage.html)」ハイブリッド司令塔デザイン刷新（PC左レール×スマホはみ出しゼロ4等分下線タブ・アイスミスト×ブルー×ペールくすみピンク・枠2px四角×角丸ボタン・初期空+追加ショートカット・4色通知＆直下チャット1行）＋招待0033生徒管理バナー実画面E2E",
       "requirement": "①mypage.html(+public/)の先生本人表示時のみ（生徒画面および?mode=lesson授業画面は100%現状維持）、アイスミスト(#F4F8FB)×神戸ブルー(#24527A)×ペールくすみピンク(#FCF6F8/#946174)・枠2px四角×角丸ボタンのTeacher Command Hub(#mp-teacher-hub-root)を表示すること。②PC(>=768px)は左レール(#mp-th-pc-rail)の『クラウド・設定』直下に初期0件・『+ 追加』ボタンのみの『教材・ショートカット』欄を配置し、スマホ(<768px)は390px/340pxで横はみ出し0pxの4等分下線タブ(#mp-th-mob-tabbar: ホーム/受信/教材・機能/設定)を表示すること。③新着通知の4色分け（招待・引き継ぎ=アイスブルー / 宿題・日記=ペールイエロー / 質問語=ペールセージ / リマインド=ペールグレー）＋直下に1行『チャット(準備中)』(#mp-th-chat-inline-row)＋『先生自身のマイリストを見る』切替を備えること。④招待リンク参加で0033自動追加された生徒と未読通知が、app.html生徒管理画面の名簿＆新着通知バナー(#dp-tm-invite-notif-banner)およびmypage.html通知インボックスの両方へ連動表示されることを実Chrome E2Eで保証すること",
       "automated_check": "verify_all_regressions.py:G222 (Static/Mirror Audit + PC 1280px & Mobile 390px/340px Real Chrome E2E on mypage.html & app.html verifying Teacher Hub Ice Mist/2px/rounded-pill styling, empty-default +add/+remove shortcuts, 4-color notifications, inline Chat row, Self MyList toggle, Student/Lesson mode isolation, and app.html 0033 roster + #dp-tm-invite-notif-banner live click-through)"
+    },
+    {
+      "id": "FIX-239",
+      "category": "app.html（メインポータル内「マイページ」タブ #dp-teacher-mypage-view）へ先生ハイブリッド司令塔UIを完全統合（mypage.htmlと同一デザイン・指導ナビ/台本収納・リボン未読ピンクドット・G141完全両立）",
+      "requirement": "app.html(+public/+📱_日本語学習アプリ.html)のヘッダー『マイページ』タブ(#dp-rib-mypage)で開く先生専用ビュー(#dp-teacher-mypage-view)自体にも、mypage.htmlと完全同一のハイブリッド司令塔UI(#dp-th-shell: PC左レール×スマホ4等分下線タブ・アイスミスト×ブルー×ペールくすみピンク・2px四角枠×角丸ボタン・初期0件+追加ショートカット・4色通知＆直下チャット1行)を統合し、既存の『指導ナビ・台本・よく使う教材・ペンタブFAQ』(#dp-th-legacy-tools-wrap)を左レール『指導ナビ・台本』へ整理収容しつつG141互換および未読ピンクドット(#dp-rib-mypage-dot)を保証すること",
+      "automated_check": "verify_all_regressions.py:G223 (Static/Mirror Audit + PC 1280px & Mobile 390px/340px Real Chrome E2E clicking #dp-rib-mypage on app.html, verifying #dp-th-shell, empty-default +add/+remove shortcuts, 4-color notifications, inline Chat row, legacy guide tab switch, #dp-rib-mypage-dot unread indicator, and 0px overflow)"
     }
   ]
 }
