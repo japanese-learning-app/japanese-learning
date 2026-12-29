@@ -464,19 +464,33 @@ function createDefaultFirestoreAdmin(env, fetcher = fetch) {
   };
 }
 
-async function verifyLegacyStudentPasscode(env, legacyStudentId, passcode, fetcher = fetch) {
+export async function verifyLegacyStudentPasscode(env, legacyStudentId, passcode, fetcher = fetch) {
   const apiKey = env.FIREBASE_WEB_API_KEY;
   if (!apiKey) throw new Error('Server missing FIREBASE_WEB_API_KEY');
-  const email = `${String(legacyStudentId).toLowerCase()}@haku.local`;
-  const resp = await fetcher(
-    `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password: String(passcode), returnSecureToken: false })
-    }
-  );
-  return resp.ok;
+  const normSid = String(legacyStudentId || '')
+    .replace(/[０-９Ａ-Ｚａ-ｚ]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .trim()
+    .toLowerCase();
+  const rawPin = String(passcode || '')
+    .replace(/[０-９Ａ-Ｚａ-ｚ]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .trim();
+  if (!normSid || !rawPin) return false;
+  const email = `${normSid}@haku.local`;
+  const candidates = (rawPin.startsWith('haku_') && rawPin.endsWith('_sec'))
+    ? [rawPin]
+    : [`haku_${rawPin}_sec`, rawPin];
+  for (const pw of candidates) {
+    const resp = await fetcher(
+      `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: pw, returnSecureToken: false })
+      }
+    );
+    if (resp.ok) return true;
+  }
+  return false;
 }
 
 function decodeBase64DataUrl(dataUrl) {

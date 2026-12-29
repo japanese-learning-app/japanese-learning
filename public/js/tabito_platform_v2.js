@@ -837,12 +837,35 @@
       backdrop.setAttribute('role', 'dialog');
       backdrop.setAttribute('aria-modal', 'true');
 
+      const formatAuthErr = (err) => {
+        const code = String((err && err.code) || (err && err.message) || '');
+        if (code === 'invalid_legacy_passcode') {
+          return langJa ? '生徒IDまたは4桁パスコードが一致しません。入力内容をご確認ください。' : 'Student ID or passcode did not match. Please double-check.';
+        }
+        if (code === 'legacy_id_already_claimed') {
+          return langJa ? 'この生徒IDはすでに別のGoogleアカウントへ引き継ぎ済みです。' : 'This Student ID has already been linked to another account.';
+        }
+        if (code === 'invite_already_used') {
+          return langJa ? 'この招待リンクはすでに使用済みです（1人1回限り）。先生に新しいリンクを依頼してください。' : 'This one-time invite link has already been used.';
+        }
+        if (code === 'invite_expired') {
+          return langJa ? 'この招待リンクの有効期限（7日間）が切れています。先生に新しいリンクを依頼してください。' : 'This invite link has expired (7-day limit).';
+        }
+        if (code === 'Not signed in') {
+          return langJa ? '先に Step 1 の「Googleでログイン」を完了してください。' : 'Please complete Step 1 (Sign in with Google) first.';
+        }
+        return (err && err.message) || String(err);
+      };
+
       const render = () => {
         const isLegacy = mode === 'legacy_claim';
         const isSignup = mode === 'signup';
+        const realUser = this.getRealSignedInUser();
         const heading = isLegacy
           ? (langJa ? '既存生徒データの引き継ぎ' : 'Migrate Existing Student ID')
-          : (isSignup ? (langJa ? '新規登録' : 'Create Account') : (langJa ? 'ログイン' : 'Log In'));
+          : (inviteToken
+            ? (langJa ? '先生からの招待を受け入れる' : 'Accept Teacher Invite')
+            : (isSignup ? (langJa ? '新規登録' : 'Create Account') : (langJa ? 'ログイン' : 'Log In')));
 
         backdrop.innerHTML = `
           <div class="tv2-card" id="tabito-v2-auth-card">
@@ -851,6 +874,11 @@
               <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
             </div>
             ${!isLegacy ? `
+              ${inviteToken ? `
+                <div style="background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;color:#344054;line-height:1.5;">
+                  ${langJa ? 'Googleまたはメールアドレスでログインすると、自動で先生のクラスと連携されます。' : 'Sign in with Google or email to automatically connect to your teacher.'}
+                </div>
+              ` : ''}
               <div class="tv2-stack">
                 <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-google-btn">
                   ${SVG_ICONS.google}
@@ -894,16 +922,31 @@
                 </div>
               </div>
             ` : `
-              <form id="tv2-legacy-form">
+              <div style="background:#F6F8FC;border:1px solid #D9DFEA;border-radius:8px;padding:12px;margin-bottom:14px;">
+                <div style="font-size:12px;font-weight:700;color:#283655;margin-bottom:6px;">${langJa ? 'Step 1：新しいログイン用 Google アカウント' : 'Step 1: Sign in with Google'}</div>
+                ${realUser ? `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                    <span id="tv2-legacy-google-ok" style="font-size:12.5px;font-weight:700;color:#065F46;word-break:break-all;">${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</span>
+                    <button type="button" id="tv2-legacy-switch-google" style="background:#FFFFFF;border:1px solid #D9DFEA;color:#475467;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer;">${langJa ? '切替' : 'Switch'}</button>
+                  </div>
+                ` : `
+                  <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-legacy-google-btn">
+                    ${SVG_ICONS.google}
+                    <span>${langJa ? 'まず Google でログインする' : 'Sign in with Google first'}</span>
+                  </button>
+                `}
+              </div>
+              <form id="tv2-legacy-form" style="${realUser ? '' : 'opacity:0.55;'}">
+                <div style="font-size:12px;font-weight:700;color:#283655;margin-bottom:8px;">${langJa ? 'Step 2：今までの生徒ID・パスコードを入力（初回のみ）' : 'Step 2: Enter your current Student ID & Passcode (once)'}</div>
                 <div class="tv2-field">
                   <label class="tv2-label" for="tv2-legacy-id">${langJa ? '生徒ID（例: 0020）' : 'Legacy Student ID (e.g. 0020)'}</label>
-                  <input class="tv2-input" id="tv2-legacy-id" type="text" required />
+                  <input class="tv2-input" id="tv2-legacy-id" type="text" placeholder="0020" ${realUser ? '' : 'disabled'} required />
                 </div>
                 <div class="tv2-field">
-                  <label class="tv2-label" for="tv2-legacy-pass">${langJa ? 'これまでのパスコード' : 'Current Passcode'}</label>
-                  <input class="tv2-input" id="tv2-legacy-pass" type="password" required />
+                  <label class="tv2-label" for="tv2-legacy-pass">${langJa ? 'これまでのパスコード（4桁）' : 'Current Passcode (4 digits)'}</label>
+                  <input class="tv2-input" id="tv2-legacy-pass" type="password" ${realUser ? '' : 'disabled'} required />
                 </div>
-                <button type="submit" class="tv2-btn tv2-btn-primary" id="tv2-legacy-submit">
+                <button type="submit" class="tv2-btn tv2-btn-primary" id="tv2-legacy-submit" ${realUser ? '' : 'disabled'}>
                   ${langJa ? 'Googleアカウントへ全データを引き継ぐ' : 'Transfer All Data to My Account'}
                 </button>
               </form>
@@ -924,6 +967,18 @@
           el.className = `tv2-status ${isOk ? 'is-ok' : 'is-error'}`;
         };
 
+        const stripUrlAuthParams = () => {
+          try {
+            if (typeof window !== 'undefined' && window.history && typeof window.history.replaceState === 'function') {
+              const u = new URL(window.location.href);
+              u.searchParams.delete('invite');
+              u.searchParams.delete('tabito_auth');
+              u.searchParams.delete('tabito_migrate');
+              window.history.replaceState({}, '', u.pathname + (u.search || '') + (u.hash || ''));
+            }
+          } catch (_) {}
+        };
+
         backdrop.querySelector('#tv2-close-btn').onclick = () => this.closeActiveModal();
 
         const gBtn = backdrop.querySelector('#tv2-google-btn');
@@ -932,10 +987,38 @@
             try {
               await this.signInWithGoogle();
               if (inviteToken) await this.redeemStudentInvite(inviteToken);
-              setStatus(langJa ? 'ログインが完了しました。' : 'Signed in successfully.', true);
+              stripUrlAuthParams();
+              setStatus(inviteToken
+                ? (langJa ? '先生との連携が完了しました！' : 'Connected to your teacher!')
+                : (langJa ? 'ログインが完了しました。' : 'Signed in successfully.'), true);
               if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'google', inviteToken });
+              else setTimeout(() => this.closeActiveModal(), 1200);
             } catch (err) {
-              setStatus(err.message || String(err), false);
+              setStatus(formatAuthErr(err), false);
+            }
+          };
+        }
+
+        const legGBtn = backdrop.querySelector('#tv2-legacy-google-btn');
+        if (legGBtn) {
+          legGBtn.onclick = async () => {
+            try {
+              await this.signInWithGoogle();
+              render();
+              setStatus(langJa ? 'Step 1 完了！下の Step 2 に今までの生徒IDと4桁パスコードを入力してください。' : 'Step 1 done! Now enter your Student ID & passcode below.', true);
+            } catch (err) {
+              setStatus(formatAuthErr(err), false);
+            }
+          };
+        }
+        const legSwitchBtn = backdrop.querySelector('#tv2-legacy-switch-google');
+        if (legSwitchBtn) {
+          legSwitchBtn.onclick = async () => {
+            try {
+              await this.signInWithGoogle();
+              render();
+            } catch (err) {
+              setStatus(formatAuthErr(err), false);
             }
           };
         }
@@ -954,10 +1037,14 @@
                 await this.signInWithEmail(email, pass);
               }
               if (inviteToken) await this.redeemStudentInvite(inviteToken);
-              setStatus(langJa ? '認証が完了しました。' : 'Authenticated successfully.', true);
+              stripUrlAuthParams();
+              setStatus(inviteToken
+                ? (langJa ? '先生との連携が完了しました！' : 'Connected to your teacher!')
+                : (langJa ? '認証が完了しました。' : 'Authenticated successfully.'), true);
               if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'email', inviteToken });
+              else setTimeout(() => this.closeActiveModal(), 1200);
             } catch (err) {
-              setStatus(err.message || String(err), false);
+              setStatus(formatAuthErr(err), false);
             }
           };
         }
@@ -966,14 +1053,29 @@
         if (legacyForm) {
           legacyForm.onsubmit = async (ev) => {
             ev.preventDefault();
+            const submitBtn = backdrop.querySelector('#tv2-legacy-submit');
+            if (submitBtn) submitBtn.disabled = true;
             try {
               const sid = backdrop.querySelector('#tv2-legacy-id').value;
               const pass = backdrop.querySelector('#tv2-legacy-pass').value;
               const res = await this.claimLegacyStudent({ legacyStudentId: sid, passcode: pass });
-              setStatus(langJa ? '全データの引き継ぎが完了しました。' : 'All student data migrated.', true);
+              // Also log the student into the active screen so flashcards & review notes appear immediately!
+              try {
+                if (typeof window !== 'undefined' && window.AppAuth && typeof window.AppAuth.login === 'function') {
+                  await window.AppAuth.login(sid, pass);
+                }
+                if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncFromCloud === 'function') {
+                  window.UserProgress.syncFromCloud();
+                }
+              } catch (_) {}
+              stripUrlAuthParams();
+              setStatus(langJa ? '全データの引き継ぎが完了しました！そのまま学習を始められます。' : 'All student data migrated! Ready to study.', true);
               if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'legacy_claim', result: res });
+              else setTimeout(() => this.closeActiveModal(), 1300);
             } catch (err) {
-              setStatus(err.message || String(err), false);
+              setStatus(formatAuthErr(err), false);
+            } finally {
+              if (submitBtn && document.body.contains(submitBtn)) submitBtn.disabled = false;
             }
           };
         }

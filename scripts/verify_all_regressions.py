@@ -21958,6 +21958,141 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G212: 「単語だけ追加」(貼り付け/1語ずつ)＆「まとめて単語配布」授業日選択(#dp-tm-quickword-date/#dp-tm-batch-date)・ローカル今日デフォルト・指定日savedDate/カレンダー連動＆PC1280/スマホ390横はみ出し0px 実Chrome E2E OK (FIX-228)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G219] 既存生徒1タップ引き継ぎの本番4桁パスコード(haku_PIN_sec)照合修正 ＆ 2ステップ誘導UI(Step 1 Google -> Step 2 生徒ID/パスコード -> 自動ログイン)＋実Chrome E2E (FIX-235)
+    # -----------------------------------------------------------------
+    g219_issues = []
+    _w219 = read_text('workers/tabito-api/src/index.js')
+    _v2_219 = read_text('js/tabito_platform_v2.js')
+    _v2_219_pub = read_text('public/js/tabito_platform_v2.js')
+    if _v2_219 != _v2_219_pub:
+        g219_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    for _tok219 in ('haku_${rawPin}_sec', 'verifyLegacyStudentPasscode'):
+        if _tok219 not in _w219:
+            g219_issues.append(f"workers/tabito-api/src/index.js に 4桁パスコード照合 '{_tok219}' が欠落")
+    for _tok219 in ('tv2-legacy-google-btn', 'tv2-legacy-google-ok', 'stripUrlAuthParams', 'formatAuthErr'):
+        if _tok219 not in _v2_219:
+            g219_issues.append(f"js/tabito_platform_v2.js に 2ステップ引き継ぎUI '{_tok219}' が欠落")
+
+    def _e2e_run_G219(g219_issues=g219_issues):
+        import http.server as _hs219, threading as _th219, urllib.parse as _up219_url, shutil as _sh219
+
+        _g219_harness = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script src="/js/tabito_platform_v2.js"></script>
+</head><body>
+<script type="module">
+import { verifyLegacyStudentPasscode } from '/workers/tabito-api/src/index.js';
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    // 1. Verify Worker verifyLegacyStudentPasscode transforms 4-digit '3377' -> 'haku_3377_sec' (and handles full-width '３３７７')
+    const sentPasswords = [];
+    const mockFetcher = async (url, opts) => {
+      const body = JSON.parse(opts.body || '{}');
+      sentPasswords.push(body.password);
+      return new Response('{}', { status: (body.email === '0020@haku.local' && body.password === 'haku_3377_sec') ? 200 : 400 });
+    };
+    const ok4 = await verifyLegacyStudentPasscode({ FIREBASE_WEB_API_KEY: 'k' }, '００２０', '３３７７', mockFetcher);
+    out.legacyPinOk = (ok4 === true && sentPasswords[0] === 'haku_3377_sec');
+
+    // 2. Verify 2-step legacy_claim UI on 390px mobile: Step 1 Google button -> Step 2 unlocked -> claims & auto-logs into AppAuth
+    let cur = null;
+    let claimedPayload = null, appAuthLoggedIn = null;
+    window.AppAuth = { login: async (sid, pw) => { appAuthLoggedIn = { sid, pw }; } };
+    window.TabitoPlatformV2.registerAuthAdapter({
+      getCurrentUser: () => cur,
+      getIdToken: async () => (cur ? 'mock-google-tok' : null),
+      signInWithGoogle: async () => { cur = { uid: 'uid_colin_g', email: 'colin@gmail.com', displayName: 'Colin' }; return { user: cur }; }
+    });
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async (url, opts) => {
+      if (String(url).includes('/api/migration/claim-legacy-student')) {
+        claimedPayload = JSON.parse(opts.body || '{}');
+        return new Response(JSON.stringify({ ok: true, legacyStudentId: claimedPayload.legacyStudentId, migratedCounts: { customCards: 83 } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return origFetch(url, opts);
+    };
+
+    window.TabitoPlatformV2.openAuthModal({ mode: 'legacy_claim', lang: 'ja' });
+    const step1HasBtn = !!document.getElementById('tv2-legacy-google-btn');
+    const step2DisabledBefore = !!document.getElementById('tv2-legacy-submit')?.disabled;
+    document.getElementById('tv2-legacy-google-btn').click();
+    await new Promise(r => setTimeout(r, 60));
+    const step1DoneBadge = document.getElementById('tv2-legacy-google-ok')?.textContent || '';
+    const step2EnabledAfter = !document.getElementById('tv2-legacy-submit')?.disabled;
+    document.getElementById('tv2-legacy-id').value = '0020';
+    document.getElementById('tv2-legacy-pass').value = '3377';
+    document.getElementById('tv2-legacy-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await new Promise(r => setTimeout(r, 80));
+    const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+    out.step1HasBtn = step1HasBtn;
+    out.step2DisabledBefore = step2DisabledBefore;
+    out.step1DoneBadge = step1DoneBadge;
+    out.step2EnabledAfter = step2EnabledAfter;
+    out.claimedId = claimedPayload ? claimedPayload.legacyStudentId : '';
+    out.appAuthLoggedIn = appAuthLoggedIn;
+    out.overflow = overflow;
+    out.ok = out.legacyPinOk && step1HasBtn && step2DisabledBefore && step1DoneBadge === 'colin@gmail.com' && step2EnabledAfter && out.claimedId === '0020' && appAuthLoggedIn && appAuthLoggedIn.sid === '0020' && overflow <= 2;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g219_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _g219_state = {'event': _th219.Event(), 'result': None}
+
+        class _G219Handler(_hs219.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up219_url.urlparse(self.path).path == '/g219_test.html':
+                    b = _g219_harness.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up219_url.urlparse(self.path).path == '/__g219_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _g219_state['result'] = json.loads(raw)
+                    except Exception: _g219_state['result'] = {'ok': False, 'raw': raw[:200]}
+                    _g219_state['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+
+        _srv219 = _hs219.ThreadingHTTPServer(('127.0.0.1', 0), _G219Handler)
+        _port219 = _srv219.server_address[1]
+        _th219.Thread(target=_srv219.serve_forever, daemon=True).start()
+        _pd219 = tempfile.mkdtemp(prefix='g219_chrome_')
+        _proc219 = None
+        try:
+            _proc219 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd219}',
+                 f'http://127.0.0.1:{_port219}/g219_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _g219_state['event'].wait(timeout=18)
+        finally:
+            if _proc219 and _proc219.poll() is None:
+                _proc219.terminate()
+                try: _proc219.wait(timeout=3)
+                except Exception: _proc219.kill()
+            _sh219.rmtree(_pd219, ignore_errors=True)
+            _srv219.shutdown()
+        _res219 = _g219_state['result']
+        if not _res219 or not _res219.get('ok') or _res219.get('errs'):
+            g219_issues.append(f"実Chrome E2E G219: {_res219}")
+
+    _register_g_e2e(
+        'G219', tags=('auth', 'portal'),
+        hints=('workers/tabito-api/src/index.js', 'js/tabito_platform_v2.js'),
+        issues=g219_issues, run_fn=_e2e_run_G219,
+        only_if_static_ok=True,
+        fail_fn=lambda g219_issues=g219_issues: fail("G219: 既存生徒1タップ引き継ぎ4桁パスコード(haku_PIN_sec)照合＆2ステップ誘導UI＋実Chrome E2E (FIX-235)", "; ".join(g219_issues[:5])),
+        ok_fn=lambda: ok("G219: 既存生徒1タップ引き継ぎ(Workers全角補正＆haku_PIN_sec最優先照合 / Step1 Google->Step2 生徒ID＆4桁パスコード->自動AppAuthログイン・日本語エラー整備＆スマホ390横はみ出し0px)実Chrome E2E OK (FIX-235)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
