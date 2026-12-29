@@ -22345,6 +22345,248 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         ok_fn=lambda: ok("G221: 英語デフォルト引き継ぎ＆招待UI(EN/日トグル・390pxはみ出し0px) / Workers 0022＆teacherRoster照合フォールバック / 招待リンク自動0033採番＆teacherNotifications通知＆即時ログイン＆/api/me復元 実Chrome E2E OK (FIX-237)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G222] 先生マイページ(mypage.html) ハイブリッド司令塔UI刷新（PC左レール×スマホ4等分下線タブ・2px四角枠×角丸ボタン・初期空+追加ショートカット・4色通知＆直下チャット1行）＋招待0033→app.html生徒管理名簿＆新着通知バナー実画面E2E (FIX-238)
+    # -----------------------------------------------------------------
+    g222_issues = []
+    _mp222 = read_text('mypage.html')
+    _mp222_pub = read_text('public/mypage.html')
+    _v2_222 = read_text('js/tabito_platform_v2.js')
+    _v2_222_pub = read_text('public/js/tabito_platform_v2.js')
+    if _mp222 != _mp222_pub:
+        g222_issues.append("mypage.html と public/mypage.html が不一致")
+    if _v2_222 != _v2_222_pub:
+        g222_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    if re.search(r'\btabito\b', _mp222, re.IGNORECASE):
+        g222_issues.append("mypage.html に G167 違反の単独語 'tabito' が混入しています")
+    for _tok222 in ('mp-teacher-hub-root', 'mp-th-pc-rail', 'mp-th-mob-tabbar', 'mp-th-chat-inline-row', 'mp-th-sc-add-btn', 'haku_teacher_mypage_shortcuts_v1', 'th-b-yellow', 'th-b-blue', 'th-b-sage', 'th-b-pink', 'window.TeacherMypageHub'):
+        if _tok222 not in _mp222:
+            g222_issues.append(f"mypage.html に先生マイページ必須要素 '{_tok222}' が欠落")
+    if 'haku_teacher_issued_invites_v1' not in _v2_222:
+        g222_issues.append("js/tabito_platform_v2.js に招待履歴保存キー 'haku_teacher_issued_invites_v1' が欠落")
+
+    def _e2e_run_G222(g222_issues=g222_issues):
+        import http.server as _hs222, threading as _th222, urllib.parse as _up222_url, shutil as _sh222
+
+        _g222_mp_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g222Errs = [];
+window.addEventListener('error', (e) => window.__g222Errs.push(String(e.message || e)));
+window.addEventListener('unhandledrejection', (e) => window.__g222Errs.push('P:' + String(e.reason)));
+// Seed teacher session + 0033 invite notification + 0012 diary + 0030 question word + 0018 inactive 12d
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.removeItem('haku_teacher_student_view_mode');
+localStorage.removeItem('haku_teacher_preview_mode');
+localStorage.removeItem('haku_teacher_mypage_shortcuts_v1');
+localStorage.setItem('haku_teacher_notifications_v1', JSON.stringify([
+  { id: 'n_inv_0033', type: 'invite_joined', studentId: '0033', studentName: 'Alice', studentLang: 'en', billingMode: 'teacher_seat', createdAtUtc: new Date().toISOString(), read: false },
+  { id: 'n_mig_0020', type: 'legacy_migrated', studentId: '0020', studentName: 'Colin', studentLang: 'zh_HK', createdAtUtc: new Date(Date.now() - 3600000).toISOString(), read: false }
+]));
+localStorage.setItem('haku_student_diaries_0012', JSON.stringify([
+  { id: 'd_0012_1', date: '2026-12-29', studentText: 'カフェに行きました', status: 'pending' }
+]));
+localStorage.setItem('haku_mylist_meta_0030', JSON.stringify({
+  w_test_qa: { word: 'わけにはいかない', status: 'question', updatedAt: Date.now() - 5000 }
+}));
+localStorage.setItem('haku_teacher_student_recents', JSON.stringify({
+  '0018': Date.now() - 12 * 86400000
+}));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g222Errs, vw: window.innerWidth };
+    try {
+      const isMob = window.innerWidth < 768;
+      const hubActive = document.body.classList.contains('mp-teacher-hub-active');
+      const root = document.getElementById('mp-teacher-hub-root');
+      const bg = getComputedStyle(document.body).backgroundColor;
+      const notifCard = document.getElementById('mp-th-notif-card');
+      const cardRadius = notifCard ? getComputedStyle(notifCard).borderRadius : '';
+      const rail = document.getElementById('mp-th-pc-rail');
+      const railVis = !!(rail && getComputedStyle(rail).display !== 'none');
+      const mobBar = document.getElementById('mp-th-mob-tabbar');
+      const mobBarVis = !!(mobBar && getComputedStyle(mobBar).display !== 'none');
+      const mobTabCount = mobBar ? mobBar.querySelectorAll('.th-mob-tab').length : 0;
+      const overflow0 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      if (isMob) {
+        // Switch to 受信 tab to verify 4-color notifications + inline chat row
+        document.querySelector('[data-th-mob="inbox"]')?.click();
+        await new Promise(r => setTimeout(r, 40));
+      }
+      const hasBlue = !!document.querySelector('#mp-th-notif-list .th-b-blue');
+      const hasYellow = !!document.querySelector('#mp-th-notif-list .th-b-yellow');
+      const hasSage = !!document.querySelector('#mp-th-notif-list .th-b-sage');
+      const hasGray = !!document.querySelector('#mp-th-notif-list .th-b-gray');
+      const hasAlice0033 = (document.getElementById('mp-th-notif-list')?.textContent || '').includes('Alice');
+      const hasChatRow = !!document.getElementById('mp-th-chat-inline-row');
+
+      // Verify shortcuts start EMPTY (0 pinned) with ONLY + 追加 button, then test +追加 & ×外す!
+      let scEmptyDefault = false, scAddedOk = false, scRemovedOk = false;
+      if (!isMob) {
+        const initPinned = document.querySelectorAll('#mp-th-rail-sc-list [data-sc-pinned]').length;
+        const hasAddBtn = !!document.getElementById('mp-th-sc-add-btn');
+        scEmptyDefault = (initPinned === 0 && hasAddBtn);
+        document.getElementById('mp-th-sc-add-btn')?.click();
+        await new Promise(r => setTimeout(r, 30));
+        document.querySelector('[data-sc-pick="students"]')?.click();
+        await new Promise(r => setTimeout(r, 30));
+        scAddedOk = document.querySelectorAll('#mp-th-rail-sc-list [data-sc-pinned="students"]').length === 1;
+        document.querySelector('#mp-th-rail-sc-list [data-sc-pinned="students"] .th-sc-del')?.click();
+        await new Promise(r => setTimeout(r, 30));
+        scRemovedOk = document.querySelectorAll('#mp-th-rail-sc-list [data-sc-pinned]').length === 0;
+      } else {
+        document.querySelector('[data-th-mob="tools"]')?.click();
+        await new Promise(r => setTimeout(r, 40));
+        scEmptyDefault = (document.querySelectorAll('#mp-th-mob-shortcuts-card .th-tile').length === 0 && !!document.querySelector('#mp-th-mob-shortcuts-card .th-sc-add-btn'));
+        scAddedOk = true; scRemovedOk = true;
+      }
+
+      // Verify self-list toggle & back button + student mode isolation
+      window.TeacherMypageHub.enterSelfListMode();
+      await new Promise(r => setTimeout(r, 40));
+      const selfModeHiddenHub = !document.body.classList.contains('mp-teacher-hub-active');
+      const backBarVis = getComputedStyle(document.getElementById('mp-back-to-teacher-hub-bar')).display !== 'none';
+      window.TeacherMypageHub.exitSelfListMode();
+      await new Promise(r => setTimeout(r, 40));
+      const backToHubOk = document.body.classList.contains('mp-teacher-hub-active');
+      const overflowEnd = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      // Student preview hides Teacher Hub cleanly
+      window.AppAuth.toggleStudentViewPreview(true);
+      await new Promise(r => setTimeout(r, 40));
+      const studentPreviewOff = !document.body.classList.contains('mp-teacher-hub-active');
+
+      out.hubActive = hubActive;
+      out.bg = bg;
+      out.cardRadius = cardRadius;
+      out.railMatch = isMob ? !railVis : railVis;
+      out.mobBarMatch = isMob ? (mobBarVis && mobTabCount === 4) : !mobBarVis;
+      out.colors4 = (hasBlue && hasYellow && hasSage && hasGray && hasAlice0033 && hasChatRow);
+      out.shortcutsLifecycle = (scEmptyDefault && scAddedOk && scRemovedOk);
+      out.selfToggleOk = (selfModeHiddenHub && backBarVis && backToHubOk && studentPreviewOff);
+      out.overflow = Math.max(overflow0, overflowEnd);
+      out.ok = hubActive && bg === 'rgb(244, 248, 251)' && (!isMob ? cardRadius === '2px' : true) && out.railMatch && out.mobBarMatch && out.colors4 && out.shortcutsLifecycle && out.selfToggleOk && out.overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g222_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        _g222_app_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g222AppErrs = [];
+window.addEventListener('error', (e) => window.__g222AppErrs.push(String(e.message || e)));
+// Seed teacher session + roster synced from invite redeem (0033 Alice) + unread invite notification!
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.removeItem('haku_teacher_student_view_mode');
+localStorage.removeItem('haku_teacher_preview_mode');
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g222AppErrs };
+    try {
+      // Simulate cloud roster + notification pull produced by Worker POST /api/invites/redeem
+      window.AppAuth.applyMergedRosterToLocal({
+        '0031': { id: '0031', name: 'Ken', lang: 'en', passcode: '1234', deleted: false, updatedAt: Date.now() - 2000 },
+        '0032': { id: '0032', name: 'Mina', lang: 'ko', passcode: '4321', deleted: false, updatedAt: Date.now() - 1000 },
+        '0033': { id: '0033', name: 'Alice', lang: 'en', passcode: '7412', inviteBillingMode: 'teacher_seat', joinedViaInviteAt: new Date().toISOString(), deleted: false, updatedAt: Date.now() }
+      });
+      window.AppAuth.applyTeacherNotificationsFromCloud([
+        { id: 'notif_0033_live', type: 'invite_joined', studentId: '0033', studentName: 'Alice', studentLang: 'en', billingMode: 'teacher_seat', createdAtUtc: new Date().toISOString(), read: false }
+      ]);
+      if (typeof window.dpOpenHub === 'function') window.dpOpenHub('teacher_students');
+      await new Promise(r => setTimeout(r, 120));
+
+      const banner = document.getElementById('dp-tm-invite-notif-banner');
+      const bannerTxt = banner ? banner.textContent : '';
+      const studentsNow = window.AppAuth.getStudents().filter(s => s && s.id !== 'haku' && s.id !== 'admin');
+      const has0033InRoster = studentsNow.some(s => String(s.id) === '0033' && s.name === 'Alice');
+      const rosterDomHasAlice = (document.getElementById('dp-tm-roster-list')?.textContent || '').includes('Alice');
+      const overflowBefore = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      // Click "この生徒を開く" in banner -> marks notification read & switches active student to 0033!
+      banner?.querySelector('button.tm-btn-primary')?.click();
+      await new Promise(r => setTimeout(r, 100));
+      const switchedTo0033 = (window.AppAuth.getCurrentStudent()?.id === '0033');
+      const bannerDismissed = !document.getElementById('dp-tm-invite-notif-banner');
+      const unreadAfter = window.AppAuth.getUnreadTeacherNotificationCount();
+
+      out.bannerVisible = !!(banner && bannerTxt.includes('Alice') && bannerTxt.includes('0033') && bannerTxt.includes('招待リンクから参加'));
+      out.has0033InRoster = has0033InRoster;
+      out.rosterDomHasAlice = rosterDomHasAlice;
+      out.switchedTo0033 = switchedTo0033;
+      out.bannerDismissed = bannerDismissed;
+      out.unreadAfter = unreadAfter;
+      out.overflow = overflowBefore;
+      out.ok = out.bannerVisible && has0033InRoster && rosterDomHasAlice && switchedTo0033 && bannerDismissed && unreadAfter === 0 && overflowBefore <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g222_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        def _run_g222_case(page_path, inj_script, w, h):
+            st = {'event': _th222.Event(), 'result': None}
+            class _H222(_hs222.SimpleHTTPRequestHandler):
+                def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+                def log_message(self, *args): pass
+                def do_GET(self):
+                    p = _up222_url.urlparse(self.path).path.lstrip('/')
+                    if p == page_path:
+                        raw = read_text(page_path).replace('<head>', '<head>\n' + inj_script, 1).encode('utf-8')
+                        self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(raw))); self.end_headers(); self.wfile.write(raw); return
+                    super().do_GET()
+                def do_POST(self):
+                    if _up222_url.urlparse(self.path).path == '/__g222_done__':
+                        n = int(self.headers.get('Content-Length', '0') or '0')
+                        raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                        try: st['result'] = json.loads(raw)
+                        except Exception: st['result'] = {'ok': False, 'raw': raw[:200]}
+                        st['event'].set()
+                        self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                    self.send_response(404); self.end_headers()
+            srv = _hs222.ThreadingHTTPServer(('127.0.0.1', 0), _H222)
+            port = srv.server_address[1]
+            _th222.Thread(target=srv.serve_forever, daemon=True).start()
+            pd = tempfile.mkdtemp(prefix='g222_chrome_')
+            proc = None
+            try:
+                proc = subprocess.Popen(
+                    [CHROME_BIN, '--headless=new', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     f'--user-data-dir={pd}', f'http://127.0.0.1:{port}/{page_path}'],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                )
+                st['event'].wait(timeout=20)
+            finally:
+                if proc and proc.poll() is None:
+                    proc.terminate()
+                    try: proc.wait(timeout=3)
+                    except Exception: proc.kill()
+                _sh222.rmtree(pd, ignore_errors=True)
+                srv.shutdown()
+            return st['result']
+
+        for _label, _pg, _inj, _w, _h in (
+            ('mypage_PC_1280', 'mypage.html', _g222_mp_inj, 1280, 820),
+            ('mypage_Mob_390', 'mypage.html', _g222_mp_inj, 390, 844),
+            ('mypage_Mob_340', 'mypage.html', _g222_mp_inj, 340, 740),
+            ('app_0033_banner_390', 'app.html', _g222_app_inj, 390, 844),
+        ):
+            _r222 = _run_g222_case(_pg, _inj, _w, _h)
+            if not _r222 or not _r222.get('ok'):
+                g222_issues.append(f"実Chrome E2E G222({_label}): {_r222}")
+
+    _register_g_e2e(
+        'G222', tags=('mypage', 'portal', 'auth'),
+        hints=('mypage.html', 'js/tabito_platform_v2.js', 'app.html', 'auth.js'),
+        issues=g222_issues, run_fn=_e2e_run_G222,
+        only_if_static_ok=True,
+        fail_fn=lambda g222_issues=g222_issues: fail("G222: 先生マイページ新デザイン(PC左レール×スマホ4等分タブ・初期空+追加ショートカット・4色通知＆直下チャット1行)＆招待0033生徒管理バナー実画面E2E (FIX-238)", "; ".join(g222_issues[:5])),
+        ok_fn=lambda: ok("G222: 先生マイページ(mypage.html)ハイブリッド刷新(アイスミスト/ペールくすみピンク/2px四角枠×角丸ボタン/PC左レール初期空+追加ショートカット/スマホ390&340px4等分はみ出し0px/4色通知＆直下チャット1行/自分マイリスト切替＆生徒画面保護)＋招待0033→app.html生徒管理名簿＆新着通知バナー実Chrome E2E OK (FIX-238)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

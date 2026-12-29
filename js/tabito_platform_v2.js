@@ -1291,6 +1291,27 @@
           const studentLabel = backdrop.querySelector('#tv2-inv-label').value;
           const studentLang = backdrop.querySelector('#tv2-inv-lang').value;
           const res = await this.createStudentInvite({ billingMode, studentLabel, studentLang });
+          try {
+            if (typeof localStorage !== 'undefined') {
+              const rawH = localStorage.getItem('haku_teacher_issued_invites_v1');
+              const prevH = rawH ? JSON.parse(rawH) : [];
+              const nextH = [
+                {
+                  token: res.token || '',
+                  label: String(studentLabel || '').trim(),
+                  lang: String(studentLang || 'en'),
+                  billingMode: String(billingMode || 'student_self'),
+                  createdAtUtc: new Date().toISOString(),
+                  expiresAtUtc: res.expiresAtUtc || ''
+                },
+                ...(Array.isArray(prevH) ? prevH : [])
+              ].slice(0, 20);
+              localStorage.setItem('haku_teacher_issued_invites_v1', JSON.stringify(nextH));
+              if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+                window.dispatchEvent(new CustomEvent('haku-invites-updated', { detail: { invites: nextH } }));
+              }
+            }
+          } catch (_) {}
           backdrop.querySelector('#tv2-inv-url-out').value = res.inviteUrl;
           backdrop.querySelector('#tv2-inv-result').style.display = 'block';
           statusEl.textContent = langJa ? '招待リンクを発行しました（1人1回限り・7日間有効）。' : 'One-time invite link generated.';

@@ -1170,6 +1170,10 @@
             lang: String(entry.lang || (prev && prev.lang) || (def && def.lang) || 'en'),
             passcode: normalizePasscodeInput(entry.passcode || (prev && prev.passcode) || (def && def.passcode) || ''),
             profileNote: (entry.profileNote !== undefined) ? String(entry.profileNote) : String((prev && prev.profileNote) || ''),
+            email: entry.email || (prev && prev.email) || '',
+            tabitoUid: entry.tabitoUid || (prev && prev.tabitoUid) || '',
+            inviteBillingMode: entry.inviteBillingMode || (prev && prev.inviteBillingMode) || '',
+            joinedViaInviteAt: entry.joinedViaInviteAt || (prev && prev.joinedViaInviteAt) || '',
             hidden: typeof entry.hidden === 'boolean' ? entry.hidden : !!(prev && prev.hidden),
             updatedAt: ts,
             profileUpdatedAt: Math.max(Number((prev && prev.profileUpdatedAt) || 0), ts)

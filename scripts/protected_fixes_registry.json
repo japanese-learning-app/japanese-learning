@@ -1,7 +1,7 @@
 {
   "version": "2026-12-29",
-  "min_protected_fixes": 237,
-  "min_regression_checks": 250,
+  "min_protected_fixes": 238,
+  "min_regression_checks": 251,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1426,6 +1426,12 @@
       "category": "既存引き継ぎの英語デフォルト化＋日英切替・teacherRoster/0022照合フォールバック・招待リンク参加時の自動33番目名簿追加＆先生新着通知バナー＆即時ログイン",
       "requirement": "①workers/tabito-api/src/index.jsのPOST /api/migration/claim-legacy-studentでFirebase Auth未作成生徒（デモ0022/5599や先生追加0031+）に対してもstudents/haku.teacherRoster[legacyId].passcode照合フォールバックを追加し初回から確実に引き継ぎを通過させること。②POST /api/invites/redeemでオーナー先生の招待参加時に次の空き4桁ID（例: 0033）をstudents/haku.teacherRosterへ自動採番追加し、teacherNotificationsへ未読通知を追記し、assignedStudentId/assignedPasscodeを返却＋GET /api/meで再ログイン復元できるようにすること。③js/tabito_platform_v2.js(+public/)の引き継ぎ・招待モーダルをデフォルト英語表示＋ヘッダー1タップEN/日本語トグル(#tv2-lang-toggle)化し、招待承認後にactivateLinkedStudentLocally()で新規生徒を即ログイン状態にすること。④auth.js(+public/)でteacherNotificationsを同期・既読管理し、app.html(+public/+📱_日本語学習アプリ.html)の生徒管理画面に新着参加通知バナー(#dp-tm-invite-notif-banner)を表示すること",
       "automated_check": "verify_all_regressions.py:G221 (Static/Mirror Audit + Mobile 390px Real Chrome E2E verifying Worker 0022/teacherRoster migration fallback, Invite auto-roster slot 0033 + unread teacherNotifications + /api/me, English-default migration/invite modal with #tv2-lang-toggle & auto-activation, auth.js notification helpers, and Zero Overflow)"
+    },
+    {
+      "id": "FIX-238",
+      "category": "先生画面「マイページ(mypage.html)」ハイブリッド司令塔デザイン刷新（PC左レール×スマホはみ出しゼロ4等分下線タブ・アイスミスト×ブルー×ペールくすみピンク・枠2px四角×角丸ボタン・初期空+追加ショートカット・4色通知＆直下チャット1行）＋招待0033生徒管理バナー実画面E2E",
+      "requirement": "①mypage.html(+public/)の先生本人表示時のみ（生徒画面および?mode=lesson授業画面は100%現状維持）、アイスミスト(#F4F8FB)×神戸ブルー(#24527A)×ペールくすみピンク(#FCF6F8/#946174)・枠2px四角×角丸ボタンのTeacher Command Hub(#mp-teacher-hub-root)を表示すること。②PC(>=768px)は左レール(#mp-th-pc-rail)の『クラウド・設定』直下に初期0件・『+ 追加』ボタンのみの『教材・ショートカット』欄を配置し、スマホ(<768px)は390px/340pxで横はみ出し0pxの4等分下線タブ(#mp-th-mob-tabbar: ホーム/受信/教材・機能/設定)を表示すること。③新着通知の4色分け（招待・引き継ぎ=アイスブルー / 宿題・日記=ペールイエロー / 質問語=ペールセージ / リマインド=ペールグレー）＋直下に1行『チャット(準備中)』(#mp-th-chat-inline-row)＋『先生自身のマイリストを見る』切替を備えること。④招待リンク参加で0033自動追加された生徒と未読通知が、app.html生徒管理画面の名簿＆新着通知バナー(#dp-tm-invite-notif-banner)およびmypage.html通知インボックスの両方へ連動表示されることを実Chrome E2Eで保証すること",
+      "automated_check": "verify_all_regressions.py:G222 (Static/Mirror Audit + PC 1280px & Mobile 390px/340px Real Chrome E2E on mypage.html & app.html verifying Teacher Hub Ice Mist/2px/rounded-pill styling, empty-default +add/+remove shortcuts, 4-color notifications, inline Chat row, Self MyList toggle, Student/Lesson mode isolation, and app.html 0033 roster + #dp-tm-invite-notif-banner live click-through)"
     }
   ]
 }

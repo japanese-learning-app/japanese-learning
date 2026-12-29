@@ -10802,8 +10802,8 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=2558387860"></script>
-<script src="js/tabito_platform_v2.js?v=4878290081"></script>
+<script src="auth.js?v=7569491627"></script>
+<script src="js/tabito_platform_v2.js?v=9459360204"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=8191102886"></script>
 <script src="js/lesson_hub.js?v=0403139977"></script>
@@ -25454,7 +25454,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const hasHw = !!(sub && sub.hasGreenSubmission) || hwItems.length > 0;
       const hwCount = Math.max(sub ? sub.greenCount : 0, hwItems.length);
       const note = window.AppAuth.getTeacherStudentNote ? window.AppAuth.getTeacherStudentNote(sid) : { memo: '' };
-      const lastUsedTs = Number(recentMap[sid] || 0);
+      const joinedTs = s.joinedViaInviteAt ? (Date.parse(String(s.joinedViaInviteAt)) || 0) : 0;
+      const lastUsedTs = Math.max(Number(recentMap[sid] || 0), joinedTs);
       return { s, hasHw, hwCount, memo: (note && note.memo) || '', lastUsedTs, lastUsedLabel: dpFormatRecentUsedLabel(lastUsedTs) };
     }).filter(r => {
       const isHidden = !!r.s.hidden;
