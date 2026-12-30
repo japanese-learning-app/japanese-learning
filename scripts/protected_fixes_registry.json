@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 258,
-  "min_regression_checks": 271,
+  "min_protected_fixes": 259,
+  "min_regression_checks": 272,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1552,6 +1552,12 @@
       "category": "Tsai(既存0031)重複ID排除＆未登録Google Docs 16名(0035〜0050・さんなし・独立PIN・Workers maxSlot=50)厳密整合",
       "requirement": "本番Firestore名簿(最大ID 0034 SIN LIN・既存0031 Tsai・別人のKen Wong確認済)との全件照合に基づき、Tsaiの重複仮IDをauth.js・user_progress.js・workers/tabito-api/src/index.js(+public/)から完全排除し、本当に未登録の16名のみへ0035(デイク)〜0050(ウジェ)の重複ゼロ・さんなし・独立16パスコードを発行すること。不要な0051を除去し、自動採番およびWorkers招待採番の次番号を0051(maxSlot=50)へ一致させること",
       "automated_check": "verify_all_regressions.py:G242 (Static + Real Chrome E2E verifying zero Tsai duplicate in DEFAULT_STUDENTS/BUILTIN_LEGACY_STUDENTS, exact 16 newly issued IDs 0035..0050 without 'さん', zero 0051 residue, Workers maxSlot=50, and AppAuth.getNextStudentId()==='0051')"
+    },
+    {
+      "id": "FIX-259",
+      "category": "復習ノートUI案1刷新（Overview廃止・Show all→Vocab Details→Rephrasing順・淡枠薄イエローAll saved/★・未保存スピーカー同色・詳細カードSaved文字撤去★のみ・タイトル色濃紺#223A61復元）",
+      "requirement": "js/lesson_hub.js(+public/)の復習ノートUIで①Overview(一覧まとめ)タブを廃止し、タブ順を左から Show all（初期表示・単語一覧表→単語詳細→自然な言い換え[1回のみ重複なし]）→ Vocab Details → Rephrasing へ統一すること。②タイトル色(.lhr-hero-title)を濃紺#223A61へ戻すこと（サイズ15px維持）。③単語一覧および詳細カード見出しの星ボタン(.lhr-save-btn)は詳細側のSaved/保存済文字を撤去して28×28星アイコンのみへ統一し、未保存は隣のスピーカー(.lhr-audio-btn)と同色(#FFFFFF/#C5DAF5/#26548A)、保存済みは案1淡枠薄イエロー(#FFFDF4/#EFE0A6/#E8C55A)へ切替すること。④All saved(.lhr-save-pill.is-saved)も案1淡枠薄イエロー(#FFFDF3/#EFE0A6/文字#8A7132/星#E8C55A)へ統一すること",
+      "automated_check": "verify_all_regressions.py:G243 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E verifying tab order Show all->Vocab Details->Rephrasing with zero Overview & zero duplicate Rephrasing box, #223A61 title, speaker-matched unsaved star flipping to pale yellow Plan 1, star-only detail card button with zero 'Saved' text, pale yellow All saved button, and 0px overflow)"
     }
   ]
 }

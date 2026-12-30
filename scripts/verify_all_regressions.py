@@ -16319,8 +16319,8 @@ window.addEventListener('load', async () => {
               const wordCell = document.querySelector('#sec-review .lhr-v1-cell-word');
               const wordBtn = document.querySelector('#sec-review .lhr-word-jump-btn');
               const vAudio = document.querySelector('#sec-review .lhr-v1-cell-audio .lhr-audio-btn');
-              const pAudio = document.querySelector('#sec-review .lhr-corr-row .lhr-audio-btn');
-              const corrBox = document.querySelector('#sec-review .lhr-corr-box');
+              const pAudio = document.querySelector('#sec-review .lhr-corr-detail-card .lhr-audio-btn') || document.querySelector('#sec-review .lhr-corr-row .lhr-audio-btn');
+              const corrBox = document.querySelector('#sec-review .lhr-corr-detail-card') || document.querySelector('#sec-review .lhr-corr-box');
               const phrasePill = document.querySelector('#sec-review .lhr-pill-phrase');
 
               const dR = dateEl ? dateEl.getBoundingClientRect() : null;
@@ -18108,26 +18108,27 @@ window.addEventListener('load', async () => {
               out.teacherAutoSavedC = mlBefore.includes('先生保存語C');
               out.unsavedBeforeClick = !mlBefore.includes('テスト新語A') && !mlBefore.includes('テスト新語B');
 
-              const saveBtnsBefore = Array.from(document.querySelectorAll('#sec-review .lhr-save-btn'));
+              const saveBtnsBefore = Array.from(document.querySelectorAll('#sec-review .lhr-v1-row .lhr-save-btn'));
               out.twoUnsavedBtns = saveBtnsBefore.length === 2 && saveBtnsBefore.every(b => !b.classList.contains('is-saved'));
               const saveAllBefore = document.querySelector('#sec-review .lhr-save-all-btn');
               out.saveAllShowsCount2 = !!(saveAllBefore && saveAllBefore.textContent.includes('(2)') && !saveAllBefore.classList.contains('is-saved'));
 
               // Click first word save button twice -> saved once (zero duplicate)
               saveBtnsBefore[0]?.click();
-              document.querySelectorAll('#sec-review .lhr-save-btn')[0]?.click();
+              document.querySelectorAll('#sec-review .lhr-v1-row .lhr-save-btn')[0]?.click();
               const mlAfterOne = window.UserProgress.getUnifiedMylist().filter(v => v && v.word === 'テスト新語A');
               out.singleSaveDedup1 = mlAfterOne.length === 1;
-              out.firstBtnNowSaved = !!document.querySelectorAll('#sec-review .lhr-save-btn')[0]?.classList.contains('is-saved');
+              out.firstBtnNowSaved = !!document.querySelectorAll('#sec-review .lhr-v1-row .lhr-save-btn')[0]?.classList.contains('is-saved');
 
               // Click Save All button -> saves remaining word B and flips to All saved
               document.querySelector('#sec-review .lhr-save-all-btn')?.click();
               const mlAfterAll = window.UserProgress.getUnifiedMylist();
               out.allSavedNow = mlAfterAll.some(v => v && v.word === 'テスト新語B') && !!document.querySelector('#sec-review .lhr-save-all-btn.is-saved');
 
-              // Check Vocab Details tab save pill renders saved state cleanly
+              // Check Vocab Details tab star-only button renders saved state cleanly without 'Saved' text
               window.LessonHub.switchReviewSubTab('vocab');
-              out.detailPillsSaved = document.querySelectorAll('#sec-review .lhr-word-card-head .lhr-save-pill.is-saved').length === 2;
+              const detailStars = Array.from(document.querySelectorAll('#sec-review .lhr-word-card-head .lhr-save-btn.is-saved'));
+              out.detailPillsSaved = detailStars.length === 2 && detailStars.every(b => !(b.textContent || '').trim());
               out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
 
               localStorage.clear();
@@ -26027,8 +26028,8 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
     for _forb240 in ('この復習ノートを編集', 'この復習ノートを削除', '空欄なら非表示', 'AIが自動設定したタイトルの調整や'):
         if _forb240 in _lh240:
             g240_issues.append(f"js/lesson_hub.js に撤去対象の文言 '{_forb240}' が残存")
-    if 'font-size: 15px; font-weight: 800; color: #1E5A99;' not in _lh240:
-        g240_issues.append("js/lesson_hub.js の .lhr-hero-title が 15px / #1E5A99 になっていません")
+    if 'font-size: 15px; font-weight: 800; color: #223A61;' not in _lh240:
+        g240_issues.append("js/lesson_hub.js の .lhr-hero-title が 15px / #223A61 になっていません")
     # Zero red check inside inline pen popover & 2-column edit modal blocks
     _qm_idx240 = _lh240.find('function buildQuickMenuHtml(')
     _rev_idx240 = _lh240.find('function renderLessonReviewSection(')
@@ -26086,14 +26087,14 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
               out.noBoardSubTabInReview = !revTxt.includes('板書 (') && !revTxt.includes('Whiteboard (') && !document.getElementById('lh-section-board-detail');
               out.noLegacyEditTextBtns = !revTxt.includes('この復習ノートを編集') && !revTxt.includes('この復習ノートを削除');
 
-              // 2) Title color matches date badge (#1E5A99 = rgb(30, 90, 153)) and size is slightly larger than 12px date
+              // 2) Title color is restored deep navy (#223A61 = rgb(34, 58, 97)) and size is 15px (slightly larger than 12px date)
               const dateEl = document.querySelector('#sec-review .lhr-date-badge');
               const titleEl = document.querySelector('#sec-review .lhr-hero-title');
               const dateCol = dateEl ? getComputedStyle(dateEl).color : '';
               const titleCol = titleEl ? getComputedStyle(titleEl).color : '';
               const datePx = dateEl ? parseFloat(getComputedStyle(dateEl).fontSize) : 0;
               const titlePx = titleEl ? parseFloat(getComputedStyle(titleEl).fontSize) : 0;
-              out.titleColorMatchesDate = !!(dateCol && titleCol === dateCol && titleCol === 'rgb(30, 90, 153)');
+              out.titleColorMatchesDate = !!(dateCol && titleCol === 'rgb(34, 58, 97)');
               out.titleSizeOk = !!(titlePx > datePx && titlePx <= 15.5);
 
               // 3) Quick menu on Review pen icon
@@ -26527,6 +26528,144 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         only_if_static_ok=True,
         fail_fn=lambda g242_issues=g242_issues: fail("G242: Tsai(既存0031)重複排除＆未登録16名ID(0035〜0050・さんなし・maxSlot=50)厳密整合 実Chrome E2E (FIX-258)", "; ".join(g242_issues[:5])),
         ok_fn=lambda: ok("G242: Tsai(既存0031)重複ID排除・未登録Google Docs 16名(0035デイク〜0050ウジェ・さんなし・独立16PIN・0051未登録・自動採番0051開始) 実Chrome E2E OK (FIX-258)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G243] 復習ノートUI刷新（Overview廃止・Show all→Vocab Details→Rephrasing順・案1淡枠薄イエローAll saved/★・未保存スピーカー同色・詳細Saved文字撤去★のみ・タイトル濃紺#223A61）実Chrome E2E (FIX-259)
+    # -----------------------------------------------------------------
+    g243_issues = []
+    _lh243 = read_text('js/lesson_hub.js')
+    if _lh243 != read_text('public/js/lesson_hub.js'):
+        g243_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致です")
+    for _tok243 in (
+        "let activeReviewSubTab = 'all';",
+        'font-size: 15px; font-weight: 800; color: #223A61;',
+        '.lhr-save-btn.is-saved { background: #FFFDF4; border-color: #EFE0A6; color: #E8C55A; }',
+        '.lhr-save-pill.is-saved { background: #FFFDF3; border-color: #EFE0A6; color: #8A7132; }',
+        '.lhr-save-pill.is-saved svg { color: #E8C55A; }',
+    ):
+        if _tok243 not in _lh243:
+            g243_issues.append(f"js/lesson_hub.js に案1デザイン必須記述 '{_tok243}' が欠落")
+    if "switchReviewSubTab('overview')" in _lh243:
+        g243_issues.append("js/lesson_hub.js に廃止済みの Overview タブボタンが残存しています")
+
+    def _e2e_run_G243():
+        import html as _html243, http.server as _hs243, threading as _th243
+        _g243_inj = r"""<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        window.__g243_err = []; window.addEventListener('error', e => window.__g243_err.push(String(e.message || e)));
+        localStorage.clear();
+        localStorage.setItem('haku_current_student_id', '0029');
+        localStorage.setItem('haku_ui_lang', 'en');
+        localStorage.setItem('haku_lesson_reviews_0029', JSON.stringify([{
+          id: 'rev_g243_design',
+          date: '2026-12-30',
+          title: '旅行・イベントの表現',
+          teacherComment: '',
+          vocab: [
+            { word: '1日目', reading: 'いちにちめ', native: '第一天', en: 'Day 1', examples: [{ jp: '<ruby>旅行<rt>りょこう</rt></ruby>の1<ruby>日目<rt>にちめ</rt></ruby>', native: '第一天', en: 'Day 1' }], noteJa: '解説', noteNative: '解說' },
+            { word: '初日テスト語', reading: 'しょにち', native: '首日', en: 'opening day', examples: [], noteJa: '解説2', noteNative: '解說2' }
+          ],
+          grammar: [{ wrong: '一目の旅行', correct: '旅行の1日目', whyJa: '理由', whySub: '原因' }],
+          boards: []
+        }]));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g243_err.slice() };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+
+              // 1) Tabs order: Show all -> Vocab Details -> Rephrasing (no Overview!)
+              const tabs = Array.from(document.querySelectorAll('#sec-review .lhr-u-tab')).map(t => (t.textContent || '').trim());
+              const activeTabTxt = (document.querySelector('#sec-review .lhr-u-tab.active')?.textContent || '').trim();
+              out.tabs = tabs;
+              out.tabsOk = tabs.length === 3 && tabs[0] === 'Show all' && tabs[1].startsWith('Vocab Details') && tabs[2].startsWith('Rephrasing') && activeTabTxt === 'Show all';
+              out.noOverview = !tabs.some(t => /overview|一覧まとめ/i.test(t));
+              out.noDupRephrasingBox = !document.querySelector('#sec-review .lhr-corr-box') && document.querySelectorAll('#sec-review .lhr-corr-detail-card').length === 1;
+
+              // 2) Title color = #223A61 (rgb(34, 58, 97))
+              const titleEl = document.querySelector('#sec-review .lhr-hero-title');
+              out.titleColorOk = !!(titleEl && getComputedStyle(titleEl).color === 'rgb(34, 58, 97)');
+
+              // 3) Unsaved star matches adjacent speaker button (#26548A = rgb(38, 84, 138), border #C5DAF5 = rgb(197, 218, 245))
+              const tableStar0 = document.querySelectorAll('#sec-review .lhr-v1-row .lhr-save-btn')[0];
+              const tableSpk0 = document.querySelectorAll('#sec-review .lhr-v1-row .lhr-audio-btn')[0];
+              out.unsavedMatchesSpeaker = !!(tableStar0 && tableSpk0 &&
+                getComputedStyle(tableStar0).color === getComputedStyle(tableSpk0).color &&
+                getComputedStyle(tableStar0).borderTopColor === getComputedStyle(tableSpk0).borderTopColor &&
+                getComputedStyle(tableStar0).backgroundColor === getComputedStyle(tableSpk0).backgroundColor);
+
+              // 4) Detail card head uses star-only .lhr-save-btn (NO 'Saved'/'Save' text!)
+              const detStars = Array.from(document.querySelectorAll('#sec-review .lhr-word-card-head .lhr-save-btn'));
+              const detPills = document.querySelectorAll('#sec-review .lhr-word-card-head .lhr-save-pill');
+              out.detailStarOnly = detStars.length === 2 && detPills.length === 0 && detStars.every(b => !(b.textContent || '').trim());
+
+              // 5) Click Save All -> All saved & both table/detail stars flip to pale yellow Plan 1 (#FFFDF4/#EFE0A6/#E8C55A)
+              document.querySelector('#sec-review .lhr-save-all-btn')?.click();
+              const savedAllBtn = document.querySelector('#sec-review .lhr-save-all-btn.is-saved');
+              const savedAllSvg = savedAllBtn ? savedAllBtn.querySelector('svg') : null;
+              const savedStar0 = document.querySelector('#sec-review .lhr-v1-row .lhr-save-btn.is-saved');
+              const savedDet0 = document.querySelector('#sec-review .lhr-word-card-head .lhr-save-btn.is-saved');
+              out.allSavedYellowOk = !!(savedAllBtn && savedAllSvg &&
+                getComputedStyle(savedAllBtn).backgroundColor === 'rgb(255, 253, 243)' &&
+                getComputedStyle(savedAllBtn).borderTopColor === 'rgb(239, 224, 166)' &&
+                getComputedStyle(savedAllBtn).color === 'rgb(138, 113, 50)' &&
+                getComputedStyle(savedAllSvg).color === 'rgb(232, 197, 90)');
+              out.starYellowOk = !!(savedStar0 && savedDet0 &&
+                getComputedStyle(savedStar0).backgroundColor === 'rgb(255, 253, 244)' &&
+                getComputedStyle(savedStar0).borderTopColor === 'rgb(239, 224, 166)' &&
+                getComputedStyle(savedStar0).color === 'rgb(232, 197, 90)' &&
+                getComputedStyle(savedDet0).color === 'rgb(232, 197, 90)');
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g243_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script></body>"""
+        class _G243Handler(_hs243.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/mypage_g243.html':
+                    data = read_text('mypage.html').replace('</body>', _g243_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv243 = _hs243.ThreadingHTTPServer(('127.0.0.1', 0), _G243Handler)
+        _port243 = _srv243.server_address[1]
+        _th243.Thread(target=_srv243.serve_forever, daemon=True).start()
+        try:
+            for _ws243 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd243:
+                    _r243 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws243}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd243}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=8000', '--dump-dom', f'http://127.0.0.1:{_port243}/mypage_g243.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m243 = re.search(r'<div id="__g243_res__">([\s\S]*?)</div>', _r243.stdout)
+                _res243 = json.loads(_html243.unescape(_m243.group(1))) if _m243 else None
+                if (not _res243 or not _res243.get('ok') or _res243.get('errs')
+                    or not _res243.get('tabsOk') or not _res243.get('noOverview') or not _res243.get('noDupRephrasingBox')
+                    or not _res243.get('titleColorOk') or not _res243.get('unsavedMatchesSpeaker')
+                    or not _res243.get('detailStarOnly') or not _res243.get('allSavedYellowOk')
+                    or not _res243.get('starYellowOk') or _res243.get('overflow', 99) > 2):
+                    g243_issues.append(f"実Chrome E2E G243 ({_ws243}): {_res243}")
+        finally:
+            _srv243.shutdown()
+
+    _register_g_e2e(
+        'G243', tags=('mypage', 'portal'),
+        hints=('js/lesson_hub.js', 'public/js/lesson_hub.js'),
+        issues=g243_issues, run_fn=_e2e_run_G243,
+        only_if_static_ok=True,
+        fail_fn=lambda g243_issues=g243_issues: fail("G243: 復習ノートUI案1（Overview廃止・Show all→Vocab→Rephrasing・薄イエローAll saved/★・詳細★のみ・タイトル#223A61）実Chrome E2E (FIX-259)", "; ".join(g243_issues[:5])),
+        ok_fn=lambda: ok("G243: 復習ノートUI案1（Overview廃止・Show all→Vocab Details→Rephrasing順・薄イエロー淡枠All saved/★・未保存スピーカー同色・詳細Saved文字撤去★のみ・タイトル濃紺#223A61）PC1280/スマホ390 実Chrome E2E OK (FIX-259)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

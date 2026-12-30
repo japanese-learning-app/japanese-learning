@@ -2340,7 +2340,7 @@
   // 📱 UI STATE & RENDERERS FOR STUDENT VIEW & TEACHER STUDIO
   // =========================================================================
   let selectedReviewId = null;
-  let activeReviewSubTab = 'overview'; // 'overview' | 'vocab' | 'corr' | 'board' | 'all'
+  let activeReviewSubTab = 'all'; // 'all' | 'vocab' | 'corr'
   let activeBoardSlideIdx = 0;
   let expandedVocabIdxSet = new Set([0]);
   let reviewSearchQuery = '';
@@ -2503,7 +2503,7 @@
         font-size: 12px; font-weight: 800; padding: 3px 9px; font-variant-numeric: tabular-nums; flex-shrink: 0;
       }
       .lhr-hero-title {
-        font-size: 15px; font-weight: 800; color: #1E5A99; margin: 0;
+        font-size: 15px; font-weight: 800; color: #223A61; margin: 0;
         line-height: 1.35; letter-spacing: -0.01em;
       }
       /* Teacher-only inline pen icon, Quick Menu popover & Zero-Red 2-Column Edit Modal (FIX-256) */
@@ -2743,20 +2743,23 @@
         padding: 10px 14px 10px 4px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
       }
       .lhr-save-btn {
-        background: #FFFFFF; border: 1px solid #C5DAF5; color: #64748B; width: 28px; height: 28px;
+        background: #FFFFFF; border: 1px solid #C5DAF5; color: #26548A; width: 28px; height: 28px;
         border-radius: 2px; display: inline-flex; align-items: center; justify-content: center;
         cursor: pointer; flex-shrink: 0; transition: all 0.14s ease; padding: 0;
       }
-      .lhr-save-btn:hover { background: #EEF5FF; border-color: #26548A; color: #1E5A99; }
-      .lhr-save-btn.is-saved { background: #EBF5FF; border-color: #8BBCEB; color: #1E5A99; }
+      .lhr-save-btn:hover { background: #FFFDF5; border-color: #EAD896; color: #C9A43B; }
+      .lhr-save-btn.is-saved { background: #FFFDF4; border-color: #EFE0A6; color: #E8C55A; }
+      .lhr-save-btn.is-saved:hover { background: #FEF9E6; border-color: #E5CE7A; color: #DFB740; }
       .lhr-save-pill {
         background: #FFFFFF; border: 1px solid #C5DAF5; color: #26548A; height: 28px;
-        padding: 0 9px; border-radius: 2px; display: inline-flex; align-items: center; gap: 5px;
+        padding: 0 10px; border-radius: 2px; display: inline-flex; align-items: center; gap: 5px;
         font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap;
         font-family: inherit; transition: all 0.14s ease;
       }
-      .lhr-save-pill:hover { background: #EEF5FF; border-color: #26548A; color: #1E5A99; }
-      .lhr-save-pill.is-saved { background: #EBF5FF; border-color: #8BBCEB; color: #1E5A99; }
+      .lhr-save-pill:hover { background: #FFFDF5; border-color: #EAD896; color: #8A7132; }
+      .lhr-save-pill.is-saved { background: #FFFDF3; border-color: #EFE0A6; color: #8A7132; }
+      .lhr-save-pill.is-saved svg { color: #E8C55A; }
+      .lhr-save-pill.is-saved:hover { background: #FEF9E6; border-color: #E5CE7A; }
       .lhr-word-jump-btn {
         background: none; border: none; padding: 0; text-align: left;
         font-size: 16px; font-weight: 800; color: #223A61; line-height: 1.28;
@@ -4116,14 +4119,14 @@
       const vList = currentRev.vocab || [];
       const gList = currentRev.grammar || [];
 
-      // Normalize active sub-tab against available review sections (Whiteboards are strictly separated into Whiteboard tab)
-      let subTab = activeReviewSubTab || 'overview';
-      if (!['overview', 'vocab', 'corr', 'all'].includes(subTab)) subTab = 'overview';
-      if (subTab === 'vocab' && vList.length === 0) subTab = 'overview';
-      if (subTab === 'corr' && gList.length === 0) subTab = 'overview';
+      // Normalize active sub-tab against available review sections (Overview removed; default Show all -> Vocab Details -> Rephrasing)
+      let subTab = activeReviewSubTab || 'all';
+      if (subTab === 'overview' || subTab === 'board' || !['all', 'vocab', 'corr'].includes(subTab)) subTab = 'all';
+      if (subTab === 'vocab' && vList.length === 0) subTab = 'all';
+      if (subTab === 'corr' && gList.length === 0) subTab = 'all';
       activeReviewSubTab = subTab;
 
-      const showOverview = (subTab === 'overview' || subTab === 'all');
+      const showVocabTable = (subTab === 'all') && vList.length > 0;
       const showVocab = (subTab === 'vocab' || subTab === 'all') && vList.length > 0;
       const showCorr = (subTab === 'corr' || subTab === 'all') && gList.length > 0;
       const teacherCommentTrimmed = String(currentRev.teacherComment || '').trim();
@@ -4203,10 +4206,7 @@
                 <span style="font-size:18px; font-weight:800; color:#1E2C4A;">${escapeHtml(v.word)}</span>
                 <span style="font-size:13px; font-weight:700; color:#3E5D8B;">${escapeHtml(v.reading || '')}</span>
                 <button type="button" class="lhr-audio-btn" onclick="window.LessonHub.speak('${speakTarget}')" title="${en ? 'Listen' : '発音を聞く'}">${LH_LINE_ICONS.volume}</button>
-                <button type="button" class="lhr-save-pill ${isSaved ? 'is-saved' : ''}" onclick="window.LessonHub.addSingleVocabToMylist(${idx})" title="${isSaved ? (en ? 'Saved in My List' : 'マイリスト保存済み') : (en ? 'Save to My List' : 'マイリストに保存')}">
-                  ${isSaved ? LH_LINE_ICONS.starFilled : LH_LINE_ICONS.starOutline}
-                  <span>${isSaved ? (en ? 'Saved' : '保存済') : (en ? 'Save' : 'マイリストに保存')}</span>
-                </button>
+                <button type="button" class="lhr-save-btn ${isSaved ? 'is-saved' : ''}" onclick="window.LessonHub.addSingleVocabToMylist(${idx})" title="${isSaved ? (en ? 'Saved in My List' : 'マイリスト保存済み') : (en ? 'Save to My List' : 'マイリストに保存')}" aria-label="${isSaved ? (en ? 'Saved in My List' : 'マイリスト保存済み') : (en ? 'Save to My List' : 'マイリストに保存')}">${isSaved ? LH_LINE_ICONS.starFilled : LH_LINE_ICONS.starOutline}</button>
               </div>
               <div style="font-size:13.5px; font-weight:800; color:#181D27;">
                 ${escapeHtml(v.native || '')}${v.en && v.en !== v.native ? ` <span style="color:#667085; font-weight:500; font-size:12px;">(${escapeHtml(v.en)})</span>` : ''}
@@ -4351,13 +4351,12 @@
             </div>
           ` : ''}
 
-          <!-- アンダーライン切替タブ ＋ ふりがな＆日＋母語/母語/日本語コントロール -->
+          <!-- アンダーライン切替タブ（Overview廃止：Show all → Vocab Details → Rephrasing）＋ ふりがな＆日＋母語/母語/日本語コントロール -->
           <div class="lhr-nav-bar">
             <div class="lhr-u-tabs" role="tablist">
-              <button type="button" class="lhr-u-tab ${subTab === 'overview' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('overview')">${en ? 'Overview' : '一覧まとめ'}</button>
+              <button type="button" class="lhr-u-tab ${subTab === 'all' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('all')">${en ? 'Show all' : 'すべて表示'}</button>
               ${vList.length ? `<button type="button" class="lhr-u-tab ${subTab === 'vocab' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('vocab')">${en ? `Vocab Details (${vList.length})` : `単語の解説 (${vList.length})`}</button>` : ''}
               ${gList.length ? `<button type="button" class="lhr-u-tab is-corr ${subTab === 'corr' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('corr')">${en ? `Rephrasing (${gList.length})` : `自然な言い換え (${gList.length})`}</button>` : ''}
-              <button type="button" class="lhr-u-tab ${subTab === 'all' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('all')">${en ? 'Show all' : 'すべて縦に表示'}</button>
             </div>
             <div class="lhr-opt-group">
               <div class="lhr-furi-pill" onclick="window.LessonHub.toggleReviewFurigana(${!reviewShowFurigana})">
@@ -4374,41 +4373,23 @@
             </div>
           </div>
 
-          <!-- ① 一覧まとめ（VOCAB＋PHRASE） -->
-          ${showOverview ? `
-            <div style="display:flex; flex-direction:column; gap:24px; margin-bottom:${subTab === 'all' ? '26px' : '0'};">
-              ${vList.length ? `
-                <section>
-                  <div class="lhr-sec-head">
-                    <div class="lhr-sec-head-left">
-                      <span class="lhr-pill-vocab">VOCAB</span>
-                      <h3 class="lhr-sec-h3">${en ? `Today's Vocabulary (${vList.length})` : `今日の単語・表現（${vList.length}語）`}</h3>
-                    </div>
-                    <div class="lhr-sec-head-actions">
-                      ${saveAllBtnHtml}
-                      ${subTab === 'overview' ? `<button type="button" class="lhr-sec-link" onclick="window.LessonHub.switchReviewSubTab('vocab')"><span>${en ? 'See details' : '詳しい解説へ'}</span>${LH_LINE_ICONS.arrowRight}</button>` : ''}
-                    </div>
+          <!-- ① 今日の単語一覧表（Show all 先頭：タップで下の詳細へジャンプ） -->
+          ${showVocabTable ? `
+            <div style="display:flex; flex-direction:column; gap:24px; margin-bottom:26px;">
+              <section>
+                <div class="lhr-sec-head">
+                  <div class="lhr-sec-head-left">
+                    <span class="lhr-pill-vocab">VOCAB</span>
+                    <h3 class="lhr-sec-h3">${en ? `Today's Vocabulary (${vList.length})` : `今日の単語・表現（${vList.length}語）`}</h3>
                   </div>
-                  <div class="lhr-vocab-box">
-                    ${vocabRowsHtml}
+                  <div class="lhr-sec-head-actions">
+                    ${saveAllBtnHtml}
                   </div>
-                </section>
-              ` : ''}
-
-              ${gList.length ? `
-                <section>
-                  <div class="lhr-sec-head">
-                    <div class="lhr-sec-head-left">
-                      <span class="lhr-pill-phrase">PHRASE</span>
-                      <h3 class="lhr-sec-h3 is-phrase">${en ? `Natural Rephrasing (${gList.length})` : `今日の自然な言い換え・添削（${gList.length}件）`}</h3>
-                    </div>
-                    ${subTab === 'overview' ? `<button type="button" class="lhr-sec-link is-pink" onclick="window.LessonHub.switchReviewSubTab('corr')"><span>${en ? 'Why?' : '詳しい理由を見る'}</span>${LH_LINE_ICONS.arrowRight}</button>` : ''}
-                  </div>
-                  <div class="lhr-corr-box">
-                    ${corrSummaryRowsHtml}
-                  </div>
-                </section>
-              ` : ''}
+                </div>
+                <div class="lhr-vocab-box">
+                  ${vocabRowsHtml}
+                </div>
+              </section>
             </div>
           ` : ''}
 
@@ -5827,7 +5808,9 @@
     },
 
     switchReviewSubTab(subTab) {
-      activeReviewSubTab = (subTab === 'grammar') ? 'corr' : subTab;
+      if (subTab === 'grammar') activeReviewSubTab = 'corr';
+      else if (subTab === 'overview' || subTab === 'board') activeReviewSubTab = 'all';
+      else activeReviewSubTab = subTab;
       renderLessonReviewSection();
     },
 
@@ -6303,7 +6286,7 @@
         calendarInitializedForStudent = stId;
         calendarInitializedHasReviews = true;
       }
-      activeReviewSubTab = parsedVocab.length > 0 ? 'vocab' : (grammarList.length > 0 ? 'grammar' : 'board');
+      activeReviewSubTab = (parsedVocab.length > 0 && grammarList.length > 0) ? 'all' : (parsedVocab.length > 0 ? 'vocab' : (grammarList.length > 0 ? 'corr' : 'all'));
       renderAllHubViews();
       if (typeof window.switchMypageTab === 'function') {
         window.switchMypageTab('review');
