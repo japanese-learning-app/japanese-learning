@@ -2003,12 +2003,6 @@
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
-      if (typeof showToast === 'function' && this.currentStudent) {
-        const msg = (nextId === 'haku' || nextId === 'admin')
-          ? 'ハク先生（生徒未選択）表示に切り替えました'
-          : `全画面の授業対象を「${this.currentStudent.name} さん (${nextId})」に切り替えました`;
-        showToast(msg);
-      }
       return this.currentStudent;
     }
 
@@ -2037,15 +2031,6 @@
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
-      if (typeof showToast === 'function') {
-        const labels = {
-          teacher: '先生画面に切り替えました',
-          student_after: '生徒画面（ログイン後・編集中）プレビューに切り替えました',
-          student_before: 'ログイン前画面（編集中）プレビューに切り替えました',
-          general: '通常画面（生徒に表示中）に切り替えました'
-        };
-        showToast(labels[nextMode] || '表示モードを切り替えました');
-      }
       return nextMode;
     }
 

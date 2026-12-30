@@ -1797,11 +1797,14 @@
     background: #FFFFFF;
     border-bottom: 1px solid #DCE6F0;
   }
+  body.mp-teacher-hub-active .header-inner {
+    max-width: none;
+  }
   body.mp-teacher-hub-active main {
-    max-width: 1180px;
+    max-width: none;
     width: 100%;
     padding: 0;
-    margin: 0 auto;
+    margin: 0;
   }
   body.mp-teacher-hub-active .profile-banner,
   body.mp-teacher-hub-active #mp-lesson-top-notices,
@@ -1895,11 +1898,11 @@
   }
   .th-layout {
     display: grid;
-    grid-template-columns: 228px minmax(0, 1fr);
-    min-height: calc(100vh - 110px);
+    grid-template-columns: 236px minmax(0, 1fr);
+    min-height: calc(100vh - 58px);
     background: var(--th-bg);
-    border-left: 1px solid var(--th-border);
-    border-right: 1px solid var(--th-border);
+    border-left: none;
+    border-right: none;
   }
   .th-rail {
     background: var(--th-surface);
@@ -2335,10 +2338,6 @@
       </div>
     </div>
     <div class="header-nav">
-      <span id="mp-th-google-pill" class="mp-th-header-pill is-pink">
-        <span style="width:6px;height:6px;border-radius:999px;background:#BE899B;display:inline-block;"></span>
-        <span id="mp-th-google-pill-txt">Google接続中</span>
-      </span>
       <button type="button" id="btn-toggle-teacher-preview" data-teacher-display="inline-flex" class="nav-btn teacher-only-lesson-hub teacher-strict-only" onclick="window.LessonHub ? window.LessonHub.toggleTeacherPreview() : null" style="display:none;">
         板書・復習を作成
       </button>
@@ -2547,10 +2546,10 @@
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=7569491627"></script>
+<script src="auth.js?v=1996378149"></script>
 <script src="js/tabito_platform_v2.js?v=8112235960"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
-<script src="user_progress.js?v=8191102886"></script>
+<script src="user_progress.js?v=6666386111"></script>
 
 <script>
   // STAGES METADATA
@@ -4304,7 +4303,13 @@
     return `
       <div class="th-card" id="mp-th-cloud-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <span style="font-size:13.5px;font-weight:800;">アカウント・クラウド＆招待履歴</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:13.5px;font-weight:800;">アカウント・クラウド＆招待履歴</span>
+            <span id="mp-th-cloud-google-status" class="th-badge ${u ? 'th-b-sage' : 'th-b-pink'}">
+              <span style="width:6px;height:6px;border-radius:999px;background:${u ? 'var(--th-sage-dot)' : 'var(--th-pink-dot)'};"></span>
+              ${u ? 'Google接続中' : 'Google未接続'}
+            </span>
+          </div>
           <span class="th-badge th-b-pink">Spark 無料枠</span>
         </div>
         <div style="background:var(--th-bg);border:1px solid var(--th-border);border-radius:2px;padding:10px 12px;margin-bottom:12px;">
@@ -4472,12 +4477,6 @@
   }
 
   function syncHeaderPills(active, d) {
-    const gPill = document.getElementById('mp-th-google-pill');
-    const gTxt = document.getElementById('mp-th-google-pill-txt');
-    if (gPill) {
-      gPill.classList.toggle('is-shown', active);
-      if (gTxt) gTxt.textContent = (d && d.realGoogleUser) ? 'Google接続中' : 'Google未接続';
-    }
     const backBar = document.getElementById('mp-back-to-teacher-hub-bar');
     if (backBar) {
       const auth = window.AppAuth;
@@ -4672,7 +4671,7 @@
   };
 })();
 </script>
-<script src="js/lesson_hub.js?v=0403139977"></script>
+<script src="js/lesson_hub.js?v=4328780717"></script>
 
 <!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
 <div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">

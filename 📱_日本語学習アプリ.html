@@ -6528,7 +6528,7 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 }
 .tm-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .tm-toast.is-success {
-  background: #065F46; border-color: #34D399; box-shadow: 0 12px 32px rgba(6,95,70,0.32);
+  background: #EFF7F3; color: #23493C; border-color: #9FC4B5; box-shadow: 0 10px 26px rgba(38,77,63,0.14);
 }
 .tm-toast.is-error {
   background: #991B1B; border-color: #FCA5A5; box-shadow: 0 12px 32px rgba(153,27,27,0.30);
@@ -6537,8 +6537,8 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   background: #1E293B; border-color: #64748B;
 }
 .tm-done-banner {
-  border-radius: 10px; padding: 12px 14px; border: 1.5px solid #6EE7B7;
-  background: #ECFDF5; color: #065F46;
+  border-radius: 2px; padding: 12px 14px; border: 1px solid #C5DDD2;
+  background: #F2F8F5; color: #264E40;
   display: flex; flex-direction: column; gap: 8px; box-sizing: border-box;
 }
 .tm-done-banner.is-error {
@@ -6552,18 +6552,33 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   font-size: 13px; font-weight: 800; line-height: 1.4;
 }
 .tm-done-banner-detail {
-  font-size: 12px; font-weight: 600; line-height: 1.5; color: #047857;
+  font-size: 12px; font-weight: 600; line-height: 1.5; color: #3D6A5A;
 }
 .tm-done-banner.is-error .tm-done-banner-detail { color: #7F1D1D; }
 .tm-done-banner-chips {
   display: flex; flex-wrap: wrap; gap: 6px;
 }
 .tm-done-banner-chip {
-  background: #FFFFFF; border: 1px solid #A7F3D0; color: #065F46;
+  background: #FFFFFF; border: 1px solid #CDE0D7; color: #2D5A4B;
   border-radius: 6px; padding: 2px 8px; font-size: 11.5px; font-weight: 700;
 }
 .tm-done-banner.is-error .tm-done-banner-chip {
   border-color: #FECACA; color: #991B1B;
+}
+.tm-done-banner-cta {
+  background: #FFFFFF; border: 1px solid #9FC4B5; color: #264E40;
+  padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  cursor: pointer; white-space: nowrap; font-family: inherit;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.tm-done-banner-cta:hover {
+  background: #EAF4EF; border-color: #6DA08D;
+}
+.tm-done-banner-cta.is-error {
+  border-color: #DC2626; color: #B91C1C;
+}
+.tm-done-banner-cta.is-error:hover {
+  background: #FEF2F2;
 }
 .tm-modal-alert {
   display: none;
@@ -7988,25 +8003,35 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 }
 .dpth-shell {
   background: var(--dpth-bg);
-  border: 1px solid var(--dpth-border);
-  border-radius: 2px;
-  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
   color: var(--dpth-text);
+  width: 100%;
 }
-.dpth-topbar {
-  background: var(--dpth-surface);
-  border-bottom: 1px solid var(--dpth-border);
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+body.dp-teacher-hub-fullbleed {
+  background: #F4F8FB !important;
+}
+body.dp-teacher-hub-fullbleed .dp-stage {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+body.dp-teacher-hub-fullbleed .dpth-shell {
+  min-height: calc(100vh - 108px);
+}
+body.dp-teacher-hub-fullbleed .dpth-layout {
+  min-height: calc(100vh - 108px);
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+body.dp-teacher-hub-fullbleed .dpth-main {
+  padding: 22px 28px 34px;
 }
 .dpth-layout {
   display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
-  min-height: 540px;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: calc(100vh - 108px);
 }
 .dpth-rail {
   background: var(--dpth-surface);
@@ -8319,13 +8344,16 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 }
 #dp-rib-mypage-dot.is-unread { display: inline-block; }
 @media (max-width: 767px) {
+  body.dp-teacher-hub-fullbleed .dp-stage { padding: 0 !important; }
+  body.dp-teacher-hub-fullbleed .dpth-shell,
+  body.dp-teacher-hub-fullbleed .dpth-layout { min-height: auto; }
+  body.dp-teacher-hub-fullbleed .dpth-main { padding: 14px 12px 76px; }
   .dpth-layout { display: block; min-height: auto; }
   .dpth-rail { display: none !important; }
   .dpth-mob-tabbar { display: grid; }
-  .dpth-main { padding: 12px; }
+  .dpth-main { padding: 14px 12px 76px; }
   .dpth-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dpth-dash-grid { grid-template-columns: 1fr; }
-  .dpth-topbar-hide-mob { display: none !important; }
 }
 
 </style>
@@ -11187,11 +11215,11 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=7569491627"></script>
+<script src="auth.js?v=1996378149"></script>
 <script src="js/tabito_platform_v2.js?v=8112235960"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
-<script src="user_progress.js?v=8191102886"></script>
-<script src="js/lesson_hub.js?v=0403139977"></script>
+<script src="user_progress.js?v=6666386111"></script>
+<script src="js/lesson_hub.js?v=4328780717"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -12874,10 +12902,10 @@ Advice: Concise explanation in English why it is corrected.
     if (!toast) {
       toast = document.createElement('div');
       toast.id = 'mylist-quick-toast';
-      toast.style.cssText = 'position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:2147483000; background:#065F46; color:white; border:1.5px solid #34D399; padding:11px 18px; border-radius:999px; font-size:0.85rem; font-weight:800; box-shadow:0 12px 30px rgba(6,95,70,0.3); display:flex; align-items:center; gap:8px; max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; pointer-events:none;';
+      toast.style.cssText = 'position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:2147483000; background:#EFF7F3; color:#23493C; border:1.5px solid #9FC4B5; padding:11px 18px; border-radius:999px; font-size:0.85rem; font-weight:800; box-shadow:0 10px 26px rgba(38,77,63,0.14); display:flex; align-items:center; gap:8px; max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; pointer-events:none;';
       document.body.appendChild(toast);
     }
-    toast.innerHTML = `<span>✅</span> <span>追加が完了しました！「${escapeHtml(word)}」をマイリストに保存しました</span>`;
+    toast.innerHTML = `<span style="width:18px;height:18px;border-radius:999px;background:#548774;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>追加が完了しました！「${escapeHtml(word)}」をマイリストに保存しました</span>`;
     toast.style.display = 'flex';
     clearTimeout(toast._timer);
     toast._timer = setTimeout(() => {
@@ -25446,6 +25474,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     } else if (hub === 'student_lessons_draft') {
       dpRenderStudentLessonNotices();
     }
+    if (typeof dpSyncTeacherHubFullbleed === 'function') dpSyncTeacherHubFullbleed();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -26272,13 +26301,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       dpCloseTmModal();
       dpRenderTeacherStudentsPanel();
       if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
-      dpShowTmToast(
-        allCloudOk
-          ? `✅ 追加が完了しました！${ids.length}名のマイリストへ合計 ${totalAdded}件を保存＆クラウド同期しました（${dateVal}）`
-          : `⚠️ ${ids.length}名へローカル保存しましたが、一部（${failedNames.join('・')}）のクラウド同期に失敗しました`,
-        allCloudOk ? 4500 : 5600,
-        allCloudOk ? 'success' : 'error'
-      );
+      if (!allCloudOk) {
+        dpShowTmToast(
+          `⚠️ ${ids.length}名へローカル保存しましたが、一部（${failedNames.join('・')}）のクラウド同期に失敗しました`,
+          5600,
+          'error'
+        );
+      }
       return { ok: true, count: totalAdded, lessonDate: dateVal, cloudOk: allCloudOk };
     } finally {
       if (submitBtn && document.body.contains(submitBtn)) {
@@ -26449,13 +26478,17 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         dpTeacherDraftTitle = '';
         dpTeacherDraftComment = '';
         dpTeacherDraftPayload = '';
-        const cardTxt = autoCard && res.vocabCount ? `・カード ${res.vocabCount}語` : '';
+        const cardTxt = autoCard && res.vocabCount ? `カード ${res.vocabCount}語` : '';
         const actionTxt = res.updatedExisting ? '上書き更新' : '保存';
-        const okMsg = `✅ 追加が完了しました！☁️ ${stuName} さんへ${actionTxt}＆クラウド同期完了（ログイン済み生徒が見られます${cardTxt}）`;
-        dpTeacherSyncNoticeMap[studentId] = { ok: true, msg: okMsg };
+        const okMsg = `${stuName} さんへ復習ノートを${actionTxt}・クラウド同期完了${cardTxt ? `（${cardTxt}）` : ''}`;
+        dpTeacherSyncNoticeMap[studentId] = {
+          ok: true,
+          title: '追加が完了しました！',
+          msg: okMsg,
+          words: Array.isArray(res.addedWords) ? res.addedWords : []
+        };
         dpRenderTeacherStudentsPanel();
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
-        dpShowTmToast(okMsg, 4500, 'success');
       } else {
         const reasonTxt = (cloudRes && cloudRes.reason === 'size_limit')
           ? '容量上限（1MB）に近づいています。不要な古い板書画像を整理してください'
@@ -26482,7 +26515,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const res = await window.LessonHub.retryCloudSync(studentId);
     const stuName = dpGetStudentDisplayName(studentId);
     if (res && res.ok) {
-      dpTeacherSyncNoticeMap[studentId] = { ok: true, msg: '✅ クラウド再同期が完了しました' };
+      dpTeacherSyncNoticeMap[studentId] = {
+        ok: true,
+        title: 'クラウド再同期が完了しました！',
+        msg: `${stuName} さんの復習ノート・マイリストのクラウド同期完了（合計 ${dpGetStudentMylistCount(studentId)}語）`,
+        words: (dpTeacherSyncNoticeMap[studentId] && dpTeacherSyncNoticeMap[studentId].words) || []
+      };
       if (dpTeacherQuickWordNoticeMap[studentId]) {
         dpTeacherQuickWordNoticeMap[studentId] = {
           ...dpTeacherQuickWordNoticeMap[studentId],
@@ -26491,7 +26529,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           detail: `${stuName} さんのマイリストへの保存・クラウド同期が完了しました（現在合計 ${dpGetStudentMylistCount(studentId)}語）`
         };
       }
-      dpShowTmToast('✅ クラウド再同期が完了しました', 4200, 'success');
     } else {
       const errReasonJa = (res && res.cardsErrorJa)
         || (window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function' ? window.UserProgress.getLastCloudSyncErrorJa(studentId) : '')
@@ -26585,7 +26622,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         };
         dpRenderTeacherStudentsPanel();
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
-        dpShowTmToast(`✅ 追加が完了しました！${stuName} さんのマイリストへ ${res.count}語を保存＆クラウド同期しました（${dateVal}）`, 4500, 'success');
       } else {
         const errReasonJa = (window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function')
           ? window.UserProgress.getLastCloudSyncErrorJa(studentId)
@@ -26667,7 +26703,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         };
         dpRenderTeacherStudentsPanel();
         if (typeof syncPortalMylistCountsLive === 'function') syncPortalMylistCountsLive();
-        dpShowTmToast(`✅ 追加が完了しました！「${jp}」を ${stuName} さんのマイリストへ保存＆クラウド同期しました（${dateVal}）`, 4500, 'success');
       } else {
         const errReasonJa = (window.UserProgress && typeof window.UserProgress.getLastCloudSyncErrorJa === 'function')
           ? window.UserProgress.getLastCloudSyncErrorJa(studentId)
@@ -27031,9 +27066,29 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                         const sn = dpTeacherSyncNoticeMap[curId];
                         const hasPending = localStorage.getItem('haku_lesson_hub_pending_' + curId) === '1';
                         if (!sn && !hasPending) return '';
-                        const isOk = sn ? sn.ok : false;
-                        const txt = sn ? sn.msg : '⚠️ 未同期の復習ノートがあります。「再同期」を押してください。';
-                        return `<div id="dp-tm-cloud-status" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 11px;font-size:12px;font-weight:700;border:1px solid ${isOk ? '#BFE0D4' : '#FECACA'};background:${isOk ? '#F3FAF7' : '#FEF2F2'};color:${isOk ? '#2A6B57' : '#B91C1C'};"><span>${dpEscapeHtml(txt)}</span>${!isOk ? `<button type="button" onclick="dpRetryTeacherStudentCloudSync('${dpEscapeHtml(curId)}')" style="background:#FFFFFF;border:1px solid #DC2626;color:#B91C1C;padding:3px 10px;border-radius:2px;font-size:11.5px;font-weight:700;cursor:pointer;">再同期</button>` : ''}</div>`;
+                        const isOk = sn ? !!sn.ok : false;
+                        const titleTxt = sn && sn.title ? sn.title : (isOk ? '追加が完了しました！' : '未同期の復習ノートがあります');
+                        const txt = sn ? sn.msg : '未同期の復習ノートがあります。「再同期」を押してください。';
+                        const revWords = (sn && Array.isArray(sn.words)) ? sn.words : [];
+                        return `
+                          <div id="dp-tm-cloud-status" class="tm-done-banner ${isOk ? '' : 'is-error'}" role="status" aria-live="polite">
+                            <div class="tm-done-banner-head">
+                              <div class="tm-done-banner-title">${isOk ? TM_ICONS.check : TM_ICONS.alertTriangle}<span>${dpEscapeHtml(titleTxt)}</span></div>
+                              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                ${isOk
+                                  ? `<button type="button" class="tm-done-banner-cta" onclick="dpOpenStudentDetail('${dpEscapeHtml(curId)}', 'review')">ノートを確認 →</button>`
+                                  : `<button type="button" class="tm-done-banner-cta is-error" onclick="dpRetryTeacherStudentCloudSync('${dpEscapeHtml(curId)}')">再同期</button>`}
+                              </div>
+                            </div>
+                            <div class="tm-done-banner-detail">${dpEscapeHtml(txt)}</div>
+                            ${revWords.length ? `
+                              <div class="tm-done-banner-chips">
+                                ${revWords.slice(0, 12).map(w => `<span class="tm-done-banner-chip">${dpEscapeHtml(w)}</span>`).join('')}
+                                ${revWords.length > 12 ? `<span class="tm-done-banner-chip">ほか ${revWords.length - 12}語</span>` : ''}
+                              </div>
+                            ` : ''}
+                          </div>
+                        `;
                       })()}
                     </div>
 
@@ -27124,7 +27179,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                           <div class="tm-done-banner-head">
                             <div class="tm-done-banner-title">${qn.ok ? TM_ICONS.check : TM_ICONS.alertTriangle}<span>${dpEscapeHtml(qn.title)}</span></div>
                             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                              ${qn.ok ? `<button type="button" onclick="dpOpenStudentCards('${dpEscapeHtml(curId)}')" style="background:#FFFFFF;border:1px solid #6EE7B7;color:#065F46;padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:800;cursor:pointer;">カードで確認 →</button>` : (qn.canRetry ? `<button type="button" onclick="dpRetryTeacherStudentCloudSync('${dpEscapeHtml(curId)}')" style="background:#FFFFFF;border:1px solid #DC2626;color:#B91C1C;padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:800;cursor:pointer;">再同期</button>` : '')}
+                              ${qn.ok ? `<button type="button" class="tm-done-banner-cta" onclick="dpOpenStudentCards('${dpEscapeHtml(curId)}')">カードで確認 →</button>` : (qn.canRetry ? `<button type="button" class="tm-done-banner-cta is-error" onclick="dpRetryTeacherStudentCloudSync('${dpEscapeHtml(curId)}')">再同期</button>` : '')}
                             </div>
                           </div>
                           <div class="tm-done-banner-detail">${dpEscapeHtml(qn.detail)}</div>
@@ -27473,6 +27528,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     dpTeacherPreviewingStudentMypage = !!showStudent;
     dpSyncTeacherModeUI();
   };
+  function dpSyncTeacherHubFullbleed() {
+    const isTeacherActive = !!(window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
+    const full = !!(dpCurrentHub === 'mypage' && isTeacherActive && !dpTeacherPreviewingStudentMypage);
+    document.body.classList.toggle('dp-teacher-hub-fullbleed', full);
+  }
   function dpSyncTeacherMypageView(isTeacherActive) {
     const stuView = document.getElementById('dp-student-mypage-view');
     const teaView = document.getElementById('dp-teacher-mypage-view');
@@ -27490,6 +27550,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     teaView.style.display = showTeacherRoom ? 'flex' : 'none';
     stuView.style.display = showTeacherRoom ? 'none' : 'flex';
     if (retBar) retBar.style.display = (isTeacherActive && dpTeacherPreviewingStudentMypage) ? 'flex' : 'none';
+    dpSyncTeacherHubFullbleed();
     if (showTeacherRoom) {
       dpRenderTeacherGuide();
       dpRenderTeacherFavorites();
@@ -27956,7 +28017,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       return `
         <div class="dpth-card" id="dp-th-cloud-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <span style="font-size:13.5px;font-weight:800;">アカウント・クラウド＆招待履歴</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:13.5px;font-weight:800;">アカウント・クラウド＆招待履歴</span>
+              <span id="dp-th-cloud-google-status" class="dpth-badge ${u ? 'dpth-b-sage' : 'dpth-b-pink'}">
+                <span style="width:6px;height:6px;border-radius:999px;background:${u ? 'var(--dpth-sage-dot)' : 'var(--dpth-pink-dot)'};"></span>
+                ${u ? 'Google接続中' : 'Google未接続'}
+              </span>
+            </div>
             <span class="dpth-badge dpth-b-pink">Spark 無料枠</span>
           </div>
           <div style="background:var(--dpth-bg);border:1px solid var(--dpth-border);border-radius:2px;padding:10px 12px;margin-bottom:12px;">
@@ -28128,15 +28195,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
       mount.innerHTML = `
         <div class="dpth-shell" id="dp-th-shell">
-          <div class="dpth-topbar">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-              <span style="font-size:14.5px;font-weight:800;letter-spacing:-0.01em;color:var(--dpth-text);">先生マイページ</span>
-              <span class="dpth-badge dpth-b-pink dpth-topbar-hide-mob">
-                <span style="width:6px;height:6px;border-radius:999px;background:var(--dpth-pink-dot);"></span>
-                ${d.realGoogleUser ? 'Google接続中' : 'Google未接続'}
-              </span>
-            </div>
-          </div>
           <nav class="dpth-mob-tabbar" id="dp-th-mob-tabbar" aria-label="先生マイページメニュー">
             <button type="button" class="dpth-mob-tab ${st.mobTab === 'home' ? 'is-active' : ''}" data-dpth-mob="home" onclick="window.DpTeacherMypageHub.setMobTab('home')">ホーム</button>
             <button type="button" class="dpth-mob-tab ${st.mobTab === 'inbox' ? 'is-active' : ''}" data-dpth-mob="inbox" onclick="window.DpTeacherMypageHub.setMobTab('inbox')">受信${d.unreadCount > 0 ? '<span class="dpth-mob-dot"></span>' : ''}</button>

@@ -18879,7 +18879,7 @@ window.addEventListener('load', async () => {
       window.UserProgress.syncToCloud = async () => true;
     }
 
-    // 1) Teacher Quick Word Paste (まとめて追加) -> persistent banner + top green toast
+    // 1) Teacher Quick Word Paste (まとめて追加) -> persistent Pale Sage banner (top toast suppressed per FIX-243)
     window.dpSetTeacherRightTab('quickWord');
     window.dpSetTeacherQuickWordMode('paste');
     await new Promise(r => setTimeout(r, 40));
@@ -18889,15 +18889,11 @@ window.addEventListener('load', async () => {
     await new Promise(r => setTimeout(r, 50));
     const qwBanner1 = document.getElementById('dp-tm-quickword-status');
     const tmToast1 = document.getElementById('tm-live-toast');
-    const tmToast1Style = tmToast1 ? getComputedStyle(tmToast1) : null;
-    const tmToast1Rect = tmToast1 ? tmToast1.getBoundingClientRect() : null;
     out.pasteOk = !!(pasteRes && pasteRes.ok && pasteRes.count === 2);
     out.pasteBannerHasDone = !!(qwBanner1 && qwBanner1.textContent.includes('追加が完了しました！') && qwBanner1.textContent.includes('割り勘') && qwBanner1.textContent.includes('推し'));
-    out.pasteToastVisible = !!(tmToast1 && tmToast1.classList.contains('is-visible') && tmToast1.classList.contains('is-success') && tmToast1.textContent.includes('追加が完了しました！'));
-    out.pasteToastZ = tmToast1Style ? parseInt(tmToast1Style.zIndex || '0', 10) : 0;
-    out.pasteToastTop = tmToast1Rect ? Math.round(tmToast1Rect.top) : 9999;
+    out.pasteToastHidden = !(tmToast1 && tmToast1.classList.contains('is-visible'));
 
-    // 2) Teacher Quick Word Single (1語ずつ入力) -> async cloud wait + persistent banner + top green toast
+    // 2) Teacher Quick Word Single (1語ずつ入力) -> async cloud wait + persistent Pale Sage banner (top toast suppressed per FIX-243)
     window.dpSetTeacherQuickWordMode('single');
     await new Promise(r => setTimeout(r, 40));
     const singleForm = document.querySelector('#dp-panel-teacher_students form');
@@ -18910,7 +18906,7 @@ window.addEventListener('load', async () => {
     const tmToast2 = document.getElementById('tm-live-toast');
     out.singleOk = !!(singleRes && singleRes.ok && singleRes.count === 1);
     out.singleBannerHasDone = !!(qwBanner2 && qwBanner2.textContent.includes('追加が完了しました！') && qwBanner2.textContent.includes('せっかく'));
-    out.singleToastHasDone = !!(tmToast2 && tmToast2.classList.contains('is-visible') && tmToast2.textContent.includes('追加が完了しました！') && tmToast2.textContent.includes('せっかく'));
+    out.singleToastHidden = !(tmToast2 && tmToast2.classList.contains('is-visible'));
 
     // 3) Batch Distribute in Table View (まとめて単語配布) -> persistent batch banner + top green toast
     window.dpSetTeacherLayoutMode('C');
@@ -19070,8 +19066,8 @@ window.addEventListener('load', async () => {
                 _res203a = json.loads(_html203.unescape(_m203a.group(1))) if _m203a else None
                 if (not _res203a or not _res203a.get('ok') or _res203a.get('errs')
                     or not _res203a.get('pasteOk') or not _res203a.get('pasteBannerHasDone')
-                    or not _res203a.get('pasteToastVisible') or _res203a.get('pasteToastZ', 0) < 2147483000 or _res203a.get('pasteToastTop', 999) > 100
-                    or not _res203a.get('singleOk') or not _res203a.get('singleBannerHasDone') or not _res203a.get('singleToastHasDone')
+                    or not _res203a.get('pasteToastHidden')
+                    or not _res203a.get('singleOk') or not _res203a.get('singleBannerHasDone') or not _res203a.get('singleToastHidden')
                     or not _res203a.get('batchOk') or not _res203a.get('batchBannerHasDone')
                     or not _res203a.get('directSaveToastVisible') or _res203a.get('directSaveToastZ', 0) < 2147483000 or _res203a.get('directSaveToastTop', 999) > 100
                     or not _res203a.get('modalSavedBadgeVisible') or not _res203a.get('modalCommitToastDone')
@@ -23128,6 +23124,249 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g226_issues=g226_issues: fail("G226: 招待リンク誤誘導(Migrate)撤去・モバイルRedirect戻り自動連携・Googleログイン済1タップ参加＋実Chrome E2E (FIX-242)", "; ".join(g226_issues[:5])),
         ok_fn=lambda: ok("G226: 招待リンク経由の誤誘導(Migrate)撤去 / モバイルChrome Custom Tab signInWithRedirect戻り自動0033連携(forceRefresh) / 既存Googleログイン済1タップJoin Teacher's Class(先生誤消費防止) 実Chrome E2E OK (FIX-242)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G227] 先生マイページ完全フルワイド化(外枠・余白・上バー撤去＆Google接続状態をクラウド・設定へ移設)＋単語/授業復習完了通知ペールセージ化＆上部トースト非表示・不要文言削除＋実Chrome E2E (FIX-243)
+    # -----------------------------------------------------------------
+    g227_issues = []
+    _app227 = read_text('app.html')
+    _mp227 = read_text('mypage.html')
+    _auth227 = read_text('auth.js')
+    _up227 = read_text('user_progress.js')
+    _lh227 = read_text('js/lesson_hub.js')
+    _fc227 = read_text('js/app.js')
+    if _app227 != read_text('public/app.html') or _app227 != read_text('📱_日本語学習アプリ.html'):
+        g227_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _mp227 != read_text('public/mypage.html'):
+        g227_issues.append("mypage.html と public/mypage.html が不一致")
+    if _auth227 != read_text('public/auth.js'):
+        g227_issues.append("auth.js と public/auth.js が不一致")
+    if _up227 != read_text('public/user_progress.js'):
+        g227_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _lh227 != read_text('public/js/lesson_hub.js'):
+        g227_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if _fc227 != read_text('public/js/app.js'):
+        g227_issues.append("js/app.js と public/js/app.js が不一致")
+    for _tok227 in ('dp-teacher-hub-fullbleed', 'dp-th-cloud-google-status', 'tm-done-banner-cta', '#F2F8F5', '#C5DDD2', '#264E40'):
+        if _tok227 not in _app227:
+            g227_issues.append(f"app.html に '{_tok227}' が欠落")
+    for _forb227 in ('class="dpth-topbar"', 'ログイン済み生徒が見られます', 'ログイン済み生徒がすぐ見られます'):
+        if _forb227 in _app227:
+            g227_issues.append(f"app.html に廃止要素 '{_forb227}' が残存")
+    if 'mp-th-cloud-google-status' not in _mp227:
+        g227_issues.append("mypage.html に 'mp-th-cloud-google-status' が欠落")
+    if 'id="mp-th-google-pill"' in _mp227:
+        g227_issues.append("mypage.html ヘッダーに廃止要素 'mp-th-google-pill' が残存")
+    if '全画面の授業対象を' in _auth227:
+        g227_issues.append("auth.js に廃止トースト '全画面の授業対象を' が残存")
+
+    def _e2e_run_G227(g227_issues=g227_issues):
+        import http.server as _hs227, threading as _th227, urllib.parse as _up227_url, shutil as _sh227
+
+        _g227_app_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g227Errs = [];
+window.addEventListener('error', (e) => window.__g227Errs.push(String(e.message || e)));
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.removeItem('haku_teacher_student_view_mode');
+localStorage.removeItem('haku_teacher_preview_mode');
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g227Errs, vw: window.innerWidth };
+    try {
+      const isMob = window.innerWidth < 768;
+      if (window.UserProgress) window.UserProgress.syncToCloud = async () => true;
+      if (window.LessonHub) {
+        const origPub = window.LessonHub.publishReviewFromTeacherPanel.bind(window.LessonHub);
+        window.LessonHub.publishReviewFromTeacherPanel = (sid, opts) => {
+          const r = origPub(sid, opts);
+          if (r && r.ok) r.cloudPromise = Promise.resolve({ ok: true, reviewOk: true, cardsOk: true });
+          return r;
+        };
+      }
+
+      // 1) Open Teacher MyPage -> fullbleed, no outer frame, no topbar, Google status inside Cloud Settings
+      window.dpOpenHub('mypage');
+      await new Promise(r => setTimeout(r, 100));
+      const fullbleedOn = document.body.classList.contains('dp-teacher-hub-fullbleed');
+      const shell = document.getElementById('dp-th-shell');
+      const shellRect = shell ? shell.getBoundingClientRect() : null;
+      const shellCs = shell ? getComputedStyle(shell) : null;
+      const noTopbar = !document.querySelector('.dpth-topbar');
+      const cw = document.documentElement.clientWidth;
+      const edgeToEdge = !!(shellRect && Math.abs(shellRect.width - cw) <= 2 && Math.abs(shellRect.left) <= 2);
+      const noOuterBorder = !!(shellCs && shellCs.borderTopWidth === '0px' && shellCs.borderLeftWidth === '0px');
+
+      // Open Cloud/Settings tab -> verify Google status badge is inside #dp-th-cloud-card
+      if (isMob) document.querySelector('[data-dpth-mob="settings"]')?.click();
+      else document.querySelector('[data-dpth-nav="settings"]')?.click();
+      await new Promise(r => setTimeout(r, 60));
+      const cloudStatusEl = document.getElementById('dp-th-cloud-google-status');
+      const cloudStatusOk = !!(cloudStatusEl && /Google(接続中|未接続)/.test(cloudStatusEl.textContent || ''));
+
+      // Switching away from mypage removes fullbleed class
+      window.dpOpenHub('teacher_students');
+      await new Promise(r => setTimeout(r, 80));
+      const fullbleedOffOnOtherTab = !document.body.classList.contains('dp-teacher-hub-fullbleed');
+
+      // 2) Switching target student produces NO floating top toast
+      window.AppAuth.switchTeacherTargetStudent('0020');
+      await new Promise(r => setTimeout(r, 50));
+      const hscAfterSwitch = document.getElementById('haku-save-card-toast');
+      const switchNoToast = !(hscAfterSwitch && hscAfterSwitch.classList.contains('is-show'));
+
+      // 3) Saving review note -> Pale Sage inline banner, NO top toast, NO 'ログイン済み生徒が見られます'
+      window.dpSetTeacherRightTab('review');
+      await new Promise(r => setTimeout(r, 50));
+      const revForm = document.querySelector('#dp-panel-teacher_students form');
+      revForm.querySelector('textarea[name="rawData"]').value = '{"title":"テスト243","vocab":[{"word":"さっそく","reading":"さっそく","native":"馬上","en":"right away"}]}';
+      await window.dpSubmitTeacherReviewFromPanel({ preventDefault(){}, target: revForm }, '0020', { skipConfirm: true });
+      await new Promise(r => setTimeout(r, 60));
+      const revBanner = document.getElementById('dp-tm-cloud-status');
+      const revBannerCs = revBanner ? getComputedStyle(revBanner) : null;
+      const revBannerTxt = revBanner ? revBanner.textContent : '';
+      const tmToastAfterRev = document.getElementById('tm-live-toast');
+      const revNoToast = !(tmToastAfterRev && tmToastAfterRev.classList.contains('is-visible'));
+      const revPaleSage = !!(revBannerCs && revBannerCs.backgroundColor === 'rgb(242, 248, 245)');
+      const revCleanText = revBannerTxt.includes('追加が完了しました！') && revBannerTxt.includes('ノートを確認') && !revBannerTxt.includes('ログイン済み生徒');
+
+      // 4) Adding quick words -> Pale Sage inline banner + pill CTA, NO top toast
+      window.dpSetTeacherRightTab('quickWord');
+      window.dpSetTeacherQuickWordMode('paste');
+      await new Promise(r => setTimeout(r, 50));
+      const qwForm = document.querySelector('#dp-panel-teacher_students form');
+      qwForm.querySelector('textarea[name="rawData"]').value = 'ほっとする\tほっとする\tfeel relieved';
+      await window.dpSubmitTeacherQuickPaste({ preventDefault(){}, target: qwForm }, '0020');
+      await new Promise(r => setTimeout(r, 60));
+      const qwBanner = document.getElementById('dp-tm-quickword-status');
+      const qwBannerCs = qwBanner ? getComputedStyle(qwBanner) : null;
+      const qwCta = qwBanner ? qwBanner.querySelector('.tm-done-banner-cta') : null;
+      const tmToastAfterQw = document.getElementById('tm-live-toast');
+      const qwNoToast = !(tmToastAfterQw && tmToastAfterQw.classList.contains('is-visible'));
+      const qwPaleSage = !!(qwBannerCs && qwBannerCs.backgroundColor === 'rgb(242, 248, 245)' && qwCta);
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      out.fullbleedOn = fullbleedOn;
+      out.cw = cw;
+      out.shellW = shellRect ? Math.round(shellRect.width) : 0;
+      out.shellLeft = shellRect ? Math.round(shellRect.left) : -1;
+      out.edgeToEdge = edgeToEdge;
+      out.noOuterBorder = noOuterBorder;
+      out.noTopbar = noTopbar;
+      out.cloudStatusOk = cloudStatusOk;
+      out.fullbleedOffOnOtherTab = fullbleedOffOnOtherTab;
+      out.switchNoToast = switchNoToast;
+      out.revNoToast = revNoToast;
+      out.revPaleSage = revPaleSage;
+      out.revCleanText = revCleanText;
+      out.qwNoToast = qwNoToast;
+      out.qwPaleSage = qwPaleSage;
+      out.overflow = overflow;
+      out.ok = fullbleedOn && edgeToEdge && noOuterBorder && noTopbar && cloudStatusOk && fullbleedOffOnOtherTab && switchNoToast && revNoToast && revPaleSage && revCleanText && qwNoToast && qwPaleSage && overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g227_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        _g227_mp_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g227MpErrs = [];
+window.addEventListener('error', (e) => window.__g227MpErrs.push(String(e.message || e)));
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.removeItem('haku_teacher_student_view_mode');
+localStorage.removeItem('haku_teacher_preview_mode');
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g227MpErrs };
+    try {
+      const layout = document.querySelector('#mp-teacher-hub-root .th-layout');
+      const rect = layout ? layout.getBoundingClientRect() : null;
+      const cs = layout ? getComputedStyle(layout) : null;
+      const cw = document.documentElement.clientWidth;
+      const edgeToEdge = !!(rect && Math.abs(rect.width - cw) <= 2 && Math.abs(rect.left) <= 2);
+      const noSideBorder = !!(cs && cs.borderLeftWidth === '0px' && cs.borderRightWidth === '0px');
+      const noHeaderPill = !document.getElementById('mp-th-google-pill');
+      document.querySelector('[data-th-nav="settings"]')?.click();
+      await new Promise(r => setTimeout(r, 60));
+      const cloudStatus = document.getElementById('mp-th-cloud-google-status');
+      const cloudStatusOk = !!(cloudStatus && /Google(接続中|未接続)/.test(cloudStatus.textContent || ''));
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.cw = cw;
+      out.layoutW = rect ? Math.round(rect.width) : 0;
+      out.layoutLeft = rect ? Math.round(rect.left) : -1;
+      out.edgeToEdge = edgeToEdge;
+      out.noSideBorder = noSideBorder;
+      out.noHeaderPill = noHeaderPill;
+      out.cloudStatusOk = cloudStatusOk;
+      out.overflow = overflow;
+      out.ok = edgeToEdge && noSideBorder && noHeaderPill && cloudStatusOk && overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g227_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        def _run_g227_case(page_path, inj, w, h):
+            st = {'event': _th227.Event(), 'result': None}
+            class _H227(_hs227.SimpleHTTPRequestHandler):
+                def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+                def log_message(self, *args): pass
+                def do_GET(self):
+                    if _up227_url.urlparse(self.path).path.lstrip('/') == page_path:
+                        raw = read_text(page_path).replace('<head>', '<head>\n' + inj, 1).encode('utf-8')
+                        self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(raw))); self.end_headers(); self.wfile.write(raw); return
+                    super().do_GET()
+                def do_POST(self):
+                    if _up227_url.urlparse(self.path).path == '/__g227_done__':
+                        n = int(self.headers.get('Content-Length', '0') or '0')
+                        raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                        try: st['result'] = json.loads(raw)
+                        except Exception: st['result'] = {'ok': False, 'raw': raw[:200]}
+                        st['event'].set()
+                        self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                    self.send_response(404); self.end_headers()
+            srv = _hs227.ThreadingHTTPServer(('127.0.0.1', 0), _H227)
+            port = srv.server_address[1]
+            _th227.Thread(target=srv.serve_forever, daemon=True).start()
+            pd = tempfile.mkdtemp(prefix='g227_chrome_')
+            proc = None
+            try:
+                proc = subprocess.Popen(
+                    [CHROME_BIN, '--headless=new', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     f'--user-data-dir={pd}', f'http://127.0.0.1:{port}/{page_path}'],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                )
+                st['event'].wait(timeout=20)
+            finally:
+                if proc and proc.poll() is None:
+                    proc.terminate()
+                    try: proc.wait(timeout=3)
+                    except Exception: proc.kill()
+                _sh227.rmtree(pd, ignore_errors=True)
+                srv.shutdown()
+            return st['result']
+
+        for _lbl, _pg, _inj, _w, _h in (
+            ('app_PC_1440', 'app.html', _g227_app_inj, 1440, 860),
+            ('app_Mob_390', 'app.html', _g227_app_inj, 390, 844),
+            ('mypage_PC_1440', 'mypage.html', _g227_mp_inj, 1440, 860),
+        ):
+            _r = _run_g227_case(_pg, _inj, _w, _h)
+            if not _r or not _r.get('ok'):
+                g227_issues.append(f"実Chrome E2E G227({_lbl}): {_r}")
+
+    _register_g_e2e(
+        'G227', tags=('portal', 'mypage', 'auth', 'mylist'),
+        hints=('app.html', 'mypage.html', 'auth.js', 'user_progress.js', 'js/lesson_hub.js', 'js/app.js'),
+        issues=g227_issues, run_fn=_e2e_run_G227,
+        only_if_static_ok=True,
+        fail_fn=lambda g227_issues=g227_issues: fail("G227: 先生マイページ完全フルワイド化＆上バー撤去(Google接続状態→クラウド・設定移設)＋完了通知ペールセージ化＆上部トースト非表示・不要文言削除＋実Chrome E2E (FIX-243)", "; ".join(g227_issues[:5])),
+        ok_fn=lambda: ok("G227: 先生マイページ(app.html/mypage.html)完全フルワイド化(外枠・白余白・上バー撤去＆Google接続状態→クラウド・設定カード移設)＋単語/復習完了バナーペールセージ刷新(ノート/カード確認ピル・ログイン済み生徒文言削除)＋追加/生徒切替時の上部トースト完全非表示 実Chrome E2E OK (FIX-243)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

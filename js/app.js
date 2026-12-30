@@ -6323,14 +6323,17 @@
     toast.setAttribute('data-variant', isErr ? 'error' : (isSuccess ? 'success' : 'info'));
     if (isErr) {
       toast.style.background = '#991B1B';
+      toast.style.color = '#FFFFFF';
       toast.style.borderColor = '#FCA5A5';
       toast.style.boxShadow = '0 12px 30px rgba(153, 27, 27, 0.30)';
     } else if (isSuccess) {
-      toast.style.background = '#065F46';
-      toast.style.borderColor = '#34D399';
-      toast.style.boxShadow = '0 12px 30px rgba(6, 95, 70, 0.32)';
+      toast.style.background = '#EFF7F3';
+      toast.style.color = '#23493C';
+      toast.style.borderColor = '#9FC4B5';
+      toast.style.boxShadow = '0 10px 26px rgba(38, 77, 63, 0.14)';
     } else {
       toast.style.background = '#1E293B';
+      toast.style.color = '#FFFFFF';
       toast.style.borderColor = '#64748B';
       toast.style.boxShadow = '0 10px 26px rgba(15, 23, 42, 0.28)';
     }
@@ -16417,30 +16420,31 @@
     const btn = document.getElementById('btnAdminViewStudentMylist');
     if (!banner) return;
 
-    banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+    banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900', 'bg-[#EAF7F5]', 'border-[#A7DCD7]', 'text-[#0B6B63]', 'bg-[#F2F8F5]', 'border-[#C5DDD2]', 'text-[#264E40]');
     if (isSuccess) {
-      banner.classList.add('bg-[#EAF7F5]', 'border-[#A7DCD7]', 'text-[#0B6B63]');
+      banner.classList.add('bg-[#F2F8F5]', 'border-[#C5DDD2]', 'text-[#264E40]');
       if (icon) {
-        icon.className = 'w-5 h-5 text-[#0E877D] shrink-0 mt-0.5';
+        icon.className = 'w-5 h-5 text-[#548774] shrink-0 mt-0.5';
         icon.setAttribute('data-lucide', 'check-circle');
       }
       if (titleEl) {
         titleEl.textContent = title || '追加できました';
-        titleEl.className = 'font-extrabold text-sm mb-1 leading-snug text-[#0B6B63]';
+        titleEl.className = 'font-extrabold text-sm mb-1 leading-snug text-[#264E40]';
       }
       if (textEl) {
         textEl.textContent = message;
-        textEl.className = 'text-xs text-[#1F645E] leading-relaxed';
+        textEl.className = 'text-xs text-[#3D6A5A] leading-relaxed';
       }
       if (chipsEl) {
         if (wordsList && wordsList.length > 0) {
-          chipsEl.innerHTML = wordsList.map(w => `<span class="px-2 py-0.5 bg-white border border-[#A7DCD7] text-[#0B6B63] rounded-lg text-[11px] font-bold">${escapeHtml(w)}</span>`).join('');
+          chipsEl.innerHTML = wordsList.map(w => `<span class="px-2 py-0.5 bg-white border border-[#CDE0D7] text-[#2D5A4B] rounded-lg text-[11px] font-bold">${escapeHtml(w)}</span>`).join('');
           chipsEl.classList.remove('hidden');
         } else {
           chipsEl.classList.add('hidden');
         }
       }
       if (btn) {
+        btn.className = 'shrink-0 px-3 py-1.5 bg-white hover:bg-[#EAF4EF] text-[#264E40] border border-[#9FC4B5] rounded-full text-xs font-bold transition';
         if (studentObj && studentObj.id !== 'all') {
           btn.textContent = `生徒「${studentObj.name}」の画面で確認 →`;
           btn.onclick = async () => {
@@ -17102,7 +17106,6 @@
         if (bannerEl && typeof bannerEl.scrollIntoView === 'function') {
           try { bannerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
         }
-        showToast(`追加が完了しました！生徒「${targetName}」へ全${addedCount}件を保存＆クラウド同期しました`, 4500);
       }
 
       if (typeof renderAdminStudentList === 'function') {

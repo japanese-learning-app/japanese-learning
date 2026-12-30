@@ -4495,10 +4495,10 @@
         #haku-save-card-toast {
           position: fixed; top: 18px; left: 50%; transform: translate(-50%, -10px);
           z-index: 2147483000;
-          background: #065F46; color: #FFFFFF; border: 1.5px solid #34D399;
+          background: #EFF7F3; color: #23493C; border: 1.5px solid #9FC4B5;
           padding: 11px 18px; border-radius: 999px;
           font-size: 13px; font-weight: 800; line-height: 1.45;
-          box-shadow: 0 12px 32px rgba(6, 95, 70, 0.30);
+          box-shadow: 0 10px 26px rgba(38, 77, 63, 0.14);
           display: none; align-items: center; gap: 8px;
           max-width: min(560px, calc(100vw - 24px)); width: max-content;
           box-sizing: border-box; text-align: center; pointer-events: none;
@@ -4509,16 +4509,20 @@
           display: inline-flex; opacity: 1; transform: translate(-50%, 0);
         }
         #haku-save-card-toast.is-info {
-          background: #1E293B; border-color: #64748B;
+          background: #1E293B; color: #FFFFFF; border-color: #64748B;
           box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
         }
         #haku-save-card-toast.is-error {
-          background: #991B1B; border-color: #FCA5A5;
+          background: #991B1B; color: #FFFFFF; border-color: #FCA5A5;
           box-shadow: 0 12px 30px rgba(153, 27, 27, 0.30);
         }
         .hsc-toast-ico {
           flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
           width: 18px; height: 18px; border-radius: 999px;
+          background: #548774; color: #FFFFFF;
+        }
+        #haku-save-card-toast.is-info .hsc-toast-ico,
+        #haku-save-card-toast.is-error .hsc-toast-ico {
           background: rgba(255, 255, 255, 0.20); color: #FFFFFF;
         }
         .hsc-toast-text { word-break: break-word; }

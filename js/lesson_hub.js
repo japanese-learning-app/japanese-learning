@@ -2443,15 +2443,18 @@
       else v = 'info';
     }
     if (v === 'success') {
-      el.style.background = '#065F46';
-      el.style.borderColor = '#34D399';
-      el.style.boxShadow = '0 12px 30px rgba(6,95,70,0.32)';
+      el.style.background = '#EFF7F3';
+      el.style.color = '#23493C';
+      el.style.borderColor = '#9FC4B5';
+      el.style.boxShadow = '0 10px 26px rgba(38,77,63,0.14)';
     } else if (v === 'error') {
       el.style.background = '#991B1B';
+      el.style.color = '#FFFFFF';
       el.style.borderColor = '#FCA5A5';
       el.style.boxShadow = '0 12px 30px rgba(153,27,27,0.30)';
     } else {
       el.style.background = '#143D5E';
+      el.style.color = '#FFFFFF';
       el.style.borderColor = '#64748B';
       el.style.boxShadow = '0 12px 30px rgba(15,23,42,0.28)';
     }
@@ -5223,6 +5226,7 @@
         ok: true,
         id: targetRevId,
         vocabCount: addedCount,
+        addedWords: parsed.vocab.map(v => v && v.word).filter(Boolean),
         grammarCount: parsed.grammar.length,
         updatedExisting,
         cloudPromise
