@@ -592,6 +592,196 @@
   const CLOUD_HEAD_CARDS_BYTES = 120000;
   const CLOUD_MYLIST_CHUNKS_COLLECTION = 'mylist_chunks';
 
+  // 🛡️ LessonHub（復習ノート・板書・日記・宿題）Firestore 1MB上限永久回避エンジン（FIX-254）
+  //    ・既存 students/{sid}.lessonReviews/lessonDiaries/lessonHomework は100%後方互換マージ（既存板書ロストゼロ）
+  //    ・LessonHub単独260KB超 または 既存ドキュメント合算650KB超（または400サイズ超過返却時）は
+  //      students/{sid}/lesson_hub_chunks/{bd_i, rv_i, dy_i, hw_i} へ先に原子保存してからメイン更新
+  //    ・同日に板書WebPが10〜50枚溜まっても巨大 data:image/* を bd_0, bd_1... へ自動分離し全ドキュメントを220KB前後で維持
+  const CLOUD_LESSON_HUB_CHUNKS_COLLECTION = 'lesson_hub_chunks';
+  const CLOUD_LH_INLINE_SAFE_BYTES = 260000;
+  const CLOUD_LH_CHUNK_TARGET_BYTES = 220000;
+  const CLOUD_LH_BOARD_REF_PREFIX = '__lh_board_ref__:';
+  const CLOUD_LH_EXTERNALIZE_MEDIA_MIN_BYTES = 16000;
+
+  function hasLessonHubChunks(doc) {
+    if (!doc || typeof doc !== 'object') return false;
+    return Number(doc.lessonReviewsChunkCount || 0) > 0
+      || Number(doc.lessonDiariesChunkCount || 0) > 0
+      || Number(doc.lessonHomeworkChunkCount || 0) > 0
+      || Number(doc.lessonHubBoardChunkCount || 0) > 0;
+  }
+
+  function splitItemsIntoByteChunks(items, chunkLimitBytes) {
+    const list = Array.isArray(items) ? items : [];
+    if (list.length === 0) return [];
+    const cLim = (typeof chunkLimitBytes === 'number' && chunkLimitBytes > 20000) ? chunkLimitBytes : CLOUD_LH_CHUNK_TARGET_BYTES;
+    const chunks = [];
+    let cur = [];
+    let curBytes = 0;
+    for (let i = 0; i < list.length; i++) {
+      const it = list[i];
+      const b = estimateFirestoreBytes(it) + 24;
+      if (cur.length > 0 && curBytes + b > cLim) {
+        chunks.push(cur);
+        cur = [];
+        curBytes = 0;
+      }
+      cur.push(it);
+      curBytes += b;
+    }
+    if (cur.length > 0) chunks.push(cur);
+    return chunks;
+  }
+
+  function buildLessonHubCloudPlan(opts) {
+    const o = (opts && typeof opts === 'object') ? opts : {};
+    const reviews = Array.isArray(o.reviews) ? o.reviews : [];
+    const diaries = Array.isArray(o.diaries) ? o.diaries : [];
+    const homework = Array.isArray(o.homework) ? o.homework : [];
+    const deletedReviewIds = Array.isArray(o.deletedReviewIds) ? o.deletedReviewIds : [];
+    const isHiddenV2 = !!o.isHiddenV2;
+    const autoClassMylist = !!o.autoClassMylist;
+    const existingOtherBytes = Math.max(0, Number(o.existingOtherBytes || 0));
+    const forceAllToChunks = !!o.forceAllToChunks;
+
+    const inlinePayload = {
+      lessonHomework: homework,
+      lessonDiaries: diaries,
+      lessonReviews: reviews,
+      lessonReviewsChunkCount: 0,
+      lessonDiariesChunkCount: 0,
+      lessonHomeworkChunkCount: 0,
+      lessonHubBoardChunkCount: 0,
+      deletedReviewIds: deletedReviewIds,
+      lessonHubVisibleToStudent: !isHiddenV2,
+      lessonHubHiddenV2: isHiddenV2,
+      autoClassMylist: autoClassMylist
+    };
+    const lhBytes = estimateFirestoreBytes(inlinePayload);
+    const totalEst = existingOtherBytes + lhBytes;
+    const hasItems = (reviews.length > 0 || diaries.length > 0 || homework.length > 0);
+    const needChunking = hasItems && (
+      forceAllToChunks ||
+      lhBytes > CLOUD_LH_INLINE_SAFE_BYTES ||
+      totalEst > CLOUD_DOC_SAFE_BYTES
+    );
+
+    if (!needChunking) {
+      return {
+        chunked: false,
+        mainPayload: inlinePayload,
+        boardChunks: [],
+        reviewChunks: [],
+        diaryChunks: [],
+        homeworkChunks: [],
+        estBytes: totalEst,
+        lhBytes
+      };
+    }
+
+    // 巨大インライン画像 (data:image/* >= 16KB) を bd_0, bd_1... へ外部化（R2キー private/users/... は約80Bのまま保持）
+    const boardChunks = [];
+    let curBoardEntries = {};
+    let curBoardBytes = 0;
+    let mediaSeq = 0;
+
+    const externalizeMedia = (val) => {
+      if (typeof val !== 'string' || !val.startsWith('data:image/')) return val;
+      const b = utf8ByteLength(val) + 32;
+      if (b < CLOUD_LH_EXTERNALIZE_MEDIA_MIN_BYTES) return val;
+      const refKey = `m_${mediaSeq++}`;
+      if (Object.keys(curBoardEntries).length > 0 && curBoardBytes + b > CLOUD_LH_CHUNK_TARGET_BYTES) {
+        boardChunks.push(curBoardEntries);
+        curBoardEntries = {};
+        curBoardBytes = 0;
+      }
+      curBoardEntries[refKey] = val;
+      curBoardBytes += b;
+      return `${CLOUD_LH_BOARD_REF_PREFIX}${refKey}`;
+    };
+
+    const clonedReviews = reviews.map(r => {
+      if (!r || typeof r !== 'object') return r;
+      const copy = { ...r };
+      if (Array.isArray(r.boards)) {
+        copy.boards = r.boards.map(externalizeMedia);
+      }
+      return copy;
+    });
+
+    const clonedDiaries = diaries.map(d => {
+      if (!d || typeof d !== 'object') return d;
+      const copy = { ...d };
+      if (copy.photoDataUrl) copy.photoDataUrl = externalizeMedia(copy.photoDataUrl);
+      if (copy.correctedPhotoDataUrl) copy.correctedPhotoDataUrl = externalizeMedia(copy.correctedPhotoDataUrl);
+      if (copy.teacherAnnotatedDataUrl) copy.teacherAnnotatedDataUrl = externalizeMedia(copy.teacherAnnotatedDataUrl);
+      return copy;
+    });
+
+    if (Object.keys(curBoardEntries).length > 0) {
+      boardChunks.push(curBoardEntries);
+    }
+
+    const reviewChunks = splitItemsIntoByteChunks(clonedReviews, CLOUD_LH_CHUNK_TARGET_BYTES);
+    const diaryChunks = splitItemsIntoByteChunks(clonedDiaries, CLOUD_LH_CHUNK_TARGET_BYTES);
+    const homeworkChunks = splitItemsIntoByteChunks(homework, CLOUD_LH_CHUNK_TARGET_BYTES);
+
+    const chunkedMainPayload = {
+      lessonHomework: [],
+      lessonDiaries: [],
+      lessonReviews: [],
+      lessonReviewsChunkCount: reviewChunks.length,
+      lessonDiariesChunkCount: diaryChunks.length,
+      lessonHomeworkChunkCount: homeworkChunks.length,
+      lessonHubBoardChunkCount: boardChunks.length,
+      lessonHubChunkVer: Date.now(),
+      deletedReviewIds: deletedReviewIds,
+      lessonHubVisibleToStudent: !isHiddenV2,
+      lessonHubHiddenV2: isHiddenV2,
+      autoClassMylist: autoClassMylist
+    };
+    const chunkedEst = existingOtherBytes + estimateFirestoreBytes(chunkedMainPayload);
+    return {
+      chunked: true,
+      mainPayload: chunkedMainPayload,
+      boardChunks,
+      reviewChunks,
+      diaryChunks,
+      homeworkChunks,
+      estBytes: chunkedEst,
+      lhBytes
+    };
+  }
+
+  function resolveLessonHubMediaRefsInList(list, boardRefMap, kind) {
+    let missing = false;
+    const resolveVal = (v) => {
+      if (typeof v !== 'string' || !v.startsWith(CLOUD_LH_BOARD_REF_PREFIX)) return v;
+      const k = v.slice(CLOUD_LH_BOARD_REF_PREFIX.length);
+      if (boardRefMap && Object.prototype.hasOwnProperty.call(boardRefMap, k)) {
+        return boardRefMap[k];
+      }
+      missing = true;
+      return v;
+    };
+    const out = (Array.isArray(list) ? list : []).map(item => {
+      if (!item || typeof item !== 'object') return item;
+      if (kind === 'reviews') {
+        if (!Array.isArray(item.boards)) return item;
+        return { ...item, boards: item.boards.map(resolveVal) };
+      }
+      if (kind === 'diaries') {
+        const copy = { ...item };
+        if (copy.photoDataUrl) copy.photoDataUrl = resolveVal(copy.photoDataUrl);
+        if (copy.correctedPhotoDataUrl) copy.correctedPhotoDataUrl = resolveVal(copy.correctedPhotoDataUrl);
+        if (copy.teacherAnnotatedDataUrl) copy.teacherAnnotatedDataUrl = resolveVal(copy.teacherAnnotatedDataUrl);
+        return copy;
+      }
+      return item;
+    });
+    return { items: out, missing };
+  }
+
   function utf8ByteLength(str) {
     const s = String(str || '');
     if (typeof TextEncoder !== 'undefined') {
@@ -873,6 +1063,8 @@
       this._syncFromCloudInFlight = {};
       this._syncToCloudInFlight = {};
       this._syncToCloudPending = {};
+      this._syncLessonHubInFlight = {};
+      this._syncLessonHubPending = {};
       this._autoHealLastAttemptByStudent = {};
       this._lastAutoHealResultByStudent = {};
       this._lastAutoHealPromiseByStudent = {};
@@ -1935,8 +2127,10 @@
               const doc = await resp.json();
               const cloudData = fromFirestoreDoc(doc);
               if (cloudData) {
-                const hydrated = await this.hydrateCloudDocChunksViaRest(studentId, cloudData, (u, o) => fetchWithTimeout(u, { ...(o || {}), headers: { ...((o && o.headers) || {}), 'Authorization': `Bearer ${token}` } }));
-                const resolvedCloud = hydrated.data || cloudData;
+                const restAuthFetch = (u, o) => fetchWithTimeout(u, { ...(o || {}), headers: { ...((o && o.headers) || {}), 'Authorization': `Bearer ${token}` } });
+                const hydrated = await this.hydrateCloudDocChunksViaRest(studentId, cloudData, restAuthFetch);
+                const lhHydrated = await this.hydrateLessonHubChunksViaRest(studentId, hydrated.data || cloudData, restAuthFetch);
+                const resolvedCloud = lhHydrated.data || hydrated.data || cloudData;
                 this.applyCloudStudentData(studentId, resolvedCloud);
                 this.maybeAutoHealUnsyncedLocal(studentId, resolvedCloud, localSnapBeforePull);
               }
@@ -1963,7 +2157,8 @@
             if (snap.exists) {
               const rawSdk = snap.data() || {};
               const hydrated = await withTimeoutPromise(this.hydrateCloudDocChunksViaSdk(docRef, rawSdk), getEffectiveSdkTimeoutMs(), 'sdk_pull_chunks_timeout');
-              const resolvedCloud = hydrated.data || rawSdk;
+              const lhHydrated = await withTimeoutPromise(this.hydrateLessonHubChunksViaSdk(docRef, hydrated.data || rawSdk), getEffectiveSdkTimeoutMs(), 'sdk_pull_lh_chunks_timeout');
+              const resolvedCloud = lhHydrated.data || hydrated.data || rawSdk;
               this.applyCloudStudentData(studentId, resolvedCloud);
               this.maybeAutoHealUnsyncedLocal(studentId, resolvedCloud, localSnapBeforePull);
             }
@@ -2221,14 +2416,16 @@
           if (!snap || !snap.exists) return;
           if (this.currentSubscribedStudentId !== studentId) return;
           const snapData = snap.data() || {};
-          if (Number(snapData.customCardsChunkCount || 0) > 0) {
-            this.hydrateCloudDocChunksViaSdk(docRef, snapData).then((hydrated) => {
-              if (this.currentSubscribedStudentId !== studentId) return;
-              this.applyCloudStudentData(studentId, hydrated.data || snapData);
-            }).catch(() => {
-              if (this.currentSubscribedStudentId !== studentId) return;
-              this.applyCloudStudentData(studentId, snapData);
-            });
+          if (Number(snapData.customCardsChunkCount || 0) > 0 || hasLessonHubChunks(snapData)) {
+            this.hydrateCloudDocChunksViaSdk(docRef, snapData)
+              .then((hydrated) => this.hydrateLessonHubChunksViaSdk(docRef, hydrated.data || snapData))
+              .then((lhHydrated) => {
+                if (this.currentSubscribedStudentId !== studentId) return;
+                this.applyCloudStudentData(studentId, lhHydrated.data || snapData);
+              }).catch(() => {
+                if (this.currentSubscribedStudentId !== studentId) return;
+                this.applyCloudStudentData(studentId, snapData);
+              });
           } else {
             this.applyCloudStudentData(studentId, snapData);
           }
@@ -2314,6 +2511,14 @@
 
     splitCustomCardsIntoChunks(cards, headLimitBytes, chunkLimitBytes) {
       return splitCustomCardsIntoChunks(cards, headLimitBytes, chunkLimitBytes);
+    }
+
+    hasLessonHubChunks(doc) {
+      return hasLessonHubChunks(doc);
+    }
+
+    buildLessonHubCloudPlan(opts) {
+      return buildLessonHubCloudPlan(opts);
     }
 
     async hydrateCloudDocChunksViaRest(studentId, cloudData, fetchRestFn) {
@@ -2624,7 +2829,7 @@
         ]);
         let existingOtherBytes = 128;
         Object.keys(existingDoc).forEach(k => {
-          if (!managedKeys.has(k) && k !== '_customCardsIncomplete') {
+          if (!managedKeys.has(k) && k !== '_customCardsIncomplete' && k !== '_lessonHubIncomplete') {
             existingOtherBytes += utf8ByteLength(k) + 1 + estimateFirestoreBytes(existingDoc[k]);
           }
         });
@@ -3165,6 +3370,232 @@
       return hubChanged;
     }
 
+    async hydrateLessonHubChunksViaRest(studentId, cloudData, fetchRestFn) {
+      if (!cloudData || typeof cloudData !== 'object' || !hasLessonHubChunks(cloudData)) {
+        return { ok: true, data: cloudData };
+      }
+      const rvCount = Math.max(0, Number(cloudData.lessonReviewsChunkCount || 0));
+      const dyCount = Math.max(0, Number(cloudData.lessonDiariesChunkCount || 0));
+      const hwCount = Math.max(0, Number(cloudData.lessonHomeworkChunkCount || 0));
+      const bdCount = Math.max(0, Number(cloudData.lessonHubBoardChunkCount || 0));
+      const baseChunksUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}/${CLOUD_LESSON_HUB_CHUNKS_COLLECTION}`;
+
+      const rvByIdx = new Array(rvCount);
+      const dyByIdx = new Array(dyCount);
+      const hwByIdx = new Array(hwCount);
+      const bdByIdx = new Array(bdCount);
+      let failed = false;
+      let lastStatus = 0;
+
+      const fetchOne = async (docId, onDoc) => {
+        try {
+          const r = await fetchRestFn(`${baseChunksUrl}/${docId}`, { method: 'GET' });
+          if (r && r.status === 404) { onDoc(null); return; }
+          if (!r || !r.ok) {
+            failed = true;
+            lastStatus = r ? r.status : 0;
+            onDoc(null);
+            return;
+          }
+          onDoc(fromFirestoreDoc(await r.json()));
+        } catch (e) {
+          failed = true;
+          onDoc(null);
+        }
+      };
+
+      const tasks = [];
+      for (let i = 0; i < bdCount; i++) {
+        tasks.push(fetchOne(`bd_${i}`, (d) => { bdByIdx[i] = (d && d.entries && typeof d.entries === 'object') ? d.entries : {}; }));
+      }
+      for (let i = 0; i < rvCount; i++) {
+        tasks.push(fetchOne(`rv_${i}`, (d) => { rvByIdx[i] = (d && Array.isArray(d.items)) ? d.items : []; }));
+      }
+      for (let i = 0; i < dyCount; i++) {
+        tasks.push(fetchOne(`dy_${i}`, (d) => { dyByIdx[i] = (d && Array.isArray(d.items)) ? d.items : []; }));
+      }
+      for (let i = 0; i < hwCount; i++) {
+        tasks.push(fetchOne(`hw_${i}`, (d) => { hwByIdx[i] = (d && Array.isArray(d.items)) ? d.items : []; }));
+      }
+      await Promise.all(tasks);
+
+      const boardRefMap = {};
+      for (let i = 0; i < bdCount; i++) {
+        if (bdByIdx[i] && typeof bdByIdx[i] === 'object') {
+          Object.assign(boardRefMap, bdByIdx[i]);
+        }
+      }
+
+      const rawRv = [...(Array.isArray(cloudData.lessonReviews) ? cloudData.lessonReviews : [])];
+      for (let i = 0; i < rvCount; i++) {
+        if (Array.isArray(rvByIdx[i]) && rvByIdx[i].length > 0) rawRv.push(...rvByIdx[i]);
+      }
+      const rawDy = [...(Array.isArray(cloudData.lessonDiaries) ? cloudData.lessonDiaries : [])];
+      for (let i = 0; i < dyCount; i++) {
+        if (Array.isArray(dyByIdx[i]) && dyByIdx[i].length > 0) rawDy.push(...dyByIdx[i]);
+      }
+      const rawHw = [...(Array.isArray(cloudData.lessonHomework) ? cloudData.lessonHomework : [])];
+      for (let i = 0; i < hwCount; i++) {
+        if (Array.isArray(hwByIdx[i]) && hwByIdx[i].length > 0) rawHw.push(...hwByIdx[i]);
+      }
+
+      const resRv = resolveLessonHubMediaRefsInList(rawRv, boardRefMap, 'reviews');
+      const resDy = resolveLessonHubMediaRefsInList(rawDy, boardRefMap, 'diaries');
+      if (resRv.missing || resDy.missing) failed = true;
+
+      const delIds = Array.isArray(cloudData.deletedReviewIds) ? cloudData.deletedReviewIds : [];
+      const nextDoc = {
+        ...cloudData,
+        lessonReviews: this.mergeStudentReviewArrays(studentId, [], resRv.items, delIds),
+        lessonDiaries: this.mergeStudentDiaryArrays(studentId, [], resDy.items),
+        lessonHomework: this.mergeStudentHomeworkArrays(studentId, [], rawHw)
+      };
+      if (failed) nextDoc._lessonHubIncomplete = true;
+      return { ok: !failed, status: lastStatus, data: nextDoc };
+    }
+
+    async hydrateLessonHubChunksViaSdk(docRef, cloudData) {
+      if (!cloudData || typeof cloudData !== 'object' || !hasLessonHubChunks(cloudData) || !docRef || typeof docRef.collection !== 'function') {
+        return { ok: true, data: cloudData };
+      }
+      const studentId = String(docRef.id || this.getCurrentStudentId() || '');
+      const rvCount = Math.max(0, Number(cloudData.lessonReviewsChunkCount || 0));
+      const dyCount = Math.max(0, Number(cloudData.lessonDiariesChunkCount || 0));
+      const hwCount = Math.max(0, Number(cloudData.lessonHomeworkChunkCount || 0));
+      const bdCount = Math.max(0, Number(cloudData.lessonHubBoardChunkCount || 0));
+      const col = docRef.collection(CLOUD_LESSON_HUB_CHUNKS_COLLECTION);
+
+      const rvByIdx = new Array(rvCount);
+      const dyByIdx = new Array(dyCount);
+      const hwByIdx = new Array(hwCount);
+      const bdByIdx = new Array(bdCount);
+      let failed = false;
+
+      const fetchOne = async (docId, onDoc) => {
+        try {
+          const snap = await col.doc(docId).get();
+          onDoc(snap && snap.exists ? (snap.data() || {}) : null);
+        } catch (e) {
+          failed = true;
+          onDoc(null);
+        }
+      };
+
+      const tasks = [];
+      for (let i = 0; i < bdCount; i++) {
+        tasks.push(fetchOne(`bd_${i}`, (d) => { bdByIdx[i] = (d && d.entries && typeof d.entries === 'object') ? d.entries : {}; }));
+      }
+      for (let i = 0; i < rvCount; i++) {
+        tasks.push(fetchOne(`rv_${i}`, (d) => { rvByIdx[i] = (d && Array.isArray(d.items)) ? d.items : []; }));
+      }
+      for (let i = 0; i < dyCount; i++) {
+        tasks.push(fetchOne(`dy_${i}`, (d) => { dyByIdx[i] = (d && Array.isArray(d.items)) ? d.items : []; }));
+      }
+      for (let i = 0; i < hwCount; i++) {
+        tasks.push(fetchOne(`hw_${i}`, (d) => { hwByIdx[i] = (d && Array.isArray(d.items)) ? d.items : []; }));
+      }
+      await Promise.all(tasks);
+
+      const boardRefMap = {};
+      for (let i = 0; i < bdCount; i++) {
+        if (bdByIdx[i] && typeof bdByIdx[i] === 'object') {
+          Object.assign(boardRefMap, bdByIdx[i]);
+        }
+      }
+
+      const rawRv = [...(Array.isArray(cloudData.lessonReviews) ? cloudData.lessonReviews : [])];
+      for (let i = 0; i < rvCount; i++) {
+        if (Array.isArray(rvByIdx[i]) && rvByIdx[i].length > 0) rawRv.push(...rvByIdx[i]);
+      }
+      const rawDy = [...(Array.isArray(cloudData.lessonDiaries) ? cloudData.lessonDiaries : [])];
+      for (let i = 0; i < dyCount; i++) {
+        if (Array.isArray(dyByIdx[i]) && dyByIdx[i].length > 0) rawDy.push(...dyByIdx[i]);
+      }
+      const rawHw = [...(Array.isArray(cloudData.lessonHomework) ? cloudData.lessonHomework : [])];
+      for (let i = 0; i < hwCount; i++) {
+        if (Array.isArray(hwByIdx[i]) && hwByIdx[i].length > 0) rawHw.push(...hwByIdx[i]);
+      }
+
+      const resRv = resolveLessonHubMediaRefsInList(rawRv, boardRefMap, 'reviews');
+      const resDy = resolveLessonHubMediaRefsInList(rawDy, boardRefMap, 'diaries');
+      if (resRv.missing || resDy.missing) failed = true;
+
+      const delIds = Array.isArray(cloudData.deletedReviewIds) ? cloudData.deletedReviewIds : [];
+      const nextDoc = {
+        ...cloudData,
+        lessonReviews: this.mergeStudentReviewArrays(studentId, [], resRv.items, delIds),
+        lessonDiaries: this.mergeStudentDiaryArrays(studentId, [], resDy.items),
+        lessonHomework: this.mergeStudentHomeworkArrays(studentId, [], rawHw)
+      };
+      if (failed) nextDoc._lessonHubIncomplete = true;
+      return { ok: !failed, data: nextDoc };
+    }
+
+    async writeLessonHubChunksViaRest(studentId, plan, fetchRestFn) {
+      const baseChunksUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}/${CLOUD_LESSON_HUB_CHUNKS_COLLECTION}`;
+      const nowMs = Date.now();
+      const writeDoc = async (docId, payloadObj) => {
+        const fields = {};
+        Object.keys(payloadObj).forEach(k => { fields[k] = toFirestoreValue(payloadObj[k]); });
+        const mask = Object.keys(payloadObj).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
+        const res = await fetchRestFn(`${baseChunksUrl}/${docId}?${mask}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields })
+        });
+        if (!res || !res.ok) {
+          let errTxt = '';
+          try { errTxt = res ? await res.text() : ''; } catch (e) {}
+          return { ok: false, reason: 'chunk_write_failed', docId, status: res ? res.status : 0, message: errTxt };
+        }
+        return { ok: true };
+      };
+
+      for (let i = 0; i < (plan.boardChunks || []).length; i++) {
+        const r = await writeDoc(`bd_${i}`, { kind: 'boards', chunkIndex: i, entries: plan.boardChunks[i], updatedAtMs: nowMs });
+        if (!r.ok) return r;
+      }
+      for (let i = 0; i < (plan.reviewChunks || []).length; i++) {
+        const r = await writeDoc(`rv_${i}`, { kind: 'reviews', chunkIndex: i, items: plan.reviewChunks[i], updatedAtMs: nowMs });
+        if (!r.ok) return r;
+      }
+      for (let i = 0; i < (plan.diaryChunks || []).length; i++) {
+        const r = await writeDoc(`dy_${i}`, { kind: 'diaries', chunkIndex: i, items: plan.diaryChunks[i], updatedAtMs: nowMs });
+        if (!r.ok) return r;
+      }
+      for (let i = 0; i < (plan.homeworkChunks || []).length; i++) {
+        const r = await writeDoc(`hw_${i}`, { kind: 'homework', chunkIndex: i, items: plan.homeworkChunks[i], updatedAtMs: nowMs });
+        if (!r.ok) return r;
+      }
+      return { ok: true };
+    }
+
+    async clearTrailingLessonHubChunksViaRest(studentId, newCounts, oldCounts, fetchRestFn) {
+      const baseChunksUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}/${CLOUD_LESSON_HUB_CHUNKS_COLLECTION}`;
+      const nowMs = Date.now();
+      const specs = [
+        { prefix: 'bd', kind: 'boards', field: 'entries', empty: {}, from: Number((newCounts && newCounts.bd) || 0), to: Number((oldCounts && oldCounts.bd) || 0) },
+        { prefix: 'rv', kind: 'reviews', field: 'items', empty: [], from: Number((newCounts && newCounts.rv) || 0), to: Number((oldCounts && oldCounts.rv) || 0) },
+        { prefix: 'dy', kind: 'diaries', field: 'items', empty: [], from: Number((newCounts && newCounts.dy) || 0), to: Number((oldCounts && oldCounts.dy) || 0) },
+        { prefix: 'hw', kind: 'homework', field: 'items', empty: [], from: Number((newCounts && newCounts.hw) || 0), to: Number((oldCounts && oldCounts.hw) || 0) }
+      ];
+      for (const sp of specs) {
+        for (let i = sp.from; i < sp.to; i++) {
+          try {
+            const payload = { kind: sp.kind, chunkIndex: i, [sp.field]: sp.empty, updatedAtMs: nowMs };
+            const fields = {};
+            Object.keys(payload).forEach(k => { fields[k] = toFirestoreValue(payload[k]); });
+            const mask = Object.keys(payload).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
+            await fetchRestFn(`${baseChunksUrl}/${sp.prefix}_${i}?${mask}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ fields })
+            });
+          } catch (e) {}
+        }
+      }
+    }
+
     async pullLessonHubForStudent(targetStudentId, opts) {
       if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) return false;
       const sid = String(targetStudentId || this.getCurrentStudentId() || '');
@@ -3180,12 +3611,22 @@
         let token = await this.getRestIdToken(sid);
         if (!token) return false;
         const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
-        let resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
-        if (resp.status === 401 || resp.status === 403) {
-          token = await this.refreshRestTokenAfterHttpError(sid, resp.status);
-          if (!token) return false;
-          resp = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
-        }
+        const fetchRest = async (u, o) => {
+          let res = await fetchWithTimeout(u, {
+            ...(o || {}),
+            headers: { ...((o && o.headers) || {}), 'Authorization': `Bearer ${token}` }
+          });
+          if (res.status === 401 || res.status === 403) {
+            token = await this.refreshRestTokenAfterHttpError(sid, res.status);
+            if (!token) return res;
+            res = await fetchWithTimeout(u, {
+              ...(o || {}),
+              headers: { ...((o && o.headers) || {}), 'Authorization': `Bearer ${token}` }
+            });
+          }
+          return res;
+        };
+        const resp = await fetchRest(url, { method: 'GET' });
         if (resp.status === 404) {
           if (localStorage.getItem(`haku_lesson_hub_pending_${sid}`) === '1') {
             this.syncLessonHubForStudent(sid).catch(() => {});
@@ -3193,10 +3634,12 @@
           return false;
         }
         if (!resp.ok) return false;
-        const cloudData = fromFirestoreDoc(await resp.json());
-        if (!cloudData) return false;
+        const rawDoc = fromFirestoreDoc(await resp.json());
+        if (!rawDoc) return false;
+        const hyd = await this.hydrateLessonHubChunksViaRest(sid, rawDoc, fetchRest);
+        const cloudData = hyd.data || rawDoc;
         const changed = this.applyLessonHubCloudFields(sid, cloudData);
-        if (localStorage.getItem(`haku_lesson_hub_pending_${sid}`) === '1') {
+        if (hyd.ok && localStorage.getItem(`haku_lesson_hub_pending_${sid}`) === '1') {
           this.syncLessonHubForStudent(sid).catch(() => {});
         }
         return changed;
@@ -3213,6 +3656,31 @@
       if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') {
         return { ok: false, reason: 'invalid_student' };
       }
+      this._syncLessonHubInFlight = this._syncLessonHubInFlight || {};
+      this._syncLessonHubPending = this._syncLessonHubPending || {};
+      if (this._syncLessonHubInFlight[sid]) {
+        if (this._syncLessonHubPending[sid]) {
+          return this._syncLessonHubPending[sid];
+        }
+        const pendingRun = this._syncLessonHubInFlight[sid]
+          .catch(() => ({ ok: false }))
+          .then(() => {
+            delete this._syncLessonHubPending[sid];
+            return this._executeSyncLessonHubForStudentNow(sid);
+          });
+        this._syncLessonHubPending[sid] = pendingRun;
+        return pendingRun;
+      }
+      const runPromise = this._executeSyncLessonHubForStudentNow(sid).finally(() => {
+        if (this._syncLessonHubInFlight[sid] === runPromise) {
+          delete this._syncLessonHubInFlight[sid];
+        }
+      });
+      this._syncLessonHubInFlight[sid] = runPromise;
+      return runPromise;
+    }
+
+    async _executeSyncLessonHubForStudentNow(sid) {
       const pendingKey = `haku_lesson_hub_pending_${sid}`;
       try { localStorage.setItem(pendingKey, '1'); } catch (e) {}
       try {
@@ -3220,14 +3688,14 @@
         if (!token) return { ok: false, reason: 'no_auth_token' };
         const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}`;
         const fetchRest = async (url, opts) => {
-          let res = await fetch(url, {
+          let res = await fetchWithTimeout(url, {
             ...(opts || {}),
             headers: { ...((opts && opts.headers) || {}), 'Authorization': `Bearer ${token}` }
           });
           if (res.status === 401 || res.status === 403) {
             token = await this.refreshRestTokenAfterHttpError(sid, res.status);
             if (!token) return res;
-            res = await fetch(url, {
+            res = await fetchWithTimeout(url, {
               ...(opts || {}),
               headers: { ...((opts && opts.headers) || {}), 'Authorization': `Bearer ${token}` }
             });
@@ -3244,12 +3712,38 @@
         try { localRv = JSON.parse(safeLocalGet(`haku_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
         try { localDel = JSON.parse(safeLocalGet(`haku_deleted_lesson_reviews_${sid}`) || '[]'); } catch (e) {}
 
-        // クラウド上の相手側更新（生徒の完了・先生の添削・削除墓石）を消さないよう送信前に事前マージ
+        let oldCounts = { rv: 0, dy: 0, hw: 0, bd: 0 };
+        let existingOtherBytes = 128;
+        const lhManagedKeys = new Set([
+          'lessonHomework', 'lessonDiaries', 'lessonReviews', 'deletedReviewIds',
+          'lessonReviewsChunkCount', 'lessonDiariesChunkCount', 'lessonHomeworkChunkCount',
+          'lessonHubBoardChunkCount', 'lessonHubChunkVer',
+          'lessonHubVisibleToStudent', 'lessonHubHiddenV2', 'autoClassMylist',
+          '_customCardsIncomplete', '_lessonHubIncomplete'
+        ]);
+
+        // クラウド上の既存データ（旧配列＋チャンク両方）を非破壊合体してから送信（既存板書・他端末更新のロストゼロ！）
         try {
           const getResp = await fetchRest(baseUrl, { method: 'GET' });
           if (getResp.ok) {
-            const cd = fromFirestoreDoc(await getResp.json());
-            if (cd) {
+            const rawDoc = fromFirestoreDoc(await getResp.json());
+            if (rawDoc) {
+              oldCounts = {
+                rv: Math.max(0, Number(rawDoc.lessonReviewsChunkCount || 0)),
+                dy: Math.max(0, Number(rawDoc.lessonDiariesChunkCount || 0)),
+                hw: Math.max(0, Number(rawDoc.lessonHomeworkChunkCount || 0)),
+                bd: Math.max(0, Number(rawDoc.lessonHubBoardChunkCount || 0))
+              };
+              Object.keys(rawDoc).forEach(k => {
+                if (!lhManagedKeys.has(k)) {
+                  existingOtherBytes += utf8ByteLength(k) + 1 + estimateFirestoreBytes(rawDoc[k]);
+                }
+              });
+              const hyd = await this.hydrateLessonHubChunksViaRest(sid, rawDoc, fetchRest);
+              if (!hyd.ok) {
+                return { ok: false, reason: 'chunk_read_failed', status: hyd.status || 0 };
+              }
+              const cd = hyd.data || rawDoc;
               const delSet = new Set([
                 ...(Array.isArray(localDel) ? localDel : []),
                 ...(Array.isArray(cd.deletedReviewIds) ? cd.deletedReviewIds : [])
@@ -3267,34 +3761,75 @@
         } catch (e) {}
 
         const isHiddenV2 = localStorage.getItem(`haku_lesson_hub_hidden_v2_${sid}`) === 'true';
-        const payloadData = {
-          lessonHomework: localHw,
-          lessonDiaries: localDy,
-          lessonReviews: localRv,
-          deletedReviewIds: localDel,
-          lessonHubVisibleToStudent: !isHiddenV2,
-          lessonHubHiddenV2: isHiddenV2,
-          autoClassMylist: localStorage.getItem(`haku_auto_class_mylist_${sid}`) === 'true'
+        const autoClassMylist = localStorage.getItem(`haku_auto_class_mylist_${sid}`) === 'true';
+
+        const commitPlan = async (forceAllToChunks) => {
+          const plan = buildLessonHubCloudPlan({
+            reviews: localRv,
+            diaries: localDy,
+            homework: localHw,
+            deletedReviewIds: localDel,
+            isHiddenV2,
+            autoClassMylist,
+            existingOtherBytes,
+            forceAllToChunks
+          });
+
+          // 1) チャンクが必要な場合は必ず全サブコレクションチャンクを先に原子保存（1つでも失敗したらメイン無傷で中止）
+          if (plan.chunked) {
+            const chRes = await this.writeLessonHubChunksViaRest(sid, plan, fetchRest);
+            if (!chRes.ok) {
+              return { ok: false, reason: chRes.reason || 'chunk_write_failed', status: chRes.status || 0, text: chRes.message || '', chunked: true };
+            }
+          }
+
+          // 2) メインドキュメントを更新
+          const fields = {};
+          Object.keys(plan.mainPayload).forEach(k => { fields[k] = toFirestoreValue(plan.mainPayload[k]); });
+          const bodyStr = JSON.stringify({ fields });
+          const approxBytes = utf8ByteLength(bodyStr);
+          if (!plan.chunked && approxBytes > 900000 && (localRv.length > 0 || localDy.length > 0 || localHw.length > 0)) {
+            return { ok: false, status: 400, text: 'exceeds maximum size', bytes: approxBytes, chunked: false };
+          }
+          const mask = Object.keys(plan.mainPayload).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
+          const patchResp = await fetchRest(`${baseUrl}?${mask}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: approxBytes < 58000,
+            body: bodyStr
+          });
+          if (patchResp && patchResp.ok) {
+            const newCounts = {
+              rv: plan.reviewChunks.length,
+              dy: plan.diaryChunks.length,
+              hw: plan.homeworkChunks.length,
+              bd: plan.boardChunks.length
+            };
+            // 3) メイン更新成功後にのみ、不要になった旧末尾チャンクを軽量クリア
+            await this.clearTrailingLessonHubChunksViaRest(sid, newCounts, oldCounts, fetchRest);
+            return { ok: true, bytes: approxBytes, chunked: plan.chunked, chunkCounts: newCounts };
+          }
+          let errTxt = '';
+          try { errTxt = patchResp ? await patchResp.text() : ''; } catch (e) {}
+          return { ok: false, status: patchResp ? patchResp.status : 0, text: errTxt, bytes: approxBytes, chunked: plan.chunked };
         };
-        const fields = {};
-        Object.keys(payloadData).forEach(k => { fields[k] = toFirestoreValue(payloadData[k]); });
-        const bodyStr = JSON.stringify({ fields });
-        const approxBytes = (typeof TextEncoder !== 'undefined') ? new TextEncoder().encode(bodyStr).length : bodyStr.length * 2;
-        if (approxBytes > 920000) {
-          return { ok: false, reason: 'size_limit', bytes: approxBytes };
+
+        let commitRes = await commitPlan(false);
+        if (!commitRes.ok && isFirestoreSizeError(commitRes.status, commitRes.text) && !commitRes.chunked && (localRv.length > 0 || localDy.length > 0 || localHw.length > 0)) {
+          // 1MB超過が返ったら自動で全LessonHubをサブコレクションチャンクへ退避してリトライ！
+          commitRes = await commitPlan(true);
         }
-        const mask = Object.keys(payloadData).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
-        const patchResp = await fetchRest(`${baseUrl}?${mask}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          keepalive: approxBytes < 58000,
-          body: bodyStr
-        });
-        if (patchResp && patchResp.ok) {
+
+        if (commitRes.ok) {
           try { localStorage.removeItem(pendingKey); } catch (e) {}
-          return { ok: true, bytes: approxBytes };
+          return { ok: true, bytes: commitRes.bytes, chunked: commitRes.chunked, chunkCounts: commitRes.chunkCounts };
         }
-        return { ok: false, reason: 'http_error', status: patchResp ? patchResp.status : 0 };
+        return {
+          ok: false,
+          reason: commitRes.reason || (isFirestoreSizeError(commitRes.status, commitRes.text) ? 'size_limit' : 'http_error'),
+          status: commitRes.status || 0,
+          bytes: commitRes.bytes || 0
+        };
       } catch (e) {
         if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.enqueueOfflineJob === 'function') {
           window.TabitoStorage.enqueueOfflineJob({

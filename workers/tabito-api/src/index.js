@@ -1371,8 +1371,54 @@ export function createWorkerHandler(deps = {}) {
             return key;
           };
 
-          // Migrate lessonReviews[] -> users/{uid}/reviews/{id} (1 doc per lesson!)
-          const reviews = Array.isArray(legacyDoc.lessonReviews) ? legacyDoc.lessonReviews : [];
+          // Hydrate FIX-254 legacy students/{legacyId}/lesson_hub_chunks/* subcollection alongside root arrays
+          const LH_BOARD_REF_PREFIX = '__lh_board_ref__:';
+          const legacyBoardRefMap = {};
+          let chunkedReviews = [];
+          let chunkedDiaries = [];
+          let chunkedHomework = [];
+          try {
+            const lhChunks = await db.listDocs(`students/${legacyId}/lesson_hub_chunks`, 300);
+            lhChunks
+              .sort((a, b) => String((a && a._docId) || '').localeCompare(String((b && b._docId) || '')))
+              .forEach((ch) => {
+                if (!ch || typeof ch !== 'object') return;
+                const docId = String(ch._docId || '');
+                const kind = String(ch.kind || '');
+                if ((kind === 'boards' || docId.startsWith('bd_')) && ch.entries && typeof ch.entries === 'object') {
+                  Object.assign(legacyBoardRefMap, ch.entries);
+                } else if ((kind === 'reviews' || docId.startsWith('rv_')) && Array.isArray(ch.items)) {
+                  chunkedReviews = chunkedReviews.concat(ch.items);
+                } else if ((kind === 'diaries' || docId.startsWith('dy_')) && Array.isArray(ch.items)) {
+                  chunkedDiaries = chunkedDiaries.concat(ch.items);
+                } else if ((kind === 'homework' || docId.startsWith('hw_')) && Array.isArray(ch.items)) {
+                  chunkedHomework = chunkedHomework.concat(ch.items);
+                }
+              });
+          } catch (e) {}
+
+          const resolveLegacyMediaRef = (val) => {
+            if (typeof val !== 'string' || !val.startsWith(LH_BOARD_REF_PREFIX)) return val;
+            const k = val.slice(LH_BOARD_REF_PREFIX.length);
+            return Object.prototype.hasOwnProperty.call(legacyBoardRefMap, k) ? legacyBoardRefMap[k] : '';
+          };
+
+          const deletedReviewSet = new Set(
+            (Array.isArray(legacyDoc.deletedReviewIds) ? legacyDoc.deletedReviewIds : []).filter(Boolean).map(String)
+          );
+
+          // Migrate lessonReviews[] (+ lesson_hub_chunks rv_* / bd_*) -> users/{uid}/reviews/{id} (1 doc per lesson!)
+          const reviewsById = new Map();
+          [...(Array.isArray(legacyDoc.lessonReviews) ? legacyDoc.lessonReviews : []), ...chunkedReviews].forEach((r, idx) => {
+            if (!r || typeof r !== 'object' || r.isLegacyArchive) return;
+            const rid = String(r.id || `rev_${idx}`).trim();
+            if (!rid || deletedReviewSet.has(rid)) return;
+            const prev = reviewsById.get(rid);
+            if (!prev || Number(r.updatedAt || 0) >= Number(prev.updatedAt || 0)) {
+              reviewsById.set(rid, r);
+            }
+          });
+          const reviews = Array.from(reviewsById.values());
           for (let i = 0; i < reviews.length; i++) {
             const r = reviews[i];
             if (!r || typeof r !== 'object') continue;
@@ -1381,7 +1427,9 @@ export function createWorkerHandler(deps = {}) {
             const boards = Array.isArray(r.boards) ? r.boards : [];
             const nextBoards = [];
             for (const b of boards) {
-              nextBoards.push(await maybeMoveDataUrlToR2(b, 'boards', lessonDate));
+              const resolvedB = resolveLegacyMediaRef(b);
+              if (!resolvedB) continue;
+              nextBoards.push(await maybeMoveDataUrlToR2(resolvedB, 'boards', lessonDate));
             }
             await db.setDoc(`users/${actor.uid}/reviews/${rid}`, {
               ...r,
@@ -1397,21 +1445,34 @@ export function createWorkerHandler(deps = {}) {
             migratedCounts.reviews += 1;
           }
 
-          // Migrate lessonDiaries[] -> users/{uid}/diaries/{id}
-          const diaries = Array.isArray(legacyDoc.lessonDiaries) ? legacyDoc.lessonDiaries : [];
+          // Migrate lessonDiaries[] (+ lesson_hub_chunks dy_* / bd_*) -> users/{uid}/diaries/{id}
+          const diariesById = new Map();
+          [...(Array.isArray(legacyDoc.lessonDiaries) ? legacyDoc.lessonDiaries : []), ...chunkedDiaries].forEach((d, idx) => {
+            if (!d || typeof d !== 'object') return;
+            const did = String(d.id || `diary_${idx}`).trim();
+            if (!did) return;
+            const prev = diariesById.get(did);
+            if (!prev || d.status === 'reviewed' || Number(d.updatedAt || 0) >= Number(prev.updatedAt || 0)) {
+              diariesById.set(did, d);
+            }
+          });
+          const diaries = Array.from(diariesById.values());
           for (let i = 0; i < diaries.length; i++) {
             const d = diaries[i];
             if (!d || typeof d !== 'object') continue;
             const did = String(d.id || `diary_${i}_${randomTokenHex(4)}`).replace(/[^A-Za-z0-9_-]/g, '_');
             const lessonDate = SAFE_DATE_RE.test(String(d.date || '')) ? String(d.date) : todayUtc;
-            const photoKey = d.photoDataUrl ? await maybeMoveDataUrlToR2(d.photoDataUrl, 'diaries', lessonDate) : '';
-            const correctedKey = d.correctedPhotoDataUrl ? await maybeMoveDataUrlToR2(d.correctedPhotoDataUrl, 'corrections', lessonDate) : '';
+            const rawPhoto = resolveLegacyMediaRef(d.photoDataUrl || '');
+            const rawCorrected = resolveLegacyMediaRef(d.correctedPhotoDataUrl || d.teacherAnnotatedDataUrl || '');
+            const photoKey = rawPhoto ? await maybeMoveDataUrlToR2(rawPhoto, 'diaries', lessonDate) : '';
+            const correctedKey = rawCorrected ? await maybeMoveDataUrlToR2(rawCorrected, 'corrections', lessonDate) : '';
             await db.setDoc(`users/${actor.uid}/diaries/${did}`, {
               ...d,
               id: did,
               lessonDate,
               photoDataUrl: '',
               correctedPhotoDataUrl: '',
+              teacherAnnotatedDataUrl: '',
               photoMediaKey: photoKey || d.photoMediaKey || '',
               correctedMediaKey: correctedKey || d.correctedMediaKey || '',
               teacherId: d.teacherId || ownerTeacherUid,
@@ -1423,8 +1484,18 @@ export function createWorkerHandler(deps = {}) {
             migratedCounts.diaries += 1;
           }
 
-          // Migrate lessonHomework[] -> users/{uid}/homework/{id}
-          const hwList = Array.isArray(legacyDoc.lessonHomework) ? legacyDoc.lessonHomework : [];
+          // Migrate lessonHomework[] (+ lesson_hub_chunks hw_*) -> users/{uid}/homework/{id}
+          const hwById = new Map();
+          [...(Array.isArray(legacyDoc.lessonHomework) ? legacyDoc.lessonHomework : []), ...chunkedHomework].forEach((h, idx) => {
+            if (!h || typeof h !== 'object') return;
+            const hid = String(h.id || `hw_${idx}`).trim();
+            if (!hid) return;
+            const prev = hwById.get(hid);
+            if (!prev || h.completed || Number(h.updatedAt || 0) >= Number(prev.updatedAt || 0)) {
+              hwById.set(hid, h);
+            }
+          });
+          const hwList = Array.from(hwById.values());
           for (let i = 0; i < hwList.length; i++) {
             const h = hwList[i];
             if (!h || typeof h !== 'object') continue;
@@ -1443,7 +1514,7 @@ export function createWorkerHandler(deps = {}) {
             migratedCounts.homework += 1;
           }
 
-          // Migrate My List & custom cards (including FIX-222 legacy mylist_chunks/* subcollection!) into chunked users/{uid}/mylist_chunks
+          // Migrate My List & custom cards (including FIX-222 legacy mylist_chunks/* subcollection: supports BOTH `cards` and `customCards`!)
           const mylistIds = Array.isArray(legacyDoc.mylist) ? legacyDoc.mylist : [];
           const rootCustomCards = Array.isArray(legacyDoc.customCards) ? legacyDoc.customCards : [];
           const savedVocab = Array.isArray(legacyDoc.savedVocab) ? legacyDoc.savedVocab : [];
@@ -1454,8 +1525,11 @@ export function createWorkerHandler(deps = {}) {
             legacyChunks
               .sort((a, b) => String((a && a._docId) || '').localeCompare(String((b && b._docId) || '')))
               .forEach((ch) => {
-                if (ch && Array.isArray(ch.customCards)) {
-                  chunkCards = chunkCards.concat(ch.customCards);
+                const listInChunk = Array.isArray(ch && ch.cards)
+                  ? ch.cards
+                  : (Array.isArray(ch && ch.customCards) ? ch.customCards : []);
+                if (listInChunk.length > 0) {
+                  chunkCards = chunkCards.concat(listInChunk);
                 }
               });
           } catch (e) {}

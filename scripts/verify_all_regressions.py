@@ -25320,6 +25320,439 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G236: 板書「⊞ 枠(テキストボックス)」追加(移動バーなし・選択時1px実線＋右上✕・WebP合成保存)・薄い案内文撤去・ページ番号枠のみ化・トップバー「生徒詳細」撤去・全ログイン生徒へ「授業」タブ開放＆ログイン前完全非表示 PC1280/スマホ390 実Chrome E2E OK (FIX-252)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G238] LessonHub（復習ノート・板書・日記・宿題）Firestore 1MB上限永久回避（lesson_hub_chunks原子分割＆巨大画像bd_*外部化・既存板書非破壊合体）・78課/スタジオ板書R2退避・生徒ログイン切替二重ロック・Workers引継ぎチャンクバグ根治＋実Chrome E2E (FIX-254)
+    # -----------------------------------------------------------------
+    g238_issues = []
+    _up238 = read_text('user_progress.js')
+    _up238_pub = read_text('public/user_progress.js')
+    _lh238 = read_text('js/lesson_hub.js')
+    _lh238_pub = read_text('public/js/lesson_hub.js')
+    _le238 = read_text('js/lesson_enhancer.js')
+    _le238_pub = read_text('public/js/lesson_enhancer.js')
+    _ap238 = read_text('app.html')
+    _ap238_pub = read_text('public/app.html')
+    _ap238_mob = read_text('📱_日本語学習アプリ.html')
+    _wk238 = read_text('workers/tabito-api/src/index.js')
+
+    if _up238 != _up238_pub: g238_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _lh238 != _lh238_pub: g238_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    if _le238 != _le238_pub: g238_issues.append("js/lesson_enhancer.js と public/js/lesson_enhancer.js が不一致")
+    if _ap238 != _ap238_pub or _ap238 != _ap238_mob: g238_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+
+    for _tok238 in (
+        'CLOUD_LESSON_HUB_CHUNKS_COLLECTION', 'buildLessonHubCloudPlan',
+        'hydrateLessonHubChunksViaRest', 'hydrateLessonHubChunksViaSdk',
+        'writeLessonHubChunksViaRest', 'clearTrailingLessonHubChunksViaRest',
+        '_syncLessonHubInFlight', '__lh_board_ref__:'
+    ):
+        if _tok238 not in _up238:
+            g238_issues.append(f"user_progress.js に LessonHub 1MB回避トークン '{_tok238}' が欠落")
+    for _tok238 in ('enforceSplitWbStudentIsolation', 'resolveR2TargetUidForSplitWb', 'uploadDataUrlOrBlobToPrivateR2'):
+        if _tok238 not in _le238:
+            g238_issues.append(f"js/lesson_enhancer.js に '{_tok238}' が欠落")
+    for _tok238 in ('Privacy guard (FIX-254)', 'revIdForR2'):
+        if _tok238 not in _lh238:
+            g238_issues.append(f"js/lesson_hub.js に '{_tok238}' が欠落")
+    for _tok238 in ('sel.disabled = true', 'FIX-254'):
+        if _tok238 not in _ap238:
+            g238_issues.append(f"app.html に生徒切替二重ロック '{_tok238}' が欠落")
+    for _tok238 in ('lesson_hub_chunks', 'resolveLegacyMediaRef', 'Array.isArray(ch && ch.cards)'):
+        if _tok238 not in _wk238:
+            g238_issues.append(f"workers/tabito-api/src/index.js にチャンク引継ぎ修正 '{_tok238}' が欠落")
+
+    def _e2e_run_G238(g238_issues=g238_issues):
+        import http.server as _hs238, socketserver as _ss238, threading as _th238, html as _html238
+
+        _g238_harness = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script src="/js/tabito_idb_storage.js"></script>
+<script src="/auth.js"></script>
+<script src="/user_progress.js"></script>
+</head><body>
+<script type="module">
+import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
+(async () => {
+  const out = { errs: [], ok: false };
+  try {
+    localStorage.clear();
+    // ===== Part 1: LessonHub 1MB Avoidance + Existing Chia shin (0029) Board Preservation + Atomic Order + Incomplete Guard =====
+    localStorage.setItem('haku_current_student_id', '0029');
+    window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+    window.__HAKU_ALLOW_MOCK_CLOUD_PULL__ = true;
+    const up = window.UserProgress;
+    up.getRestIdToken = async () => 'mock_rest_tok_0029';
+
+    // Virtual Firestore REST store with strict 1,048,576-byte document limit!
+    const vfs = new Map();
+    const writeLog = [];
+    let forceFailChunkDoc = '';
+    const enc = new TextEncoder();
+
+    const toFs = (val) => {
+      if (val === null || val === undefined) return { nullValue: null };
+      if (typeof val === 'string') return { stringValue: val };
+      if (typeof val === 'boolean') return { booleanValue: val };
+      if (typeof val === 'number') return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+      if (Array.isArray(val)) return val.length ? { arrayValue: { values: val.map(toFs) } } : { arrayValue: {} };
+      const fields = {};
+      Object.entries(val).forEach(([k, v]) => { if (v !== undefined) fields[k] = toFs(v); });
+      return Object.keys(fields).length ? { mapValue: { fields } } : { mapValue: {} };
+    };
+
+    const fakeImg = (tag, approxLen) => 'data:image/webp;base64,' + tag + 'A'.repeat(Math.max(100, approxLen));
+    const existingChiaBoard = fakeImg('CHIAOLD0', 22000);
+    // Seed existing legacy inline review for Chia shin (0029) in students/0029
+    vfs.set('students/0029', {
+      name: { stringValue: 'Chia shin' },
+      lessonReviews: toFs([{
+        id: 'rev_chia_existing',
+        date: '2026-12-29',
+        title: '既存板書テスト',
+        updatedAt: 1700000000000,
+        boards: [existingChiaBoard],
+        vocab: [],
+        grammar: []
+      }])
+    });
+
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async (url, opts = {}) => {
+      const u = String(url || '');
+      if (!u.includes('firestore.googleapis.com')) return origFetch(url, opts);
+      const m = u.match(/\\/documents\\/([^?]+)/);
+      const docPath = m ? decodeURIComponent(m[1]) : '';
+      const method = String((opts && opts.method) || 'GET').toUpperCase();
+      if (method === 'GET') {
+        if (forceFailChunkDoc && docPath.endsWith('/' + forceFailChunkDoc)) {
+          return new Response(JSON.stringify({ error: { message: 'simulated chunk read error' } }), { status: 500 });
+        }
+        const doc = vfs.get(docPath);
+        if (!doc) return new Response('{}', { status: 404 });
+        return new Response(JSON.stringify({ name: 'projects/x/databases/(default)/documents/' + docPath, fields: doc }), { status: 200 });
+      }
+      if (method === 'PATCH') {
+        const bodyStr = String((opts && opts.body) || '{}');
+        const bodyBytes = enc.encode(bodyStr).length;
+        const parsed = JSON.parse(bodyStr);
+        const cur = Object.assign({}, vfs.get(docPath) || {});
+        const mergedFields = Object.assign({}, cur, parsed.fields || {});
+        const mergedBytes = enc.encode(JSON.stringify({ fields: mergedFields })).length;
+        if (mergedBytes > 1048576) {
+          return new Response(JSON.stringify({ error: { status: 'INVALID_ARGUMENT', message: 'Document exceeds maximum size of 1048576 bytes' } }), { status: 400 });
+        }
+        vfs.set(docPath, mergedFields);
+        writeLog.push({ docPath, bodyBytes, mergedBytes });
+        return new Response(JSON.stringify({ name: 'projects/x/databases/(default)/documents/' + docPath, fields: mergedFields }), { status: 200 });
+      }
+      return new Response('{}', { status: 405 });
+    };
+
+    // Add 12 huge WebP boards on the same day (~110KB each => ~1.32MB > 1MB!) + diary with photo & redpen + homework
+    const newBoards = Array.from({ length: 12 }, (_, i) => fakeImg('NEWB' + String(i).padStart(2, '0') + '_', 110000));
+    const diaryPhoto = fakeImg('DIARYPH_', 65000);
+    const diaryRedpen = fakeImg('DIARYRP_', 65000);
+    localStorage.setItem('haku_lesson_reviews_0029', JSON.stringify([{
+      id: 'rev_huge_day',
+      date: '2026-12-31',
+      title: '12枚大量板書テスト',
+      updatedAt: 1700000005000,
+      boards: newBoards,
+      vocab: [{ word: '板書', reading: 'ばんしょ' }],
+      grammar: []
+    }]));
+    localStorage.setItem('haku_student_diaries_0029', JSON.stringify([{
+      id: 'dy_huge_1',
+      date: '2026-12-31',
+      text: '日記テスト',
+      photoDataUrl: diaryPhoto,
+      teacherAnnotatedDataUrl: diaryRedpen,
+      status: 'reviewed'
+    }]));
+    localStorage.setItem('haku_student_homework_0029', JSON.stringify([{
+      id: 'hw_huge_1',
+      date: '2026-12-31',
+      title: '復習クイズ',
+      completed: false
+    }]));
+
+    const syncRes = await up.syncLessonHubForStudent('0029');
+    const maxWrittenDocBytes = writeLog.reduce((mx, w) => Math.max(mx, w.mergedBytes), 0);
+    const mainIdx = writeLog.findIndex(w => w.docPath === 'students/0029');
+    const chunkIdxs = writeLog.map((w, idx) => w.docPath.startsWith('students/0029/lesson_hub_chunks/') ? idx : -1).filter(i => i >= 0);
+    const allChunksBeforeMain = chunkIdxs.length > 0 && mainIdx > 0 && chunkIdxs.every(i => i < mainIdx);
+    const only0029Touched = writeLog.every(w => w.docPath === 'students/0029' || w.docPath.startsWith('students/0029/lesson_hub_chunks/'));
+
+    // Clear localStorage completely and pull back from chunked cloud!
+    localStorage.removeItem('haku_lesson_reviews_0029');
+    localStorage.removeItem('haku_student_diaries_0029');
+    localStorage.removeItem('haku_student_homework_0029');
+    await up.pullLessonHubForStudent('0029', { force: true });
+    const pulledRevs = JSON.parse(up.safeLocalGet('haku_lesson_reviews_0029') || '[]');
+    const pulledDys = JSON.parse(up.safeLocalGet('haku_student_diaries_0029') || '[]');
+    const pulledHws = JSON.parse(up.safeLocalGet('haku_student_homework_0029') || '[]');
+    const existingHit = pulledRevs.find(r => r && r.id === 'rev_chia_existing');
+    const hugeHit = pulledRevs.find(r => r && r.id === 'rev_huge_day');
+    const allBoardsResolved = !!(hugeHit && Array.isArray(hugeHit.boards) && hugeHit.boards.length === 12
+      && hugeHit.boards.every((b, idx) => b === newBoards[idx]));
+    const existingIntact = !!(existingHit && existingHit.boards && existingHit.boards[0] === existingChiaBoard);
+    const diaryIntact = !!(pulledDys[0] && pulledDys[0].photoDataUrl === diaryPhoto && pulledDys[0].teacherAnnotatedDataUrl === diaryRedpen);
+    const hwIntact = !!(pulledHws[0] && pulledHws[0].id === 'hw_huge_1');
+
+    // Incomplete chunk read must ABORT sync without overwriting cloud!
+    const writesBeforeFail = writeLog.length;
+    forceFailChunkDoc = 'bd_0';
+    const abortedRes = await up.syncLessonHubForStudent('0029');
+    forceFailChunkDoc = '';
+    const abortedSafely = !!(abortedRes && !abortedRes.ok && abortedRes.reason === 'chunk_read_failed' && writeLog.length === writesBeforeFail);
+
+    window.fetch = origFetch;
+    out.part1 = {
+      syncOk: !!(syncRes && syncRes.ok && syncRes.chunked),
+      maxWrittenDocBytes,
+      under450KB: maxWrittenDocBytes > 0 && maxWrittenDocBytes < 450000,
+      allChunksBeforeMain,
+      only0029Touched,
+      existingIntact,
+      allBoardsResolved,
+      diaryIntact,
+      hwIntact,
+      abortedSafely
+    };
+
+    // ===== Part 2: Workers /api/migration/claim-legacy-student (cards schema + lesson_hub_chunks bd/rv/dy/hw -> users/{uid} + R2) =====
+    const makeWebpBytes = (n = 48) => {
+      const b = new Uint8Array(n);
+      b.set([0x52,0x49,0x46,0x46, 0x20,0,0,0, 0x57,0x45,0x42,0x50, 0x56,0x50,0x38,0x20]);
+      return b;
+    };
+    const b64Webp = btoa(String.fromCharCode(...makeWebpBytes(48)));
+    const validWebpDataUrl = 'data:image/webp;base64,' + b64Webp;
+    const wFs = new Map();
+    const wR2 = new Map();
+    wFs.set('students/0029', {
+      name: 'Chia shin', lang: 'zh_TW', mylist: ['c_root', 'c_chunk_cards'],
+      customCards: [{ id: 'c_root', word: '復習' }],
+      lessonReviews: [], lessonReviewsChunkCount: 1, lessonDiariesChunkCount: 1, lessonHomeworkChunkCount: 1, lessonHubBoardChunkCount: 1
+    });
+    wFs.set('students/0029/mylist_chunks/cc_0', { chunkIndex: 0, cards: [{ id: 'c_chunk_cards', word: '板書ノート' }] });
+    wFs.set('students/0029/lesson_hub_chunks/bd_0', { kind: 'boards', chunkIndex: 0, entries: { m_0: validWebpDataUrl, m_1: validWebpDataUrl } });
+    wFs.set('students/0029/lesson_hub_chunks/rv_0', { kind: 'reviews', chunkIndex: 0, items: [{ id: 'rev_m1', date: '2026-12-31', title: 'チャンク板書', boards: ['__lh_board_ref__:m_0'] }] });
+    wFs.set('students/0029/lesson_hub_chunks/dy_0', { kind: 'diaries', chunkIndex: 0, items: [{ id: 'dy_m1', date: '2026-12-31', text: '赤ペンテスト', teacherAnnotatedDataUrl: '__lh_board_ref__:m_1' }] });
+    wFs.set('students/0029/lesson_hub_chunks/hw_0', { kind: 'homework', chunkIndex: 0, items: [{ id: 'hw_m1', date: '2026-12-31', title: '宿題チャンク' }] });
+
+    const wHandler = createWorkerHandler({
+      verifyFirebaseIdToken: async () => ({ uid: 'uid_chia_0029', email: 'chia@example.com', name: 'Chia shin', emailVerified: true }),
+      verifyLegacyStudentPasscode: async () => true,
+      now: () => Date.parse('2026-12-31T01:30:00Z'),
+      db: {
+        async getDoc(p) { return wFs.has(p) ? JSON.parse(JSON.stringify(wFs.get(p))) : null; },
+        async setDoc(p, data, mf) {
+          const prev = wFs.has(p) ? JSON.parse(JSON.stringify(wFs.get(p))) : {};
+          const next = mf && mf.length ? Object.assign({}, prev, data) : Object.assign({}, data);
+          wFs.set(p, JSON.parse(JSON.stringify(next)));
+          return next;
+        },
+        async deleteDoc(p) { wFs.delete(p); return true; },
+        async listDocs(colPath) {
+          const pref = colPath.replace(/\\/+$/, '') + '/';
+          const arr = [];
+          for (const [k, v] of wFs.entries()) {
+            if (k.startsWith(pref) && !k.slice(pref.length).includes('/')) {
+              arr.push(Object.assign({ _docId: k.slice(pref.length) }, JSON.parse(JSON.stringify(v))));
+            }
+          }
+          return arr;
+        },
+        async deleteAuthUser() { return true; }
+      }
+    });
+    const wEnv = {
+      APP_DOMAIN: 'tabitojapanese.com',
+      FIREBASE_PROJECT_ID: 'test-proj',
+      ALLOWED_ORIGINS: 'https://tabitojapanese.com',
+      MEDIA_SIGNING_SECRET: 'g238_secret_0123456789abcdef',
+      OWNER_TEACHER_UID: 'owner_haku',
+      PRIVATE_MEDIA: {
+        async put(k, bytes, meta) { wR2.set(k, { bytes, meta }); },
+        async get(k) { return wR2.has(k) ? { body: wR2.get(k).bytes } : null; },
+        async delete(k) { wR2.delete(k); },
+        async list() { return { objects: [], truncated: false }; }
+      }
+    };
+    const wReq = {
+      url: 'https://api.tabitojapanese.com/api/migration/claim-legacy-student',
+      method: 'POST',
+      headers: { get: (n) => ({ origin: 'https://tabitojapanese.com', authorization: 'Bearer tok', 'content-type': 'application/json' }[String(n).toLowerCase()] || null) },
+      async json() { return { legacyStudentId: '0029', passcode: '1234', timezone: 'Asia/Taipei' }; }
+    };
+    const wResp = await wHandler.fetch(wReq, wEnv, {});
+    const wJson = await wResp.json();
+    const migChunk0 = wFs.get('users/uid_chia_0029/mylist_chunks/chunk_000');
+    const migRev = wFs.get('users/uid_chia_0029/reviews/rev_m1');
+    const migDy = wFs.get('users/uid_chia_0029/diaries/dy_m1');
+    const migHw = wFs.get('users/uid_chia_0029/homework/hw_m1');
+    const migCardIds = (migChunk0 && Array.isArray(migChunk0.customCards)) ? migChunk0.customCards.map(c => c.id) : [];
+
+    out.part2 = {
+      status: wResp.status,
+      ok: !!(wJson && wJson.ok),
+      cardsFromLegacyCardsFieldMigrated: migCardIds.includes('c_root') && migCardIds.includes('c_chunk_cards'),
+      reviewBoardMovedToR2: !!(migRev && Array.isArray(migRev.boards) && migRev.boards[0] && migRev.boards[0].startsWith('private/users/uid_chia_0029/boards/')),
+      diaryRedpenMovedToR2: !!(migDy && migDy.correctedMediaKey && migDy.correctedMediaKey.startsWith('private/users/uid_chia_0029/corrections/')),
+      hwMigrated: !!(migHw && migHw.id === 'hw_m1'),
+      r2UploadedCount: wR2.size
+    };
+
+    out.ok = Object.values(out.part1).every(v => v === true || (typeof v === 'number' && v > 0))
+      && out.part2.status === 200 && out.part2.ok
+      && out.part2.cardsFromLegacyCardsFieldMigrated
+      && out.part2.reviewBoardMovedToR2
+      && out.part2.diaryRedpenMovedToR2
+      && out.part2.hwMigrated
+      && out.part2.r2UploadedCount === 2;
+    localStorage.clear();
+  } catch (e) {
+    out.errs.push(String(e && e.stack ? e.stack : e));
+  }
+  const d = document.createElement('div'); d.id = '__g238_core__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+})();
+</script></body></html>"""
+
+        _inj_app238 = """<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        try { localStorage.clear(); localStorage.setItem('haku_current_student_id', '0029'); } catch(e){}
+        window.__g238A = [];
+        window.addEventListener('error', e => window.__g238A.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g238A, ok: false };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (typeof window.populateLvWbStudentSelect === 'function') window.populateLvWbStudentSelect();
+              const sel = document.getElementById('lv-wb-student-select');
+              out.selHidden = !!(sel && getComputedStyle(sel).display === 'none');
+              out.selDisabled = !!(sel && sel.disabled === true);
+              out.selEmpty = !!(sel && sel.options.length === 0);
+              // Programmatic tampering attempt by student must be ignored!
+              if (window.LessonHub) {
+                window.LessonHub.changeTeacherTargetStudent('0002');
+                const res = window.LessonHub.saveBoardPagesFromTextbookViewer({
+                  studentId: '0002',
+                  date: '2026-12-31',
+                  title: 'isolation test',
+                  pages: ['data:image/webp;base64,UklGRhIAAABXRUJQVlA4TAYAAAAvAAAAAAfQ//73v/+BiOh/AAA=']
+                });
+                const s0002 = JSON.parse(localStorage.getItem('haku_lesson_reviews_0002') || '[]');
+                const s0029 = JSON.parse(localStorage.getItem('haku_lesson_reviews_0029') || '[]');
+                out.otherUntouched = s0002.length === 0;
+                out.selfSavedOnly = !!(res && res.ok && s0029.length === 1);
+              }
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = out.selHidden && out.selDisabled && out.selEmpty && out.otherUntouched && out.selfSavedOnly && out.overflow <= 2;
+              localStorage.clear();
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g238_a__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 380);
+        });
+        </script>"""
+
+        _inj_tb238 = """<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        try { localStorage.clear(); localStorage.setItem('haku_current_student_id', '0029'); } catch(e){}
+        window.__g238T = [];
+        window.addEventListener('error', e => window.__g238T.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { errs: window.__g238T, ok: false };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (typeof window.syncWbStudentIsolation === 'function') window.syncWbStudentIsolation();
+              const sel = document.getElementById('wb-student-sel');
+              out.selHidden = !!(sel && getComputedStyle(sel).display === 'none');
+              out.selDisabled = !!(sel && sel.disabled === true);
+              out.selEmpty = !!(sel && sel.options.length === 0);
+              // Mock Google login + R2 upload on 78-lesson whiteboard
+              window.__TABITO_FORCE_R2_MEDIA__ = true;
+              window.TabitoPlatformV2 = {
+                isRealGoogleOrEmailUser: () => true,
+                getRealSignedInUser: () => ({ uid: 'uid_chia_0029', email: 'chia@example.com' }),
+                uploadDataUrlOrBlobToPrivateR2: async (src, opts) => ({
+                  ok: true,
+                  key: 'private/users/' + (opts.targetUid || 'uid_chia_0029') + '/boards/' + opts.lessonDate + '_g238.webp'
+                })
+              };
+              if (window.UserProgress) {
+                window.UserProgress.syncLessonHubForStudent = async () => ({ ok: true, bytes: 512 });
+              }
+              if (typeof window.toggleWhiteboard === 'function') window.toggleWhiteboard();
+              await new Promise(r => setTimeout(r, 180));
+              const ed = document.getElementById('wb-direct-text');
+              if (ed) { ed.innerText = 'R2板書テスト'; ed.dispatchEvent(new Event('input', { bubbles: true })); }
+              const res = await window.saveWbPreview();
+              const saved = JSON.parse(localStorage.getItem('haku_lesson_reviews_0029') || '[]');
+              out.savedSelf0029 = !!(res && res.ok && res.studentId === '0029');
+              out.r2Upgraded = !!(saved[0] && saved[0].boards && saved[0].boards[0] && saved[0].boards[0].startsWith('private/users/uid_chia_0029/boards/'));
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = out.selHidden && out.selDisabled && out.selEmpty && out.savedSelf0029 && out.r2Upgraded && out.overflow <= 2;
+              localStorage.clear();
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g238_t__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 320);
+        });
+        </script>"""
+
+        class _G238Handler(_hs238.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/g238_core.html':
+                    _raw = _g238_harness.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/app_g238.html':
+                    _raw = read_text('app.html').replace('</body>', _inj_app238 + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/01_Stage1/Stage1-Lesson1_g238.html':
+                    _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _inj_tb238 + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+
+        _srv238 = _ss238.ThreadingTCPServer(('127.0.0.1', 0), _G238Handler)
+        _port238 = _srv238.server_address[1]
+        _th238.Thread(target=_srv238.serve_forever, daemon=True).start()
+        try:
+            for _lbl238, _url238, _tag238, _ws238 in (
+                ('G238 Chunk+Worker Core', f'http://127.0.0.1:{_port238}/g238_core.html?__e2e_test=1', '__g238_core__', '1280,820'),
+                ('G238 Portal Isolation PC', f'http://127.0.0.1:{_port238}/app_g238.html', '__g238_a__', '1280,820'),
+                ('G238 Portal Isolation Mob', f'http://127.0.0.1:{_port238}/app_g238.html', '__g238_a__', '390,844'),
+                ('G238 Stage1-L1 R2+Iso', f'http://127.0.0.1:{_port238}/01_Stage1/Stage1-Lesson1_g238.html', '__g238_t__', '1280,820'),
+            ):
+                with tempfile.TemporaryDirectory() as _pd238:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws238}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd238}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', _url238],
+                        capture_output=True, text=True, timeout=35
+                    )
+                _m = re.search(rf'<div id="{_tag238}">([\s\S]*?)</div>', _r.stdout)
+                _res238 = json.loads(_html238.unescape(_m.group(1))) if _m else None
+                if not _res238 or not _res238.get('ok') or _res238.get('errs'):
+                    g238_issues.append(f"実Chrome E2E G238 ({_lbl238}): {_res238}")
+        finally:
+            _srv238.shutdown()
+
+    _register_g_e2e(
+        'G238', tags=('mypage', 'textbooks', 'portal', 'auth'),
+        hints=('user_progress.js', 'js/lesson_hub.js', 'js/lesson_enhancer.js', 'app.html', 'workers/tabito-api/src/index.js'),
+        issues=g238_issues, run_fn=_e2e_run_G238,
+        only_if_static_ok=True,
+        fail_fn=lambda g238_issues=g238_issues: fail("G238: LessonHub 1MB上限永久回避(lesson_hub_chunks原子分割＆bd_*画像外部化・既存板書保護)・78課/スタジオR2退避・生徒切替二重ロック・Workers引継ぎチャンク修正 実Chrome E2E (FIX-254)", "; ".join(g238_issues[:5])),
+        ok_fn=lambda: ok("G238: LessonHub 1MB上限永久回避(1.3MB同日12枚板書を全チャンク450KB未満へ原子分割・Chia shin既存板書100%保護・読込欠損時上書き中止)・78課/スタジオ板書R2退避・生徒ログイン切替/保存先二重ロック・Workers引継ぎAPI(cards＆lesson_hub_chunks完全吸上げ) PC1280/スマホ390 実Chrome E2E OK (FIX-254)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

@@ -222,7 +222,10 @@
   const cloudPulledStudents = new Set();
 
   function isE2ETestMode() {
-    return typeof window !== 'undefined' && window.location && window.location.search.indexOf('__e2e_test=1') >= 0;
+    if (typeof window === 'undefined' || !window.location) return false;
+    const h = String(window.location.hostname || '').toLowerCase();
+    const isLocalHost = (h === '127.0.0.1' || h === 'localhost' || window.location.protocol === 'file:');
+    return isLocalHost && String(window.location.search || '').indexOf('__e2e_test=1') >= 0;
   }
 
   function isCloudMockAllowed() {
@@ -469,9 +472,16 @@
 
   function getTargetStudentId() {
     const u = getActiveUser();
-    // If an actual student (0001..0028) is active in AppAuth (either student logged in OR teacher picked target student in global bar!), use u.id unless manually overridden in E2E
+    // Privacy guard (FIX-254): Non-teacher users are strictly locked to their own student ID
+    if (!isRealTeacher() && !isE2ETestMode()) {
+      if (u && u.id && u.id !== 'haku' && u.id !== 'admin' && u.id !== 'guest') {
+        return u.id;
+      }
+      return '';
+    }
+    // Teacher (or E2E) may target the selected student
     if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
-      if (!isRealTeacher() || !teacherSelectedStudentId || teacherSelectedStudentId === u.id) {
+      if (!teacherSelectedStudentId || teacherSelectedStudentId === u.id) {
         return u.id;
       }
     }
@@ -5032,6 +5042,8 @@
     },
 
     changeTeacherTargetStudent(stId) {
+      // Privacy guard (FIX-254): Students can never switch target student even programmatically
+      if (!isRealTeacher() && !isE2ETestMode()) return;
       teacherSelectedStudentId = stId;
       selectedReviewId = null;
       calendarInitializedForStudent = null;
@@ -5162,7 +5174,13 @@
     },
 
     saveBoardPagesFromTextbookViewer(opts) {
-      const stId = (opts && opts.studentId) ? opts.studentId : getTargetStudentId();
+      const canSelectAnyStudent = isRealTeacher() || isE2ETestMode();
+      let stId = canSelectAnyStudent
+        ? ((opts && opts.studentId) ? opts.studentId : getTargetStudentId())
+        : getTargetStudentId();
+      if (!stId || stId === 'guest' || stId === 'haku' || stId === 'admin') {
+        return { ok: false, msg: 'ログインが必要です' };
+      }
       const dateVal = (opts && opts.date) ? opts.date : getLocalIsoDate();
       const titleVal = (opts && opts.title) ? opts.title : `${dateVal} テキスト授業の板書`;
       const pages = (opts && Array.isArray(opts.pages)) ? opts.pages.filter(Boolean) : [];
@@ -5199,6 +5217,7 @@
               const hit = latest.find((r) => r && r.id === targetRevRef.id);
               if (hit) {
                 hit.boards = results.map((r) => r.value);
+                hit.updatedAt = Date.now();
                 saveReviews(stId, latest);
               }
             }
@@ -5626,6 +5645,23 @@
       const revs = getReviews(stId);
       revs.unshift(newRev);
       saveReviews(stId, revs);
+
+      // Google/メール認証＋UID紐づけ済みの場合はスタジオ板書も非公開R2へ自動退避してFirestore肥大を防止（FIX-254）
+      if (Array.isArray(newRev.boards) && newRev.boards.length > 0 && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
+        const revIdForR2 = newRev.id;
+        Promise.all(newRev.boards.map((b) => upgradeMediaSrcToPrivateR2(b, { studentId: stId, category: 'boards', lessonDate: dateVal })))
+          .then((results) => {
+            if (results.some((r) => r && r.upgraded)) {
+              const latest = getStoredReviewsOnly(stId, false);
+              const hit = latest.find((r) => r && r.id === revIdForR2);
+              if (hit) {
+                hit.boards = results.map((r) => r.value);
+                hit.updatedAt = Date.now();
+                saveReviews(stId, latest);
+              }
+            }
+          }).catch(() => {});
+      }
 
       // Hybrid Auto-Add check!
       let autoAddedMsg = '';

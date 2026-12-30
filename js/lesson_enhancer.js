@@ -1329,11 +1329,45 @@
       return out;
     }
 
-    function resolveSaveTarget() {
+    function enforceSplitWbStudentIsolation() {
       var auth = window.AppAuth;
       var isT = !!(auth && typeof auth.isTeacher === 'function' && auth.isTeacher());
       var sel = document.getElementById('wb-student-sel');
-      if (isT && sel && sel.style.display !== 'none' && sel.value) {
+      if (sel) {
+        if (!isT) {
+          sel.innerHTML = '';
+          sel.disabled = true;
+          sel.style.display = 'none';
+        } else {
+          sel.disabled = false;
+        }
+      }
+    }
+
+    function resolveR2TargetUidForSplitWb(studentId) {
+      try {
+        var v2 = window.TabitoPlatformV2;
+        var realUser = (v2 && typeof v2.getRealSignedInUser === 'function') ? v2.getRealSignedInUser() : null;
+        if (!realUser || !realUser.uid) return '';
+        var auth = window.AppAuth;
+        var isT = !!(auth && typeof auth.isTeacher === 'function' && auth.isTeacher());
+        if (!isT) return String(realUser.uid);
+        if (studentId && auth && typeof auth.getStudents === 'function') {
+          var st = auth.getStudents().find(function (s) { return s && String(s.id) === String(studentId); });
+          if (st && st.firebaseUid && String(st.firebaseUid).trim()) {
+            return String(st.firebaseUid).trim();
+          }
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function resolveSaveTarget() {
+      enforceSplitWbStudentIsolation();
+      var auth = window.AppAuth;
+      var isT = !!(auth && typeof auth.isTeacher === 'function' && auth.isTeacher());
+      var sel = document.getElementById('wb-student-sel');
+      if (isT && sel && !sel.disabled && sel.style.display !== 'none' && sel.value) {
         var sid = String(sel.value);
         var optTxt = (sel.selectedIndex >= 0 && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].text : sid;
         var cleanName = optTxt.replace(/\s*\([^)]*\)\s*$/, '').trim() || sid;
@@ -1382,6 +1416,31 @@
       var lid = getLessonIdFromPath();
       var lessonTag = lid ? ('Lesson ' + lid) : 'テキスト授業';
 
+      // Google/メール認証かつ対象生徒にUIDが紐づいている場合、非公開R2へ自動アップロード（未紐づけ4桁ID生徒は従来通りWebPのままlesson_hub_chunksで安全保存）
+      var finalPages = pages.slice();
+      try {
+        var v2 = window.TabitoPlatformV2;
+        if (v2 && typeof v2.uploadDataUrlOrBlobToPrivateR2 === 'function' && (v2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
+          var targetUid = resolveR2TargetUidForSplitWb(sid);
+          if (targetUid || window.__TABITO_FORCE_R2_MEDIA__) {
+            var upgraded = await Promise.all(finalPages.map(async function (p) {
+              if (typeof p !== 'string' || !p.startsWith('data:image/')) return p;
+              try {
+                var up = await v2.uploadDataUrlOrBlobToPrivateR2(p, {
+                  targetUid: targetUid || undefined,
+                  category: 'boards',
+                  lessonDate: dateVal
+                });
+                return (up && up.ok && up.key) ? up.key : p;
+              } catch (_) {
+                return p;
+              }
+            }));
+            finalPages = upgraded;
+          }
+        }
+      } catch (_) {}
+
       var revKey = 'haku_lesson_reviews_' + sid;
       var delKey = 'haku_deleted_lesson_reviews_' + sid;
       var list = [];
@@ -1409,7 +1468,7 @@
 
       var existingSameDay = list.find(function (r) { return r && r.date === dateVal && !r.isSample; });
       if (existingSameDay) {
-        existingSameDay.boards = (Array.isArray(existingSameDay.boards) ? existingSameDay.boards : []).concat(pages);
+        existingSameDay.boards = (Array.isArray(existingSameDay.boards) ? existingSameDay.boards : []).concat(finalPages);
         existingSameDay.updatedAt = Date.now();
         var tags = Array.isArray(existingSameDay.tags) ? existingSameDay.tags.slice() : [];
         if (lessonTag && tags.indexOf(lessonTag) === -1) tags.push(lessonTag);
@@ -1424,7 +1483,7 @@
           tags: [lessonTag, '板書ノート'],
           vocab: [],
           grammar: [],
-          boards: pages
+          boards: finalPages
         });
       }
 
@@ -1466,15 +1525,19 @@
       }
 
       if (cloudRes && cloudRes.ok) {
-        setStatus('✓ ' + target.studentName + ' さんへ保存しました（' + pages.length + '枚・クラウド同期済）', false);
+        setStatus('✓ ' + target.studentName + ' さんへ保存しました（' + finalPages.length + '枚・クラウド同期済）', false);
       } else {
         setStatus('端末に保存しましたがクラウド同期に失敗しました（' + ((cloudRes && cloudRes.reason) || 'error') + '）', true);
       }
-      return { ok: true, studentId: sid, studentName: target.studentName, count: pages.length, date: dateVal, cloud: cloudRes };
+      return { ok: true, studentId: sid, studentName: target.studentName, count: finalPages.length, date: dateVal, cloud: cloudRes };
     }
 
     window.__HAKU_SAVE_SPLIT_WB__ = performSplitWhiteboardSave;
     window.saveWbPreview = performSplitWhiteboardSave;
+    enforceSplitWbStudentIsolation();
+    if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
+      window.AppAuth.onAuthStateChanged(enforceSplitWbStudentIsolation);
+    }
     syncToolUi();
     renderCompactPages();
   }
