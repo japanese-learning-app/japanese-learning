@@ -26852,6 +26852,192 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         ok_fn=lambda: ok("G244: ID 0035デイク(23回/202枚)・0036あや(16回/140枚)・0037あきな(15回/196枚/12-30カード連動)・0038Eva(11回/72枚) 個別遅延ロード完全移行・class_vocab/localStorage/Firestore非肥大＆完全分離 PC1280/スマホ390 実Chrome E2E OK (FIX-260)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G245] ID 0039〜0043(けん・HIRO・Sandy・コウ・りか) Google Docs全47回・381語 復習ノート＆生徒別遅延ロード移行カード(370枚・class_vocab非肥大・1MB非圧迫)完全移行 実Chrome E2E (FIX-261)
+    # -----------------------------------------------------------------
+    g245_issues = []
+    _g245_specs = [
+        ('0039', 'zh_TW', 3, 16, 16, '2026-12-07'),
+        ('0040', 'zh_HK', 33, 273, 262, '2026-12-11'),
+        ('0041', 'zh_HK', 6, 51, 51, '2026-12-20'),
+        ('0042', 'zh_TW', 2, 22, 22, '2026-12-24'),
+        ('0043', 'zh_TW', 3, 19, 19, '2026-12-24'),
+    ]
+    for _rel245 in ('user_progress.js', 'js/lesson_hub.js', 'js/app.js'):
+        if read_text(_rel245) != read_text('public/' + _rel245):
+            g245_issues.append(f"{_rel245} と public/{_rel245} が不一致です")
+    if 'card_mig_' in read_text('database/class_vocab_data.js'):
+        g245_issues.append("database/class_vocab_data.js に個別遅延ロード用の card_mig_ が混入しています")
+    for _sid245, _lg245, _exp_rev, _exp_v, _exp_c, _exp_dt in _g245_specs:
+        for _kind245 in ('migrated_reviews', 'migrated_cards'):
+            _rpath = f"database/{_kind245}/{_sid245}.json"
+            if read_text(_rpath) != read_text('public/' + _rpath):
+                g245_issues.append(f"{_rpath} と public/{_rpath} が不一致")
+        try:
+            _revs245 = json.loads(read_text(f"database/migrated_reviews/{_sid245}.json"))
+            _cards245 = json.loads(read_text(f"database/migrated_cards/{_sid245}.json"))
+            _tot_v245 = sum(len(r.get('vocab', [])) for r in _revs245)
+            if len(_revs245) != _exp_rev or _tot_v245 != _exp_v or len(_cards245) != _exp_c:
+                g245_issues.append(f"{_sid245} 件数不一致 (rev={len(_revs245)}/{_exp_rev}, v={_tot_v245}/{_exp_v}, c={len(_cards245)}/{_exp_c})")
+            if any(r.get('teacherComment', '') != '' for r in _revs245):
+                g245_issues.append(f"{_sid245} 移行ノートに teacherComment が混入")
+            if any(not str(c.get('id', '')).startswith(f"card_mig_{_sid245}_") for c in _cards245):
+                g245_issues.append(f"{_sid245} migrated_cards IDプレフィックス異常")
+        except Exception as _e245:
+            g245_issues.append(f"{_sid245} JSONパースエラー: {_e245}")
+
+    def _e2e_run_G245():
+        import html as _html245, http.server as _hs245, threading as _th245
+        _g245_mp_inj = r"""<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        window.__g245_err = []; window.addEventListener('error', e => window.__g245_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g245_err.slice(), per: {} };
+            try {
+              const specs = [
+                { sid: '0039', rev: 3,  cards: 16,  latest: '2026-12-07' },
+                { sid: '0040', rev: 33, cards: 262, latest: '2026-12-11' },
+                { sid: '0041', rev: 6,  cards: 51,  latest: '2026-12-20' },
+                { sid: '0042', rev: 2,  cards: 22,  latest: '2026-12-24' },
+                { sid: '0043', rev: 3,  cards: 19,  latest: '2026-12-24' }
+              ];
+              for (const sp of specs) {
+                localStorage.clear();
+                localStorage.setItem('haku_current_student_id', sp.sid);
+                if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+                if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+                await window.UserProgress.ensureMigratedCardsLoaded(sp.sid);
+                await window.LessonHub.ensureMigratedReviewsLoaded(sp.sid);
+                if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+                if (window.switchMypageTab) window.switchMypageTab('review');
+                const revs = window.LessonHub.getStoredReviewsForStudent(sp.sid);
+                const ml = window.UserProgress.getUnifiedMylist();
+                const lsMl = JSON.parse(localStorage.getItem('haku_mylist_' + sp.sid) || '[]');
+                const foreignLeak = ml.some(v => v && String(v.id || '').startsWith('card_mig_') && !String(v.id || '').startsWith('card_mig_' + sp.sid + '_'));
+                out.per[sp.sid] = {
+                  revCount: revs.length,
+                  latest: revs[0] ? revs[0].date : '',
+                  cardCount: ml.length,
+                  noCustomBloat: localStorage.getItem('haku_custom_cards_' + sp.sid) === null,
+                  noMylistLsBloat: !lsMl.some(id => String(id).startsWith('card_mig_')),
+                  foreignLeak,
+                  overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                };
+              }
+              // Delete persistence test on 0040 HIRO (262 -> 261)
+              localStorage.clear();
+              localStorage.setItem('haku_current_student_id', '0040');
+              localStorage.setItem('haku_removed_ids_0040', JSON.stringify(['card_mig_0040_0001']));
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              await window.UserProgress.ensureMigratedCardsLoaded('0040');
+              out.hiroAfterDelete = window.UserProgress.getUnifiedMylist().length;
+
+              // Colin (0020) strict isolation
+              localStorage.clear();
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              const colMl = window.UserProgress.getUnifiedMylist();
+              out.colinIsolated = colMl.length === 83 && !colMl.some(v => v && String(v.id || '').startsWith('card_mig_'));
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g245_mp__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script></body>"""
+
+        _g245_fc_inj = r"""<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        window.__g245_fc_err = []; window.addEventListener('error', e => window.__g245_fc_err.push(String(e.message || e)));
+        localStorage.clear();
+        localStorage.setItem('haku_current_student_id', '0040');
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g245_fc_err.slice() };
+            try {
+              if (window.UserProgress && window.UserProgress.ensureMigratedCardsLoaded) {
+                await window.UserProgress.ensureMigratedCardsLoaded('0040');
+              }
+              const ml = window.UserProgress ? window.UserProgress.getUnifiedMylist() : [];
+              out.hiroFcUnified = ml.length;
+              const banner = document.getElementById('fc-lesson-review-banner');
+              out.hiroBannerOk = !!(banner && banner.style.display !== 'none' && banner.textContent.includes('2026-12-09') && banner.textContent.includes('8'));
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            localStorage.clear();
+            const d = document.createElement('div'); d.id = '__g245_fc__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 1800);
+        });
+        </script></body>"""
+
+        class _G245Handler(_hs245.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/mypage_g245.html':
+                    data = read_text('mypage.html').replace('</body>', _g245_mp_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/index_g245.html':
+                    data = read_text('index.html').replace('</body>', _g245_fc_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv245 = _hs245.ThreadingHTTPServer(('127.0.0.1', 0), _G245Handler)
+        _port245 = _srv245.server_address[1]
+        _th245.Thread(target=_srv245.serve_forever, daemon=True).start()
+        _hrr245 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws245 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd245:
+                    _r245 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws245}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd245}', _hrr245, '--virtual-time-budget=12000', '--dump-dom',
+                         f'http://127.0.0.1:{_port245}/mypage_g245.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=45
+                    )
+                _m245 = re.search(r'<div id="__g245_mp__">([\s\S]*?)</div>', _r245.stdout)
+                _res245 = json.loads(_html245.unescape(_m245.group(1))) if _m245 else None
+                _per_ok = bool(_res245 and _res245.get('ok') and not _res245.get('errs') and _res245.get('hiroAfterDelete') == 261 and _res245.get('colinIsolated'))
+                if _per_ok:
+                    for _sid245, _, _exp_rev, _, _exp_c, _exp_dt in _g245_specs:
+                        _p = (_res245.get('per') or {}).get(_sid245) or {}
+                        if (_p.get('revCount') != _exp_rev or _p.get('latest') != _exp_dt or _p.get('cardCount') != _exp_c
+                            or not _p.get('noCustomBloat') or not _p.get('noMylistLsBloat') or _p.get('foreignLeak') or _p.get('overflow', 99) > 2):
+                            _per_ok = False
+                if not _per_ok:
+                    g245_issues.append(f"実Chrome E2E G245 mypage ({_ws245}): {_res245}")
+
+            with tempfile.TemporaryDirectory() as _pd245f:
+                _r245f = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd245f}', _hrr245, '--virtual-time-budget=9000', '--dump-dom',
+                     f'http://127.0.0.1:{_port245}/index_g245.html?source=lesson_review&lesson_date=2026-12-09&review_id=rev_migrated_0040_20261209'],
+                    capture_output=True, text=True, errors='replace', timeout=35
+                )
+            _m245f = re.search(r'<div id="__g245_fc__">([\s\S]*?)</div>', _r245f.stdout)
+            _res245f = json.loads(_html245.unescape(_m245f.group(1))) if _m245f else None
+            if (not _res245f or not _res245f.get('ok') or _res245f.get('errs')
+                or _res245f.get('hiroFcUnified') != 262 or not _res245f.get('hiroBannerOk')):
+                g245_issues.append(f"実Chrome E2E G245 index HIRO連動: {_res245f}")
+        finally:
+            _srv245.shutdown()
+
+    _register_g_e2e(
+        'G245', tags=('mypage', 'flashcards', 'portal'),
+        hints=('database/migrated_reviews/0039.json', 'database/migrated_reviews/0040.json', 'database/migrated_reviews/0041.json', 'database/migrated_reviews/0042.json', 'database/migrated_reviews/0043.json', 'database/migrated_cards/0039.json', 'database/migrated_cards/0040.json', 'database/migrated_cards/0041.json', 'database/migrated_cards/0042.json', 'database/migrated_cards/0043.json', 'user_progress.js', 'js/lesson_hub.js', 'js/app.js'),
+        issues=g245_issues, run_fn=_e2e_run_G245,
+        only_if_static_ok=True,
+        fail_fn=lambda g245_issues=g245_issues: fail("G245: ID 0039〜0043(けん/HIRO/Sandy/コウ/りか) 復習ノート＆遅延ロード移行カード(class_vocab非肥大・1MB非圧迫) 実Chrome E2E (FIX-261)", "; ".join(g245_issues[:5])),
+        ok_fn=lambda: ok("G245: ID 0039けん(3回/16枚)・0040HIRO(33回/262枚/12-09全8語連動)・0041Sandy(6回/51枚)・0042コウ(2回/22枚)・0043りか(3回/19枚) 個別遅延ロード完全移行・class_vocab/localStorage/Firestore非肥大＆完全分離 PC1280/スマホ390 実Chrome E2E OK (FIX-261)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

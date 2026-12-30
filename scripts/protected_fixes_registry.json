@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 260,
-  "min_regression_checks": 273,
+  "min_protected_fixes": 261,
+  "min_regression_checks": 274,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1564,6 +1564,12 @@
       "category": "ID 0035〜0038（デイク・あや・あきな・Eva）Google Docs全65回・615語 復習ノート＆生徒別遅延ロード移行カード(migrated_cards/<ID>.json・class_vocab_data.js非肥大・Firestore 1MB非圧迫)完全移行",
       "requirement": "database/class_vocab_data.jsへ1バイトも追加せず、user_progress.js(MIGRATED_CARDS_MANIFEST)・js/lesson_hub.js(MIGRATED_REVIEWS_MANIFEST)・js/app.js(+public/)へ0035〜0038を登録し、各生徒の本人ログイン時のみ遅延ロードされるdatabase/migrated_reviews/{0035..0038}.jsonおよびdatabase/migrated_cards/{0035..0038}.json(+public/)を整備すること。①0035デイク(ko+en: 23回/203語/202枚)、②0036あや(zh_TW+en: 16回/141語/140枚)、③0037あきな(zh_HK+en: 15回[10/16全18語回収・2026年9月広東語統一・12/30最新18語含む]/198語/196枚)、④0038Eva(zh_TW+en: 11回/73語/72枚)の全件でteacherComment空・100%ふりがな・元誤記修正・政治デリケート語中立安全例文・localStorage/Firestore非書き戻し(FIX-254 1MB上限回避完全両立)・他生徒完全分離・カードで復習連動を保証すること",
       "automated_check": "verify_all_regressions.py:G244 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html & index.html verifying 0035[23/202], 0036[16/140], 0037[15/196, delete->195, 2026-12-30 review deck launch], 0038[11/72], zero card_mig_ in class_vocab_data.js or localStorage, strict cross-student & Colin 0020 isolation, and 0px overflow)"
+    },
+    {
+      "id": "FIX-261",
+      "category": "ID 0039〜0043（けん・HIRO・Sandy・コウ・りか）Google Docs全47回・381語 復習ノート＆生徒別遅延ロード移行カード(370枚・class_vocab_data.js非肥大・Firestore 1MB非圧迫)完全移行",
+      "requirement": "database/class_vocab_data.jsへ1バイトも追加せず、user_progress.js(MIGRATED_CARDS_MANIFEST)・js/lesson_hub.js(MIGRATED_REVIEWS_MANIFEST)・js/app.js(+public/)へ0039〜0043を登録し、各生徒の本人ログイン時のみ遅延ロードされるdatabase/migrated_reviews/{0039..0043}.jsonおよびdatabase/migrated_cards/{0039..0043}.json(+public/)を整備すること。①0039けん(zh_TW+en: 3回/16語/16枚)、②0040HIRO(zh_HK+en: 33回[旧英/台湾タブ全件香港広東語+英語統一・12/9途切れ後半3語全回収・7/8作戦安全化]/273語/262枚)、③0041Sandy(zh_HK+en: 6回[11/1母国語読み誤記修正]/51語/51枚)、④0042コウ(zh_TW+en: 2回/22語/22枚)、⑤0043りか(zh_TW+en: 3回/19語/19枚)の全件でteacherComment空・100%ふりがな・localStorage/Firestore非書き戻し(FIX-254 1MB上限回避完全両立)・他生徒完全分離・カードで復習連動を保証すること",
+      "automated_check": "verify_all_regressions.py:G245 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html & index.html verifying 0039[3/16], 0040[33/262, delete->261, 2026-12-09 8-word review deck launch], 0041[6/51], 0042[2/22], 0043[3/19], zero card_mig_ in class_vocab_data.js or localStorage, strict cross-student & Colin 0020 isolation, and 0px overflow)"
     }
   ]
 }
