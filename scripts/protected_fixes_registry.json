@@ -1,7 +1,7 @@
 {
   "version": "2026-12-30",
-  "min_protected_fixes": 249,
-  "min_regression_checks": 262,
+  "min_protected_fixes": 250,
+  "min_regression_checks": 263,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1498,6 +1498,12 @@
       "category": "新着参加バナー案2（フラットセージ×均等細枠四角）・My Page通知数バッジ案D×黄2（#F4E3B0 細身サンセリフ右上スリムピル）・全通知（クラウド＋質問語＋宿題＋日記）統一既読管理システム",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の生徒管理新着参加バナー(#dp-tm-invite-notif-banner)を案2：フラットセージ(#EFF7F3)＋左太線なしの均等1.5px枠(#A8CBB9)＋外枠・アイコン・ボタンすべて2px四角(#4A7B68/#FFFFFF)へ刷新すること。②紺リボン「My Page」タブ(#dp-rib-mypage)の通知表示(#dp-rib-mypage-dot)を案D×黄2(#F4E3B0背景/#2E2A1C細身サンセリフfont-weight:500)のボタン右上スリムピル数字バッジ化し、12件・99+でもアイコンや文字と一切被らず通常クリック時の青いブラウザフォーカス枠線も出ないこと。③auth.js(+public/)にローカル通知既読管理(haku_teacher_local_notif_read_v1: isLocalTeacherNotifUnread / markLocalTeacherNotifsRead / getTotalUnreadTeacherNotificationCount / markAllTeacherNotificationsRead)を追加し、app.html・mypage.html(+public/)の『すべて既読』および個別確認で招待・引き継ぎ・質問語・宿題・日記のすべてが確実に既読(未読0・ドット消滅・My Pageバッジ非表示)になり、後から生徒が新規更新した時のみ自動で再未読化すること",
       "automated_check": "verify_all_regressions.py:G233 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html & mypage.html verifying Flat Sage Plan 2 square banner, Butter Yellow 2 #F4E3B0 top-right numeric pill without 12-digit overlap, unified cloud+qa+hw mark-single & mark-all-read clearing unread to 0 and hiding badge, auto-resurface on newer timestamp, and 0px overflow)"
+    },
+    {
+      "id": "FIX-250",
+      "category": "全78課白板プライバシー分離(先生限定)・ビジネス敬語品質/採点/ルビ/6言語正誤/auth+MyList連携・辞書ゴミ除去・78課/10,827語/敬語公開統一・右上アバター＆ブランド濃紺(#2F4066)統一",
+      "requirement": "①全78課テキストHTML(00_Pre-Stage〜14_Stage14)およびapp.htmlの板書生徒選択プルダウン(#wb-student-sel / #lv-wb-student-select)からハードコード生徒名を撤去し、isTeacher時のみ表示・生徒/ゲスト時は完全非表示＆空にして他生徒名簿の露出をゼロにすること。②business_keigo.htmlおよびdatabase/*keigo*.jsで351問クイズの重複・不自然自動置換(になられられ/ございさせていただ等)を排除し、28問6言語解説の○×逆転・未翻訳・台湾繁中の「便利店」を解消、メール道場のふりがな誤読(入力/差出人/宛先/ご教示/正しく/11月/分等)と差出人田中/山田ズレを統一、204選破損・POINTを修復、採点カウント即時更新・14動詞セルフテストマスク・反転時案内文・音声表記を修正し、auth.js＋user_progress.js読込によるログイン＆マイリスト保存連携を実装すること。③database/dictionary_data.jsの#区切りデータゴミを完全除去すること。④mypage.html・app.htmlのレッスン分母を78課に統一し、textbooks.htmlの公開済みBusiness & Keigoを準備中解除、jlpt_vocab.htmlの語数表示を実データ(N5:863/計10,827)へ動的同期＆ルビ色を#64748Bへ統一すること。⑤全主要ページ(app/textbooks/78課/business_keigo/jlpt_vocab/dictionary)のヘッダーをブランド濃紺#2F4066へ統一し、右上を統一ユーザーアバター(マイページ遷移)へ揃えること",
+      "automated_check": "verify_all_regressions.py:G234 (Static/Mirror Audit across 78 lessons + all pages/DBs + PC 1280px & Mobile 390px Real Chrome E2E on Stage1-Lesson1.html, business_keigo.html & jlpt_vocab.html verifying student whiteboard roster hidden/0 options, 0 duplicate/gibberish catalog quiz items, immediate score increment, fixed ruby readings, working verb mask, UserProgress My List sync, dynamic 863/10,827 counts, #64748B ruby, #2F4066 headers, top-right avatar, and 0px overflow)"
     }
   ]
 }

@@ -12,11 +12,11 @@
 <style>
   :root {
     --page-bg: #FFFFFF;
-    --header-bg: #283655;
-    --header-line: #1E1F26;
+    --header-bg: #2F4066;
+    --header-line: #22304F;
     --header-text: #FFFFFF;
-    --primary: #283655;
-    --primary-hover: #1E1F26;
+    --primary: #2F4066;
+    --primary-hover: #22304F;
     --accent-soft: #E5EFFC;
     --accent-strong: #FFF4C2;
     --accent-strong-border: #DEC96F;
@@ -107,6 +107,15 @@
     cursor: pointer; transition: 0.16s;
   }
   .btn-gear:hover { background: #FFFFFF; color: var(--primary); border-color: #FFFFFF; }
+  .btn-header-avatar {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; padding: 0;
+    background: rgba(255,255,255,0.16); color: #FFFFFF;
+    border: 1.5px solid rgba(255,255,255,0.4); border-radius: 999px;
+    text-decoration: none; font-size: 0.84rem; font-weight: 800;
+    flex-shrink: 0; transition: 0.16s;
+  }
+  .btn-header-avatar:hover { background: #FFFFFF; color: var(--primary); border-color: #FFFFFF; }
 
   /* メインコンテナ */
   .page-wrap {
@@ -973,9 +982,12 @@
       <span id="ui-brand-title" class="brand-title">教材</span>
     </div>
     <div class="header-actions">
-      <button id="btn-open-settings" class="btn-gear" onclick="openSettings()" title="Study Settings" aria-label="Study Settings">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <button id="btn-open-settings" class="btn-gear" onclick="openSettings()" title="Study Profile Settings" aria-label="Study Profile Settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
       </button>
+      <a id="tb-header-avatar" class="btn-header-avatar" href="mypage.html" title="マイページ / My Page" aria-label="My Page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
     </div>
   </div>
 </header>
@@ -3746,7 +3758,7 @@ const CATALOG_COURSES = [
     minLv: 1, maxLv: 5, href: 'jlpt_practice.html?method=grammar_tb'
   },
   {
-    key: 'business', cat: 'daily', comingSoon: true,
+    key: 'business', cat: 'daily',
     titleJa: 'ビジネス・敬語', titleEn: 'Business & Keigo',
     descJa: '職場で使える丁寧な敬語表現', descEn: 'Polite Japanese for work',
     minLv: 3, maxLv: 5, href: 'business_keigo.html'
@@ -4041,9 +4053,8 @@ function getLastOpenedMaterial() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || (!parsed.href && !parsed.catalogKey)) return null;
-    // 準備中コースの過去履歴は再開バーに出さない (FIX-178)
-    if (parsed.catalogKey && ['daily', 'travel', 'discussion', 'business'].includes(parsed.catalogKey)) return null;
-    if (parsed.href === 'business_keigo.html') return null;
+    // 準備中コースの過去履歴は再開バーに出さない (FIX-178→FIX-250: business_keigo.htmlは公開済み)
+    if (parsed.catalogKey && ['daily', 'travel', 'discussion'].includes(parsed.catalogKey)) return null;
     return parsed;
   } catch (e) { return null; }
 }
@@ -4917,6 +4928,22 @@ setInterval(() => {
     }
   }
 }, 8000);
+// 右上アバターアイコン統一同期 (FIX-250)
+function syncTbHeaderAvatar() {
+  const el = document.getElementById('tb-header-avatar');
+  if (!el) return;
+  const auth = window.AppAuth;
+  const u = (auth && typeof auth.getCurrentUser === 'function') ? auth.getCurrentUser() : null;
+  if (u && u.name) {
+    el.textContent = String(u.name).trim().charAt(0).toUpperCase() || 'U';
+    el.title = `${u.name} — マイページ / My Page`;
+  } else {
+    el.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+    el.title = 'マイページ / My Page';
+  }
+}
+window.addEventListener('DOMContentLoaded', syncTbHeaderAvatar);
+window.addEventListener('haku-auth-synced', syncTbHeaderAvatar);
 </script>
 </body>
 </html>

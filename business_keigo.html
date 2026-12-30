@@ -87,13 +87,55 @@
 
   /* ==================== 1. ヘッダー ==================== */
   .site-header {
-    background: var(--navy-dark);
+    background: #2F4066;
     color: #FFFFFF;
     padding: 12px 24px;
     position: sticky;
     top: 0;
     z-index: 200;
     box-shadow: 0 3px 14px rgba(20, 33, 67, 0.18);
+  }
+  .header-avatar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: all 0.16s;
+  }
+  .header-avatar-btn:hover {
+    background: #FFFFFF;
+    color: #2F4066;
+    border-color: #FFFFFF;
+  }
+  .keigo-mylist-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ocean-border);
+    background: #FFFFFF;
+    color: var(--navy-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s;
+    font-family: inherit;
+  }
+  .keigo-mylist-btn:hover { background: var(--ocean-pale); }
+  .keigo-mylist-btn.is-saved {
+    background: #FFFDF2;
+    border-color: #DEC96F;
+    color: #8A6A16;
   }
   .header-inner {
     max-width: 1160px;
@@ -997,13 +1039,24 @@
     font-size: 0.9rem;
     line-height: 2.0;
   }
+  .verb-sonkei-txt { font-weight: 700; color: #B45309; }
+  .verb-kenjou-txt { font-weight: 700; color: var(--ocean-blue); }
   .masked-cell {
-    background: var(--navy-dark);
+    display: inline-block;
+    background: var(--navy-dark) !important;
     color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
     border-radius: 6px;
     padding: 2px 8px;
     cursor: pointer;
     user-select: none;
+    -webkit-user-select: none;
+  }
+  .masked-cell *,
+  .masked-cell ruby,
+  .masked-cell ruby rt {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
   }
   .masked-cell ruby rt {
     display: none !important;
@@ -1070,6 +1123,9 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>敬語変換早見表・全204選検索</span>
       </button>
+      <a href="mypage.html" id="keigo-header-avatar" class="header-avatar-btn" title="マイページ / My Page" aria-label="My Page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
     </div>
   </div>
 </header>
@@ -1327,6 +1383,8 @@
 </div>
 
 <!-- データ読み込み -->
+<script src="auth.js"></script>
+<script src="user_progress.js"></script>
 <script src="database/business_keigo_catalog.js"></script>
 <script src="database/keigo_drill_all_data.js"></script>
 <script src="database/business_keigo_practice_data.js"></script>
@@ -1449,6 +1507,28 @@ function getChoiceI18n(qid, idx, reasonJa, isCorrect) {
   if (reasonJa.includes('二重敬語') && gen.double) return gen.double[currentKeigoLang] || '';
   if ((reasonJa.includes('謙譲') || reasonJa.includes('尊敬')) && gen.humble_confuse) return gen.humble_confuse[currentKeigoLang] || '';
   if ((reasonJa.includes('バイト') || reasonJa.includes('なります') || reasonJa.includes('よろしかった') || reasonJa.includes('〜から')) && gen.baito) return gen.baito[currentKeigoLang] || '';
+  if (reasonJa.includes('カジュアル表現のまま')) {
+    const casMap = {
+      en: '❌ Casual register: Too informal for business settings; use the polite keigo phrasing instead.',
+      'zh-TW': '❌ 仍為口語表達：較適合熟人之間，商務場合應改用正式敬語。',
+      'zh-HK': '❌ 仲係口語講法：只啱熟人之間講，商務場合應該改用正式敬語。',
+      'zh-CN': '❌ 仍为口语表达：仅适合熟人之间，商务场合应改用正式敬语。',
+      ko: '❌ 캐주얼 표현 그대로: 친한 사이에는 쓸 수 있지만 비즈니스 상황에서는 정중한 경어로 바꿔야 합니다.',
+      fr: '❌ Registre trop familier : convient entre proches, mais employez le keigo en contexte professionnel.'
+    };
+    return casMap[currentKeigoLang] || '';
+  }
+  if (reasonJa.includes('別場面の表現')) {
+    const diffMap = {
+      en: '❌ Different situation: This keigo phrase is correct Japanese, but used for a different meaning/situation.',
+      'zh-TW': '❌ 不同場合的敬語：雖然本身是正確敬語，但用於其他情境，與本題原意不符。',
+      'zh-HK': '❌ 唔同場合嘅敬語：雖然本身係啱嘅敬語，但用喺其他情境，同本題意思唔符。',
+      'zh-CN': '❌ 不同场合的敬语：虽然本身是正确敬语，但用于其他情境，与本题原意不符。',
+      ko: '❌ 다른 상황의 표현: 올바른 경어이지만 다른 의미·상황에서 쓰는 표현이므로 이 문제의 의도와 다릅니다.',
+      fr: '❌ Autre contexte : cette formule de keigo est correcte en soi, mais sert dans une autre situation.'
+    };
+    return diffMap[currentKeigoLang] || '';
+  }
   return '';
 }
 
@@ -1694,19 +1774,28 @@ function renderStep1View() {
     ? '💬 表：元のカジュアル表現・NG敬語（どう言い換える？）'
     : '👑 表：ビジネス敬語（元の意味・場面は？）';
   const frontText = (s1Dir === 'casual-to-polite') ? item.casual : item.jp;
+  const tapPromptText = (s1Dir === 'casual-to-polite')
+    ? '👉 カードをタップして「正しいビジネス敬語」と解説をめくる 🔄'
+    : '👉 カードをタップして「カジュアル表現・意味」と解説をめくる 🔄';
+  const isSavedInMyList = !!(window.UserProgress && typeof window.UserProgress.isVocabSaved === 'function' && window.UserProgress.isVocabSaved(item.jp));
 
   mount.innerHTML = `
     <div class="workspace-card">
       <div class="card-meta-row">
-        <span class="q-counter-badge">カード ${s1Idx + 1} / ${s1List.length}</span>
-        <span class="q-category-tag">📂 ${rb(item.catName)}</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="q-counter-badge">カード ${s1Idx + 1} / ${s1List.length}</span>
+          <span class="q-category-tag">📂 ${rb(item.catName)}</span>
+        </div>
+        <button type="button" id="s1-mylist-btn" class="keigo-mylist-btn ${isSavedInMyList ? 'is-saved' : ''}" onclick="toggleCurrentStep1MyList()">
+          ${isSavedInMyList ? '★ マイリスト保存済み' : '☆ マイリストに保存'}
+        </button>
       </div>
 
       <div class="prompt-highlight-box" onclick="s1Flipped=!s1Flipped; renderStep1View();" style="cursor:pointer; text-align:center; padding:26px 20px;">
         <div class="prompt-sub-label">${rb(frontTitle)}</div>
         <div class="prompt-main-phrase" style="font-size:1.52rem; margin-top:6px;">「${rb(frontText)}」</div>
         <div style="margin-top:12px; font-size:0.84rem; font-weight:600; color:var(--ocean-blue);">
-          ${s1Flipped ? '（タップで答えを隠す 🙈）' : '👉 カードをタップして「正しいビジネス敬語」と解説をめくる 🔄'}
+          ${s1Flipped ? '（タップで答えを隠す 🙈）' : tapPromptText}
         </div>
       </div>
 
@@ -1768,6 +1857,41 @@ let s2Idx = 0;
 let s2CorrectCount = 0;
 let s2IsAnswered = false;
 
+function toggleCurrentStep1MyList() {
+  const item = s1List[s1Idx];
+  if (!item || !window.UserProgress || typeof window.UserProgress.toggleSaveVocab !== 'function') return;
+  window.UserProgress.toggleSaveVocab({
+    word: item.jp,
+    reading: item.reading || '',
+    meaning: item.casual || item.en || '',
+    example: item.exampleJp || '',
+    level: 'Business Keigo',
+    source: 'business_keigo'
+  });
+  renderStep1View();
+}
+
+function toggleStep2MyList() {
+  const q = s2Pool[s2Idx];
+  if (!q || !window.UserProgress || typeof window.UserProgress.toggleSaveVocab !== 'function') return;
+  const rightOpt = q.choices.find(c => c.isCorrect) || q.choices[0];
+  if (!rightOpt) return;
+  window.UserProgress.toggleSaveVocab({
+    word: rightOpt.text,
+    reading: '',
+    meaning: (q.casualNg || '').replace(/[「」]/g, '') || q.scene || '',
+    example: (q.registers && q.registers.formal) ? q.registers.formal : '',
+    level: 'Business Keigo',
+    source: 'business_keigo'
+  });
+  const btn = document.getElementById('s2-mylist-btn');
+  if (btn) {
+    const saved = window.UserProgress.isVocabSaved(rightOpt.text);
+    btn.classList.toggle('is-saved', saved);
+    btn.textContent = saved ? '★ マイリスト保存済み' : '☆ 正解表現をマイリスト保存';
+  }
+}
+
 function buildAllCatalog4Choice() {
   const catalog = window.BUSINESS_KEIGO_CATALOG || {};
   const raw = [];
@@ -1778,28 +1902,83 @@ function buildAllCatalog4Choice() {
     }
   });
 
+  // Safe, grammatically realistic distractor builder (FIX-250: zero gibberish & zero duplicates)
+  const makeSafeWrongCandidates = (w) => {
+    const ok = w.jp;
+    const cands = [];
+    // 1. Classic baito-keigo / casual-polite mix only when structurally safe
+    if (/でしょうか[？?]?$/.test(ok) && !ok.includes('よろしかった')) {
+      cands.push({
+        text: ok.replace(/でしょうか([？?]?)$/, 'よろしかったでしょうか$1'),
+        reason: '❌ バイト敬語・時制誤用：現在の確認に過去形「よろしかったでしょうか」を重ねるのは不自然です。'
+      });
+    }
+    if (ok.includes('ご覧にな') && !ok.includes('拝見')) {
+      cands.push({
+        text: ok.replace(/ご覧にな/g, 'ご拝見にな'),
+        reason: '❌ 謙譲語と尊敬語の混同：「拝見」は自分が見る謙譲語であり、相手には「ご覧になる」を使います。'
+      });
+    }
+    if (ok.includes('おっしゃい') && !ok.includes('申さ')) {
+      cands.push({
+        text: ok.replace(/おっしゃい/g, '申され'),
+        reason: '❌ 謙譲語の誤用：「申す」は自分の発言に使う謙譲語であり、相手には「おっしゃる」を使います。'
+      });
+    }
+    if (ok.includes('いたし') && !ok.includes('なさ')) {
+      cands.push({
+        text: ok.replace(/いたし/, 'なさり'),
+        reason: '❌ 尊敬語と謙譲語の逆転：自分の動作に尊敬語「なさる」は使えず、謙譲語「いたす」が正解です。'
+      });
+    }
+    if (ok.includes('おります') && !ok.includes('いらっしゃい')) {
+      cands.push({
+        text: ok.replace(/おります/, 'いらっしゃいます'),
+        reason: '❌ 主語の逆転：自分側の状態には謙譲語「おります」を使い、尊敬語「いらっしゃいます」は使いません。'
+      });
+    }
+    if (w.casual && w.casual !== ok && w.casual.length >= 3) {
+      cands.push({
+        text: w.casual,
+        reason: `❌ カジュアル表現のまま：親しい間柄には使えますが、ビジネスシーンでは「${ok}」と丁寧に言い換えます。`
+      });
+    }
+    return cands;
+  };
+
   return raw.map((w, idx) => {
     const ok = w.jp;
-    let d1 = ok.replace(/ました/g, 'になられました').replace(/ます/g, 'になられます');
-    if (d1 === ok) d1 = ok.replace(/でしょうか/g, 'になられましたでしょうか');
-    if (d1 === ok) d1 = ok + 'になられます';
+    const used = new Set([ok]);
+    const opts = [
+      { text: ok, isCorrect: true, reason: `⭕ 正解！「${w.casual}」をビジネスシーンにふさわしく言い換えた正しい敬語表現です。` }
+    ];
 
-    let d2 = ok.replace(/ご覧/g, 'ご拝見').replace(/おっしゃ/g, '申さ').replace(/いたします/g, 'になられます').replace(/おります/g, 'いらっしゃいます');
-    if (d2 === ok) d2 = ok.replace(/ます/g, 'させていただきます');
-
-    let d3 = ok.replace(/ございます/g, 'なります').replace(/でしょうか/g, 'よろしかったでしょうか');
-    if (d3 === ok) {
-      const others = raw.filter(x => x.catKey === w.catKey && x.jp !== ok);
-      d3 = others.length ? others[(idx * 5) % others.length].jp : (w.casual + 'でございます');
+    for (const c of makeSafeWrongCandidates(w)) {
+      if (opts.length >= 4) break;
+      const t = (c.text || '').trim();
+      if (!t || used.has(t)) continue;
+      if (/になられられ|なりになられ|ございになられ|ございさせていただ|おりさせていただ/.test(t)) continue;
+      used.add(t);
+      opts.push({ text: t, isCorrect: false, reason: c.reason });
     }
 
-    const opts = [
-      { text: ok, isCorrect: true, reason: `⭕ 正解！「${w.casual}」をビジネス敬語に言い換えた正しい表現です。` },
-      { text: d1, isCorrect: false, reason: `❌ 二重敬語・過剰敬語（「〜になられる」等）が含まれているため不自然です。` },
-      { text: d2, isCorrect: false, reason: `❌ 尊敬語と謙譲語の混同、または過剰な「〜させていただく」が含まれています。` },
-      { text: d3, isCorrect: false, reason: `❌ バイト敬語（「〜になります」「よろしかったでしょうか」）または別場面の表現です。` }
-    ];
-    const pos = idx % 4;
+    // Fill remaining distractor slots with authentic, distinct expressions from the same category (or other categories)
+    const sameCat = raw.filter(x => x.catKey === w.catKey && x.jp && !used.has(x.jp));
+    const fallbackPool = sameCat.length >= 3 ? sameCat : raw.filter(x => x.jp && !used.has(x.jp));
+    let step = 0;
+    while (opts.length < 4 && step < fallbackPool.length) {
+      const pick = fallbackPool[(idx * 7 + step * 13 + 3) % fallbackPool.length];
+      step++;
+      if (!pick || used.has(pick.jp)) continue;
+      used.add(pick.jp);
+      opts.push({
+        text: pick.jp,
+        isCorrect: false,
+        reason: `❌ 別場面の表現：こちらは「${pick.casual || pick.catName}」などの場面で使う表現であり、この問いの意図とは異なります。`
+      });
+    }
+
+    const pos = idx % opts.length;
     [opts[0], opts[pos]] = [opts[pos], opts[0]];
 
     const sp = getSpokenNuanceForCard(w);
@@ -1868,7 +2047,7 @@ function renderStep2View() {
           <span class="q-category-tag">${rb(q.categoryLabel)}</span>
         </div>
         <div style="font-size:0.86rem; font-weight:700; color:var(--ocean-blue);">
-          正解数：${s2CorrectCount} 問
+          正解数：<span id="s2-correct-num">${s2CorrectCount}</span> 問
         </div>
       </div>
 
@@ -1898,9 +2077,14 @@ function renderStep2View() {
       <div id="s2-exp-area" style="display:none; margin-top:24px; padding-top:20px; border-top:1.5px dashed var(--border-soft);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div id="s2-result-msg" style="font-size:1.05rem; font-weight:700;"></div>
-          <button type="button" class="tts-pill-btn" onclick="playGoogleTTS('${rightOpt.text.replace(/'/g, "\\'")}')">
-            🔊 正解文をGoogle TTSで聞く
-          </button>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="s2-mylist-btn" class="keigo-mylist-btn ${(window.UserProgress && typeof window.UserProgress.isVocabSaved === 'function' && window.UserProgress.isVocabSaved(rightOpt.text)) ? 'is-saved' : ''}" onclick="toggleStep2MyList()">
+              ${(window.UserProgress && typeof window.UserProgress.isVocabSaved === 'function' && window.UserProgress.isVocabSaved(rightOpt.text)) ? '★ マイリスト保存済み' : '☆ 正解表現をマイリスト保存'}
+            </button>
+            <button type="button" class="tts-pill-btn" onclick="playGoogleTTS('${rightOpt.text.replace(/'/g, "\\'")}')">
+              🔊 正解文を音声で聞く
+            </button>
+          </div>
         </div>
 
         <div style="display:grid; gap:8px; margin-bottom:18px;">
@@ -1960,7 +2144,11 @@ function answerStep2(idx) {
   s2IsAnswered = true;
   const q = s2Pool[s2Idx];
   const isOk = q.choices[idx].isCorrect;
-  if (isOk) s2CorrectCount++;
+  if (isOk) {
+    s2CorrectCount++;
+    const cntEl = document.getElementById('s2-correct-num');
+    if (cntEl) cntEl.textContent = String(s2CorrectCount);
+  }
 
   q.choices.forEach((c, i) => {
     const b = document.getElementById(`s2-opt-${i}`);
@@ -2342,8 +2530,8 @@ function renderVerbReferenceTable() {
         ${verbs.map(v => `
           <tr>
             <td style="font-weight:700; color:var(--navy-dark);">${rb(v.verb)}</td>
-            <td><span class="${isVerbMasked ? 'masked-cell' : ''}" onclick="this.classList.toggle('masked-cell')" style="font-weight:700; color:#B45309;">${rb(v.sonkeigo)}</span></td>
-            <td><span class="${isVerbMasked ? 'masked-cell' : ''}" onclick="this.classList.toggle('masked-cell')" style="font-weight:700; color:var(--ocean-blue);">${rb(v.kenjougo)}</span></td>
+            <td><span class="verb-sonkei-txt ${isVerbMasked ? 'masked-cell' : ''}" onclick="this.classList.toggle('masked-cell')">${rb(v.sonkeigo)}</span></td>
+            <td><span class="verb-kenjou-txt ${isVerbMasked ? 'masked-cell' : ''}" onclick="this.classList.toggle('masked-cell')">${rb(v.kenjougo)}</span></td>
             <td style="font-size:0.84rem; color:var(--text-sub);">
               <div><strong>[尊敬]</strong> ${rb(v.exampleSonkei || '')}</div>
               <div><strong>[謙譲]</strong> ${rb(v.exampleKenjou || '')}</div>
@@ -2386,7 +2574,27 @@ function renderReferenceSearch(q) {
   `).join('');
 }
 
+function syncKeigoAuthHeader() {
+  const av = document.getElementById('keigo-header-avatar');
+  if (!av) return;
+  const auth = window.AppAuth;
+  const u = (auth && typeof auth.getCurrentUser === 'function') ? auth.getCurrentUser() : null;
+  if (u && u.name) {
+    const init = String(u.name).trim().charAt(0).toUpperCase() || 'U';
+    av.textContent = init;
+    av.title = `${u.name} — マイページ / My Page`;
+  } else {
+    av.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+    av.title = 'マイページ / My Page';
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  syncKeigoAuthHeader();
+  window.addEventListener('haku-auth-synced', () => {
+    syncKeigoAuthHeader();
+    try { if (currentMode === 1) renderStep1View(); } catch (e) {}
+  });
   const params = new URLSearchParams(window.location.search);
   if (params.get('furigana') === 'off') isFuriganaOn = false;
   if (params.get('furigana') === 'on') isFuriganaOn = true;

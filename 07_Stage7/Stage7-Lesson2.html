@@ -10,35 +10,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --header-bg: #005864;
-    --header-line: #6BD4DE;
-    --hero-dark: #004751;
-    --teal-deep: #004D47;
-    --teal-dark: #005864;
-    --teal-mid: #008698;
-    --teal-main: #00947A;
-    --teal-orient: #006897;
-    --teal-nattier: #007396;
-    --teal-soft: #7ACBC1;
-    --wakatake: #65B887;
-    --pill-bg: #D9F2F5;
-    --mint-bg: #EBF8F5;
-    --cyan-bg: #E4F4F9;
-    --cream-bg: #FFFDF2;
-    --cream-border: #DFD9B5;
-    --yellow-marker: #FDE047;
-    --gray-bg: #F1F2F4;
-    --gray-border: #B9C4C9;
+    /* Tabito Brand Navy Unified Palette (FIX-250) */
+    --header-bg: #2F4066;
+    --header-line: #22304F;
+    --hero-dark: #283655;
+    --teal-deep: #22304F;
+    --teal-dark: #2F4066;
+    --teal-mid: #3B5284;
+    --teal-main: #3B5284;
+    --teal-orient: #2F4066;
+    --teal-nattier: #4D648D;
+    --teal-soft: #9FB4D9;
+    --wakatake: #2E8B6E;
+    --pill-bg: #EEF2F8;
+    --mint-bg: #F4F7FB;
+    --cyan-bg: #EEF2F8;
+    --cream-bg: #FFFDF5;
+    --cream-border: #E5DFC5;
+    --yellow-marker: #FEF3C7;
+    --gray-bg: #F1F3F7;
+    --gray-border: #C5CEDD;
     --gray-badge: #64748B;
-    --text-dark: #132A2E;
-    --text-sub: #3B595F;
-    --border-light: #C4DFE6;
+    --text-dark: #1E1F26;
+    --text-sub: #4D648D;
+    --border-light: #D9DFEA;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body {
     font-family: 'Inter', "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-    background: #F2F9F8;
+    background: #F5F7FA;
     color: var(--text-dark);
     line-height: 1.72;
     padding-bottom: 80px;
@@ -862,7 +863,10 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .wb-student-group { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; color: #3B595F; }
+  .wb-student-group { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; color: var(--text-sub); }
+  .wb-self-label { font-size: 0.74rem; font-weight: 700; color: var(--text-sub); }
+  .header-avatar-btn { text-decoration: none; font-weight: 800; font-size: 0.82rem; border-radius: 999px !important; }
+  .hdr-av-init { line-height: 1; font-weight: 800; font-size: 0.82rem; }
   .wb-save-btn {
     display: inline-flex; align-items: center; gap: 6px;
     background: var(--teal-orient); color: #FFFFFF;
@@ -1058,6 +1062,9 @@
       <button id="btn-page-pen" class="icon-tool-btn" onclick="togglePagePen()" title="Annotate Pen" aria-label="Annotate Pen">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
       </button>
+      <a id="lesson-header-avatar" class="icon-tool-btn header-avatar-btn" href="../mypage.html" title="マイページ / My Page" aria-label="My Page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
     </div>
   </div>
 </header>
@@ -1965,11 +1972,8 @@
   <div class="wb-footer">
     <div class="wb-student-group">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <select class="wb-sel" id="wb-student-sel" aria-label="Student">
-        <option value="0004">はな (0004)</option>
-        <option value="0020">Colin (0020)</option>
-        <option value="0012">Midori (0012)</option>
-      </select>
+      <select class="wb-sel" id="wb-student-sel" aria-label="Student" style="display:none;"></select>
+      <span id="wb-self-label" class="wb-self-label">My Whiteboard</span>
     </div>
     <button class="wb-save-btn" id="wb-save-btn" onclick="saveWbPreview()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -2267,9 +2271,13 @@ function addWbPage() {
 }
 function saveWbPreview() {
   const sel = document.getElementById('wb-student-sel');
+  const selfLbl = document.getElementById('wb-self-label');
   const btn = document.getElementById('wb-save-btn');
   const orig = btn.innerHTML;
-  btn.textContent = 'Saved ✓ (' + (sel ? sel.options[sel.selectedIndex].text : '') + ')';
+  const targetText = (sel && sel.style.display !== 'none' && sel.selectedIndex >= 0 && sel.options[sel.selectedIndex])
+    ? sel.options[sel.selectedIndex].text
+    : (selfLbl ? selfLbl.textContent : 'My Board');
+  btn.textContent = 'Saved ✓' + (targetText ? ' (' + targetText + ')' : '');
   setTimeout(() => { btn.innerHTML = orig; }, 1800);
 }
 function resizeWbCanvas() {
@@ -2702,17 +2710,48 @@ function resizePagePenCanvas() {
   redrawPagePenCanvas();
 }
 
+function syncLessonHeaderAvatar() {
+  const el = document.getElementById('lesson-header-avatar');
+  if (!el) return;
+  const auth = window.AppAuth;
+  const u = (auth && typeof auth.getCurrentUser === 'function') ? auth.getCurrentUser() : null;
+  if (u && u.name) {
+    const ch = String(u.name).trim().charAt(0).toUpperCase();
+    el.innerHTML = `<span class="hdr-av-init">${escHwHtml(ch || 'U')}</span>`;
+    el.title = `${u.name} — マイページ / My Page`;
+  } else {
+    el.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+    el.title = 'マイページ / My Page';
+  }
+}
+
 function syncWbStudentIsolation() {
+  syncLessonHeaderAvatar();
   const info = getPagePenScopeInfo();
   const auth = window.AppAuth;
   const sel = document.getElementById('wb-student-sel');
-  if (sel && auth && typeof auth.getStudents === 'function') {
-    const students = auth.getStudents().filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
-    if (students.length > 0) {
-      const prev = sel.value;
-      sel.innerHTML = students.map(s => `<option value="${escHwHtml(s.id)}">${escHwHtml(s.name)} (${escHwHtml(s.id)})</option>`).join('');
-      if (info.studentId && students.some(s => s.id === info.studentId)) sel.value = info.studentId;
-      else if (prev && students.some(s => s.id === prev)) sel.value = prev;
+  const selfLbl = document.getElementById('wb-self-label');
+  if (sel) {
+    if (info.isTeacher && auth && typeof auth.getStudents === 'function') {
+      const students = auth.getStudents().filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
+      if (students.length > 0) {
+        const prev = sel.value;
+        sel.innerHTML = students.map(s => `<option value="${escHwHtml(s.id)}">${escHwHtml(s.name)} (${escHwHtml(s.id)})</option>`).join('');
+        if (info.studentId && students.some(s => s.id === info.studentId)) sel.value = info.studentId;
+        else if (prev && students.some(s => s.id === prev)) sel.value = prev;
+      }
+      sel.style.display = '';
+      if (selfLbl) selfLbl.style.display = 'none';
+    } else {
+      // Privacy guard (FIX-250): Never expose other students' names/IDs to student or guest accounts
+      sel.innerHTML = '';
+      sel.style.display = 'none';
+      if (selfLbl) {
+        const st = (auth && typeof auth.getCurrentStudent === 'function') ? auth.getCurrentStudent() : null;
+        const myName = (st && st.name && st.id !== 'haku' && st.id !== 'admin') ? st.name : '';
+        selfLbl.textContent = myName ? `${myName} — My Board` : 'My Whiteboard';
+        selfLbl.style.display = 'inline-block';
+      }
     }
   }
   if (wbActiveScopeKey && wbActiveScopeKey !== info.key) {
@@ -3711,6 +3750,8 @@ if (urlParams.get('print') === '1') {
 </script>
 <script src="../auth.js"></script>
 <script src="../user_progress.js"></script>
-<script src="../js/lesson_enhancer.js"></script>
+<script src="../js/lesson_enhancer.js">
+window.addEventListener('DOMContentLoaded', () => { try { syncWbStudentIsolation(); } catch(e){} }); window.addEventListener('haku-auth-synced', () => { try { syncWbStudentIsolation(); } catch(e){} });
+</script>
 </body>
 </html>

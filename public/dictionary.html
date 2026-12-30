@@ -120,6 +120,23 @@
     opacity: 0.92;
     white-space: nowrap;
   }
+  .dict-header-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.38);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: all 0.16s;
+  }
+  .dict-header-avatar:hover { background: #FFFFFF; color: var(--nv-navy); border-color: #FFFFFF; }
 
   /* ---- Loading overlay ---- */
   #loading-overlay {
@@ -821,6 +838,9 @@
         <option value="th" style="color:#0F172A;">🇹🇭 ภาษาไทย (32k)</option>
       </select>
       <div class="header-count" id="total-count">219,000+ 語収録</div>
+      <a href="mypage.html" id="dict-header-avatar" class="dict-header-avatar" title="マイページ / My Page" aria-label="My Page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
     </div>
   </div>
 </header>
@@ -975,7 +995,7 @@
 <!-- Load dictionary data -->
 <script src="auth.js?v=3281698876"></script>
 <script src="user_progress.js?v=6693530202"></script>
-<script src="database/dictionary_data.js?v=6950385624"></script>
+<script src="database/dictionary_data.js?v=5868232065"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script>
   // Romaji to Hiragana converter map
@@ -1698,6 +1718,17 @@
   function escAttr(str) {
     return String(str || '').replace(/'/g,"\\'");
   }
+  function syncDictHeaderAvatar() {
+    const el = document.getElementById('dict-header-avatar');
+    if (!el) return;
+    const u = (window.AppAuth && typeof window.AppAuth.getCurrentUser === 'function') ? window.AppAuth.getCurrentUser() : null;
+    if (u && u.name) {
+      el.textContent = String(u.name).trim().charAt(0).toUpperCase() || 'U';
+      el.title = `${u.name} — マイページ / My Page`;
+    }
+  }
+  window.addEventListener('DOMContentLoaded', syncDictHeaderAvatar);
+  window.addEventListener('haku-auth-synced', syncDictHeaderAvatar);
 </script>
 <script src="js/student_ui_i18n.js?v=5617598952"></script>
 </body>

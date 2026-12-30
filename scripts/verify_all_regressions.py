@@ -11386,7 +11386,7 @@ window.addEventListener('load', function(){
     )
 
     # -----------------------------------------------------------------
-    # [G162] 教材画面(textbooks.html) Basic Steps(78)＆JLPT文法以外の4コース(日常会話・旅行・議論・ビジネス敬語)を『準備中』押下不可へ統一＋実Chrome E2E (FIX-178)
+    # [G162] 教材画面(textbooks.html) Basic Steps(78)・JLPT文法・ビジネス敬語を公開維持＆未完成3コース(日常会話・旅行・議論)を『準備中』押下不可へ統一＋実Chrome E2E (FIX-178→FIX-250更新)
     # -----------------------------------------------------------------
     g162_issues = []
     _tb162 = read_text('textbooks.html')
@@ -11396,13 +11396,15 @@ window.addEventListener('load', function(){
         "key: 'daily', cat: 'daily', comingSoon: true,",
         "key: 'travel', cat: 'travel', comingSoon: true,",
         "key: 'discussion', cat: 'discussion', comingSoon: true,",
-        "key: 'business', cat: 'daily', comingSoon: true,",
+        "key: 'business', cat: 'daily',",
         '.catalog-card.is-coming-soon {',
         '.catalog-cs-badge {',
         'FIX-178',
     ):
         if _tok162 not in _tb162:
-            g162_issues.append(f"textbooks.html にFIX-178必須要素 '{_tok162}' が欠落しています")
+            g162_issues.append(f"textbooks.html にFIX-178/FIX-250必須要素 '{_tok162}' が欠落しています")
+    if "key: 'business', cat: 'daily', comingSoon: true," in _tb162:
+        g162_issues.append("textbooks.html のビジネス・敬語(business)がまだ comingSoon: true のままです (FIX-250)")
 
     def _e2e_run_G162(g162_issues=g162_issues):
         import http.server as _hs162, socketserver as _ss162, threading as _th162, html as _html162
@@ -11413,11 +11415,11 @@ window.addEventListener('load', function(){
           setTimeout(() => {
             const out = { errs: window.__g162Errs, ok: false, live: {}, soon: {} };
             try {
-              ['kana', 'basic-n5', 'basic-n4', 'jlpt'].forEach(k => {
+              ['kana', 'basic-n5', 'basic-n4', 'jlpt', 'business'].forEach(k => {
                 const el = document.querySelector(`[data-catalog-key="${k}"]`);
                 out.live[k] = !!(el && !el.disabled && !el.classList.contains('is-coming-soon') && getComputedStyle(el).pointerEvents !== 'none');
               });
-              ['daily', 'travel', 'discussion', 'business'].forEach(k => {
+              ['daily', 'travel', 'discussion'].forEach(k => {
                 const el = document.querySelector(`[data-catalog-key="${k}"]`);
                 const badge = el ? el.querySelector('.catalog-cs-badge') : null;
                 out.soon[k] = !!(
@@ -11471,8 +11473,8 @@ window.addEventListener('load', function(){
                 _m = re.search(r'<div id="__g162_res__">([\s\S]*?)</div>', _r.stdout)
                 _res162 = json.loads(_html162.unescape(_m.group(1))) if _m else None
                 if (not _res162 or not _res162.get('ok') or _res162.get('errs')
-                    or not all(_res162.get('live', {}).get(k) for k in ('kana', 'basic-n5', 'basic-n4', 'jlpt'))
-                    or not all(_res162.get('soon', {}).get(k) for k in ('daily', 'travel', 'discussion', 'business'))
+                    or not all(_res162.get('live', {}).get(k) for k in ('kana', 'basic-n5', 'basic-n4', 'jlpt', 'business'))
+                    or not all(_res162.get('soon', {}).get(k) for k in ('daily', 'travel', 'discussion'))
                     or not _res162.get('stayedOnCatalog')
                     or not _res162.get('allCcfComingSoon')
                     or _res162.get('overflow', 99) > 2):
@@ -11483,8 +11485,8 @@ window.addEventListener('load', function(){
         'G162', tags=('textbooks',), hints=(),
         issues=g162_issues, run_fn=_e2e_run_G162,
         only_if_static_ok=True,
-        fail_fn=lambda g162_issues=g162_issues: fail("G162: 教材画面 Basic Steps(78)＆JLPT以外の4コースを『準備中』押下不可へ統一＋実Chrome E2E (FIX-178)", "; ".join(g162_issues[:5])),
-        ok_fn=lambda: ok("G162: 教材画面(textbooks.html↔public同期) Basic Steps(78)3枚＋JLPT文法のみ公開維持・日常会話/旅行と日本生活/ディスカッション/ビジネス敬語の4カード＆Stageフッター＆プルダウンを『準備中』押下不可(is-coming-soon / disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-178)"),
+        fail_fn=lambda g162_issues=g162_issues: fail("G162: 教材画面 公開コース(Basic78/JLPT/ビジネス敬語)解放＆未完成3コース『準備中』押下不可統一＋実Chrome E2E (FIX-178/FIX-250)", "; ".join(g162_issues[:5])),
+        ok_fn=lambda: ok("G162: 教材画面(textbooks.html↔public同期) Basic Steps(78)3枚＋JLPT文法＋ビジネス敬語(business_keigo.html)を公開維持・日常会話/旅行と日本生活/ディスカッションの3カード＆Stageフッター＆プルダウンを『準備中』押下不可(is-coming-soon / disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-178/FIX-250)"),
     )
 
     # -----------------------------------------------------------------
@@ -24562,6 +24564,244 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g233_issues=g233_issues: fail("G233: 新着参加バナー案2(フラットセージ四角)・My Page黄2通知数バッジ・全通知統一既読管理 実Chrome E2E (FIX-249)", "; ".join(g233_issues[:5])),
         ok_fn=lambda: ok("G233: 新着参加バナー案2(フラットセージ#EFF7F3×均等1.5px細枠×2px四角＆四角ボタン)・My Page黄2(#F4E3B0 細身サンセリフ右上スリムピル・12件被りゼロ)・全通知(クラウド+質問語+宿題+日記)統一既読管理＆再更新時自動再通知 PC1280/スマホ390 実Chrome E2E OK (FIX-249)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G234] 全78課白板の生徒プライバシー保護(isTeacher限定)・ビジネス敬語品質/採点/ルビ/ログイン連携・辞書ゴミ除去・ページ間数値/状態統一・右上アバター＆ブランド濃紺(#2F4066)統一＋実Chrome E2E (FIX-250)
+    # -----------------------------------------------------------------
+    g234_issues = []
+    # 1. Mirror parity check across modified files
+    for _p234_a, _p234_b in (
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('mypage.html', 'public/mypage.html'),
+        ('textbooks.html', 'public/textbooks.html'),
+        ('business_keigo.html', 'public/business_keigo.html'),
+        ('dictionary.html', 'public/dictionary.html'),
+        ('jlpt_vocab.html', 'public/jlpt_vocab.html'),
+        ('database/dictionary_data.js', 'public/database/dictionary_data.js'),
+        ('database/business_keigo_practice_data.js', 'public/database/business_keigo_practice_data.js'),
+        ('database/keigo_drill_all_data.js', 'public/database/keigo_drill_all_data.js'),
+        ('database/keigo_i18n_data.js', 'public/database/keigo_i18n_data.js'),
+        ('database/keigo_ruby_dict.js', 'public/database/keigo_ruby_dict.js'),
+    ):
+        if read_text(_p234_a) != read_text(_p234_b):
+            g234_issues.append(f"ミラー不一致: {_p234_a} != {_p234_b}")
+
+    # 2. All 78 textbook lessons: privacy guard + brand navy #2F4066 + header avatar
+    import glob as _glob234
+    _lesson_wb234 = sorted(
+        f for f in (
+            _glob234.glob(os.path.join(REPO_ROOT, '00_Pre-Stage/*.html')) +
+            _glob234.glob(os.path.join(REPO_ROOT, '0*_Stage*/*.html')) +
+            _glob234.glob(os.path.join(REPO_ROOT, '1*_Stage*/*.html'))
+        )
+        if 'wb-student-sel' in open(f, encoding='utf-8').read()
+    )
+    if len(_lesson_wb234) < 78:
+        g234_issues.append(f"白板付き教材HTML数が不足 ({len(_lesson_wb234)} < 78)")
+    for _lf234 in _lesson_wb234:
+        _ls234 = open(_lf234, encoding='utf-8').read()
+        _lrel234 = os.path.relpath(_lf234, REPO_ROOT)
+        if 'はな (0004)' in _ls234 or 'Colin (0020)' in _ls234 or 'Midori (0012)' in _ls234:
+            g234_issues.append(f"{_lrel234} にハードコード生徒名が残存")
+            break
+        if 'if (info.isTeacher && auth && typeof auth.getStudents' not in _ls234:
+            g234_issues.append(f"{_lrel234} に白板先生権限ガードが欠落")
+            break
+        if '--header-bg: #2F4066;' not in _ls234 or 'id="lesson-header-avatar"' not in _ls234:
+            g234_issues.append(f"{_lrel234} の濃紺統一または右上アバターが欠落")
+            break
+
+    # 3. app.html / mypage.html / textbooks.html / jlpt_vocab.html / dictionary.html / business_keigo.html static checks
+    _app234 = read_text('app.html')
+    if 'const isTeacherUser = (typeof window.AppAuth.isTeacher' not in _app234:
+        g234_issues.append("app.html populateLvWbStudentSelect に先生権限ガードが欠落")
+    if 'syncTopUserAvatarChip' not in _app234 or 'totalLessonsCount = 78' not in _app234:
+        g234_issues.append("app.html の右上アバター統一または78課統一が欠落")
+    _mp234 = read_text('mypage.html')
+    if '0 / 60' in _mp234 or "' / 60'" in _mp234 or '0 / 78' not in _mp234:
+        g234_issues.append("mypage.html のレッスン分母が78課に統一されていません")
+    _jv234 = read_text('jlpt_vocab.html')
+    if '#C4688A' in _jv234 or '--ruby-color: #64748B;' not in _jv234 or '--navy-main: #2F4066;' not in _jv234 or 'syncDynamicJlptCounts' not in _jv234:
+        g234_issues.append("jlpt_vocab.html のルビ色/濃紺/動的語数同期が不完全")
+    _dict234 = read_text('database/dictionary_data.js')
+    if 'do#做' in _dict234 or 'uneven#凸凹不平' in _dict234 or '"# 1"' in _dict234:
+        g234_issues.append("database/dictionary_data.js に # 区切りデータゴミが残存")
+    _bk234 = read_text('business_keigo.html')
+    for _bt234 in ('<script src="auth.js', '<script src="user_progress.js', 'id="keigo-header-avatar"', 'id="s2-correct-num"', 'toggleCurrentStep1MyList', '-webkit-text-fill-color: transparent !important;', 'background: #2F4066;'):
+        if _bt234 not in _bk234:
+            g234_issues.append(f"business_keigo.html に必須要素 '{_bt234}' が欠落")
+    _rb234 = read_text('database/keigo_ruby_dict.js')
+    if '<ruby>教示<rt>きょうし</rt></ruby>' in _rb234 or '<ruby>正<rt>まさ</rt></ruby>しく' in _rb234 or '11<ruby>月<rt>つき</rt></ruby>' in _rb234:
+        g234_issues.append("database/keigo_ruby_dict.js に既知の誤読が残存")
+    _dr234 = read_text('database/keigo_drill_all_data.js')
+    if 'より丁寧：POINT' in _dr234 or 'でございさせていただ' in _dr234:
+        g234_issues.append("database/keigo_drill_all_data.js に破損データが残存")
+    _i18n234 = read_text('database/keigo_i18n_data.js')
+    if re.search(r'"zh-TW":\s*"[^"]*便利店', _i18n234):
+        g234_issues.append("database/keigo_i18n_data.js の zh-TW に '便利店' が残存")
+
+    def _e2e_run_G234(g234_issues=g234_issues):
+        import http.server as _hs234, socketserver as _ss234, threading as _th234, html as _html234
+        _inj_lesson = """<script>
+        try {
+          localStorage.setItem('haku_current_student_id', '0020');
+          localStorage.removeItem('haku_teacher_session_v1');
+        } catch(e){}
+        window.__g234L = [];
+        window.addEventListener('error', e => window.__g234L.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g234L, ok: false };
+            try {
+              if (typeof toggleWhiteboard === 'function') toggleWhiteboard();
+              setTimeout(() => {
+                try {
+                  const sel = document.getElementById('wb-student-sel');
+                  const selfLbl = document.getElementById('wb-self-label');
+                  const hdr = document.querySelector('header');
+                  const av = document.getElementById('lesson-header-avatar');
+                  out.selHidden = !!(sel && getComputedStyle(sel).display === 'none');
+                  out.selOptCount = sel ? sel.options.length : -1;
+                  out.selfLblVisible = !!(selfLbl && getComputedStyle(selfLbl).display !== 'none' && (selfLbl.textContent || '').trim().length > 0);
+                  out.hdrBg = hdr ? getComputedStyle(hdr).backgroundColor : '';
+                  out.avatarOk = !!av;
+                  out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+                  out.ok = out.selHidden && out.selOptCount === 0 && out.selfLblVisible && out.hdrBg === 'rgb(47, 64, 102)' && out.avatarOk && out.overflow <= 2;
+                } catch(e) { out.errs.push(String(e)); }
+                const d = document.createElement('div'); d.id = '__g234_l__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+              }, 260);
+            } catch(e) {
+              out.errs.push(String(e));
+              const d = document.createElement('div'); d.id = '__g234_l__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+            }
+          }, 260);
+        });
+        </script>"""
+
+        _inj_keigo = """<script>
+        try { localStorage.setItem('haku_current_student_id', '0020'); } catch(e){}
+        window.__g234K = [];
+        window.addEventListener('error', e => window.__g234K.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g234K, ok: false };
+            try {
+              out.authLoaded = !!window.AppAuth;
+              out.progressLoaded = !!window.UserProgress;
+              out.avatarOk = !!document.getElementById('keigo-header-avatar');
+              const hdr = document.querySelector('.site-header');
+              out.hdrBg = hdr ? getComputedStyle(hdr).backgroundColor : '';
+              // Audit all 351 catalog quiz questions for zero duplicates & zero gibberish
+              const allQ = buildAllCatalog4Choice();
+              out.catQCount = allQ.length;
+              let dupCnt = 0, gibCnt = 0;
+              allQ.forEach(q => {
+                const txts = q.choices.map(c => c.text);
+                if (new Set(txts).size !== txts.length) dupCnt++;
+                if (txts.some(t => /になられられ|なりになられ|ございになられ|ございさせていただ/.test(t))) gibCnt++;
+              });
+              out.dupCnt = dupCnt;
+              out.gibCnt = gibCnt;
+              // Test STEP 2 immediate score update
+              selectPracticeMode(2);
+              const q0 = s2Pool[s2Idx];
+              const okIdx = q0.choices.findIndex(c => c.isCorrect);
+              answerStep2(okIdx);
+              out.scoreAfterAnswer = (document.getElementById('s2-correct-num') || {}).textContent || '';
+              // Test ruby readings on key email compounds
+              const rbSample = rb('入力 差出人 宛先 ご教示 正しく 11月16日（月）');
+              out.rbOk = rbSample.includes('にゅうりょく') && rbSample.includes('さしだしにん') && rbSample.includes('あてさき') && rbSample.includes('きょうじ') && rbSample.includes('<ruby>正<rt>ただ</rt></ruby>しく') && rbSample.includes('がつ') && rbSample.includes('げつ') && !rbSample.includes('にゅうちから') && !rbSample.includes('さでひと') && !rbSample.includes('きょうし') && !rbSample.includes('<rt>まさ</rt>');
+              // Test 14-verb self-test mask
+              openReferenceModal();
+              toggleVerbTableMask();
+              const maskedEl = document.querySelector('#ref-view-verbs .masked-cell');
+              out.maskOk = !!(maskedEl && getComputedStyle(maskedEl).color === 'rgba(0, 0, 0, 0)');
+              closeReferenceModal();
+              // Test My List save integration
+              selectPracticeMode(1);
+              const w0 = s1List[s1Idx].jp;
+              if (window.UserProgress && !window.UserProgress.isVocabSaved(w0)) toggleCurrentStep1MyList();
+              out.mylistSynced = !!(window.UserProgress && window.UserProgress.isVocabSaved(w0));
+              out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+              out.ok = out.authLoaded && out.progressLoaded && out.avatarOk && out.hdrBg === 'rgb(47, 64, 102)' && out.catQCount >= 300 && out.dupCnt === 0 && out.gibCnt === 0 && out.scoreAfterAnswer === '1' && out.rbOk && out.maskOk && out.mylistSynced && out.overflow <= 2;
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g234_k__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 420);
+        });
+        </script>"""
+
+        _inj_jv = """<script>
+        window.__g234J = [];
+        window.addEventListener('error', e => window.__g234J.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g234J, ok: false };
+            try {
+              out.n5Txt = (document.getElementById('tab-count-N5') || {}).textContent || '';
+              out.hdrCount = (document.getElementById('header-count') || {}).textContent || '';
+              const hdr = document.querySelector('header');
+              out.hdrBg = hdr ? getComputedStyle(hdr).backgroundColor : '';
+              out.rubyVar = getComputedStyle(document.documentElement).getPropertyValue('--ruby-color').trim();
+              out.avatarOk = !!document.getElementById('jlptv-header-avatar');
+              out.ok = out.n5Txt.includes('863') && out.hdrCount.includes('10,827') && out.hdrBg === 'rgb(47, 64, 102)' && out.rubyVar.toUpperCase() === '#64748B' && out.avatarOk;
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g234_j__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+
+        class _G234Handler(_hs234.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/01_Stage1/Stage1-Lesson1.html':
+                    _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _inj_lesson + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/business_keigo.html':
+                    _raw = read_text('business_keigo.html').replace('</body>', _inj_keigo + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/jlpt_vocab.html':
+                    _raw = read_text('jlpt_vocab.html').replace('</body>', _inj_jv + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+
+        _srv234 = _ss234.ThreadingTCPServer(('127.0.0.1', 0), _G234Handler)
+        _port234 = _srv234.server_address[1]
+        _th234.Thread(target=_srv234.serve_forever, daemon=True).start()
+        try:
+            for _lbl234, _url234, _tag234, _ws234 in (
+                ('Stage1-L1 PC', f'http://127.0.0.1:{_port234}/01_Stage1/Stage1-Lesson1.html?__e2e_test=1', '__g234_l__', '1280,820'),
+                ('Stage1-L1 Mob', f'http://127.0.0.1:{_port234}/01_Stage1/Stage1-Lesson1.html?__e2e_test=1', '__g234_l__', '390,844'),
+                ('Keigo PC', f'http://127.0.0.1:{_port234}/business_keigo.html?__e2e_test=1', '__g234_k__', '1280,820'),
+                ('Keigo Mob', f'http://127.0.0.1:{_port234}/business_keigo.html?__e2e_test=1', '__g234_k__', '390,844'),
+                ('JLPTVocab PC', f'http://127.0.0.1:{_port234}/jlpt_vocab.html?__e2e_test=1', '__g234_j__', '1280,820'),
+            ):
+                with tempfile.TemporaryDirectory() as _pd234:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws234}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd234}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         '--virtual-time-budget=5000', '--dump-dom', _url234],
+                        capture_output=True, text=True, timeout=35
+                    )
+                _m = re.search(rf'<div id="{_tag234}">([\s\S]*?)</div>', _r.stdout)
+                _res234 = json.loads(_html234.unescape(_m.group(1))) if _m else None
+                if not _res234 or not _res234.get('ok') or _res234.get('errs'):
+                    g234_issues.append(f"実Chrome E2E G234 ({_lbl234}): {_res234}")
+        finally:
+            _srv234.shutdown()
+
+    _register_g_e2e(
+        'G234', tags=('portal', 'mypage', 'textbooks', 'keigo', 'vocab', 'auth'),
+        hints=('app.html', 'mypage.html', 'textbooks.html', 'business_keigo.html', 'jlpt_vocab.html', 'dictionary.html', '01_Stage1/Stage1-Lesson1.html', 'database/keigo_ruby_dict.js', 'database/keigo_i18n_data.js', 'database/keigo_drill_all_data.js', 'database/business_keigo_practice_data.js', 'database/dictionary_data.js'),
+        issues=g234_issues, run_fn=_e2e_run_G234,
+        only_if_static_ok=True,
+        fail_fn=lambda g234_issues=g234_issues: fail("G234: 全78課白板プライバシー保護・ビジネス敬語総修正＆認証/MyList連携・辞書ゴミ除去・78課/10,827語統一・右上アバター＆濃紺(#2F4066)統一 実Chrome E2E (FIX-250)", "; ".join(g234_issues[:5])),
+        ok_fn=lambda: ok("G234: 全78課白板の生徒プライバシー保護(isTeacher限定/他生徒名0件)・ビジネス敬語(351問重複/偽日本語0・6言語○×矛盾0・メール誤読/名前ズレ0・204選破損0・即採点・マスク・auth/MyList連携)・辞書#ゴミ0・78課/10,827語/ビジネス敬語公開統一・右上アバター＆濃紺(#2F4066)統一 PC1280/スマホ390 実Chrome E2E OK (FIX-250)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

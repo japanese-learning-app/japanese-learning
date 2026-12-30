@@ -95,7 +95,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=M+PLUS+1p:wght@500&family=Noto+Sans+JP:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <script src="database/r2_tts_manifest.js?v=5909846595" defer></script>
 <script src="database/expression_multilevel_engine.js?v=4323354651" defer></script>
-<script src="database/keigo_drill_all_data.js?v=8268692662" defer></script>
+<script src="database/keigo_drill_all_data.js?v=6304113002" defer></script>
 <style>
 /* ============================================================
    ライティングスタジオ 完全リニューアルスタイル (Theme A: 濃紺×墨 / アニメ②: 濃紺×ローズ)
@@ -5170,7 +5170,7 @@ body.dp-general-mode {
   white-space: nowrap;
   transition: all 0.15s ease;
 }
-.dp-util-btn:hover { background: #F5F7FA; border-color: #283655; color: #1E1F26; }
+.dp-util-btn:hover { background: #F5F7FA; border-color: #2F4066; color: #1E1F26; }
 .dp-circle-btn {
   width: 40px;
   height: 40px;
@@ -5188,7 +5188,15 @@ body.dp-general-mode {
   transition: all 0.15s ease;
 }
 .dp-circle-btn.is-help { border: 2px solid #3F3F46; }
-.dp-circle-btn:hover { background: #283655; color: #FFFFFF; border-color: #283655; }
+.dp-circle-btn.is-avatar-logged {
+  background: #2F4066;
+  color: #FFFFFF;
+  border-color: #2F4066;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+.dp-circle-btn:hover { background: #2F4066; color: #FFFFFF; border-color: #2F4066; }
+.dp-circle-btn.is-avatar-logged:hover { background: #22304F; border-color: #22304F; }
 .dp-mob-menu-btn {
   display: none;
   width: 36px;
@@ -6712,8 +6720,8 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
    ・JLPT N1〜N5 5色角丸タイル(.dp-dxa-card)は FIX-158 仕様そのまま維持
    ========================================================================== */
 :root {
-  --nv-navy: #283655;
-  --nv-navy-deep: #1C2740;
+  --nv-navy: #2F4066;
+  --nv-navy-deep: #22304F;
   --nv-ink: #181D27;
   --nv-ink-2: #475467;
   --nv-muted: #667085;
@@ -7424,13 +7432,9 @@ body.dp-has-teacher-session.dp-preview-student-before #dp-draft-prelogin-stage {
 
 /* ==========================================================================
    FIX-161: 案A濃紺(#2F4066)をPC上バー＆スマホ下バーへ統一反映 ＆ スマホ版ログイン後カスタム確定デザイン
-   ・PC上バー(.dp-ribbon-wrap)＆主要濃紺トークンを案A(#2F4066)へ統一
+   ・PC上バー(.dp-ribbon-wrap)＆主要濃紺トークンを案A(#2F4066)へ統一（:rootは上部に統合済 FIX-250）
    ・スマホ版ログイン後：上バー＝案1（白ヘッダー＋丸ピル検索）× 本文＝案B（2×2共有1px罫線タイル）× 下バー＝案C面塗り（案A濃紺 #2F4066）
    ========================================================================== */
-:root {
-  --nv-navy: #2F4066;
-  --nv-navy-deep: #22304F;
-}
 .dp-ribbon-wrap {
   background: #2F4066;
   color: #FFFFFF;
@@ -8707,10 +8711,10 @@ body.dp-teacher-hub-fullbleed .dpth-main {
         <span data-dp-i18n="btnLogin">ログイン</span>
       </button>
 
-      <!-- design-preview1 同一の ? 使い方ガイド & 設定アイコン -->
+      <!-- ? 使い方ガイド & 統一ユーザーアバター（マイページ・設定 FIX-250） -->
       <button type="button" id="dp-header-help-btn" class="dp-circle-btn is-help dp-util-hide-mob" onclick="openModal('notice')" title="使い方ガイド・お知らせ">?</button>
-      <a href="mypage.html" class="dp-circle-btn dp-util-hide-mob" id="top-user-chip" title="設定・マイページ">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <a href="mypage.html" class="dp-circle-btn dp-util-hide-mob" id="top-user-chip" title="マイページ・設定" aria-label="My Page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </a>
     </div>
   </div>
@@ -11291,7 +11295,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/class_vocab_data.js?v=0694295273"></script>
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
-<script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
+<script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=3281698876"></script>
@@ -14256,6 +14260,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   function populateLvWbStudentSelect() {
     const sel = document.getElementById('lv-wb-student-select');
     if (!sel || !window.AppAuth || typeof window.AppAuth.getStudents !== 'function') return;
+    // Privacy guard (FIX-250): Never expose other students' names/IDs to non-teacher users
+    const isTeacherUser = (typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher());
+    if (!isTeacherUser) {
+      sel.innerHTML = '';
+      sel.style.display = 'none';
+      return;
+    }
+    sel.style.display = '';
     const prev = sel.value;
     const activeSt = (typeof window.AppAuth.getCurrentStudent === 'function') ? window.AppAuth.getCurrentStudent() : null;
     const activeSid = (activeSt && activeSt.id !== 'haku' && activeSt.id !== 'admin') ? activeSt.id : '';
@@ -15848,8 +15860,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
     if (unlockedStages === 0) unlockedStages = 1;
 
+    const totalLessonsCount = 78;
     const heroLessons = document.getElementById('hero-completed-lessons');
-    if (heroLessons) heroLessons.textContent = `${completedCount} / 60`;
+    if (heroLessons) heroLessons.textContent = `${completedCount} / ${totalLessonsCount}`;
 
     const heroVocab = document.getElementById('hero-saved-vocab');
     if (heroVocab) heroVocab.textContent = savedVocab;
@@ -15858,17 +15871,19 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (headerSavedCount) headerSavedCount.textContent = savedVocab;
 
     const heroUnlocked = document.getElementById('hero-unlocked-stages');
-    if (heroUnlocked) heroUnlocked.textContent = `${unlockedStages} / 12`;
+    if (heroUnlocked) heroUnlocked.textContent = `${unlockedStages} / 14`;
 
-    const pct = Math.min(100, Math.round((completedCount / 60) * 100));
+    const pct = Math.min(100, Math.round((completedCount / totalLessonsCount) * 100));
     const mainBar = document.getElementById('main-progress-bar');
     if (mainBar) mainBar.style.width = pct + '%';
 
     const isEnUi = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
     const mainText = document.getElementById('main-progress-text');
     if (mainText) mainText.textContent = isEnUi
-      ? `${completedCount} / 60 lessons completed (${pct}%)`
-      : `${completedCount} / 60 レッスン完了 (${pct}%)`;
+      ? `${completedCount} / ${totalLessonsCount} lessons completed (${pct}%)`
+      : `${completedCount} / ${totalLessonsCount} レッスン完了 (${pct}%)`;
+
+    syncTopUserAvatarChip();
 
     if (typeof Auth !== 'undefined') {
       const user = Auth.getCurrentUser();
@@ -15878,6 +15893,24 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (pointsEl) pointsEl.textContent = `${user ? user.points : 120} pt`;
     }
   }
+
+  function syncTopUserAvatarChip() {
+    const chip = document.getElementById('top-user-chip');
+    if (!chip) return;
+    const auth = window.AppAuth;
+    const u = (auth && typeof auth.getCurrentUser === 'function') ? auth.getCurrentUser() : null;
+    if (u && u.name) {
+      const ch = String(u.name).trim().charAt(0).toUpperCase() || 'U';
+      chip.textContent = ch;
+      chip.classList.add('is-avatar-logged');
+      chip.title = `${u.name} — マイページ・設定`;
+    } else {
+      chip.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+      chip.classList.remove('is-avatar-logged');
+      chip.title = 'マイページ・設定';
+    }
+  }
+  window.addEventListener('haku-auth-synced', syncTopUserAvatarChip);
 
   window.addEventListener('DOMContentLoaded', () => {
     initGlobalTextSelectionHandler();

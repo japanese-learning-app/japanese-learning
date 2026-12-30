@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy-main: #1E5989;
-    --navy-dark: #143D5E;
+    --navy-main: #2F4066;
+    --navy-dark: #22304F;
     --teal-bg: #F0FAFA;
     --teal-border: #82CBD3;
     --teal-text: #196168;
@@ -21,17 +21,17 @@
     --pink-text: #8E3A4F;
     --blue-bg: #EDF5FB;
     --blue-border: #89BFE0;
-    --blue-text: #1E5989;
+    --blue-text: #2F4066;
     --yellow-bg: #FFFDEB;
     --yellow-border: #F0D462;
     --yellow-text: #8C6500;
     --lavender-bg: #F3F1FA;
     --lavender-border: #9A8EC8;
     --card-bg: #FFFFFF;
-    --text-dark: #232C3A;
-    --text-sub: #576579;
-    --border-light: #E2E8F0;
-    --ruby-color: #C4688A;
+    --text-dark: #1E1F26;
+    --text-sub: #4D648D;
+    --border-light: #D9DFEA;
+    --ruby-color: #64748B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -84,6 +84,23 @@
     transition: background 0.18s;
   }
   .header-mypage-btn:hover { background: rgba(255,255,255,0.36); }
+  .header-avatar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: 1.5px solid rgba(255,255,255,0.38);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: all 0.16s;
+  }
+  .header-avatar-btn:hover { background: #FFFFFF; color: var(--navy-main); border-color: #FFFFFF; }
 
   /* ---- Loading ---- */
   #loading-overlay {
@@ -407,7 +424,7 @@
 <!-- Loading -->
 <div id="loading-overlay">
   <div class="loading-spinner"></div>
-  <div class="loading-text">JLPT単語リストを読み込んでいます…<br><span style="font-size:0.76rem;opacity:0.7">Loading 8,334 words (五十音順)</span></div>
+  <div class="loading-text">JLPT単語リストを読み込んでいます…<br><span style="font-size:0.76rem;opacity:0.7">Loading 10,827 words (五十音順)</span></div>
 </div>
 
 <!-- Header -->
@@ -440,7 +457,10 @@
     </div>
     <div class="header-right">
       <div class="header-stat-badge" id="header-saved-count">🔖 マイリスト: 0語</div>
-      <div class="header-stat-badge" id="header-count">8,910 words</div>
+      <div class="header-stat-badge" id="header-count">10,827 words</div>
+      <a href="mypage.html" id="jlptv-header-avatar" class="header-avatar-btn" title="マイページ / My Page" aria-label="My Page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
     </div>
   </div>
 </header>
@@ -449,19 +469,19 @@
 <div class="level-tabs">
   <div class="level-tabs-inner">
     <button class="level-tab n5" id="tab-N5" onclick="switchLevel('N5')">
-      N5 <span class="level-tab-count">702 words</span>
+      N5 <span class="level-tab-count" id="tab-count-N5">863 words</span>
     </button>
     <button class="level-tab n4" id="tab-N4" onclick="switchLevel('N4')">
-      N4 <span class="level-tab-count">668 words</span>
+      N4 <span class="level-tab-count" id="tab-count-N4">844 words</span>
     </button>
     <button class="level-tab n3" id="tab-N3" onclick="switchLevel('N3')">
-      N3 <span class="level-tab-count">1,843 words</span>
+      N3 <span class="level-tab-count" id="tab-count-N3">1,923 words</span>
     </button>
     <button class="level-tab n2" id="tab-N2" onclick="switchLevel('N2')">
-      N2 <span class="level-tab-count">1,949 words</span>
+      N2 <span class="level-tab-count" id="tab-count-N2">3,521 words</span>
     </button>
     <button class="level-tab n1" id="tab-N1" onclick="switchLevel('N1')">
-      N1 <span class="level-tab-count">3,748 words</span>
+      N1 <span class="level-tab-count" id="tab-count-N1">3,676 words</span>
     </button>
   </div>
 </div>
@@ -568,8 +588,34 @@
   let filteredWords = [];
   let currentPage = 1;
 
+  function syncDynamicJlptCounts() {
+    if (typeof JLPT_VOCAB === 'undefined' || !JLPT_VOCAB) return;
+    let total = 0;
+    ['N5','N4','N3','N2','N1'].forEach(lv => {
+      const n = Array.isArray(JLPT_VOCAB[lv]) ? JLPT_VOCAB[lv].length : 0;
+      total += n;
+      const el = document.getElementById('tab-count-' + lv);
+      if (el) el.textContent = n.toLocaleString() + ' words';
+    });
+    const hdr = document.getElementById('header-count');
+    if (hdr && total > 0) hdr.textContent = total.toLocaleString() + ' words';
+  }
+
+  function syncJlptvAvatar() {
+    const av = document.getElementById('jlptv-header-avatar');
+    if (!av) return;
+    const u = (window.AppAuth && typeof window.AppAuth.getCurrentUser === 'function') ? window.AppAuth.getCurrentUser() : null;
+    if (u && u.name) {
+      av.textContent = String(u.name).trim().charAt(0).toUpperCase() || 'U';
+      av.title = `${u.name} — マイページ / My Page`;
+    }
+  }
+
   window.addEventListener('load', () => {
     document.getElementById('loading-overlay').classList.add('hidden');
+    syncDynamicJlptCounts();
+    syncJlptvAvatar();
+    window.addEventListener('haku-auth-synced', syncJlptvAvatar);
     updateHeaderSavedCount();
     const params = new URLSearchParams(window.location.search);
     const lvl = params.get('level');
