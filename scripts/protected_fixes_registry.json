@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 257,
-  "min_regression_checks": 270,
+  "min_protected_fixes": 258,
+  "min_regression_checks": 271,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1545,7 +1545,13 @@
       "id": "FIX-257",
       "category": "生徒別遅延ロード移行フラッシュカード(database/migrated_cards/<ID>.json・class_vocab_data.js非肥大・Firestore 1MB非圧迫)・Eliie(0010)＆ジウン(0016)移行・残り17名ID＆パスコード発行(0035〜0051・さんなし)",
       "requirement": "①user_progress.js・js/app.js・js/lesson_hub.js(+public/)へ生徒別遅延ロード移行カードエンジン(MIGRATED_CARDS_MANIFEST / ensureMigratedCardsLoaded / __HAKU_MIGRATED_CARDS_CACHE__ / card_mig_<sid>_*完全分離ガード)を実装し、database/class_vocab_data.jsを1バイトも増やさず、かつ静的移行カードをlocalStorage(haku_mylist_/haku_custom_cards_)やFirestoreへ一切書き出さずFIX-254の1MBパンク回避と完全両立しつつ、3画面(index/mypage/app)のマイリスト件数100%一致と削除(haku_removed_ids_)永続化を実現すること。②Eliie(0010: 2回/31語＋差分2枚)およびジウン(0016: 21回/236語＋差分71枚)をdatabase/migrated_reviews/{0010,0016}.json＆database/migrated_cards/{0010,0016}.json(+public/)へ移行し、既存カード(0010:37枚・0016:194語)を無傷維持すること。③Googleドキュメント残り17名(デイク〜ウジェ)へ重複ゼロの新ID(0035〜0051・名前「さん」なし・独立4桁PIN)をauth.js・user_progress.js・workers/tabito-api/src/index.jsへ登録し(0027邱園懿/0028Qibel/0031〜0034無傷)、Workers招待自動採番開始番号も51以降へ引き上げること",
-      "automated_check": "verify_all_regressions.py:G241 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html & index.html verifying zero card_mig_ bloat in class_vocab_data.js, all 17 new IDs 0035..0051 without 'さん', Eliie 0010 [2 rev / 39 cards / delete->38] & Jieun 0016 [21 rev / 265 cards / delete->264 / review deck launch], zero localStorage bloat, Colin 0020 strict isolation, and 0px overflow)"
+      "automated_check": "verify_all_regressions.py:G241 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html & index.html verifying zero card_mig_ bloat in class_vocab_data.js, all 16 new IDs 0035..0050 without 'さん', Eliie 0010 [2 rev / 39 cards / delete->38] & Jieun 0016 [21 rev / 265 cards / delete->264 / review deck launch], zero localStorage bloat, Colin 0020 strict isolation, and 0px overflow)"
+    },
+    {
+      "id": "FIX-258",
+      "category": "Tsai(既存0031)重複ID排除＆未登録Google Docs 16名(0035〜0050・さんなし・独立PIN・Workers maxSlot=50)厳密整合",
+      "requirement": "本番Firestore名簿(最大ID 0034 SIN LIN・既存0031 Tsai・別人のKen Wong確認済)との全件照合に基づき、Tsaiの重複仮IDをauth.js・user_progress.js・workers/tabito-api/src/index.js(+public/)から完全排除し、本当に未登録の16名のみへ0035(デイク)〜0050(ウジェ)の重複ゼロ・さんなし・独立16パスコードを発行すること。不要な0051を除去し、自動採番およびWorkers招待採番の次番号を0051(maxSlot=50)へ一致させること",
+      "automated_check": "verify_all_regressions.py:G242 (Static + Real Chrome E2E verifying zero Tsai duplicate in DEFAULT_STUDENTS/BUILTIN_LEGACY_STUDENTS, exact 16 newly issued IDs 0035..0050 without 'さん', zero 0051 residue, Workers maxSlot=50, and AppAuth.getNextStudentId()==='0051')"
     }
   ]
 }

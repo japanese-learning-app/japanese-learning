@@ -18590,8 +18590,8 @@ window.__E2E_BLOCK_FIRESTORE__ = true;
 (function() {
   const mockAuthUsers = {
     'haku@haku.local': 'haku_ppooii0099_sec',
-    '0052@haku.local': 'haku_old1_sec',
-    '0053@haku.local': 'haku_old2_sec'
+    '0051@haku.local': 'haku_old1_sec',
+    '0052@haku.local': 'haku_old2_sec'
   };
   const mockDocs = {
     haku: { mylist: { arrayValue: { values: [{ stringValue: 'card_0001' }] } } }
@@ -18687,7 +18687,7 @@ window.addEventListener('load', async () => {
     if (typeof window.dpSwitchHub === 'function') window.dpSwitchHub('teacher_students');
     await new Promise(r => setTimeout(r, 80));
 
-    // 1) 0052 & 0053 がクラウドで別パスワード使用済みの状態から新規追加 → 壊れた0052/0053を作らず自動で0054へ繰り上げ完了
+    // 1) 0051 & 0052 がクラウドで別パスワード使用済みの状態から新規追加 → 壊れた0051/0052を作らず自動で0053へ繰り上げ完了
     window.dpOpenAddStudentModal();
     await new Promise(r => setTimeout(r, 60));
     const addForm1 = document.getElementById('dp-add-student-form');
@@ -18700,18 +18700,18 @@ window.addEventListener('load', async () => {
 
     const st1 = window.__G202_CTRL__.getState();
     const list1 = auth.getStudents();
-    out.hasBroken0031 = list1.some(s => s && s.id === '0052');
-    out.hasBroken0032 = list1.some(s => s && s.id === '0053');
-    const stu0033 = list1.find(s => s && s.id === '0054');
+    out.hasBroken0031 = list1.some(s => s && s.id === '0051');
+    out.hasBroken0032 = list1.some(s => s && s.id === '0052');
+    const stu0033 = list1.find(s => s && s.id === '0053');
     out.assigned0033 = stu0033 && { id: stu0033.id, name: stu0033.name, lang: stu0033.lang, passcode: stu0033.passcode };
-    out.doc0033Name = st1.mockDocs['0054'] && st1.mockDocs['0054'].name && st1.mockDocs['0054'].name.stringValue;
-    out.doc0033Lang = st1.mockDocs['0054'] && st1.mockDocs['0054'].lang && st1.mockDocs['0054'].lang.stringValue;
+    out.doc0033Name = st1.mockDocs['0053'] && st1.mockDocs['0053'].name && st1.mockDocs['0053'].name.stringValue;
+    out.doc0033Lang = st1.mockDocs['0053'] && st1.mockDocs['0053'].lang && st1.mockDocs['0053'].lang.stringValue;
     out.modalClosedAfterAutoSkip = !document.getElementById('tm-modal-overlay');
     const toast1 = document.getElementById('tm-live-toast');
     out.autoSkipToast = toast1 ? toast1.textContent : '';
     out.nextIdAfterAutoSkip = auth.getNextStudentId();
 
-    // 2) 通信エラー時はモーダルを閉じずに日本語エラー＆対処法を表示し、壊れ登録ゼロ＆入力保持 → 再試行で0055成功
+    // 2) 通信エラー時はモーダルを閉じずに日本語エラー＆対処法を表示し、壊れ登録ゼロ＆入力保持 → 再試行で0054成功
     window.__G202_CTRL__.setFailNetworkOnce(true);
     window.dpOpenAddStudentModal();
     await new Promise(r => setTimeout(r, 60));
@@ -18727,22 +18727,22 @@ window.addEventListener('load', async () => {
     out.addErrVisible = !!(errBox2 && errBox2.classList.contains('is-visible'));
     out.addErrText = errBox2 ? errBox2.textContent.trim() : '';
     out.namePreservedOnFail = addForm2.querySelector('input[name="name"]').value;
-    out.hasBroken0034BeforeRetry = auth.getStudents().some(s => s && s.id === '0055');
+    out.hasBroken0034BeforeRetry = auth.getStudents().some(s => s && s.id === '0054');
     out.overflowOnAddErr = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
 
-    // そのまま再試行で0055登録成功
+    // そのまま再試行で0054登録成功
     await window.dpSubmitAddStudent({ preventDefault() {}, target: addForm2 });
     await new Promise(r => setTimeout(r, 80));
     out.modalClosedAfterRetry = !document.getElementById('tm-modal-overlay');
-    out.has0034AfterRetry = auth.getStudents().some(s => s && s.id === '0055' && s.name === 'Mina' && s.lang === 'ko');
+    out.has0034AfterRetry = auth.getStudents().some(s => s && s.id === '0054' && s.name === 'Mina' && s.lang === 'ko');
 
     // 3) 編集モーダルでFirebase別パスワード衝突時はモーダルを閉じずに日本語エラー(既に Firebase に別パスワードで登録済み)を表示
-    window.__G202_CTRL__.setForceEditConflictSid('0054');
-    window.dpOpenEditStudentModal('0054');
+    window.__G202_CTRL__.setForceEditConflictSid('0053');
+    window.dpOpenEditStudentModal('0053');
     await new Promise(r => setTimeout(r, 60));
     const editForm = document.querySelector('#tm-modal-overlay form');
     editForm.querySelector('input[name="passcode"]').value = '5566';
-    await window.dpSubmitEditStudent({ preventDefault() {}, target: editForm }, '0054');
+    await window.dpSubmitEditStudent({ preventDefault() {}, target: editForm }, '0053');
     await new Promise(r => setTimeout(r, 80));
 
     const editErrBox = document.getElementById('dp-edit-student-error');
@@ -18752,20 +18752,20 @@ window.addEventListener('load', async () => {
     out.overflowOnEditErr = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
     window.__G202_CTRL__.setForceEditConflictSid('');
 
-    // 4) まっさらな生徒スマホ(localStorage全消去)から自動繰り上げID 0054 / 1207 でログイン → Ken Wong / zh_CN が反映
+    // 4) まっさらな生徒スマホ(localStorage全消去)から自動繰り上げID 0053 / 1207 でログイン → Ken Wong / zh_CN が反映
     auth.logout();
     localStorage.clear();
-    const stuLogin = await auth.login('0054', '1207');
+    const stuLogin = await auth.login('0053', '1207');
     out.student0033Login = stuLogin && { id: stuLogin.id, name: stuLogin.name, lang: stuLogin.lang };
 
-    // 5) 先生の別端末(localStorage全消去)復元後も 0052/0053 を再採番せず 0056 になること
+    // 5) 先生の別端末(localStorage全消去)復元後も 0051/0052 を再採番せず 0055 になること
     auth.logout();
     localStorage.clear();
     await auth.login('haku', 'ppooii0099');
     await auth.syncTeacherRosterFromCloud({ force: true });
     out.nextIdAfterCloudRestore = auth.getNextStudentId();
-    out.restoredHas0033 = auth.getStudents().some(s => s && s.id === '0054' && s.name === 'Ken Wong');
-    out.restoredHasBroken0032 = auth.getStudents().some(s => s && s.id === '0053');
+    out.restoredHas0033 = auth.getStudents().some(s => s && s.id === '0053' && s.name === 'Ken Wong');
+    out.restoredHasBroken0032 = auth.getStudents().some(s => s && s.id === '0052');
     out.ok = true;
   } catch (e) {
     out.errs.push(String((e && e.message) || e));
@@ -18802,14 +18802,14 @@ window.addEventListener('load', async () => {
                 _m202 = re.search(r'<div id="__g202_res__">([\s\S]*?)</div>', _r202.stdout)
                 _res202 = json.loads(_html202.unescape(_m202.group(1))) if _m202 else None
                 if (not _res202 or not _res202.get('ok') or _res202.get('errs')
-                    or _res202.get('initialNextId') != '0052'
+                    or _res202.get('initialNextId') != '0051'
                     or _res202.get('hasBroken0031') or _res202.get('hasBroken0032')
                     or (_res202.get('assigned0033') or {}).get('name') != 'Ken Wong'
                     or (_res202.get('assigned0033') or {}).get('lang') != 'zh_CN'
                     or _res202.get('doc0033Name') != 'Ken Wong' or _res202.get('doc0033Lang') != 'zh_CN'
                     or not _res202.get('modalClosedAfterAutoSkip')
-                    or '0054' not in (_res202.get('autoSkipToast') or '')
-                    or _res202.get('nextIdAfterAutoSkip') != '0055'
+                    or '0053' not in (_res202.get('autoSkipToast') or '')
+                    or _res202.get('nextIdAfterAutoSkip') != '0054'
                     or not _res202.get('modalKeptOpenOnFail') or not _res202.get('addErrVisible')
                     or '通信エラー' not in (_res202.get('addErrText') or '')
                     or _res202.get('namePreservedOnFail') != 'Mina'
@@ -18820,7 +18820,7 @@ window.addEventListener('load', async () => {
                     or 'INVALID_LOGIN_CREDENTIALS' in (_res202.get('editErrText') or '')
                     or (_res202.get('student0033Login') or {}).get('name') != 'Ken Wong'
                     or (_res202.get('student0033Login') or {}).get('lang') != 'zh_CN'
-                    or _res202.get('nextIdAfterCloudRestore') != '0056'
+                    or _res202.get('nextIdAfterCloudRestore') != '0055'
                     or not _res202.get('restoredHas0033') or _res202.get('restoredHasBroken0032')
                     or _res202.get('overflowOnAddErr', 99) > 2 or _res202.get('overflowOnEditErr', 99) > 2):
                     g202_issues.append(f"実Chrome E2E 既存ID衝突自動回避＆モーダルエラー表示(G202 {_ws202}): {_res202}")
@@ -26246,15 +26246,15 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
     _auth241 = read_text('auth.js')
     _up241 = read_text('user_progress.js')
     _wk241 = read_text('workers/tabito-api/src/index.js')
-    _new17_expected = [
+    _new16_expected = [
         ('0035', 'デイク', 'ko', '4827'), ('0036', 'あや', 'zh_TW', '7194'), ('0037', 'あきな', 'zh_HK', '5362'),
         ('0038', 'Eva', 'zh_TW', '8419'), ('0039', 'けん', 'zh_TW', '2947'), ('0040', 'HIRO', 'zh_HK', '6183'),
         ('0041', 'Sandy', 'zh_HK', '9256'), ('0042', 'コウ', 'zh_TW', '3714'), ('0043', 'りか', 'zh_TW', '6829'),
-        ('0044', 'Fenny', 'zh_TW', '5148'), ('0045', 'Tsai', 'zh_TW', '8392'), ('0046', '江', 'zh_TW', '2675'),
-        ('0047', 'Vincent', 'zh_HK', '7438'), ('0048', '翔', 'zh_TW', '4916'), ('0049', 'Poyu', 'zh_HK', '9524'),
-        ('0050', 'Ricky', 'zh_TW', '3861'), ('0051', 'ウジェ', 'ko', '6279'),
+        ('0044', 'Fenny', 'zh_TW', '5148'), ('0045', '江', 'zh_TW', '2675'), ('0046', 'Vincent', 'zh_HK', '7438'),
+        ('0047', '翔', 'zh_TW', '4916'), ('0048', 'Poyu', 'zh_HK', '9524'), ('0049', 'Ricky', 'zh_TW', '3861'),
+        ('0050', 'ウジェ', 'ko', '6279'),
     ]
-    for _sid241, _nm241, _lg241, _pin241 in _new17_expected:
+    for _sid241, _nm241, _lg241, _pin241 in _new16_expected:
         if f'id: "{_sid241}", name: "{_nm241}", lang: "{_lg241}", passcode: "{_pin241}"' not in _auth241:
             g241_issues.append(f"auth.js に {_sid241} {_nm241} が不足または不一致")
         if f"'{_sid241}': '{_pin241}'" not in _up241:
@@ -26340,11 +26340,11 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
               const colMl = window.UserProgress.getUnifiedMylist();
               out.colinIsolated = colMl.length === 83 && !colMl.some(v => v && String(v.id || '').startsWith('card_mig_')) && window.LessonHub.getStoredReviewsForStudent('0020').length === 0;
 
-              // 4) New issued student 0035..0051 present without 'さん'
+              // 4) New issued students 0035..0050 present without 'さん' (Tsai uses existing 0031)
               const allStu = window.AppAuth.getStudents();
               const s35 = allStu.find(s => s && s.id === '0035');
-              const s51 = allStu.find(s => s && s.id === '0051');
-              out.new17Present = !!(s35 && s35.name === 'デイク' && s35.lang === 'ko' && s51 && s51.name === 'ウジェ' && s51.lang === 'ko');
+              const s50 = allStu.find(s => s && s.id === '0050');
+              out.new17Present = !!(s35 && s35.name === 'デイク' && s35.lang === 'ko' && s50 && s50.name === 'ウジェ' && s50.lang === 'ko');
 
               localStorage.clear();
               out.ok = true;
@@ -26439,8 +26439,94 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         hints=('database/migrated_cards/0010.json', 'database/migrated_cards/0016.json', 'database/migrated_reviews/0010.json', 'database/migrated_reviews/0016.json', 'auth.js', 'user_progress.js', 'js/app.js', 'js/lesson_hub.js', 'workers/tabito-api/src/index.js'),
         issues=g241_issues, run_fn=_e2e_run_G241,
         only_if_static_ok=True,
-        fail_fn=lambda g241_issues=g241_issues: fail("G241: 生徒別遅延ロード移行フラッシュカード(migrated_cards)・Eliie(0010)＆ジウン(0016)移行・残り17名ID発行(0035〜0051) 実Chrome E2E (FIX-257)", "; ".join(g241_issues[:5])),
-        ok_fn=lambda: ok("G241: 生徒別遅延ロード移行フラッシュカード(database/migrated_cards/<ID>.json・class_vocab_data.js非肥大・localStorage/Firestore非圧迫・削除永続)・Eliie(0010: 2回/39語)＆ジウン(0016: 21回/265語/カードで復習連動)・残り17名ID(0035〜0051・さんなし)＆Colin(0020)完全分離 PC1280/スマホ390 実Chrome E2E OK (FIX-257)"),
+        fail_fn=lambda g241_issues=g241_issues: fail("G241: 生徒別遅延ロード移行フラッシュカード(migrated_cards)・Eliie(0010)＆ジウン(0016)移行・未登録16名ID発行(0035〜0050) 実Chrome E2E (FIX-257)", "; ".join(g241_issues[:5])),
+        ok_fn=lambda: ok("G241: 生徒別遅延ロード移行フラッシュカード(database/migrated_cards/<ID>.json・class_vocab_data.js非肥大・localStorage/Firestore非圧迫・削除永続)・Eliie(0010: 2回/39語)＆ジウン(0016: 21回/265語/カードで復習連動)・未登録16名ID(0035〜0050・さんなし)＆Colin(0020)完全分離 PC1280/スマホ390 実Chrome E2E OK (FIX-257)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G242] Tsai(既存0031)重複ID排除＆未登録Google Docs 16名(0035〜0050・さんなし・独立PIN・maxSlot=50)厳密整合 実Chrome E2E (FIX-258)
+    # -----------------------------------------------------------------
+    g242_issues = []
+    _auth242 = read_text('auth.js')
+    _up242 = read_text('user_progress.js')
+    _wk242 = read_text('workers/tabito-api/src/index.js')
+    if 'name: "Tsai"' in _auth242 or "name: 'Tsai'" in _wk242:
+        g242_issues.append("既存0031の Tsai が DEFAULT_STUDENTS / BUILTIN_LEGACY_STUDENTS に重複登録されています")
+    if 'id: "0051"' in _auth242 or "'0051'" in _up242 or "'0051':" in _wk242:
+        g242_issues.append("不要な 0051 が auth.js / user_progress.js / workers に残存しています")
+    if 'let maxSlot = 50;' not in _wk242:
+        g242_issues.append("workers/tabito-api/src/index.js の自動採番下限が let maxSlot = 50; になっていません")
+    _pins242 = [p for _, _, _, p in _new16_expected]
+    if len(set(_pins242)) != 16:
+        g242_issues.append("新規16名のパスコードに重複があります")
+    for _sid242, _nm242, _, _ in _new16_expected:
+        if 'さん' in _nm242:
+            g242_issues.append(f"{_sid242} の名前 {_nm242} に『さん』が含まれています")
+
+    def _e2e_run_G242():
+        import html as _html242, http.server as _hs242, threading as _th242
+        _g242_inj = r"""<script>
+        window.__g242_err = []; window.addEventListener('error', e => window.__g242_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g242_err };
+            try {
+              localStorage.clear();
+              const list = window.AppAuth ? window.AppAuth.getStudents() : [];
+              const new16 = list.filter(s => s && /^\d{4}$/.test(s.id) && Number(s.id) >= 35);
+              out.newCount = new16.length;
+              out.hasTsaiDup = list.some(s => s && String(s.name || '').trim().toLowerCase() === 'tsai');
+              out.has0051 = list.some(s => s && s.id === '0051');
+              out.hasSanSuffix = new16.some(s => String(s.name || '').includes('さん'));
+              out.firstNew = new16[0] ? `${new16[0].id}:${new16[0].name}` : '';
+              out.lastNew = new16[new16.length - 1] ? `${new16[new16.length - 1].id}:${new16[new16.length - 1].name}` : '';
+              out.nextAutoId = window.AppAuth ? window.AppAuth.getNextStudentId() : '';
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g242_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 300);
+        });
+        </script></body>"""
+        class _G242Handler(_hs242.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/app_g242.html':
+                    data = read_text('app.html').replace('</body>', _g242_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv242 = _hs242.ThreadingHTTPServer(('127.0.0.1', 0), _G242Handler)
+        _port242 = _srv242.server_address[1]
+        _th242.Thread(target=_srv242.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as _pd242:
+                _r242 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd242}',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                     '--virtual-time-budget=7000', '--dump-dom', f'http://127.0.0.1:{_port242}/app_g242.html'],
+                    capture_output=True, text=True, errors='replace', timeout=30
+                )
+            _m242 = re.search(r'<div id="__g242_res__">([\s\S]*?)</div>', _r242.stdout)
+            _res242 = json.loads(_html242.unescape(_m242.group(1))) if _m242 else None
+            if (not _res242 or not _res242.get('ok') or _res242.get('errs')
+                or _res242.get('newCount') != 16 or _res242.get('hasTsaiDup')
+                or _res242.get('has0051') or _res242.get('hasSanSuffix')
+                or _res242.get('firstNew') != '0035:デイク' or _res242.get('lastNew') != '0050:ウジェ'
+                or _res242.get('nextAutoId') != '0051'):
+                g242_issues.append(f"実Chrome E2E G242: {_res242}")
+        finally:
+            _srv242.shutdown()
+
+    _register_g_e2e(
+        'G242', tags=('auth', 'portal'),
+        hints=('auth.js', 'user_progress.js', 'workers/tabito-api/src/index.js'),
+        issues=g242_issues, run_fn=_e2e_run_G242,
+        only_if_static_ok=True,
+        fail_fn=lambda g242_issues=g242_issues: fail("G242: Tsai(既存0031)重複排除＆未登録16名ID(0035〜0050・さんなし・maxSlot=50)厳密整合 実Chrome E2E (FIX-258)", "; ".join(g242_issues[:5])),
+        ok_fn=lambda: ok("G242: Tsai(既存0031)重複ID排除・未登録Google Docs 16名(0035デイク〜0050ウジェ・さんなし・独立16PIN・0051未登録・自動採番0051開始) 実Chrome E2E OK (FIX-258)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

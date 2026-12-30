@@ -49,13 +49,12 @@
     { id: "0042", name: "コウ", lang: "zh_TW", passcode: "3714" },
     { id: "0043", name: "りか", lang: "zh_TW", passcode: "6829" },
     { id: "0044", name: "Fenny", lang: "zh_TW", passcode: "5148" },
-    { id: "0045", name: "Tsai", lang: "zh_TW", passcode: "8392" },
-    { id: "0046", name: "江", lang: "zh_TW", passcode: "2675" },
-    { id: "0047", name: "Vincent", lang: "zh_HK", passcode: "7438" },
-    { id: "0048", name: "翔", lang: "zh_TW", passcode: "4916" },
-    { id: "0049", name: "Poyu", lang: "zh_HK", passcode: "9524" },
-    { id: "0050", name: "Ricky", lang: "zh_TW", passcode: "3861" },
-    { id: "0051", name: "ウジェ", lang: "ko", passcode: "6279" }
+    { id: "0045", name: "江", lang: "zh_TW", passcode: "2675" },
+    { id: "0046", name: "Vincent", lang: "zh_HK", passcode: "7438" },
+    { id: "0047", name: "翔", lang: "zh_TW", passcode: "4916" },
+    { id: "0048", name: "Poyu", lang: "zh_HK", passcode: "9524" },
+    { id: "0049", name: "Ricky", lang: "zh_TW", passcode: "3861" },
+    { id: "0050", name: "ウジェ", lang: "ko", passcode: "6279" }
   ];
 
   // 全画面・user_progress.js・js/app.js で共有する認証失敗クールダウン（裏側の失敗連打によるFirebase一時ロック防止）
