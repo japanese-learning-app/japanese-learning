@@ -1694,8 +1694,8 @@
 </footer>
 
 <!-- 1,507 Questions Dataset (Ruby付き) & Similar Grammar Dictionary -->
-<script src="auth.js?v=7585157382"></script>
-<script src="user_progress.js?v=6666386111"></script>
+<script src="auth.js?v=6501741169"></script>
+<script src="user_progress.js?v=6693530202"></script>
 <script src="database/jlpt_n1_grammar_quiz_data.js?v=7590742731"></script>
 <script src="database/jlpt_similar_grammar_dict.js?v=0988685532"></script>
 <script src="database/jlpt_n1_vocab_full_data.js?v=6358019372" defer></script>
@@ -1847,11 +1847,13 @@
   let activeModalData = null;
 
   function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2000);
+    const s = String(msg || '');
+    const isErr = !/全問正解/.test(s) && /[⚠️❌]|失敗|エラー|ありません|入力してください|見つかりません/.test(s);
+    const isAuthOrMilestone = /授業対象|生徒未選択|先生画面|通常画面|ログイン|ログアウト|Logged in|Logged out|新規生徒|板書|復習ノート|日記|宿題/.test(s);
+    if (!isErr && !isAuthOrMilestone) return;
+    if (window.UserProgress && typeof window.UserProgress.showSaveToast === 'function') {
+      window.UserProgress.showSaveToast(s, isErr ? 'error' : 'success');
+    }
   }
 
   // Populate Grammar Dropdown

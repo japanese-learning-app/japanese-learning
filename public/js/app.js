@@ -6310,37 +6310,37 @@
     return nativeEx || enEx || '';
   }
 
-  // --- Toast Notification ---
-  function showToast(msg, durationMs) {
+  // --- Toast Notification (FIX-247: 縦40%付近・通常=セージ案A・エラー=ピンク案1) ---
+  function showToast(msg, durationMs, variant) {
     const toast = document.getElementById('toastNotification');
     if (!toast) return;
     const raw = String(msg || '');
-    const isErr = /[⚠️❌]|エラー|失敗|検出されません|入力してください|見つかりません/.test(raw);
-    const isInfo = !isErr && /解除|削除|シャッフル|ログアウト|切り替|設定|開始|表示|非表示|有効|同期中|Removed|Shuffled|Logged out|Loaded|Reviewing/.test(raw);
-    const isSuccess = !isErr && !isInfo && /追加|保存|完了|登録|同期|作成|Added|Saved/.test(raw);
-    const displayText = (isSuccess && !/^[✅✨⭐☁️💾🎉]/.test(raw)) ? `✅ ${raw}` : raw;
-    toast.textContent = displayText;
-    toast.setAttribute('data-variant', isErr ? 'error' : (isSuccess ? 'success' : 'info'));
+    const isErr = variant === 'error' || (variant !== 'success' && (/[⚠️❌]|エラー|失敗|検出されません|入力してください|見つかりません|既に使用されています|ありません|必要です|Invalid|Please log in|No cards|No words/.test(raw)));
+    const cleanText = raw.replace(/^\s*(?:⚠️|❌|✅|🎓|✨|☁️)\s*/u, '');
+    const icoBg = isErr ? '#B86B80' : '#568875';
+    const icoSvg = isErr
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    toast.innerHTML = `<span style="width:20px;height:20px;border-radius:999px;background:${icoBg};color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">${icoSvg}</span><span>${escapeHtml(cleanText)}</span>`;
+    toast.setAttribute('data-variant', isErr ? 'error' : 'success');
+    toast.style.top = '40%';
+    toast.style.left = '50%';
+    toast.style.transform = 'translate(-50%, -50%)';
     if (isErr) {
-      toast.style.background = '#991B1B';
-      toast.style.color = '#FFFFFF';
-      toast.style.borderColor = '#FCA5A5';
-      toast.style.boxShadow = '0 12px 30px rgba(153, 27, 27, 0.30)';
-    } else if (isSuccess) {
+      toast.style.background = '#FDF3F6';
+      toast.style.color = '#6F2F42';
+      toast.style.borderColor = '#E0B2BF';
+      toast.style.boxShadow = '0 10px 26px rgba(111, 47, 66, 0.14)';
+    } else {
       toast.style.background = '#EFF7F3';
       toast.style.color = '#23493C';
       toast.style.borderColor = '#9FC4B5';
-      toast.style.boxShadow = '0 10px 26px rgba(38, 77, 63, 0.14)';
-    } else {
-      toast.style.background = '#1E293B';
-      toast.style.color = '#FFFFFF';
-      toast.style.borderColor = '#64748B';
-      toast.style.boxShadow = '0 10px 26px rgba(15, 23, 42, 0.28)';
+      toast.style.boxShadow = '0 10px 26px rgba(38, 77, 63, 0.16)';
     }
     toast.classList.remove('opacity-0');
     toast.classList.add('opacity-100', 'pointer-events-none');
     clearTimeout(toast._toastTimer);
-    const ms = Number(durationMs) > 0 ? Number(durationMs) : (isErr ? 4800 : (isSuccess ? 3800 : 2800));
+    const ms = Number(durationMs) > 0 ? Number(durationMs) : (isErr ? 4800 : 3400);
     toast._toastTimer = setTimeout(() => {
       toast.classList.remove('opacity-100');
       toast.classList.add('opacity-0', 'pointer-events-none');
@@ -7544,7 +7544,6 @@
         activeDeck = shuffleArray(activeDeck);
         currentIndex = 0;
         renderCurrentCard();
-        showToast(isJa ? '全単元をシャッフルしました！🔀' : 'Shuffled all curriculum cards! 🔀');
       });
     }
   }
@@ -8480,7 +8479,6 @@
           const mobLblSrc = document.getElementById('mobileFolderToggleLabel');
           if (mobLblSrc) mobLblSrc.textContent = card.word;
           renderCurrentCard();
-          showToast(currentLang === 'ja' ? `「${card.word}」のカードを表示しました（←で一覧に戻れます）` : `Loaded "${card.word}" flashcard (Tap ← to go back)`);
         };
 
         const playBtn = itemCard.querySelector('.btn-play-card');
@@ -11367,7 +11365,6 @@
         } catch (e) {}
         renderLostCardsReport();
         updateMylistBadge();
-        showToast(`${ids.length}件を削除しました`);
       });
     });
   }
@@ -11678,7 +11675,6 @@
     if (mylistSet.has(card.id)) {
       removeCardFromUnifiedMylist(card, card.word);
       saveMylistForCurrentStudent();
-      showToast(currentLang === 'ja' ? `「${card.word}」をマイリストから解除しました` : `Removed "${card.word}" from My List`);
       if (onComplete) onComplete(false);
       return;
     }
@@ -11811,7 +11807,6 @@
 
         const folderObj = mylistFolders.find(f => f.id === destFolderId);
         const folderName = folderObj ? folderObj.name : (currentLang === 'ja' ? '未分類' : 'Unfiled');
-        showToast(currentLang === 'ja' ? `「${card.word}」を「${folderName}」に保存しました ⭐` : `Saved "${card.word}" to ${folderName} ⭐`);
 
         closeModal();
         if (onComplete) onComplete(true);
@@ -12317,7 +12312,6 @@
 
     updateActiveDeck();
     renderFolderOverview();
-    showToast(`「${sectionTitle}」の学習を開始します`);
 
     // スマホ版ならスワイプ操作ガイドポップアップを表示
     checkAndShowSwipeGuide();
@@ -12349,7 +12343,6 @@
 
     updateActiveDeck();
     renderFolderOverview();
-    showToast(`${fc ? fc.title : 'このフォルダ'}の全単語を学習します`);
 
     // スマホ版ならスワイプ操作ガイドポップアップを表示
     checkAndShowSwipeGuide();
@@ -14912,7 +14905,6 @@
       if (!wasQuizWordInMylist && window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
         window.UserProgress.updateMylistItemMeta(quizCurrentQuestion.word || quizCurrentQuestion.id, { addedAt: new Date().toISOString() });
       }
-      showToast(isJa ? 'マイリストに追加しました' : 'Added to My List');
     }
     if (window.lucide && resultRow) lucide.createIcons({ root: resultRow });
 
@@ -16365,7 +16357,6 @@
         }
       } else {
         const handleLoginAs = async () => {
-          showToast(`生徒「${st.name}」のデータを同期中...`);
           await setStudent(st);
           renderAdminStudentList();
           switchView('mylist');
@@ -16401,7 +16392,6 @@
             students = students.filter(s => s.id !== st.id);
             safeLocalStorageSet('haku_students', JSON.stringify(students));
             renderAdminStudentList();
-            showToast(`生徒「${st.name}」を削除しました`);
           });
         }
       }
@@ -17247,7 +17237,6 @@
       drawerBtnOpenAdmin.addEventListener('click', () => {
         if (typeof closeMenuDrawer === 'function') closeMenuDrawer();
         switchView('admin');
-        showToast('ハク先生 管理画面を開きました');
       });
     }
 
@@ -17336,7 +17325,6 @@
       isFuriganaEnabled = !isFuriganaEnabled;
       safeLocalStorageSet('haku_furigana_enabled', isFuriganaEnabled ? 'true' : 'false');
       updateFuriganaUi();
-      showToast(isFuriganaEnabled ? 'ふりがなを表示します（ON）' : 'ふりがなを非表示にしました（OFF）');
     }
 
     const btnToggleFuri = document.getElementById('btnToggleFurigana');
@@ -17360,7 +17348,6 @@
       isAutoAudioEnabled = !isAutoAudioEnabled;
       safeLocalStorageSet('haku_auto_audio_enabled', isAutoAudioEnabled ? 'true' : 'false');
       updateAutoAudioUi();
-      showToast(isAutoAudioEnabled ? '音声自動再生を有効にしました（ON 🔊）' : '音声自動再生を解除しました（OFF 🔇）');
       if (isAutoAudioEnabled && activeDeck[currentIndex]) {
         const card = activeDeck[currentIndex];
         if (!isCardFlipped) {
@@ -17501,7 +17488,6 @@
       renderCurrentCard();
       renderSidebarContent();
       loadFlashcardLangPack(currentLang);
-      showToast(currentLang === 'ja' ? '母国語を日本語に設定しました' : 'Native language updated');
     };
     if (drawerLangSelect) {
       drawerLangSelect.addEventListener('change', (e) => handleFlashcardLanguageChange(e.target.value));
@@ -17596,7 +17582,6 @@
         }
       }
       renderCurrentCard();
-      showToast(isReverseMode ? (currentLang === 'ja' ? '表面を英語に設定しました 🔀' : 'Front set to English 🔀') : (currentLang === 'ja' ? '表面を日本語に設定しました 🔀' : 'Front set to Japanese 🔀'));
     });
 
     // Folder & Unit Navigation Listeners
@@ -17622,7 +17607,6 @@
       activeDeck = shuffleArray(activeDeck);
       currentIndex = 0;
       renderCurrentCard();
-      showToast('Shuffled current deck 🔀');
     });
 
     // Shuffle ALL cards
@@ -17649,7 +17633,6 @@
       activeDeck = shuffleArray(activeDeck);
       currentIndex = 0;
       renderCurrentCard();
-      showToast(isJa ? '全単元をシャッフルしました！🔀' : 'Shuffled all curriculum cards! 🔀');
     });
 
     // Prev / Next Card Controls (PC/Tablet丸矢印 ＋ スマホ極小 ‹ 1/20 › ＆ スワイプ共通)
@@ -17660,7 +17643,6 @@
         currentIndex--;
         renderCurrentCard();
       } else {
-        showToast(currentLang === 'ja' ? '最初のカードです' : 'First card');
       }
     };
     const goNextCard = () => {
@@ -17672,7 +17654,6 @@
       } else {
         currentIndex = 0;
         renderCurrentCard();
-        showToast(currentLang === 'ja' ? '最初のカードに戻りました 🔄' : 'Back to first card 🔄');
       }
     };
 
@@ -17723,15 +17704,12 @@
         window.UserProgress.updateMylistItemMeta(card.word || card.id, patchLearned);
       }
 
-      showToast(currentLang === 'ja' ? `「${card.word}」を『覚えた！』に保存しました ✨` : `Saved "${card.word}" to Learned! ✨`);
-
       // 自動的に次のカードへ進む
       if (currentIndex < activeDeck.length - 1) {
         currentIndex++;
         renderCurrentCard();
       } else {
         renderCurrentCard();
-        showToast(currentLang === 'ja' ? '最後のカードです！お疲れ様でした 🎉' : 'Last card! Great job 🎉');
       }
     }
 
@@ -17758,15 +17736,12 @@
         window.UserProgress.updateMylistItemMeta(card.word || card.id, patchReview);
       }
 
-      showToast(currentLang === 'ja' ? `「${card.word}」を『もう一度！』に保存しました 🔁` : `Saved "${card.word}" to Review again! 🔁`);
-
       // 自動的に次のカードへ進む
       if (currentIndex < activeDeck.length - 1) {
         currentIndex++;
         renderCurrentCard();
       } else {
         renderCurrentCard();
-        showToast(currentLang === 'ja' ? '最後のカードです！もう一度復習しましょう 🔁' : 'Last card! Review again 🔁');
       }
     }
 
@@ -18257,7 +18232,6 @@
         fcMlState.selectedDate = null;
         saveMylistForCurrentStudent();
         renderMylistView();
-        showToast(isJa ? `フォルダ「${trimmed}」を作成しました` : `Created folder "${trimmed}"`);
       });
     }
 
@@ -18292,7 +18266,6 @@
         if (askItems.length === 0) return;
         const lines = askItems.map(i => `・${i.word}${i.reading ? `（${i.reading}）` : ''}${i.askMemo ? `：${i.askMemo}` : ''}`).join('\n');
         try { navigator.clipboard.writeText(lines); } catch (e) {}
-        showToast(currentLang === 'ja' ? `${askItems.length}件の質問リストをコピーしました` : `Copied ${askItems.length} question items`);
       });
     }
     const btnFcMlMob = document.getElementById('btnFcMylistMobileSidebar');
@@ -18321,7 +18294,6 @@
         folder.name = newName.trim();
         saveMylistForCurrentStudent();
         renderMylistView();
-        showToast('Folder renamed ✨');
       });
     }
 
@@ -18347,7 +18319,6 @@
         fcMlState.selectedDate = null;
         saveMylistForCurrentStudent();
         renderMylistView();
-        showToast('Folder deleted');
       });
     }
 
@@ -18389,7 +18360,6 @@
       const mobLblMy2 = document.getElementById('mobileFolderToggleLabel');
       if (mobLblMy2) mobLblMy2.textContent = scopeName;
       renderCurrentCard();
-      showToast(isJa ? `「${scopeName}」の練習カードを開始します` : `Practicing "${scopeName}" cards`);
     });
 
     // Mylist Test button (Quizzes exact currently filtered list — date / status / folder)
@@ -18825,7 +18795,6 @@
         renderAdminStudentList();
         if (cloudPwdOk) {
           editStudentModal.classList.add('hidden');
-          showToast(`生徒「${newName}」（ID: ${studentId}）の情報を更新しました！✏️✨`);
         } else {
           const errInfo = cloudPwdErrInfo || (window.AppAuth && typeof window.AppAuth.formatCloudSyncError === 'function'
             ? window.AppAuth.formatCloudSyncError({ reason: cloudPwdReason, authOk: false }, studentId)
@@ -20879,14 +20848,12 @@
     if (existingId) {
       removeCardFromUnifiedMylist(existingId, w.word);
       saveMylistForCurrentStudent();
-      showToast(currentLang === 'ja' ? `「${w.word}」をマイリストから解除しました` : `Removed "${w.word}" from My List`);
     } else {
       mylistSet.add(cardId);
       saveMylistForCurrentStudent();
       if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
         window.UserProgress.updateMylistItemMeta(w.word || cardId, { addedAt: new Date().toISOString() });
       }
-      showToast(currentLang === 'ja' ? `追加が完了しました！「${w.word}」をマイリストに保存しました` : `Added "${w.word}" to My List ⭐`);
     }
 
     updateJlptHeaderSavedCount();
@@ -21180,14 +21147,12 @@
     if (existingId) {
       removeCardFromUnifiedMylist(existingId, word);
       saveMylistForCurrentStudent();
-      showToast(currentLang === 'ja' ? `「${word}」をマイリストから解除しました` : `Removed "${word}" from My List`);
     } else {
       mylistSet.add(cardId);
       saveMylistForCurrentStudent();
       if (window.UserProgress && typeof window.UserProgress.updateMylistItemMeta === 'function') {
         window.UserProgress.updateMylistItemMeta(word || cardId, { addedAt: new Date().toISOString() });
       }
-      showToast(currentLang === 'ja' ? `追加が完了しました！「${word}」をマイリストに保存しました` : `Added "${word}" to My List ⭐`);
     }
 
     updateJlptModalSaveBtn();
@@ -21236,7 +21201,6 @@
 
     switchView('flashcards');
     updateActiveDeck();
-    showToast(currentLang === 'ja' ? `JLPT ${level} の単語（${activeDeck.length}語）を読み込みました！` : `Loaded JLPT ${level} words (${activeDeck.length} words)!`);
   }
 
   // グローバル露出（インラインイベント等からの呼出用）
@@ -21552,7 +21516,6 @@
     if (mobLbl) mobLbl.textContent = scopeName;
     _renderLessonReviewBanner(effectiveDate, effectiveTitle, targetCards.length);
     renderCurrentCard();
-    showToast(isJa ? `「${scopeName}」（${targetCards.length}語）の復習カードを開始します` : `Reviewing ${targetCards.length} cards from "${scopeName}"`);
     return true;
   }
 

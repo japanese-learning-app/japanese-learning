@@ -18842,7 +18842,7 @@ window.addEventListener('load', async () => {
     if _g203_app != _g203_pub_app or _g203_app != _g203_mob_app:
         g203_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
 
-    for _tok203_up in ('notifyMylistSavedToast', '追加が完了しました！', 'z-index: 2147483000', 'window.UserProgress.showSaveToast', 'hsc-saved-badge'):
+    for _tok203_up in ('notifyMylistSavedToast', 'z-index: 2147483000', 'window.UserProgress.showSaveToast', 'hsc-saved-badge'):
         if _tok203_up not in _g203_up:
             g203_issues.append(f"user_progress.js に {_tok203_up} が見つかりません")
     for _tok203_app in ('dp-tm-quickword-status', 'dp-tm-batch-status', 'dpTeacherQuickWordNoticeMap', 'tm-done-banner', 'z-index: 2147483000', '追加が完了しました！'):
@@ -18854,7 +18854,7 @@ window.addEventListener('load', async () => {
     for _tok203_fc in ('toast._toastTimer', '追加が完了しました！'):
         if _tok203_fc not in _g203_fc:
             g203_issues.append(f"js/app.js に {_tok203_fc} が見つかりません")
-    for _tok203_lh in ('z-index:2147483000', 'addedWords', '追加が完了しました！'):
+    for _tok203_lh in ('z-index:2147483000', 'addedWords'):
         if _tok203_lh not in _g203_lh:
             g203_issues.append(f"js/lesson_hub.js に {_tok203_lh} が見つかりません")
 
@@ -18921,17 +18921,16 @@ window.addEventListener('load', async () => {
     out.batchOk = !!(batchRes && batchRes.ok && batchRes.count >= 1);
     out.batchBannerHasDone = !!(batchBanner && batchBanner.textContent.includes('追加が完了しました！') && batchBanner.textContent.includes('気配り'));
 
-    // 4) Direct UserProgress.addSavedVocab (辞書・テキスト・漢字など共通経路) -> top green toast auto-shown
+    // 4) Direct UserProgress.addSavedVocab (辞書・テキスト・漢字など共通経路) -> 単語追加トースト非表示（FIX-247）かつ保存自体は完了
+    const prevHsc = document.getElementById('haku-save-card-toast');
+    if (prevHsc) { prevHsc.classList.remove('is-show'); prevHsc.style.display = 'none'; }
     window.UserProgress.addSavedVocab({ word: '新幹線', reading: 'しんかんせん', meaning: 'bullet train', level: '辞書', source: 'portal' });
     await new Promise(r => setTimeout(r, 40));
     const hscToast1 = document.getElementById('haku-save-card-toast');
-    const hscStyle1 = hscToast1 ? getComputedStyle(hscToast1) : null;
-    const hscRect1 = hscToast1 ? hscToast1.getBoundingClientRect() : null;
-    out.directSaveToastVisible = !!(hscToast1 && hscToast1.classList.contains('is-show') && hscToast1.getAttribute('data-variant') === 'success' && hscToast1.textContent.includes('追加が完了しました！') && hscToast1.textContent.includes('新幹線'));
-    out.directSaveToastZ = hscStyle1 ? parseInt(hscStyle1.zIndex || '0', 10) : 0;
-    out.directSaveToastTop = hscRect1 ? Math.round(hscRect1.top) : 9999;
+    out.directSaveToastHidden = !(hscToast1 && hscToast1.classList.contains('is-show'));
+    out.directWordSaved = window.UserProgress.isVocabSaved('新幹線');
 
-    // 5) MylistSaveUI modal commit -> saved badge visible & completion toast shown
+    // 5) MylistSaveUI modal commit -> saved badge visible & 単語追加トースト非表示（FIX-247）
     window.UserProgress.openSaveCard({ word: '新幹線', reading: 'しんかんせん', meaning: 'bullet train', level: '辞書', source: 'portal' });
     await new Promise(r => setTimeout(r, 30));
     const badgeEl = document.getElementById('hsc-saved-badge');
@@ -18939,7 +18938,7 @@ window.addEventListener('load', async () => {
     document.getElementById('hsc-submit-btn').click();
     await new Promise(r => setTimeout(r, 40));
     const hscToast2 = document.getElementById('haku-save-card-toast');
-    out.modalCommitToastDone = !!(hscToast2 && hscToast2.classList.contains('is-show') && hscToast2.textContent.includes('追加が完了しました！') && hscToast2.textContent.includes('新幹線'));
+    out.modalCommitToastHidden = !(hscToast2 && hscToast2.classList.contains('is-show'));
 
     // 6) window.showToast fallback exists on app.html (previously undefined!)
     out.windowShowToastExists = (typeof window.showToast === 'function');
@@ -18969,7 +18968,7 @@ window.addEventListener('load', async () => {
     const toastZ = Number.isFinite(rawToastZ) ? rawToastZ : 0;
     const modalZ = Number.isFinite(rawModalZ) ? rawModalZ : 0;
     if (dictModal) { dictModal.classList.add('hidden'); dictModal.classList.remove('flex'); }
-    // Trigger toast via UserProgress.addSavedVocab (shared toast) AND verify #toastNotification sits above dictPopupModal
+    // Trigger word save via UserProgress.addSavedVocab -> 単語追加トースト非表示（FIX-247）かつ #toastNotification は dictPopupModal より最前面＆縦40%付近
     if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
       window.UserProgress.syncToCloud = async () => true;
       window.UserProgress.addSavedVocab({ word: '大丈夫', reading: 'だいじょうぶ', meaning: 'all right', level: 'N5', source: 'flashcard' });
@@ -18979,8 +18978,8 @@ window.addEventListener('load', async () => {
     out.toastZ = toastZ;
     out.modalZ = modalZ;
     out.toastAboveModal = (toastZ > modalZ && toastZ >= 2147483000);
-    out.toastTopPos = toastEl ? Math.round(toastEl.getBoundingClientRect().top) : 9999;
-    out.hscToastShown = !!(hscToast && hscToast.classList.contains('is-show') && hscToast.textContent.includes('追加が完了しました！') && hscToast.textContent.includes('大丈夫'));
+    out.toastCenterY = toastEl ? Math.round(toastEl.getBoundingClientRect().top + toastEl.getBoundingClientRect().height / 2) : 9999;
+    out.hscToastHidden = !(hscToast && hscToast.classList.contains('is-show'));
     out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
     out.ok = true;
   } catch (e) {
@@ -19015,11 +19014,8 @@ window.addEventListener('load', async () => {
     window.LessonHub.addSingleVocabToMylist(0);
     await new Promise(r => setTimeout(r, 50));
     const hubToast = document.getElementById('hub-toast-banner');
-    const hubStyle = hubToast ? getComputedStyle(hubToast) : null;
-    const hubRect = hubToast ? hubToast.getBoundingClientRect() : null;
-    out.hubToastVisible = !!(hubToast && hubToast.style.opacity === '1' && hubToast.getAttribute('data-variant') === 'success' && (hubToast.textContent.includes('追加が完了しました！') || hubToast.textContent.includes('Added!')));
-    out.hubToastZ = hubStyle ? parseInt(hubStyle.zIndex || '0', 10) : 0;
-    out.hubToastTop = hubRect ? Math.round(hubRect.top) : 9999;
+    out.hubWordSaved = !!(window.UserProgress && window.UserProgress.isVocabSaved('お疲れ様'));
+    out.hubWordToastHidden = !(hubToast && hubToast.style.opacity === '1');
     out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
     out.ok = true;
   } catch (e) {
@@ -19069,8 +19065,8 @@ window.addEventListener('load', async () => {
                     or not _res203a.get('pasteToastHidden')
                     or not _res203a.get('singleOk') or not _res203a.get('singleBannerHasDone') or not _res203a.get('singleToastHidden')
                     or not _res203a.get('batchOk') or not _res203a.get('batchBannerHasDone')
-                    or not _res203a.get('directSaveToastVisible') or _res203a.get('directSaveToastZ', 0) < 2147483000 or _res203a.get('directSaveToastTop', 999) > 100
-                    or not _res203a.get('modalSavedBadgeVisible') or not _res203a.get('modalCommitToastDone')
+                    or not _res203a.get('directSaveToastHidden') or not _res203a.get('directWordSaved')
+                    or not _res203a.get('modalSavedBadgeVisible') or not _res203a.get('modalCommitToastHidden')
                     or not _res203a.get('windowShowToastExists') or _res203a.get('overflow', 99) > 2):
                     g203_issues.append(f"実Chrome E2E app.html 完了通知＆バナー(G203 {_ws203}): {_res203a}")
 
@@ -19085,9 +19081,9 @@ window.addEventListener('load', async () => {
             _m203b = re.search(r'<div id="__g203_idx_res__">([\s\S]*?)</div>', _r203b.stdout)
             _res203b = json.loads(_html203.unescape(_m203b.group(1))) if _m203b else None
             if (not _res203b or not _res203b.get('ok') or _res203b.get('errs')
-                or not _res203b.get('toastAboveModal') or _res203b.get('toastTopPos', 999) > 100
-                or not _res203b.get('hscToastShown') or _res203b.get('overflow', 99) > 2):
-                g203_issues.append(f"実Chrome E2E index.html トースト最前面表示(G203): {_res203b}")
+                or not _res203b.get('toastAboveModal') or not (240 <= _res203b.get('toastCenterY', 0) <= 420)
+                or not _res203b.get('hscToastHidden') or _res203b.get('overflow', 99) > 2):
+                g203_issues.append(f"実Chrome E2E index.html トースト最前面＆縦40%表示(G203): {_res203b}")
 
             with tempfile.TemporaryDirectory() as _pd203c:
                 _r203c = subprocess.run(
@@ -19100,9 +19096,9 @@ window.addEventListener('load', async () => {
             _m203c = re.search(r'<div id="__g203_mp_res__">([\s\S]*?)</div>', _r203c.stdout)
             _res203c = json.loads(_html203.unescape(_m203c.group(1))) if _m203c else None
             if (not _res203c or not _res203c.get('ok') or _res203c.get('errs')
-                or not _res203c.get('hubToastVisible') or _res203c.get('hubToastZ', 0) < 2147483000
-                or _res203c.get('hubToastTop', 999) > 100 or _res203c.get('overflow', 99) > 2):
-                g203_issues.append(f"実Chrome E2E mypage.html 復習ノート追加トースト(G203): {_res203c}")
+                or not _res203c.get('hubWordSaved') or not _res203c.get('hubWordToastHidden')
+                or _res203c.get('overflow', 99) > 2):
+                g203_issues.append(f"実Chrome E2E mypage.html 復習ノート単語追加(G203): {_res203c}")
         finally:
             _srv203.shutdown()
 
@@ -23284,8 +23280,8 @@ window.addEventListener('load', () => {
         g227_issues.append("mypage.html に 'mp-th-cloud-google-status' が欠落")
     if 'id="mp-th-google-pill"' in _mp227:
         g227_issues.append("mypage.html ヘッダーに廃止要素 'mp-th-google-pill' が残存")
-    if '全画面の授業対象を' in _auth227:
-        g227_issues.append("auth.js に廃止トースト '全画面の授業対象を' が残存")
+    if '全画面の授業対象を' not in _auth227:
+        g227_issues.append("auth.js に生徒切替セージトースト '全画面の授業対象を' が見当たりません (FIX-247再有効化)")
 
     def _e2e_run_G227(g227_issues=g227_issues):
         import http.server as _hs227, threading as _th227, urllib.parse as _up227_url, shutil as _sh227
@@ -23337,11 +23333,12 @@ window.addEventListener('load', () => {
       await new Promise(r => setTimeout(r, 80));
       const fullbleedOffOnOtherTab = !document.body.classList.contains('dp-teacher-hub-fullbleed');
 
-      // 2) Switching target student produces NO floating top toast
+      // 2) Switching target student shows Pale Sage Plan A toast at ~40% vertical height (re-enabled per FIX-247)
       window.AppAuth.switchTeacherTargetStudent('0020');
       await new Promise(r => setTimeout(r, 50));
       const hscAfterSwitch = document.getElementById('haku-save-card-toast');
-      const switchNoToast = !(hscAfterSwitch && hscAfterSwitch.classList.contains('is-show'));
+      const hscSwCs = hscAfterSwitch ? getComputedStyle(hscAfterSwitch) : null;
+      const switchSageToast = !!(hscAfterSwitch && hscAfterSwitch.classList.contains('is-show') && hscSwCs && hscSwCs.backgroundColor === 'rgb(239, 247, 243)');
 
       // 3) Saving review note -> Pale Sage inline banner, NO top toast, NO 'ログイン済み生徒が見られます'
       window.dpSetTeacherRightTab('review');
@@ -23383,14 +23380,14 @@ window.addEventListener('load', () => {
       out.noTopbar = noTopbar;
       out.cloudStatusOk = cloudStatusOk;
       out.fullbleedOffOnOtherTab = fullbleedOffOnOtherTab;
-      out.switchNoToast = switchNoToast;
+      out.switchSageToast = switchSageToast;
       out.revNoToast = revNoToast;
       out.revPaleSage = revPaleSage;
       out.revCleanText = revCleanText;
       out.qwNoToast = qwNoToast;
       out.qwPaleSage = qwPaleSage;
       out.overflow = overflow;
-      out.ok = fullbleedOn && edgeToEdge && noOuterBorder && noTopbar && cloudStatusOk && fullbleedOffOnOtherTab && switchNoToast && revNoToast && revPaleSage && revCleanText && qwNoToast && qwPaleSage && overflow <= 2 && out.errs.length === 0;
+      out.ok = fullbleedOn && edgeToEdge && noOuterBorder && noTopbar && cloudStatusOk && fullbleedOffOnOtherTab && switchSageToast && revNoToast && revPaleSage && revCleanText && qwNoToast && qwPaleSage && overflow <= 2 && out.errs.length === 0;
     } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
     await fetch('/__g227_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
   }, 450);
@@ -23777,6 +23774,247 @@ import { createWorkerHandler, BUILTIN_LEGACY_STUDENTS } from '/workers/tabito-ap
         only_if_static_ok=True,
         fail_fn=lambda g230_issues=g230_issues: fail("G230: Workers既存30生徒(0001〜0030)引き継ぎ照合フォールバック＆同一生徒招待再開封200冪等化 実Chrome E2E (FIX-246)", "; ".join(g230_issues[:5])),
         ok_fn=lambda: ok("G230: Workers既存30生徒(0001〜0030)引き継ぎ照合フォールバック(teacherRoster未変更0023対応・変更済PIN上書き優先・削除生徒拒否・/api/me復元)＆同一生徒招待再開封200冪等化 実Chrome E2E OK (FIX-246)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G231] 全画面トースト刷新（縦40%付近配置・通常=セージ案A・エラー=ピンク案1・生徒切替再表示・単語追加/解除/マイリスト整理/カード操作/他生徒管理の非表示化）＋実Chrome E2E (FIX-247)
+    # -----------------------------------------------------------------
+    g231_issues = []
+    _up231 = read_text('user_progress.js')
+    _auth231 = read_text('auth.js')
+    _app231 = read_text('app.html')
+    _idx231 = read_text('index.html')
+    _fc231 = read_text('js/app.js')
+    _lh231 = read_text('js/lesson_hub.js')
+    if _up231 != read_text('public/user_progress.js'):
+        g231_issues.append("user_progress.js と public/user_progress.js が不一致")
+    if _auth231 != read_text('public/auth.js'):
+        g231_issues.append("auth.js と public/auth.js が不一致")
+    if _app231 != read_text('public/app.html') or _app231 != read_text('📱_日本語学習アプリ.html'):
+        g231_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _idx231 != read_text('public/index.html'):
+        g231_issues.append("index.html と public/index.html が不一致")
+    if _fc231 != read_text('public/js/app.js'):
+        g231_issues.append("js/app.js と public/js/app.js が不一致")
+    if _lh231 != read_text('public/js/lesson_hub.js'):
+        g231_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+    for _tok231 in ('top: 40%', '#EFF7F3', '#23493C', '#9FC4B5', '#568875', '#FDF3F6', '#6F2F42', '#E0B2BF', '#B86B80'):
+        if _tok231 not in _up231:
+            g231_issues.append(f"user_progress.js に新トースト仕様 '{_tok231}' が欠落")
+        if _tok231 not in _app231:
+            g231_issues.append(f"app.html に新トースト仕様 '{_tok231}' が欠落")
+    for _tok231_fc in ("toast.style.top = '40%'", '#EFF7F3', '#FDF3F6', '#B86B80', '#568875'):
+        if _tok231_fc not in _fc231:
+            g231_issues.append(f"js/app.js に新トースト仕様 '{_tok231_fc}' が欠落")
+    for _tok231_lh in ('top:40%', '#EFF7F3', '#FDF3F6', '#B86B80', '#568875'):
+        if _tok231_lh not in _lh231:
+            g231_issues.append(f"js/lesson_hub.js に新トースト仕様 '{_tok231_lh}' が欠落")
+    if '全画面の授業対象を' not in _auth231 or '先生画面に切り替えました' not in _auth231:
+        g231_issues.append("auth.js の生徒切替／画面切替トーストが再有効化されていません")
+    if '#991B1B' in _up231 or 'background: #991B1B' in _app231:
+        g231_issues.append("旧濃赤エラー色(#991B1B)がトーストに残存しています")
+    for _jlpt231 in ('jlpt_n5_vocab_cards.html', 'jlpt_n4_grammar_quiz.html', 'jlpt_n2_reading.html', 'jlpt_practice.html', '01_Stage1/Stage1-総復習.html'):
+        _jtxt231 = read_text(_jlpt231)
+        if 'window.UserProgress.showSaveToast' not in _jtxt231:
+            g231_issues.append(f"{_jlpt231} の showToast が統一フィルタ(UserProgress.showSaveToast)へ移行されていません")
+        _pub_j231 = os.path.join(REPO_ROOT, 'public', _jlpt231)
+        if os.path.exists(_pub_j231) and _jtxt231 != read_text('public/' + _jlpt231):
+            g231_issues.append(f"{_jlpt231} と public/{_jlpt231} が不一致")
+
+    def _e2e_run_G231(g231_issues=g231_issues):
+        import http.server as _hs231, threading as _th231, shutil as _sh231
+
+        _g231_app_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g231Errs = [];
+window.addEventListener('error', (e) => window.__g231Errs.push(String(e.message || e)));
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.removeItem('haku_teacher_student_view_mode');
+localStorage.removeItem('haku_teacher_preview_mode');
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g231Errs, vw: window.innerWidth, vh: window.innerHeight };
+    try {
+      if (window.UserProgress) window.UserProgress.syncToCloud = async () => true;
+      const vh = window.innerHeight || 800;
+
+      // 1) Student switch -> Sage Plan A toast at ~40% vertical height
+      window.AppAuth.switchTeacherTargetStudent('0020');
+      await new Promise(r => setTimeout(r, 40));
+      const hsc = document.getElementById('haku-save-card-toast');
+      const hscCs = hsc ? getComputedStyle(hsc) : null;
+      const hscRect = hsc ? hsc.getBoundingClientRect() : null;
+      const hscCenterY = hscRect ? (hscRect.top + hscRect.height / 2) : -1;
+      const swOk = !!(hsc && hsc.classList.contains('is-show')
+        && hsc.textContent.includes('全画面の授業対象を')
+        && hscCs.backgroundColor === 'rgb(239, 247, 243)'
+        && hscCs.color === 'rgb(35, 73, 60)'
+        && hscCs.borderTopColor === 'rgb(159, 196, 181)'
+        && hscCs.pointerEvents === 'none'
+        && parseInt(hscCs.zIndex || '0', 10) >= 2147483000
+        && hscCenterY >= vh * 0.30 && hscCenterY <= vh * 0.50);
+
+      // 2) Preview mode switch -> Sage Plan A toast at ~40%
+      window.AppAuth.setTeacherPreviewMode('general');
+      await new Promise(r => setTimeout(r, 30));
+      const modeOk = !!(hsc && hsc.classList.contains('is-show')
+        && hsc.textContent.includes('通常画面')
+        && getComputedStyle(hsc).backgroundColor === 'rgb(239, 247, 243)');
+      window.AppAuth.setTeacherPreviewMode('teacher');
+      await new Promise(r => setTimeout(r, 30));
+
+      // 3) Error toast via dpShowTmToast -> Pink Plan 1 at ~40% AND hides hsc toast (no overlap!)
+      window.dpOpenHub('teacher_students');
+      await new Promise(r => setTimeout(r, 40));
+      const qwForm = document.querySelector('#dp-panel-teacher_students form');
+      if (typeof window.dpSetTeacherRightTab === 'function') window.dpSetTeacherRightTab('quickWord');
+      await new Promise(r => setTimeout(r, 30));
+      const qwForm2 = document.querySelector('#dp-panel-teacher_students form');
+      if (qwForm2) {
+        const ta = qwForm2.querySelector('textarea[name="rawData"]');
+        if (ta) ta.value = '';
+        await window.dpSubmitTeacherQuickPaste({ preventDefault(){}, target: qwForm2 }, '0020');
+      }
+      await new Promise(r => setTimeout(r, 40));
+      const tmToast = document.getElementById('tm-live-toast');
+      const tmCs = tmToast ? getComputedStyle(tmToast) : null;
+      const tmRect = tmToast ? tmToast.getBoundingClientRect() : null;
+      const tmCenterY = tmRect ? (tmRect.top + tmRect.height / 2) : -1;
+      const errPinkOk = !!(tmToast && tmToast.classList.contains('is-visible')
+        && tmToast.getAttribute('data-variant') === 'error'
+        && tmCs.backgroundColor === 'rgb(253, 243, 246)'
+        && tmCs.color === 'rgb(111, 47, 66)'
+        && tmCs.borderTopColor === 'rgb(224, 178, 191)'
+        && tmCenterY >= vh * 0.30 && tmCenterY <= vh * 0.50);
+      const noOverlapOk = !(hsc && hsc.classList.contains('is-show'));
+
+      // Hide active toast before checking suppressed actions
+      if (tmToast) { tmToast.classList.remove('is-visible'); tmToast.style.opacity = '0'; }
+
+      // 4) Word save & Word remove & Mylist organize & Student review cancel -> ZERO floating toasts
+      window.UserProgress.addSavedVocab({ word: 'テスト語247', reading: 'てすとご', meaning: 'test word', level: '辞書', source: 'portal' });
+      window.UserProgress.toggleSaveVocab({ word: 'テスト語247' });
+      if (typeof window.dpCancelEditStudentReview === 'function') window.dpCancelEditStudentReview();
+      await new Promise(r => setTimeout(r, 40));
+      const suppressedOk = !(hsc && hsc.classList.contains('is-show'))
+        && !(tmToast && tmToast.classList.contains('is-visible'));
+
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.swOk = swOk;
+      out.hscCenterY = Math.round(hscCenterY);
+      out.modeOk = modeOk;
+      out.errPinkOk = errPinkOk;
+      out.tmCenterY = Math.round(tmCenterY);
+      out.noOverlapOk = noOverlapOk;
+      out.suppressedOk = suppressedOk;
+      out.overflow = overflow;
+      out.ok = swOk && modeOk && errPinkOk && noOverlapOk && suppressedOk && overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g231_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        _g231_idx_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g231IdxErrs = [];
+window.addEventListener('error', (e) => window.__g231IdxErrs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g231IdxErrs, vh: window.innerHeight };
+    try {
+      const vh = window.innerHeight || 844;
+      // Trigger empty import error toast in index.html (#toastNotification) -> Pink Plan 1 at ~40%
+      const toastEl = document.getElementById('toastNotification');
+      const btnImp = document.getElementById('btnExecuteImport');
+      if (btnImp) btnImp.click();
+      await new Promise(r => setTimeout(r, 80));
+      const cs = toastEl ? getComputedStyle(toastEl) : null;
+      const rect = toastEl ? toastEl.getBoundingClientRect() : null;
+      const centerY = rect ? (rect.top + rect.height / 2) : -1;
+      out.pinkBg = cs ? cs.backgroundColor : '';
+      out.pinkColor = cs ? cs.color : '';
+      out.pinkBorder = cs ? cs.borderTopColor : '';
+      out.centerY = Math.round(centerY);
+      out.variant = toastEl ? toastEl.getAttribute('data-variant') : '';
+      out.pinkOk = !!(toastEl && toastEl.getAttribute('data-variant') === 'error'
+        && cs.backgroundColor === 'rgb(253, 243, 246)'
+        && cs.color === 'rgb(111, 47, 66)'
+        && cs.borderTopColor === 'rgb(224, 178, 191)'
+        && centerY >= vh * 0.30 && centerY <= vh * 0.50);
+      out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.ok = out.pinkOk && out.overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g231_idx_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        _st231 = {'res': None}
+        class _G231Handler(_hs231.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                _p = self.path.split('?', 1)[0]
+                if _p == '/app_g231.html':
+                    data = read_text('app.html').replace('</body>', _g231_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if _p == '/index_g231.html':
+                    data = read_text('index.html').replace('</body>', _g231_idx_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def do_POST(self):
+                ln = int(self.headers.get('Content-Length', '0') or '0')
+                body = self.rfile.read(ln).decode('utf-8', errors='replace')
+                try: _st231['res'] = json.loads(body)
+                except Exception: _st231['res'] = {'ok': False, 'raw': body}
+                self.send_response(200); self.end_headers(); self.wfile.write(b'ok')
+            def log_message(self, *args):
+                pass
+
+        _srv231 = _hs231.ThreadingHTTPServer(('127.0.0.1', 0), _G231Handler)
+        _port231 = _srv231.server_address[1]
+        _th231.Thread(target=_srv231.serve_forever, daemon=True).start()
+        try:
+            for _label231, _path231, _ws231 in (
+                ('app PC 1280', '/app_g231.html?__e2e_test=1', '1280,800'),
+                ('app Mobile 390', '/app_g231.html?__e2e_test=1', '390,844'),
+                ('index Mobile 390', '/index_g231.html?__e2e_test=1', '390,844'),
+            ):
+                _st231['res'] = None
+                _pd231 = tempfile.mkdtemp(prefix='g231_')
+                _proc231 = None
+                try:
+                    _proc231 = subprocess.Popen(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws231}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd231}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         f'http://127.0.0.1:{_port231}{_path231}'],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                    )
+                    _t0 = time.time()
+                    while _st231['res'] is None and time.time() - _t0 < 25:
+                        time.sleep(0.1)
+                finally:
+                    if _proc231 and _proc231.poll() is None:
+                        _proc231.terminate()
+                        try: _proc231.wait(timeout=3)
+                        except Exception: _proc231.kill()
+                    _sh231.rmtree(_pd231, ignore_errors=True)
+                _res231 = _st231['res']
+                if not _res231 or not _res231.get('ok') or _res231.get('errs'):
+                    g231_issues.append(f"実Chrome E2E G231 ({_label231}): {_res231}")
+        finally:
+            _srv231.shutdown()
+
+    _register_g_e2e(
+        'G231', tags=('portal', 'mylist', 'flashcards', 'lesson_hub', 'auth'),
+        hints=('user_progress.js', 'auth.js', 'app.html', 'index.html', 'js/app.js', 'js/lesson_hub.js'),
+        issues=g231_issues, run_fn=_e2e_run_G231,
+        only_if_static_ok=True,
+        fail_fn=lambda g231_issues=g231_issues: fail("G231: 全画面トースト刷新（縦40%付近・通常=セージ案A・エラー=ピンク案1・生徒切替再表示・単語追加/解除/整理/操作非表示）実Chrome E2E (FIX-247)", "; ".join(g231_issues[:5])),
+        ok_fn=lambda: ok("G231: 全画面トースト刷新（縦40%付近配置・通常/切替/登録/ログイン/板書/復習ノート/日記/宿題=セージ案A・エラーのみピンク案1・生徒切替再表示・重複重なり防止・単語追加/解除/整理/カード操作/他生徒管理の非表示化）PC1280/スマホ390 実Chrome E2E OK (FIX-247)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

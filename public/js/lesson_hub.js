@@ -2425,44 +2425,46 @@
   }
 
   function showHubToast(msg, variant, durationMs) {
+    const otherHsc = document.getElementById('haku-save-card-toast');
+    if (otherHsc) { otherHsc.classList.remove('is-show'); otherHsc.style.display = 'none'; }
+    const otherTm = document.getElementById('tm-live-toast');
+    if (otherTm) { otherTm.classList.remove('is-visible'); otherTm.style.opacity = '0'; }
     let el = document.getElementById('hub-toast-banner');
     if (!el) {
       el = document.createElement('div');
       el.id = 'hub-toast-banner';
       el.setAttribute('role', 'status');
       el.setAttribute('aria-live', 'polite');
-      el.style.cssText = 'position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:2147483000; background:#143D5E; color:#fff; border:1.5px solid #64748B; padding:11px 18px; border-radius:999px; font-size:0.84rem; font-weight:800; line-height:1.45; box-shadow:0 12px 30px rgba(15,23,42,0.28); transition:opacity 0.22s ease; pointer-events:none; opacity:0; max-width:min(560px, calc(100vw - 24px)); width:max-content; box-sizing:border-box; text-align:center; word-break:break-word;';
+      el.style.cssText = 'position:fixed; top:40%; left:50%; transform:translate(-50%, -50%); z-index:2147483000; background:#EFF7F3; color:#23493C; border:1.5px solid #9FC4B5; padding:11px 18px; border-radius:999px; font-size:0.84rem; font-weight:800; line-height:1.45; box-shadow:0 10px 26px rgba(38,77,63,0.16); transition:opacity 0.22s ease; pointer-events:none; opacity:0; max-width:min(560px, calc(100vw - 24px)); width:max-content; box-sizing:border-box; text-align:center; display:inline-flex; align-items:center; justify-content:center; gap:8px; word-break:break-word;';
       document.body.appendChild(el);
     }
     const text = String(msg || '');
     let v = variant;
     if (v !== 'success' && v !== 'error' && v !== 'info') {
-      if (/[⚠️❌]|失敗|エラー|入力してください/.test(text)) v = 'error';
-      else if (/削除|解除|同期中/.test(text)) v = 'info';
-      else if (/完了|追加|保存|反映|Saved|Added/.test(text)) v = 'success';
-      else v = 'info';
+      if (/[⚠️❌]|失敗|エラー|入力してください|選択してください/.test(text)) v = 'error';
+      else v = 'success';
     }
-    if (v === 'success') {
+    if (v === 'error') {
+      el.style.background = '#FDF3F6';
+      el.style.color = '#6F2F42';
+      el.style.borderColor = '#E0B2BF';
+      el.style.boxShadow = '0 10px 26px rgba(111,47,66,0.14)';
+    } else {
       el.style.background = '#EFF7F3';
       el.style.color = '#23493C';
       el.style.borderColor = '#9FC4B5';
-      el.style.boxShadow = '0 10px 26px rgba(38,77,63,0.14)';
-    } else if (v === 'error') {
-      el.style.background = '#991B1B';
-      el.style.color = '#FFFFFF';
-      el.style.borderColor = '#FCA5A5';
-      el.style.boxShadow = '0 12px 30px rgba(153,27,27,0.30)';
-    } else {
-      el.style.background = '#143D5E';
-      el.style.color = '#FFFFFF';
-      el.style.borderColor = '#64748B';
-      el.style.boxShadow = '0 12px 30px rgba(15,23,42,0.28)';
+      el.style.boxShadow = '0 10px 26px rgba(38,77,63,0.16)';
     }
+    const cleanText = text.replace(/^\s*(?:⚠️|❌|✅|👩‍🏫|🎓|👤|✨|📤|☁️)\s*/u, '');
+    const icoBg = (v === 'error') ? '#B86B80' : '#568875';
+    const icoSvg = (v === 'error')
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     el.setAttribute('data-variant', v);
-    el.textContent = text;
+    el.innerHTML = `<span style="width:20px;height:20px;border-radius:999px;background:${icoBg};color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">${icoSvg}</span><span>${escapeHtml(cleanText)}</span>`;
     el.style.opacity = '1';
     clearTimeout(el._timer);
-    const ms = Number(durationMs) > 0 ? Number(durationMs) : (v === 'error' ? 5000 : 3800);
+    const ms = Number(durationMs) > 0 ? Number(durationMs) : (v === 'error' ? 5000 : 3400);
     el._timer = setTimeout(() => { el.style.opacity = '0'; }, ms);
   }
 
@@ -4224,9 +4226,6 @@
       const p = getStudentProfile(stId);
       setStudentHubVisible(stId, checked);
       renderAllHubViews();
-      showHubToast(checked
-        ? `🔓 ${p.name} さん本人の画面に『授業復習・宿題』を公開しました`
-        : `🔒 ${p.name} さん本人の画面から『授業復習・宿題』を非表示にしました`);
     },
 
     getTeacherHeaderMeta() {
@@ -4257,9 +4256,6 @@
       const stId = getTargetStudentId();
       setAutoAddClassMylistEnabled(stId, checked);
       renderLessonReviewSection();
-      showHubToast(checked
-        ? '🔄 この生徒の自動マイリスト追加を ON にしました'
-        : '⭐ この生徒を手動セレクト追加モード（OFF）にしました');
     },
 
     setSidebarViewMode(mode) {
@@ -4315,14 +4311,12 @@
       const dateInput = document.getElementById('ts-lesson-date');
       if (dateInput && isoDate) dateInput.value = isoDate;
       document.getElementById('teacher-studio-panel')?.scrollIntoView({ behavior: 'smooth' });
-      showHubToast(`📅 ${isoDate} の復習ノート作成欄を開きました`);
     },
 
     dismissSampleData() {
       localStorage.setItem('haku_dismiss_sample_0022', 'true');
       selectedReviewId = null;
       renderAllHubViews();
-      showHubToast('🗑️ 見本サンプルデータを削除しました');
     },
 
     setStudioTextbook(url) {
@@ -4452,10 +4446,6 @@
       const res = addWordToStudentClassMylist(stId, rev.vocab[idx], rev.date);
       renderLessonReviewSection();
       if (typeof window.updateProfileUI === 'function') window.updateProfileUI();
-      const en = isReviewUiEn();
-      showHubToast(res.added
-        ? (en ? `✅ Added! Saved "${rev.vocab[idx].word}" to My List.` : `✅ 追加が完了しました！「${rev.vocab[idx].word}」をマイリスト『授業で習った言葉』に保存しました`)
-        : (en ? `"${rev.vocab[idx].word}" is already saved in My List.` : `「${rev.vocab[idx].word}」はすでにマイリストに保存済みです（重複なし）`), res.added ? 'success' : 'info');
     },
 
     addAllCurrentVocabToMylist() {
@@ -4486,10 +4476,6 @@
       }
       renderLessonReviewSection();
       if (typeof window.updateProfileUI === 'function') window.updateProfileUI();
-      const en = isReviewUiEn();
-      showHubToast(addedCount > 0
-        ? (en ? `✅ Added! Saved ${addedCount} word(s) to My List.` : `✅ 追加が完了しました！${addedCount} 語をマイリスト『授業で習った言葉』に保存しました`)
-        : (en ? 'All words are already in your My List.' : 'すべての単語はすでにマイリストに保存済みです'), addedCount > 0 ? 'success' : 'info');
     },
 
     // ---- Whiteboard Controls ----
@@ -4513,25 +4499,21 @@
     toggleWbSmoothing(checked) {
       mainWhiteboard.smoothing = !!checked;
       localStorage.setItem('haku_wb_smoothing', checked ? 'true' : 'false');
-      showHubToast(checked ? '✨ 美文字手ブレ補正を ON にしました' : '手ブレ補正を OFF にしました');
     },
 
     toggleWbPalmGuard(checked) {
       mainWhiteboard.palmGuard = !!checked;
       localStorage.setItem('haku_wb_palm_guard', checked ? 'true' : 'false');
-      showHubToast(checked ? '✋ 手・トラックパッド誤反応防止を ON にしました' : 'タッチ入力も許可するモードにしました');
     },
 
     toggleWbFirmContact(checked) {
       mainWhiteboard.firmContact = !!checked;
       localStorage.setItem('haku_wb_firm_contact', checked ? 'true' : 'false');
-      showHubToast(checked ? '🎯 しっかり接地モード（空中の微弱反応カット）を ON にしました' : '軽い筆圧でもすぐ反応するモードにしました');
     },
 
     toggleWbPencilMode(checked) {
       mainWhiteboard.pencilMode = !!checked;
       localStorage.setItem('haku_wb_pencil_mode', checked ? 'true' : 'false');
-      showHubToast(checked ? '2B 鉛筆タッチを ON にしました' : 'なめらかデジタルペンに切り替えました');
     },
 
     openPenTabletFaqModal() {
@@ -4696,9 +4678,7 @@
         window.SmartDictionary.harvestLessonVocabulary(parsedVocab, {
           source: 'lesson_review',
           onDone: (r) => {
-            if (r && r.addedCount > 0) {
-              showHubToast(`✨ 自己進化型辞書に未登録語 ${r.addedCount} 語を自動追加しました（${r.addedWords.slice(0, 4).join('・')}）`);
-            }
+            // 辞書自動追加時のトーストは非表示（FIX-247）
           }
         });
       }
@@ -5008,7 +4988,6 @@
 
       const diaries = getDiaries(stId);
       if (isStudentAfterDraftPreview() && stId !== TEST_DEMO_STUDENT_ID && diaries.some(d => d && isSampleEntryId(d.id))) {
-        showHubToast('プレビュー中のサンプル画面のため、生徒データには保存されません（UI動作確認OK）');
         return;
       }
       diaries.unshift(entry);
@@ -5059,7 +5038,6 @@
         mainWhiteboard.loadImageDataUrl(d.photoDataUrl);
       }
       document.getElementById('teacher-studio-panel')?.scrollIntoView({ behavior: 'smooth' });
-      showHubToast('🖊️ 生徒の手書きノートを黒板に読み込みました！赤ペンで添削して返却ボタンを押してください');
     },
 
     saveAnnotatedDiaryFromWb() {
@@ -5292,9 +5270,10 @@
       if (!confirm('この授業復習ノートを削除しますか？（生徒の画面からも消えます）')) return;
       const res = window.LessonHub.deleteReview(revId);
       if (res && res.ok) {
-        showHubToast('復習ノートを削除しました（クラウド同期中...）');
         res.cloudPromise.then(cr => {
-          showHubToast(cr && cr.ok ? '☁️ 復習ノートの削除をクラウドへ反映しました' : '⚠️ クラウド削除同期に失敗しました（後ほど再試行されます）');
+          if (!(cr && cr.ok)) {
+            showHubToast('⚠️ クラウド削除同期に失敗しました（後ほど再試行されます）', 'error');
+          }
         });
       }
     },

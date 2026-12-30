@@ -6519,22 +6519,28 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   .tm-modal-grid2 { grid-template-columns: 1fr; }
 }
 .tm-toast {
-  position: fixed; top: 18px; left: 50%; transform: translate(-50%, -8px); z-index: 2147483000;
-  background: #283655; color: #FFFFFF; border: 1.5px solid #64748B; padding: 11px 18px; border-radius: 999px;
-  font-size: 13px; font-weight: 800; box-shadow: 0 12px 30px rgba(40,54,85,0.30);
+  position: fixed; top: 40%; left: 50%; transform: translate(-50%, calc(-50% - 8px)); z-index: 2147483000;
+  background: #EFF7F3; color: #23493C; border: 1.5px solid #9FC4B5; padding: 11px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; box-shadow: 0 10px 26px rgba(38,77,63,0.16);
   transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; opacity: 0;
   max-width: min(560px, calc(100vw - 24px)); width: max-content; line-height: 1.45; text-align: center; box-sizing: border-box;
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px; word-break: break-word;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; word-break: break-word;
 }
-.tm-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-.tm-toast.is-success {
-  background: #EFF7F3; color: #23493C; border-color: #9FC4B5; box-shadow: 0 10px 26px rgba(38,77,63,0.14);
+.tm-toast.is-visible { opacity: 1; transform: translate(-50%, -50%); }
+.tm-toast.is-success,
+.tm-toast.is-info {
+  background: #EFF7F3; color: #23493C; border-color: #9FC4B5; box-shadow: 0 10px 26px rgba(38,77,63,0.16);
 }
 .tm-toast.is-error {
-  background: #991B1B; border-color: #FCA5A5; box-shadow: 0 12px 32px rgba(153,27,27,0.30);
+  background: #FDF3F6; color: #6F2F42; border-color: #E0B2BF; box-shadow: 0 10px 26px rgba(111,47,66,0.14);
 }
-.tm-toast.is-info {
-  background: #1E293B; border-color: #64748B;
+.tm-toast-ico {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 999px;
+  background: #568875; color: #FFFFFF;
+}
+.tm-toast.is-error .tm-toast-ico {
+  background: #B86B80; color: #FFFFFF;
 }
 .tm-done-banner {
   border-radius: 2px; padding: 12px 14px; border: 1px solid #C5DDD2;
@@ -11215,11 +11221,11 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=7585157382"></script>
+<script src="auth.js?v=6501741169"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
-<script src="user_progress.js?v=6666386111"></script>
-<script src="js/lesson_hub.js?v=4328780717"></script>
+<script src="user_progress.js?v=6693530202"></script>
+<script src="js/lesson_hub.js?v=6756662313"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -12888,29 +12894,11 @@ Advice: Concise explanation in English why it is corrected.
     }
 
     saveExpressionToMylist(cleanWord, currentSelectedHintReading || '', memo, category);
-
-    // トースト通知を表示
-    showMylistSavedToast(cleanWord);
   }
 
   function showMylistSavedToast(word) {
-    if (window.UserProgress && typeof window.UserProgress.showSaveToast === 'function') {
-      window.UserProgress.showSaveToast(`追加が完了しました！「${word}」をマイリストに保存しました`, 'success', 3800);
-      return;
-    }
-    let toast = document.getElementById('mylist-quick-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'mylist-quick-toast';
-      toast.style.cssText = 'position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:2147483000; background:#EFF7F3; color:#23493C; border:1.5px solid #9FC4B5; padding:11px 18px; border-radius:999px; font-size:0.85rem; font-weight:800; box-shadow:0 10px 26px rgba(38,77,63,0.14); display:flex; align-items:center; gap:8px; max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; pointer-events:none;';
-      document.body.appendChild(toast);
-    }
-    toast.innerHTML = `<span style="width:18px;height:18px;border-radius:999px;background:#548774;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>追加が完了しました！「${escapeHtml(word)}」をマイリストに保存しました</span>`;
-    toast.style.display = 'flex';
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => {
-      toast.style.display = 'none';
-    }, 3800);
+    // 単語追加時のフローティングトーストは非表示（FIX-247）
+    return;
   }
 
   function _old_quickSaveWordToMylist(word) {
@@ -14298,7 +14286,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (btn) btn.classList.toggle('active', isOpening);
     if (isOpening) {
       setTimeout(() => ensureLvSplitWbInitialized(), 30);
-      if (typeof showToast === 'function') showToast('画面分割で板書を開きました');
     }
   }
 
@@ -23876,7 +23863,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (created) {
       cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
       selectUm2Nav('folder', created.id);
-      if (typeof showToast === 'function') showToast(`フォルダ「${created.name}」を作成しました`);
     }
   }
 
@@ -24417,19 +24403,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   function setUm2ItemStatus(k, status) {
     if (!window.UserProgress) return;
-    const isEn = isUm2En();
     window.UserProgress.updateMylistItemMeta(k, { status });
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     updateUnifiedMylistTabCounts(true);
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast(isEn
-      ? (status === 'known' ? `Marked "${k}" as Learned` : `Marked "${k}" for Review later`)
-      : (status === 'known' ? `「${k}」を覚えたに変更しました` : `「${k}」をあとで復習に変更しました`));
   }
 
   function toggleUm2ItemAsk(k) {
     if (!window.UserProgress) return;
-    const isEn = isUm2En();
     const target = (cachedUnifiedMylist || []).find(i => um2ItemKey(i) === k);
     const nextAsk = !(target && target.askTeacher);
     window.UserProgress.updateMylistItemMeta(k, { askTeacher: nextAsk });
@@ -24438,40 +24419,31 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     updateUnifiedMylistTabCounts(true);
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast(isEn
-      ? (nextAsk ? `Added "${k}" to Ask Teacher` : `Removed "${k}" from Ask Teacher`)
-      : (nextAsk ? `「${k}」を先生に聞くに追加しました` : `「${k}」を先生に聞くから外しました`));
   }
 
   function saveUm2Memo(k) {
     if (!window.UserProgress) return;
-    const isEn = isUm2En();
     const inp = document.getElementById('um2-memo-input');
     const val = inp ? inp.value.trim() : '';
     window.UserProgress.updateMylistItemMeta(k, { askTeacher: true, askMemo: val });
     um2State.editingMemoKey = null;
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast(isEn ? 'Saved question note' : '質問メモを保存しました');
   }
 
   function resolveUm2Ask(k) {
     if (!window.UserProgress) return;
-    const isEn = isUm2En();
     window.UserProgress.updateMylistItemMeta(k, { askTeacher: false });
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     updateUnifiedMylistTabCounts(true);
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast(isEn ? `Resolved question for "${k}"` : `「${k}」の質問を解決済みにしました`);
   }
 
   function moveUm2ItemFolder(k, folderId) {
     if (!window.UserProgress) return;
-    const isEn = isUm2En();
     window.UserProgress.updateMylistItemMeta(k, { folderId });
     cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
     filterUnifiedMylist();
-    if (typeof showToast === 'function') showToast(isEn ? 'Moved to folder' : 'フォルダを移動しました');
   }
 
   function stepUm2Card(delta) {
@@ -24502,7 +24474,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const isEn = isUm2En();
     const askItems = (cachedUnifiedMylist || []).filter(i => i.askTeacher);
     if (!askItems.length) {
-      if (typeof showToast === 'function') showToast(isEn ? 'No items in Ask Teacher yet' : '先生に聞く項目はまだありません');
       return;
     }
     const text = askItems.map((it, idx) =>
@@ -24511,7 +24482,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
-    if (typeof showToast === 'function') showToast(isEn ? `Copied ${askItems.length} question(s)` : `${askItems.length}件の質問リストをコピーしました`);
   }
 
   function deleteUnifiedMylistItem(word) {
@@ -24523,7 +24493,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       cachedUnifiedMylist = window.UserProgress.getUnifiedMylist();
       updateUnifiedMylistTabCounts(true);
       filterUnifiedMylist();
-      if (typeof showToast === 'function') showToast(isEn ? `Removed "${word}" from My List` : `「${word}」をマイリストから削除しました`);
     }
   }
 
@@ -25648,6 +25617,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   }
 
   function dpShowTmToast(msg, durationMs, variant) {
+    const otherHsc = document.getElementById('haku-save-card-toast');
+    if (otherHsc) { otherHsc.classList.remove('is-show'); otherHsc.style.display = 'none'; }
+    const otherHub = document.getElementById('hub-toast-banner');
+    if (otherHub) { otherHub.style.opacity = '0'; }
     let el = document.getElementById('tm-live-toast');
     if (!el) {
       el = document.createElement('div');
@@ -25661,14 +25634,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     let v = variant;
     if (v !== 'success' && v !== 'error' && v !== 'info') {
       if (/[⚠️❌]|失敗|エラー|見つかりません|確認してください|入力してください/.test(text)) v = 'error';
-      else if (/削除|キャンセル|実行中/.test(text)) v = 'info';
-      else if (/完了|追加|保存|登録|更新|同期|作成/.test(text)) v = 'success';
-      else v = 'info';
+      else v = 'success';
     }
+    const cleanText = text.replace(/^\s*(?:⚠️|❌|✅|☁️|✏️)\s*/u, '');
+    const icoSvg = v === 'error'
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     el.classList.remove('is-success', 'is-error', 'is-info', 'is-visible');
     el.classList.add('is-' + v);
     el.setAttribute('data-variant', v);
-    el.textContent = text;
+    el.innerHTML = `<span class="tm-toast-ico" aria-hidden="true">${icoSvg}</span><span>${dpEscapeHtml(cleanText)}</span>`;
     el.style.opacity = '1';
     el.classList.add('is-visible');
     clearTimeout(el._t);
@@ -26134,7 +26109,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           return;
         }
         dpCloseTmModal();
-        dpShowTmToast(`${updated.name} の生徒情報・言語・名簿を更新してクラウド同期しました`);
       }
     } finally {
       if (formEl && formEl.dataset) formEl.dataset.submitting = '';
@@ -26174,7 +26148,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     dpCloseTmModal();
     dpSyncTeacherModeUI();
     dpRenderTeacherStudentsPanel();
-    dpShowTmToast('生徒を削除しました');
   };
 
   window.dpOpenBatchDistributeModal = function() {
@@ -26347,7 +26320,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (formEl && typeof formEl.scrollIntoView === 'function') {
       formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    dpShowTmToast(`✏️ 「${rev.title || rev.date}」を編集モードで読み込みました`);
     return true;
   };
 
@@ -26359,7 +26331,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     dpTeacherDraftComment = '';
     dpTeacherDraftPayload = '';
     dpRenderTeacherStudentsPanel();
-    dpShowTmToast('編集をキャンセルしました');
   };
   let dpTeacherSyncNoticeMap = {}; // studentId -> { ok, msg }
 
@@ -26511,7 +26482,6 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   window.dpRetryTeacherStudentCloudSync = async function(studentId) {
     if (!window.LessonHub || typeof window.LessonHub.retryCloudSync !== 'function') return;
-    dpShowTmToast('クラウド再同期を実行中...', 2500, 'info');
     const res = await window.LessonHub.retryCloudSync(studentId);
     const stuName = dpGetStudentDisplayName(studentId);
     if (res && res.ok) {
@@ -26563,7 +26533,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const cr = await res.cloudPromise;
       const msg = (cr && cr.ok) ? '☁️ 復習ノートを削除しクラウドへ反映しました' : '⚠️ ローカル削除のみ完了（クラウド同期失敗）';
       dpTeacherSyncNoticeMap[studentId] = { ok: !!(cr && cr.ok), msg };
-      dpShowTmToast(msg, 3800, (cr && cr.ok) ? 'info' : 'error');
+      if (!(cr && cr.ok)) dpShowTmToast(msg, 4600, 'error');
       dpRenderTeacherStudentsPanel();
       return { ok: true, cloudOk: !!(cr && cr.ok) };
     }

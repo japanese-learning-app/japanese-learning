@@ -1694,12 +1694,13 @@ try {
 } catch(e) {}
 
 function showToast(msg) {
-  const t = document.getElementById('toast-msg');
-  if (!t) return;
-  t.textContent = msg;
-  t.style.display = 'block';
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+  const s = String(msg || '');
+  const isErr = !/全問正解/.test(s) && /[⚠️❌]|失敗|エラー|ありません|入力してください|見つかりません/.test(s);
+  const isAuthOrMilestone = /授業対象|生徒未選択|先生画面|通常画面|ログイン|ログアウト|Logged in|Logged out|新規生徒|板書|復習ノート|日記|宿題/.test(s);
+  if (!isErr && !isAuthOrMilestone) return;
+  if (window.UserProgress && typeof window.UserProgress.showSaveToast === 'function') {
+    window.UserProgress.showSaveToast(s, isErr ? 'error' : 'success');
+  }
 }
 
 function toggleFurigana(forceHide) {

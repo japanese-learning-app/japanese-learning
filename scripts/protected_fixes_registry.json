@@ -1,7 +1,7 @@
 {
   "version": "2026-12-30",
-  "min_protected_fixes": 246,
-  "min_regression_checks": 259,
+  "min_protected_fixes": 247,
+  "min_regression_checks": 260,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1480,6 +1480,12 @@
       "category": "Workers既存30生徒(0001〜0030)引き継ぎ照合フォールバック(teacherRoster未変更生徒対応)＆同一生徒の招待リンク再開封200冪等復帰",
       "requirement": "①workers/tabito-api/src/index.jsに既存30生徒スロット(0001〜0030・管理者/先生パスコード除外)のBUILTIN_LEGACY_STUDENTSフォールバックを追加し、students/haku.teacherRosterへ未保存(未編集)かつFirebase Auth未作成の既存生徒(0023等)でも正しい4桁パスコードで確実に引き継ぎおよび/api/me復元を通過できること（teacherRosterで変更されたパスコードや削除済み生徒は必ず優先適用）。②POST /api/invites/redeemで招待リンク使用済マークをユーザー/名簿書込成功後へ移し、同一生徒(invite.usedByUid === actor.uid)の再開封時は409ではなく200 alreadyJoined:trueを返すこと",
       "automated_check": "verify_all_regressions.py:G230 (Static Audit + Real Chrome E2E verifying 30-student BUILTIN_LEGACY_STUDENTS fallback for 0023/6600, teacherRoster passcode override precedence, deleted student rejection, /api/me passcode restore, and idempotent same-user invite redeem)"
+    },
+    {
+      "id": "FIX-247",
+      "category": "全画面フローティングトースト通知の全面刷新（縦40%付近配置・通常=セージ案A・エラーのみピンク案1・生徒切替再表示＆不要トースト整理）",
+      "requirement": "①全画面のフローティングトースト(#haku-save-card-toast / .tm-toast / #hub-toast-banner / #toastNotification)の縦位置をtop:18pxから画面中央やや上(top:40%, translate(-50%, -50%))へ移動し、複数トースト同時重なりを防止すること。②通常・成功・切替系はすべてセージ案A(#EFF7F3背景/#23493C文字/#9FC4B5枠/#568875丸チェックアイコン)、エラー・警告系のみピンク案1(#FDF3F6背景/#6F2F42文字/#E0B2BF枠/#B86B80丸!アイコン)へ統一すること。③授業対象の生徒切替・通常画面⇄先生画面切替・ログイン/ログアウト・新規生徒登録・板書保存・復習ノート公開・日記提出/返却・宿題クリアはセージ案Aで表示（生徒切替は再有効化）し、単語追加/保存・マイリスト解除/削除・マイリスト整理・カード/JLPT演習の細かい操作・新規生徒登録以外の生徒管理トーストは全ページ(JLPT21頁・Stage15頁含む)で非表示にすること",
+      "automated_check": "verify_all_regressions.py:G231 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html & index.html verifying vertical ~40% placement, Sage Plan A student/mode switch toast re-enabled, Pink Plan 1 error toast without overlap, suppressed word save/remove/organize/management toasts, and 0px overflow)"
     }
   ]
 }

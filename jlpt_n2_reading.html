@@ -11,8 +11,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>if(!window.lucide){document.write('<scr'+'ipt src="js/lucide.min.js"></scr'+'ipt>');}</script>
-  <script src="auth.js?v=7585157382"></script>
-  <script src="user_progress.js?v=6666386111"></script>
+  <script src="auth.js?v=6501741169"></script>
+  <script src="user_progress.js?v=6693530202"></script>
   <script src="database/dictionary_data.js?v=6950385624" defer></script>
   <script src="js/smart_dictionary.js?v=1755181988"></script>
   <script src="database/jlpt_n2_reading_data.js"></script>
@@ -931,18 +931,13 @@
     }
 
     function showToast(msg) {
-      let toast = document.getElementById('reading-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'reading-toast';
-        toast.className = 'fixed bottom-6 right-6 bg-[#1F2D3D] text-white px-4 py-2.5 rounded-2xl shadow-xl z-50 text-xs font-bold transition duration-300 transform translate-y-10 opacity-0';
-        document.body.appendChild(toast);
+      const s = String(msg || '');
+      const isErr = !/全問正解/.test(s) && /[⚠️❌]|失敗|エラー|ありません|入力してください|見つかりません/.test(s);
+      const isAuthOrMilestone = /授業対象|生徒未選択|先生画面|通常画面|ログイン|ログアウト|Logged in|Logged out|新規生徒|板書|復習ノート|日記|宿題/.test(s);
+      if (!isErr && !isAuthOrMilestone) return;
+      if (window.UserProgress && typeof window.UserProgress.showSaveToast === 'function') {
+        window.UserProgress.showSaveToast(s, isErr ? 'error' : 'success');
       }
-      toast.textContent = msg;
-      toast.classList.remove('translate-y-10', 'opacity-0');
-      setTimeout(() => {
-        toast.classList.add('translate-y-10', 'opacity-0');
-      }, 2500);
     }
   </script>
 
