@@ -113,6 +113,11 @@
   const STORAGE_KEY_TEACHER_UI_LANG = 'haku_teacher_ui_lang';
   const STORAGE_KEY_SHARED_REST_TOKENS = 'haku_shared_rest_tokens_v1';
   const STORAGE_KEY_TEACHER_NOTIFICATIONS = 'haku_teacher_notifications_v1';
+  const STORAGE_KEY_STUDENT_PRESENCE_CACHE = 'haku_student_presence_cache_v1';
+  const STORAGE_KEY_PRESENCE_LAST_PING_PREFIX = 'haku_student_presence_ping_v1_';
+  const PRESENCE_ONLINE_TTL_MS = 150 * 1000;
+  const PRESENCE_HEARTBEAT_INTERVAL_MS = 60 * 1000;
+  const PRESENCE_FETCH_MIN_GAP_MS = 10 * 1000;
 
   const REST_TOKEN_CACHE = (typeof window !== 'undefined')
     ? (window.__HAKU_SHARED_REST_TOKENS__ = window.__HAKU_SHARED_REST_TOKENS__ || {})
@@ -333,6 +338,14 @@
       this._rosterSyncInFlight = null;
       this._lastRosterSyncTs = 0;
       this._lastOwnProfileSyncTs = 0;
+      this._presenceMap = this._loadPresenceCache();
+      this._presenceFetchInFlight = null;
+      this._lastPresenceFetchTs = 0;
+      this._presenceRunQueryDisabled = false;
+      this._presenceHeartbeatTimer = null;
+      this._presencePingInFlight = null;
+      this._presenceOpSeq = 0;
+      this._lastPresenceOfflinePromise = null;
       this.initFirebase();
       this.refreshCurrentStudent();
       this._lastSnapshotKey = this.computeSessionSnapshotKey();
@@ -363,16 +376,25 @@
         window.addEventListener('pageshow', () => {
           this.syncSessionFromStorage();
           if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
-          else if (this.currentStudent) this.syncOwnProfileFromCloud().catch(() => {});
+          else if (this.currentStudent) {
+            this.syncOwnProfileFromCloud().catch(() => {});
+            this.startStudentPresenceHeartbeat({ immediate: true, minGapMs: 20000 });
+          }
         });
         window.addEventListener('focus', () => {
           this.syncSessionFromStorage();
           if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
-          else if (this.currentStudent) this.syncOwnProfileFromCloud().catch(() => {});
+          else if (this.currentStudent) {
+            this.syncOwnProfileFromCloud().catch(() => {});
+            this.startStudentPresenceHeartbeat({ immediate: true, minGapMs: 20000 });
+          }
         });
         window.addEventListener('online', () => {
           if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud({ force: true }).catch(() => {});
-          else if (this.currentStudent) this.syncOwnProfileFromCloud({ force: true }).catch(() => {});
+          else if (this.currentStudent) {
+            this.syncOwnProfileFromCloud({ force: true }).catch(() => {});
+            this.startStudentPresenceHeartbeat({ immediate: true, force: true });
+          }
         });
       }
       if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
@@ -380,7 +402,12 @@
           if (!document.hidden) {
             this.syncSessionFromStorage();
             if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
-            else if (this.currentStudent) this.syncOwnProfileFromCloud().catch(() => {});
+            else if (this.currentStudent) {
+              this.syncOwnProfileFromCloud().catch(() => {});
+              this.startStudentPresenceHeartbeat({ immediate: true, minGapMs: 20000 });
+            }
+          } else {
+            this.stopStudentPresenceHeartbeat();
           }
         });
       }
@@ -397,6 +424,7 @@
             this.syncTeacherRosterFromCloud().catch(() => {});
           } else if (this.currentStudent) {
             this.syncOwnProfileFromCloud().catch(() => {});
+            this.startStudentPresenceHeartbeat({ immediate: true });
           }
         }, 120);
       }
@@ -430,6 +458,11 @@
       if (nextKey === this._lastSnapshotKey) return;
       this._lastSnapshotKey = nextKey;
       this.refreshCurrentStudent();
+      if (this.hasTeacherSession() || !this.currentStudent) {
+        this.stopStudentPresenceHeartbeat();
+      } else {
+        this.startStudentPresenceHeartbeat({ immediate: true, minGapMs: 20000 });
+      }
       this.notify();
       this.updateAllHeaderUI();
     }
@@ -2124,6 +2157,13 @@
     }
 
     notify() {
+      if (!this.hasTeacherSession() && this.currentStudent && this.currentStudent.id && this.currentStudent.id !== 'haku' && this.currentStudent.id !== 'admin' && this.currentStudent.id !== 'guest') {
+        if (!this._presenceHeartbeatTimer && (typeof document === 'undefined' || !document.hidden)) {
+          this.startStudentPresenceHeartbeat({ immediate: true });
+        }
+      } else {
+        this.stopStudentPresenceHeartbeat();
+      }
       const u = this.getCurrentUser();
       this.listeners.forEach(cb => {
         try { cb(u); } catch(e) { console.error(e); }
@@ -2383,11 +2423,349 @@
       this.updateAllHeaderUI();
       if (!this.hasTeacherSession()) {
         this.syncOwnProfileFromCloud({ force: true }).catch(() => {});
+        this.startStudentPresenceHeartbeat({ immediate: true, force: true });
       }
       return matched;
     }
 
+    // =========================================================================
+    // 生徒リアルタイム「オンライン中」プレゼンス（軽量ハートビート ＆ 先生側一括取得）
+    // ・生徒ログイン中のみ 60秒間隔で students/{sid} に presenceOnline / presenceLastSeenAt を軽量PATCH
+    // ・先生の操作・プレビュー時は絶対に送信しない（hasTeacherSession() 厳格ガード）
+    // ・ログアウト時は即座に presenceOnline: false / presenceLastSeenAt: 0 を送信
+    // ・先生側は students コレクションを runQuery（フォールバック付き）で 1リクエスト一括取得
+    // =========================================================================
+    _loadPresenceCache() {
+      try {
+        if (typeof sessionStorage === 'undefined') return {};
+        const raw = sessionStorage.getItem(STORAGE_KEY_STUDENT_PRESENCE_CACHE);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    _savePresenceCache(map) {
+      try {
+        if (typeof sessionStorage === 'undefined') return;
+        sessionStorage.setItem(STORAGE_KEY_STUDENT_PRESENCE_CACHE, JSON.stringify(map && typeof map === 'object' ? map : {}));
+      } catch (e) {}
+    }
+
+    getStudentPresenceMap() {
+      return { ...(this._presenceMap || {}) };
+    }
+
+    isStudentOnline(studentId, nowMs) {
+      const sid = normalizeStudentIdInput(studentId);
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return false;
+      const map = this._presenceMap || {};
+      const entry = map[sid] || map[sid.toLowerCase()];
+      if (!entry || entry.online === false) return false;
+      const lastSeen = Number(entry.lastSeenAt || 0);
+      if (!Number.isFinite(lastSeen) || lastSeen <= 0) return false;
+      const now = typeof nowMs === 'number' ? nowMs : Date.now();
+      const age = now - lastSeen;
+      return age <= PRESENCE_ONLINE_TTL_MS && age >= -5 * 60 * 1000;
+    }
+
+    getOnlineStudentIds(nowMs) {
+      const map = this._presenceMap || {};
+      const now = typeof nowMs === 'number' ? nowMs : Date.now();
+      return Object.keys(map).filter(sid => this.isStudentOnline(sid, now));
+    }
+
+    stopStudentPresenceHeartbeat() {
+      if (this._presenceHeartbeatTimer) {
+        clearInterval(this._presenceHeartbeatTimer);
+        this._presenceHeartbeatTimer = null;
+      }
+    }
+
+    startStudentPresenceHeartbeat(options = {}) {
+      if (this.hasTeacherSession()) {
+        this.stopStudentPresenceHeartbeat();
+        return;
+      }
+      const cur = this.currentStudent;
+      if (!cur || !cur.id || cur.id === 'haku' || cur.id === 'admin' || cur.id === 'guest') {
+        this.stopStudentPresenceHeartbeat();
+        return;
+      }
+      if (typeof document !== 'undefined' && document.hidden && !options.force) {
+        this.stopStudentPresenceHeartbeat();
+        return;
+      }
+      if (!this._presenceHeartbeatTimer && typeof setInterval === 'function') {
+        this._presenceHeartbeatTimer = setInterval(() => {
+          if (this.hasTeacherSession() || !this.currentStudent) {
+            this.stopStudentPresenceHeartbeat();
+            return;
+          }
+          if (typeof document !== 'undefined' && document.hidden) return;
+          this.sendStudentPresenceHeartbeat({ online: true }).catch(() => {});
+        }, PRESENCE_HEARTBEAT_INTERVAL_MS);
+      }
+      if (options.immediate) {
+        this.sendStudentPresenceHeartbeat({
+          online: true,
+          force: !!options.force,
+          minGapMs: options.minGapMs
+        }).catch(() => {});
+      }
+    }
+
+    async sendStudentPresenceHeartbeat(options = {}) {
+      const online = options.online !== false;
+      if (isCloudSyncBlocked()) {
+        return { ok: true, skipped: true };
+      }
+      if (online && this.hasTeacherSession()) {
+        return { ok: false, skipped: 'TEACHER_SESSION' };
+      }
+      const cur = this.currentStudent;
+      const sid = normalizeStudentIdInput(options.studentId || (cur && cur.id) || '');
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest' || typeof authFetch !== 'function') {
+        return { ok: false, skipped: 'NOT_STUDENT' };
+      }
+      const pin = normalizePasscodeInput(options.passcode || (cur && cur.passcode) || this.getPasscodeForStudent(sid));
+      const pingKey = STORAGE_KEY_PRESENCE_LAST_PING_PREFIX + sid.toLowerCase();
+      if (online && !options.force) {
+        try {
+          const prevPing = Number(localStorage.getItem(pingKey) || 0);
+          const minGap = Number(options.minGapMs || 45000);
+          if (prevPing > 0 && (Date.now() - prevPing) < minGap) {
+            return { ok: true, throttled: true, sid };
+          }
+        } catch (e) {}
+      }
+      if (online && this._presencePingInFlight) {
+        return this._presencePingInFlight;
+      }
+      const mySeq = ++this._presenceOpSeq;
+      const runPing = (async () => {
+        try {
+          let token = options.explicitToken || (pin ? await this.getStudentRestIdToken(sid, pin) : null);
+          if (!token) {
+            return { ok: false, reason: 'NO_STUDENT_TOKEN' };
+          }
+          if (online && (mySeq !== this._presenceOpSeq || this.hasTeacherSession() || !this.currentStudent || normalizeStudentIdInput(this.currentStudent.id) !== sid)) {
+            return { ok: true, superseded: true, sid };
+          }
+          const nowMs = Math.floor(Date.now());
+          const lastSeenAt = online ? nowMs : 0;
+          const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(sid)}?updateMask.fieldPaths=presenceOnline&updateMask.fieldPaths=presenceLastSeenAt`;
+          const doPatch = (tok) => authFetch(url, {
+            method: 'PATCH',
+            keepalive: !!options.keepalive,
+            headers: {
+              'Authorization': `Bearer ${tok}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              fields: {
+                presenceOnline: toFsValue(online),
+                presenceLastSeenAt: toFsValue(lastSeenAt)
+              }
+            })
+          });
+          let resp = await doPatch(token);
+          if (online && resp && (resp.status === 401 || resp.status === 403) && pin) {
+            clearSharedRestTokenEntry(sid);
+            const fresh = await this.getStudentRestIdToken(sid, pin, { force: true });
+            if (fresh && mySeq === this._presenceOpSeq && !this.hasTeacherSession()) {
+              resp = await doPatch(fresh);
+            }
+          }
+          if (resp && resp.ok) {
+            try {
+              if (online && mySeq === this._presenceOpSeq) localStorage.setItem(pingKey, String(nowMs));
+              else if (!online) localStorage.removeItem(pingKey);
+            } catch (e) {}
+            return { ok: true, online, sid, lastSeenAt };
+          }
+          return { ok: false, reason: `HTTP_${resp ? resp.status : 'ERR'}` };
+        } catch (err) {
+          return { ok: false, reason: (err && err.message) || 'PRESENCE_PATCH_ERROR' };
+        } finally {
+          if (online && this._presencePingInFlight === runPing) {
+            this._presencePingInFlight = null;
+          }
+        }
+      })();
+      if (online) {
+        this._presencePingInFlight = runPing;
+      } else {
+        this._lastPresenceOfflinePromise = runPing;
+      }
+      return runPing;
+    }
+
+    async fetchStudentsPresenceFromCloud(options = {}) {
+      if (isCloudSyncBlocked() || !this.hasTeacherSession()) {
+        return { ok: false, skipped: true };
+      }
+      const now = Date.now();
+      if (!options.force && (now - (this._lastPresenceFetchTs || 0)) < PRESENCE_FETCH_MIN_GAP_MS) {
+        return { ok: true, throttled: true, map: this.getStudentPresenceMap(), onlineIds: this.getOnlineStudentIds() };
+      }
+      if (this._presenceFetchInFlight) return this._presenceFetchInFlight;
+
+      this._presenceFetchInFlight = (async () => {
+        try {
+          let token = await this.getTeacherRestIdToken();
+          if (!token) return { ok: false, reason: 'NO_TEACHER_TOKEN' };
+
+          const cutoffMs = Math.floor(Date.now() - PRESENCE_ONLINE_TTL_MS - 30000);
+          let nextMap = null;
+
+          // ① 軽量 runQuery（オンライン中の生徒のみ取得＝0人なら転送量ほぼ0・読み取り最小）
+          if (!this._presenceRunQueryDisabled) {
+            const queryUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents:runQuery`;
+            const queryPayload = JSON.stringify({
+              structuredQuery: {
+                from: [{ collectionId: 'students' }],
+                select: {
+                  fields: [{ fieldPath: 'presenceLastSeenAt' }]
+                },
+                where: {
+                  fieldFilter: {
+                    field: { fieldPath: 'presenceLastSeenAt' },
+                    op: 'GREATER_THAN_OR_EQUAL',
+                    value: { integerValue: String(cutoffMs) }
+                  }
+                }
+              }
+            });
+            const doQuery = (tok) => authFetch(queryUrl, {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${tok}`,
+                'Content-Type': 'application/json'
+              },
+              body: queryPayload
+            });
+            try {
+              let qResp = await doQuery(token);
+              if (qResp && (qResp.status === 401 || qResp.status === 403)) {
+                clearSharedRestTokenEntry('haku');
+                const freshTok = await this.getTeacherRestIdToken({ force: true });
+                if (freshTok) {
+                  token = freshTok;
+                  qResp = await doQuery(token);
+                }
+              }
+              if (qResp && qResp.ok) {
+                const rows = await qResp.json();
+                if (Array.isArray(rows)) {
+                  const parsed = {};
+                  rows.forEach(item => {
+                    const doc = item && item.document;
+                    if (!doc || !doc.name) return;
+                    const rawSid = String(doc.name).split('/').pop() || '';
+                    const sid = normalizeStudentIdInput(rawSid);
+                    if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return;
+                    const fields = fromFsDoc(doc) || {};
+                    const lastSeenAt = Number(fields.presenceLastSeenAt || 0);
+                    const isOnline = fields.presenceOnline !== false && lastSeenAt > 0;
+                    if (isOnline) {
+                      parsed[sid] = { online: true, lastSeenAt };
+                    }
+                  });
+                  nextMap = parsed;
+                }
+              } else if (qResp && qResp.status === 400) {
+                this._presenceRunQueryDisabled = true;
+              }
+            } catch (e) {}
+          }
+
+          // ② フォールバック：documents.list（mask.fieldPaths で 2フィールドのみ超軽量取得・インデックス不要）
+          if (nextMap === null) {
+            const parsed = {};
+            let pageToken = '';
+            let listOk = false;
+            for (let page = 0; page < 5; page++) {
+              const listUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students?mask.fieldPaths=presenceOnline&mask.fieldPaths=presenceLastSeenAt&pageSize=100${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
+              const doList = (tok) => authFetch(listUrl, {
+                method: 'GET',
+                headers: { 'Authorization': `Bearer ${tok}` }
+              });
+              let lResp = await doList(token);
+              if (lResp && (lResp.status === 401 || lResp.status === 403)) {
+                clearSharedRestTokenEntry('haku');
+                const freshTok = await this.getTeacherRestIdToken({ force: true });
+                if (freshTok) {
+                  token = freshTok;
+                  lResp = await doList(token);
+                }
+              }
+              if (!lResp || !lResp.ok) break;
+              listOk = true;
+              const json = await lResp.json();
+              const docs = Array.isArray(json && json.documents) ? json.documents : [];
+              docs.forEach(doc => {
+                if (!doc || !doc.name) return;
+                const rawSid = String(doc.name).split('/').pop() || '';
+                const sid = normalizeStudentIdInput(rawSid);
+                if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return;
+                const fields = fromFsDoc(doc) || {};
+                const lastSeenAt = Number(fields.presenceLastSeenAt || 0);
+                if (fields.presenceOnline !== false && lastSeenAt >= cutoffMs) {
+                  parsed[sid] = { online: true, lastSeenAt };
+                }
+              });
+              pageToken = (json && json.nextPageToken) ? String(json.nextPageToken) : '';
+              if (!pageToken) break;
+            }
+            if (listOk) nextMap = parsed;
+          }
+
+          if (nextMap === null) {
+            return { ok: false, reason: 'PRESENCE_FETCH_FAILED' };
+          }
+
+          this._presenceMap = nextMap;
+          this._savePresenceCache(nextMap);
+          this._lastPresenceFetchTs = Date.now();
+          const onlineIds = this.getOnlineStudentIds();
+          if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+            try {
+              window.dispatchEvent(new CustomEvent('haku-presence-updated', {
+                detail: { map: this.getStudentPresenceMap(), onlineIds }
+              }));
+            } catch (e) {}
+          }
+          return { ok: true, map: this.getStudentPresenceMap(), onlineIds };
+        } catch (err) {
+          return { ok: false, reason: (err && err.message) || 'PRESENCE_FETCH_ERROR' };
+        } finally {
+          this._presenceFetchInFlight = null;
+        }
+      })();
+      return this._presenceFetchInFlight;
+    }
+
     logout() {
+      const wasTeacher = this.hasTeacherSession();
+      const prevStu = (!wasTeacher && this.currentStudent && this.currentStudent.id && this.currentStudent.id !== 'haku' && this.currentStudent.id !== 'admin' && this.currentStudent.id !== 'guest')
+        ? { id: String(this.currentStudent.id), passcode: this.currentStudent.passcode || this.getPasscodeForStudent(this.currentStudent.id) }
+        : null;
+      const prevCachedTokEntry = prevStu ? readSharedRestTokenEntry(prevStu.id) : null;
+      const prevTok = (prevCachedTokEntry && prevCachedTokEntry.token) ? prevCachedTokEntry.token : '';
+      this.stopStudentPresenceHeartbeat();
+      if (prevStu) {
+        this.sendStudentPresenceHeartbeat({
+          online: false,
+          force: true,
+          studentId: prevStu.id,
+          passcode: prevStu.passcode,
+          explicitToken: prevTok,
+          keepalive: true
+        }).catch(() => {});
+      }
       localStorage.removeItem(STORAGE_KEY_STUDENT_ID);
       localStorage.removeItem(STORAGE_KEY_TEACHER_SESSION);
       localStorage.removeItem(STORAGE_KEY_TEACHER_STUDENT_VIEW);

@@ -6431,23 +6431,75 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 .tm-search-input { padding: 7px 10px 7px 30px !important; }
 .tm-roster { max-height: 560px; overflow-y: auto; }
 .tm-roster-row {
-  padding: 10px 12px; border-bottom: 1px solid #EDF0F5; border-left: 3px solid transparent;
+  padding: 10px 12px; border-bottom: 1px solid #EDF0F5;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   cursor: pointer; transition: background 0.12s; background: transparent;
 }
 .tm-roster-row:hover { background: #F4F7FC; }
-.tm-roster-row.is-selected { background: #FFFFFF; border-left-color: #283655; }
+.tm-roster-row.is-selected { background: #EEF8FB; }
+.tm-roster-row.is-selected:hover { background: #E8F5F9; }
 .tm-roster-name { font-size: 13.5px; font-weight: 700; color: #181D27; }
-.tm-roster-row.is-selected .tm-roster-name { color: #1E2C4A; font-weight: 800; }
+.tm-roster-row.is-selected .tm-roster-name { color: #0E5A6B; font-weight: 800; }
 .tm-roster-recent {
-  display: inline-flex; align-items: center; gap: 4px; margin-top: 3px;
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 3px; padding-left: 16px;
   font-size: 11.5px; color: #667085; font-weight: 500;
 }
 .tm-lang-chip {
   background: #F4F6F9; color: #475467; border: 1px solid #DDE2EB;
   border-radius: 2px; padding: 1px 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
 }
-.tm-roster-row.is-selected .tm-lang-chip { background: #FFFFFF; }
+.tm-roster-row.is-selected .tm-lang-chip { background: #FFFFFF; border-color: #C7E4EC; }
+@keyframes tmOnlinePulseRing {
+  0% { transform: scale(1); opacity: 0.72; }
+  70% { transform: scale(2.25); opacity: 0; }
+  100% { transform: scale(2.25); opacity: 0; }
+}
+.tm-presence-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.tm-presence-dot-core {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #CBD5E1;
+  position: relative;
+  z-index: 2;
+}
+.tm-presence-dot.is-online .tm-presence-dot-core {
+  background: #0D9488;
+}
+.tm-presence-dot-ring {
+  display: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(13, 148, 136, 0.45);
+  z-index: 1;
+}
+.tm-presence-dot.is-online .tm-presence-dot-ring {
+  display: block;
+  animation: tmOnlinePulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+.tm-online-header-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #EBF6F9;
+  border: 1px solid #B3DCE7;
+  color: #0E5A6B;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.tm-table tr.is-selected td { background: #EEF8FB; }
 .tm-hidden-chip {
   background: #F1F5F9; color: #64748B; border: 1px solid #CBD5E1;
   border-radius: 2px; padding: 1px 7px; font-size: 11.5px; font-weight: 700;
@@ -11221,7 +11273,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=6501741169"></script>
+<script src="auth.js?v=9745839207"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=6693530202"></script>
@@ -25440,8 +25492,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
     if (hub === 'teacher_students') {
       dpRenderTeacherStudentsPanel();
-    } else if (hub === 'student_lessons_draft') {
-      dpRenderStudentLessonNotices();
+      if (typeof dpStartTeacherPresencePolling === 'function') dpStartTeacherPresencePolling(true);
+    } else {
+      if (typeof dpStopTeacherPresencePolling === 'function') dpStopTeacherPresencePolling();
+      if (hub === 'student_lessons_draft') {
+        dpRenderStudentLessonNotices();
+      }
     }
     if (typeof dpSyncTeacherHubFullbleed === 'function') dpSyncTeacherHubFullbleed();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -25573,7 +25629,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     ja:    { code: 'JA', langName: '日本語',         label: '日本語',         search: '日本 日本語 ja japan' }
   };
 
-  let dpStudentFilterMode = 'active'; // active | hw | hidden | all
+  let dpStudentFilterMode = 'active'; // active | online | hw | hidden | all
   let dpStudentSortMode = 'recent'; // recent (default!) | name | id
   let dpStudentSearchQuery = '';
   let dpTmRosterPage = 1;
@@ -25673,10 +25729,97 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (modal) modal.scrollTop = 0;
   }
 
+  let dpTeacherPresencePollTimer = null;
+
+  function dpIsStudentOnlineNow(sid) {
+    return !!(window.AppAuth && typeof window.AppAuth.isStudentOnline === 'function' && window.AppAuth.isStudentOnline(sid));
+  }
+
+  function dpBuildPresenceDotHtml(sid, isOnline) {
+    const on = !!isOnline;
+    const label = on ? 'オンライン中' : 'オフライン';
+    return `<span class="tm-presence-dot ${on ? 'is-online' : 'is-offline'}" data-presence-sid="${dpEscapeHtml(sid)}" title="${label}" aria-label="${label}"><span class="tm-presence-dot-ring"></span><span class="tm-presence-dot-core"></span></span>`;
+  }
+
+  function dpSyncTeacherPresenceDom() {
+    if (dpCurrentHub !== 'teacher_students') return;
+    const stage = document.getElementById('dp-teacher-students-stage');
+    if (!stage) return;
+
+    const qLower = String(dpStudentSearchQuery || '').trim().toLowerCase();
+    const needsFilteredRerender = dpStudentFilterMode === 'online'
+      || /オンライン|online|ログイン中|オフライン|offline/.test(qLower);
+
+    if (needsFilteredRerender) {
+      const rows = dpGetFilteredTeacherStudents();
+      const countEl = document.getElementById('dp-tm-roster-count');
+      if (countEl) countEl.textContent = `生徒名簿（${rows.length}名）`;
+      const roster = document.getElementById('dp-tm-roster-list');
+      const tbody = document.getElementById('dp-tm-table-body');
+      if (roster) {
+        roster.innerHTML = dpBuildTmRosterRowsHtml();
+      } else if (tbody) {
+        tbody.innerHTML = dpBuildTmTableRowsHtml();
+        const pagBox = document.getElementById('dp-tm-table-pagination');
+        if (pagBox) pagBox.innerHTML = dpBuildTmPaginationHtml(rows.length);
+      }
+    } else {
+      stage.querySelectorAll('.tm-presence-dot[data-presence-sid]').forEach(dot => {
+        if (dot.closest('#dp-tm-selected-online-badge')) return;
+        const sid = dot.getAttribute('data-presence-sid') || '';
+        const on = dpIsStudentOnlineNow(sid);
+        dot.classList.toggle('is-online', on);
+        dot.classList.toggle('is-offline', !on);
+        const label = on ? 'オンライン中' : 'オフライン';
+        dot.setAttribute('title', label);
+        dot.setAttribute('aria-label', label);
+      });
+    }
+
+    const headerBadge = document.getElementById('dp-tm-selected-online-badge');
+    if (headerBadge) {
+      const hSid = headerBadge.getAttribute('data-presence-header-sid') || '';
+      headerBadge.style.display = dpIsStudentOnlineNow(hSid) ? 'inline-flex' : 'none';
+    }
+  }
+
+  function dpStopTeacherPresencePolling() {
+    if (dpTeacherPresencePollTimer) {
+      clearInterval(dpTeacherPresencePollTimer);
+      dpTeacherPresencePollTimer = null;
+    }
+  }
+
+  function dpStartTeacherPresencePolling(forceImmediate) {
+    if (!window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) {
+      dpStopTeacherPresencePolling();
+      return;
+    }
+    const wasRunning = !!dpTeacherPresencePollTimer;
+    if (typeof window.AppAuth.fetchStudentsPresenceFromCloud === 'function' && (forceImmediate || !wasRunning)) {
+      window.AppAuth.fetchStudentsPresenceFromCloud({ force: !!forceImmediate }).catch(() => {});
+    }
+    if (!dpTeacherPresencePollTimer) {
+      dpTeacherPresencePollTimer = setInterval(() => {
+        if (dpCurrentHub !== 'teacher_students' || !window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) {
+          dpStopTeacherPresencePolling();
+          return;
+        }
+        if (document.hidden) return;
+        if (typeof window.AppAuth.fetchStudentsPresenceFromCloud === 'function') {
+          window.AppAuth.fetchStudentsPresenceFromCloud().catch(() => {});
+        }
+      }, 25000);
+    }
+  }
+
   window.dpSetStudentFilterMode = function(mode) {
-    dpStudentFilterMode = ['active', 'hw', 'hidden', 'all'].includes(mode) ? mode : 'active';
+    dpStudentFilterMode = ['active', 'online', 'hw', 'hidden', 'all'].includes(mode) ? mode : 'active';
     dpTmRosterPage = 1;
     dpRenderTeacherStudentsPanel();
+    if (dpStudentFilterMode === 'online' && window.AppAuth && typeof window.AppAuth.fetchStudentsPresenceFromCloud === 'function') {
+      window.AppAuth.fetchStudentsPresenceFromCloud({ force: true }).catch(() => {});
+    }
   };
 
   window.dpSetStudentSortMode = function(mode) {
@@ -25845,16 +25988,19 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const note = window.AppAuth.getTeacherStudentNote ? window.AppAuth.getTeacherStudentNote(sid) : { memo: '' };
       const joinedTs = s.joinedViaInviteAt ? (Date.parse(String(s.joinedViaInviteAt)) || 0) : 0;
       const lastUsedTs = Math.max(Number(recentMap[sid] || 0), joinedTs);
-      return { s, hasHw, hwCount, memo: (note && note.memo) || '', lastUsedTs, lastUsedLabel: dpFormatRecentUsedLabel(lastUsedTs) };
+      const isOnline = dpIsStudentOnlineNow(sid);
+      return { s, hasHw, hwCount, isOnline, memo: (note && note.memo) || '', lastUsedTs, lastUsedLabel: dpFormatRecentUsedLabel(lastUsedTs) };
     }).filter(r => {
       const isHidden = !!r.s.hidden;
       if (dpStudentFilterMode === 'active' && isHidden) return false;
+      if (dpStudentFilterMode === 'online' && (isHidden || !r.isOnline)) return false;
       if (dpStudentFilterMode === 'hidden' && !isHidden) return false;
       if (dpStudentFilterMode === 'hw' && (isHidden || !r.hasHw)) return false;
       if (!q) return true;
       const lm = TM_LANG_META[r.s.lang] || TM_LANG_META.en;
       const hiddenKey = isHidden ? '非表示 hidden 休会' : '表示中 active';
-      const hay = `${r.s.name} ${r.s.id} ${lm.langName} ${lm.label} ${lm.search} ${hiddenKey} ${r.memo} ${r.s.profileNote || ''}`.toLowerCase();
+      const onlineKey = r.isOnline ? 'オンライン中 オンライン online ログイン中' : 'オフライン offline';
+      const hay = `${r.s.name} ${r.s.id} ${lm.langName} ${lm.label} ${lm.search} ${hiddenKey} ${onlineKey} ${r.memo} ${r.s.profileNote || ''}`.toLowerCase();
       return hay.includes(q);
     }).sort((a, b) => {
       if (dpStudentSortMode === 'recent') {
@@ -26727,7 +26873,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const totalPages = Math.max(1, Math.ceil(rows.length / DP_TM_PAGE_SIZE));
     dpTmRosterPage = Math.min(Math.max(1, dpTmRosterPage), totalPages);
     const pageRows = rows.slice((dpTmRosterPage - 1) * DP_TM_PAGE_SIZE, dpTmRosterPage * DP_TM_PAGE_SIZE);
-    const itemsHtml = pageRows.map(({ s, hasHw, hwCount, lastUsedLabel }) => {
+    const itemsHtml = pageRows.map(({ s, hasHw, hwCount, isOnline, lastUsedLabel }) => {
       const sid = String(s.id);
       const lm = TM_LANG_META[s.lang] || TM_LANG_META.en;
       const isSel = curId === sid;
@@ -26735,6 +26881,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         <div class="tm-roster-row ${isSel ? 'is-selected' : ''}" onclick="dpSwitchStudentFromPanel('${dpEscapeHtml(sid)}')" data-student-card="${dpEscapeHtml(sid)}">
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${dpBuildPresenceDotHtml(sid, isOnline)}
               <span class="tm-roster-name">${dpEscapeHtml(s.name)}</span>
               <span class="tm-lang-chip">${lm.langName}</span>
               ${s.hidden ? `<span class="tm-hidden-chip">${TM_ICONS.eyeOff}非表示</span>` : ''}
@@ -26757,20 +26904,24 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   function dpBuildTmTableRowsHtml() {
     const rows = dpGetFilteredTeacherStudents();
+    const cur = window.AppAuth && window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
+    const curId = cur ? String(cur.id) : '';
     if (!rows.length) {
       return '<tr><td colspan="6" style="padding:24px;text-align:center;color:#667085;">一致する生徒が見つかりません</td></tr>';
     }
     const totalPages = Math.max(1, Math.ceil(rows.length / DP_TM_PAGE_SIZE));
     dpTmRosterPage = Math.min(Math.max(1, dpTmRosterPage), totalPages);
     const pageRows = rows.slice((dpTmRosterPage - 1) * DP_TM_PAGE_SIZE, dpTmRosterPage * DP_TM_PAGE_SIZE);
-    return pageRows.map(({ s, hasHw, hwCount, memo, lastUsedLabel }) => {
+    return pageRows.map(({ s, hasHw, hwCount, isOnline, memo, lastUsedLabel }) => {
       const sid = String(s.id);
       const lm = TM_LANG_META[s.lang] || TM_LANG_META.en;
+      const isSel = curId === sid;
       return `
-        <tr>
+        <tr class="${isSel ? 'is-selected' : ''}" data-student-row="${dpEscapeHtml(sid)}">
           <td><input type="checkbox" ${dpTeacherCheckedIds.has(sid) ? 'checked' : ''} onchange="dpToggleTableStudentCheck('${dpEscapeHtml(sid)}')" style="accent-color:#283655;cursor:pointer;" /></td>
           <td>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${dpBuildPresenceDotHtml(sid, isOnline)}
               <strong style="color:#181D27;">${dpEscapeHtml(s.name)}</strong>
               <span class="tm-lang-chip">${lm.langName}</span>
               <button type="button" class="tm-icon-btn" onclick="dpOpenEditStudentModal('${dpEscapeHtml(sid)}', event)" title="生徒情報の編集・非表示・削除">${TM_ICONS.pencil}</button>
@@ -26846,6 +26997,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const curSub = (curId && window.AppAuth.getStudentSubmissionSummary) ? window.AppAuth.getStudentSubmissionSummary(curId) : null;
     const curHwItems = curId ? dpGetStudentSubmittedItems(curId) : [];
     const curHwCount = Math.max(curSub ? (curSub.greenCount || 0) : 0, curHwItems.length);
+    const curIsOnline = curId ? dpIsStudentOnlineNow(curId) : false;
     const sortLabel = dpStudentSortMode === 'recent' ? '最近使った順' : (dpStudentSortMode === 'name' ? '名前順' : 'ID順');
 
     dpSyncStudentsLoginBar();
@@ -26859,8 +27011,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               ${dpTeacherLayoutMode === 'C' ? TM_ICONS.arrowLeft : TM_ICONS.table}
               <span>${dpTeacherLayoutMode === 'C' ? '戻る' : '一覧切替'}</span>
             </button>
-            <select class="tm-select" onchange="dpSetStudentFilterMode(this.value)" aria-label="表示状態で絞り込み">
+            <select id="dp-tm-filter-select" class="tm-select" onchange="dpSetStudentFilterMode(this.value)" aria-label="表示状態で絞り込み">
               <option value="active" ${dpStudentFilterMode === 'active' ? 'selected' : ''}>表示中のみ</option>
+              <option value="online" ${dpStudentFilterMode === 'online' ? 'selected' : ''}>オンライン中</option>
               <option value="hw" ${dpStudentFilterMode === 'hw' ? 'selected' : ''}>宿題提出あり</option>
               <option value="hidden" ${dpStudentFilterMode === 'hidden' ? 'selected' : ''}>非表示のみ（${hiddenCount}名）</option>
               <option value="all" ${dpStudentFilterMode === 'all' ? 'selected' : ''}>非表示を含め全員</option>
@@ -26959,7 +27112,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             <!-- 左：エディトリアル純白・最近使った順名簿 -->
             <aside class="tm-roster-pane">
               <div class="tm-band">
-                <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.users}<span>生徒名簿（${rows.length}名）</span></span>
+                <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.users}<span id="dp-tm-roster-count">生徒名簿（${rows.length}名）</span></span>
                 <span style="font-size:11.5px; font-weight:600; color:#667085;">${sortLabel}</span>
               </div>
               <div class="tm-search-box">
@@ -26978,6 +27131,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                   <h2 style="margin:0; font-size:1.1rem; font-weight:800; color:#181D27;">${dpEscapeHtml(curRecord.name)} さん</h2>
                   <button type="button" class="tm-icon-btn" onclick="dpOpenEditStudentModal('${dpEscapeHtml(curId)}')" title="生徒情報の編集・非表示・削除">${TM_ICONS.pencil}</button>
                   <span class="tm-lang-chip" style="padding:2px 8px;font-size:12px;color:#283655;">${curLm.label}</span>
+                  <span id="dp-tm-selected-online-badge" class="tm-online-header-tag" data-presence-header-sid="${dpEscapeHtml(curId)}" style="${curIsOnline ? '' : 'display:none;'}">${dpBuildPresenceDotHtml(curId, true)}<span>オンライン中</span></span>
                   ${curHwCount > 0 ? `<span class="tm-hw-pill">宿題提出 ${curHwCount}件</span>` : ''}
                   ${curRecord.hidden ? `<span class="tm-hidden-chip">${TM_ICONS.eyeOff}非表示</span>` : ''}
                 </div>
@@ -27424,6 +27578,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       dpOpenHub('basics');
     } else if (isTeacherActive && dpCurrentHub === 'teacher_students') {
       dpRenderTeacherStudentsPanel();
+      if (typeof dpStartTeacherPresencePolling === 'function') dpStartTeacherPresencePolling(false);
     }
   }
 
@@ -28774,6 +28929,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     window.addEventListener('haku-ui-lang-changed', (ev) => {
       const nextL = (ev && ev.detail && ev.detail.lang) ? ev.detail.lang : dpResolvePreferredLang();
       if (nextL !== dpLang) window.dpSetLang(nextL, { persist: false });
+    });
+    window.addEventListener('haku-presence-updated', () => {
+      if (typeof dpSyncTeacherPresenceDom === 'function') dpSyncTeacherPresenceDom();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && dpCurrentHub === 'teacher_students' && window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()) {
+        if (typeof window.AppAuth.fetchStudentsPresenceFromCloud === 'function') {
+          window.AppAuth.fetchStudentsPresenceFromCloud().catch(() => {});
+        }
+      }
     });
     window.addEventListener('pageshow', dpSyncTeacherModeUI);
     window.addEventListener('load', dpSyncTeacherModeUI);

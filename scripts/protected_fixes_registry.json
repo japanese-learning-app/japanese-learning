@@ -1,7 +1,7 @@
 {
   "version": "2026-12-30",
-  "min_protected_fixes": 247,
-  "min_regression_checks": 260,
+  "min_protected_fixes": 248,
+  "min_regression_checks": 261,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1486,6 +1486,12 @@
       "category": "全画面フローティングトースト通知の全面刷新（縦40%付近配置・通常=セージ案A・エラーのみピンク案1・生徒切替再表示＆不要トースト整理）",
       "requirement": "①全画面のフローティングトースト(#haku-save-card-toast / .tm-toast / #hub-toast-banner / #toastNotification)の縦位置をtop:18pxから画面中央やや上(top:40%, translate(-50%, -50%))へ移動し、複数トースト同時重なりを防止すること。②通常・成功・切替系はすべてセージ案A(#EFF7F3背景/#23493C文字/#9FC4B5枠/#568875丸チェックアイコン)、エラー・警告系のみピンク案1(#FDF3F6背景/#6F2F42文字/#E0B2BF枠/#B86B80丸!アイコン)へ統一すること。③授業対象の生徒切替・通常画面⇄先生画面切替・ログイン/ログアウト・新規生徒登録・板書保存・復習ノート公開・日記提出/返却・宿題クリアはセージ案Aで表示（生徒切替は再有効化）し、単語追加/保存・マイリスト解除/削除・マイリスト整理・カード/JLPT演習の細かい操作・新規生徒登録以外の生徒管理トーストは全ページ(JLPT21頁・Stage15頁含む)で非表示にすること",
       "automated_check": "verify_all_regressions.py:G231 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html & index.html verifying vertical ~40% placement, Sage Plan A student/mode switch toast re-enabled, Pink Plan 1 error toast without overlap, suppressed word save/remove/organize/management toasts, and 0px overflow)"
+    },
+    {
+      "id": "FIX-248",
+      "category": "生徒管理「生徒名簿」リアルタイム・オンライン中検知機能（軽量ハートビート＋先生一括取得）＆ 確定UI刷新（カラー3点滅ドット／オフライン灰点／選択行うっすら標準色・左濃線撤去／右上のみ「オンライン中」／絞り込み追加）",
+      "requirement": "①auth.js(+public/auth.js)に生徒ログイン中のみの軽量ハートビート(sendStudentPresenceHeartbeat: 60秒間隔・マルチタブ重複抑止・先生セッション時は送信完全ブロック・ログアウト時即時オフライン化)と、先生側の一括オンライン取得(fetchStudentsPresenceFromCloud: 軽量runQuery優先＋documents.list自動フォールバック・TTL 150秒判定・haku-presence-updated発火)を実装すること。②app.html(+public/+📱_日本語学習アプリ.html)の生徒管理名簿で、オンライン生徒はカラー3(#0D9488)点滅ドット、オフライン生徒はグレー点(#CBD5E1)を名前の横に配置し、選択中の行のみ左の濃い紺ラインを撤去してうっすら標準ティール色(#EEF8FB)にし、未選択オンライン行への背景色や名簿・一覧切替テーブル内の「ログイン中」文字・見出しの人数バッジは付けないこと。③右ワークスペースの生徒名ヘッダー上(#dp-tm-selected-online-badge)にのみ「オンライン中」を表示し、絞り込みプルダウン(#dp-tm-filter-select)に「オンライン中」(value='online')を追加してリアルタイム連動すること",
+      "automated_check": "verify_all_regressions.py:G232 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E verifying student presence heartbeat/logout PATCH, teacher session block guard, runQuery + documents.list fallback, pulsing Color 3 dot vs grey offline dot, selected row #EEF8FB without left border, no online row tint or list text, right-header-only オンライン中 tag, online filter dropdown, table view dots, live presence update, and 0px overflow)"
     }
   ]
 }

@@ -24017,6 +24017,318 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G231: 全画面トースト刷新（縦40%付近配置・通常/切替/登録/ログイン/板書/復習ノート/日記/宿題=セージ案A・エラーのみピンク案1・生徒切替再表示・重複重なり防止・単語追加/解除/整理/カード操作/他生徒管理の非表示化）PC1280/スマホ390 実Chrome E2E OK (FIX-247)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G232] 生徒管理「生徒名簿」リアルタイム・オンライン中検知（軽量ハートビート＋先生一括取得）＆ UI刷新＋実Chrome E2E (FIX-248)
+    # -----------------------------------------------------------------
+    g232_issues = []
+    _auth232 = read_text('auth.js')
+    _app232 = read_text('app.html')
+    if _auth232 != read_text('public/auth.js'):
+        g232_issues.append("auth.js と public/auth.js が不一致")
+    if _app232 != read_text('public/app.html') or _app232 != read_text('📱_日本語学習アプリ.html'):
+        g232_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    for _tok232_a in (
+        'sendStudentPresenceHeartbeat',
+        'fetchStudentsPresenceFromCloud',
+        'startStudentPresenceHeartbeat',
+        'stopStudentPresenceHeartbeat',
+        'isStudentOnline',
+        'presenceOnline',
+        'presenceLastSeenAt',
+        'haku-presence-updated',
+        'documents:runQuery',
+    ):
+        if _tok232_a not in _auth232:
+            g232_issues.append(f"auth.js にオンライン検知機能 '{_tok232_a}' が欠落")
+    for _tok232_p in (
+        'tm-presence-dot',
+        'tmOnlinePulseRing',
+        '#0D9488',
+        '#CBD5E1',
+        '#EEF8FB',
+        'dp-tm-selected-online-badge',
+        'dp-tm-filter-select',
+        'value="online"',
+        'dpStartTeacherPresencePolling',
+        'dpSyncTeacherPresenceDom',
+    ):
+        if _tok232_p not in _app232:
+            g232_issues.append(f"app.html にオンライン表示UI '{_tok232_p}' が欠落")
+    if '.tm-roster-row.is-selected { background: #FFFFFF; border-left-color: #283655;' in _app232:
+        g232_issues.append("app.html に旧選択行の左濃ライン(border-left-color: #283655)が残存")
+
+    def _e2e_run_G232(g232_issues=g232_issues):
+        import http.server as _hs232, threading as _th232, shutil as _sh232
+
+        _g232_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g232Errs = [];
+window.addEventListener('error', (e) => window.__g232Errs.push(String(e.message || e)));
+window.__g232Calls = [];
+window.__g232Mode = { failRunQuery400: false, onlineDocs: {} };
+window.__HAKU_AUTH_TEST_FETCH__ = async (url, opts) => {
+  const u = String(url || '');
+  const method = (opts && opts.method) || 'GET';
+  const bodyStr = (opts && opts.body) ? String(opts.body) : '';
+  window.__g232Calls.push({ url: u, method, body: bodyStr });
+
+  if (u.includes('accounts:signInWithPassword')) {
+    return {
+      ok: true, status: 200,
+      json: async () => ({ idToken: 'mock_tok_' + Date.now(), refreshToken: 'mock_ref' })
+    };
+  }
+  if (u.includes('/documents/students/') && method === 'PATCH') {
+    const m = u.match(/\\/documents\\/students\\/([^?\\/]+)/);
+    const sid = m ? decodeURIComponent(m[1]) : '';
+    let parsed = {};
+    try { parsed = JSON.parse(bodyStr); } catch (_) {}
+    const f = (parsed && parsed.fields) || {};
+    if (sid && sid !== 'haku' && f.presenceLastSeenAt !== undefined) {
+      const ts = Number((f.presenceLastSeenAt && (f.presenceLastSeenAt.integerValue || f.presenceLastSeenAt.doubleValue)) || 0);
+      const on = !!(f.presenceOnline && f.presenceOnline.booleanValue);
+      window.__g232Mode.onlineDocs[sid] = { presenceOnline: on, presenceLastSeenAt: ts };
+    }
+    return { ok: true, status: 200, json: async () => ({ name: 'projects/japanese-learning-e8a53/databases/(default)/documents/students/' + sid, fields: f }) };
+  }
+  if (u.includes('/documents/students/haku') && method === 'GET') {
+    return { ok: true, status: 200, json: async () => ({ name: 'projects/japanese-learning-e8a53/databases/(default)/documents/students/haku', fields: {} }) };
+  }
+  if (u.includes(':runQuery') && method === 'POST') {
+    if (window.__g232Mode.failRunQuery400) {
+      return { ok: false, status: 400, json: async () => ({ error: { message: 'FAILED_PRECONDITION' } }) };
+    }
+    const now = Date.now();
+    const outRows = [];
+    Object.entries(window.__g232Mode.onlineDocs).forEach(([sid, rec]) => {
+      if (rec && rec.presenceLastSeenAt >= now - 180000) {
+        outRows.push({
+          document: {
+            name: 'projects/japanese-learning-e8a53/databases/(default)/documents/students/' + sid,
+            fields: { presenceLastSeenAt: { integerValue: String(rec.presenceLastSeenAt) } }
+          }
+        });
+      }
+    });
+    if (!outRows.length) outRows.push({ readTime: new Date().toISOString() });
+    return { ok: true, status: 200, json: async () => outRows };
+  }
+  if (u.includes('/documents/students?') && method === 'GET') {
+    const docs = Object.entries(window.__g232Mode.onlineDocs).map(([sid, rec]) => ({
+      name: 'projects/japanese-learning-e8a53/databases/(default)/documents/students/' + sid,
+      fields: {
+        presenceOnline: { booleanValue: !!rec.presenceOnline },
+        presenceLastSeenAt: { integerValue: String(rec.presenceLastSeenAt || 0) }
+      }
+    }));
+    return { ok: true, status: 200, json: async () => ({ documents: docs }) };
+  }
+  return { ok: true, status: 200, json: async () => ({}) };
+};
+
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g232Errs, vw: window.innerWidth };
+    try {
+      const auth = window.AppAuth;
+      if (window.UserProgress) window.UserProgress.syncToCloud = async () => true;
+
+      // 1) Student 0001 login -> heartbeat writes presenceOnline:true & fresh presenceLastSeenAt
+      localStorage.clear();
+      sessionStorage.clear();
+      await auth.login('0001', '1122');
+      const hbOn = await auth.sendStudentPresenceHeartbeat({ online: true, force: true });
+      const stu1OnlineSaved = !!(hbOn && hbOn.ok && window.__g232Mode.onlineDocs['0001'] && window.__g232Mode.onlineDocs['0001'].presenceOnline === true && window.__g232Mode.onlineDocs['0001'].presenceLastSeenAt > 0);
+
+      // 2) Student 0001 logout -> immediately clears presence (presenceOnline:false, presenceLastSeenAt:0)
+      auth.logout();
+      if (auth._lastPresenceOfflinePromise) await auth._lastPresenceOfflinePromise;
+      await new Promise(r => setTimeout(r, 30));
+      const stu1LogoutCleared = !!(window.__g232Mode.onlineDocs['0001'] && window.__g232Mode.onlineDocs['0001'].presenceOnline === false && window.__g232Mode.onlineDocs['0001'].presenceLastSeenAt === 0);
+
+      // 3) Seed live cloud presence: 0001 & 0002 online now, 0003 expired 10min ago
+      const nowMs = Date.now();
+      window.__g232Mode.onlineDocs = {
+        '0001': { presenceOnline: true, presenceLastSeenAt: nowMs - 10000 },
+        '0002': { presenceOnline: true, presenceLastSeenAt: nowMs - 20000 },
+        '0003': { presenceOnline: true, presenceLastSeenAt: nowMs - 600000 }
+      };
+
+      // 4) Switch to Teacher mode -> heartbeat must be strictly blocked for teacher!
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_current_student_id', '0001');
+      localStorage.removeItem('haku_teacher_student_view_mode');
+      localStorage.removeItem('haku_teacher_preview_mode');
+      auth.refreshCurrentStudent();
+      auth.notify();
+      const teacherHb = await auth.sendStudentPresenceHeartbeat({ online: true, force: true });
+      const teacherHbBlocked = !!(teacherHb && teacherHb.skipped === 'TEACHER_SESSION');
+
+      // 5) Open Teacher Students hub -> runQuery fetches 0001 & 0002 online, 0003 offline
+      window.dpOpenHub('teacher_students');
+      await auth.fetchStudentsPresenceFromCloud({ force: true });
+      await new Promise(r => setTimeout(r, 80));
+
+      const onlineIds1 = auth.getOnlineStudentIds().sort();
+      const runQueryOk = JSON.stringify(onlineIds1) === JSON.stringify(['0001', '0002']);
+
+      // 6) Verify Roster UI design requirements
+      const row0001 = document.querySelector('#dp-tm-roster-list .tm-roster-row[data-student-card="0001"]');
+      const row0002 = document.querySelector('#dp-tm-roster-list .tm-roster-row[data-student-card="0002"]');
+      const row0003 = document.querySelector('#dp-tm-roster-list .tm-roster-row[data-student-card="0003"]');
+      const cs1 = row0001 ? getComputedStyle(row0001) : null;
+      const cs2 = row0002 ? getComputedStyle(row0002) : null;
+      const dot1 = row0001 ? row0001.querySelector('.tm-presence-dot') : null;
+      const dot2 = row0002 ? row0002.querySelector('.tm-presence-dot') : null;
+      const dot3 = row0003 ? row0003.querySelector('.tm-presence-dot') : null;
+      const dot1Core = dot1 ? getComputedStyle(dot1.querySelector('.tm-presence-dot-core')).backgroundColor : '';
+      const dot1RingDisp = dot1 ? getComputedStyle(dot1.querySelector('.tm-presence-dot-ring')).display : '';
+      const dot3Core = dot3 ? getComputedStyle(dot3.querySelector('.tm-presence-dot-core')).backgroundColor : '';
+      const dot3RingDisp = dot3 ? getComputedStyle(dot3.querySelector('.tm-presence-dot-ring')).display : '';
+      const rosterText = document.getElementById('dp-tm-roster-list')?.textContent || '';
+      const bandText = document.querySelector('.tm-roster-pane .tm-band')?.textContent || '';
+
+      const selectedSoftTintNoDarkBorder = !!(row0001 && row0001.classList.contains('is-selected')
+        && cs1.backgroundColor === 'rgb(238, 248, 251)'
+        && cs1.borderLeftWidth === '0px');
+      const unselectedOnlineNoTint = !!(row0002 && !row0002.classList.contains('is-selected')
+        && cs2.backgroundColor !== 'rgb(238, 248, 251)');
+      const dotsDesignOk = !!(dot1 && dot1.classList.contains('is-online')
+        && dot2 && dot2.classList.contains('is-online')
+        && dot3 && dot3.classList.contains('is-offline')
+        && dot1Core === 'rgb(13, 148, 136)' && dot1RingDisp === 'block'
+        && dot3Core === 'rgb(203, 213, 225)' && dot3RingDisp === 'none');
+      const noListTextOrHeaderCount = !rosterText.includes('ログイン中')
+        && !rosterText.includes('オンライン中')
+        && !bandText.includes('ログイン中');
+
+      // 7) Right student header ONLY shows "オンライン中" when online, hidden when switched to offline 0003
+      const hdrBadge1 = document.getElementById('dp-tm-selected-online-badge');
+      const headerOnlineShown = !!(hdrBadge1 && getComputedStyle(hdrBadge1).display !== 'none' && hdrBadge1.textContent.includes('オンライン中'));
+      window.dpSwitchStudentFromPanel('0003');
+      await new Promise(r => setTimeout(r, 40));
+      const hdrBadge3 = document.getElementById('dp-tm-selected-online-badge');
+      const headerOfflineHidden = !!(hdrBadge3 && getComputedStyle(hdrBadge3).display === 'none');
+      window.dpSwitchStudentFromPanel('0001');
+      await new Promise(r => setTimeout(r, 40));
+
+      // 8) Filter dropdown includes "オンライン中" and filters strictly to online students
+      const filterSel = document.getElementById('dp-tm-filter-select');
+      const hasOnlineOpt = !!(filterSel && Array.from(filterSel.options).some(o => o.value === 'online' && o.textContent.trim() === 'オンライン中'));
+      window.dpSetStudentFilterMode('online');
+      await new Promise(r => setTimeout(r, 50));
+      const filteredOnlineIds = Array.from(document.querySelectorAll('#dp-tm-roster-list .tm-roster-row')).map(el => el.getAttribute('data-student-card')).sort();
+      const onlineFilterOk = JSON.stringify(filteredOnlineIds) === JSON.stringify(['0001', '0002']);
+      window.dpSetStudentFilterMode('active');
+      await new Promise(r => setTimeout(r, 40));
+
+      // 9) Table view ("一覧切替"): dots present, ZERO "ログイン中" / "オンライン中" text
+      window.dpSetTeacherLayoutMode('C');
+      await new Promise(r => setTimeout(r, 50));
+      const tbody = document.getElementById('dp-tm-table-body');
+      const tableText = tbody ? tbody.textContent : '';
+      const tDot1 = tbody ? tbody.querySelector('.tm-presence-dot[data-presence-sid="0001"]') : null;
+      const tDot3 = tbody ? tbody.querySelector('.tm-presence-dot[data-presence-sid="0003"]') : null;
+      const tableViewOk = !!(tDot1 && tDot1.classList.contains('is-online')
+        && tDot3 && tDot3.classList.contains('is-offline')
+        && !tableText.includes('ログイン中') && !tableText.includes('オンライン中'));
+      window.dpSetTeacherLayoutMode('A');
+      await new Promise(r => setTimeout(r, 40));
+
+      // 10) Fallback to documents.list on runQuery 400 + live DOM update when 0002 goes offline
+      window.__g232Mode.failRunQuery400 = true;
+      window.__g232Mode.onlineDocs['0002'] = { presenceOnline: false, presenceLastSeenAt: 0 };
+      await auth.fetchStudentsPresenceFromCloud({ force: true });
+      await new Promise(r => setTimeout(r, 60));
+      const dot2After = document.querySelector('#dp-tm-roster-list .tm-roster-row[data-student-card="0002"] .tm-presence-dot');
+      const fallbackAndLiveUpdateOk = JSON.stringify(auth.getOnlineStudentIds()) === JSON.stringify(['0001'])
+        && !!(dot2After && dot2After.classList.contains('is-offline'));
+
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.stu1OnlineSaved = stu1OnlineSaved;
+      out.stu1LogoutCleared = stu1LogoutCleared;
+      out.teacherHbBlocked = teacherHbBlocked;
+      out.runQueryOk = runQueryOk;
+      out.selectedSoftTintNoDarkBorder = selectedSoftTintNoDarkBorder;
+      out.unselectedOnlineNoTint = unselectedOnlineNoTint;
+      out.dotsDesignOk = dotsDesignOk;
+      out.noListTextOrHeaderCount = noListTextOrHeaderCount;
+      out.headerOnlineShown = headerOnlineShown;
+      out.headerOfflineHidden = headerOfflineHidden;
+      out.hasOnlineOpt = hasOnlineOpt;
+      out.onlineFilterOk = onlineFilterOk;
+      out.tableViewOk = tableViewOk;
+      out.fallbackAndLiveUpdateOk = fallbackAndLiveUpdateOk;
+      out.overflow = overflow;
+      out.ok = stu1OnlineSaved && stu1LogoutCleared && teacherHbBlocked && runQueryOk
+        && selectedSoftTintNoDarkBorder && unselectedOnlineNoTint && dotsDesignOk && noListTextOrHeaderCount
+        && headerOnlineShown && headerOfflineHidden && hasOnlineOpt && onlineFilterOk
+        && tableViewOk && fallbackAndLiveUpdateOk && overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g232_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        _st232 = {'res': None}
+        class _G232Handler(_hs232.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                _p = self.path.split('?', 1)[0]
+                if _p == '/app_g232.html':
+                    data = read_text('app.html').replace('</body>', _g232_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def do_POST(self):
+                ln = int(self.headers.get('Content-Length', '0') or '0')
+                body = self.rfile.read(ln).decode('utf-8', errors='replace')
+                try: _st232['res'] = json.loads(body)
+                except Exception: _st232['res'] = {'ok': False, 'raw': body}
+                self.send_response(200); self.end_headers(); self.wfile.write(b'ok')
+            def log_message(self, *args):
+                pass
+
+        _srv232 = _hs232.ThreadingHTTPServer(('127.0.0.1', 0), _G232Handler)
+        _port232 = _srv232.server_address[1]
+        _th232.Thread(target=_srv232.serve_forever, daemon=True).start()
+        try:
+            for _label232, _ws232 in (('PC 1280', '1280,820'), ('Mobile 390', '390,844')):
+                _st232['res'] = None
+                _pd232 = tempfile.mkdtemp(prefix='g232_')
+                _proc232 = None
+                try:
+                    _proc232 = subprocess.Popen(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws232}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd232}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         f'http://127.0.0.1:{_port232}/app_g232.html?__e2e_test=1'],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                    )
+                    _t0 = time.time()
+                    while _st232['res'] is None and time.time() - _t0 < 25:
+                        time.sleep(0.1)
+                finally:
+                    if _proc232 and _proc232.poll() is None:
+                        _proc232.terminate()
+                        try: _proc232.wait(timeout=3)
+                        except Exception: _proc232.kill()
+                    _sh232.rmtree(_pd232, ignore_errors=True)
+                _res232 = _st232['res']
+                if not _res232 or not _res232.get('ok') or _res232.get('errs'):
+                    g232_issues.append(f"実Chrome E2E G232 ({_label232}): {_res232}")
+        finally:
+            _srv232.shutdown()
+
+    _register_g_e2e(
+        'G232', tags=('portal', 'auth'),
+        hints=('auth.js', 'app.html'),
+        issues=g232_issues, run_fn=_e2e_run_G232,
+        only_if_static_ok=True,
+        fail_fn=lambda g232_issues=g232_issues: fail("G232: 生徒管理「生徒名簿」リアルタイム・オンライン中検知＆UI刷新 実Chrome E2E (FIX-248)", "; ".join(g232_issues[:5])),
+        ok_fn=lambda: ok("G232: 生徒管理「生徒名簿」リアルタイム・オンライン中検知(軽量ハートビート/ログアウト即時解除/先生セッション遮断/runQuery＆listフォールバック)＆UI刷新(カラー3点滅ドット/オフライン灰点/選択行#EEF8FB左線なし/右上のみオンライン中/プルダウン絞り込み/一覧切替) PC1280/スマホ390 実Chrome E2E OK (FIX-248)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
