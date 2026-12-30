@@ -85,7 +85,11 @@
   // Google Docs 移行済み個別フラッシュカード（本人ログイン時のみ遅延ロード・class_vocab_data.js非肥大・Firestore 1MB非圧迫）
   const MIGRATED_CARDS_MANIFEST = {
     '0010': '20261231',
-    '0016': '20261231'
+    '0016': '20261231',
+    '0035': '20261231',
+    '0036': '20261231',
+    '0037': '20261231',
+    '0038': '20261231'
   };
   const MIGRATED_CARDS_CACHE = (typeof window !== 'undefined')
     ? (window.__HAKU_MIGRATED_CARDS_CACHE__ = window.__HAKU_MIGRATED_CARDS_CACHE__ || {})

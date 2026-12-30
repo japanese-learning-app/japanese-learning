@@ -26668,6 +26668,190 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         ok_fn=lambda: ok("G243: 復習ノートUI案1（Overview廃止・Show all→Vocab Details→Rephrasing順・薄イエロー淡枠All saved/★・未保存スピーカー同色・詳細Saved文字撤去★のみ・タイトル濃紺#223A61）PC1280/スマホ390 実Chrome E2E OK (FIX-259)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G244] ID 0035〜0038(デイク・あや・あきな・Eva) Google Docs復習ノート＆生徒別遅延ロード移行カード(migrated_cards・class_vocab非肥大・1MB非圧迫)完全移行 実Chrome E2E (FIX-260)
+    # -----------------------------------------------------------------
+    g244_issues = []
+    _g244_specs = [
+        ('0035', 'ko', 23, 203, 202, '2026-11-01'),
+        ('0036', 'zh_TW', 16, 141, 140, '2026-12-09'),
+        ('0037', 'zh_HK', 15, 198, 196, '2026-12-30'),
+        ('0038', 'zh_TW', 11, 73, 72, '2026-12-17'),
+    ]
+    for _rel244 in ('user_progress.js', 'js/lesson_hub.js', 'js/app.js'):
+        if read_text(_rel244) != read_text('public/' + _rel244):
+            g244_issues.append(f"{_rel244} と public/{_rel244} が不一致です")
+    if 'card_mig_' in read_text('database/class_vocab_data.js'):
+        g244_issues.append("database/class_vocab_data.js に個別遅延ロード用の card_mig_ が混入しています")
+    for _sid244, _lg244, _exp_rev, _exp_v, _exp_c, _exp_dt in _g244_specs:
+        for _kind244 in ('migrated_reviews', 'migrated_cards'):
+            _rpath = f"database/{_kind244}/{_sid244}.json"
+            if read_text(_rpath) != read_text('public/' + _rpath):
+                g244_issues.append(f"{_rpath} と public/{_rpath} が不一致")
+        try:
+            _revs244 = json.loads(read_text(f"database/migrated_reviews/{_sid244}.json"))
+            _cards244 = json.loads(read_text(f"database/migrated_cards/{_sid244}.json"))
+            _tot_v244 = sum(len(r.get('vocab', [])) for r in _revs244)
+            if len(_revs244) != _exp_rev or _tot_v244 != _exp_v or len(_cards244) != _exp_c:
+                g244_issues.append(f"{_sid244} 件数不一致 (rev={len(_revs244)}/{_exp_rev}, v={_tot_v244}/{_exp_v}, c={len(_cards244)}/{_exp_c})")
+            if any(r.get('teacherComment', '') != '' for r in _revs244):
+                g244_issues.append(f"{_sid244} 移行ノートに teacherComment が混入")
+            if any(not str(c.get('id', '')).startswith(f"card_mig_{_sid244}_") for c in _cards244):
+                g244_issues.append(f"{_sid244} migrated_cards IDプレフィックス異常")
+        except Exception as _e244:
+            g244_issues.append(f"{_sid244} JSONパースエラー: {_e244}")
+
+    def _e2e_run_G244():
+        import html as _html244, http.server as _hs244, threading as _th244
+        _g244_mp_inj = r"""<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        window.__g244_err = []; window.addEventListener('error', e => window.__g244_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g244_err.slice(), per: {} };
+            try {
+              const specs = [
+                { sid: '0035', rev: 23, cards: 202, latest: '2026-11-01' },
+                { sid: '0036', rev: 16, cards: 140, latest: '2026-12-09' },
+                { sid: '0037', rev: 15, cards: 196, latest: '2026-12-30' },
+                { sid: '0038', rev: 11, cards: 72,  latest: '2026-12-17' }
+              ];
+              for (const sp of specs) {
+                localStorage.clear();
+                localStorage.setItem('haku_current_student_id', sp.sid);
+                if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+                if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+                await window.UserProgress.ensureMigratedCardsLoaded(sp.sid);
+                await window.LessonHub.ensureMigratedReviewsLoaded(sp.sid);
+                if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+                if (window.switchMypageTab) window.switchMypageTab('review');
+                const revs = window.LessonHub.getStoredReviewsForStudent(sp.sid);
+                const ml = window.UserProgress.getUnifiedMylist();
+                const lsMl = JSON.parse(localStorage.getItem('haku_mylist_' + sp.sid) || '[]');
+                const foreignLeak = ml.some(v => v && String(v.id || '').startsWith('card_mig_') && !String(v.id || '').startsWith('card_mig_' + sp.sid + '_'));
+                out.per[sp.sid] = {
+                  revCount: revs.length,
+                  latest: revs[0] ? revs[0].date : '',
+                  cardCount: ml.length,
+                  noCustomBloat: localStorage.getItem('haku_custom_cards_' + sp.sid) === null,
+                  noMylistLsBloat: !lsMl.some(id => String(id).startsWith('card_mig_')),
+                  foreignLeak,
+                  overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                };
+              }
+              // Delete persistence test on 0037 (196 -> 195)
+              localStorage.clear();
+              localStorage.setItem('haku_current_student_id', '0037');
+              localStorage.setItem('haku_removed_ids_0037', JSON.stringify(['card_mig_0037_0001']));
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              await window.UserProgress.ensureMigratedCardsLoaded('0037');
+              out.akinaAfterDelete = window.UserProgress.getUnifiedMylist().length;
+
+              // Colin (0020) strict isolation
+              localStorage.clear();
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              const colMl = window.UserProgress.getUnifiedMylist();
+              out.colinIsolated = colMl.length === 83 && !colMl.some(v => v && String(v.id || '').startsWith('card_mig_'));
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g244_mp__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script></body>"""
+
+        _g244_fc_inj = r"""<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        window.__g244_fc_err = []; window.addEventListener('error', e => window.__g244_fc_err.push(String(e.message || e)));
+        localStorage.clear();
+        localStorage.setItem('haku_current_student_id', '0037');
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g244_fc_err.slice() };
+            try {
+              if (window.UserProgress && window.UserProgress.ensureMigratedCardsLoaded) {
+                await window.UserProgress.ensureMigratedCardsLoaded('0037');
+              }
+              const ml = window.UserProgress ? window.UserProgress.getUnifiedMylist() : [];
+              out.akinaFcUnified = ml.length;
+              const banner = document.getElementById('fc-lesson-review-banner');
+              out.akinaBannerOk = !!(banner && banner.style.display !== 'none' && banner.textContent.includes('2026-12-30') && banner.textContent.includes('18'));
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            localStorage.clear();
+            const d = document.createElement('div'); d.id = '__g244_fc__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 1800);
+        });
+        </script></body>"""
+
+        class _G244Handler(_hs244.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/mypage_g244.html':
+                    data = read_text('mypage.html').replace('</body>', _g244_mp_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/index_g244.html':
+                    data = read_text('index.html').replace('</body>', _g244_fc_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv244 = _hs244.ThreadingHTTPServer(('127.0.0.1', 0), _G244Handler)
+        _port244 = _srv244.server_address[1]
+        _th244.Thread(target=_srv244.serve_forever, daemon=True).start()
+        _hrr244 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws244 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd244:
+                    _r244 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws244}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd244}', _hrr244, '--virtual-time-budget=11000', '--dump-dom',
+                         f'http://127.0.0.1:{_port244}/mypage_g244.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=40
+                    )
+                _m244 = re.search(r'<div id="__g244_mp__">([\s\S]*?)</div>', _r244.stdout)
+                _res244 = json.loads(_html244.unescape(_m244.group(1))) if _m244 else None
+                _per_ok = bool(_res244 and _res244.get('ok') and not _res244.get('errs') and _res244.get('akinaAfterDelete') == 195 and _res244.get('colinIsolated'))
+                if _per_ok:
+                    for _sid244, _, _exp_rev, _, _exp_c, _exp_dt in _g244_specs:
+                        _p = (_res244.get('per') or {}).get(_sid244) or {}
+                        if (_p.get('revCount') != _exp_rev or _p.get('latest') != _exp_dt or _p.get('cardCount') != _exp_c
+                            or not _p.get('noCustomBloat') or not _p.get('noMylistLsBloat') or _p.get('foreignLeak') or _p.get('overflow', 99) > 2):
+                            _per_ok = False
+                if not _per_ok:
+                    g244_issues.append(f"実Chrome E2E G244 mypage ({_ws244}): {_res244}")
+
+            with tempfile.TemporaryDirectory() as _pd244f:
+                _r244f = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd244f}', _hrr244, '--virtual-time-budget=9000', '--dump-dom',
+                     f'http://127.0.0.1:{_port244}/index_g244.html?source=lesson_review&lesson_date=2026-12-30&review_id=rev_migrated_0037_20261230'],
+                    capture_output=True, text=True, errors='replace', timeout=35
+                )
+            _m244f = re.search(r'<div id="__g244_fc__">([\s\S]*?)</div>', _r244f.stdout)
+            _res244f = json.loads(_html244.unescape(_m244f.group(1))) if _m244f else None
+            if (not _res244f or not _res244f.get('ok') or _res244f.get('errs')
+                or _res244f.get('akinaFcUnified') != 196 or not _res244f.get('akinaBannerOk')):
+                g244_issues.append(f"実Chrome E2E G244 index あきな連動: {_res244f}")
+        finally:
+            _srv244.shutdown()
+
+    _register_g_e2e(
+        'G244', tags=('mypage', 'flashcards', 'portal'),
+        hints=('database/migrated_reviews/0035.json', 'database/migrated_reviews/0036.json', 'database/migrated_reviews/0037.json', 'database/migrated_reviews/0038.json', 'database/migrated_cards/0035.json', 'database/migrated_cards/0036.json', 'database/migrated_cards/0037.json', 'database/migrated_cards/0038.json', 'user_progress.js', 'js/lesson_hub.js', 'js/app.js'),
+        issues=g244_issues, run_fn=_e2e_run_G244,
+        only_if_static_ok=True,
+        fail_fn=lambda g244_issues=g244_issues: fail("G244: ID 0035〜0038(デイク/あや/あきな/Eva) 復習ノート＆遅延ロード移行カード(class_vocab非肥大・1MB非圧迫) 実Chrome E2E (FIX-260)", "; ".join(g244_issues[:5])),
+        ok_fn=lambda: ok("G244: ID 0035デイク(23回/202枚)・0036あや(16回/140枚)・0037あきな(15回/196枚/12-30カード連動)・0038Eva(11回/72枚) 個別遅延ロード完全移行・class_vocab/localStorage/Firestore非肥大＆完全分離 PC1280/スマホ390 実Chrome E2E OK (FIX-260)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
