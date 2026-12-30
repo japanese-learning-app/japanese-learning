@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 256,
-  "min_regression_checks": 269,
+  "min_protected_fixes": 257,
+  "min_regression_checks": 270,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1540,6 +1540,12 @@
       "category": "復習ノート↔板書の完全分離・タイトル色(#1E5A99)/15px＆自動仮タイトル空欄化・先生専用ペンマーク編集クイックメニュー＆赤色ゼロ左メニュー2カラム詳細モーダル＆確認付き削除",
       "requirement": "①js/lesson_hub.js・js/lesson_enhancer.js・mypage.html・app.html(+public/+📱_日本語学習アプリ.html)で復習ノート(Review)と板書(Whiteboard)を完全分離し、板書のみレコード(entryKind='board'および語彙・言い換え・ひとこと空の過去板書)はReviewタブ(カレンダー・一覧・検索・未読件数・生徒管理の登録済ノート一覧)へ一切出さず、Review内の板書サブタブ/セクションも撤去し、板書保存は既存復習ノートへ相乗りさせず板書専用エントリとして保存し、Review削除時は既存板書を保護・板書削除時は既存復習ノートを保護すること。②.lhr-hero-titleの色を日付バッジ(.lhr-date-badge)と同一の#1E5A99・サイズ15px(スマホ14.5px)へ統一し、旧上部テキストボタン『この復習ノートを編集』『この復習ノートを削除』を完全撤去し、未入力および既存の自動仮タイトル(YYYY-MM-DD 授業の板書/テキスト授業の板書/のレッスン復習等)をnormalizeDisplayTitle()で完全空欄表示にすること。③先生画面のみタイトル直横(空欄時は日付バッジ直横)にペンマーク(.lhr-pen-btn)を表示し、クリックで赤色ゼロのクイックメニュー(ラベル『タイトル』・プレースホルダー『タイトルなし』・即保存・『内容を詳しく編集』・確認付き削除『本当に削除していいですか？』)と左メニュー2カラム詳細モーダル(基本情報/単語・言い換え/AIデータ または 基本情報/板書1枚削除＋赤色ゼロ確認付き削除)をその場で完結動作させ、生徒画面ではペンマーク非表示かつ編集API遮断を維持すること",
       "automated_check": "verify_all_regressions.py:G240 (Static/Mirror/Zero-Red Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html verifying Review↔Whiteboard strict separation, #1E5A99/15px title matching date badge, legacy '2026-12-31 授業の板書' auto-blanking, teacher-only pen quick menu + 2-column detail modal + zero-red '本当に削除していいですか？' confirmations, zero collateral board/review deletion, student pen hidden, and 0px overflow)"
+    },
+    {
+      "id": "FIX-257",
+      "category": "生徒別遅延ロード移行フラッシュカード(database/migrated_cards/<ID>.json・class_vocab_data.js非肥大・Firestore 1MB非圧迫)・Eliie(0010)＆ジウン(0016)移行・残り17名ID＆パスコード発行(0035〜0051・さんなし)",
+      "requirement": "①user_progress.js・js/app.js・js/lesson_hub.js(+public/)へ生徒別遅延ロード移行カードエンジン(MIGRATED_CARDS_MANIFEST / ensureMigratedCardsLoaded / __HAKU_MIGRATED_CARDS_CACHE__ / card_mig_<sid>_*完全分離ガード)を実装し、database/class_vocab_data.jsを1バイトも増やさず、かつ静的移行カードをlocalStorage(haku_mylist_/haku_custom_cards_)やFirestoreへ一切書き出さずFIX-254の1MBパンク回避と完全両立しつつ、3画面(index/mypage/app)のマイリスト件数100%一致と削除(haku_removed_ids_)永続化を実現すること。②Eliie(0010: 2回/31語＋差分2枚)およびジウン(0016: 21回/236語＋差分71枚)をdatabase/migrated_reviews/{0010,0016}.json＆database/migrated_cards/{0010,0016}.json(+public/)へ移行し、既存カード(0010:37枚・0016:194語)を無傷維持すること。③Googleドキュメント残り17名(デイク〜ウジェ)へ重複ゼロの新ID(0035〜0051・名前「さん」なし・独立4桁PIN)をauth.js・user_progress.js・workers/tabito-api/src/index.jsへ登録し(0027邱園懿/0028Qibel/0031〜0034無傷)、Workers招待自動採番開始番号も51以降へ引き上げること",
+      "automated_check": "verify_all_regressions.py:G241 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html & index.html verifying zero card_mig_ bloat in class_vocab_data.js, all 17 new IDs 0035..0051 without 'さん', Eliie 0010 [2 rev / 39 cards / delete->38] & Jieun 0016 [21 rev / 265 cards / delete->264 / review deck launch], zero localStorage bloat, Colin 0020 strict isolation, and 0px overflow)"
     }
   ]
 }

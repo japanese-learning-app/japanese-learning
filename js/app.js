@@ -8845,6 +8845,8 @@
     if (cardId.startsWith('class_word_0028_')) return studentId !== '0028';
     if (cardId.startsWith('card_0023_')) return studentId !== '0023';
     if (cardId.startsWith('card_0034_')) return studentId !== '0034';
+    const migCardMatch = /^card_mig_([^_]+)_/.exec(cardId);
+    if (migCardMatch) return migCardMatch[1] !== studentId;
     // 連番レンジ class_word_0001..1602 の所有者チェック（Arun 0023 の公式 CLASS_ARUN_IDS は許可）
     if (/^class_word_\d{4}$/.test(cardId)) {
       const num = parseInt(cardId.slice('class_word_'.length), 10);
@@ -11670,11 +11672,37 @@
       refreshUnifiedMylistUI();
     });
   }
+  window.addEventListener('haku-migrated-cards-loaded', (ev) => {
+    const evSid = ev && ev.detail && ev.detail.studentId;
+    const curSid = (currentStudent && currentStudent.id) ? String(currentStudent.id) : '';
+    if (!evSid || !curSid || String(evSid) === curSid) {
+      refreshUnifiedMylistUI();
+    }
+  });
+
+  function getActiveMigratedCardsForCurrentStudent() {
+    const sid = (currentStudent && currentStudent.id) ? String(currentStudent.id) : '';
+    if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') return [];
+    const cache = window.__HAKU_MIGRATED_CARDS_CACHE__;
+    const arr = (cache && Array.isArray(cache[sid])) ? cache[sid] : [];
+    if (!arr.length) return [];
+    let remSet = new Set();
+    try {
+      const rem = JSON.parse(localStorage.getItem(`haku_removed_ids_${sid}`) || '[]');
+      if (Array.isArray(rem)) remSet = new Set(rem);
+    } catch (e) {}
+    return arr.filter(c => c && c.id && c.word && !remSet.has(c.id) && !remSet.has(String(c.word).trim()) && !isForeignExclusiveCardIdForStudent(sid, c.id));
+  }
+
+  function isMigratedCardActiveInMylist(cardId) {
+    if (!cardId) return false;
+    return getActiveMigratedCardsForCurrentStudent().some(c => c.id === cardId);
+  }
 
   // --- Folder Picker Modal for Adding Cards to My List ---
   function promptFolderSelectAndAdd(card, onComplete) {
     // If already in mylist, toggle off directly
-    if (mylistSet.has(card.id)) {
+    if (mylistSet.has(card.id) || isMigratedCardActiveInMylist(card.id)) {
       removeCardFromUnifiedMylist(card, card.word);
       saveMylistForCurrentStudent();
       if (onComplete) onComplete(false);
@@ -15023,6 +15051,12 @@
       const cCard = window.CLASS_VOCAB_DATA.find(c => c && (c.id === cardId || c.word === cardId));
       if (cCard) return cCard;
     }
+    // 0b. Check lazy-loaded per-student migrated flashcards (database/migrated_cards/<sid>.json)
+    const activeMigCards = getActiveMigratedCardsForCurrentStudent();
+    if (activeMigCards.length > 0) {
+      const migHit = activeMigCards.find(c => c && (c.id === cardId || c.word === cardId));
+      if (migHit) return migHit;
+    }
     if (typeof MIDORI_CURATED_CARDS !== 'undefined') {
       const mCurated = MIDORI_CURATED_CARDS.find(c => c.id === cardId || c.word === cardId);
       if (mCurated) return mCurated;
@@ -15381,6 +15415,17 @@
       if (card && !isStubCard(card) && !isCorruptedCard(card)) {
         const w = (card.word || '').trim();
         if (!seenWords.has(w)) {
+          seenWords.add(w);
+          cards.push(card);
+        }
+      }
+    });
+
+    // Include lazy-loaded per-student migrated flashcards in memory (zero localStorage/Firestore bloat)
+    getActiveMigratedCardsForCurrentStudent().forEach(card => {
+      if (card && !isStubCard(card) && !isCorruptedCard(card)) {
+        const w = (card.word || '').trim();
+        if (w && !seenWords.has(w)) {
           seenWords.add(w);
           cards.push(card);
         }
@@ -21400,7 +21445,10 @@
           }
         }
       } catch (e) {}
-      if (!matchedRev && (sid === '0023' || sid === '0034' || cleanRevId.startsWith('rev_migrated_'))) {
+      const hasMigratedRev = (window.LessonHub && typeof window.LessonHub.hasMigratedReviewsForStudent === 'function' && window.LessonHub.hasMigratedReviewsForStudent(sid))
+        || ['0010', '0016', '0023', '0034'].includes(sid)
+        || cleanRevId.startsWith('rev_migrated_');
+      if (!matchedRev && hasMigratedRev) {
         window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__ = window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__ || {};
         window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__ = window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__ || {};
         if (!window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__[sid] && !window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__[sid] && typeof fetch === 'function') {

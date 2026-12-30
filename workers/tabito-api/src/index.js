@@ -56,7 +56,24 @@ export const BUILTIN_LEGACY_STUDENTS = Object.freeze({
   '0027': { id: '0027', name: '生徒27', lang: 'en', passcode: '1122' },
   '0028': { id: '0028', name: '生徒28', lang: 'en', passcode: '2233' },
   '0029': { id: '0029', name: 'Chia shin', lang: 'zh_TW', passcode: '8877' },
-  '0030': { id: '0030', name: 'Kyle', lang: 'zh_TW', passcode: '6688' }
+  '0030': { id: '0030', name: 'Kyle', lang: 'zh_TW', passcode: '6688' },
+  '0035': { id: '0035', name: 'デイク', lang: 'ko', passcode: '4827' },
+  '0036': { id: '0036', name: 'あや', lang: 'zh_TW', passcode: '7194' },
+  '0037': { id: '0037', name: 'あきな', lang: 'zh_HK', passcode: '5362' },
+  '0038': { id: '0038', name: 'Eva', lang: 'zh_TW', passcode: '8419' },
+  '0039': { id: '0039', name: 'けん', lang: 'zh_TW', passcode: '2947' },
+  '0040': { id: '0040', name: 'HIRO', lang: 'zh_HK', passcode: '6183' },
+  '0041': { id: '0041', name: 'Sandy', lang: 'zh_HK', passcode: '9256' },
+  '0042': { id: '0042', name: 'コウ', lang: 'zh_TW', passcode: '3714' },
+  '0043': { id: '0043', name: 'りか', lang: 'zh_TW', passcode: '6829' },
+  '0044': { id: '0044', name: 'Fenny', lang: 'zh_TW', passcode: '5148' },
+  '0045': { id: '0045', name: 'Tsai', lang: 'zh_TW', passcode: '8392' },
+  '0046': { id: '0046', name: '江', lang: 'zh_TW', passcode: '2675' },
+  '0047': { id: '0047', name: 'Vincent', lang: 'zh_HK', passcode: '7438' },
+  '0048': { id: '0048', name: '翔', lang: 'zh_TW', passcode: '4916' },
+  '0049': { id: '0049', name: 'Poyu', lang: 'zh_HK', passcode: '9524' },
+  '0050': { id: '0050', name: 'Ricky', lang: 'zh_TW', passcode: '3861' },
+  '0051': { id: '0051', name: 'ウジェ', lang: 'ko', passcode: '6279' }
 });
 
 let cachedJwks = { keys: null, expiresAt: 0 };
@@ -1115,9 +1132,9 @@ export function createWorkerHandler(deps = {}) {
               assignedPasscode = rosterMap[assignedStudentId].passcode;
             }
 
-            // Compute next free 4-digit slot above defaults (0001..0030) and existing teacherRoster entries (e.g. 0032 -> 0033)
+            // Compute next free 4-digit slot above defaults (0001..0051) and existing teacherRoster entries
             if (!assignedStudentId) {
-              let maxSlot = 30;
+              let maxSlot = 51;
               for (const k of Object.keys(rosterMap)) {
                 if (/^\d{4}$/.test(k)) {
                   const n = parseInt(k, 10);

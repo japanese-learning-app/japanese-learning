@@ -38,7 +38,24 @@
     { id: "0027", name: "生徒27", lang: "en", passcode: "1122" },
     { id: "0028", name: "生徒28", lang: "en", passcode: "2233" },
     { id: "0029", name: "Chia shin", lang: "zh_TW", passcode: "8877" },
-    { id: "0030", name: "Kyle", lang: "zh_TW", passcode: "6688" }
+    { id: "0030", name: "Kyle", lang: "zh_TW", passcode: "6688" },
+    { id: "0035", name: "デイク", lang: "ko", passcode: "4827" },
+    { id: "0036", name: "あや", lang: "zh_TW", passcode: "7194" },
+    { id: "0037", name: "あきな", lang: "zh_HK", passcode: "5362" },
+    { id: "0038", name: "Eva", lang: "zh_TW", passcode: "8419" },
+    { id: "0039", name: "けん", lang: "zh_TW", passcode: "2947" },
+    { id: "0040", name: "HIRO", lang: "zh_HK", passcode: "6183" },
+    { id: "0041", name: "Sandy", lang: "zh_HK", passcode: "9256" },
+    { id: "0042", name: "コウ", lang: "zh_TW", passcode: "3714" },
+    { id: "0043", name: "りか", lang: "zh_TW", passcode: "6829" },
+    { id: "0044", name: "Fenny", lang: "zh_TW", passcode: "5148" },
+    { id: "0045", name: "Tsai", lang: "zh_TW", passcode: "8392" },
+    { id: "0046", name: "江", lang: "zh_TW", passcode: "2675" },
+    { id: "0047", name: "Vincent", lang: "zh_HK", passcode: "7438" },
+    { id: "0048", name: "翔", lang: "zh_TW", passcode: "4916" },
+    { id: "0049", name: "Poyu", lang: "zh_HK", passcode: "9524" },
+    { id: "0050", name: "Ricky", lang: "zh_TW", passcode: "3861" },
+    { id: "0051", name: "ウジェ", lang: "ko", passcode: "6279" }
   ];
 
   // 全画面・user_progress.js・js/app.js で共有する認証失敗クールダウン（裏側の失敗連打によるFirebase一時ロック防止）

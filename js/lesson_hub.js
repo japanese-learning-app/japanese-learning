@@ -524,6 +524,8 @@
   // ---- Storage Read/Write (Strictly Isolated per studentId!) + Firestore Sync ----
   // Google Docs 移行済み復習ノート（生徒別遅延ロード・Firestore 1MB 非肥大・編集/削除オーバーライド完全対応）
   const MIGRATED_REVIEWS_MANIFEST = {
+    '0010': '20261231',
+    '0016': '20261231',
     '0023': '20261231',
     '0034': '20261231'
   };
@@ -537,6 +539,9 @@
 
   function ensureMigratedReviewsLoaded(studentId, opts) {
     const sid = String(studentId || '').trim();
+    if (window.UserProgress && typeof window.UserProgress.ensureMigratedCardsLoaded === 'function') {
+      window.UserProgress.ensureMigratedCardsLoaded(sid, opts);
+    }
     if (!hasMigratedReviewsForStudent(sid)) return Promise.resolve([]);
     if (Array.isArray(migratedReviewsCache[sid])) {
       return Promise.resolve(migratedReviewsCache[sid]);
@@ -817,6 +822,14 @@
           if (c && fcIds.has(c.id) && !remSet.has(c.id) && normalizeJpWord(c.word) === norm) {
             return true;
           }
+        }
+      }
+      // Check lazy-loaded per-student migrated flashcards (database/migrated_cards/<sid>.json)
+      const migCache = window.__HAKU_MIGRATED_CARDS_CACHE__;
+      const migCards = (migCache && Array.isArray(migCache[studentId])) ? migCache[studentId] : [];
+      for (const c of migCards) {
+        if (c && c.id && !remSet.has(c.id) && !remSet.has(norm) && normalizeJpWord(c.word) === norm) {
+          return true;
         }
       }
       // Also check student's owned CLASS_VOCAB_DATA baseline if not removed
@@ -5508,6 +5521,12 @@
             const qmInp = document.getElementById('lhr-qm-title-input');
             if (quickMenuState.open && qmInp && document.activeElement === qmInp) return;
             renderAllHubViews();
+          }
+        });
+        window.addEventListener('haku-migrated-cards-loaded', (ev) => {
+          const evSid = ev && ev.detail && ev.detail.studentId;
+          if (!evSid || evSid === getTargetStudentId()) {
+            renderLessonReviewSection();
           }
         });
         window.addEventListener('haku-ui-lang-changed', () => {

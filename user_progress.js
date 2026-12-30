@@ -49,6 +49,8 @@
     if (cardId.startsWith('class_word_0028_')) return studentId !== '0028';
     if (cardId.startsWith('card_0023_')) return studentId !== '0023';
     if (cardId.startsWith('card_0034_')) return studentId !== '0034';
+    const migCardMatch = /^card_mig_([^_]+)_/.exec(cardId);
+    if (migCardMatch) return migCardMatch[1] !== studentId;
     if (/^class_word_\d{4}$/.test(cardId)) {
       const num = parseInt(cardId.slice('class_word_'.length), 10);
       if (studentId === '0023' && Array.isArray(window.CLASS_ARUN_IDS) && window.CLASS_ARUN_IDS.includes(cardId)) {
@@ -73,8 +75,25 @@
     '0017': '8800', '0018': '1155', '0019': '2266', '0020': '3377',
     '0021': '4488', '0022': '5599', '0023': '6600', '0024': '7788',
     '0025': '8899', '0026': '9900', '0027': '1122', '0028': '2233',
-    '0029': '8877', '0030': '6688'
+    '0029': '8877', '0030': '6688',
+    '0035': '4827', '0036': '7194', '0037': '5362', '0038': '8419',
+    '0039': '2947', '0040': '6183', '0041': '9256', '0042': '3714',
+    '0043': '6829', '0044': '5148', '0045': '8392', '0046': '2675',
+    '0047': '7438', '0048': '4916', '0049': '9524', '0050': '3861',
+    '0051': '6279'
   };
+
+  // Google Docs 移行済み個別フラッシュカード（本人ログイン時のみ遅延ロード・class_vocab_data.js非肥大・Firestore 1MB非圧迫）
+  const MIGRATED_CARDS_MANIFEST = {
+    '0010': '20261231',
+    '0016': '20261231'
+  };
+  const MIGRATED_CARDS_CACHE = (typeof window !== 'undefined')
+    ? (window.__HAKU_MIGRATED_CARDS_CACHE__ = window.__HAKU_MIGRATED_CARDS_CACHE__ || {})
+    : {};
+  const MIGRATED_CARDS_PROMISES = (typeof window !== 'undefined')
+    ? (window.__HAKU_MIGRATED_CARDS_PROMISES__ = window.__HAKU_MIGRATED_CARDS_PROMISES__ || {})
+    : {};
 
   function getSharedAuthCooldownStore() {
     if (typeof window === 'undefined') return {};
@@ -1614,6 +1633,7 @@
     init() {
       const studentId = this.getCurrentStudentId();
       this.ensureStudentBaselineMylist(studentId);
+      this.ensureMigratedCardsLoaded(studentId);
 
       const key = this.getStorageKey();
       const raw = safeLocalGet(key);
@@ -3862,6 +3882,54 @@
 
     // 全語彙データベースから検索用マップを構築（CLASS_VOCAB_DATA / INITIAL_VOCAB_DATA / JLPT_VOCAB / DICT_DATA 等を完全網羅）
     // ★ 静的マスターDB(15,000語+)を1回だけインデックス化してキャッシュ＋生JSON文字列キャッシュで 10〜50倍高速化
+    hasMigratedCardsForStudent(studentId) {
+      const sid = String(studentId || '').trim();
+      return !!(sid && Object.prototype.hasOwnProperty.call(MIGRATED_CARDS_MANIFEST, sid));
+    }
+
+    getMigratedCardsForStudent(studentId) {
+      const sid = String(studentId || '').trim();
+      if (!sid || !Array.isArray(MIGRATED_CARDS_CACHE[sid])) return [];
+      return MIGRATED_CARDS_CACHE[sid];
+    }
+
+    ensureMigratedCardsLoaded(studentId, opts) {
+      const sid = String(studentId || '').trim();
+      if (!this.hasMigratedCardsForStudent(sid)) return Promise.resolve([]);
+      if (Array.isArray(MIGRATED_CARDS_CACHE[sid])) {
+        return Promise.resolve(MIGRATED_CARDS_CACHE[sid]);
+      }
+      if (MIGRATED_CARDS_PROMISES[sid]) {
+        return MIGRATED_CARDS_PROMISES[sid];
+      }
+      if (typeof fetch !== 'function') return Promise.resolve([]);
+      const ver = MIGRATED_CARDS_MANIFEST[sid];
+      const url = `database/migrated_cards/${encodeURIComponent(sid)}.json?v=${encodeURIComponent(ver)}`;
+      MIGRATED_CARDS_PROMISES[sid] = fetch(url, { cache: 'default' })
+        .then(resp => (resp && resp.ok) ? resp.json() : [])
+        .then(arr => {
+          const list = Array.isArray(arr)
+            ? arr.filter(c => c && c.id && c.word && !isForeignExclusiveCardIdForStudent(sid, c.id))
+                .map(c => ({ ...c, studentId: sid, _isStaticMigratedCard: true }))
+            : [];
+          MIGRATED_CARDS_CACHE[sid] = list;
+          if (!(opts && opts.silent) && list.length > 0 && typeof window !== 'undefined') {
+            if (String(this.getCurrentStudentId()) === sid) {
+              this.notify();
+            }
+            try {
+              window.dispatchEvent(new CustomEvent('haku-migrated-cards-loaded', { detail: { studentId: sid, count: list.length } }));
+            } catch (e) {}
+          }
+          return list;
+        })
+        .catch(() => {
+          delete MIGRATED_CARDS_PROMISES[sid];
+          return [];
+        });
+      return MIGRATED_CARDS_PROMISES[sid];
+    }
+
     buildMasterVocabMaps(studentId) {
       const parseCachedJsonArray = (storageKey) => {
         let raw = null;
@@ -3935,6 +4003,7 @@
       const stCache = this._staticVocabPoolCache;
       const dynById = new Map();
       const dynByWord = new Map();
+      registerInto(dynById, dynByWord, this.getMigratedCardsForStudent(studentId));
       registerInto(dynById, dynByWord, customCards);
       registerInto(dynById, dynByWord, allCustomCards);
       registerInto(dynById, dynByWord, archivedCustom);
@@ -4050,6 +4119,7 @@
     getUnifiedMylist() {
       const studentId = this.getCurrentStudentId();
       this.ensureStudentBaselineMylist(studentId);
+      this.ensureMigratedCardsLoaded(studentId);
 
       const studentLang = (window.AppAuth && window.AppAuth.getCurrentStudent && window.AppAuth.getCurrentStudent()?.lang) || 'en';
       let removedArr = [];
@@ -4217,6 +4287,38 @@
       }
       if (ccModified) {
         try { safeLocalSet(`haku_custom_cards_${studentId}`, JSON.stringify(dedupeCustomCardsArray(customCards)), studentId); } catch (e) {}
+      }
+
+      // 2b. 生徒別遅延ロード移行カード (database/migrated_cards/<sid>.json) をメモリ上のみで統合
+      // ★ localStorage(haku_mylist_/haku_custom_cards_)やFirestoreへは一切書き出さず 1MB パンク回避と完全両立
+      const migCards = this.getMigratedCardsForStudent(studentId);
+      if (migCards.length > 0) {
+        migCards.forEach(c => {
+          if (!c || !c.id || !c.word) return;
+          if (removedSet.has(c.id) || isForeignExclusiveCardIdForStudent(studentId, c.id)) return;
+          const word = String(c.word).trim();
+          const wKey = normalizeWordKey(word);
+          if (!wKey || removedSet.has(wKey) || unifiedMap.has(wKey)) return;
+          const reading = c.reading || '';
+          const meaning = this.formatCardMeaning(c, studentLang);
+          const { exJa, exNat } = this.formatCardExamples(c, studentLang);
+          const svMatch = savedByWord.get(wKey);
+          unifiedMap.set(wKey, {
+            id: c.id,
+            cardId: c.id,
+            word: word,
+            reading: reading || (svMatch && svMatch.reading) || '',
+            meaning: meaning || (svMatch && svMatch.meaning) || '',
+            level: c.category || CLASS_FOLDER_NAME,
+            exampleJa: exJa || (svMatch && svMatch.exampleJa) || '',
+            exampleNative: exNat || (svMatch && svMatch.exampleNative) || '',
+            source: 'flashcard',
+            isFlashcard: true,
+            isStaticMigratedCard: true,
+            addedAt: c.savedDate ? `${c.savedDate}T12:00:00` : (c.createdAt || ''),
+            savedDate: c.savedDate || ''
+          });
+        });
       }
 
       const finalList = Array.from(unifiedMap.values());
