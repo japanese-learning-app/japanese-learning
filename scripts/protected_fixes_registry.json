@@ -1,7 +1,7 @@
 {
   "version": "2026-12-30",
-  "min_protected_fixes": 248,
-  "min_regression_checks": 261,
+  "min_protected_fixes": 249,
+  "min_regression_checks": 262,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1492,6 +1492,12 @@
       "category": "生徒管理「生徒名簿」リアルタイム・オンライン中検知機能（軽量ハートビート＋先生一括取得）＆ 確定UI刷新（カラー3点滅ドット／オフライン灰点／選択行うっすら標準色・左濃線撤去／右上のみ「オンライン中」／絞り込み追加）",
       "requirement": "①auth.js(+public/auth.js)に生徒ログイン中のみの軽量ハートビート(sendStudentPresenceHeartbeat: 60秒間隔・マルチタブ重複抑止・先生セッション時は送信完全ブロック・ログアウト時即時オフライン化)と、先生側の一括オンライン取得(fetchStudentsPresenceFromCloud: 軽量runQuery優先＋documents.list自動フォールバック・TTL 150秒判定・haku-presence-updated発火)を実装すること。②app.html(+public/+📱_日本語学習アプリ.html)の生徒管理名簿で、オンライン生徒はカラー3(#0D9488)点滅ドット、オフライン生徒はグレー点(#CBD5E1)を名前の横に配置し、選択中の行のみ左の濃い紺ラインを撤去してうっすら標準ティール色(#EEF8FB)にし、未選択オンライン行への背景色や名簿・一覧切替テーブル内の「ログイン中」文字・見出しの人数バッジは付けないこと。③右ワークスペースの生徒名ヘッダー上(#dp-tm-selected-online-badge)にのみ「オンライン中」を表示し、絞り込みプルダウン(#dp-tm-filter-select)に「オンライン中」(value='online')を追加してリアルタイム連動すること",
       "automated_check": "verify_all_regressions.py:G232 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E verifying student presence heartbeat/logout PATCH, teacher session block guard, runQuery + documents.list fallback, pulsing Color 3 dot vs grey offline dot, selected row #EEF8FB without left border, no online row tint or list text, right-header-only オンライン中 tag, online filter dropdown, table view dots, live presence update, and 0px overflow)"
+    },
+    {
+      "id": "FIX-249",
+      "category": "新着参加バナー案2（フラットセージ×均等細枠四角）・My Page通知数バッジ案D×黄2（#F4E3B0 細身サンセリフ右上スリムピル）・全通知（クラウド＋質問語＋宿題＋日記）統一既読管理システム",
+      "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の生徒管理新着参加バナー(#dp-tm-invite-notif-banner)を案2：フラットセージ(#EFF7F3)＋左太線なしの均等1.5px枠(#A8CBB9)＋外枠・アイコン・ボタンすべて2px四角(#4A7B68/#FFFFFF)へ刷新すること。②紺リボン「My Page」タブ(#dp-rib-mypage)の通知表示(#dp-rib-mypage-dot)を案D×黄2(#F4E3B0背景/#2E2A1C細身サンセリフfont-weight:500)のボタン右上スリムピル数字バッジ化し、12件・99+でもアイコンや文字と一切被らず通常クリック時の青いブラウザフォーカス枠線も出ないこと。③auth.js(+public/)にローカル通知既読管理(haku_teacher_local_notif_read_v1: isLocalTeacherNotifUnread / markLocalTeacherNotifsRead / getTotalUnreadTeacherNotificationCount / markAllTeacherNotificationsRead)を追加し、app.html・mypage.html(+public/)の『すべて既読』および個別確認で招待・引き継ぎ・質問語・宿題・日記のすべてが確実に既読(未読0・ドット消滅・My Pageバッジ非表示)になり、後から生徒が新規更新した時のみ自動で再未読化すること",
+      "automated_check": "verify_all_regressions.py:G233 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html & mypage.html verifying Flat Sage Plan 2 square banner, Butter Yellow 2 #F4E3B0 top-right numeric pill without 12-digit overlap, unified cloud+qa+hw mark-single & mark-all-read clearing unread to 0 and hiding badge, auto-resurface on newer timestamp, and 0px overflow)"
     }
   ]
 }

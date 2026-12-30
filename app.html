@@ -5241,7 +5241,14 @@ body.dp-general-mode {
   transition: background-color 0.15s ease;
 }
 .dp-rib-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.dp-rib-btn:focus { outline: none; }
+.dp-rib-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px rgba(244, 227, 176, 0.78); }
 .dp-rib-btn.is-active { background: rgba(255, 255, 255, 0.22); }
+#dp-rib-mypage {
+  min-width: 90px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
 .dp-rib-btn.is-coming-soon {
   position: relative;
   opacity: 0.48;
@@ -8393,14 +8400,27 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 .dpth-input:focus { outline: none; border-color: var(--dpth-primary); }
 #dp-rib-mypage-dot {
   display: none;
-  width: 7px;
-  height: 7px;
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
   border-radius: 999px;
-  background: #BE899B;
-  margin-left: 3px;
-  flex-shrink: 0;
+  background: #F4E3B0;
+  color: #2E2A1C;
+  font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  pointer-events: none;
 }
-#dp-rib-mypage-dot.is-unread { display: inline-block; }
+#dp-rib-mypage-dot.is-unread { display: inline-flex; }
 @media (max-width: 767px) {
   body.dp-teacher-hub-fullbleed .dp-stage { padding: 0 !important; }
   body.dp-teacher-hub-fullbleed .dpth-shell,
@@ -8737,10 +8757,11 @@ body.dp-teacher-hub-fullbleed .dpth-main {
         <span data-dp-i18n="tabLessons">授業</span>
       </button>
       <button type="button" class="dp-rib-btn" id="dp-rib-mypage" onclick="dpOpenHub('mypage')">
+        <span id="dp-rib-mypage-dot" aria-hidden="true"></span>
         <span class="dp-rib-avatar">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
         </span>
-        <span style="display:inline-flex;align-items:center;"><span data-dp-i18n="tabMypage">マイページ</span><span id="dp-rib-mypage-dot" aria-hidden="true"></span></span>
+        <span style="display:inline-flex;align-items:center;"><span data-dp-i18n="tabMypage">マイページ</span></span>
       </button>
     </div>
   </nav>
@@ -11273,7 +11294,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=9745839207"></script>
+<script src="auth.js?v=3281698876"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=6693530202"></script>
@@ -25853,6 +25874,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
       window.AppAuth.markTeacherNotificationsRead(notifId || null);
     }
+    if (typeof dpSyncTeacherModeUI === 'function') dpSyncTeacherModeUI();
     if (typeof dpRenderTeacherStudentsPanel === 'function') {
       dpRenderTeacherStudentsPanel();
     }
@@ -25862,6 +25884,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (notifId && window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
       window.AppAuth.markTeacherNotificationsRead(notifId);
     }
+    if (typeof dpSyncTeacherModeUI === 'function') dpSyncTeacherModeUI();
     if (studentId && typeof dpSwitchStudentFromPanel === 'function') {
       dpSwitchStudentFromPanel(studentId);
     } else if (typeof dpRenderTeacherStudentsPanel === 'function') {
@@ -27051,14 +27074,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             : `${top.studentName || top.studentId || '新しい生徒'}（${top.studentId || ''}）さんが招待リンクから参加しました`;
           const extraTxt = unreadNotifs.length > 1 ? `（ほか新着 ${unreadNotifs.length - 1}件）` : '';
           return `
-            <div id="dp-tm-invite-notif-banner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#F4F7FB;border:1px solid #C8D4E6;border-left:4px solid #283655;border-radius:10px;padding:10px 14px;margin-bottom:12px;">
+            <div id="dp-tm-invite-notif-banner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#EFF7F3;border:1.5px solid #A8CBB9;border-radius:2px;padding:10px 14px;margin-bottom:12px;">
               <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#283655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                <span style="font-size:13px;font-weight:700;color:#1E1F26;line-height:1.45;word-break:break-word;">新着：${dpEscapeHtml(labelTxt)}${dpEscapeHtml(extraTxt)}</span>
+                <span style="width:24px;height:24px;border-radius:2px;background:#568875;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </span>
+                <span style="font-size:13px;font-weight:700;color:#204538;line-height:1.45;word-break:break-word;">新着：${dpEscapeHtml(labelTxt)}${dpEscapeHtml(extraTxt)}</span>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                ${top.studentId ? `<button type="button" class="tm-btn-primary" style="min-height:32px;padding:5px 11px;font-size:12px;" onclick="dpOpenStudentFromNotification('${dpEscapeHtml(top.studentId)}', '${dpEscapeHtml(top.id)}')">この生徒を開く</button>` : ''}
-                <button type="button" class="tm-btn-outline" style="min-height:32px;padding:5px 10px;font-size:12px;" onclick="dpDismissInviteNotification()">すべて既読</button>
+                ${top.studentId ? `<button type="button" style="min-height:32px;padding:5px 13px;font-size:12px;font-weight:700;background:#4A7B68;color:#FFFFFF;border:1px solid #4A7B68;border-radius:2px;cursor:pointer;font-family:inherit;" onclick="dpOpenStudentFromNotification('${dpEscapeHtml(top.studentId)}', '${dpEscapeHtml(top.id)}')">この生徒を開く</button>` : ''}
+                <button type="button" style="min-height:32px;padding:5px 11px;font-size:12px;font-weight:700;background:#FFFFFF;color:#295546;border:1px solid #A8CBB9;border-radius:2px;cursor:pointer;font-family:inherit;" onclick="dpDismissInviteNotification()">すべて既読</button>
               </div>
             </div>
           `;
@@ -27664,10 +27689,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const retBar = document.getElementById('dp-tmp-return-bar');
     const mpDot = document.getElementById('dp-rib-mypage-dot');
     if (mpDot) {
-      const uCnt = (isTeacherActive && window.AppAuth && typeof window.AppAuth.getUnreadTeacherNotificationCount === 'function')
-        ? window.AppAuth.getUnreadTeacherNotificationCount()
-        : 0;
+      let uCnt = 0;
+      if (isTeacherActive && window.AppAuth) {
+        if (typeof window.AppAuth.getTotalUnreadTeacherNotificationCount === 'function') {
+          uCnt = window.AppAuth.getTotalUnreadTeacherNotificationCount();
+        } else if (typeof window.AppAuth.getUnreadTeacherNotificationCount === 'function') {
+          uCnt = window.AppAuth.getUnreadTeacherNotificationCount();
+        }
+      }
+      mpDot.textContent = uCnt > 0 ? (uCnt > 99 ? '99+' : String(uCnt)) : '';
       mpDot.classList.toggle('is-unread', uCnt > 0);
+      mpDot.setAttribute('data-unread-count', String(uCnt));
+      mpDot.setAttribute('aria-label', uCnt > 0 ? `未読通知 ${uCnt}件` : '');
     }
     if (!stuView || !teaView) return;
     if (!isTeacherActive) dpTeacherPreviewingStudentMypage = false;
@@ -27819,6 +27852,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
       const followups = [];
       const nowMs = Date.now();
+      const isLocalUnread = (nid, rawTs) => (auth && typeof auth.isLocalTeacherNotifUnread === 'function')
+        ? auth.isLocalTeacherNotifUnread(nid, rawTs)
+        : true;
       allStudents.forEach((stu) => {
         const sid = String(stu.id);
         const sName = String(stu.name || sid);
@@ -27828,10 +27864,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             hwArr.forEach((h) => {
               if (h && h.completed && !h.teacherChecked) {
                 pendingHw += 1;
+                const nid = `hw_${sid}_${h.id || h.date || ''}`;
+                const rawTs = Date.parse(h.completedAt || h.date || '') || 0;
                 notifs.push({
-                  id: `hw_${sid}_${h.id || h.date || ''}`,
-                  source: 'local', kind: 'hw', unread: true,
-                  ts: Date.parse(h.completedAt || h.date || '') || (nowMs - 3600000),
+                  id: nid,
+                  source: 'local', kind: 'hw', unread: isLocalUnread(nid, rawTs),
+                  rawTs,
+                  ts: rawTs || (nowMs - 3600000),
                   time: relTime(h.completedAt || h.date),
                   studentId: sid, studentName: sName, badge: '宿題提出',
                   text: `${String(h.title || '宿題')} を完了しました${h.score ? '（' + h.score + '）' : ''}`,
@@ -27847,10 +27886,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             dyArr.forEach((d) => {
               if (d && d.status !== 'corrected' && d.status !== 'reviewed' && (d.studentText || d.photoDataUrl || d.photoMediaKey)) {
                 pendingHw += 1;
+                const nid = `dy_${sid}_${d.id || d.date || ''}`;
+                const rawTs = Date.parse(d.updatedAt || d.createdAt || d.date || '') || 0;
                 notifs.push({
-                  id: `dy_${sid}_${d.id || d.date || ''}`,
-                  source: 'local', kind: 'hw', unread: true,
-                  ts: Date.parse(d.updatedAt || d.createdAt || d.date || '') || (nowMs - 3600000),
+                  id: nid,
+                  source: 'local', kind: 'hw', unread: isLocalUnread(nid, rawTs),
+                  rawTs,
+                  ts: rawTs || (nowMs - 3600000),
                   time: relTime(d.updatedAt || d.createdAt || d.date),
                   studentId: sid, studentName: sName, badge: '日記提出',
                   text: `「${String(d.studentText || '写真付き日記').trim().slice(0, 34)}」を提出しました`,
@@ -27869,10 +27911,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               if (qaCnt >= 2 || !m || typeof m !== 'object') return;
               if (m.status === 'question' || m.status === 'ask_teacher' || m.askTeacher === true) {
                 qaCnt += 1;
+                const nid = `qa_${sid}_${wid}`;
+                const rawTs = Number(m.updatedAt || 0) || 0;
                 notifs.push({
-                  id: `qa_${sid}_${wid}`,
-                  source: 'local', kind: 'qa', unread: true,
-                  ts: Number(m.updatedAt || 0) || (nowMs - 7200000),
+                  id: nid,
+                  source: 'local', kind: 'qa', unread: isLocalUnread(nid, rawTs),
+                  rawTs,
+                  ts: rawTs || (nowMs - 7200000),
                   time: relTime(m.updatedAt),
                   studentId: sid, studentName: sName, badge: '質問語',
                   text: `「${String(m.word || m.note || wid).slice(0, 24)}」に質問マークが付いています`,
@@ -28036,7 +28081,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                       </div>
                       <div style="font-size:12px;color:var(--dpth-sub);margin-top:3px;word-break:break-word;">${esc(n.text)}</div>
                     </div>
-                    <button type="button" class="dpth-btn-ghost" style="padding:5px 11px;font-size:11px;" onclick="window.DpTeacherMypageHub.openNotifTarget('${esc(n.studentId)}','${esc(n.id)}','${esc(n.actionType)}','${esc(n.source)}')">${esc(n.cta)}</button>
+                    <button type="button" class="dpth-btn-ghost" style="padding:5px 11px;font-size:11px;" onclick="window.DpTeacherMypageHub.openNotifTarget('${esc(n.studentId)}','${esc(n.id)}','${esc(n.actionType)}','${esc(n.source)}',${Number(n.rawTs || 0)})">${esc(n.cta)}</button>
                   </div>
                 `;
               }).join('') : `
@@ -28398,16 +28443,26 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         render();
       },
       markAllRead() {
-        if (window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
+        const d = collectData();
+        const localItems = (d && Array.isArray(d.notifs))
+          ? d.notifs.filter((n) => n && n.source === 'local').map((n) => ({ id: n.id, rawTs: Number(n.rawTs || 0) }))
+          : [];
+        if (window.AppAuth && typeof window.AppAuth.markAllTeacherNotificationsRead === 'function') {
+          window.AppAuth.markAllTeacherNotificationsRead(localItems);
+        } else if (window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
           window.AppAuth.markTeacherNotificationsRead();
         }
         dpSyncTeacherModeUI();
         render();
       },
-      openNotifTarget(sid, nid, actionType, source) {
+      openNotifTarget(sid, nid, actionType, source, rawTs) {
         if (source === 'cloud' && nid && window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
           window.AppAuth.markTeacherNotificationsRead(nid);
+        } else if (source === 'local' && nid && window.AppAuth && typeof window.AppAuth.markLocalTeacherNotifsRead === 'function') {
+          window.AppAuth.markLocalTeacherNotifsRead({ id: nid, rawTs: Number(rawTs || 0) });
         }
+        dpSyncTeacherModeUI();
+        render();
         if (sid && window.AppAuth && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
           window.AppAuth.switchTeacherTargetStudent(sid);
         }

@@ -113,6 +113,7 @@
   const STORAGE_KEY_TEACHER_UI_LANG = 'haku_teacher_ui_lang';
   const STORAGE_KEY_SHARED_REST_TOKENS = 'haku_shared_rest_tokens_v1';
   const STORAGE_KEY_TEACHER_NOTIFICATIONS = 'haku_teacher_notifications_v1';
+  const STORAGE_KEY_TEACHER_LOCAL_NOTIF_READ = 'haku_teacher_local_notif_read_v1';
   const STORAGE_KEY_STUDENT_PRESENCE_CACHE = 'haku_student_presence_cache_v1';
   const STORAGE_KEY_PRESENCE_LAST_PING_PREFIX = 'haku_student_presence_ping_v1_';
   const PRESENCE_ONLINE_TTL_MS = 150 * 1000;
@@ -1398,6 +1399,122 @@
 
     getUnreadTeacherNotificationCount() {
       return this.getTeacherNotifications().filter(n => !n.read).length;
+    }
+
+    getLocalNotifReadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_TEACHER_LOCAL_NOTIF_READ);
+        if (!raw) return { markedAllAt: 0, items: {} };
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return { markedAllAt: 0, items: {} };
+        return {
+          markedAllAt: Number(parsed.markedAllAt || 0) || 0,
+          items: (parsed.items && typeof parsed.items === 'object') ? parsed.items : {}
+        };
+      } catch (e) {
+        return { markedAllAt: 0, items: {} };
+      }
+    }
+
+    isLocalTeacherNotifUnread(notifId, rawTs = 0) {
+      const id = String(notifId || '').trim();
+      if (!id) return false;
+      const st = this.getLocalNotifReadState();
+      const itemReadAt = Number((st.items && st.items[id]) || 0) || 0;
+      const readAt = Math.max(Number(st.markedAllAt || 0) || 0, itemReadAt);
+      if (readAt <= 0) return true;
+      const tsNum = Number(rawTs || 0) || 0;
+      return tsNum > 0 && tsNum > readAt;
+    }
+
+    markLocalTeacherNotifsRead(itemsOrId = null, opts = {}) {
+      const st = this.getLocalNotifReadState();
+      const now = Date.now();
+      const markAll = !!opts.markAll || itemsOrId === null;
+      if (markAll) {
+        st.markedAllAt = Math.max(now, Number(st.markedAllAt || 0) || 0);
+      }
+      const list = Array.isArray(itemsOrId)
+        ? itemsOrId
+        : (itemsOrId ? [itemsOrId] : []);
+      list.forEach((entry) => {
+        if (!entry) return;
+        const id = typeof entry === 'string' ? entry : String(entry.id || '');
+        const rawTs = (typeof entry === 'object' && entry !== null) ? (Number(entry.rawTs || 0) || 0) : 0;
+        if (!id) return;
+        st.items[id] = Math.max(now, rawTs, Number(st.items[id] || 0) || 0);
+      });
+      // 上限保護（最新400件の既読IDを保持）
+      const keys = Object.keys(st.items);
+      if (keys.length > 400) {
+        keys.sort((a, b) => (Number(st.items[b] || 0) - Number(st.items[a] || 0)));
+        const trimmed = {};
+        keys.slice(0, 400).forEach(k => { trimmed[k] = st.items[k]; });
+        st.items = trimmed;
+      }
+      try { localStorage.setItem(STORAGE_KEY_TEACHER_LOCAL_NOTIF_READ, JSON.stringify(st)); } catch (e) {}
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-notifications-synced', { detail: { localReadState: st } })); } catch (e) {}
+      }
+      return { ok: true, state: st };
+    }
+
+    getTotalUnreadTeacherNotificationCount() {
+      let total = this.getUnreadTeacherNotificationCount();
+      try {
+        const allStudents = (typeof this.getStudents === 'function')
+          ? this.getStudents().filter((s) => s && s.id && s.id !== 'haku' && s.id !== 'admin')
+          : [];
+        allStudents.forEach((stu) => {
+          const sid = String(stu.id);
+          try {
+            const hwArr = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
+            if (Array.isArray(hwArr)) {
+              hwArr.forEach((h) => {
+                if (h && h.completed && !h.teacherChecked) {
+                  const id = `hw_${sid}_${h.id || h.date || ''}`;
+                  const rawTs = Date.parse(h.completedAt || h.date || '') || 0;
+                  if (this.isLocalTeacherNotifUnread(id, rawTs)) total += 1;
+                }
+              });
+            }
+          } catch (_) {}
+          try {
+            const dyArr = JSON.parse(localStorage.getItem('haku_student_diaries_' + sid) || '[]');
+            if (Array.isArray(dyArr)) {
+              dyArr.forEach((d) => {
+                if (d && d.status !== 'corrected' && d.status !== 'reviewed' && (d.studentText || d.photoDataUrl || d.photoMediaKey)) {
+                  const id = `dy_${sid}_${d.id || d.date || ''}`;
+                  const rawTs = Date.parse(d.updatedAt || d.createdAt || d.date || '') || 0;
+                  if (this.isLocalTeacherNotifUnread(id, rawTs)) total += 1;
+                }
+              });
+            }
+          } catch (_) {}
+          try {
+            const metaRaw = localStorage.getItem('haku_mylist_meta_' + sid);
+            if (metaRaw) {
+              const metaObj = JSON.parse(metaRaw);
+              let qaCnt = 0;
+              Object.entries(metaObj || {}).forEach(([wid, m]) => {
+                if (qaCnt >= 2 || !m || typeof m !== 'object') return;
+                if (m.status === 'question' || m.status === 'ask_teacher' || m.askTeacher === true) {
+                  qaCnt += 1;
+                  const id = `qa_${sid}_${wid}`;
+                  const rawTs = Number(m.updatedAt || 0) || 0;
+                  if (this.isLocalTeacherNotifUnread(id, rawTs)) total += 1;
+                }
+              });
+            }
+          } catch (_) {}
+        });
+      } catch (_) {}
+      return total;
+    }
+
+    async markAllTeacherNotificationsRead(localItems = null) {
+      this.markLocalTeacherNotifsRead(localItems, { markAll: true });
+      return this.markTeacherNotificationsRead(null);
     }
 
     async markTeacherNotificationsRead(targetNotifId = null) {

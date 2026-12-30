@@ -24329,6 +24329,241 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G232: 生徒管理「生徒名簿」リアルタイム・オンライン中検知(軽量ハートビート/ログアウト即時解除/先生セッション遮断/runQuery＆listフォールバック)＆UI刷新(カラー3点滅ドット/オフライン灰点/選択行#EEF8FB左線なし/右上のみオンライン中/プルダウン絞り込み/一覧切替) PC1280/スマホ390 実Chrome E2E OK (FIX-248)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G233] 新着参加バナー案2(フラットセージ×均等細枠四角)・My Page通知数バッジ案D×黄2(#F4E3B0 細身サンセリフ・右上被りゼロ)・全通知(クラウド+質問語+宿題+日記)統一既読管理＆自動再通知＋実Chrome E2E (FIX-249)
+    # -----------------------------------------------------------------
+    g233_issues = []
+    _auth233 = read_text('auth.js')
+    _app233 = read_text('app.html')
+    _mp233 = read_text('mypage.html')
+    if _auth233 != read_text('public/auth.js'):
+        g233_issues.append("auth.js と public/auth.js が不一致")
+    if _app233 != read_text('public/app.html') or _app233 != read_text('📱_日本語学習アプリ.html'):
+        g233_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _mp233 != read_text('public/mypage.html'):
+        g233_issues.append("mypage.html と public/mypage.html が不一致")
+    for _tok233_a in ('haku_teacher_local_notif_read_v1', 'isLocalTeacherNotifUnread', 'markLocalTeacherNotifsRead', 'getTotalUnreadTeacherNotificationCount', 'markAllTeacherNotificationsRead'):
+        if _tok233_a not in _auth233:
+            g233_issues.append(f"auth.js に統一既読管理 '{_tok233_a}' が欠落")
+    for _tok233_app in ('border:1.5px solid #A8CBB9;border-radius:2px;', 'background:#4A7B68', 'background: #F4E3B0;', 'color: #2E2A1C;', 'getTotalUnreadTeacherNotificationCount', 'markAllTeacherNotificationsRead', 'isLocalTeacherNotifUnread'):
+        if _tok233_app not in _app233:
+            g233_issues.append(f"app.html に新バナー/バッジ/既読仕様 '{_tok233_app}' が欠落")
+    for _tok233_mp in ('isLocalTeacherNotifUnread', 'markAllTeacherNotificationsRead', 'markLocalTeacherNotifsRead'):
+        if _tok233_mp not in _mp233:
+            g233_issues.append(f"mypage.html に統一既読仕様 '{_tok233_mp}' が欠落")
+
+    def _e2e_run_G233(g233_issues=g233_issues):
+        import http.server as _hs233, threading as _th233, shutil as _sh233
+
+        _g233_app_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g233Errs = [];
+window.addEventListener('error', (e) => window.__g233Errs.push(String(e.message || e)));
+localStorage.clear();
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.setItem('haku_teacher_notifications_v1', JSON.stringify([
+  { id: 'inv_g233_1', type: 'invite_joined', studentId: '0020', studentName: '山田 太郎', studentLang: 'zh_TW', billingMode: 'teacher_seat', read: false, createdAtUtc: new Date().toISOString() }
+]));
+localStorage.setItem('haku_mylist_meta_0012', JSON.stringify({
+  '自由': { word: '自由', askTeacher: true, status: 'question', updatedAt: 0 }
+}));
+localStorage.setItem('haku_student_homework_0020', JSON.stringify([
+  { id: 'hw_g233_1', title: '第1課 宿題', completed: true, teacherChecked: false, completedAt: new Date(Date.now() - 60000).toISOString() }
+]));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g233Errs, vw: window.innerWidth };
+    try {
+      const isMob = window.innerWidth < 768;
+
+      // 1) Open 生徒管理 -> verify 1st image banner (Flat Sage Plan 2, equal 1.5px border, 2px square, no thick left bar)
+      window.dpOpenHub('teacher_students');
+      await new Promise(r => setTimeout(r, 80));
+      const banner = document.getElementById('dp-tm-invite-notif-banner');
+      const bCs = banner ? getComputedStyle(banner) : null;
+      const bBtns = banner ? Array.from(banner.querySelectorAll('button')) : [];
+      const bannerOk = !!(banner && bCs
+        && bCs.backgroundColor === 'rgb(239, 247, 243)'
+        && bCs.borderTopColor === 'rgb(168, 203, 185)'
+        && bCs.borderLeftWidth === bCs.borderTopWidth
+        && bCs.borderTopLeftRadius === '2px'
+        && bBtns.length === 2
+        && bBtns.every(btn => getComputedStyle(btn).borderTopLeftRadius === '2px')
+        && getComputedStyle(bBtns[0]).backgroundColor === 'rgb(74, 123, 104)');
+
+      // 2) Verify 2nd image My Page numeric badge (Plan D top-right slim pill, Yellow 2 #F4E3B0, count=3, zero overlap on PC)
+      const dot = document.getElementById('dp-rib-mypage-dot');
+      const dotCs = dot ? getComputedStyle(dot) : null;
+      const mpBtn = document.getElementById('dp-rib-mypage');
+      const mpAv = mpBtn ? mpBtn.querySelector('.dp-rib-avatar') : null;
+      const dotCountInit = dot ? dot.textContent.trim() : '';
+      let noOverlap12 = true;
+      if (!isMob && dot && mpAv) {
+        dot.textContent = '12';
+        const dR = dot.getBoundingClientRect();
+        const aR = mpAv.getBoundingClientRect();
+        noOverlap12 = (dR.left >= aR.right - 1) || (dR.bottom <= aR.top + 1);
+        dot.textContent = dotCountInit;
+      }
+      const badgeInitOk = !!(dot && dot.classList.contains('is-unread')
+        && dotCountInit === '3'
+        && dotCs.backgroundColor === 'rgb(244, 227, 176)'
+        && dotCs.color === 'rgb(46, 42, 28)'
+        && dotCs.fontWeight === '500'
+        && dotCs.position === 'absolute'
+        && noOverlap12);
+
+      // 3) Open Teacher MyPage -> verify 3rd image unread=3 (cloud + qa + hw), individual read -> 2, markAllRead -> 0 & badge hidden
+      window.dpOpenHub('mypage');
+      await new Promise(r => setTimeout(r, 80));
+      if (isMob) document.querySelector('[data-dpth-mob="inbox"]')?.click();
+      await new Promise(r => setTimeout(r, 50));
+      const kpiBefore = document.getElementById('dp-th-kpi-unread')?.textContent?.trim();
+      const cardTxtBefore = document.getElementById('dp-th-notif-card')?.textContent || '';
+
+      // Mark single local qa item read via helper
+      window.AppAuth.markLocalTeacherNotifsRead({ id: 'qa_0012_自由', rawTs: 0 });
+      await new Promise(r => setTimeout(r, 40));
+      const countAfterSingle = dot ? dot.textContent.trim() : '';
+
+      // Click すべて既読 -> ALL (cloud + qa + hw) become read -> unread=0, badge hidden, no unread dots
+      document.getElementById('dp-th-mark-all-read')?.click();
+      await new Promise(r => setTimeout(r, 60));
+      const kpiAfterAll = document.getElementById('dp-th-kpi-unread')?.textContent?.trim();
+      const cardTxtAfterAll = document.getElementById('dp-th-notif-card')?.textContent || '';
+      const dotHiddenAfterAll = !!(dot && !dot.classList.contains('is-unread') && dot.textContent.trim() === '');
+      const unreadDotsRemaining = document.querySelectorAll('#dp-th-notif-list .dpth-unread-dot').length;
+      const totalAfterAll = window.AppAuth.getTotalUnreadTeacherNotificationCount();
+
+      // Simulate student updating question word with a NEW timestamp -> resurfaces as unread (1)
+      localStorage.setItem('haku_mylist_meta_0012', JSON.stringify({
+        '自由': { word: '自由', askTeacher: true, status: 'question', updatedAt: Date.now() + 60000 }
+      }));
+      window.dispatchEvent(new CustomEvent('haku-notifications-synced'));
+      await new Promise(r => setTimeout(r, 60));
+      const resurfacedCount = dot ? dot.textContent.trim() : '';
+      const resurfacedOk = !!(dot && dot.classList.contains('is-unread') && resurfacedCount === '1');
+
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.bannerOk = bannerOk;
+      out.badgeInitOk = badgeInitOk;
+      out.dotCountInit = dotCountInit;
+      out.kpiBefore = kpiBefore;
+      out.countAfterSingle = countAfterSingle;
+      out.kpiAfterAll = kpiAfterAll;
+      out.dotHiddenAfterAll = dotHiddenAfterAll;
+      out.unreadDotsRemaining = unreadDotsRemaining;
+      out.totalAfterAll = totalAfterAll;
+      out.resurfacedOk = resurfacedOk;
+      out.overflow = overflow;
+      out.ok = bannerOk && badgeInitOk && cardTxtBefore.includes('未読 3')
+        && countAfterSingle === '2' && cardTxtAfterAll.includes('確認済')
+        && dotHiddenAfterAll && unreadDotsRemaining === 0 && totalAfterAll === 0
+        && resurfacedOk && overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g233_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        _g233_mp_inj = """<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g233MpErrs = [];
+window.addEventListener('error', (e) => window.__g233MpErrs.push(String(e.message || e)));
+localStorage.clear();
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.setItem('haku_mylist_meta_0012', JSON.stringify({
+  '自由': { word: '自由', askTeacher: true, status: 'question', updatedAt: 0 }
+}));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g233MpErrs };
+    try {
+      const beforeTxt = document.getElementById('mp-th-notif-card')?.textContent || '';
+      document.getElementById('mp-th-mark-all-read')?.click();
+      await new Promise(r => setTimeout(r, 60));
+      const afterTxt = document.getElementById('mp-th-notif-card')?.textContent || '';
+      const dotsAfter = document.querySelectorAll('#mp-th-notif-list .th-unread-dot').length;
+      const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.beforeHasUnread = beforeTxt.includes('未読 1');
+      out.afterConfirmed = afterTxt.includes('確認済') && !afterTxt.includes('未読 1');
+      out.dotsAfter = dotsAfter;
+      out.overflow = overflow;
+      out.ok = out.beforeHasUnread && out.afterConfirmed && dotsAfter === 0 && overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+    await fetch('/__g233_mp_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+  }, 450);
+});
+</script>"""
+
+        _st233 = {'res': None}
+        class _G233Handler(_hs233.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                _p = self.path.split('?', 1)[0]
+                if _p == '/app_g233.html':
+                    data = read_text('app.html').replace('</body>', _g233_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if _p == '/mypage_g233.html':
+                    data = read_text('mypage.html').replace('<head>', '<head>\n' + _g233_mp_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def do_POST(self):
+                ln = int(self.headers.get('Content-Length', '0') or '0')
+                body = self.rfile.read(ln).decode('utf-8', errors='replace')
+                try: _st233['res'] = json.loads(body)
+                except Exception: _st233['res'] = {'ok': False, 'raw': body}
+                self.send_response(200); self.end_headers(); self.wfile.write(b'ok')
+            def log_message(self, *args):
+                pass
+
+        _srv233 = _hs233.ThreadingHTTPServer(('127.0.0.1', 0), _G233Handler)
+        _port233 = _srv233.server_address[1]
+        _th233.Thread(target=_srv233.serve_forever, daemon=True).start()
+        try:
+            for _label233, _path233, _ws233 in (
+                ('app PC 1280', '/app_g233.html?__e2e_test=1', '1280,800'),
+                ('app Mobile 390', '/app_g233.html?__e2e_test=1', '390,844'),
+                ('mypage PC 1280', '/mypage_g233.html', '1280,800'),
+            ):
+                _st233['res'] = None
+                _pd233 = tempfile.mkdtemp(prefix='g233_')
+                _proc233 = None
+                try:
+                    _proc233 = subprocess.Popen(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws233}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd233}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         f'http://127.0.0.1:{_port233}{_path233}'],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                    )
+                    _t0 = time.time()
+                    while _st233['res'] is None and time.time() - _t0 < 25:
+                        time.sleep(0.1)
+                finally:
+                    if _proc233 and _proc233.poll() is None:
+                        _proc233.terminate()
+                        try: _proc233.wait(timeout=3)
+                        except Exception: _proc233.kill()
+                    _sh233.rmtree(_pd233, ignore_errors=True)
+                _res233 = _st233['res']
+                if not _res233 or not _res233.get('ok') or _res233.get('errs'):
+                    g233_issues.append(f"実Chrome E2E G233 ({_label233}): {_res233}")
+        finally:
+            _srv233.shutdown()
+
+    _register_g_e2e(
+        'G233', tags=('portal', 'mypage', 'auth'),
+        hints=('auth.js', 'app.html', 'mypage.html'),
+        issues=g233_issues, run_fn=_e2e_run_G233,
+        only_if_static_ok=True,
+        fail_fn=lambda g233_issues=g233_issues: fail("G233: 新着参加バナー案2(フラットセージ四角)・My Page黄2通知数バッジ・全通知統一既読管理 実Chrome E2E (FIX-249)", "; ".join(g233_issues[:5])),
+        ok_fn=lambda: ok("G233: 新着参加バナー案2(フラットセージ#EFF7F3×均等1.5px細枠×2px四角＆四角ボタン)・My Page黄2(#F4E3B0 細身サンセリフ右上スリムピル・12件被りゼロ)・全通知(クラウド+質問語+宿題+日記)統一既読管理＆再更新時自動再通知 PC1280/スマホ390 実Chrome E2E OK (FIX-249)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

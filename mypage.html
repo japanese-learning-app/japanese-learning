@@ -2546,7 +2546,7 @@
 <script src="database/dictionary_data.js?v=6950385624" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=9745839207"></script>
+<script src="auth.js?v=3281698876"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=6693530202"></script>
@@ -3917,6 +3917,10 @@
     // 2. Homework, diaries, question-marked words & follow-ups per student
     const followups = [];
     const nowMs = Date.now();
+    const isLocalUnread = (nid, rawTs) => (auth && typeof auth.isLocalTeacherNotifUnread === 'function')
+      ? auth.isLocalTeacherNotifUnread(nid, rawTs)
+      : true;
+
     allStudents.forEach((stu) => {
       const sid = String(stu.id);
       const sName = String(stu.name || sid);
@@ -3927,12 +3931,15 @@
           hwArr.forEach((h) => {
             if (h && h.completed && !h.teacherChecked) {
               pendingHwDiaryCount += 1;
+              const nid = `hw_${sid}_${h.id || h.date || ''}`;
+              const rawTs = Date.parse(h.completedAt || h.date || '') || 0;
               unifiedNotifs.push({
-                id: `hw_${sid}_${h.id || h.date || ''}`,
+                id: nid,
                 source: 'local',
                 kind: 'hw',
-                unread: true,
-                ts: Date.parse(h.completedAt || h.date || '') || (nowMs - 3600000),
+                unread: isLocalUnread(nid, rawTs),
+                rawTs,
+                ts: rawTs || (nowMs - 3600000),
                 time: formatRelTime(h.completedAt || h.date),
                 studentId: sid,
                 studentName: sName,
@@ -3953,12 +3960,15 @@
             if (d && d.status !== 'corrected' && d.status !== 'reviewed' && (d.studentText || d.photoDataUrl || d.photoMediaKey)) {
               pendingHwDiaryCount += 1;
               const snip = String(d.studentText || '写真付き日記').trim().slice(0, 34);
+              const nid = `dy_${sid}_${d.id || d.date || ''}`;
+              const rawTs = Date.parse(d.updatedAt || d.createdAt || d.date || '') || 0;
               unifiedNotifs.push({
-                id: `dy_${sid}_${d.id || d.date || ''}`,
+                id: nid,
                 source: 'local',
                 kind: 'hw',
-                unread: true,
-                ts: Date.parse(d.updatedAt || d.createdAt || d.date || '') || (nowMs - 3600000),
+                unread: isLocalUnread(nid, rawTs),
+                rawTs,
+                ts: rawTs || (nowMs - 3600000),
                 time: formatRelTime(d.updatedAt || d.createdAt || d.date),
                 studentId: sid,
                 studentName: sName,
@@ -3983,12 +3993,15 @@
               if (m.status === 'question' || m.status === 'ask_teacher' || m.askTeacher === true) {
                 qaAdded += 1;
                 const wLabel = String(m.word || m.note || wid).slice(0, 24);
+                const nid = `qa_${sid}_${wid}`;
+                const rawTs = Number(m.updatedAt || 0) || 0;
                 unifiedNotifs.push({
-                  id: `qa_${sid}_${wid}`,
+                  id: nid,
                   source: 'local',
                   kind: 'qa',
-                  unread: true,
-                  ts: Number(m.updatedAt || 0) || (nowMs - 7200000),
+                  unread: isLocalUnread(nid, rawTs),
+                  rawTs,
+                  ts: rawTs || (nowMs - 7200000),
                   time: formatRelTime(m.updatedAt),
                   studentId: sid,
                   studentName: sName,
@@ -4183,7 +4196,7 @@
                     </div>
                     <div style="font-size:12px;color:var(--th-sub);margin-top:3px;word-break:break-word;">${esc(n.text)}</div>
                   </div>
-                  <button type="button" class="th-btn-ghost" style="padding:5px 11px;font-size:11px;" onclick="window.TeacherMypageHub.openNotifTarget('${esc(n.studentId)}','${esc(n.id)}','${esc(n.actionType)}','${esc(n.source)}')">${esc(n.cta)}</button>
+                  <button type="button" class="th-btn-ghost" style="padding:5px 11px;font-size:11px;" onclick="window.TeacherMypageHub.openNotifTarget('${esc(n.studentId)}','${esc(n.id)}','${esc(n.actionType)}','${esc(n.source)}',${Number(n.rawTs || 0)})">${esc(n.cta)}</button>
                 </div>
               `;
             }).join('') : `
@@ -4597,15 +4610,24 @@
       renderHub();
     },
     markAllRead() {
-      if (window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
+      const d = collectLiveTeacherData();
+      const localItems = (d && Array.isArray(d.unifiedNotifs))
+        ? d.unifiedNotifs.filter((n) => n && n.source === 'local').map((n) => ({ id: n.id, rawTs: Number(n.rawTs || 0) }))
+        : [];
+      if (window.AppAuth && typeof window.AppAuth.markAllTeacherNotificationsRead === 'function') {
+        window.AppAuth.markAllTeacherNotificationsRead(localItems);
+      } else if (window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
         window.AppAuth.markTeacherNotificationsRead();
       }
       renderHub();
     },
-    openNotifTarget(sid, nid, actionType, source) {
+    openNotifTarget(sid, nid, actionType, source, rawTs) {
       if (source === 'cloud' && nid && window.AppAuth && typeof window.AppAuth.markTeacherNotificationsRead === 'function') {
         window.AppAuth.markTeacherNotificationsRead(nid);
+      } else if (source === 'local' && nid && window.AppAuth && typeof window.AppAuth.markLocalTeacherNotifsRead === 'function') {
+        window.AppAuth.markLocalTeacherNotifsRead({ id: nid, rawTs: Number(rawTs || 0) });
       }
+      renderHub();
       if (sid && window.AppAuth && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
         window.AppAuth.switchTeacherTargetStudent(sid);
       }
