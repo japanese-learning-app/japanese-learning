@@ -485,6 +485,7 @@
     async redeemStudentInvite(token) {
       return this.apiFetch('/api/invites/redeem', {
         method: 'POST',
+        forceRefresh: true,
         json: { token: String(token || '').trim() }
       });
     }
@@ -990,6 +991,10 @@
       // will automatically follow first-visit language selection once onboarding i18n is added.
       const langJa = false;
 
+      const PENDING_INVITE_REDIRECT_KEY = 'tabito_pending_invite_redirect';
+      let autoRedeemInFlight = false;
+      let inviteRedeemedDone = false;
+
       const backdrop = document.createElement('div');
       backdrop.id = 'tabito-v2-modal-backdrop';
       backdrop.className = 'tv2-backdrop';
@@ -1016,8 +1021,19 @@
         return (err && err.message) || String(err);
       };
 
+      const getPendingRedirectToken = () => {
+        try { return (typeof sessionStorage !== 'undefined') ? (sessionStorage.getItem(PENDING_INVITE_REDIRECT_KEY) || '') : ''; } catch (_) { return ''; }
+      };
+      const setPendingRedirectToken = (tok) => {
+        try {
+          if (typeof sessionStorage === 'undefined') return;
+          if (tok) sessionStorage.setItem(PENDING_INVITE_REDIRECT_KEY, String(tok));
+          else sessionStorage.removeItem(PENDING_INVITE_REDIRECT_KEY);
+        } catch (_) {}
+      };
+
       const render = () => {
-        const isLegacy = mode === 'legacy_claim';
+        const isLegacy = !inviteToken && mode === 'legacy_claim';
         const isSignup = mode === 'signup';
         const realUser = this.getRealSignedInUser();
         const heading = isLegacy
@@ -1041,51 +1057,70 @@
               <button type="button" class="tv2-close" id="tv2-close-btn" aria-label="Close">${SVG_ICONS.close}</button>
             </div>
             ${!isLegacy ? `
-              ${inviteToken ? `
-                <div style="background:#EFF6FB;border:1px solid #C7DCEB;border-radius:2px;padding:10px 12px;margin-bottom:16px;font-size:12px;color:#24527A;line-height:1.5;">
-                  Sign in with Google or email to automatically connect to your teacher's class — no Student ID required.
+              ${inviteToken && realUser ? `
+                <div style="background:#EFF6FB;border:1px solid #C7DCEB;border-radius:2px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#24527A;line-height:1.5;">
+                  Your Google account is ready. Tap below to join your teacher's class — no Student ID required.
                 </div>
-              ` : ''}
-              <div class="tv2-stack">
-                <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-google-btn">
-                  ${SVG_ICONS.google}
-                  <span>Continue with Google</span>
+                <div class="tv2-account-strip" id="tv2-inv-stu-account-bar" style="margin-bottom:14px;">
+                  <span style="display:inline-flex;align-items:center;gap:7px;min-width:0;font-weight:700;color:#946174;word-break:break-all;">
+                    <span class="tv2-dot"></span>
+                    <span>${escapeHtml(realUser.email || realUser.displayName || 'Connected')}</span>
+                  </span>
+                  <button type="button" id="tv2-inv-stu-switch-google" class="tv2-pill-sm tv2-pill-pink">Switch</button>
+                </div>
+                <button type="button" class="tv2-btn tv2-btn-primary" id="tv2-invite-join-now-btn">
+                  ${SVG_ICONS.check}
+                  <span>Join Teacher's Class</span>
                 </button>
-                ${this.config.enableAppleSignIn ? `
-                  <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-apple-btn">
-                    ${SVG_ICONS.apple}
-                    <span>Continue with Apple</span>
-                  </button>
-                ` : ''}
-              </div>
-              <div class="tv2-divider">or sign in with email</div>
-              <form id="tv2-email-form">
-                ${isSignup ? `
-                  <div class="tv2-field">
-                    <label class="tv2-label" for="tv2-name">Nickname</label>
-                    <input class="tv2-input" id="tv2-name" type="text" autocomplete="nickname" required />
+              ` : `
+                ${inviteToken ? `
+                  <div style="background:#EFF6FB;border:1px solid #C7DCEB;border-radius:2px;padding:10px 12px;margin-bottom:16px;font-size:12px;color:#24527A;line-height:1.5;">
+                    Sign in with Google or email to automatically connect to your teacher's class — no Student ID required.
                   </div>
                 ` : ''}
-                <div class="tv2-field">
-                  <label class="tv2-label" for="tv2-email">Email</label>
-                  <input class="tv2-input" id="tv2-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                <div class="tv2-stack">
+                  <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-google-btn">
+                    ${SVG_ICONS.google}
+                    <span>Continue with Google</span>
+                  </button>
+                  ${this.config.enableAppleSignIn ? `
+                    <button type="button" class="tv2-btn tv2-btn-oauth" id="tv2-apple-btn">
+                      ${SVG_ICONS.apple}
+                      <span>Continue with Apple</span>
+                    </button>
+                  ` : ''}
                 </div>
-                <div class="tv2-field" style="margin-bottom:16px;">
-                  <label class="tv2-label" for="tv2-password">Password</label>
-                  <input class="tv2-input" id="tv2-password" type="password" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="••••••••" minlength="6" required />
+                <div class="tv2-divider">or sign in with email</div>
+                <form id="tv2-email-form">
+                  ${isSignup ? `
+                    <div class="tv2-field">
+                      <label class="tv2-label" for="tv2-name">Nickname</label>
+                      <input class="tv2-input" id="tv2-name" type="text" autocomplete="nickname" required />
+                    </div>
+                  ` : ''}
+                  <div class="tv2-field">
+                    <label class="tv2-label" for="tv2-email">Email</label>
+                    <input class="tv2-input" id="tv2-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                  </div>
+                  <div class="tv2-field" style="margin-bottom:16px;">
+                    <label class="tv2-label" for="tv2-password">Password</label>
+                    <input class="tv2-input" id="tv2-password" type="password" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="••••••••" minlength="6" required />
+                  </div>
+                  <button type="submit" class="tv2-btn tv2-btn-primary" id="tv2-submit-btn">
+                    ${isSignup ? 'Sign Up' : (inviteToken ? 'Continue with Email' : 'Log In')}
+                  </button>
+                </form>
+                <div class="tv2-foot">
+                  <button type="button" class="tv2-link-btn" id="tv2-toggle-mode">
+                    ${isSignup ? 'Already have an account? Log in' : 'Create a new account'}
+                  </button>
+                  ${!inviteToken ? `
+                    <button type="button" class="tv2-link-muted" id="tv2-to-legacy">
+                      Have a 4-digit Student ID? Migrate here
+                    </button>
+                  ` : ''}
                 </div>
-                <button type="submit" class="tv2-btn tv2-btn-primary" id="tv2-submit-btn">
-                  ${isSignup ? 'Sign Up' : 'Log In'}
-                </button>
-              </form>
-              <div class="tv2-foot">
-                <button type="button" class="tv2-link-btn" id="tv2-toggle-mode">
-                  ${isSignup ? 'Already have an account? Log in' : 'Create a new account'}
-                </button>
-                <button type="button" class="tv2-link-muted" id="tv2-to-legacy">
-                  Have a 4-digit Student ID? Migrate here
-                </button>
-              </div>
+              `}
             ` : `
               <div style="background:${realUser ? '#FCF6F8' : '#F4F8FB'};border:1px solid ${realUser ? '#E9D6DD' : '#DCE6F0'};border-radius:2px;padding:12px 14px;margin-bottom:14px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
@@ -1176,23 +1211,72 @@
           } catch (_) {}
         };
 
+        const completeSignedInInvite = async (methodName) => {
+          if (!inviteToken || autoRedeemInFlight || inviteRedeemedDone) return;
+          autoRedeemInFlight = true;
+          const joinBtn = backdrop.querySelector('#tv2-invite-join-now-btn');
+          if (joinBtn) joinBtn.disabled = true;
+          setStatus('Connecting to your teacher\'s class...', true);
+          try {
+            const redeemRes = await this.redeemStudentInvite(inviteToken);
+            inviteRedeemedDone = true;
+            setPendingRedirectToken('');
+            await handlePostSignInActivation(redeemRes);
+            stripUrlAuthParams();
+            setStatus('Connected to your teacher! You are all set to start studying.', true);
+            if (typeof o.onSuccess === 'function') o.onSuccess({ method: methodName || 'google', inviteToken, redeemRes });
+            else setTimeout(() => this.closeActiveModal(), 1200);
+          } catch (err) {
+            setPendingRedirectToken('');
+            setStatus(formatAuthErr(err), false);
+            if (joinBtn && document.body.contains(joinBtn)) joinBtn.disabled = false;
+          } finally {
+            autoRedeemInFlight = false;
+          }
+        };
+
         backdrop.querySelector('#tv2-close-btn').onclick = () => this.closeActiveModal();
+
+        const joinNowBtn = backdrop.querySelector('#tv2-invite-join-now-btn');
+        if (joinNowBtn) {
+          joinNowBtn.onclick = () => completeSignedInInvite('google');
+        }
+        const invSwitchBtn = backdrop.querySelector('#tv2-inv-stu-switch-google');
+        if (invSwitchBtn) {
+          invSwitchBtn.onclick = async () => {
+            try {
+              setPendingRedirectToken(inviteToken);
+              const cred = await this.signInWithGoogle();
+              if (!cred) return;
+              setPendingRedirectToken('');
+              render();
+            } catch (err) {
+              setPendingRedirectToken('');
+              setStatus(formatAuthErr(err), false);
+            }
+          };
+        }
 
         const gBtn = backdrop.querySelector('#tv2-google-btn');
         if (gBtn) {
           gBtn.onclick = async () => {
             try {
-              await this.signInWithGoogle();
-              let redeemRes = null;
-              if (inviteToken) redeemRes = await this.redeemStudentInvite(inviteToken);
-              await handlePostSignInActivation(redeemRes);
+              if (inviteToken) setPendingRedirectToken(inviteToken);
+              const cred = await this.signInWithGoogle();
+              // If signInWithRedirect fired (mobile in-app browser / Chrome Custom Tab), browser is navigating away
+              if (!cred && !this.getRealSignedInUser()) return;
+              setPendingRedirectToken('');
+              if (inviteToken) {
+                await completeSignedInInvite('google');
+                return;
+              }
+              await handlePostSignInActivation(null);
               stripUrlAuthParams();
-              setStatus(inviteToken
-                ? 'Connected to your teacher! You are all set to start studying.'
-                : 'Signed in successfully.', true);
-              if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'google', inviteToken, redeemRes });
+              setStatus('Signed in successfully.', true);
+              if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'google', inviteToken, redeemRes: null });
               else setTimeout(() => this.closeActiveModal(), 1200);
             } catch (err) {
+              setPendingRedirectToken('');
               setStatus(formatAuthErr(err), false);
             }
           };
@@ -1202,7 +1286,8 @@
         if (legGBtn) {
           legGBtn.onclick = async () => {
             try {
-              await this.signInWithGoogle();
+              const cred = await this.signInWithGoogle();
+              if (!cred && !this.getRealSignedInUser()) return;
               render();
               setStatus('Step 1 complete! Now enter your Student ID & 4-digit passcode below.', true);
             } catch (err) {
@@ -1214,7 +1299,8 @@
         if (legSwitchBtn) {
           legSwitchBtn.onclick = async () => {
             try {
-              await this.signInWithGoogle();
+              const cred = await this.signInWithGoogle();
+              if (!cred && !this.getRealSignedInUser()) return;
               render();
             } catch (err) {
               setStatus(formatAuthErr(err), false);
@@ -1235,14 +1321,14 @@
               } else {
                 await this.signInWithEmail(email, pass);
               }
-              let redeemRes = null;
-              if (inviteToken) redeemRes = await this.redeemStudentInvite(inviteToken);
-              await handlePostSignInActivation(redeemRes);
+              if (inviteToken) {
+                await completeSignedInInvite('email');
+                return;
+              }
+              await handlePostSignInActivation(null);
               stripUrlAuthParams();
-              setStatus(inviteToken
-                ? 'Connected to your teacher! You are all set to start studying.'
-                : 'Authenticated successfully.', true);
-              if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'email', inviteToken, redeemRes });
+              setStatus('Authenticated successfully.', true);
+              if (typeof o.onSuccess === 'function') o.onSuccess({ method: 'email', inviteToken, redeemRes: null });
               else setTimeout(() => this.closeActiveModal(), 1200);
             } catch (err) {
               setStatus(formatAuthErr(err), false);
@@ -1298,6 +1384,11 @@
         if (toLegacy) toLegacy.onclick = () => { mode = 'legacy_claim'; render(); };
         const backLogin = backdrop.querySelector('#tv2-back-login');
         if (backLogin) backLogin.onclick = () => { mode = 'login'; render(); };
+
+        // Auto-complete invite seamlessly when returning from mobile signInWithRedirect
+        if (inviteToken && realUser && !inviteRedeemedDone && !autoRedeemInFlight && getPendingRedirectToken() === inviteToken) {
+          completeSignedInInvite('google_redirect');
+        }
       };
 
       backdrop.addEventListener('click', (e) => {
@@ -1306,6 +1397,15 @@
 
       render();
       document.body.appendChild(backdrop);
+      if (this.authAdapter && typeof this.authAdapter.onAuthStateChanged === 'function') {
+        const unsub = this.authAdapter.onAuthStateChanged(() => {
+          if (document.body.contains(backdrop) && !inviteRedeemedDone && !autoRedeemInFlight) {
+            render();
+          } else if (!document.body.contains(backdrop)) {
+            try { unsub(); } catch (_) {}
+          }
+        });
+      }
       return backdrop;
     }
 

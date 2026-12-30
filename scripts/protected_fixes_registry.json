@@ -1,7 +1,7 @@
 {
   "version": "2026-12-30",
-  "min_protected_fixes": 241,
-  "min_regression_checks": 254,
+  "min_protected_fixes": 242,
+  "min_regression_checks": 255,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1450,6 +1450,12 @@
       "category": "先生招待・クラウド設定モーダル(案A)＆生徒Google画面(案1・英語専用/トグル廃止)のマイページデザイン完全統一＋マイページ右上2ボタン削除",
       "requirement": "①js/tabito_platform_v2.js(+public/)の全モーダルを先生マイページ確定デザイン（Ice Mist #F4F8FB × 神戸ブルー #24527A × ペールくすみピンク #FCF6F8/#946174・2px四角枠×角丸ピルボタン・絵文字ゼロ）へ完全統一すること。②生徒用Google認証モーダル(openAuthModal)からEN/日本語切替トグル(#tv2-lang-toggle)を撤去して一旦英語専用表示とし、将来の初回言語選択連動に備えること。③先生招待モーダル(openTeacherInviteModal)の入力ラベルを『生徒の名前 ※生徒には表示されません』へ統一し、クラウド設定モーダル(openTeacherCloudSetupModal)はタイトルを『クラウド・招待設定』＆先生UIDを初期折りたたみ式(#tv2-toggle-uid-btn/#tv2-uid-panel)に整理すること。④app.htmlおよびmypage.html(+public/+📱_日本語学習アプリ.html)の先生マイページ右上ヘッダーから重複していた『招待リンク発行』『生徒管理へ』の2ボタンを削除すること",
       "automated_check": "verify_all_regressions.py:G225 (Static/Mirror Audit + Mobile 390px Real Chrome E2E verifying 2px card radius, Kobe Blue rounded pill CTA, Pale Dusty Pink connected account badge, English-only auth modal without #tv2-lang-toggle, exact label '生徒の名前 ※生徒には表示されません', collapsible Teacher UID panel, MyPage top-right button removal, and 0px overflow)"
+    },
+    {
+      "id": "FIX-242",
+      "category": "招待リンク(/join?invite=...)の誤誘導(Migrateリンク)撤去・モバイルChrome Custom Tab signInWithRedirect戻り自動連携・Googleログイン済1タップ参加",
+      "requirement": "①js/tabito_platform_v2.js(+public/)で招待リンク(inviteToken付与時)のモーダル下部から『Have a 4-digit Student ID? Migrate here』(#tv2-to-legacy)を非表示にし、新規招待生徒が既存ID引き継ぎ画面へ誤遷移するのを完全防止すること。②Android Chrome Custom Tabs等でsignInWithRedirectが発生した際はsessionStorage(tabito_pending_invite_redirect)を記録してNot signed in誤エラーを防ぎ、リダイレクト戻りのonAuthStateChanged検知時に自動でredeemStudentInvite(forceRefresh:true)＋0033ローカル有効化を完了すること。③すでにGoogleログイン済みの端末で招待リンクを開いた場合は先生自身の誤消費を防ぐため自動消費はせず、接続中メール表示＋『Join Teacher's Class』(#tv2-invite-join-now-btn)の1タップ参加ボタンと『Switch』切替ボタンを表示すること",
+      "automated_check": "verify_all_regressions.py:G226 (Static/Mirror Audit + Mobile 390px Real Chrome E2E verifying hidden #tv2-to-legacy on invite modal, redirect-return auto-redeem into 0033 with forceRefresh, already-signed-in 1-tap Join Teacher's Class without auto-burning teacher link, and 0px overflow)"
     }
   ]
 }

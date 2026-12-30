@@ -22908,7 +22908,7 @@ window.addEventListener('load', () => {
     window.TabitoPlatformV2.openAuthModal({ mode: 'login', inviteToken: 'abcd1234abcd1234', lang: 'ja' });
     const authCard = document.getElementById('tabito-v2-auth-card');
     const authRadius = authCard ? getComputedStyle(authCard).borderRadius : '';
-    const authBtn = document.getElementById('tv2-submit-btn');
+    const authBtn = document.getElementById('tv2-invite-join-now-btn') || document.getElementById('tv2-submit-btn');
     const authBtnRadius = authBtn ? getComputedStyle(authBtn).borderRadius : '';
     const authBtnBg = authBtn ? getComputedStyle(authBtn).backgroundColor : '';
     const authNoToggle = !document.getElementById('tv2-lang-toggle');
@@ -22992,6 +22992,142 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g225_issues=g225_issues: fail("G225: 先生招待・クラウド設定(案A)＆生徒Google画面(案1・英語専用)統一＋マイページ右上2ボタン削除＋実Chrome E2E (FIX-241)", "; ".join(g225_issues[:5])),
         ok_fn=lambda: ok("G225: 先生招待(案A・『生徒の名前 ※生徒には表示されません』)＆クラウド設定(案A・UID折りたたみ)＆生徒Google画面(案1・2px四角枠×神戸ブルー丸ピル・英語専用/トグル廃止)＋マイページ右上2ボタン削除 実Chrome E2E OK (FIX-241)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G226] 招待リンク経由の誤誘導(Migrateリンク)撤去・モバイルRedirect戻り自動連携・Googleログイン済1タップ参加＋実Chrome E2E (FIX-242)
+    # -----------------------------------------------------------------
+    g226_issues = []
+    _v2_226 = read_text('js/tabito_platform_v2.js')
+    if _v2_226 != read_text('public/js/tabito_platform_v2.js'):
+        g226_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    for _tok226 in ('tabito_pending_invite_redirect', 'tv2-invite-join-now-btn', 'tv2-inv-stu-switch-google', 'completeSignedInInvite'):
+        if _tok226 not in _v2_226:
+            g226_issues.append(f"js/tabito_platform_v2.js に '{_tok226}' が欠落")
+
+    def _e2e_run_G226(g226_issues=g226_issues):
+        import http.server as _hs226, threading as _th226, urllib.parse as _up226_url, shutil as _sh226
+
+        _g226_html = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script src="/js/tabito_platform_v2.js"></script>
+</head><body>
+<script>
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    let cur = null;
+    const listeners = [];
+    let redeemCalls = 0;
+    let sawForceRefreshOnRedeem = false;
+    window.TabitoPlatformV2.registerAuthAdapter({
+      getCurrentUser: () => cur,
+      getIdToken: async (force) => { if (force) sawForceRefreshOnRedeem = true; return cur ? 'tok_stu' : null; },
+      signInWithGoogle: async () => null, // simulate mobile signInWithRedirect returning null!
+      onAuthStateChanged: (cb) => { listeners.push(cb); return () => {}; }
+    });
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async (url, opts) => {
+      if (String(url).includes('/api/invites/redeem')) {
+        redeemCalls++;
+        return new Response(JSON.stringify({
+          ok: true, teacherId: 'owner_uid', billingMode: 'teacher_seat',
+          assignedStudentId: '0033', assignedPasscode: '6291', studentName: 'SIN LIN', studentLang: 'zh_TW'
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return origFetch(url, opts);
+    };
+
+    // Case 1: Signed-out invite modal MUST NOT show Migrate link (#tv2-to-legacy) and redirect click must NOT flash Not signed in error
+    sessionStorage.clear();
+    localStorage.clear();
+    window.TabitoPlatformV2.openAuthModal({ mode: 'login', inviteToken: '7fa45ba37fa45ba3' });
+    const inviteHidesMigrate = !document.getElementById('tv2-to-legacy');
+    document.getElementById('tv2-google-btn').click();
+    await new Promise(r => setTimeout(r, 50));
+    const redirectFlagSet = sessionStorage.getItem('tabito_pending_invite_redirect') === '7fa45ba37fa45ba3';
+    const noFalseError = !document.getElementById('tv2-auth-status')?.classList.contains('is-error');
+
+    // Case 2: Simulate return from mobile signInWithRedirect (async onAuthStateChanged fires with student Google user) -> auto-redeems into 0033!
+    cur = { uid: 'uid_sinlin', email: 'qu4j8j8jj@gmail.com', displayName: 'SIN LIN' };
+    listeners.forEach((fn) => fn(cur));
+    await new Promise(r => setTimeout(r, 120));
+    const autoRedeemedRedirect = (redeemCalls === 1 && localStorage.getItem('haku_current_student_id') === '0033' && sawForceRefreshOnRedeem);
+
+    // Case 3: Already-signed-in user opens invite link WITHOUT redirect flag -> does NOT auto-burn invite (safe for teacher!), shows 1-tap Join Teacher's Class button
+    sessionStorage.clear();
+    localStorage.clear();
+    window.TabitoPlatformV2.openAuthModal({ mode: 'login', inviteToken: 'aaaa1111bbbb2222' });
+    await new Promise(r => setTimeout(r, 60));
+    const noAutoBurn = (redeemCalls === 1);
+    const hasOneTapJoin = !!document.getElementById('tv2-invite-join-now-btn') && (document.getElementById('tv2-inv-stu-account-bar')?.textContent || '').includes('qu4j8j8jj@gmail.com');
+    document.getElementById('tv2-invite-join-now-btn').click();
+    await new Promise(r => setTimeout(r, 100));
+    const oneTapJoined0033 = (redeemCalls === 2 && localStorage.getItem('haku_current_student_id') === '0033');
+    const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+    out.inviteHidesMigrate = inviteHidesMigrate;
+    out.redirectFlagSet = redirectFlagSet;
+    out.noFalseError = noFalseError;
+    out.autoRedeemedRedirect = autoRedeemedRedirect;
+    out.noAutoBurn = noAutoBurn;
+    out.hasOneTapJoin = hasOneTapJoin;
+    out.oneTapJoined0033 = oneTapJoined0033;
+    out.overflow = overflow;
+    out.ok = inviteHidesMigrate && redirectFlagSet && noFalseError && autoRedeemedRedirect && noAutoBurn && hasOneTapJoin && oneTapJoined0033 && overflow <= 2;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g226_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _st226 = {'event': _th226.Event(), 'result': None}
+        class _H226(_hs226.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up226_url.urlparse(self.path).path == '/g226_test.html':
+                    b = _g226_html.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up226_url.urlparse(self.path).path == '/__g226_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _st226['result'] = json.loads(raw)
+                    except Exception: _st226['result'] = {'ok': False, 'raw': raw[:200]}
+                    _st226['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+        _srv226 = _hs226.ThreadingHTTPServer(('127.0.0.1', 0), _H226)
+        _port226 = _srv226.server_address[1]
+        _th226.Thread(target=_srv226.serve_forever, daemon=True).start()
+        _pd226 = tempfile.mkdtemp(prefix='g226_chrome_')
+        _proc226 = None
+        try:
+            _proc226 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd226}', f'http://127.0.0.1:{_port226}/g226_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _st226['event'].wait(timeout=18)
+        finally:
+            if _proc226 and _proc226.poll() is None:
+                _proc226.terminate()
+                try: _proc226.wait(timeout=3)
+                except Exception: _proc226.kill()
+            _sh226.rmtree(_pd226, ignore_errors=True)
+            _srv226.shutdown()
+        _res226 = _st226['result']
+        if not _res226 or not _res226.get('ok') or _res226.get('errs'):
+            g226_issues.append(f"実Chrome E2E G226: {_res226}")
+
+    _register_g_e2e(
+        'G226', tags=('auth', 'portal'),
+        hints=('js/tabito_platform_v2.js',),
+        issues=g226_issues, run_fn=_e2e_run_G226,
+        only_if_static_ok=True,
+        fail_fn=lambda g226_issues=g226_issues: fail("G226: 招待リンク誤誘導(Migrate)撤去・モバイルRedirect戻り自動連携・Googleログイン済1タップ参加＋実Chrome E2E (FIX-242)", "; ".join(g226_issues[:5])),
+        ok_fn=lambda: ok("G226: 招待リンク経由の誤誘導(Migrate)撤去 / モバイルChrome Custom Tab signInWithRedirect戻り自動0033連携(forceRefresh) / 既存Googleログイン済1タップJoin Teacher's Class(先生誤消費防止) 実Chrome E2E OK (FIX-242)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
