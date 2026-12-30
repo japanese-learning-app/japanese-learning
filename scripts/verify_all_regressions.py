@@ -23608,6 +23608,177 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G229: 旧サイト(*.github.io)ログイン画面でGoogleボタンを自動非表示(ID/パスワード専用・tabitojapanese.com本番では表示維持)＆auth/unauthorized-domain案内翻訳 実Chrome E2E OK (FIX-245)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G230] Workers既存30生徒(0001〜0030)引き継ぎ照合フォールバック(teacherRoster未変更生徒0023等対応・変更済PIN優先・haku/admin非混入)＆同一生徒の招待再開封200冪等化 (FIX-246)
+    # -----------------------------------------------------------------
+    g230_issues = []
+    _w230 = read_text('workers/tabito-api/src/index.js')
+    _auth230 = read_text('auth.js')
+    if 'BUILTIN_LEGACY_STUDENTS' not in _w230:
+        g230_issues.append("workers/tabito-api/src/index.js に BUILTIN_LEGACY_STUDENTS が欠落")
+    if 'ppooiillkk' in _w230:
+        g230_issues.append("workers/tabito-api/src/index.js に管理者パスコードが混入しています")
+    if 'alreadyJoined: true' not in _w230:
+        g230_issues.append("workers/tabito-api/src/index.js に同一生徒招待再開封時の冪等復帰(alreadyJoined)が欠落")
+    for _sid230 in ('0001', '0012', '0020', '0022', '0023', '0030'):
+        if f"'{_sid230}':" not in _w230:
+            g230_issues.append(f"BUILTIN_LEGACY_STUDENTS に生徒 {_sid230} が欠落")
+
+    def _e2e_run_G230(g230_issues=g230_issues):
+        import http.server as _hs230, threading as _th230, urllib.parse as _up230_url, shutil as _sh230
+
+        _g230_html = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+</head><body>
+<script type="module">
+import { createWorkerHandler, BUILTIN_LEGACY_STUDENTS } from '/workers/tabito-api/src/index.js';
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    const fsStore = new Map();
+    // Simulate real Firestore students/haku where teacherRoster ONLY has diffs (0023 is NOT in teacherRoster, 0014 passcode was changed to 9876, 0024 was deleted!)
+    fsStore.set('students/haku', {
+      teacherRoster: {
+        '0014': { id: '0014', name: 'Daniel', lang: 'en', passcode: '9876', deleted: false },
+        '0024': { id: '0024', deleted: true }
+      },
+      teacherNotifications: []
+    });
+    fsStore.set('students/0023', { name: 'Arun', lang: 'en', mylist: ['w1', 'w2'] });
+
+    const db = {
+      async getDoc(p) { const d = fsStore.get(p); return d ? JSON.parse(JSON.stringify(d)) : null; },
+      async setDoc(p, data, mergeFields = null) {
+        const prev = fsStore.get(p) || {};
+        const next = mergeFields ? { ...prev, ...JSON.parse(JSON.stringify(data)) } : JSON.parse(JSON.stringify(data));
+        fsStore.set(p, next);
+        return JSON.parse(JSON.stringify(next));
+      },
+      async deleteDoc(p) { fsStore.delete(p); return true; },
+      async listDocs(colPath) {
+        const pre = colPath.endsWith('/') ? colPath : colPath + '/';
+        const arr = [];
+        for (const [k, v] of fsStore.entries()) {
+          if (k.startsWith(pre) && !k.slice(pre.length).includes('/')) arr.push(JSON.parse(JSON.stringify({ ...v, _docId: k.slice(pre.length) })));
+        }
+        return arr;
+      }
+    };
+    const tokUsers = {
+      'tok-owner': { uid: 'owner_uid', email: 'contact@tabitojapanese.com', name: 'Haku' },
+      'tok-0023': { uid: 'uid_stu23', email: 'stu23@example.com', name: 'Student 23' },
+      'tok-0014': { uid: 'uid_stu14', email: 'stu14@example.com', name: 'Student 14' },
+      'tok-0024': { uid: 'uid_stu24', email: 'stu24@example.com', name: 'Student 24' },
+      'tok-inv1': { uid: 'uid_inv1', email: 'inv1@example.com', name: 'Invited One' },
+      'tok-inv2': { uid: 'uid_inv2', email: 'inv2@example.com', name: 'Other User' }
+    };
+    const env = {
+      APP_DOMAIN: 'tabitojapanese.com',
+      FIREBASE_PROJECT_ID: 'japanese-learning-e8a53',
+      ALLOWED_ORIGINS: 'https://tabitojapanese.com',
+      OWNER_TEACHER_UID: 'owner_uid',
+      INVITE_TTL_DAYS: '7',
+      MEDIA_SIGNING_SECRET: 'test-secret-0123456789'
+    };
+    const handler = createWorkerHandler({
+      db,
+      now: () => Date.parse('2026-12-30T08:00:00.000Z'),
+      verifyFirebaseIdToken: async (t) => { if (!tokUsers[t]) throw new Error('bad'); return tokUsers[t]; },
+      verifyLegacyStudentPasscode: async () => false // force built-in/roster fallback path!
+    });
+    const callW = (path, { method = 'GET', token = '', body = null } = {}) => {
+      const hdrs = new Map([['origin', 'https://tabitojapanese.com']]);
+      if (token) hdrs.set('authorization', 'Bearer ' + token);
+      if (body != null) hdrs.set('content-type', 'application/json');
+      return handler.fetch({
+        url: 'https://api.tabitojapanese.com' + path,
+        method,
+        headers: { get: (k) => hdrs.get(String(k).toLowerCase()) || null },
+        async json() { return typeof body === 'string' ? JSON.parse(body) : body; },
+        async arrayBuffer() { return new ArrayBuffer(0); }
+      }, env, {});
+    };
+
+    // 1. Built-in unchanged student 0023/6600 succeeds (and wrong PIN 9999 fails 401) + /api/me restores passcode 6600
+    const r23Bad = await callW('/api/migration/claim-legacy-student', { method: 'POST', token: 'tok-0023', body: { legacyStudentId: '0023', passcode: '9999' } });
+    const r23Ok = await callW('/api/migration/claim-legacy-student', { method: 'POST', token: 'tok-0023', body: { legacyStudentId: '0023', passcode: '6600' } });
+    const me23 = await (await callW('/api/me', { method: 'GET', token: 'tok-0023' })).json();
+
+    // 2. Teacher-edited passcode in teacherRoster (0014 -> 9876) overrides old default 5577!
+    const r14Old = await callW('/api/migration/claim-legacy-student', { method: 'POST', token: 'tok-0014', body: { legacyStudentId: '0014', passcode: '5577' } });
+    const r14New = await callW('/api/migration/claim-legacy-student', { method: 'POST', token: 'tok-0014', body: { legacyStudentId: '0014', passcode: '9876' } });
+
+    // 3. Deleted student in teacherRoster (0024) is strictly rejected!
+    const r24Del = await callW('/api/migration/claim-legacy-student', { method: 'POST', token: 'tok-0024', body: { legacyStudentId: '0024', passcode: '7788' } });
+
+    // 4. Same student re-redeeming own invite link returns 200 alreadyJoined:true; different user gets 409 invite_already_used!
+    const invRes = await (await callW('/api/invites/create', { method: 'POST', token: 'tok-owner', body: { billingMode: 'teacher_seat', studentLabel: 'Jane Doe', studentLang: 'en' } })).json();
+    const red1 = await callW('/api/invites/redeem', { method: 'POST', token: 'tok-inv1', body: { token: invRes.token } });
+    const redSame = await callW('/api/invites/redeem', { method: 'POST', token: 'tok-inv1', body: { token: invRes.token } });
+    const redSameJson = await redSame.json();
+    const redOther = await callW('/api/invites/redeem', { method: 'POST', token: 'tok-inv2', body: { token: invRes.token } });
+
+    out.builtinCount30 = Object.keys(BUILTIN_LEGACY_STUDENTS).length === 30 && !BUILTIN_LEGACY_STUDENTS.haku && !BUILTIN_LEGACY_STUDENTS.admin;
+    out.stu23Ok = (r23Bad.status === 401 && r23Ok.status === 200 && me23.legacyStudentId === '0023' && me23.assignedPasscode === '6600');
+    out.rosterOverrideOk = (r14Old.status === 401 && r14New.status === 200);
+    out.deletedBlockedOk = (r24Del.status === 401);
+    out.idempotentInviteOk = (red1.status === 200 && redSame.status === 200 && redSameJson.alreadyJoined === true && redOther.status === 409);
+    out.ok = out.builtinCount30 && out.stu23Ok && out.rosterOverrideOk && out.deletedBlockedOk && out.idempotentInviteOk;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g230_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _st230 = {'event': _th230.Event(), 'result': None}
+        class _H230(_hs230.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up230_url.urlparse(self.path).path == '/g230_test.html':
+                    b = _g230_html.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up230_url.urlparse(self.path).path == '/__g230_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _st230['result'] = json.loads(raw)
+                    except Exception: _st230['result'] = {'ok': False, 'raw': raw[:200]}
+                    _st230['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+        _srv230 = _hs230.ThreadingHTTPServer(('127.0.0.1', 0), _H230)
+        _port230 = _srv230.server_address[1]
+        _th230.Thread(target=_srv230.serve_forever, daemon=True).start()
+        _pd230 = tempfile.mkdtemp(prefix='g230_chrome_')
+        _proc230 = None
+        try:
+            _proc230 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd230}', f'http://127.0.0.1:{_port230}/g230_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _st230['event'].wait(timeout=18)
+        finally:
+            if _proc230 and _proc230.poll() is None:
+                _proc230.terminate()
+                try: _proc230.wait(timeout=3)
+                except Exception: _proc230.kill()
+            _sh230.rmtree(_pd230, ignore_errors=True)
+            _srv230.shutdown()
+        _res230 = _st230['result']
+        if not _res230 or not _res230.get('ok') or _res230.get('errs'):
+            g230_issues.append(f"実Chrome E2E G230: {_res230}")
+
+    _register_g_e2e(
+        'G230', tags=('auth', 'portal'),
+        hints=('workers/tabito-api/src/index.js',),
+        issues=g230_issues, run_fn=_e2e_run_G230,
+        only_if_static_ok=True,
+        fail_fn=lambda g230_issues=g230_issues: fail("G230: Workers既存30生徒(0001〜0030)引き継ぎ照合フォールバック＆同一生徒招待再開封200冪等化 実Chrome E2E (FIX-246)", "; ".join(g230_issues[:5])),
+        ok_fn=lambda: ok("G230: Workers既存30生徒(0001〜0030)引き継ぎ照合フォールバック(teacherRoster未変更0023対応・変更済PIN上書き優先・削除生徒拒否・/api/me復元)＆同一生徒招待再開封200冪等化 実Chrome E2E OK (FIX-246)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

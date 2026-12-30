@@ -23,6 +23,42 @@ const SAFE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SAFE_UID_RE = /^[A-Za-z0-9_-]{3,128}$/;
 const SAFE_LEGACY_ID_RE = /^[A-Za-z0-9_-]{1,32}$/;
 
+// Built-in legacy student slots (0001..0030, strictly student slots only — never teacher accounts).
+// Used ONLY as fallback when students/haku.teacherRoster does not override or delete the slot
+// and legacy Firebase Auth signInWithPassword is not yet provisioned for that student.
+export const BUILTIN_LEGACY_STUDENTS = Object.freeze({
+  '0001': { id: '0001', name: 'Connor', lang: 'en', passcode: '1122' },
+  '0002': { id: '0002', name: 'Eason', lang: 'zh_HK', passcode: '2233' },
+  '0003': { id: '0003', name: '두성', lang: 'ko', passcode: '3344' },
+  '0004': { id: '0004', name: 'はな', lang: 'en', passcode: '4455' },
+  '0005': { id: '0005', name: 'Giselle', lang: 'en', passcode: '5566' },
+  '0006': { id: '0006', name: 'れい', lang: 'en', passcode: '6677' },
+  '0007': { id: '0007', name: 'ジュンミン', lang: 'zh_CN', passcode: '7788' },
+  '0008': { id: '0008', name: 'ヘンリー', lang: 'zh_CN', passcode: '8899' },
+  '0009': { id: '0009', name: 'Gabri', lang: 'en', passcode: '9900' },
+  '0010': { id: '0010', name: 'Eliie', lang: 'zh_TW', passcode: '1133' },
+  '0011': { id: '0011', name: 'Keyvin', lang: 'fr', passcode: '2244' },
+  '0012': { id: '0012', name: 'みどり', lang: 'zh_TW', passcode: '3355' },
+  '0013': { id: '0013', name: 'なな', lang: 'zh_HK', passcode: '4466' },
+  '0014': { id: '0014', name: 'Daniel', lang: 'en', passcode: '5577' },
+  '0015': { id: '0015', name: 'Stephen', lang: 'en', passcode: '6688' },
+  '0016': { id: '0016', name: 'ジウン', lang: 'ko', passcode: '7799' },
+  '0017': { id: '0017', name: 'ハウン', lang: 'ko', passcode: '8800' },
+  '0018': { id: '0018', name: 'Justin', lang: 'en', passcode: '1155' },
+  '0019': { id: '0019', name: 'ミンギ', lang: 'ko', passcode: '2266' },
+  '0020': { id: '0020', name: 'Colin', lang: 'zh_HK', passcode: '3377' },
+  '0021': { id: '0021', name: 'ともや', lang: 'zh_TW', passcode: '4488' },
+  '0022': { id: '0022', name: '生徒22', lang: 'ja', passcode: '5599' },
+  '0023': { id: '0023', name: 'Arun', lang: 'en', passcode: '6600' },
+  '0024': { id: '0024', name: '生徒24', lang: 'en', passcode: '7788' },
+  '0025': { id: '0025', name: '生徒25', lang: 'en', passcode: '8899' },
+  '0026': { id: '0026', name: '生徒26', lang: 'en', passcode: '9900' },
+  '0027': { id: '0027', name: '生徒27', lang: 'en', passcode: '1122' },
+  '0028': { id: '0028', name: '生徒28', lang: 'en', passcode: '2233' },
+  '0029': { id: '0029', name: 'Chia shin', lang: 'zh_TW', passcode: '8877' },
+  '0030': { id: '0030', name: 'Kyle', lang: 'zh_TW', passcode: '6688' }
+});
+
 let cachedJwks = { keys: null, expiresAt: 0 };
 let cachedSaToken = { token: null, expiresAt: 0 };
 
@@ -994,7 +1030,34 @@ export function createWorkerHandler(deps = {}) {
           }
           const invite = await db.getDoc(`invites/${token}`);
           if (!invite) return jsonResponse({ ok: false, error: 'invite_not_found' }, 404, cors);
-          if (invite.used === true) return jsonResponse({ ok: false, error: 'invite_already_used' }, 409, cors);
+          if (invite.used === true) {
+            // Idempotent re-entry for the SAME student who already redeemed this link
+            if (invite.usedByUid && invite.usedByUid === actor.uid) {
+              const linkedSid = actorDoc.legacyStudentId ? String(actorDoc.legacyStudentId) : null;
+              let existingPin = null;
+              if (linkedSid) {
+                try {
+                  const hDocSelf = await db.getDoc('students/haku');
+                  const eSelf = hDocSelf && hDocSelf.teacherRoster && (hDocSelf.teacherRoster[linkedSid] || hDocSelf.teacherRoster[linkedSid.toLowerCase()]);
+                  if (eSelf && eSelf.passcode) existingPin = String(eSelf.passcode);
+                } catch (_) {}
+              }
+              return jsonResponse({
+                ok: true,
+                alreadyJoined: true,
+                teacherId: invite.teacherId,
+                billingMode: invite.billingMode,
+                teacherIds: Array.isArray(actorDoc.teacherIds) ? actorDoc.teacherIds : [invite.teacherId],
+                entitlements: actorDoc.entitlements || {},
+                proStatus: evaluateProEntitlements(actorDoc.entitlements, nowMs),
+                ...(linkedSid ? { assignedStudentId: linkedSid } : {}),
+                ...(existingPin ? { assignedPasscode: existingPin } : {}),
+                studentName: actorDoc.displayName || invite.studentLabel || actor.name || 'Student',
+                studentLang: actorDoc.lang || invite.studentLang || 'en'
+              }, 200, cors);
+            }
+            return jsonResponse({ ok: false, error: 'invite_already_used' }, 409, cors);
+          }
           if (invite.expiresAtUtc && Date.parse(invite.expiresAtUtc) <= nowMs) {
             return jsonResponse({ ok: false, error: 'invite_expired' }, 410, cors);
           }
@@ -1019,13 +1082,6 @@ export function createWorkerHandler(deps = {}) {
               grantedAtUtc: nowIso
             });
           }
-
-          // Mark invite used immediately (prevents link sharing / free-riding)
-          await db.setDoc(`invites/${token}`, {
-            used: true,
-            usedByUid: actor.uid,
-            usedAtUtc: nowIso
-          }, ['used', 'usedByUid', 'usedAtUtc']);
 
           const resolvedDisplayName = String(
             invite.studentLabel || actorDoc.displayName || actor.name || (actor.email ? actor.email.split('@')[0] : '') || 'Student'
@@ -1150,6 +1206,13 @@ export function createWorkerHandler(deps = {}) {
           };
           await db.setDoc(`users/${actor.uid}`, nextUser, Object.keys(nextUser));
 
+          // Mark invite used AFTER roster & user profile writes succeed so transient errors never burn a link
+          await db.setDoc(`invites/${token}`, {
+            used: true,
+            usedByUid: actor.uid,
+            usedAtUtc: nowIso
+          }, ['used', 'usedByUid', 'usedAtUtc']);
+
           return jsonResponse({
             ok: true,
             teacherId,
@@ -1264,16 +1327,25 @@ export function createWorkerHandler(deps = {}) {
                 ? hakuDocForMig.teacherRoster
                 : {};
               const entry = roster[legacyId] || roster[legacyId.toLowerCase()] || null;
-              if (entry && !entry.deleted && entry.passcode) {
+              if (entry && entry.deleted) {
+                verified = false;
+              } else if (entry && entry.passcode) {
                 const rosterPin = normalizeHalfWidthStr(entry.passcode).replace(/\s+/g, '');
                 if (rosterPin && (passcode === rosterPin || passcode === `haku_${rosterPin}_sec`)) {
                   verified = true;
                   rosterMatchEntry = entry;
                 }
-              } else if (!entry && legacyId === '0022' && (passcode === '5599' || passcode === 'haku_5599_sec')) {
-                // Built-in demo test student 0022 (passcode 5599) before first Firebase Auth login
-                verified = true;
-                rosterMatchEntry = { id: '0022', name: '生徒22', lang: 'ja', passcode: '5599' };
+              } else {
+                // Fallback for unchanged built-in students (0001..0030, including demo legacyId === '0022')
+                // whose teacherRoster diff does not override passcode and Firebase Auth may not be provisioned yet
+                const builtinEntry = BUILTIN_LEGACY_STUDENTS[legacyId] || (legacyId === '0022' ? BUILTIN_LEGACY_STUDENTS['0022'] : null);
+                if (builtinEntry && builtinEntry.passcode) {
+                  const defaultPin = normalizeHalfWidthStr(builtinEntry.passcode).replace(/\s+/g, '');
+                  if (defaultPin && (passcode === defaultPin || passcode === `haku_${defaultPin}_sec`)) {
+                    verified = true;
+                    rosterMatchEntry = entry ? { ...builtinEntry, ...entry } : builtinEntry;
+                  }
+                }
               }
             } catch (_) {}
           }
@@ -1567,6 +1639,12 @@ export function createWorkerHandler(deps = {}) {
               if (entry.passcode) assignedPasscode = String(entry.passcode);
               if (entry.name) studentName = String(entry.name);
               if (entry.lang) studentLang = String(entry.lang);
+            }
+            if (!assignedPasscode && !(entry && entry.deleted) && BUILTIN_LEGACY_STUDENTS[linkedSid]) {
+              const b = BUILTIN_LEGACY_STUDENTS[linkedSid];
+              assignedPasscode = String(b.passcode);
+              if (!actorDoc.displayName && b.name) studentName = String(b.name);
+              if (!actorDoc.lang && b.lang) studentLang = String(b.lang);
             }
           } catch (_) {}
         }
