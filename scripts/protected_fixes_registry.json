@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-30",
-  "min_protected_fixes": 250,
-  "min_regression_checks": 263,
+  "version": "2026-12-31",
+  "min_protected_fixes": 251,
+  "min_regression_checks": 264,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1504,6 +1504,12 @@
       "category": "全78課白板プライバシー分離(先生限定)・ビジネス敬語品質/採点/ルビ/6言語正誤/auth+MyList連携・辞書ゴミ除去・78課/10,827語/敬語公開統一・右上アバター＆ブランド濃紺(#2F4066)統一",
       "requirement": "①全78課テキストHTML(00_Pre-Stage〜14_Stage14)およびapp.htmlの板書生徒選択プルダウン(#wb-student-sel / #lv-wb-student-select)からハードコード生徒名を撤去し、isTeacher時のみ表示・生徒/ゲスト時は完全非表示＆空にして他生徒名簿の露出をゼロにすること。②business_keigo.htmlおよびdatabase/*keigo*.jsで351問クイズの重複・不自然自動置換(になられられ/ございさせていただ等)を排除し、28問6言語解説の○×逆転・未翻訳・台湾繁中の「便利店」を解消、メール道場のふりがな誤読(入力/差出人/宛先/ご教示/正しく/11月/分等)と差出人田中/山田ズレを統一、204選破損・POINTを修復、採点カウント即時更新・14動詞セルフテストマスク・反転時案内文・音声表記を修正し、auth.js＋user_progress.js読込によるログイン＆マイリスト保存連携を実装すること。③database/dictionary_data.jsの#区切りデータゴミを完全除去すること。④mypage.html・app.htmlのレッスン分母を78課に統一し、textbooks.htmlの公開済みBusiness & Keigoを準備中解除、jlpt_vocab.htmlの語数表示を実データ(N5:863/計10,827)へ動的同期＆ルビ色を#64748Bへ統一すること。⑤全主要ページ(app/textbooks/78課/business_keigo/jlpt_vocab/dictionary)のヘッダーをブランド濃紺#2F4066へ統一し、右上を統一ユーザーアバター(マイページ遷移)へ揃えること",
       "automated_check": "verify_all_regressions.py:G234 (Static/Mirror Audit across 78 lessons + all pages/DBs + PC 1280px & Mobile 390px Real Chrome E2E on Stage1-Lesson1.html, business_keigo.html & jlpt_vocab.html verifying student whiteboard roster hidden/0 options, 0 duplicate/gibberish catalog quiz items, immediate score increment, fixed ruby readings, working verb mask, UserProgress My List sync, dynamic 863/10,827 counts, #64748B ruby, #2F4066 headers, top-right avatar, and 0px overflow)"
+    },
+    {
+      "id": "FIX-251",
+      "category": "全78課テキスト内板書の本保存＆Firestore同期根治・マイページ生徒詳細ヘッダー簡素化(旧右上2ボタン/公開バッジ/生徒切替撤去＋四角『板書を作成』ボタン移設)・板書UI案1×カラー2(チャコール無印#2B303A)統一・横罫直接入力(Klee One 400)",
+      "requirement": "①全78課テキストHTML(00_Pre-Stage〜14_Stage14)のダミー保存関数(saveWbPreview)と破損scriptタグを完全撤去し、js/lesson_enhancer.js共通エンジン経由で非空全ページを用紙背景＋直接入力テキスト＋手書きストローク合成の軽量WebPとして対象生徒(Chia shin 0029等)のhaku_lesson_reviews_<sid>へ日本時間ローカル日付で本保存し、UserProgress.syncLessonHubForStudent(sid)の完了を確認して結果表示すること（空ページ保存拒否）。②mypage.html(+public/)の先生ビュー授業画面(body.mp-mode-lesson.mp-is-teacher)でトップバー右側(.header-nav：旧『板書・復習を作成』『ハク先生』)と『生徒に公開中』ピル(#mp-teacher-pub-pill)を非表示、生徒切替ドロップダウン(#mp-lesson-student-select)を撤去し、その位置に『← 生徒管理に戻る』同色(#F5F7FA背景/#283655枠＆文字)かつ完全四角(border-radius:0px)の『板書を作成』ボタン(#btn-toggle-teacher-preview.mp-create-board-btn)を配置すること。③マイページ板書スタジオ(js/lesson_hub.js)および全78課テキスト内板書(js/lesson_enhancer.js)を案1(1段ミニマルバー)×カラー2(チャコール無印#2B303A・四角0px)・『T 入力』ボタン・⚙設定ポップオーバー収納へ統一し、ひらがなPDF同一の手書き字形フォント(Klee One 400 / 40px横罫スナップ)で枠なし直接タイピング＋上から手書き重ね書き＆透過消しゴム・1クリック保存(saveWhiteboardOnly)・ローカル日付統一・R2未紐付け従来生徒への誤アップロード防止を実装すること",
+      "automated_check": "verify_all_regressions.py:G235 (Static/Mirror Audit across all 78 lesson HTMLs + mypage/app/lesson_hub/lesson_enhancer + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html & Stage1-Lesson1.html verifying hidden top-right header-nav/pub-pill, square #F5F7FA/#283655 '板書を作成' button, Plan A Color 2 charcoal toolbar with '入力' button, Klee One 40px direct lined typing + canvas drawing + real haku_lesson_reviews_0029 WebP save & Firestore cloud sync callback, empty-board guard, and 0px overflow)"
     }
   ]
 }

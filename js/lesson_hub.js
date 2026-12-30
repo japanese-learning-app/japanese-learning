@@ -346,12 +346,47 @@
     return window.TabitoPlatformV2.hydratePrivateMediaElements(containerEl).catch(() => 0);
   }
 
+  function getLocalIsoDate(dateObj) {
+    const d = dateObj instanceof Date ? dateObj : new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function resolveR2TargetUidForStudent(studentId) {
+    try {
+      const v2 = window.TabitoPlatformV2;
+      const realUser = (v2 && typeof v2.getRealSignedInUser === 'function') ? v2.getRealSignedInUser() : null;
+      if (!realUser || !realUser.uid) return '';
+      // 生徒本人がGoogle/Emailログインしている場合のみ自分自身のUIDへ保存可能
+      if (!isRealTeacher()) return String(realUser.uid);
+      // 先生ログイン中は、対象生徒レコードに明示的な firebaseUid が紐付いている場合のみその生徒のUIDへ保存
+      // （未紐付けの従来4桁ID生徒に対して先生自身のUID配下へ誤保存し、将来生徒から読めなくなる事故を防止）
+      if (studentId && window.AppAuth && typeof window.AppAuth.getStudents === 'function') {
+        const st = window.AppAuth.getStudents().find(s => s && String(s.id) === String(studentId));
+        if (st && st.firebaseUid && String(st.firebaseUid).trim()) {
+          return String(st.firebaseUid).trim();
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+
   async function upgradeMediaSrcToPrivateR2(src, opts) {
     if (!src || isPrivateR2Key(src)) return { ok: true, value: src, upgraded: false };
     if (!window.TabitoPlatformV2 || typeof window.TabitoPlatformV2.uploadDataUrlOrBlobToPrivateR2 !== 'function') {
       return { ok: false, value: src, upgraded: false };
     }
-    const res = await window.TabitoPlatformV2.uploadDataUrlOrBlobToPrivateR2(src, opts || {});
+    const o = (opts && typeof opts === 'object') ? { ...opts } : {};
+    if (o.studentId && !o.targetUid && !window.__TABITO_FORCE_R2_MEDIA__) {
+      const resolvedUid = resolveR2TargetUidForStudent(o.studentId);
+      if (!resolvedUid) {
+        return { ok: false, skippedUnlinkedLegacy: true, value: src, upgraded: false };
+      }
+      o.targetUid = resolvedUid;
+    }
+    const res = await window.TabitoPlatformV2.uploadDataUrlOrBlobToPrivateR2(src, o);
     if (res && res.ok && res.key) {
       return { ok: true, value: res.key, signedUrl: res.signedUrl || '', upgraded: true };
     }
@@ -1031,14 +1066,23 @@
   //      サイドボタン右クリック誤爆防止・手/MacBookトラックパッド割り込みガード
   // =========================================================================
   class PenTabletWhiteboard {
-    constructor(canvasId) {
+    constructor(canvasId, options) {
+      const opt = (options && typeof options === 'object') ? options : {};
       this.canvasId = canvasId;
-      this.pages = [null]; // DataURLs per page
+      this.directTextId = opt.directTextId || '';
+      this.stageId = opt.stageId || '';
+      this.layeredMode = !!this.directTextId;
+      this.pages = [null]; // DataURLs per page (transparent strokes in layeredMode)
+      this.pageTexts = [{ text: '', color: '#1E1F26' }];
+      this.pageHasStroke = [false];
+      this.pageBgImages = [null];
       this.currentPageIdx = 0;
       this.undoStack = [];
       this.redoStack = [];
-      this.tool = 'pen'; // 'pen' | 'highlighter' | 'eraser'
-      this.color = '#1E293B';
+      this.tool = 'pen'; // 'pen' | 'highlighter' | 'eraser' | 'text'
+      this.color = '#1E1F26';
+      this.penColor = '#1E1F26';
+      this.hlColor = '#FDE047';
       this.baseSize = 3.2;
       this.usePressure = true;
       this.smoothing = localStorage.getItem('haku_wb_smoothing') !== 'false'; // default ON
@@ -1048,6 +1092,7 @@
       this.minStartPressure = 0.025;
       this.minReleasePressure = 0.008;
       this.bgStyle = 'lined'; // 'plain' | 'lined' | 'grid' | 'kanji'
+      this.linePitch = 40;
       this.isDrawing = false;
       this.pendingPenContact = false;
       this.activePointerId = null;
@@ -1129,6 +1174,9 @@
       this.canvas.style.touchAction = 'none';
       // ペンのサイドボタン(右クリック)誤押しでブラウザメニューが出るのを完全防止
       this.canvas.oncontextmenu = (ev) => { ev.preventDefault(); return false; };
+      if (this.layeredMode) {
+        this.attachDirectTextEditor();
+      }
       this.ensureHoverRing();
       this.drawBackgroundAndRestore();
 
@@ -1178,6 +1226,7 @@
       };
 
       this.canvas.onpointerdown = (e) => {
+        if (this.tool === 'text') return;
         if (this.shouldIgnorePointer(e)) return;
         // ペン先(button===0)とペン消しゴム(button===5)のみ描画許可。サイドボタン右クリック(button===2)やホイール誤押しは無視
         if (e.button !== undefined && e.button !== 0 && e.button !== 5) {
@@ -1322,6 +1371,7 @@
         this.smoothPt = null;
         this.lastMidPt = null;
         this.hlPts = [];
+        this.pageHasStroke[this.currentPageIdx] = true;
         this.saveCurrentPageSnapshot();
       };
 
@@ -1358,9 +1408,15 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       if (effectiveTool === 'eraser') {
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.strokeStyle = '#FFFDF9';
-        ctx.fillStyle = '#FFFDF9';
+        if (this.layeredMode) {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+          ctx.fillStyle = 'rgba(0,0,0,1)';
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = '#FFFDF9';
+          ctx.fillStyle = '#FFFDF9';
+        }
         ctx.lineWidth = this.baseSize * 6.5;
       } else if (effectiveTool === 'highlighter') {
         ctx.globalCompositeOperation = 'multiply';
@@ -1491,10 +1547,185 @@
       this.ctx.globalCompositeOperation = 'source-over';
     }
 
+    attachDirectTextEditor() {
+      const ed = this.directTextId ? document.getElementById(this.directTextId) : null;
+      const stage = this.stageId ? document.getElementById(this.stageId) : null;
+      if (stage) stage.dataset.bg = this.bgStyle || 'lined';
+      if (!ed) return;
+      const curPg = this.pageTexts[this.currentPageIdx] || { text: '', color: this.penColor || '#1E1F26' };
+      ed.innerText = curPg.text || '';
+      ed.style.color = curPg.color || this.penColor || '#1E1F26';
+      ed.oninput = () => {
+        this.pageTexts[this.currentPageIdx] = {
+          text: String(ed.innerText || '').replace(/\r\n/g, '\n'),
+          color: this.penColor || '#1E1F26'
+        };
+      };
+      // 横罫ノートで空いている下の行をクリックした時、その罫線まで自動で改行を補って直接カーソルを置く
+      ed.onmousedown = (ev) => {
+        if (this.tool !== 'text' || this.bgStyle !== 'lined') return;
+        const rect = ed.getBoundingClientRect();
+        const clickY = (ev.clientY - rect.top) + ed.scrollTop;
+        const targetRow = Math.max(0, Math.floor((clickY - 4) / this.linePitch));
+        const raw = String(ed.innerText || '').replace(/\r\n/g, '\n').replace(/\n$/, '');
+        const lines = raw.length ? raw.split('\n') : [''];
+        if (targetRow >= lines.length && targetRow <= 24) {
+          ev.preventDefault();
+          const pad = '\n'.repeat(targetRow - lines.length + (raw.length ? 1 : 0));
+          ed.innerText = (raw.length ? raw : '') + pad;
+          this.pageTexts[this.currentPageIdx] = { text: ed.innerText, color: this.penColor || '#1E1F26' };
+          ed.focus();
+          try {
+            const range = document.createRange();
+            range.selectNodeContents(ed);
+            range.collapse(false);
+            const sel = window.getSelection();
+            if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+          } catch (_) {}
+        }
+      };
+      this.syncLayeredMode();
+    }
+
+    syncLayeredMode() {
+      if (!this.layeredMode) return;
+      const ed = this.directTextId ? document.getElementById(this.directTextId) : null;
+      const stage = this.stageId ? document.getElementById(this.stageId) : null;
+      const isText = this.tool === 'text';
+      if (stage) stage.dataset.bg = this.bgStyle || 'lined';
+      if (ed) {
+        ed.classList.toggle('is-text-mode', isText);
+        ed.classList.toggle('is-pen-mode', !isText);
+        ed.style.color = this.penColor || '#1E1F26';
+      }
+      if (this.canvas) {
+        this.canvas.classList.toggle('is-text-mode', isText);
+        this.canvas.classList.toggle('is-pen-mode', !isText);
+      }
+      if (isText && this.hoverRing) this.hoverRing.style.display = 'none';
+    }
+
+    syncTextSnapshotFromDom() {
+      if (!this.layeredMode || !this.directTextId) return;
+      const ed = document.getElementById(this.directTextId);
+      if (!ed) return;
+      this.pageTexts[this.currentPageIdx] = {
+        text: String(ed.innerText || '').replace(/\r\n/g, '\n'),
+        color: this.penColor || '#1E1F26'
+      };
+    }
+
+    drawPaperBackgroundToCtx(ctx, w, h, bgStyle, scaleRatio) {
+      const s = scaleRatio || 1;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      if (bgStyle === 'lined') {
+        ctx.strokeStyle = '#E6E9EE';
+        ctx.lineWidth = Math.max(1, 1 * s);
+        const pitch = this.linePitch * s;
+        for (let y = pitch; y < h; y += pitch) {
+          ctx.beginPath();
+          ctx.moveTo(0, Math.round(y) - 0.5);
+          ctx.lineTo(w, Math.round(y) - 0.5);
+          ctx.stroke();
+        }
+      } else if (bgStyle === 'grid') {
+        ctx.strokeStyle = '#E6E9EE';
+        ctx.lineWidth = Math.max(1, 1 * s);
+        const step = 28 * s;
+        for (let x = step; x < w; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = step; y < h; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+      } else if (bgStyle === 'kanji') {
+        const cell = 80 * s;
+        ctx.strokeStyle = '#D5DBE3';
+        ctx.lineWidth = Math.max(1, 1.4 * s);
+        for (let x = 0; x < w; x += cell) {
+          for (let y = 0; y < h; y += cell) {
+            ctx.strokeRect(x, y, cell, cell);
+            ctx.save();
+            ctx.setLineDash([4 * s, 4 * s]);
+            ctx.strokeStyle = '#E6E9EE';
+            ctx.lineWidth = Math.max(1, 1 * s);
+            ctx.beginPath();
+            ctx.moveTo(x + cell / 2, y); ctx.lineTo(x + cell / 2, y + cell);
+            ctx.moveTo(x, y + cell / 2); ctx.lineTo(x + cell, y + cell / 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+    }
+
+    drawDirectTextToCtx(ctx, w, h, textObj, scaleRatio) {
+      const raw = textObj && typeof textObj.text === 'string' ? textObj.text.replace(/\r\n/g, '\n') : '';
+      if (!raw.trim()) return;
+      const s = scaleRatio || 1;
+      const padX = 24 * s;
+      const pitch = this.linePitch * s;
+      const fontSize = 20 * s;
+      const maxWidth = Math.max(100, w - padX * 2);
+      ctx.save();
+      ctx.font = `400 ${fontSize}px "Klee One", "Klee", "UD Digi Kyokasho N-R", "YuKyokasho", serif`;
+      ctx.fillStyle = (textObj && textObj.color) || '#1E1F26';
+      ctx.textBaseline = 'alphabetic';
+      const paragraphs = raw.split('\n');
+      let row = 0;
+      for (let p = 0; p < paragraphs.length; p++) {
+        const line = paragraphs[p];
+        if (!line) {
+          row++;
+          continue;
+        }
+        let cur = '';
+        for (let ci = 0; ci < line.length; ci++) {
+          const ch = line[ci];
+          if (cur && ctx.measureText(cur + ch).width > maxWidth) {
+            const baselineY = (row + 1) * pitch - (8 * s);
+            if (baselineY < h + pitch) ctx.fillText(cur, padX, baselineY);
+            row++;
+            cur = ch;
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur) {
+          const baselineY = (row + 1) * pitch - (8 * s);
+          if (baselineY < h + pitch) ctx.fillText(cur, padX, baselineY);
+          row++;
+        }
+      }
+      ctx.restore();
+    }
+
     drawBackgroundTemplate() {
       const ctx = this.ctx;
       const w = this.canvas.width;
       const h = this.canvas.height;
+      if (this.layeredMode) {
+        ctx.clearRect(0, 0, w, h);
+        const stage = this.stageId ? document.getElementById(this.stageId) : null;
+        if (stage) {
+          stage.dataset.bg = this.bgStyle || 'lined';
+          const bgImg = this.pageBgImages[this.currentPageIdx];
+          if (bgImg) {
+            stage.style.backgroundImage = `url(${bgImg})`;
+            stage.style.backgroundSize = 'contain';
+            stage.style.backgroundRepeat = 'no-repeat';
+            stage.style.backgroundPosition = 'center';
+          } else {
+            stage.style.backgroundImage = '';
+            stage.style.backgroundSize = '';
+            stage.style.backgroundRepeat = '';
+            stage.style.backgroundPosition = '';
+          }
+        }
+        return;
+      }
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#FFFDF9';
       ctx.fillRect(0, 0, w, h);
@@ -1542,6 +1773,14 @@
     drawBackgroundAndRestore() {
       if (!this.canvas) return;
       this.drawBackgroundTemplate();
+      if (this.layeredMode) {
+        const ed = this.directTextId ? document.getElementById(this.directTextId) : null;
+        const curPg = this.pageTexts[this.currentPageIdx] || { text: '', color: this.penColor || '#1E1F26' };
+        if (ed) {
+          ed.innerText = curPg.text || '';
+          ed.style.color = curPg.color || this.penColor || '#1E1F26';
+        }
+      }
       const saved = this.pages[this.currentPageIdx];
       if (saved) {
         const img = new Image();
@@ -1550,17 +1789,23 @@
         };
         img.src = saved;
       }
+      if (this.layeredMode) this.syncLayeredMode();
     }
 
     pushUndoSnapshot() {
       if (!this.canvas) return;
       if (this.undoStack.length >= 20) this.undoStack.shift();
-      this.undoStack.push(this.canvas.toDataURL('image/webp', 0.85));
+      this.undoStack.push(this.layeredMode ? this.canvas.toDataURL('image/png') : this.canvas.toDataURL('image/webp', 0.85));
       this.redoStack = [];
     }
 
     saveCurrentPageSnapshot() {
+      if (this.layeredMode) this.syncTextSnapshotFromDom();
       if (!this.canvas) return;
+      if (this.layeredMode) {
+        this.pages[this.currentPageIdx] = this.pageHasStroke[this.currentPageIdx] ? this.canvas.toDataURL('image/png') : null;
+        return;
+      }
       let url = this.canvas.toDataURL('image/webp', 0.82);
       if (!url.startsWith('data:image/webp')) {
         url = this.canvas.toDataURL('image/png');
@@ -1570,7 +1815,7 @@
 
     undo() {
       if (!this.undoStack.length || !this.canvas) return;
-      this.redoStack.push(this.canvas.toDataURL('image/webp', 0.85));
+      this.redoStack.push(this.layeredMode ? this.canvas.toDataURL('image/png') : this.canvas.toDataURL('image/webp', 0.85));
       const prev = this.undoStack.pop();
       const img = new Image();
       img.onload = () => {
@@ -1583,7 +1828,7 @@
 
     redo() {
       if (!this.redoStack.length || !this.canvas) return;
-      this.undoStack.push(this.canvas.toDataURL('image/webp', 0.85));
+      this.undoStack.push(this.layeredMode ? this.canvas.toDataURL('image/png') : this.canvas.toDataURL('image/webp', 0.85));
       const next = this.redoStack.pop();
       const img = new Image();
       img.onload = () => {
@@ -1598,15 +1843,31 @@
       if (!this.canvas) return;
       this.pushUndoSnapshot();
       this.pages[this.currentPageIdx] = null;
+      this.pageHasStroke[this.currentPageIdx] = false;
+      this.pageBgImages[this.currentPageIdx] = null;
+      this.pageTexts[this.currentPageIdx] = { text: '', color: this.penColor || '#1E1F26' };
+      if (this.layeredMode && this.directTextId) {
+        const ed = document.getElementById(this.directTextId);
+        if (ed) ed.innerText = '';
+      }
       this.drawBackgroundTemplate();
       this.saveCurrentPageSnapshot();
     }
 
     stampText(text) {
       if (!text || !this.canvas) return;
+      if (this.layeredMode && this.directTextId) {
+        const ed = document.getElementById(this.directTextId);
+        if (ed) {
+          const cur = String(ed.innerText || '').trim();
+          ed.innerText = cur ? `${cur}\n${text}` : text;
+          this.syncTextSnapshotFromDom();
+          return;
+        }
+      }
       this.pushUndoSnapshot();
       this.ctx.save();
-      this.ctx.font = '600 26px "Klee One", "Noto Sans JP", sans-serif';
+      this.ctx.font = '400 26px "Klee One", "Klee", "UD Digi Kyokasho N-R", "YuKyokasho", serif';
       this.ctx.fillStyle = this.color;
       const y = 70 + ((this.undoStack.length % 6) * 62);
       this.ctx.fillText(text, 48, y);
@@ -1616,6 +1877,11 @@
 
     loadImageDataUrl(dataUrl) {
       if (!dataUrl || !this.canvas) return;
+      if (this.layeredMode) {
+        this.pageBgImages[this.currentPageIdx] = dataUrl;
+        this.drawBackgroundTemplate();
+        return;
+      }
       this.pushUndoSnapshot();
       const img = new Image();
       img.onload = () => {
@@ -1635,6 +1901,9 @@
     addPage() {
       this.saveCurrentPageSnapshot();
       this.pages.push(null);
+      this.pageTexts.push({ text: '', color: this.penColor || '#1E1F26' });
+      this.pageHasStroke.push(false);
+      this.pageBgImages.push(null);
       this.currentPageIdx = this.pages.length - 1;
       this.undoStack = [];
       this.redoStack = [];
@@ -1650,14 +1919,109 @@
       this.drawBackgroundAndRestore();
     }
 
+    hasPageContent(idx) {
+      if (!this.layeredMode) return !!this.pages[idx];
+      const txt = (this.pageTexts[idx] && this.pageTexts[idx].text || '').trim();
+      return !!(this.pageHasStroke[idx] || txt.length > 0 || this.pageBgImages[idx]);
+    }
+
+    async renderCompositePageDataUrl(idx) {
+      if (!this.layeredMode) return this.pages[idx] || null;
+      if (!this.hasPageContent(idx)) return null;
+      const w = (this.canvas && this.canvas.width) ? this.canvas.width : 960;
+      const h = (this.canvas && this.canvas.height) ? this.canvas.height : 500;
+      const rectW = (this.canvas && this.canvas.getBoundingClientRect().width) || w;
+      const scaleRatio = w / Math.max(320, rectW);
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      const loadImg = (src) => new Promise((resolve) => {
+        if (!src) { resolve(null); return; }
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+      const bgImgUrl = this.pageBgImages[idx];
+      if (bgImgUrl) {
+        octx.fillStyle = '#FFFFFF';
+        octx.fillRect(0, 0, w, h);
+        const bgIm = await loadImg(bgImgUrl);
+        if (bgIm) {
+          const ratio = Math.min(w / bgIm.width, h / bgIm.height);
+          const nw = bgIm.width * ratio;
+          const nh = bgIm.height * ratio;
+          octx.drawImage(bgIm, (w - nw) / 2, (h - nh) / 2, nw, nh);
+        }
+      } else {
+        this.drawPaperBackgroundToCtx(octx, w, h, this.bgStyle || 'lined', scaleRatio);
+      }
+      this.drawDirectTextToCtx(octx, w, h, this.pageTexts[idx], scaleRatio);
+      if (idx === this.currentPageIdx && this.canvas && this.pageHasStroke[idx]) {
+        octx.drawImage(this.canvas, 0, 0, w, h);
+      } else if (this.pages[idx]) {
+        const stIm = await loadImg(this.pages[idx]);
+        if (stIm) octx.drawImage(stIm, 0, 0, w, h);
+      }
+      let out = off.toDataURL('image/webp', 0.82);
+      if (!out.startsWith('data:image/webp')) out = off.toDataURL('image/png');
+      if (out.length > 350000) {
+        const lighter = off.toDataURL('image/webp', 0.65);
+        if (lighter.startsWith('data:image/webp')) out = lighter;
+      }
+      return out;
+    }
+
+    async exportAllNonEmptyPagesAsync() {
+      this.saveCurrentPageSnapshot();
+      if (!this.layeredMode) return this.pages.filter(Boolean);
+      const out = [];
+      for (let i = 0; i < this.pages.length; i++) {
+        if (!this.hasPageContent(i)) continue;
+        const url = await this.renderCompositePageDataUrl(i);
+        if (url) out.push(url);
+      }
+      return out;
+    }
+
+    exportCurrentCompositeSync() {
+      this.saveCurrentPageSnapshot();
+      if (!this.layeredMode) return this.pages[this.currentPageIdx] || null;
+      if (!this.hasPageContent(this.currentPageIdx)) return null;
+      const w = (this.canvas && this.canvas.width) ? this.canvas.width : 960;
+      const h = (this.canvas && this.canvas.height) ? this.canvas.height : 500;
+      const rectW = (this.canvas && this.canvas.getBoundingClientRect().width) || w;
+      const scaleRatio = w / Math.max(320, rectW);
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      this.drawPaperBackgroundToCtx(octx, w, h, this.bgStyle || 'lined', scaleRatio);
+      this.drawDirectTextToCtx(octx, w, h, this.pageTexts[this.currentPageIdx], scaleRatio);
+      if (this.canvas && this.pageHasStroke[this.currentPageIdx]) {
+        octx.drawImage(this.canvas, 0, 0, w, h);
+      }
+      let out = off.toDataURL('image/webp', 0.82);
+      if (!out.startsWith('data:image/webp')) out = off.toDataURL('image/png');
+      return out;
+    }
+
     exportAllNonEmptyPages() {
       this.saveCurrentPageSnapshot();
-      return this.pages.filter(Boolean);
+      if (!this.layeredMode) return this.pages.filter(Boolean);
+      const cur = this.exportCurrentCompositeSync();
+      return cur ? [cur] : [];
     }
   }
 
   window.PenTabletWhiteboard = PenTabletWhiteboard;
-  const mainWhiteboard = new PenTabletWhiteboard('teacher-wb-canvas');
+  const mainWhiteboard = new PenTabletWhiteboard('teacher-wb-canvas', {
+    directTextId: 'teacher-wb-text-editor',
+    stageId: 'teacher-wb-stage'
+  });
+  let studioReviewDrawerOpen = false;
+  let wbSettingsPopoverOpen = false;
   let activeAnnotatingDiaryId = null;
 
   const STUDIO_TEXTBOOK_OPTIONS = [
@@ -2271,6 +2635,255 @@
         .lhr-note-grid, .lhr-cmp-grid, .lhr-corr-why-grid, .lhr-quiz-q-list, .lhr-photo-pair { grid-template-columns: minmax(0, 1fr); }
         .lhr-opt-group { width: 100%; justify-content: flex-end; }
         .lhr-wb-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      /* ===== 板書スタジオ Plan A × Color 2（チャコール無印 #2B303A・四角 0px・横罫直接入力 Klee One 400）(FIX-251) ===== */
+      .lh-studio-v2 {
+        background: #FFFFFF;
+        border: 1px solid #DCE0E6;
+        border-radius: 0px;
+        margin-bottom: 18px;
+        position: relative;
+      }
+      .lh-studio-v2-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 7px 12px;
+        background: #FFFFFF;
+        border-bottom: 1px solid #DCE0E6;
+      }
+      .lh-studio-v2-group {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .lh-v2-tbtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        height: 30px;
+        min-width: 30px;
+        padding: 0 8px;
+        border: 1px solid transparent;
+        border-radius: 0px;
+        background: transparent;
+        color: #4A5568;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      }
+      .lh-v2-tbtn:hover { background: #F1F3F6; color: #1E1F26; }
+      .lh-v2-tbtn.active { background: #2B303A; color: #FFFFFF; border-color: #2B303A; }
+      .lh-v2-tbtn.subtle-active { background: #F1F3F6; color: #2B303A; border-color: #CFD5DF; }
+      .lh-v2-tbtn.is-bordered { border-color: #DCE0E6; }
+      .lh-v2-ink-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background: transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: 0.12s ease;
+      }
+      .lh-v2-ink-btn:hover { background: #F1F3F6; }
+      .lh-v2-ink-btn.active { border-color: #2B303A; background: #FFFFFF; }
+      .lh-v2-ink-dot { width: 13px; height: 13px; border-radius: 999px; display: block; }
+      .lh-v2-hl-swatch { width: 14px; height: 10px; border-radius: 1px; background: #FDE047; border: 1px solid #EAB308; display: block; }
+      .lh-v2-sep { width: 1px; height: 18px; background: #DCE0E6; margin: 0 4px; flex-shrink: 0; }
+      .lh-v2-page-btn {
+        height: 26px;
+        min-width: 26px;
+        padding: 0 7px;
+        border: 1px solid #DCE0E6;
+        border-radius: 0px;
+        background: #FFFFFF;
+        color: #4A5568;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lh-v2-page-btn:hover { border-color: #2B303A; color: #1E1F26; }
+      .lh-v2-page-btn.active { background: #2B303A; border-color: #2B303A; color: #FFFFFF; }
+      .lh-v2-page-btn.is-add { border-style: dashed; border-color: #B8C0CC; color: #2B303A; }
+      .lh-v2-save-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 14px;
+        border: 1px solid #2B303A;
+        border-radius: 0px;
+        background: #2B303A;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.14s ease;
+      }
+      .lh-v2-save-btn:hover { background: #1A1E24; border-color: #1A1E24; }
+      .lh-v2-save-btn.is-saved { background: #0F766E; border-color: #0F766E; }
+      .lh-v2-save-btn:disabled { opacity: 0.6; cursor: wait; }
+      .lh-v2-settings-pop {
+        position: absolute;
+        top: 46px;
+        right: 12px;
+        width: 280px;
+        max-width: calc(100% - 24px);
+        background: #FFFFFF;
+        border: 1px solid #CFD5DF;
+        border-radius: 0px;
+        box-shadow: 0 12px 28px rgba(30, 31, 38, 0.12);
+        z-index: 65;
+        padding: 12px 13px;
+        display: none;
+        font-size: 12px;
+        color: #1E1F26;
+      }
+      .lh-v2-settings-pop.open { display: block; }
+      .lh-v2-seg-grid { display: grid; gap: 4px; }
+      .lh-v2-seg-btn {
+        height: 28px;
+        border: 1px solid #DCE0E6;
+        border-radius: 0px;
+        background: #FFFFFF;
+        color: #4A5568;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .lh-v2-seg-btn.active { background: #2B303A; border-color: #2B303A; color: #FFFFFF; }
+      .lh-v2-pop-check {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 0;
+        font-size: 12px;
+        color: #334155;
+        cursor: pointer;
+      }
+      .lh-v2-pop-check input { accent-color: #2B303A; }
+      .lh-v2-stage {
+        position: relative;
+        width: 100%;
+        height: 440px;
+        background-color: #FFFFFF;
+        overflow: hidden;
+      }
+      .lh-v2-stage[data-bg="lined"] {
+        background-image: linear-gradient(to bottom, transparent 39px, #E6E9EE 40px);
+        background-size: 100% 40px;
+      }
+      .lh-v2-stage[data-bg="plain"] { background-image: none; }
+      .lh-v2-stage[data-bg="grid"] {
+        background-image: linear-gradient(to right, #E6E9EE 1px, transparent 1px), linear-gradient(to bottom, #E6E9EE 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      .lh-v2-stage[data-bg="kanji"] {
+        background-image:
+          linear-gradient(to right, #D5DBE3 1.5px, transparent 1.5px),
+          linear-gradient(to bottom, #D5DBE3 1.5px, transparent 1.5px),
+          linear-gradient(to right, transparent 49.5%, #ECEFF4 49.5%, #ECEFF4 50.5%, transparent 50.5%),
+          linear-gradient(to bottom, transparent 49.5%, #ECEFF4 49.5%, #ECEFF4 50.5%, transparent 50.5%);
+        background-size: 80px 80px;
+      }
+      .lh-v2-direct-text {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        padding: 4px 24px 16px;
+        margin: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: 'Klee One', 'Klee', 'UD Digi Kyokasho N-R', 'YuKyokasho', 'YuKyokasho Yoko', serif;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 40px;
+        letter-spacing: 0.03em;
+        color: #1E1F26;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-y: auto;
+        caret-color: #2B303A;
+      }
+      .lh-v2-direct-text.is-pen-mode { pointer-events: none; user-select: none; }
+      .lh-v2-direct-text.is-text-mode { pointer-events: auto; cursor: text; user-select: text; }
+      .lh-v2-direct-text:empty::before {
+        content: attr(data-placeholder);
+        color: #A0AAB8;
+        font-size: 14px;
+        pointer-events: none;
+      }
+      .lh-v2-stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 20;
+        display: block;
+        touch-action: none;
+      }
+      .lh-v2-stage canvas.is-text-mode { pointer-events: none; }
+      .lh-v2-stage canvas.is-pen-mode { pointer-events: auto; cursor: crosshair; }
+      .lh-v2-split { display: grid; grid-template-columns: 1fr; }
+      .lh-v2-split.with-textbook { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .lh-v2-tb-pane {
+        border-right: 1px solid #DCE0E6;
+        display: flex;
+        flex-direction: column;
+        height: 440px;
+        background: #F6F7F9;
+      }
+      .lh-v2-tb-pane iframe { flex: 1; width: 100%; border: none; background: #FFFFFF; }
+      .lh-v2-foot {
+        padding: 7px 12px;
+        background: #FAFBFB;
+        border-top: 1px solid #DCE0E6;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 11.5px;
+        color: #667085;
+      }
+      .lh-v2-review-toggle-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+        border-top: 1px solid #DCE0E6;
+        background: #FFFFFF;
+      }
+      .lh-v2-review-drawer {
+        padding: 14px;
+        border-top: 1px solid #DCE0E6;
+        background: #FAFBFB;
+      }
+      @media (max-width: 780px) {
+        .lh-v2-split.with-textbook { grid-template-columns: 1fr; }
+        .lh-v2-tb-pane { border-right: none; border-bottom: 1px solid #DCE0E6; height: 300px; }
+        .lh-v2-stage { height: 360px; }
       }
     `;
     document.head.appendChild(st);
@@ -3844,7 +4457,7 @@
   }
 
   // =========================================================================
-  // 👩‍🏫 TEACHER STUDIO (Pen-Tablet Whiteboard + Textbook Split + Lesson Creator)
+  // 👩‍🏫 TEACHER WHITEBOARD STUDIO (Plan A × Color 2 チャコール無印・四角0px・横罫直接入力 Klee One 400)
   // =========================================================================
   function renderTeacherStudioPanel() {
     const wrap = document.getElementById('teacher-studio-panel');
@@ -3854,167 +4467,185 @@
       wrap.style.display = 'none';
       return;
     }
+    ensureReviewV2Styles();
     wrap.style.display = 'block';
 
-    const students = getAllSelectableStudents();
     const curStId = getTargetStudentId();
     const curProfile = getStudentProfile(curStId);
     if (!teacherSelectedStudentId) teacherSelectedStudentId = curStId;
     const autoOn = isAutoAddClassMylistEnabled(curStId);
     const stuVisible = isStudentHubVisible(curStId);
-    const hwList = getHomeworkList(curStId);
-    const diaries = getDiaries(curStId);
-    const unreviewedDiaries = diaries.filter(d => d.status !== 'reviewed').length;
-    const completedHw = hwList.filter(h => h.completed).length;
+    const todayIso = getLocalIsoDate();
 
-    const todayIso = new Date().toISOString().slice(0, 10);
+    const WB_ICO = {
+      pen: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      eraser: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg>',
+      text: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+      undo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>',
+      redo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>',
+      gear: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      save: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>'
+    };
+
+    const isPen = mainWhiteboard.tool === 'pen';
+    const isHl = mainWhiteboard.tool === 'highlighter';
+    const isText = mainWhiteboard.tool === 'text';
+    const isEraser = mainWhiteboard.tool === 'eraser';
+    const penCol = mainWhiteboard.penColor || '#1E1F26';
+    const modeTxt = isText ? '直接入力（横罫をクリックして日本語入力）' : (isEraser ? '消しゴム' : (isHl ? '蛍光マーカー' : '手書きペン'));
+
+    const inkBtns = [
+      { c: '#1E1F26', id: 'wb-tool-pen-black', title: '黒' },
+      { c: '#D64F72', id: 'wb-tool-pen-red', title: '赤' },
+      { c: '#2E6F9E', id: 'wb-tool-pen-blue', title: '青' }
+    ].map(it => {
+      const act = (isPen || isText) && penCol.toLowerCase() === it.c.toLowerCase();
+      return `<button type="button" id="${it.id}" class="lh-v2-ink-btn ${act ? 'active' : ''}" onclick="window.LessonHub.pickWbColor('${it.c}')" title="${it.title}" aria-label="${it.title}"><span class="lh-v2-ink-dot" style="background:${it.c};"></span></button>`;
+    }).join('');
+
+    const paperBtns = [
+      ['lined', '横罫'],
+      ['plain', '白紙'],
+      ['grid', '方眼'],
+      ['kanji', '漢字']
+    ].map(([k, lbl]) => `<button type="button" class="lh-v2-seg-btn ${mainWhiteboard.bgStyle === k ? 'active' : ''}" data-bg-k="${k}" onclick="window.LessonHub.setWbBg('${k}')">${lbl}</button>`).join('');
+
+    const widthBtns = [
+      [2.0, '細'],
+      [3.2, '標準'],
+      [5.2, '太']
+    ].map(([w, lbl]) => `<button type="button" class="lh-v2-seg-btn ${Math.abs((mainWhiteboard.baseSize || 3.2) - w) < 0.5 ? 'active' : ''}" data-sz-k="${w}" onclick="window.LessonHub.setWbSize(${w})">${lbl}</button>`).join('');
 
     wrap.innerHTML = `
-      <div class="lh-teacher-studio">
-        <div class="lh-ts-header">
-          <div>
-            <span class="lh-ts-badge">👩‍🏫 先生専用スタジオ（現在は生徒から非表示 · ハク先生ログイン中のみ表示）</span>
-            <h3 style="font-size:1.18rem; font-weight:800; color:#FFFFFF; margin-top:4px;">テキスト横並びペンタブ黒板 ＆ ${escapeHtml(curProfile.name)}さん専用ノート作成</h3>
+      <div class="lh-studio-v2" id="lh-wb-fullscreen-target">
+        <!-- Plan A × Color 2（チャコール無印）スリム1段ツールバー -->
+        <div class="lh-studio-v2-bar">
+          <div class="lh-studio-v2-group">
+            <button type="button" id="wb-tool-pen-mode" class="lh-v2-tbtn lh-wb-tool ${isPen ? 'active' : ''}" onclick="window.LessonHub.setWbTool('pen', '${penCol}', this)" title="手書きペン" aria-label="手書きペン">${WB_ICO.pen}</button>
+            ${inkBtns}
+            <span class="lh-v2-sep"></span>
+            <button type="button" id="wb-tool-hl" class="lh-v2-tbtn lh-wb-tool ${isHl ? 'subtle-active' : ''}" onclick="window.LessonHub.setWbTool('highlighter', '#FDE047', this)" title="蛍光マーカー" aria-label="蛍光マーカー"><span class="lh-v2-hl-swatch"></span></button>
+            <button type="button" id="wb-tool-text" class="lh-v2-tbtn lh-wb-tool ${isText ? 'active' : ''}" onclick="window.LessonHub.setWbTool('text', '${penCol}', this)" title="横罫にそのまま直接入力">${WB_ICO.text}<span>入力</span></button>
+            <button type="button" id="wb-tool-eraser" class="lh-v2-tbtn lh-wb-tool ${isEraser ? 'active' : ''}" onclick="window.LessonHub.setWbTool('eraser', '#FFFFFF', this)" title="消しゴム" aria-label="消しゴム">${WB_ICO.eraser}</button>
+            <span class="lh-v2-sep"></span>
+            <button type="button" class="lh-v2-tbtn" onclick="window.LessonHub.undoWb()" title="戻る" aria-label="戻る">${WB_ICO.undo}</button>
+            <button type="button" class="lh-v2-tbtn" onclick="window.LessonHub.redoWb()" title="進む" aria-label="進む">${WB_ICO.redo}</button>
           </div>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <label style="font-size:0.82rem; font-weight:700; color:#E0F2FE;">対象の生徒：</label>
-            <select id="ts-student-select" onchange="window.LessonHub.changeTeacherTargetStudent(this.value)" style="padding:7px 12px; border-radius:10px; border:none; font-weight:800; color:#143D5E;">
-              ${students.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === curStId ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.id)})</option>`).join('')}
+          <div class="lh-studio-v2-group">
+            <div id="wb-page-pills" style="display:flex; align-items:center; gap:4px; margin-right:4px;"></div>
+            <button type="button" id="wb-settings-btn" class="lh-v2-tbtn is-bordered" onclick="window.LessonHub.toggleWbSettingsPopover()" title="用紙・太さ・ペンタブ設定" aria-label="設定">${WB_ICO.gear}</button>
+            <button type="button" id="lh-wb-save-btn" class="lh-v2-save-btn" onclick="window.LessonHub.saveWhiteboardOnly()">${WB_ICO.save}<span>保存</span></button>
+          </div>
+        </div>
+
+        <!-- ⚙ 設定ポップオーバー（普段隠しておく詳細項目を集約） -->
+        <div id="lh-wb-settings-pop" class="lh-v2-settings-pop ${wbSettingsPopoverOpen ? 'open' : ''}">
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid #ECEFF4;">
+            <span style="font-weight:800; color:#2B303A;">板書・ペン設定</span>
+            <button type="button" onclick="window.LessonHub.toggleWbSettingsPopover(false)" style="border:none; background:transparent; color:#667085; cursor:pointer; font-size:13px; padding:0 4px;">✕</button>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="font-size:11px; font-weight:700; color:#667085; margin-bottom:5px;">用紙スタイル</div>
+            <div class="lh-v2-seg-grid" style="grid-template-columns:repeat(4,1fr);">${paperBtns}</div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="font-size:11px; font-weight:700; color:#667085; margin-bottom:5px;">ペンの太さ</div>
+            <div class="lh-v2-seg-grid" style="grid-template-columns:repeat(3,1fr);">${widthBtns}</div>
+          </div>
+          <div style="margin-bottom:10px; padding-top:8px; border-top:1px solid #ECEFF4;">
+            <div style="font-size:11px; font-weight:700; color:#667085; margin-bottom:5px;">テキストを横に開く</div>
+            <select id="ts-textbook-select" onchange="window.LessonHub.setStudioTextbook(this.value)" style="width:100%; height:30px; padding:0 8px; border:1px solid #DCE0E6; border-radius:0px; background:#FFFFFF; font-size:11.5px; font-weight:600; color:#1E1F26;">
+              ${STUDIO_TEXTBOOK_OPTIONS.map(opt => `<option value="${escapeHtml(opt.url)}" ${opt.url === studioTextbookUrl ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
             </select>
           </div>
-        </div>
-
-        <!-- Student Status Bar, Visibility Lock & Hybrid Auto-Mylist Switch -->
-        <div class="lh-ts-status-bar">
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <span class="lh-signal-pill ${completedHw === hwList.length ? 'ok' : 'warn'}">
-              🚦 宿題進捗：${completedHw} / ${hwList.length} 完了
-            </span>
-            <span class="lh-signal-pill ${unreviewedDiaries > 0 ? 'alert' : 'ok'}">
-              📖 未添削の日記：${unreviewedDiaries} 件
-            </span>
+          <div style="padding-top:8px; border-top:1px solid #ECEFF4; margin-bottom:10px;">
+            <div style="font-size:11px; font-weight:700; color:#667085; margin-bottom:4px;">ペンタブ補正（標準ON）</div>
+            <label class="lh-v2-pop-check"><span>しっかり接地（ズレ防止）</span><input type="checkbox" id="wb-opt-firmcontact" ${mainWhiteboard.firmContact ? 'checked' : ''} onchange="window.LessonHub.toggleWbFirmContact(this.checked)" /></label>
+            <label class="lh-v2-pop-check"><span>美文字・手ブレ補正</span><input type="checkbox" id="wb-opt-smoothing" ${mainWhiteboard.smoothing ? 'checked' : ''} onchange="window.LessonHub.toggleWbSmoothing(this.checked)" /></label>
+            <label class="lh-v2-pop-check"><span>手のひら誤反応防止</span><input type="checkbox" id="wb-opt-palmguard" ${mainWhiteboard.palmGuard ? 'checked' : ''} onchange="window.LessonHub.toggleWbPalmGuard(this.checked)" /></label>
+            <label class="lh-v2-pop-check"><span>2B 鉛筆タッチ</span><input type="checkbox" id="wb-opt-pencil" ${mainWhiteboard.pencilMode ? 'checked' : ''} onchange="window.LessonHub.toggleWbPencilMode(this.checked)" /></label>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <label class="lh-auto-toggle-label" style="background:${stuVisible ? '#ECFDF5' : '#FEF2F2'}; border-color:${stuVisible ? '#A7F3D0' : '#FECACA'};" title="OFFの間は、この生徒がログインしても『授業復習・宿題』ボタンやタブは一切見えません（先生だけが見て準備できます）">
-              <input type="checkbox" ${stuVisible ? 'checked' : ''} onchange="window.LessonHub.toggleStudentHubVisibility(this.checked)" />
-              <span>${stuVisible ? `🔓 ${escapeHtml(curProfile.name)}さん本人に公開中` : `🔒 ${escapeHtml(curProfile.name)}さん本人からは非表示（準備ができたらON）`}</span>
-            </label>
-            <label class="lh-auto-toggle-label" title="ONにすると、この生徒に授業復習ノートを保存した瞬間に『授業で習った言葉』フォルダへ全単語が自動追加されます">
-              <input type="checkbox" ${autoOn ? 'checked' : ''} onchange="window.LessonHub.toggleStudentAutoMylist(this.checked)" />
-              <span>🔄 授業単語を『授業で習った言葉』へ<strong>自動追加</strong></span>
-            </label>
+          <div style="padding-top:8px; border-top:1px solid #ECEFF4; margin-bottom:10px;">
+            <div style="font-size:11px; font-weight:700; color:#667085; margin-bottom:4px;">生徒設定（${escapeHtml(curProfile.name)}さん）</div>
+            <label class="lh-v2-pop-check"><span>生徒本人に授業ページを公開</span><input type="checkbox" ${stuVisible ? 'checked' : ''} onchange="window.LessonHub.toggleStudentHubVisibility(this.checked)" /></label>
+            <label class="lh-v2-pop-check"><span>授業単語をマイリストへ自動追加</span><input type="checkbox" ${autoOn ? 'checked' : ''} onchange="window.LessonHub.toggleStudentAutoMylist(this.checked)" /></label>
+          </div>
+          <div style="padding-top:8px; border-top:1px solid #ECEFF4; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <button type="button" onclick="window.LessonHub.clearWb(); window.LessonHub.toggleWbSettingsPopover(false);" style="border:none; background:transparent; color:#B83B5E; font-size:11.5px; font-weight:700; cursor:pointer; padding:0;">このページを全消去</button>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button type="button" onclick="window.LessonHub.toggleWbFullscreen(); window.LessonHub.toggleWbSettingsPopover(false);" style="border:none; background:transparent; color:#2B303A; font-size:11.5px; font-weight:700; cursor:pointer; padding:0;">全画面</button>
+              <button type="button" onclick="window.LessonHub.toggleWbSettingsPopover(false); window.LessonHub.openPenTabletFaqModal();" style="border:none; background:transparent; color:#2B303A; font-size:11.5px; font-weight:700; cursor:pointer; padding:0;">ペンタブFAQ</button>
+            </div>
           </div>
         </div>
 
-        <!-- Pen-Tablet Live Whiteboard + Optional Side-by-Side Textbook -->
-        <div class="lh-wb-container" id="lh-wb-fullscreen-target">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#E0F2FE; border:1px solid #7DD3FC; border-radius:10px; padding:8px 12px; margin-bottom:10px;">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1;">
-              <span style="font-size:0.82rem; font-weight:800; color:#0C4A6E;">📖 テキストを横に開いて板書：</span>
-              <select id="ts-textbook-select" onchange="window.LessonHub.setStudioTextbook(this.value)" style="padding:6px 10px; border-radius:8px; border:1.5px solid #38BDF8; background:#FFFFFF; font-size:0.82rem; font-weight:700; color:#0F172A; min-width:250px; max-width:100%;">
-                ${STUDIO_TEXTBOOK_OPTIONS.map(opt => `<option value="${escapeHtml(opt.url)}" ${opt.url === studioTextbookUrl ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
-              </select>
-              ${studioTextbookUrl ? `<button type="button" class="lh-wb-action" onclick="window.LessonHub.setStudioTextbook('')" style="color:#DC2626; border-color:#FCA5A5;">✕ テキストを閉じる</button>` : ''}
-            </div>
-            <span style="font-size:0.75rem; color:#0369A1; font-weight:700;">💡 総合ポータル（app.html）でテキストを開いた画面の上部からも『🖊️ 横並び板書』が1クリックで使えます！</span>
-          </div>
-
-          <div class="lh-wb-toolbar">
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="lh-wb-tool active" id="wb-tool-pen-black" onclick="window.LessonHub.setWbTool('pen', '#1E293B', this)">🖊️ 黒ペン</button>
-              <button type="button" class="lh-wb-tool" id="wb-tool-pen-red" onclick="window.LessonHub.setWbTool('pen', '#E11D48', this)">🖊️ 赤ペン(添削)</button>
-              <button type="button" class="lh-wb-tool" id="wb-tool-pen-blue" onclick="window.LessonHub.setWbTool('pen', '#0284C7', this)">🖊️ 青ペン</button>
-              <button type="button" class="lh-wb-tool" id="wb-tool-pen-green" onclick="window.LessonHub.setWbTool('pen', '#059669', this)">🖊️ 緑ペン</button>
-              <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('highlighter', '#FACC15', this)">🖍️ 黄蛍光</button>
-              <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('highlighter', '#F472B6', this)">🩷 桃蛍光</button>
-              <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('highlighter', '#4ADE80', this)">🟢 緑蛍光</button>
-              <button type="button" class="lh-wb-tool" onclick="window.LessonHub.setWbTool('eraser', '#FFFDF9', this)">🧹 消しゴム</button>
-              <select onchange="window.LessonHub.setWbSize(this.value)" style="padding:5px 8px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.8rem; font-weight:700;">
-                <option value="2.2">細字</option>
-                <option value="3.2" selected>標準</option>
-                <option value="5.5">太字</option>
-                <option value="9.0">極太</option>
-              </select>
-              <select onchange="window.LessonHub.setWbBg(this.value)" style="padding:5px 8px; border-radius:8px; border:1px solid #CBD5E1; font-size:0.8rem; font-weight:700;">
-                <option value="lined" selected>📄 横罫ノート</option>
-                <option value="plain">⬜ 白紙</option>
-                <option value="grid">📏 方眼グリッド</option>
-                <option value="kanji">🀄 漢字練習マス</option>
-              </select>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="lh-wb-action" onclick="window.LessonHub.promptStampText()">テキスト挿入</button>
-              <button type="button" class="lh-wb-action" onclick="window.LessonHub.undoWb()">↩️ 戻る</button>
-              <button type="button" class="lh-wb-action" onclick="window.LessonHub.redoWb()">↪️ 進む</button>
-              <button type="button" class="lh-wb-action" onclick="window.LessonHub.clearWb()">🗑️ 消去</button>
-              <button type="button" class="lh-wb-action" onclick="window.LessonHub.toggleWbFullscreen()">⛶ 全画面（テキスト＋黒板）</button>
-              <button type="button" class="lh-wb-action" style="background:#EFF6FF; color:#1D4ED8; border-color:#93C5FD; font-weight:800;" onclick="window.LessonHub.openPenTabletFaqModal()">❓ ペンタブの使い方・FAQ</button>
-            </div>
-          </div>
-
-          <div class="lh-wb-pagebar">
-            <div id="wb-page-pills" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"></div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; font-weight:800; color:#0F172A; background:#E0F2FE; border:1px solid #7DD3FC; padding:3px 8px; border-radius:999px; cursor:pointer;" title="ペン先が浮いている・かすっている微弱な反応で線が出るのをカットし、板にしっかり触れた瞬間から書き始めます">
-                <input type="checkbox" id="wb-opt-firmcontact" ${mainWhiteboard.firmContact ? 'checked' : ''} onchange="window.LessonHub.toggleWbFirmContact(this.checked)" />
-                <span>🎯 しっかり接地(書き始めズレ防止)</span>
-              </label>
-              <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; font-weight:800; color:#0F172A; background:#FEF9C3; border:1px solid #FDE047; padding:3px 8px; border-radius:999px; cursor:pointer;" title="板タブ特有のガタガタ・手ブレをベジェ曲線でなめらかな文字に補正します">
-                <input type="checkbox" id="wb-opt-smoothing" ${mainWhiteboard.smoothing ? 'checked' : ''} onchange="window.LessonHub.toggleWbSmoothing(this.checked)" />
-                <span>✨ 美文字手ブレ補正</span>
-              </label>
-              <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; font-weight:800; color:#0F172A; background:#ECFDF5; border:1px solid #6EE7B7; padding:3px 8px; border-radius:999px; cursor:pointer;" title="手のひらタッチや、ペンタブ使用中に手首がMacBookトラックパッドに触れた誤反応・右クリックメニューをブロックします">
-                <input type="checkbox" id="wb-opt-palmguard" ${mainWhiteboard.palmGuard ? 'checked' : ''} onchange="window.LessonHub.toggleWbPalmGuard(this.checked)" />
-                <span>✋ 手・誤反応防止</span>
-              </label>
-              <span id="wb-input-status" style="font-size:0.76rem; color:#1486AD; font-weight:700;">🖊️ ペンタブ・マウス対応（筆圧＆誤反応ガードON）</span>
-              ${activeAnnotatingDiaryId ? `<button type="button" class="lh-primary-btn" style="background:#E11D48;" onclick="window.LessonHub.saveAnnotatedDiaryFromWb()">赤ペン添削した画像を生徒の日記へ返却する</button>` : ''}
-            </div>
-          </div>
-
-          <div class="lh-wb-split-grid ${studioTextbookUrl ? 'with-textbook' : ''}">
-            ${studioTextbookUrl ? `
-              <div class="lh-studio-textbook-pane">
-                <div style="background:#006E7F; color:#FFFFFF; padding:6px 12px; font-size:0.78rem; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
-                  <span>📖 授業テキスト（左でスクロール・音声再生しながら右に板書できます）</span>
-                  <a href="${escapeHtml(studioTextbookUrl)}" target="_blank" rel="noopener noreferrer" style="color:#E0F2FE; text-decoration:underline; font-size:0.74rem;">別タブ ↗</a>
+        <!-- ノート本体（横罫直接入力 Klee One 400 × 手書き透過キャンバス） -->
+        <div class="lh-v2-split ${studioTextbookUrl ? 'with-textbook' : ''}">
+          ${studioTextbookUrl ? `
+            <div class="lh-v2-tb-pane">
+              <div style="background:#2B303A; color:#FFFFFF; padding:6px 12px; font-size:11.5px; font-weight:700; display:flex; justify-content:space-between; align-items:center;">
+                <span>授業テキスト</span>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <a href="${escapeHtml(studioTextbookUrl)}" target="_blank" rel="noopener noreferrer" style="color:#E2E8F0; text-decoration:underline;">別タブ</a>
+                  <button type="button" onclick="window.LessonHub.setStudioTextbook('')" style="border:none; background:transparent; color:#FFFFFF; font-size:11.5px; font-weight:700; cursor:pointer;">閉じる ✕</button>
                 </div>
-                <iframe src="${escapeHtml(studioTextbookUrl)}" title="授業テキスト"></iframe>
               </div>
-            ` : ''}
-            <div class="lh-wb-canvas-wrap">
-              <canvas id="teacher-wb-canvas" width="960" height="500"></canvas>
+              <iframe src="${escapeHtml(studioTextbookUrl)}" title="授業テキスト"></iframe>
             </div>
+          ` : ''}
+          <div id="teacher-wb-stage" class="lh-v2-stage" data-bg="${escapeHtml(mainWhiteboard.bgStyle || 'lined')}">
+            <div id="teacher-wb-text-editor" class="lh-v2-direct-text ${isText ? 'is-text-mode' : 'is-pen-mode'}" contenteditable="true" spellcheck="false" data-placeholder="「入力」を選ぶと横罫の上にそのまま日本語を入力できます（Enterで次の行へ）"></div>
+            <canvas id="teacher-wb-canvas" class="${isText ? 'is-text-mode' : 'is-pen-mode'}" width="960" height="440"></canvas>
           </div>
         </div>
 
-        <!-- Lesson Review Note Creator (Replaces Google Docs Copy-Paste!) -->
-        <div class="lh-creator-grid">
-          <div class="lh-creator-card">
-            <h4 style="font-size:0.98rem; font-weight:800; color:#143D5E; margin-bottom:8px;">① 今日の新しい単語・表現（TSV または 表コピペ）</h4>
-            <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-              <input type="date" id="ts-lesson-date" value="${todayIso}" class="lh-input" style="max-width:165px;" />
-              <input type="text" id="ts-lesson-title" placeholder="見出し（例：買い物表現・受身形の復習）" class="lh-input" style="flex:1; min-width:220px;" />
-            </div>
-            <textarea id="ts-vocab-tsv" class="lh-textarea" rows="4" placeholder="ここに単語カードスキルの『Webアプリインポート用TSV』をそのまま貼り付け（1行に1単語：単語(読み) [TAB] 意味 [TAB] 例文 [TAB] 例文訳 [TAB] 使い分け）"></textarea>
+        <!-- 極細ボトムバー -->
+        <div class="lh-v2-foot">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span>モード：<strong id="wb-mode-label" style="color:#2B303A;">${modeTxt}</strong></span>
+            <span id="wb-input-status" style="display:none;"></span>
+            ${activeAnnotatingDiaryId ? `<button type="button" class="lh-v2-save-btn" style="background:#B83B5E; border-color:#B83B5E; height:26px;" onclick="window.LessonHub.saveAnnotatedDiaryFromWb()">赤ペン添削画像を日記へ返却</button>` : ''}
           </div>
-
-          <div class="lh-creator-card">
-            <h4 style="font-size:0.98rem; font-weight:800; color:#143D5E; margin-bottom:8px;">② 文法・表現クリニック（なぜその文法じゃダメ？解説）</h4>
-            <input type="text" id="ts-gram-wrong" placeholder="❌ 生徒が言った惜しい文（例：私は看護師の仕事があります）" class="lh-input" style="width:100%; margin-bottom:6px;" />
-            <input type="text" id="ts-gram-correct" placeholder="⭕ 自然で正しい日本語（例：私は看護師をしています）" class="lh-input" style="width:100%; margin-bottom:6px;" />
-            <textarea id="ts-gram-why" class="lh-textarea" rows="2" placeholder="💡 なぜダメなのか・正しい文法ルール解説（日本語・英語/母国語）"></textarea>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="lh-wb-save-status" style="font-weight:700; color:#0F766E;"></span>
+            <span>保存先：<strong style="color:#2B303A;">${escapeHtml(curProfile.name)} (${escapeHtml(curStId)})</strong></span>
           </div>
         </div>
 
-        <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <label style="font-size:0.84rem; font-weight:700; color:#334155; display:flex; align-items:center; gap:6px;">
-            <input type="checkbox" id="ts-include-wb" checked />
-            <span>上のペンタブ黒板に描いた内容も『③ 今日の板書』にセットで添付する</span>
-          </label>
-          <button type="button" class="lh-primary-btn" style="padding:11px 24px; font-size:0.95rem;" onclick="window.LessonHub.publishLessonReview()">
-            ✨ ${escapeHtml(curProfile.name)}さんの授業復習ノートとして保存する
+        <!-- 復習メモ（単語・文法）折りたたみバー（普段は閉じてスッキリ） -->
+        <div class="lh-v2-review-toggle-bar">
+          <button type="button" id="lh-toggle-review-drawer-btn" onclick="window.LessonHub.toggleStudioReviewDrawer()" style="border:none; background:transparent; color:#2B303A; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:0;">
+            ${studioReviewDrawerOpen ? '− 復習メモ（単語・文法）を閉じる' : '+ 復習メモ（単語・文法）も一緒に書く'}
           </button>
+          <span style="font-size:11px; color:#8E99AD;">板書だけなら上の「保存」ボタンで即保存できます</span>
+        </div>
+
+        <div id="lh-studio-review-drawer" class="lh-v2-review-drawer" style="display:${studioReviewDrawerOpen ? 'block' : 'none'};">
+          <div class="lh-creator-grid" style="margin-top:0;">
+            <div class="lh-creator-card" style="border-radius:0px; border-color:#DCE0E6;">
+              <h4 style="font-size:0.9rem; font-weight:800; color:#2B303A; margin-bottom:8px;">単語・表現（TSV または JSON貼り付け）</h4>
+              <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+                <input type="date" id="ts-lesson-date" value="${todayIso}" class="lh-input" style="max-width:165px; border-radius:0px;" />
+                <input type="text" id="ts-lesson-title" placeholder="見出し（例：買い物表現・受身形の復習）" class="lh-input" style="flex:1; min-width:200px; border-radius:0px;" />
+              </div>
+              <textarea id="ts-vocab-tsv" class="lh-textarea" rows="4" style="border-radius:0px;" placeholder="復習ノートJSONまたは5列TSVをそのまま貼り付け"></textarea>
+            </div>
+            <div class="lh-creator-card" style="border-radius:0px; border-color:#DCE0E6;">
+              <h4 style="font-size:0.9rem; font-weight:800; color:#2B303A; margin-bottom:8px;">文法・表現の言い換えメモ</h4>
+              <input type="text" id="ts-gram-wrong" placeholder="生徒が言った惜しい文（例：私は看護師の仕事があります）" class="lh-input" style="width:100%; margin-bottom:6px; border-radius:0px;" />
+              <input type="text" id="ts-gram-correct" placeholder="自然で正しい日本語（例：私は看護師をしています）" class="lh-input" style="width:100%; margin-bottom:6px; border-radius:0px;" />
+              <textarea id="ts-gram-why" class="lh-textarea" rows="2" style="border-radius:0px;" placeholder="解説（日本語・母国語）"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <label style="font-size:12px; font-weight:700; color:#334155; display:flex; align-items:center; gap:6px;">
+              <input type="checkbox" id="ts-include-wb" checked style="accent-color:#2B303A;" />
+              <span>上の板書も一緒に添付して保存する</span>
+            </label>
+            <button type="button" class="lh-v2-save-btn" style="height:34px; padding:0 18px;" onclick="window.LessonHub.publishLessonReview()">
+              ${escapeHtml(curProfile.name)}さんの復習ノート＋板書を保存
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -4027,10 +4658,10 @@
     const box = document.getElementById('wb-page-pills');
     if (!box) return;
     box.innerHTML = mainWhiteboard.pages.map((_, i) => `
-      <button type="button" class="lh-page-pill ${i === mainWhiteboard.currentPageIdx ? 'active' : ''}" onclick="window.LessonHub.switchWbPage(${i})">
-        黒板 ${i + 1}枚目
+      <button type="button" class="lh-v2-page-btn ${i === mainWhiteboard.currentPageIdx ? 'active' : ''}" onclick="window.LessonHub.switchWbPage(${i})" title="ページ ${i + 1}">
+        ${i + 1}
       </button>
-    `).join('') + `<button type="button" class="lh-page-pill add" onclick="window.LessonHub.addWbPage()">＋ 新しい黒板ページ</button>`;
+    `).join('') + `<button type="button" class="lh-v2-page-btn is-add" onclick="window.LessonHub.addWbPage()" title="ページを追加" aria-label="ページを追加">+</button>`;
   }
 
   function syncHubVisibilityAndTabs() {
@@ -4079,12 +4710,13 @@
     const btn = document.getElementById('btn-toggle-teacher-preview');
     if (!btn) return;
     const active = isTeacherModeActive();
+    btn.classList.toggle('is-studio-open', active);
     btn.innerHTML = active
-      ? '<span>閲覧画面に戻す</span>'
-      : `${LH_LINE_ICONS.edit}<span>板書・復習を作成</span>`;
-    btn.style.background = active ? '#FFFFFF' : '#283655';
-    btn.style.color = active ? '#283655' : '#FFFFFF';
-    btn.style.borderColor = '#283655';
+      ? '<span>閲覧画面に戻る</span>'
+      : `${LH_LINE_ICONS.edit}<span>板書を作成</span>`;
+    btn.style.background = '';
+    btn.style.color = '';
+    btn.style.borderColor = '';
   }
 
   function renderAllHubViews() {
@@ -4327,16 +4959,17 @@
 
     saveBoardPagesFromTextbookViewer(opts) {
       const stId = (opts && opts.studentId) ? opts.studentId : getTargetStudentId();
-      const dateVal = (opts && opts.date) ? opts.date : new Date().toISOString().slice(0, 10);
+      const dateVal = (opts && opts.date) ? opts.date : getLocalIsoDate();
       const titleVal = (opts && opts.title) ? opts.title : `${dateVal} テキスト授業の板書`;
       const pages = (opts && Array.isArray(opts.pages)) ? opts.pages.filter(Boolean) : [];
       if (pages.length === 0) {
         return { ok: false, msg: '板書ページが空です' };
       }
-      const stored = getStoredReviewsOnly(stId);
+      const stored = getStoredReviewsOnly(stId, false);
       const existingSameDay = stored.find(r => r && r.date === dateVal && !r.isSample);
       if (existingSameDay) {
         existingSameDay.boards = [...(existingSameDay.boards || []), ...pages];
+        existingSameDay.updatedAt = Date.now();
         if (opts && opts.lessonTag && !(existingSameDay.tags || []).includes(opts.lessonTag)) {
           existingSameDay.tags = [...(existingSameDay.tags || []), opts.lessonTag];
         }
@@ -4345,16 +4978,17 @@
           id: 'rev_wb_' + Date.now(),
           date: dateVal,
           title: titleVal,
+          updatedAt: Date.now(),
           tags: opts && opts.lessonTag ? [opts.lessonTag, '板書ノート'] : ['板書ノート'],
           vocab: [],
           grammar: [],
           boards: pages
         });
       }
-      saveReviews(stId, stored);
+      const cloudPromise = saveReviews(stId, stored);
       const targetRevRef = existingSameDay || stored[0];
       if (targetRevRef && Array.isArray(targetRevRef.boards) && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
-        Promise.all(targetRevRef.boards.map((b) => upgradeMediaSrcToPrivateR2(b, { category: 'boards', lessonDate: dateVal })))
+        Promise.all(targetRevRef.boards.map((b) => upgradeMediaSrcToPrivateR2(b, { studentId: stId, category: 'boards', lessonDate: dateVal })))
           .then((results) => {
             if (results.some((r) => r && r.upgraded)) {
               const latest = getStoredReviewsOnly(stId, false);
@@ -4367,7 +5001,7 @@
           }).catch(() => {});
       }
       const p = getStudentProfile(stId);
-      return { ok: true, studentName: p.name, count: pages.length };
+      return { ok: true, studentName: p.name, count: pages.length, date: dateVal, cloudPromise };
     },
 
     selectReview(revId) {
@@ -4478,22 +5112,164 @@
       if (typeof window.updateProfileUI === 'function') window.updateProfileUI();
     },
 
-    // ---- Whiteboard Controls ----
+    // ---- Whiteboard Controls (Plan A × Color 2) ----
+    syncWbToolbarUi() {
+      const tool = mainWhiteboard.tool;
+      const penCol = (mainWhiteboard.penColor || '#1E1F26').toLowerCase();
+      const setCls = (id, cls, on) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle(cls, !!on);
+      };
+      setCls('wb-tool-pen-mode', 'active', tool === 'pen');
+      setCls('wb-tool-hl', 'subtle-active', tool === 'highlighter');
+      setCls('wb-tool-text', 'active', tool === 'text');
+      setCls('wb-tool-eraser', 'active', tool === 'eraser');
+      setCls('wb-tool-pen-black', 'active', (tool === 'pen' || tool === 'text') && penCol === '#1e1f26');
+      setCls('wb-tool-pen-red', 'active', (tool === 'pen' || tool === 'text') && penCol === '#d64f72');
+      setCls('wb-tool-pen-blue', 'active', (tool === 'pen' || tool === 'text') && penCol === '#2e6f9e');
+      const lbl = document.getElementById('wb-mode-label');
+      if (lbl) {
+        lbl.textContent = tool === 'text'
+          ? '直接入力（横罫をクリックして日本語入力）'
+          : (tool === 'eraser' ? '消しゴム' : (tool === 'highlighter' ? '蛍光マーカー' : '手書きペン'));
+      }
+      mainWhiteboard.syncLayeredMode();
+    },
+
     setWbTool(tool, color, btnEl) {
       mainWhiteboard.tool = tool;
-      mainWhiteboard.color = color;
-      document.querySelectorAll('.lh-wb-tool').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
+      if (tool === 'pen' && color) {
+        mainWhiteboard.penColor = color;
+        mainWhiteboard.color = color;
+      } else if (tool === 'highlighter') {
+        mainWhiteboard.hlColor = color || '#FDE047';
+        mainWhiteboard.color = mainWhiteboard.hlColor;
+      } else if (tool === 'text') {
+        if (color) mainWhiteboard.penColor = color;
+        mainWhiteboard.color = mainWhiteboard.penColor || '#1E1F26';
+      } else if (color) {
+        mainWhiteboard.color = color;
+      }
+      this.syncWbToolbarUi();
+      if (tool === 'text') {
+        setTimeout(() => {
+          const ed = document.getElementById('teacher-wb-text-editor');
+          if (ed) ed.focus();
+        }, 15);
+      }
+    },
+
+    pickWbColor(color) {
+      if (!color) return;
+      mainWhiteboard.penColor = color;
+      if (mainWhiteboard.tool === 'text') {
+        mainWhiteboard.color = color;
+        const ed = document.getElementById('teacher-wb-text-editor');
+        if (ed) {
+          ed.style.color = color;
+          mainWhiteboard.syncTextSnapshotFromDom();
+          ed.focus();
+        }
+      } else {
+        mainWhiteboard.tool = 'pen';
+        mainWhiteboard.color = color;
+      }
+      this.syncWbToolbarUi();
+    },
+
+    toggleWbSettingsPopover(force) {
+      wbSettingsPopoverOpen = (typeof force === 'boolean') ? force : !wbSettingsPopoverOpen;
+      const pop = document.getElementById('lh-wb-settings-pop');
+      if (pop) pop.classList.toggle('open', wbSettingsPopoverOpen);
+    },
+
+    toggleStudioReviewDrawer(force) {
+      studioReviewDrawerOpen = (typeof force === 'boolean') ? force : !studioReviewDrawerOpen;
+      const box = document.getElementById('lh-studio-review-drawer');
+      const btn = document.getElementById('lh-toggle-review-drawer-btn');
+      if (box) box.style.display = studioReviewDrawerOpen ? 'block' : 'none';
+      if (btn) btn.textContent = studioReviewDrawerOpen ? '− 復習メモ（単語・文法）を閉じる' : '+ 復習メモ（単語・文法）も一緒に書く';
     },
 
     setWbSize(val) {
       mainWhiteboard.baseSize = parseFloat(val) || 3.2;
+      document.querySelectorAll('#lh-wb-settings-pop [data-sz-k]').forEach(b => {
+        b.classList.toggle('active', Math.abs(Number(b.dataset.szK) - mainWhiteboard.baseSize) < 0.5);
+      });
     },
 
     setWbBg(style) {
       mainWhiteboard.saveCurrentPageSnapshot();
       mainWhiteboard.bgStyle = style;
       mainWhiteboard.drawBackgroundAndRestore();
+      document.querySelectorAll('#lh-wb-settings-pop [data-bg-k]').forEach(b => {
+        b.classList.toggle('active', b.dataset.bgK === style);
+      });
+    },
+
+    async saveWhiteboardOnly() {
+      const btn = document.getElementById('lh-wb-save-btn');
+      const statusEl = document.getElementById('lh-wb-save-status');
+      const stId = getTargetStudentId();
+      const profile = getStudentProfile(stId);
+      const pages = await mainWhiteboard.exportAllNonEmptyPagesAsync();
+      if (!pages || pages.length === 0) {
+        if (statusEl) {
+          statusEl.style.color = '#B83B5E';
+          statusEl.textContent = '書くか入力してから保存してください';
+        }
+        return { ok: false, reason: 'empty' };
+      }
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '保存中...';
+      }
+      const dateVal = getLocalIsoDate();
+      const res = this.saveBoardPagesFromTextbookViewer({
+        studentId: stId,
+        date: dateVal,
+        title: `${dateVal} 授業の板書`,
+        pages
+      });
+      let cloudRes = { ok: true };
+      try {
+        if (res && res.cloudPromise) cloudRes = await res.cloudPromise;
+      } catch (e) {
+        cloudRes = { ok: false, reason: 'network_error' };
+      }
+      wbCalendarInitializedForStudent = null;
+      wbCalendarInitializedHasBoards = false;
+      wbSelectedDate = dateVal;
+      wbSlideIdx = 0;
+      renderBoardAlbumSection();
+      renderLessonReviewSection();
+      if (btn) {
+        btn.disabled = false;
+        if (cloudRes && cloudRes.ok) {
+          btn.classList.add('is-saved');
+          btn.textContent = '✓ 保存済';
+        } else {
+          btn.innerHTML = origHtml;
+        }
+        setTimeout(() => {
+          const b2 = document.getElementById('lh-wb-save-btn');
+          if (b2) {
+            b2.classList.remove('is-saved');
+            b2.innerHTML = origHtml;
+          }
+        }, 2200);
+      }
+      if (statusEl) {
+        if (cloudRes && cloudRes.ok) {
+          statusEl.style.color = '#0F766E';
+          statusEl.textContent = `✓ ${profile.name} さんへ保存しました（${pages.length}枚・クラウド同期済）`;
+        } else {
+          statusEl.style.color = '#B83B5E';
+          statusEl.textContent = `端末に保存しましたがクラウド同期に失敗しました（${(cloudRes && cloudRes.reason) || 'error'}）`;
+        }
+      }
+      return { ok: true, count: pages.length, cloud: cloudRes };
     },
 
     toggleWbSmoothing(checked) {
@@ -4603,9 +5379,9 @@
       }
     },
 
-    publishLessonReview() {
+    async publishLessonReview() {
       const stId = getTargetStudentId();
-      const dateVal = (document.getElementById('ts-lesson-date')?.value || new Date().toISOString().slice(0, 10)).trim();
+      const dateVal = (document.getElementById('ts-lesson-date')?.value || getLocalIsoDate()).trim();
       const titleVal = (document.getElementById('ts-lesson-title')?.value || '').trim();
       const tsvVal = document.getElementById('ts-vocab-tsv')?.value || '';
       const gWrong = (document.getElementById('ts-gram-wrong')?.value || '').trim();
@@ -4615,7 +5391,7 @@
 
       const parsedVocab = parseTeacherVocabInput(tsvVal);
       const grammarList = (gWrong && gCorrect) ? [{ wrong: gWrong, correct: gCorrect, whyJa: gWhy || '自然な表現への言い換えポイントです。', whySub: '' }] : [];
-      const boards = includeWb ? mainWhiteboard.exportAllNonEmptyPages() : [];
+      const boards = includeWb ? (await mainWhiteboard.exportAllNonEmptyPagesAsync()) : [];
 
       if (parsedVocab.length === 0 && grammarList.length === 0 && boards.length === 0) {
         showHubToast('⚠️ 単語・文法解説・板書のいずれか1つ以上を入力してください');
@@ -5040,25 +5816,27 @@
       document.getElementById('teacher-studio-panel')?.scrollIntoView({ behavior: 'smooth' });
     },
 
-    saveAnnotatedDiaryFromWb() {
+    async saveAnnotatedDiaryFromWb() {
       if (!activeAnnotatingDiaryId) return;
       const stId = getTargetStudentId();
       const diaries = getDiaries(stId);
       const d = diaries.find(x => x.id === activeAnnotatingDiaryId);
       if (!d) return;
       mainWhiteboard.saveCurrentPageSnapshot();
-      const rawRedpen = mainWhiteboard.pages[mainWhiteboard.currentPageIdx];
+      const rawRedpen = mainWhiteboard.layeredMode
+        ? (await mainWhiteboard.renderCompositePageDataUrl(mainWhiteboard.currentPageIdx))
+        : mainWhiteboard.pages[mainWhiteboard.currentPageIdx];
       d.teacherAnnotatedDataUrl = rawRedpen;
       d.status = 'reviewed';
       const comment = prompt('生徒へのひとことコメント（任意）：', d.teacherComment || '手書きで丁寧に書けていますね。赤ペン部分だけ確認してみてください！');
       if (comment !== null) d.teacherComment = comment;
       d.stamp = '先生の赤ペン添削済';
       const savedDiaryId = d.id;
-      const savedDate = d.date || new Date().toISOString().slice(0, 10);
+      const savedDate = d.date || getLocalIsoDate();
       activeAnnotatingDiaryId = null;
       saveDiaries(stId, diaries);
       if (rawRedpen && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
-        upgradeMediaSrcToPrivateR2(rawRedpen, { category: 'redpen', lessonDate: savedDate })
+        upgradeMediaSrcToPrivateR2(rawRedpen, { studentId: stId, category: 'redpen', lessonDate: savedDate })
           .then((up) => {
             if (up && up.upgraded && up.value) {
               const latest = getDiaries(stId, false);

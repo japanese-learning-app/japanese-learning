@@ -551,6 +551,753 @@
     });
   }
 
+  /* 7. 全78課 テキスト内ホワイトボード刷新（案1 × カラー2 チャコール無印・四角0px・T入力 横罫直打ち Klee One 400・本保存＋Firestore同期）(FIX-251) */
+  function getLocalIsoDateStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function injectSplitWbStyles() {
+    if (document.getElementById('le-wb-v2-styles')) return;
+    var st = document.createElement('style');
+    st.id = 'le-wb-v2-styles';
+    st.textContent = [
+      'body.wb-open .wb-split-pane { background:#FFFFFF !important; border-left:1px solid #DCE0E6 !important; box-shadow:none !important; }',
+      '#wb-panel .wb-head, #wb-panel .wb-pages-bar { display:none !important; }',
+      '#wb-panel .wb-toolbar { background:#FFFFFF !important; border-bottom:1px solid #DCE0E6 !important; padding:6px 10px !important; gap:4px !important; justify-content:space-between; }',
+      '.le-wb-grp { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }',
+      '.le-wb-tbtn { display:inline-flex; align-items:center; justify-content:center; gap:4px; height:30px; min-width:30px; padding:0 7px; border:1px solid transparent; border-radius:0px !important; background:transparent; color:#4A5568; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background-color 0.12s ease, color 0.12s ease; }',
+      '.le-wb-tbtn:hover { background:#F1F3F6; color:#1E1F26; }',
+      '.le-wb-tbtn.active { background:#2B303A !important; color:#FFFFFF !important; border-color:#2B303A !important; }',
+      '.le-wb-tbtn.subtle-active { background:#F1F3F6 !important; color:#2B303A !important; border-color:#CFD5DF !important; }',
+      '.le-wb-tbtn.is-bordered { border-color:#DCE0E6; }',
+      '.le-wb-tbtn:disabled { opacity:0.35; cursor:not-allowed; }',
+      '.le-wb-ink-btn { width:24px; height:24px; border-radius:999px; border:2px solid transparent; background:transparent; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; transition:0.12s ease; }',
+      '.le-wb-ink-btn:hover { background:#F1F3F6; }',
+      '.le-wb-ink-btn.active { border-color:#2B303A; background:#FFFFFF; }',
+      '.le-wb-ink-dot { width:13px; height:13px; border-radius:999px; display:block; }',
+      '.le-wb-hl-swatch { width:14px; height:10px; border-radius:1px; background:#FDE047; border:1px solid #EAB308; display:block; }',
+      '.le-wb-sep { width:1px; height:18px; background:#DCE0E6; margin:0 3px; flex-shrink:0; }',
+      '.le-wb-pg-btn { height:26px; min-width:26px; padding:0 6px; border:1px solid #DCE0E6; border-radius:0px !important; background:#FFFFFF; color:#4A5568; font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }',
+      '.le-wb-pg-btn:hover { border-color:#2B303A; color:#1E1F26; }',
+      '.le-wb-pg-btn.active { background:#2B303A; border-color:#2B303A; color:#FFFFFF; }',
+      '.le-wb-pg-btn.is-add { border-style:dashed; border-color:#B8C0CC; color:#2B303A; }',
+      '.le-wb-settings-pop { position:absolute; top:44px; right:10px; width:268px; max-width:calc(100% - 20px); background:#FFFFFF; border:1px solid #CFD5DF; border-radius:0px !important; box-shadow:0 12px 28px rgba(30,31,38,0.14); z-index:80; padding:12px; display:none; font-size:12px; color:#1E1F26; }',
+      '.le-wb-settings-pop.open { display:block; }',
+      '.le-wb-seg-grid { display:grid; gap:4px; }',
+      '.le-wb-seg-btn { height:28px; border:1px solid #DCE0E6; border-radius:0px !important; background:#FFFFFF; color:#4A5568; font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }',
+      '.le-wb-seg-btn.active { background:#2B303A; border-color:#2B303A; color:#FFFFFF; }',
+      '.le-wb-pop-check { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:3px 0; font-size:12px; color:#334155; cursor:pointer; }',
+      '.le-wb-pop-check input { accent-color:#2B303A; }',
+      '#wb-canvas-wrap { background-color:#FFFFFF !important; }',
+      '#wb-canvas-wrap[data-bg="lined"] { background-image:linear-gradient(to bottom, transparent 39px, #E6E9EE 40px) !important; background-size:100% 40px !important; }',
+      '#wb-canvas-wrap[data-bg="plain"] { background-image:none !important; }',
+      '#wb-canvas-wrap[data-bg="grid"] { background-image:linear-gradient(to right, #E6E9EE 1px, transparent 1px), linear-gradient(to bottom, #E6E9EE 1px, transparent 1px) !important; background-size:28px 28px !important; }',
+      '#wb-canvas-wrap[data-bg="kanji"] { background-image:linear-gradient(to right, #D5DBE3 1.5px, transparent 1.5px), linear-gradient(to bottom, #D5DBE3 1.5px, transparent 1.5px), linear-gradient(to right, transparent 49.5%, #ECEFF4 49.5%, #ECEFF4 50.5%, transparent 50.5%), linear-gradient(to bottom, transparent 49.5%, #ECEFF4 49.5%, #ECEFF4 50.5%, transparent 50.5%) !important; background-size:80px 80px !important; }',
+      '#wb-direct-text { position:absolute; inset:0; z-index:10; padding:4px 20px 16px; margin:0; border:none; outline:none; background:transparent; font-family:"Klee One", "Klee", "UD Digi Kyokasho N-R", "YuKyokasho", "YuKyokasho Yoko", serif; font-size:20px; font-weight:400; line-height:40px; letter-spacing:0.03em; color:#1E1F26; white-space:pre-wrap; word-break:break-word; overflow-y:auto; caret-color:#2B303A; }',
+      '#wb-direct-text.is-pen-mode { pointer-events:none; user-select:none; }',
+      '#wb-direct-text.is-text-mode { pointer-events:auto; cursor:text; user-select:text; }',
+      '#wb-direct-text:empty::before { content:attr(data-placeholder); color:#A0AAB8; font-size:13.5px; pointer-events:none; }',
+      '#wb-canvas { position:relative; z-index:20; }',
+      '#wb-canvas.is-text-mode { pointer-events:none !important; }',
+      '#wb-canvas.is-pen-mode { pointer-events:auto !important; cursor:crosshair; }',
+      '#wb-panel .wb-footer { background:#FAFBFB !important; border-top:1px solid #DCE0E6 !important; padding:7px 10px !important; }',
+      '#wb-panel .wb-sel { border-radius:0px !important; border:1px solid #DCE0E6 !important; color:#1E1F26 !important; height:30px; }',
+      '#wb-panel .wb-save-btn { background:#2B303A !important; border:1px solid #2B303A !important; border-radius:0px !important; color:#FFFFFF !important; height:30px; padding:0 14px !important; font-size:12px !important; font-weight:700 !important; }',
+      '#wb-panel .wb-save-btn:hover { background:#1A1E24 !important; border-color:#1A1E24 !important; }',
+      '#wb-panel .wb-save-btn.is-saved { background:#0F766E !important; border-color:#0F766E !important; }',
+      '#wb-panel .wb-save-btn:disabled { opacity:0.6; cursor:wait; }',
+      '.le-wb-save-status { font-size:11.5px; font-weight:700; color:#0F766E; }',
+      '.le-wb-save-status.is-err { color:#B83B5E; }'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function enhanceSplitWhiteboard() {
+    var panel = document.getElementById('wb-panel');
+    var canvas = document.getElementById('wb-canvas');
+    var wrap = document.getElementById('wb-canvas-wrap');
+    if (!panel || !canvas || !wrap) return;
+    if (panel.dataset.leWbUpgraded === '1') return;
+    panel.dataset.leWbUpgraded = '1';
+    injectSplitWbStyles();
+
+    var LINE_PITCH = 40;
+    var activeTool = 'pen';
+    var activePenColor = '#1E1F26';
+    var activeBg = wrap.dataset.bg || 'lined';
+    var pageTexts = [{ text: '', color: '#1E1F26' }];
+    var pageTextsByScope = {};
+    var lastTextScopeKey = '';
+
+    var ICO = {
+      pen: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      eraser: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg>',
+      text: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+      undo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>',
+      redo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>',
+      gear: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      max: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+      close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+      save: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>'
+    };
+
+    function getBridge() {
+      return window.__HAKU_WB_BRIDGE__ || null;
+    }
+    function getCurPageIdx() {
+      var b = getBridge();
+      return (b && typeof b.getPageIdx === 'function') ? Number(b.getPageIdx() || 0) : 0;
+    }
+    function getPagesLen() {
+      var b = getBridge();
+      var arr = (b && typeof b.getPages === 'function') ? b.getPages() : null;
+      return Array.isArray(arr) && arr.length ? arr.length : Math.max(1, pageTexts.length);
+    }
+
+    // 1. 直接入力レイヤー（Klee One 400・40px横罫スナップ）を #wb-canvas-wrap に追加
+    var editor = document.getElementById('wb-direct-text');
+    if (!editor) {
+      editor = document.createElement('div');
+      editor.id = 'wb-direct-text';
+      editor.className = 'is-pen-mode';
+      editor.contentEditable = 'true';
+      editor.spellcheck = false;
+      editor.setAttribute('data-placeholder', '「入力」を選ぶと横罫の上にそのまま日本語を入力できます（Enterで次の行へ）');
+      wrap.insertBefore(editor, canvas);
+    }
+    canvas.classList.add('is-pen-mode');
+
+    function syncEditorToPageText() {
+      var idx = getCurPageIdx();
+      while (pageTexts.length <= idx) pageTexts.push({ text: '', color: activePenColor });
+      pageTexts[idx] = {
+        text: String(editor.innerText || '').replace(/\r\n/g, '\n'),
+        color: activePenColor
+      };
+    }
+
+    function restoreEditorFromPageText(idx) {
+      while (pageTexts.length <= idx) pageTexts.push({ text: '', color: activePenColor });
+      var pg = pageTexts[idx] || { text: '', color: activePenColor };
+      editor.innerText = pg.text || '';
+      editor.style.color = pg.color || activePenColor;
+    }
+
+    editor.addEventListener('input', syncEditorToPageText);
+    editor.addEventListener('mousedown', function (ev) {
+      if (activeTool !== 'text' || (wrap.dataset.bg || 'lined') !== 'lined') return;
+      var rect = editor.getBoundingClientRect();
+      var clickY = (ev.clientY - rect.top) + editor.scrollTop;
+      var targetRow = Math.max(0, Math.floor((clickY - 4) / LINE_PITCH));
+      var raw = String(editor.innerText || '').replace(/\r\n/g, '\n').replace(/\n$/, '');
+      var lines = raw.length ? raw.split('\n') : [''];
+      if (targetRow >= lines.length && targetRow <= 24) {
+        ev.preventDefault();
+        var pad = '\n'.repeat(targetRow - lines.length + (raw.length ? 1 : 0));
+        editor.innerText = (raw.length ? raw : '') + pad;
+        syncEditorToPageText();
+        editor.focus();
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(editor);
+          range.collapse(false);
+          var sel = window.getSelection();
+          if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+        } catch (_) {}
+      }
+    });
+
+    // 2. ツールバーを「案1 × カラー2（チャコール無印）」スリム1段構成へ再構築
+    var toolbar = panel.querySelector('.wb-toolbar');
+    if (toolbar) {
+      toolbar.innerHTML = [
+        '<div class="le-wb-grp">',
+        '  <button type="button" id="le-wb-btn-pen" class="le-wb-tbtn active" title="手書きペン" aria-label="手書きペン">' + ICO.pen + '</button>',
+        '  <button type="button" class="le-wb-ink-btn active" data-le-col="#1E1F26" title="黒" aria-label="黒"><span class="le-wb-ink-dot" style="background:#1E1F26;"></span></button>',
+        '  <button type="button" class="le-wb-ink-btn" data-le-col="#D64F72" title="赤" aria-label="赤"><span class="le-wb-ink-dot" style="background:#D64F72;"></span></button>',
+        '  <button type="button" class="le-wb-ink-btn" data-le-col="#2E6F9E" title="青" aria-label="青"><span class="le-wb-ink-dot" style="background:#2E6F9E;"></span></button>',
+        '  <span class="le-wb-sep"></span>',
+        '  <button type="button" id="le-wb-btn-hl" class="le-wb-tbtn" title="蛍光マーカー" aria-label="蛍光マーカー"><span class="le-wb-hl-swatch"></span></button>',
+        '  <button type="button" id="le-wb-btn-text" class="le-wb-tbtn" title="横罫にそのまま直接入力">' + ICO.text + '<span>入力</span></button>',
+        '  <button type="button" id="le-wb-btn-eraser" class="le-wb-tbtn" title="消しゴム" aria-label="消しゴム">' + ICO.eraser + '</button>',
+        '  <span class="le-wb-sep"></span>',
+        '  <button type="button" id="wb-undo-btn" class="le-wb-tbtn" disabled title="戻る" aria-label="戻る">' + ICO.undo + '</button>',
+        '  <button type="button" id="wb-redo-btn" class="le-wb-tbtn" disabled title="進む" aria-label="進む">' + ICO.redo + '</button>',
+        '</div>',
+        '<div class="le-wb-grp">',
+        '  <div id="le-wb-pages-compact" style="display:flex;align-items:center;gap:3px;margin-right:2px;"></div>',
+        '  <button type="button" id="le-wb-btn-settings" class="le-wb-tbtn is-bordered" title="用紙・太さ・ペンタブ設定" aria-label="設定">' + ICO.gear + '</button>',
+        '  <button type="button" id="le-wb-btn-max" class="le-wb-tbtn is-bordered" title="最大化 / 分割" aria-label="最大化">' + ICO.max + '</button>',
+        '  <button type="button" id="le-wb-btn-close" class="le-wb-tbtn is-bordered" title="閉じる" aria-label="閉じる">' + ICO.close + '</button>',
+        '</div>'
+      ].join('');
+    }
+
+    // 3. ⚙ 設定ポップオーバー（普段隠しておく詳細項目を集約）
+    var pop = document.getElementById('le-wb-settings-pop');
+    if (!pop) {
+      pop = document.createElement('div');
+      pop.id = 'le-wb-settings-pop';
+      pop.className = 'le-wb-settings-pop';
+      pop.innerHTML = [
+        '<div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:7px;margin-bottom:9px;border-bottom:1px solid #ECEFF4;">',
+        '  <strong style="color:#2B303A;">板書・ペン設定</strong>',
+        '  <button type="button" id="le-wb-pop-close" style="border:none;background:transparent;color:#667085;cursor:pointer;font-size:13px;padding:0 4px;">✕</button>',
+        '</div>',
+        '<div style="margin-bottom:9px;">',
+        '  <div style="font-size:11px;font-weight:700;color:#667085;margin-bottom:5px;">用紙スタイル</div>',
+        '  <div class="le-wb-seg-grid" style="grid-template-columns:repeat(4,1fr);">',
+        '    <button type="button" class="le-wb-seg-btn active" data-le-bg="lined">横罫</button>',
+        '    <button type="button" class="le-wb-seg-btn" data-le-bg="plain">白紙</button>',
+        '    <button type="button" class="le-wb-seg-btn" data-le-bg="grid">方眼</button>',
+        '    <button type="button" class="le-wb-seg-btn" data-le-bg="kanji">漢字</button>',
+        '  </div>',
+        '</div>',
+        '<div style="margin-bottom:9px;">',
+        '  <div style="font-size:11px;font-weight:700;color:#667085;margin-bottom:5px;">ペンの太さ</div>',
+        '  <div class="le-wb-seg-grid" style="grid-template-columns:repeat(3,1fr);">',
+        '    <button type="button" class="le-wb-seg-btn" data-le-sz="2.0">細</button>',
+        '    <button type="button" class="le-wb-seg-btn active" data-le-sz="3.2">標準</button>',
+        '    <button type="button" class="le-wb-seg-btn" data-le-sz="5.4">太</button>',
+        '  </div>',
+        '</div>',
+        '<div style="padding-top:8px;border-top:1px solid #ECEFF4;margin-bottom:9px;">',
+        '  <div style="font-size:11px;font-weight:700;color:#667085;margin-bottom:4px;">ペンタブ補正（標準ON）</div>',
+        '  <label class="le-wb-pop-check"><span>しっかり接地（ズレ防止）</span><input type="checkbox" id="le-opt-firm" checked></label>',
+        '  <label class="le-wb-pop-check"><span>美文字・手ブレ補正</span><input type="checkbox" id="le-opt-smooth" checked></label>',
+        '  <label class="le-wb-pop-check"><span>手のひら誤反応防止</span><input type="checkbox" id="le-opt-palm" checked></label>',
+        '  <label class="le-wb-pop-check"><span>2B 鉛筆タッチ</span><input type="checkbox" id="le-opt-pencil" checked></label>',
+        '</div>',
+        '<div style="padding-top:8px;border-top:1px solid #ECEFF4;display:flex;align-items:center;justify-content:space-between;">',
+        '  <button type="button" id="le-wb-clear-btn" style="border:none;background:transparent;color:#B83B5E;font-size:11.5px;font-weight:700;cursor:pointer;padding:0;">このページを全消去</button>',
+        '  <button type="button" id="le-wb-faq-btn" style="border:none;background:transparent;color:#2B303A;font-size:11.5px;font-weight:700;cursor:pointer;padding:0;">ペンタブFAQ</button>',
+        '</div>'
+      ].join('');
+      panel.appendChild(pop);
+    }
+
+    // 4. フッターを整理（#wb-student-sel / #wb-self-label のプライバシー機構は100%そのまま保持）
+    var saveBtn = document.getElementById('wb-save-btn');
+    if (saveBtn) {
+      saveBtn.innerHTML = ICO.save + '<span>保存</span>';
+      var footerRight = document.createElement('div');
+      footerRight.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
+      var statusSpan = document.createElement('span');
+      statusSpan.id = 'le-wb-save-status';
+      statusSpan.className = 'le-wb-save-status';
+      saveBtn.parentNode.insertBefore(footerRight, saveBtn);
+      footerRight.appendChild(statusSpan);
+      footerRight.appendChild(saveBtn);
+    }
+
+    function syncToolUi() {
+      var penB = document.getElementById('le-wb-btn-pen');
+      var hlB = document.getElementById('le-wb-btn-hl');
+      var txtB = document.getElementById('le-wb-btn-text');
+      var erB = document.getElementById('le-wb-btn-eraser');
+      if (penB) penB.classList.toggle('active', activeTool === 'pen');
+      if (hlB) hlB.classList.toggle('subtle-active', activeTool === 'hl');
+      if (txtB) txtB.classList.toggle('active', activeTool === 'text');
+      if (erB) erB.classList.toggle('active', activeTool === 'eraser');
+      panel.querySelectorAll('.le-wb-ink-btn').forEach(function (b) {
+        var c = (b.getAttribute('data-le-col') || '').toLowerCase();
+        b.classList.toggle('active', (activeTool === 'pen' || activeTool === 'text') && c === activePenColor.toLowerCase());
+      });
+      var isTxt = activeTool === 'text';
+      editor.classList.toggle('is-text-mode', isTxt);
+      editor.classList.toggle('is-pen-mode', !isTxt);
+      canvas.classList.toggle('is-text-mode', isTxt);
+      canvas.classList.toggle('is-pen-mode', !isTxt);
+      editor.style.color = activePenColor;
+      if (isTxt) {
+        var ring = document.getElementById('wb-pen-hover-ring');
+        if (ring) ring.style.display = 'none';
+      }
+    }
+
+    function setSplitTool(tool, color) {
+      activeTool = tool;
+      if (color) {
+        if (tool === 'pen' || tool === 'text') activePenColor = color;
+      }
+      if (typeof window.setWbTool === 'function') {
+        var passColor = tool === 'hl' ? '#FDE047' : (tool === 'pen' ? activePenColor : '');
+        window.setWbTool(tool, passColor, null);
+      }
+      syncToolUi();
+      if (tool === 'text') {
+        setTimeout(function () { editor.focus(); }, 15);
+      }
+    }
+
+    function renderCompactPages() {
+      var box = document.getElementById('le-wb-pages-compact');
+      if (!box) return;
+      var len = getPagesLen();
+      var cur = getCurPageIdx();
+      var html = '';
+      for (var i = 0; i < len; i++) {
+        html += '<button type="button" class="le-wb-pg-btn ' + (i === cur ? 'active' : '') + '" data-le-pg="' + i + '" title="ページ ' + (i + 1) + '">' + (i + 1) + '</button>';
+      }
+      html += '<button type="button" class="le-wb-pg-btn is-add" id="le-wb-add-pg" title="ページを追加" aria-label="ページを追加">+</button>';
+      box.innerHTML = html;
+      box.querySelectorAll('[data-le-pg]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var idx = Number(b.getAttribute('data-le-pg'));
+          if (typeof window.switchWbPage === 'function') window.switchWbPage(idx);
+        });
+      });
+      var addB = document.getElementById('le-wb-add-pg');
+      if (addB) {
+        addB.addEventListener('click', function () {
+          if (typeof window.addWbPage === 'function') window.addWbPage();
+        });
+      }
+    }
+
+    // ツールボタン配線
+    document.getElementById('le-wb-btn-pen').addEventListener('click', function () { setSplitTool('pen', activePenColor); });
+    document.getElementById('le-wb-btn-hl').addEventListener('click', function () { setSplitTool('hl', '#FDE047'); });
+    document.getElementById('le-wb-btn-text').addEventListener('click', function () { setSplitTool('text', activePenColor); });
+    document.getElementById('le-wb-btn-eraser').addEventListener('click', function () { setSplitTool('eraser', ''); });
+    panel.querySelectorAll('.le-wb-ink-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var col = b.getAttribute('data-le-col') || '#1E1F26';
+        activePenColor = col;
+        if (activeTool === 'text') {
+          editor.style.color = col;
+          syncEditorToPageText();
+          syncToolUi();
+          editor.focus();
+        } else {
+          setSplitTool('pen', col);
+        }
+      });
+    });
+    document.getElementById('wb-undo-btn').addEventListener('click', function () { if (typeof window.wbUndo === 'function') window.wbUndo(); });
+    document.getElementById('wb-redo-btn').addEventListener('click', function () { if (typeof window.wbRedo === 'function') window.wbRedo(); });
+    document.getElementById('le-wb-btn-settings').addEventListener('click', function () { pop.classList.toggle('open'); });
+    document.getElementById('le-wb-pop-close').addEventListener('click', function () { pop.classList.remove('open'); });
+    document.getElementById('le-wb-btn-max').addEventListener('click', function () { if (typeof window.toggleWbMaximize === 'function') window.toggleWbMaximize(); });
+    document.getElementById('le-wb-btn-close').addEventListener('click', function () { pop.classList.remove('open'); if (typeof window.toggleWhiteboard === 'function') window.toggleWhiteboard(); });
+
+    pop.querySelectorAll('[data-le-bg]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        activeBg = b.getAttribute('data-le-bg') || 'lined';
+        wrap.dataset.bg = activeBg;
+        pop.querySelectorAll('[data-le-bg]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      });
+    });
+    pop.querySelectorAll('[data-le-sz]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = Number(b.getAttribute('data-le-sz')) || 3.2;
+        var br = getBridge();
+        if (br && typeof br.setSize === 'function') br.setSize(v);
+        pop.querySelectorAll('[data-le-sz]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      });
+    });
+    ['firm', 'smooth', 'palm', 'pencil'].forEach(function (k) {
+      var chk = document.getElementById('le-opt-' + k);
+      if (!chk) return;
+      chk.addEventListener('change', function () {
+        var br = getBridge();
+        var cfg = (br && typeof br.getCfg === 'function') ? br.getCfg() : null;
+        if (cfg) cfg[k] = !!chk.checked;
+        var legacyChk = document.getElementById('opt-' + k);
+        if (legacyChk) legacyChk.checked = !!chk.checked;
+      });
+    });
+    document.getElementById('le-wb-clear-btn').addEventListener('click', function () {
+      pop.classList.remove('open');
+      if (typeof window.wbClear === 'function') window.wbClear();
+    });
+    document.getElementById('le-wb-faq-btn').addEventListener('click', function () {
+      pop.classList.remove('open');
+      if (typeof window.openWbSettingsModal === 'function') window.openWbSettingsModal();
+    });
+
+    // 既存のページ切替・追加・消去・生徒分離関数を直接入力テキストと連動ラップ
+    if (typeof window.switchWbPage === 'function' && !window.__leWrappedSwitchWb) {
+      window.__leWrappedSwitchWb = true;
+      var origSwitch = window.switchWbPage;
+      window.switchWbPage = function (idx) {
+        syncEditorToPageText();
+        origSwitch(idx);
+        restoreEditorFromPageText(idx);
+        renderCompactPages();
+      };
+    }
+    if (typeof window.addWbPage === 'function' && !window.__leWrappedAddWb) {
+      window.__leWrappedAddWb = true;
+      var origAdd = window.addWbPage;
+      window.addWbPage = function () {
+        syncEditorToPageText();
+        origAdd();
+        pageTexts.push({ text: '', color: activePenColor });
+        restoreEditorFromPageText(getCurPageIdx());
+        renderCompactPages();
+      };
+    }
+    if (typeof window.wbClear === 'function' && !window.__leWrappedClearWb) {
+      window.__leWrappedClearWb = true;
+      var origClear = window.wbClear;
+      window.wbClear = function () {
+        origClear();
+        var idx = getCurPageIdx();
+        pageTexts[idx] = { text: '', color: activePenColor };
+        editor.innerText = '';
+      };
+    }
+    if (typeof window.renderWbPagesBar === 'function' && !window.__leWrappedRenderPages) {
+      window.__leWrappedRenderPages = true;
+      var origRenderPages = window.renderWbPagesBar;
+      window.renderWbPagesBar = function () {
+        try { origRenderPages(); } catch (_) {}
+        renderCompactPages();
+      };
+    }
+    if (typeof window.syncWbStudentIsolation === 'function' && !window.__leWrappedIsoWb) {
+      window.__leWrappedIsoWb = true;
+      var origIso = window.syncWbStudentIsolation;
+      window.syncWbStudentIsolation = function () {
+        var br = getBridge();
+        var prevKey = lastTextScopeKey || (br && typeof br.getScopeKey === 'function' ? br.getScopeKey() : '');
+        if (prevKey) {
+          syncEditorToPageText();
+          pageTextsByScope[prevKey] = pageTexts.map(function (p) { return { text: p.text, color: p.color }; });
+        }
+        origIso();
+        var nextKey = (br && typeof br.getScopeKey === 'function') ? br.getScopeKey() : '';
+        if (nextKey && nextKey !== prevKey) {
+          if (pageTextsByScope[nextKey]) {
+            pageTexts = pageTextsByScope[nextKey].map(function (p) { return { text: p.text, color: p.color }; });
+          } else {
+            pageTexts = [{ text: '', color: activePenColor }];
+          }
+          restoreEditorFromPageText(getCurPageIdx());
+          renderCompactPages();
+        }
+        lastTextScopeKey = nextKey || prevKey;
+      };
+    }
+
+    // 5. 本物のクラウド保存エンジン（背景＋Klee One直接入力＋手書きストロークを合成してWebP書き出し→生徒の板書アルバム＆Firestore同期）
+    function canvasHasVisibleInk(cvs) {
+      if (!cvs || !cvs.width || !cvs.height) return false;
+      try {
+        var data = cvs.getContext('2d').getImageData(0, 0, cvs.width, cvs.height).data;
+        for (var i = 3; i < data.length; i += 16) {
+          if (data[i] > 8) return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function loadImgAsync(src) {
+      return new Promise(function (resolve) {
+        if (!src) { resolve(null); return; }
+        var im = new Image();
+        im.onload = function () { resolve(im); };
+        im.onerror = function () { resolve(null); };
+        im.src = src;
+      });
+    }
+
+    function drawBgOnto(ctx, w, h, bgStyle, scaleRatio) {
+      var s = scaleRatio || 1;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      if (bgStyle === 'lined') {
+        ctx.strokeStyle = '#E6E9EE';
+        ctx.lineWidth = Math.max(1, 1 * s);
+        var pitch = LINE_PITCH * s;
+        for (var y = pitch; y < h; y += pitch) {
+          ctx.beginPath();
+          ctx.moveTo(0, Math.round(y) - 0.5);
+          ctx.lineTo(w, Math.round(y) - 0.5);
+          ctx.stroke();
+        }
+      } else if (bgStyle === 'grid') {
+        ctx.strokeStyle = '#E6E9EE';
+        ctx.lineWidth = Math.max(1, 1 * s);
+        var step = 28 * s;
+        for (var gx = step; gx < w; gx += step) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (var gy = step; gy < h; gy += step) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+      } else if (bgStyle === 'kanji') {
+        var cell = 80 * s;
+        ctx.strokeStyle = '#D5DBE3';
+        ctx.lineWidth = Math.max(1, 1.4 * s);
+        for (var kx = 0; kx < w; kx += cell) {
+          for (var ky = 0; ky < h; ky += cell) {
+            ctx.strokeRect(kx, ky, cell, cell);
+            ctx.save();
+            ctx.setLineDash([4 * s, 4 * s]);
+            ctx.strokeStyle = '#E6E9EE';
+            ctx.lineWidth = Math.max(1, 1 * s);
+            ctx.beginPath();
+            ctx.moveTo(kx + cell / 2, ky); ctx.lineTo(kx + cell / 2, ky + cell);
+            ctx.moveTo(kx, ky + cell / 2); ctx.lineTo(kx + cell, ky + cell / 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+    }
+
+    function drawTextOnto(ctx, w, h, textObj, scaleRatio) {
+      var raw = textObj && typeof textObj.text === 'string' ? textObj.text.replace(/\r\n/g, '\n') : '';
+      if (!raw.trim()) return;
+      var s = scaleRatio || 1;
+      var padX = 20 * s;
+      var pitch = LINE_PITCH * s;
+      var fontSize = 20 * s;
+      var maxWidth = Math.max(100, w - padX * 2);
+      ctx.save();
+      ctx.font = '400 ' + fontSize + 'px "Klee One", "Klee", "UD Digi Kyokasho N-R", "YuKyokasho", serif';
+      ctx.fillStyle = (textObj && textObj.color) || '#1E1F26';
+      ctx.textBaseline = 'alphabetic';
+      var paras = raw.split('\n');
+      var row = 0;
+      for (var p = 0; p < paras.length; p++) {
+        var line = paras[p];
+        if (!line) { row++; continue; }
+        var cur = '';
+        for (var ci = 0; ci < line.length; ci++) {
+          var ch = line[ci];
+          if (cur && ctx.measureText(cur + ch).width > maxWidth) {
+            var by1 = (row + 1) * pitch - (8 * s);
+            if (by1 < h + pitch) ctx.fillText(cur, padX, by1);
+            row++;
+            cur = ch;
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur) {
+          var by2 = (row + 1) * pitch - (8 * s);
+          if (by2 < h + pitch) ctx.fillText(cur, padX, by2);
+          row++;
+        }
+      }
+      ctx.restore();
+    }
+
+    async function exportSplitWbCompositePages() {
+      syncEditorToPageText();
+      var br = getBridge();
+      var curIdx = getCurPageIdx();
+      var rawPages = (br && typeof br.getPages === 'function') ? br.getPages().slice() : [null];
+      if (canvas.width > 0 && canvas.height > 0) {
+        rawPages[curIdx] = canvasHasVisibleInk(canvas) ? canvas.toDataURL('image/png') : null;
+      }
+      var rect = wrap.getBoundingClientRect();
+      var cssW = Math.max(420, Math.round(rect.width || canvas.width || 720));
+      var cssH = Math.max(320, Math.round(rect.height || canvas.height || 520));
+      var targetW = Math.min(1120, Math.max(840, cssW));
+      var scaleRatio = targetW / cssW;
+      var targetH = Math.round(cssH * scaleRatio);
+      var bgStyle = wrap.dataset.bg || 'lined';
+
+      var total = Math.max(rawPages.length, pageTexts.length);
+      var out = [];
+      for (var i = 0; i < total; i++) {
+        var txtObj = pageTexts[i] || { text: '', color: activePenColor };
+        var hasText = !!(txtObj.text && txtObj.text.trim().length > 0);
+        var strokeUrl = rawPages[i] || null;
+        var strokeImg = null;
+        var hasStroke = false;
+        if (i === curIdx && canvas.width > 0 && canvas.height > 0) {
+          hasStroke = canvasHasVisibleInk(canvas);
+        } else if (strokeUrl) {
+          strokeImg = await loadImgAsync(strokeUrl);
+          if (strokeImg) {
+            var chk = document.createElement('canvas');
+            chk.width = Math.min(400, strokeImg.width || 400);
+            chk.height = Math.min(300, strokeImg.height || 300);
+            chk.getContext('2d').drawImage(strokeImg, 0, 0, chk.width, chk.height);
+            hasStroke = canvasHasVisibleInk(chk);
+          }
+        }
+        if (!hasText && !hasStroke) continue;
+
+        var off = document.createElement('canvas');
+        off.width = targetW;
+        off.height = targetH;
+        var octx = off.getContext('2d');
+        drawBgOnto(octx, targetW, targetH, bgStyle, scaleRatio);
+        drawTextOnto(octx, targetW, targetH, txtObj, scaleRatio);
+        if (i === curIdx && hasStroke) {
+          octx.drawImage(canvas, 0, 0, targetW, targetH);
+        } else if (hasStroke && strokeImg) {
+          octx.drawImage(strokeImg, 0, 0, targetW, targetH);
+        }
+        var dataUrl = off.toDataURL('image/webp', 0.82);
+        if (!dataUrl.startsWith('data:image/webp')) dataUrl = off.toDataURL('image/png');
+        if (dataUrl.length > 350000) {
+          var lighter = off.toDataURL('image/webp', 0.65);
+          if (lighter.startsWith('data:image/webp')) dataUrl = lighter;
+        }
+        out.push(dataUrl);
+      }
+      return out;
+    }
+
+    function resolveSaveTarget() {
+      var auth = window.AppAuth;
+      var isT = !!(auth && typeof auth.isTeacher === 'function' && auth.isTeacher());
+      var sel = document.getElementById('wb-student-sel');
+      if (isT && sel && sel.style.display !== 'none' && sel.value) {
+        var sid = String(sel.value);
+        var optTxt = (sel.selectedIndex >= 0 && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].text : sid;
+        var cleanName = optTxt.replace(/\s*\([^)]*\)\s*$/, '').trim() || sid;
+        return { studentId: sid, studentName: cleanName };
+      }
+      var st = (auth && typeof auth.getCurrentStudent === 'function') ? auth.getCurrentStudent() : (auth && auth.currentStudent ? auth.currentStudent : null);
+      if (st && st.id && st.id !== 'haku' && st.id !== 'admin' && st.id !== 'guest') {
+        return { studentId: String(st.id), studentName: String(st.name || st.id) };
+      }
+      return { studentId: '', studentName: '' };
+    }
+
+    async function performSplitWhiteboardSave() {
+      var btn = document.getElementById('wb-save-btn');
+      var statusEl = document.getElementById('le-wb-save-status');
+      function setStatus(msg, isErr) {
+        if (!statusEl) return;
+        statusEl.textContent = msg || '';
+        statusEl.classList.toggle('is-err', !!isErr);
+      }
+
+      var target = resolveSaveTarget();
+      if (!target.studentId) {
+        setStatus('保存する生徒（またはログイン）を選択してください', true);
+        return { ok: false, reason: 'no_student' };
+      }
+
+      var pages = await exportSplitWbCompositePages();
+      if (!pages.length) {
+        setStatus('書くか入力してから保存してください', true);
+        return { ok: false, reason: 'empty' };
+      }
+
+      var origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '保存中...';
+      }
+      setStatus('');
+
+      var sid = target.studentId;
+      var dateVal = getLocalIsoDateStr();
+      var br = getBridge();
+      var lmeta = (br && typeof br.getLessonMeta === 'function') ? br.getLessonMeta() : null;
+      var lessonTitle = (lmeta && lmeta.title_plain) ? (String(lmeta.title_plain) + '（板書）') : (dateVal + ' テキスト授業の板書');
+      var lid = getLessonIdFromPath();
+      var lessonTag = lid ? ('Lesson ' + lid) : 'テキスト授業';
+
+      var revKey = 'haku_lesson_reviews_' + sid;
+      var delKey = 'haku_deleted_lesson_reviews_' + sid;
+      var list = [];
+      try {
+        var raw = (window.UserProgress && typeof window.UserProgress.safeLocalGet === 'function')
+          ? window.UserProgress.safeLocalGet(revKey)
+          : localStorage.getItem(revKey);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) list = parsed;
+        }
+      } catch (_) {}
+      var delSet = new Set();
+      try {
+        var delRaw = localStorage.getItem(delKey);
+        if (delRaw) {
+          var delArr = JSON.parse(delRaw);
+          if (Array.isArray(delArr)) delArr.forEach(function (x) { if (x) delSet.add(String(x)); });
+        }
+      } catch (_) {}
+      list = list.filter(function (r) { return r && !r.isLegacyArchive && !delSet.has(String(r.id || '')); });
+      if (sid !== '0022') {
+        list = list.filter(function (r) { return !r.isSample && r.id !== 'rev_sample_20261129'; });
+      }
+
+      var existingSameDay = list.find(function (r) { return r && r.date === dateVal && !r.isSample; });
+      if (existingSameDay) {
+        existingSameDay.boards = (Array.isArray(existingSameDay.boards) ? existingSameDay.boards : []).concat(pages);
+        existingSameDay.updatedAt = Date.now();
+        var tags = Array.isArray(existingSameDay.tags) ? existingSameDay.tags.slice() : [];
+        if (lessonTag && tags.indexOf(lessonTag) === -1) tags.push(lessonTag);
+        if (tags.indexOf('板書ノート') === -1) tags.push('板書ノート');
+        existingSameDay.tags = tags;
+      } else {
+        list.unshift({
+          id: 'rev_wb_' + Date.now(),
+          date: dateVal,
+          title: lessonTitle,
+          updatedAt: Date.now(),
+          tags: [lessonTag, '板書ノート'],
+          vocab: [],
+          grammar: [],
+          boards: pages
+        });
+      }
+
+      var serialized = JSON.stringify(list);
+      if (window.UserProgress && typeof window.UserProgress.safeLocalSet === 'function') {
+        window.UserProgress.safeLocalSet(revKey, serialized, sid);
+      } else {
+        try { localStorage.setItem(revKey, serialized); } catch (_) {}
+      }
+
+      var cloudRes = { ok: false, reason: 'no_user_progress' };
+      if (window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
+        try {
+          cloudRes = await window.UserProgress.syncLessonHubForStudent(sid);
+        } catch (err) {
+          cloudRes = { ok: false, reason: 'network_error', message: String((err && err.message) || err) };
+        }
+      }
+
+      try {
+        window.dispatchEvent(new CustomEvent('haku-lesson-hub-synced', { detail: { studentId: sid, source: 'textbook_wb' } }));
+      } catch (_) {}
+
+      if (btn) {
+        btn.disabled = false;
+        if (cloudRes && cloudRes.ok) {
+          btn.classList.add('is-saved');
+          btn.textContent = '✓ 保存済';
+        } else {
+          btn.innerHTML = origHtml;
+        }
+        setTimeout(function () {
+          var b2 = document.getElementById('wb-save-btn');
+          if (b2) {
+            b2.classList.remove('is-saved');
+            b2.innerHTML = origHtml;
+          }
+        }, 2200);
+      }
+
+      if (cloudRes && cloudRes.ok) {
+        setStatus('✓ ' + target.studentName + ' さんへ保存しました（' + pages.length + '枚・クラウド同期済）', false);
+      } else {
+        setStatus('端末に保存しましたがクラウド同期に失敗しました（' + ((cloudRes && cloudRes.reason) || 'error') + '）', true);
+      }
+      return { ok: true, studentId: sid, studentName: target.studentName, count: pages.length, date: dateVal, cloud: cloudRes };
+    }
+
+    window.__HAKU_SAVE_SPLIT_WB__ = performSplitWhiteboardSave;
+    window.saveWbPreview = performSplitWhiteboardSave;
+    syncToolUi();
+    renderCompactPages();
+  }
+
   function boot() {
     injectStyles();
     enhanceHeader();
@@ -558,6 +1305,7 @@
     enhanceDialogueAvatars();
     enhanceLessonFooter();
     initSelectionToolbar();
+    enhanceSplitWhiteboard();
   }
 
   if (document.readyState === 'loading') {

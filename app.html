@@ -11302,7 +11302,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=6693530202"></script>
-<script src="js/lesson_hub.js?v=6756662313"></script>
+<script src="js/lesson_hub.js?v=4561148759"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -14420,27 +14420,39 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     renderLvWbPagePills();
   }
 
-  function saveLessonViewerBoardToStudent() {
+  async function saveLessonViewerBoardToStudent() {
     if (!_lvSplitWbInstance || !window.LessonHub || typeof window.LessonHub.saveBoardPagesFromTextbookViewer !== 'function') return;
     const pages = _lvSplitWbInstance.exportAllNonEmptyPages();
     if (!pages || pages.length === 0) {
-      if (typeof showToast === 'function') showToast('⚠️ 黒板に何か書いてから保存してください');
+      if (typeof showToast === 'function') showToast('黒板に何か書いてから保存してください');
       return;
     }
     const sel = document.getElementById('lv-wb-student-select');
     const studentId = sel ? sel.value : '0022';
     const badge = document.getElementById('lesson-viewer-stage-badge')?.textContent || 'テキスト授業';
     const title = document.getElementById('lesson-viewer-title')?.textContent || '';
+    const nowLocal = new Date();
+    const localIso = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, '0')}-${String(nowLocal.getDate()).padStart(2, '0')}`;
     const res = window.LessonHub.saveBoardPagesFromTextbookViewer({
       studentId: studentId,
-      date: new Date().toISOString().slice(0, 10),
+      date: localIso,
       title: `${badge}：${title}（授業板書）`,
       lessonTag: badge,
       pages: pages
     });
     if (res && res.ok) {
+      let cloudRes = { ok: true };
+      try {
+        if (res.cloudPromise) cloudRes = await res.cloudPromise;
+      } catch (e) {
+        cloudRes = { ok: false, reason: 'network_error' };
+      }
       if (typeof showToast === 'function') {
-        showToast(`💾 ${res.studentName} さんの『今日の板書』（${res.count}枚）へ保存しました！`);
+        if (cloudRes && cloudRes.ok) {
+          showToast(`${res.studentName} さんの『今日の板書』（${res.count}枚）へ保存しました（クラウド同期済）`);
+        } else {
+          showToast(`${res.studentName} さんの端末へ保存しましたがクラウド同期に失敗しました`);
+        }
       }
     }
   }

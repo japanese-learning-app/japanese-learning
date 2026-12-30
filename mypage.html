@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-page: #F5F7FA;
@@ -1672,14 +1672,55 @@
   .mp-lesson-pub-pill.is-closed:hover {
     background: #FEE2E2;
   }
+  /* 先生ビュー：トップバー右側の旧ボタン（板書・復習を作成 / ハク先生）は非表示（FIX-251） */
+  body.mp-mode-lesson.mp-is-teacher header .header-nav {
+    display: none !important;
+  }
+  /* 先生ビュー：生徒詳細カードの公開中ピル・生徒切替ドロップダウンを撤去し、右上に四角の「板書を作成」ボタンを配置（FIX-251） */
+  body.mp-mode-lesson.mp-is-teacher #mp-teacher-pub-pill {
+    display: none !important;
+  }
   .mp-teacher-student-switch {
     display: none;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     flex-shrink: 0;
     max-width: 100%;
   }
   body.mp-mode-lesson.mp-is-teacher .mp-teacher-student-switch {
+    display: inline-flex;
+  }
+  .mp-create-board-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 0px !important;
+    border: 1.5px solid #283655 !important;
+    background: #F5F7FA !important;
+    color: #283655 !important;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  .mp-create-board-btn:hover {
+    background: #E9EFF7 !important;
+    color: #1E1F26 !important;
+  }
+  .mp-create-board-btn.is-studio-open {
+    background: #FFFFFF !important;
+    color: #283655 !important;
+    border-color: #283655 !important;
+  }
+  .mp-create-board-btn.is-studio-open:hover {
+    background: #F5F7FA !important;
+  }
+  body.mp-mode-lesson.mp-is-teacher .mp-create-board-btn {
     display: inline-flex;
   }
   .mp-switch-lbl {
@@ -1734,7 +1775,7 @@
       gap: 8px;
     }
     body.mp-mode-lesson.mp-is-teacher .mp-teacher-student-switch {
-      width: 100%;
+      width: auto;
     }
     body.mp-mode-lesson.mp-is-teacher .mp-switch-select {
       flex: 1;
@@ -2338,9 +2379,6 @@
       </div>
     </div>
     <div class="header-nav">
-      <button type="button" id="btn-toggle-teacher-preview" data-teacher-display="inline-flex" class="nav-btn teacher-only-lesson-hub teacher-strict-only" onclick="window.LessonHub ? window.LessonHub.toggleTeacherPreview() : null" style="display:none;">
-        板書・復習を作成
-      </button>
       <button type="button" id="btn-header-lesson-settings" class="nav-btn mp-header-gear-btn" onclick="openStudentSettingsModal()" title="設定" aria-label="設定" style="display:none;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -2397,8 +2435,9 @@
           </div>
         </div>
         <div id="mp-teacher-student-switch" class="mp-teacher-student-switch">
-          <label for="mp-lesson-student-select" class="mp-switch-lbl">切替</label>
-          <select id="mp-lesson-student-select" class="mp-switch-select" onchange="window.LessonHub && window.LessonHub.changeTeacherTargetStudent(this.value)"></select>
+          <button type="button" id="btn-toggle-teacher-preview" data-teacher-display="inline-flex" class="mp-create-board-btn teacher-only-lesson-hub teacher-strict-only" onclick="window.LessonHub ? window.LessonHub.toggleTeacherPreview() : null" style="display:none;">
+            <span>板書を作成</span>
+          </button>
         </div>
       </div>
 
@@ -4694,7 +4733,7 @@
   };
 })();
 </script>
-<script src="js/lesson_hub.js?v=6756662313"></script>
+<script src="js/lesson_hub.js?v=4561148759"></script>
 
 <!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
 <div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">

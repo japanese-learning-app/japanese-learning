@@ -17469,7 +17469,7 @@ window.addEventListener('load', async () => {
     for _forb196 in ("country: '英語圏'", "country: '香港'", '<label class="tm-label">国・言語 *</label>', '<label class="tm-label">国・言語</label>', '${lm.country}'):
         if _forb196 in _app196:
             g196_issues.append(f"app.html に旧国名/混在表記 '{_forb196}' が残存")
-    for _tok196_mp in ('body.mp-mode-lesson #prof-avatar', 'id="mp-teacher-lesson-meta"', 'id="mp-teacher-lang-chip"', 'id="mp-teacher-id-text"', 'id="mp-teacher-pub-pill"', 'id="mp-lesson-student-select"', 'id="btn-header-lesson-settings"', 'function syncLessonHeaderBadgeAndMeta()'):
+    for _tok196_mp in ('body.mp-mode-lesson #prof-avatar', 'id="mp-teacher-lesson-meta"', 'id="mp-teacher-lang-chip"', 'id="mp-teacher-id-text"', 'id="mp-teacher-pub-pill"', 'class="mp-create-board-btn', 'id="btn-header-lesson-settings"', 'function syncLessonHeaderBadgeAndMeta()'):
         if _tok196_mp not in _mp196:
             g196_issues.append(f"mypage.html に案A統合ヘッダートークン '{_tok196_mp}' が欠落")
     for _tok196_lh in ('function getShortLangName(', 'getTeacherHeaderMeta()', 'toggleCurrentStudentVisibility()'):
@@ -17547,19 +17547,20 @@ window.addEventListener('load', async () => {
               out.noLegacyContextBar = !document.querySelector('.lh-student-context-bar');
               out.cardGearHidden = getComputedStyle(document.getElementById('btn-open-student-settings')).display === 'none';
               out.headerGearHidden = getComputedStyle(document.getElementById('btn-header-lesson-settings')).display === 'none';
-              out.headerBadgeText = (document.querySelector('header .unified-student-badge')?.textContent || '').trim();
+              out.headerNavHidden = getComputedStyle(document.querySelector('header .header-nav')).display === 'none';
               out.profName = (document.getElementById('prof-name')?.textContent || '').trim();
               out.langChip = (document.getElementById('mp-teacher-lang-chip')?.textContent || '').trim();
               out.idText = (document.getElementById('mp-teacher-id-text')?.textContent || '').trim();
-              const pubBtn = document.getElementById('mp-teacher-pub-pill');
-              out.pubBefore = (pubBtn?.textContent || '').trim();
-              pubBtn?.click();
-              out.pubAfter = (document.getElementById('mp-teacher-pub-pill')?.textContent || '').trim();
-              document.getElementById('mp-teacher-pub-pill')?.click();
-              out.pubRestored = (document.getElementById('mp-teacher-pub-pill')?.textContent || '').trim();
-              // Switch student to 0002 (Eason -> 広東語)
-              const sel = document.getElementById('mp-lesson-student-select');
-              if (sel) { sel.value = '0002'; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+              out.pubPillHidden = getComputedStyle(document.getElementById('mp-teacher-pub-pill')).display === 'none';
+              out.createBtnText = (document.getElementById('btn-toggle-teacher-preview')?.textContent || '').trim();
+              // Publish toggle API still works cleanly (FIX-251: moved into ⚙️ settings)
+              out.pubBefore = !!(window.LessonHub && window.LessonHub.getTeacherHeaderMeta().isPublished);
+              window.LessonHub && window.LessonHub.toggleCurrentStudentVisibility();
+              out.pubAfter = !!(window.LessonHub && window.LessonHub.getTeacherHeaderMeta().isPublished);
+              window.LessonHub && window.LessonHub.toggleCurrentStudentVisibility();
+              out.pubRestored = !!(window.LessonHub && window.LessonHub.getTeacherHeaderMeta().isPublished);
+              // Switch student to 0002 via API (Eason -> 広東語)
+              if (window.LessonHub && window.LessonHub.changeTeacherTargetStudent) window.LessonHub.changeTeacherTargetStudent('0002');
               out.afterSwitchName = (document.getElementById('prof-name')?.textContent || '').trim();
               out.afterSwitchLang = (document.getElementById('mp-teacher-lang-chip')?.textContent || '').trim();
               out.afterSwitchId = (document.getElementById('mp-teacher-id-text')?.textContent || '').trim();
@@ -17670,13 +17671,15 @@ window.addEventListener('load', async () => {
                 if (not _res196b or not _res196b.get('ok') or _res196b.get('errs')
                     or not _res196b.get('avatarHidden') or not _res196b.get('noLegacyContextBar')
                     or not _res196b.get('cardGearHidden') or not _res196b.get('headerGearHidden')
-                    or _res196b.get('headerBadgeText') != 'ハク先生'
+                    or not _res196b.get('headerNavHidden')
+                    or not _res196b.get('pubPillHidden')
+                    or _res196b.get('createBtnText') != '板書を作成'
                     or _res196b.get('profName') != 'Arun さん'
                     or _res196b.get('langChip') != '英語'
                     or _res196b.get('idText') != 'ID: 0023'
-                    or _res196b.get('pubBefore') != '生徒に公開中'
-                    or _res196b.get('pubAfter') != '生徒から非表示'
-                    or _res196b.get('pubRestored') != '生徒に公開中'
+                    or _res196b.get('pubBefore') is not True
+                    or _res196b.get('pubAfter') is not False
+                    or _res196b.get('pubRestored') is not True
                     or _res196b.get('afterSwitchName') != 'Eason さん'
                     or _res196b.get('afterSwitchLang') != '広東語'
                     or _res196b.get('afterSwitchId') != 'ID: 0002'
@@ -18187,7 +18190,7 @@ window.addEventListener('load', async () => {
         'openMediaLightbox(',
         'toggleQuizExpand(',
         'toggleHomeworkCompleted(',
-        '>テキスト挿入<',
+        '<span>入力</span>',
     ):
         if _req200 not in _lh200:
             g200_issues.append(f"js/lesson_hub.js に必須実装 '{_req200}' が欠落しています")
@@ -24802,6 +24805,272 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g234_issues=g234_issues: fail("G234: 全78課白板プライバシー保護・ビジネス敬語総修正＆認証/MyList連携・辞書ゴミ除去・78課/10,827語統一・右上アバター＆濃紺(#2F4066)統一 実Chrome E2E (FIX-250)", "; ".join(g234_issues[:5])),
         ok_fn=lambda: ok("G234: 全78課白板の生徒プライバシー保護(isTeacher限定/他生徒名0件)・ビジネス敬語(351問重複/偽日本語0・6言語○×矛盾0・メール誤読/名前ズレ0・204選破損0・即採点・マスク・auth/MyList連携)・辞書#ゴミ0・78課/10,827語/ビジネス敬語公開統一・右上アバター＆濃紺(#2F4066)統一 PC1280/スマホ390 実Chrome E2E OK (FIX-250)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G235] 全78課テキスト内板書の本保存＆Firestore同期根治・マイページ生徒詳細ヘッダー整理(四角『板書を作成』移設)・板書UI案1×カラー2(チャコール無印)・横罫直接入力(Klee One 400)＋実Chrome E2E (FIX-251)
+    # -----------------------------------------------------------------
+    g235_issues = []
+    for _p235_a, _p235_b in (
+        ('mypage.html', 'public/mypage.html'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('js/lesson_hub.js', 'public/js/lesson_hub.js'),
+        ('js/lesson_enhancer.js', 'public/js/lesson_enhancer.js'),
+    ):
+        if read_text(_p235_a) != read_text(_p235_b):
+            g235_issues.append(f"ミラー不一致: {_p235_a} != {_p235_b}")
+
+    _mp235 = read_text('mypage.html')
+    for _tok235_mp in (
+        'Klee+One:wght@400;600',
+        'body.mp-mode-lesson.mp-is-teacher header .header-nav',
+        'body.mp-mode-lesson.mp-is-teacher #mp-teacher-pub-pill',
+        '.mp-create-board-btn',
+        'border-radius: 0px !important;',
+        '<span>板書を作成</span>',
+    ):
+        if _tok235_mp not in _mp235:
+            g235_issues.append(f"mypage.html に FIX-251 必須要素 '{_tok235_mp}' が欠落")
+    if 'id="mp-lesson-student-select"' in _mp235:
+        g235_issues.append("mypage.html に撤去対象の生徒切替プルダウン(#mp-lesson-student-select)が残存")
+
+    _lh235 = read_text('js/lesson_hub.js')
+    for _tok235_lh in (
+        'lh-studio-v2',
+        '<span>入力</span>',
+        '<span>板書を作成</span>',
+        'async saveWhiteboardOnly()',
+        'async exportAllNonEmptyPagesAsync()',
+        'function getLocalIsoDate(',
+        'function resolveR2TargetUidForStudent(',
+        'teacher-wb-text-editor',
+    ):
+        if _tok235_lh not in _lh235:
+            g235_issues.append(f"js/lesson_hub.js に FIX-251 必須要素 '{_tok235_lh}' が欠落")
+    if '👩‍🏫 先生専用スタジオ' in _lh235 or 'id="ts-student-select"' in _lh235:
+        g235_issues.append("js/lesson_hub.js に旧濃紺スタジオバナー/重複生徒切替が残存")
+
+    _le235 = read_text('js/lesson_enhancer.js')
+    for _tok235_le in (
+        'function enhanceSplitWhiteboard()',
+        'wb-direct-text',
+        '<span>入力</span>',
+        'performSplitWhiteboardSave',
+        'window.__HAKU_SAVE_SPLIT_WB__',
+        'syncLessonHubForStudent',
+        '#2B303A',
+    ):
+        if _tok235_le not in _le235:
+            g235_issues.append(f"js/lesson_enhancer.js に FIX-251 必須要素 '{_tok235_le}' が欠落")
+
+    import glob as _glob235
+    _wb_files235 = sorted(
+        f for f in (
+            _glob235.glob(os.path.join(REPO_ROOT, '00_Pre-Stage/*.html')) +
+            _glob235.glob(os.path.join(REPO_ROOT, '0*_Stage*/*.html')) +
+            _glob235.glob(os.path.join(REPO_ROOT, '1*_Stage*/*.html'))
+        )
+        if 'id="wb-save-btn"' in open(f, encoding='utf-8').read()
+    )
+    if len(_wb_files235) < 78:
+        g235_issues.append(f"板書搭載レッスン数が不足 ({len(_wb_files235)} < 78)")
+    for _wf235 in _wb_files235:
+        _ws235 = open(_wf235, encoding='utf-8').read()
+        _wrel235 = os.path.relpath(_wf235, REPO_ROOT)
+        if "btn.textContent = 'Saved ✓'" in _ws235:
+            g235_issues.append(f"{_wrel235} に旧ダミー保存処理が残存")
+            break
+        if 'window.__HAKU_WB_BRIDGE__' not in _ws235 or 'window.__HAKU_SAVE_SPLIT_WB__' not in _ws235:
+            g235_issues.append(f"{_wrel235} に板書本保存ブリッジが欠落")
+            break
+        if '<script src="../js/lesson_enhancer.js">\nwindow.addEventListener' in _ws235:
+            g235_issues.append(f"{_wrel235} に破損した外部script内インラインコードが残存")
+            break
+
+    def _e2e_run_G235(g235_issues=g235_issues):
+        import http.server as _hs235, socketserver as _ss235, threading as _th235, html as _html235
+        _inj_mp235 = """<script>
+        try {
+          localStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+          localStorage.setItem('haku_teacher_student_view_mode', 'false');
+          localStorage.setItem('haku_current_student_id', '0029');
+          localStorage.setItem('haku_ui_lang', 'ja');
+        } catch(e){}
+        window.__g235M = [];
+        window.addEventListener('error', e => window.__g235M.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { errs: window.__g235M, ok: false };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+              if (window.switchMypageTab) window.switchMypageTab('board');
+              const hdrNav = document.querySelector('header .header-nav');
+              const pubPill = document.getElementById('mp-teacher-pub-pill');
+              const swSel = document.getElementById('mp-lesson-student-select');
+              const createBtn = document.getElementById('btn-toggle-teacher-preview');
+              out.headerNavHidden = !!(hdrNav && getComputedStyle(hdrNav).display === 'none');
+              out.pubPillHidden = !!(pubPill && getComputedStyle(pubPill).display === 'none');
+              out.switchSelectRemoved = !swSel;
+              out.createBtnText = createBtn ? createBtn.textContent.trim() : '';
+              const cbStyle = createBtn ? getComputedStyle(createBtn) : null;
+              out.createBtnSquare = !!(cbStyle && cbStyle.borderRadius === '0px');
+              out.createBtnBg = cbStyle ? cbStyle.backgroundColor : '';
+              out.createBtnBorder = cbStyle ? cbStyle.borderTopColor : '';
+              // Open whiteboard studio
+              createBtn && createBtn.click();
+              const studio = document.querySelector('.lh-studio-v2');
+              const txtBtn = document.getElementById('wb-tool-text');
+              const editor = document.getElementById('teacher-wb-text-editor');
+              out.studioOpened = !!studio;
+              out.textBtnLabel = txtBtn ? txtBtn.textContent.trim() : '';
+              out.editorFont = editor ? getComputedStyle(editor).fontFamily : '';
+              out.editorLineHeight = editor ? getComputedStyle(editor).lineHeight : '';
+              // Switch to direct typing ('入力') and type + mock cloud sync & save
+              txtBtn && txtBtn.click();
+              if (editor) {
+                editor.innerText = 'き・さ・そ・ふ・り\\nわたしは 田中です。';
+                editor.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+              let syncCalledFor = '';
+              if (window.UserProgress) {
+                window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+                window.UserProgress.syncLessonHubForStudent = async (sid) => { syncCalledFor = sid; return { ok: true, bytes: 1234 }; };
+              }
+              const saveRes = await window.LessonHub.saveWhiteboardOnly();
+              const savedRaw = localStorage.getItem('haku_lesson_reviews_0029') || '[]';
+              const savedArr = JSON.parse(savedRaw);
+              out.saveOk = !!(saveRes && saveRes.ok && saveRes.count === 1);
+              out.syncCalledFor = syncCalledFor;
+              out.savedBoardsCount = (savedArr[0] && Array.isArray(savedArr[0].boards)) ? savedArr[0].boards.length : 0;
+              out.savedBoardIsImg = !!(savedArr[0] && savedArr[0].boards && savedArr[0].boards[0] && savedArr[0].boards[0].startsWith('data:image/'));
+              out.albumImgRendered = !!document.querySelector('#sec-board .lhr-wb-stage-canvas img');
+              out.statusText = (document.getElementById('lh-wb-save-status')?.textContent || '').trim();
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = out.headerNavHidden && out.pubPillHidden && out.switchSelectRemoved
+                && out.createBtnText === '板書を作成' && out.createBtnSquare
+                && out.createBtnBg === 'rgb(245, 247, 250)' && out.createBtnBorder === 'rgb(40, 54, 85)'
+                && out.studioOpened && out.textBtnLabel === '入力'
+                && out.editorFont.includes('Klee One') && out.editorLineHeight === '40px'
+                && out.saveOk && out.syncCalledFor === '0029' && out.savedBoardsCount === 1
+                && out.savedBoardIsImg && out.albumImgRendered && out.statusText.includes('クラウド同期済')
+                && out.overflow <= 2;
+              localStorage.clear();
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g235_m__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+
+        _inj_tb235 = """<script>
+        try {
+          localStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+          localStorage.setItem('haku_teacher_student_view_mode', 'false');
+          localStorage.setItem('haku_current_student_id', '0029');
+        } catch(e){}
+        window.__g235T = [];
+        window.addEventListener('error', e => window.__g235T.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { errs: window.__g235T, ok: false };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (typeof toggleWhiteboard === 'function') toggleWhiteboard();
+              await new Promise(r => setTimeout(r, 220));
+              const txtBtn = document.getElementById('le-wb-btn-text');
+              const ed = document.getElementById('wb-direct-text');
+              const sel = document.getElementById('wb-student-sel');
+              const saveBtn = document.getElementById('wb-save-btn');
+              out.textBtnLabel = txtBtn ? txtBtn.textContent.trim() : '';
+              out.editorFont = ed ? getComputedStyle(ed).fontFamily : '';
+              out.editorLineHeight = ed ? getComputedStyle(ed).lineHeight : '';
+              out.saveBtnBg = saveBtn ? getComputedStyle(saveBtn).backgroundColor : '';
+              out.saveBtnSquare = !!(saveBtn && getComputedStyle(saveBtn).borderRadius === '0px');
+              if (sel) sel.value = '0029';
+              // 1) Empty save must be rejected
+              const emptyRes = await window.saveWbPreview();
+              out.emptyRejected = !!(emptyRes && emptyRes.ok === false && emptyRes.reason === 'empty');
+              // 2) Direct lined input + mock cloud sync -> real save into haku_lesson_reviews_0029
+              txtBtn && txtBtn.click();
+              if (ed) {
+                ed.innerText = 'き・さ・そ・り\\nChia sin さんの板書テスト';
+                ed.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+              let syncSid = '';
+              if (window.UserProgress) {
+                window.UserProgress.syncLessonHubForStudent = async (sid) => { syncSid = sid; return { ok: true, bytes: 2048 }; };
+              }
+              const realRes = await window.saveWbPreview();
+              const revs = JSON.parse(localStorage.getItem('haku_lesson_reviews_0029') || '[]');
+              out.realSaveOk = !!(realRes && realRes.ok && realRes.studentId === '0029' && realRes.count === 1);
+              out.syncSid = syncSid;
+              out.savedCount = (revs[0] && Array.isArray(revs[0].boards)) ? revs[0].boards.length : 0;
+              out.savedImgOk = !!(revs[0] && revs[0].boards && revs[0].boards[0] && revs[0].boards[0].startsWith('data:image/'));
+              out.statusTxt = (document.getElementById('le-wb-save-status')?.textContent || '').trim();
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = out.textBtnLabel === '入力'
+                && out.editorFont.includes('Klee One') && out.editorLineHeight === '40px'
+                && out.saveBtnBg === 'rgb(43, 48, 58)' && out.saveBtnSquare
+                && out.emptyRejected && out.realSaveOk && out.syncSid === '0029'
+                && out.savedCount === 1 && out.savedImgOk
+                && out.statusTxt.includes('クラウド同期済') && out.overflow <= 2;
+              localStorage.clear();
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g235_t__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 300);
+        });
+        </script>"""
+
+        class _G235Handler(_hs235.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/mypage_g235.html':
+                    _raw = read_text('mypage.html').replace('</body>', _inj_mp235 + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/01_Stage1/Stage1-Lesson1_g235.html':
+                    _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _inj_tb235 + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+
+        _srv235 = _ss235.ThreadingTCPServer(('127.0.0.1', 0), _G235Handler)
+        _port235 = _srv235.server_address[1]
+        _th235.Thread(target=_srv235.serve_forever, daemon=True).start()
+        try:
+            for _lbl235, _url235, _tag235, _ws235 in (
+                ('MyPage Studio PC', f'http://127.0.0.1:{_port235}/mypage_g235.html?mode=lesson&tab=board&__e2e_test=1', '__g235_m__', '1280,820'),
+                ('MyPage Studio Mob', f'http://127.0.0.1:{_port235}/mypage_g235.html?mode=lesson&tab=board&__e2e_test=1', '__g235_m__', '390,844'),
+                ('Stage1-L1 SplitWB PC', f'http://127.0.0.1:{_port235}/01_Stage1/Stage1-Lesson1_g235.html?__e2e_test=1', '__g235_t__', '1280,820'),
+            ):
+                with tempfile.TemporaryDirectory() as _pd235:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws235}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd235}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', _url235],
+                        capture_output=True, text=True, timeout=35
+                    )
+                _m = re.search(rf'<div id="{_tag235}">([\s\S]*?)</div>', _r.stdout)
+                _res235 = json.loads(_html235.unescape(_m.group(1))) if _m else None
+                if not _res235 or not _res235.get('ok') or _res235.get('errs'):
+                    g235_issues.append(f"実Chrome E2E G235 ({_lbl235}): {_res235}")
+        finally:
+            _srv235.shutdown()
+
+    _register_g_e2e(
+        'G235', tags=('mypage', 'textbooks', 'portal'),
+        hints=('mypage.html', 'app.html', 'js/lesson_hub.js', 'js/lesson_enhancer.js', '01_Stage1/Stage1-Lesson1.html'),
+        issues=g235_issues, run_fn=_e2e_run_G235,
+        only_if_static_ok=True,
+        fail_fn=lambda g235_issues=g235_issues: fail("G235: 全78課テキスト内板書の本保存＆Firestore同期根治・マイページ生徒詳細ヘッダー整理(四角『板書を作成』)・案1×カラー2＆横罫直接入力(Klee One 400) 実Chrome E2E (FIX-251)", "; ".join(g235_issues[:5])),
+        ok_fn=lambda: ok("G235: 全78課テキスト内板書ダミー保存根治＆WebP合成＋Firestoreクラウド同期本実装・マイページ生徒詳細ヘッダー簡素化(旧右上2ボタン/公開ピル/生徒切替撤去＋四角#F5F7FA/#283655『板書を作成』移設)・板書UI案1×カラー2(チャコール無印#2B303A/『入力』/⚙設定集約)・横罫直接入力(Klee One 400/40px) PC1280/スマホ390 実Chrome E2E OK (FIX-251)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

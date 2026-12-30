@@ -1743,16 +1743,24 @@ function addWbPage() {
   c.getContext('2d').clearRect(0, 0, c.width, c.height);
   renderWbPagesBar();
 }
+window.__HAKU_WB_BRIDGE__ = {
+  getPages: () => wbPages,
+  setPages: (arr) => { wbPages = Array.isArray(arr) && arr.length ? arr : [null]; },
+  getPageIdx: () => wbPageIdx,
+  getCfg: () => wbCfg,
+  setSize: (v) => { wbSize = Number(v) || 3.2; },
+  getSize: () => wbSize,
+  getTool: () => wbTool,
+  getColor: () => wbColor,
+  getLessonMeta: () => (typeof LESSON_DATA !== 'undefined' ? LESSON_DATA : null),
+  getScopeKey: () => (typeof wbActiveScopeKey !== 'undefined' ? wbActiveScopeKey : '')
+};
 function saveWbPreview() {
-  const sel = document.getElementById('wb-student-sel');
-  const selfLbl = document.getElementById('wb-self-label');
+  if (typeof window.__HAKU_SAVE_SPLIT_WB__ === 'function') {
+    return window.__HAKU_SAVE_SPLIT_WB__();
+  }
   const btn = document.getElementById('wb-save-btn');
-  const orig = btn.innerHTML;
-  const targetText = (sel && sel.style.display !== 'none' && sel.selectedIndex >= 0 && sel.options[sel.selectedIndex])
-    ? sel.options[sel.selectedIndex].text
-    : (selfLbl ? selfLbl.textContent : 'My Board');
-  btn.textContent = 'Saved ✓' + (targetText ? ' (' + targetText + ')' : '');
-  setTimeout(() => { btn.innerHTML = orig; }, 1800);
+  if (btn) btn.textContent = '読込中...';
 }
 function resizeWbCanvas() {
   const c = document.getElementById('wb-canvas');
@@ -3483,8 +3491,7 @@ if (urlParams.get('print') === '1') {
 </script>
 <script src="../auth.js"></script>
 <script src="../user_progress.js"></script>
-<script src="../js/lesson_enhancer.js">
-window.addEventListener('DOMContentLoaded', () => { try { syncWbStudentIsolation(); } catch(e){} }); window.addEventListener('haku-auth-synced', () => { try { syncWbStudentIsolation(); } catch(e){} });
-</script>
+<script src="../js/lesson_enhancer.js"></script>
+<script>window.addEventListener('DOMContentLoaded', () => { try { syncWbStudentIsolation(); } catch(e){} }); window.addEventListener('haku-auth-synced', () => { try { syncWbStudentIsolation(); } catch(e){} });</script>
 </body>
 </html>
