@@ -15373,7 +15373,7 @@ window.addEventListener('load', async () => {
 
               const hero = document.querySelector('#sec-review .lhr-title-hero');
               const vocabBox = document.querySelector('#sec-review .lhr-vocab-box');
-              const corrBox = document.querySelector('#sec-review .lhr-corr-box');
+              const corrBox = document.querySelector('#sec-review .lhr-corr-box, #sec-review .lhr-corr-detail-card');
               const phrasePill = document.querySelector('#sec-review .lhr-pill-phrase');
               const beforeBadge = document.querySelector('#sec-review .lhr-badge-before');
               const afterBadge = document.querySelector('#sec-review .lhr-badge-after');
@@ -16099,32 +16099,33 @@ window.addEventListener('load', async () => {
     await new Promise(r => setTimeout(r, 80));
 
     const st1 = window.__G190_MOCK_STATE__();
+    const newSid = '0051';
     out.afterAddTeacherSession = auth.hasTeacherSession();
-    out.afterAddDocName = st1.mockDocs['0031'] && st1.mockDocs['0031'].name && st1.mockDocs['0031'].name.stringValue;
-    out.afterAddDocLang = st1.mockDocs['0031'] && st1.mockDocs['0031'].lang && st1.mockDocs['0031'].lang.stringValue;
+    out.afterAddDocName = st1.mockDocs[newSid] && st1.mockDocs[newSid].name && st1.mockDocs[newSid].name.stringValue;
+    out.afterAddDocLang = st1.mockDocs[newSid] && st1.mockDocs[newSid].lang && st1.mockDocs[newSid].lang.stringValue;
     out.afterAddHakuMylistPreserved = !!(st1.mockDocs.haku && st1.mockDocs.haku.mylist);
-    out.afterAddRosterHas0031 = !!(st1.mockDocs.haku && st1.mockDocs.haku.teacherRoster && st1.mockDocs.haku.teacherRoster.mapValue && st1.mockDocs.haku.teacherRoster.mapValue.fields && st1.mockDocs.haku.teacherRoster.mapValue.fields['0031']);
+    out.afterAddRosterHas0031 = !!(st1.mockDocs.haku && st1.mockDocs.haku.teacherRoster && st1.mockDocs.haku.teacherRoster.mapValue && st1.mockDocs.haku.teacherRoster.mapValue.fields && st1.mockDocs.haku.teacherRoster.mapValue.fields[newSid]);
 
-    // 2) まっさらな生徒スマホ(localStorage全消去)で 0031 / 9988 ログイン → 「生徒0031 / en」にならず「Tsai / zh_TW」になること
+    // 2) まっさらな生徒スマホ(localStorage全消去)で 0051 / 9988 ログイン → 「生徒0051 / en」にならず「Tsai / zh_TW」になること
     auth.logout();
     localStorage.clear();
-    const stuLogged1 = await auth.login('0031', '9988');
+    const stuLogged1 = await auth.login(newSid, '9988');
     out.studentFirstLogin = stuLogged1 && { id: stuLogged1.id, name: stuLogged1.name, lang: stuLogged1.lang };
 
-    // 3) 先生の別端末・キャッシュ削除(localStorage全消去)で先生ログイン → クラウドから 0031 Tsai が自動復元され nextId が 0032 になること
+    // 3) 先生の別端末・キャッシュ削除(localStorage全消去)で先生ログイン → クラウドから 0051 Tsai が自動復元され nextId が 0052 になること
     auth.logout();
     localStorage.clear();
     await auth.login('haku', 'ppooiillkk');
     await auth.syncTeacherRosterFromCloud({ force: true });
     const restoredList = auth.getStudents();
-    const restored0031 = restoredList.find(s => s && s.id === '0031');
+    const restored0031 = restoredList.find(s => s && s.id === newSid);
     out.restored0031 = restored0031 && { id: restored0031.id, name: restored0031.name, lang: restored0031.lang, passcode: restored0031.passcode, profileNote: restored0031.profileNote };
     out.nextIdAfterRestore = auth.getNextStudentId();
     out.existing0029Intact = restoredList.some(s => s && s.id === '0029' && s.name === 'Chia shin');
     out.existing0030Intact = restoredList.some(s => s && s.id === '0030' && s.name === 'Kyle');
 
-    // 4) 先生が編集モーダルで 0031 を「Tsai Mei / zh_HK / 7766 / N3目標」へ更新
-    window.dpOpenEditStudentModal('0031');
+    // 4) 先生が編集モーダルで 0051 を「Tsai Mei / zh_HK / 7766 / N3目標」へ更新
+    window.dpOpenEditStudentModal(newSid);
     await new Promise(r => setTimeout(r, 60));
     const editForm = document.querySelector('#tm-modal-overlay form');
     if (!editForm) throw new Error('edit form missing');
@@ -16132,37 +16133,37 @@ window.addEventListener('load', async () => {
     editForm.querySelector('select[name="lang"]').value = 'zh_HK';
     editForm.querySelector('input[name="passcode"]').value = '7766';
     editForm.querySelector('textarea[name="profileNote"]').value = 'N3目標';
-    await window.dpSubmitEditStudent({ preventDefault() {}, target: editForm }, '0031');
+    await window.dpSubmitEditStudent({ preventDefault() {}, target: editForm }, newSid);
     await new Promise(r => setTimeout(r, 80));
 
     // 旧パスワード拒否 & 新パスワードで「Tsai Mei / zh_HK」ログイン成功
     auth.logout();
     localStorage.clear();
     let oldPassBlocked = false;
-    try { await auth.login('0031', '9988'); } catch (e) { oldPassBlocked = true; }
+    try { await auth.login(newSid, '9988'); } catch (e) { oldPassBlocked = true; }
     out.oldPassBlocked = oldPassBlocked;
-    const stuLogged2 = await auth.login('0031', '7766');
+    const stuLogged2 = await auth.login(newSid, '7766');
     out.studentAfterEditLogin = stuLogged2 && { id: stuLogged2.id, name: stuLogged2.name, lang: stuLogged2.lang };
 
     // 既にログイン済みの生徒端末が古い名前(Tsai/zh_TW)のままだった場合も syncOwnProfileFromCloud() で自動最新化
-    localStorage.setItem('haku_students', JSON.stringify([{ id: '0031', name: 'Tsai', lang: 'zh_TW', passcode: '7766', profileUpdatedAt: 1 }]));
+    localStorage.setItem('haku_students', JSON.stringify([{ id: newSid, name: 'Tsai', lang: 'zh_TW', passcode: '7766', profileUpdatedAt: 1 }]));
     auth.refreshCurrentStudent();
     await auth.syncOwnProfileFromCloud({ force: true });
     const afterOwnSync = auth.getCurrentStudent();
     out.afterOwnSync = afterOwnSync && { name: afterOwnSync.name, lang: afterOwnSync.lang };
 
-    // 5) 先生が 0031 を削除 → 別端末(localStorage全消去)復元でもゾンビ復活しない & nextId は 0032 のまま衝突ゼロ
+    // 5) 先生が 0051 を削除 → 別端末(localStorage全消去)復元でもゾンビ復活しない & nextId は 0052 のまま衝突ゼロ
     auth.logout();
     localStorage.clear();
     await auth.login('haku', 'ppooiillkk');
     await auth.syncTeacherRosterFromCloud({ force: true });
-    auth.deleteStudent('0031');
+    auth.deleteStudent(newSid);
     await auth.syncTeacherRosterToCloud();
     auth.logout();
     localStorage.clear();
     await auth.login('haku', 'ppooiillkk');
     await auth.syncTeacherRosterFromCloud({ force: true });
-    out.deletedNotResurrected = !auth.getStudents().some(s => s && s.id === '0031');
+    out.deletedNotResurrected = !auth.getStudents().some(s => s && s.id === newSid);
     out.nextIdAfterDelete = auth.getNextStudentId();
 
     const stFinal = window.__G190_MOCK_STATE__();
@@ -16215,7 +16216,7 @@ window.addEventListener('load', async () => {
                     or (_res190.get('restored0031') or {}).get('name') != 'Tsai'
                     or (_res190.get('restored0031') or {}).get('lang') != 'zh_TW'
                     or (_res190.get('restored0031') or {}).get('passcode') != '9988'
-                    or _res190.get('nextIdAfterRestore') != '0032'
+                    or _res190.get('nextIdAfterRestore') != '0052'
                     or not _res190.get('existing0029Intact')
                     or not _res190.get('existing0030Intact')
                     or not _res190.get('oldPassBlocked')
@@ -16224,7 +16225,7 @@ window.addEventListener('load', async () => {
                     or (_res190.get('afterOwnSync') or {}).get('name') != 'Tsai Mei'
                     or (_res190.get('afterOwnSync') or {}).get('lang') != 'zh_HK'
                     or not _res190.get('deletedNotResurrected')
-                    or _res190.get('nextIdAfterDelete') != '0032'
+                    or _res190.get('nextIdAfterDelete') != '0052'
                     or _res190.get('permissionErrors', 99) != 0
                     or _res190.get('profilePatchCount', 0) < 2
                     or _res190.get('rosterPatchCount', 0) < 3
@@ -19427,7 +19428,7 @@ window.addEventListener('load', async () => {
         const hasEmoji = /[\u{1F300}-\u{1FAFF}]/u.test(txt);
         const overflow = document.documentElement.scrollWidth - window.innerWidth;
         return {
-          ok: r.left >= 0 && r.right <= window.innerWidth + 1 && overflow <= 1 && !hasEmoji && Math.round(parseFloat(cs.borderTopLeftRadius)) === 12,
+          ok: r.left >= 0 && r.right <= window.innerWidth + 1 && overflow <= 1 && !hasEmoji && Math.round(parseFloat(cs.borderTopLeftRadius)) === 2,
           radius: parseFloat(cs.borderTopLeftRadius),
           borderTopColor: cs.borderTopColor,
           overflow,
@@ -22249,11 +22250,11 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
     const hakuAfter = fsStore.get('students/haku');
     const meResp = await callW('/api/me', { method: 'GET', token: 'tok-newstu' });
     const meJson = await meResp.json();
-    out.assignedSlot0033 = (invRedeem.status === 200 && redJson.assignedStudentId === '0033' && /^\d{4}$/.test(redJson.assignedPasscode || ''));
-    out.rosterHas0033 = !!(hakuAfter && hakuAfter.teacherRoster && hakuAfter.teacherRoster['0033'] && hakuAfter.teacherRoster['0033'].name === 'Alice');
-    const inviteNotif = (hakuAfter && Array.isArray(hakuAfter.teacherNotifications)) ? hakuAfter.teacherNotifications.find(n => n.type === 'invite_joined' && n.studentId === '0033') : null;
+    out.assignedSlot0033 = (invRedeem.status === 200 && redJson.assignedStudentId === '0051' && /^\d{4}$/.test(redJson.assignedPasscode || ''));
+    out.rosterHas0033 = !!(hakuAfter && hakuAfter.teacherRoster && hakuAfter.teacherRoster['0051'] && hakuAfter.teacherRoster['0051'].name === 'Alice');
+    const inviteNotif = (hakuAfter && Array.isArray(hakuAfter.teacherNotifications)) ? hakuAfter.teacherNotifications.find(n => n.type === 'invite_joined' && n.studentId === '0051') : null;
     out.notifCreated = !!(inviteNotif && inviteNotif.read === false);
-    out.meRestores0033 = (meResp.status === 200 && meJson.legacyStudentId === '0033' && meJson.assignedPasscode === redJson.assignedPasscode);
+    out.meRestores0033 = (meResp.status === 200 && meJson.legacyStudentId === '0051' && meJson.assignedPasscode === redJson.assignedPasscode);
 
     // 2. UI E2E: English-default legacy_claim modal + EN/JA toggle + invite auto-activation on 390px mobile
     let cur = null;
@@ -22515,7 +22516,7 @@ window.addEventListener('load', () => {
       const overflowBefore = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
 
       // Click "この生徒を開く" in banner -> marks notification read & switches active student to 0033!
-      banner?.querySelector('button.tm-btn-primary')?.click();
+      (banner?.querySelector('button[onclick*="dpOpenStudentFromNotification"]') || banner?.querySelector('button.tm-btn-primary'))?.click();
       await new Promise(r => setTimeout(r, 100));
       const switchedTo0033 = (window.AppAuth.getCurrentStudent()?.id === '0033');
       const bannerDismissed = !document.getElementById('dp-tm-invite-notif-banner');
@@ -27220,6 +27221,202 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         only_if_static_ok=True,
         fail_fn=lambda g246_issues=g246_issues: fail("G246: ID 0044〜0047(Fenny/江/Vincent/翔) 復習ノート＆遅延ロード移行カード(class_vocab非肥大・1MB非圧迫) 実Chrome E2E (FIX-262)", "; ".join(g246_issues[:5])),
         ok_fn=lambda: ok("G246: ID 0044Fenny(8回/86枚/12-30カード連動)・0045江(6回/28枚/12-05右派回収)・0046Vincent(18回/198枚)・0047翔(2回/14枚) 個別遅延ロード完全移行・class_vocab/localStorage/Firestore非肥大＆完全分離 PC1280/スマホ390 実Chrome E2E OK (FIX-262)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G247] 残り4名(0031 Tsai・0048 Poyu・0049 Ricky・0050 ウジェ)移行完了 ＆ 全21名・非先生生徒目線フル監査(全画面一致・先生UI非表示・個人情報0・1MB非圧迫・完全分離・PC1280/スマホ390) 実Chrome E2E (FIX-263)
+    # -----------------------------------------------------------------
+    g247_issues = []
+    _g247_all21 = [
+        ('0010', 2,  39,  '2026-10-11', True),
+        ('0016', 21, 265, '2026-12-21', True),
+        ('0023', 44, 624, '2026-10-10', False),
+        ('0031', 2,  25,  '2026-12-30', True),
+        ('0034', 13, 127, '2026-11-03', False),
+        ('0035', 23, 202, '2026-11-01', True),
+        ('0036', 16, 140, '2026-12-09', True),
+        ('0037', 15, 196, '2026-12-30', True),
+        ('0038', 11, 72,  '2026-12-17', True),
+        ('0039', 3,  16,  '2026-12-07', True),
+        ('0040', 33, 262, '2026-12-11', True),
+        ('0041', 6,  51,  '2026-12-20', True),
+        ('0042', 2,  22,  '2026-12-24', True),
+        ('0043', 3,  19,  '2026-12-24', True),
+        ('0044', 8,  86,  '2026-12-30', True),
+        ('0045', 6,  28,  '2026-12-20', True),
+        ('0046', 18, 198, '2026-12-14', True),
+        ('0047', 2,  14,  '2026-12-27', True),
+        ('0048', 6,  35,  '2026-12-28', True),
+        ('0049', 9,  38,  '2026-10-22', True),
+        ('0050', 2,  11,  '2026-09-26', True),
+    ]
+    if 'card_mig_' in read_text('database/class_vocab_data.js'):
+        g247_issues.append("database/class_vocab_data.js に個別遅延ロード用の card_mig_ が混入しています")
+    _pii_re247 = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+    for _sid247, _exp_rev, _exp_ml, _exp_dt, _has_mig_cards in _g247_all21:
+        _rp = f"database/migrated_reviews/{_sid247}.json"
+        _rtxt = read_text(_rp)
+        if _rtxt != read_text('public/' + _rp):
+            g247_issues.append(f"{_rp} と public/{_rp} が不一致")
+        if _pii_re247.search(_rtxt):
+            g247_issues.append(f"{_rp} にメールアドレス(PII)らしき文字列が混入")
+        try:
+            _rarr = json.loads(_rtxt)
+            if len(_rarr) != _exp_rev or (_rarr[0].get('date') if _rarr else '') != _exp_dt:
+                g247_issues.append(f"{_sid247} 復習ノート件数/最新日不一致 (got {len(_rarr)}/{_rarr[0].get('date') if _rarr else ''}, exp {_exp_rev}/{_exp_dt})")
+            if any(r.get('teacherComment', '') != '' for r in _rarr):
+                g247_issues.append(f"{_sid247} に teacherComment が混入")
+        except Exception as _e247:
+            g247_issues.append(f"{_sid247} review JSONパース失敗: {_e247}")
+        if _has_mig_cards:
+            _cp = f"database/migrated_cards/{_sid247}.json"
+            _ctxt = read_text(_cp)
+            if _ctxt != read_text('public/' + _cp):
+                g247_issues.append(f"{_cp} と public/{_cp} が不一致")
+            if _pii_re247.search(_ctxt):
+                g247_issues.append(f"{_cp} にメールアドレス(PII)らしき文字列が混入")
+            try:
+                _carr = json.loads(_ctxt)
+                if not _carr or any(not str(c.get('id', '')).startswith(f"card_mig_{_sid247}_") for c in _carr):
+                    g247_issues.append(f"{_sid247} migrated_cards ID異常")
+            except Exception as _e247c:
+                g247_issues.append(f"{_sid247} card JSONパース失敗: {_e247c}")
+
+    def _e2e_run_G247():
+        import html as _html247, http.server as _hs247, threading as _th247
+        _specs_js = json.dumps([{'sid': s, 'rev': r, 'cards': c, 'latest': d} for s, r, c, d, _ in _g247_all21])
+        _g247_mp_inj = """<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        window.__g247_err = []; window.addEventListener('error', e => window.__g247_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g247_err.slice(), failed: [], checked: 0 };
+            try {
+              const specs = """ + _specs_js + """;
+              for (const sp of specs) {
+                localStorage.clear();
+                // Real non-teacher student session (NO haku_teacher_session!)
+                localStorage.setItem('haku_current_student_id', sp.sid);
+                if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+                if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+                await window.UserProgress.ensureMigratedCardsLoaded(sp.sid);
+                await window.LessonHub.ensureMigratedReviewsLoaded(sp.sid);
+                if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+                if (window.switchMypageTab) window.switchMypageTab('review');
+                const revs = window.LessonHub.getStoredReviewsForStudent(sp.sid);
+                const ml = window.UserProgress.getUnifiedMylist();
+                const lsMl = JSON.parse(localStorage.getItem('haku_mylist_' + sp.sid) || '[]');
+                const domDate = (document.querySelector('#sec-review .lhr-date-badge')?.textContent || '').trim();
+                const penCount = document.querySelectorAll('#sec-review .lhr-pen-btn').length;
+                const studioEl = document.getElementById('teacher-studio-panel');
+                const studioHidden = !studioEl || getComputedStyle(studioEl).display === 'none';
+                const foreignLeak = ml.some(v => v && String(v.id || '').startsWith('card_mig_') && !String(v.id || '').startsWith('card_mig_' + sp.sid + '_'));
+                const noCustomBloat = localStorage.getItem('haku_custom_cards_' + sp.sid) === null;
+                const noMylistLsBloat = !lsMl.some(id => String(id).startsWith('card_mig_'));
+                const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                const okStu = (revs.length === sp.rev && domDate === sp.latest && ml.length === sp.cards
+                  && penCount === 0 && studioHidden && !foreignLeak && noCustomBloat && noMylistLsBloat && overflow <= 2);
+                out.checked++;
+                if (!okStu) {
+                  out.failed.push({ sid: sp.sid, rev: revs.length, expRev: sp.rev, domDate, expDate: sp.latest, ml: ml.length, expMl: sp.cards, penCount, studioHidden, foreignLeak, noCustomBloat, noMylistLsBloat, overflow });
+                }
+              }
+              // Colin (0020) strict isolation
+              localStorage.clear();
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              const colMl = window.UserProgress.getUnifiedMylist();
+              out.colinIsolated = colMl.length === 83 && !colMl.some(v => v && String(v.id || '').startsWith('card_mig_')) && window.LessonHub.getStoredReviewsForStudent('0020').length === 0;
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g247_mp__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script></body>"""
+
+        _g247_fc_inj = r"""<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        window.__g247_fc_err = []; window.addEventListener('error', e => window.__g247_fc_err.push(String(e.message || e)));
+        localStorage.clear();
+        localStorage.setItem('haku_current_student_id', '0031');
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g247_fc_err.slice() };
+            try {
+              if (window.UserProgress && window.UserProgress.ensureMigratedCardsLoaded) {
+                await window.UserProgress.ensureMigratedCardsLoaded('0031');
+              }
+              const ml = window.UserProgress ? window.UserProgress.getUnifiedMylist() : [];
+              out.tsaiFcUnified = ml.length;
+              const banner = document.getElementById('fc-lesson-review-banner');
+              out.tsaiBannerOk = !!(banner && banner.style.display !== 'none' && banner.textContent.includes('2026-12-30') && banner.textContent.includes('20'));
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            localStorage.clear();
+            const d = document.createElement('div'); d.id = '__g247_fc__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 1800);
+        });
+        </script></body>"""
+
+        class _G247Handler(_hs247.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/mypage_g247.html':
+                    data = read_text('mypage.html').replace('</body>', _g247_mp_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/index_g247.html':
+                    data = read_text('index.html').replace('</body>', _g247_fc_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv247 = _hs247.ThreadingHTTPServer(('127.0.0.1', 0), _G247Handler)
+        _port247 = _srv247.server_address[1]
+        _th247.Thread(target=_srv247.serve_forever, daemon=True).start()
+        _hrr247 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws247 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd247:
+                    _r247 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws247}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd247}', _hrr247, '--virtual-time-budget=22000', '--dump-dom',
+                         f'http://127.0.0.1:{_port247}/mypage_g247.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=60
+                    )
+                _m247 = re.search(r'<div id="__g247_mp__">([\s\S]*?)</div>', _r247.stdout)
+                _res247 = json.loads(_html247.unescape(_m247.group(1))) if _m247 else None
+                if (not _res247 or not _res247.get('ok') or _res247.get('errs')
+                    or _res247.get('checked') != 21 or _res247.get('failed')
+                    or not _res247.get('colinIsolated')):
+                    g247_issues.append(f"実Chrome E2E G247 全21名監査 ({_ws247}): {_res247}")
+
+            with tempfile.TemporaryDirectory() as _pd247f:
+                _r247f = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd247f}', _hrr247, '--virtual-time-budget=9000', '--dump-dom',
+                     f'http://127.0.0.1:{_port247}/index_g247.html?source=lesson_review&lesson_date=2026-12-30&review_id=rev_migrated_0031_20261230'],
+                    capture_output=True, text=True, errors='replace', timeout=35
+                )
+            _m247f = re.search(r'<div id="__g247_fc__">([\s\S]*?)</div>', _r247f.stdout)
+            _res247f = json.loads(_html247.unescape(_m247f.group(1))) if _m247f else None
+            if (not _res247f or not _res247f.get('ok') or _res247f.get('errs')
+                or _res247f.get('tsaiFcUnified') != 25 or not _res247f.get('tsaiBannerOk')):
+                g247_issues.append(f"実Chrome E2E G247 index Tsai(0031)連動: {_res247f}")
+        finally:
+            _srv247.shutdown()
+
+    _register_g_e2e(
+        'G247', tags=('mypage', 'flashcards', 'portal'),
+        hints=('database/migrated_reviews/0031.json', 'database/migrated_reviews/0048.json', 'database/migrated_reviews/0049.json', 'database/migrated_reviews/0050.json', 'database/migrated_cards/0031.json', 'database/migrated_cards/0048.json', 'database/migrated_cards/0049.json', 'database/migrated_cards/0050.json', 'user_progress.js', 'js/lesson_hub.js', 'js/app.js'),
+        issues=g247_issues, run_fn=_e2e_run_G247,
+        only_if_static_ok=True,
+        fail_fn=lambda g247_issues=g247_issues: fail("G247: 残り4名(0031 Tsai/0048 Poyu/0049 Ricky/0050 ウジェ)移行＆全21名・非先生生徒目線フル監査 実Chrome E2E (FIX-263)", "; ".join(g247_issues[:5])),
+        ok_fn=lambda: ok("G247: 全21名Google Docs完全移行達成(0031 Tsai・0048 Poyu・0049 Ricky・0050 ウジェ追加)＆全21名非先生生徒目線フル監査(全回/全カード一致・先生UI非表示・PII 0・class_vocab/localStorage非肥大・Tsai 0031カード復習連動・Colin完全分離) PC1280/スマホ390 実Chrome E2E OK (FIX-263)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

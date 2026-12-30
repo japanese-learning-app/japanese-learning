@@ -21447,7 +21447,7 @@
       } catch (e) {}
       const hasMigratedRev = (window.LessonHub && typeof window.LessonHub.hasMigratedReviewsForStudent === 'function' && window.LessonHub.hasMigratedReviewsForStudent(sid))
         || (window.UserProgress && typeof window.UserProgress.hasMigratedCardsForStudent === 'function' && window.UserProgress.hasMigratedCardsForStudent(sid))
-        || ['0010', '0016', '0023', '0034', '0035', '0036', '0037', '0038', '0039', '0040', '0041', '0042', '0043', '0044', '0045', '0046', '0047'].includes(sid)
+        || ['0010', '0016', '0023', '0031', '0034', '0035', '0036', '0037', '0038', '0039', '0040', '0041', '0042', '0043', '0044', '0045', '0046', '0047', '0048', '0049', '0050'].includes(sid)
         || cleanRevId.startsWith('rev_migrated_');
       if (!matchedRev && hasMigratedRev) {
         window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__ = window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__ || {};

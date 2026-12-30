@@ -86,6 +86,7 @@
   const MIGRATED_CARDS_MANIFEST = {
     '0010': '20261231',
     '0016': '20261231',
+    '0031': '20261231',
     '0035': '20261231',
     '0036': '20261231',
     '0037': '20261231',
@@ -98,7 +99,10 @@
     '0044': '20261231',
     '0045': '20261231',
     '0046': '20261231',
-    '0047': '20261231'
+    '0047': '20261231',
+    '0048': '20261231',
+    '0049': '20261231',
+    '0050': '20261231'
   };
   const MIGRATED_CARDS_CACHE = (typeof window !== 'undefined')
     ? (window.__HAKU_MIGRATED_CARDS_CACHE__ = window.__HAKU_MIGRATED_CARDS_CACHE__ || {})
@@ -3060,13 +3064,31 @@
           Object.keys(plan.mainPayload).forEach(k => { fields[k] = toFirestoreValue(plan.mainPayload[k]); });
           const mask = Object.keys(plan.mainPayload).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
           const bodyStr = JSON.stringify({ fields });
-          const patchResp = await fetchRest(`${baseUrl}?${mask}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            keepalive: bodyStr.length < 58000,
-            body: bodyStr
-          });
+          const useKeepalive = bodyStr.length < 58000;
+          let patchResp;
+          try {
+            patchResp = await fetchRest(`${baseUrl}?${mask}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              keepalive: useKeepalive,
+              body: bodyStr
+            });
+          } catch (patchErr) {
+            const isAbort = Boolean(patchErr && (patchErr.name === 'AbortError' || patchErr.code === 'timeout' || String(patchErr.message || '').toLowerCase().includes('abort')));
+            if (useKeepalive && !isAbort) {
+              // Chrome's 64KB aggregate keepalive quota can reject rapid consecutive PATCHes with TypeError: Failed to fetch; retry immediately without keepalive.
+              patchResp = await fetchRest(`${baseUrl}?${mask}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: false,
+                body: bodyStr
+              });
+            } else {
+              throw patchErr;
+            }
+          }
           if (patchResp && patchResp.ok) {
+            try { await patchResp.text(); } catch (e) {}
             return { ok: true, status: patchResp.status, bytes: plan.estBytes };
           }
           let errTxt = '';
