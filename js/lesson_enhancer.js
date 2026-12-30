@@ -1412,7 +1412,7 @@
       var dateVal = getLocalIsoDateStr();
       var br = getBridge();
       var lmeta = (br && typeof br.getLessonMeta === 'function') ? br.getLessonMeta() : null;
-      var lessonTitle = (lmeta && lmeta.title_plain) ? (String(lmeta.title_plain) + '（板書）') : (dateVal + ' テキスト授業の板書');
+      var lessonTitle = '';
       var lid = getLessonIdFromPath();
       var lessonTag = lid ? ('Lesson ' + lid) : 'テキスト授業';
 
@@ -1466,8 +1466,17 @@
         list = list.filter(function (r) { return !r.isSample && r.id !== 'rev_sample_20261129'; });
       }
 
-      var existingSameDay = list.find(function (r) { return r && r.date === dateVal && !r.isSample; });
+      var isBoardOnlyRec = function (r) {
+        if (!r || typeof r !== 'object') return false;
+        if (r.entryKind === 'board') return true;
+        var hasV = Array.isArray(r.vocab) && r.vocab.length > 0;
+        var hasG = Array.isArray(r.grammar) && r.grammar.length > 0;
+        var hasC = String(r.teacherComment || '').trim().length > 0;
+        return !hasV && !hasG && !hasC && Array.isArray(r.boards) && r.boards.length > 0;
+      };
+      var existingSameDay = list.find(function (r) { return r && r.date === dateVal && !r.isSample && isBoardOnlyRec(r); });
       if (existingSameDay) {
+        existingSameDay.entryKind = 'board';
         existingSameDay.boards = (Array.isArray(existingSameDay.boards) ? existingSameDay.boards : []).concat(finalPages);
         existingSameDay.updatedAt = Date.now();
         var tags = Array.isArray(existingSameDay.tags) ? existingSameDay.tags.slice() : [];
@@ -1479,6 +1488,7 @@
           id: 'rev_wb_' + Date.now(),
           date: dateVal,
           title: lessonTitle,
+          entryKind: 'board',
           updatedAt: Date.now(),
           tags: [lessonTag, '板書ノート'],
           vocab: [],

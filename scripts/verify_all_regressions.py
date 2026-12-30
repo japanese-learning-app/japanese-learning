@@ -1097,8 +1097,9 @@ window.addEventListener('load', function() {
       if (window.LessonHub) {
         window.LessonHub.switchReviewSubTab('grammar');
         out.details.grammarRendered = document.getElementById('sec-review').textContent.indexOf('看護師をしています') >= 0;
-        window.LessonHub.switchReviewSubTab('board');
-        out.details.boardRendered = !!document.querySelector('#sec-review .lh-board-frame img');
+        window.switchMypageTab('board');
+        out.details.boardRendered = !!document.querySelector('#sec-board .lhr-wb-stage-canvas img');
+        window.switchMypageTab('review');
         window.LessonHub.switchReviewSubTab('vocab');
         // Test Calendar View Switcher in Left Sidebar (FIX-014)
         window.LessonHub.setSidebarViewMode('calendar');
@@ -17162,7 +17163,7 @@ window.addEventListener('load', async () => {
         if _a195 != _b195:
             g195_issues.append(f"ミラー不一致: {_lbl195}")
 
-    for _tok195 in ('serializeReviewToEditableJson(', 'exportReviewAsJson(', 'openEditReviewInPortal(', "'lesson_review'", "'lesson_date'", "'review_id'", 'この復習ノートを編集'):
+    for _tok195 in ('serializeReviewToEditableJson(', 'exportReviewAsJson(', 'openEditReviewInPortal(', 'openInlineEditModal(', "'lesson_review'", "'lesson_date'", "'review_id'", 'lhr-pen-btn'):
         if _tok195 not in _lh195:
             g195_issues.append(f"js/lesson_hub.js に必須機能 '{_tok195}' が欠落")
     for _tok195 in ('launchLessonReviewStudyDeck(', 'fc-lesson-review-banner', 'btnClearLessonReviewScope', "urlParams.get('lesson_date')"):
@@ -17206,7 +17207,7 @@ window.addEventListener('load', async () => {
               const cta = document.querySelector('#sec-review a.lhr-hero-cta');
               out.ctaHref = cta ? cta.getAttribute('href') : '';
               const secTxt = document.getElementById('sec-review')?.textContent || '';
-              out.hasTeacherEditBtn = secTxt.includes('この復習ノートを編集');
+              out.hasTeacherEditBtn = !!document.querySelector('#sec-review .lhr-pen-btn') && !secTxt.includes('この復習ノートを編集');
               out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
               out.ok = true;
             } catch (e) { out.errs.push(String(e)); }
@@ -25996,6 +25997,229 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         only_if_static_ok=True,
         fail_fn=lambda g239_issues=g239_issues: fail("G239: Arun(0023・44回/594語＋差分84カード)＆Sin Lin(0034・13回/128語＋全127カード) Google Docs復習ノート＆フラッシュカード移行 実Chrome E2E (FIX-255)", "; ".join(g239_issues[:5])),
         ok_fn=lambda: ok("G239: Arun(0023・44回/594語＋差分84枚)＆Sin Lin(0034・13回[タブ25統合14語]/128語＋全127枚) 復習ノート遅延ロード・Firestore/localStorage非肥大・編集/削除オーバーライド・カードで復習連動・Colin(0020)完全分離 PC1280/スマホ390 実Chrome E2E OK (FIX-255)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G240] 復習ノート↔板書の完全分離・タイトル色(#1E5A99)/15px＆自動仮タイトル空欄化・先生専用ペンマーク編集クイックメニュー＆赤色ゼロ左メニュー2カラム詳細モーダル＆確認付き削除 (FIX-256)
+    # -----------------------------------------------------------------
+    g240_issues = []
+    _lh240 = read_text('js/lesson_hub.js')
+    _pub_lh240 = read_text('public/js/lesson_hub.js')
+    _le240 = read_text('js/lesson_enhancer.js')
+    _pub_le240 = read_text('public/js/lesson_enhancer.js')
+    _mp240 = read_text('mypage.html')
+    _pub_mp240 = read_text('public/mypage.html')
+    _app240 = read_text('app.html')
+    _pub_app240 = read_text('public/app.html')
+    _mob_app240 = read_text('📱_日本語学習アプリ.html')
+    for _lbl240, _a240, _b240 in (
+        ('js/lesson_hub.js ↔ public/js/lesson_hub.js', _lh240, _pub_lh240),
+        ('js/lesson_enhancer.js ↔ public/js/lesson_enhancer.js', _le240, _pub_le240),
+        ('mypage.html ↔ public/mypage.html', _mp240, _pub_mp240),
+        ('app.html ↔ public/app.html', _app240, _pub_app240),
+        ('app.html ↔ 📱_日本語学習アプリ.html', _app240, _mob_app240),
+    ):
+        if _a240 != _b240:
+            g240_issues.append(f"ミラー不一致: {_lbl240}")
+    for _tok240 in ('normalizeDisplayTitle(', 'hasReviewNoteContent(', 'isBoardOnlyEntry(', 'buildQuickMenuHtml(', 'renderEditModalOverlay(', 'saveQuickTitle()', 'saveInlineEditModal()', 'deleteBoardDay(', '本当に削除していいですか？', 'placeholder="タイトルなし"'):
+        if _tok240 not in _lh240:
+            g240_issues.append(f"js/lesson_hub.js に必須機能 '{_tok240}' が欠落")
+    for _forb240 in ('この復習ノートを編集', 'この復習ノートを削除', '空欄なら非表示', 'AIが自動設定したタイトルの調整や'):
+        if _forb240 in _lh240:
+            g240_issues.append(f"js/lesson_hub.js に撤去対象の文言 '{_forb240}' が残存")
+    if 'font-size: 15px; font-weight: 800; color: #1E5A99;' not in _lh240:
+        g240_issues.append("js/lesson_hub.js の .lhr-hero-title が 15px / #1E5A99 になっていません")
+    # Zero red check inside inline pen popover & 2-column edit modal blocks
+    _qm_idx240 = _lh240.find('function buildQuickMenuHtml(')
+    _rev_idx240 = _lh240.find('function renderLessonReviewSection(')
+    if _qm_idx240 >= 0 and _rev_idx240 > _qm_idx240:
+        _modal_code240 = _lh240[_qm_idx240:_rev_idx240]
+        for _red240 in ('#DC2626', '#FEF2F2', '#FECACA', '#B91C1C', '#EF4444'):
+            if _red240.lower() in _modal_code240.lower():
+                g240_issues.append(f"ペンマーク編集UI内に禁止赤色 {_red240} が混入")
+
+    def _e2e_run_G240(g240_issues=g240_issues):
+        import http.server as _hs240, threading as _th240, html as _html240
+        _g240_inj = r"""<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        try {
+          localStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_current_student_id', '0029');
+          localStorage.setItem('haku_ui_lang', 'ja');
+          const tinyWebp1 = 'data:image/webp;base64,UklGRhIAAABXRUJQVlA4TAYAAAAvAAAAAAfQ//73v/+BiOh/AAA=';
+          const tinyWebp2 = 'data:image/webp;base64,UklGRhQAAABXRUJQVlA4TAcAAAAvAAAAAAfQ/wAA';
+          const tinyWebpLegacy = 'data:image/webp;base64,UklGRhYAAABXRUJQVlA4TAkAAAAvAAAAAAfQ/wAAAQ==';
+          localStorage.setItem('haku_lesson_reviews_0029', JSON.stringify([
+            {
+              id: 'rev_wb_legacy_20261231',
+              date: '2026-12-31',
+              title: '2026-12-31 授業の板書',
+              vocab: [],
+              grammar: [],
+              boards: [tinyWebp1, tinyWebp2]
+            },
+            {
+              id: 'rev_real_20261228',
+              date: '2026-12-28',
+              title: 'レストラン予約',
+              teacherComment: 'よくできました',
+              vocab: [{ word: '予約', reading: 'よやく', native: '預約', en: 'reservation', examples: [], noteJa: 'メモ', noteNative: 'note' }],
+              grammar: [{ wrong: '3人で予約したい', correct: '3名で予約をお願いしたいのですが', whyJa: '丁寧', whySub: 'polite' }],
+              boards: [tinyWebpLegacy]
+            }
+          ]));
+        } catch (e) {}
+        window.__g240Errs = [];
+        window.addEventListener('error', (e) => window.__g240Errs.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g240Errs.slice() };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+              const secRev = document.getElementById('sec-review');
+              const revTxt = secRev ? secRev.textContent : '';
+
+              // 1) Review strictly excludes board-only 2026-12-31 & removes Whiteboard sub-tab & old text buttons
+              out.boardOnlyHiddenInReview = !revTxt.includes('2026-12-31') && !revTxt.includes('授業の板書');
+              out.noBoardSubTabInReview = !revTxt.includes('板書 (') && !revTxt.includes('Whiteboard (') && !document.getElementById('lh-section-board-detail');
+              out.noLegacyEditTextBtns = !revTxt.includes('この復習ノートを編集') && !revTxt.includes('この復習ノートを削除');
+
+              // 2) Title color matches date badge (#1E5A99 = rgb(30, 90, 153)) and size is slightly larger than 12px date
+              const dateEl = document.querySelector('#sec-review .lhr-date-badge');
+              const titleEl = document.querySelector('#sec-review .lhr-hero-title');
+              const dateCol = dateEl ? getComputedStyle(dateEl).color : '';
+              const titleCol = titleEl ? getComputedStyle(titleEl).color : '';
+              const datePx = dateEl ? parseFloat(getComputedStyle(dateEl).fontSize) : 0;
+              const titlePx = titleEl ? parseFloat(getComputedStyle(titleEl).fontSize) : 0;
+              out.titleColorMatchesDate = !!(dateCol && titleCol === dateCol && titleCol === 'rgb(30, 90, 153)');
+              out.titleSizeOk = !!(titlePx > datePx && titlePx <= 15.5);
+
+              // 3) Quick menu on Review pen icon
+              const penBtn = document.querySelector('#sec-review .lhr-pen-btn');
+              out.penVisibleForTeacher = !!penBtn;
+              penBtn && penBtn.click();
+              const qm = document.getElementById('lhr-qm-popover');
+              const qmInp = document.getElementById('lhr-qm-title-input');
+              const qmDelBtn = document.getElementById('lhr-qm-delete-btn');
+              out.qmOpened = !!qm;
+              out.qmLabelClean = !!(qm && qm.textContent.includes('タイトル') && !qm.textContent.includes('空欄なら非表示'));
+              out.qmPlaceholderOk = !!(qmInp && qmInp.getAttribute('placeholder') === 'タイトルなし');
+              out.qmNoRedDelete = !!(qmDelBtn && getComputedStyle(qmDelBtn).color !== 'rgb(220, 38, 38)');
+              out.qmOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Quick menu delete confirmation check
+              qmDelBtn && qmDelBtn.click();
+              const qmConf = document.getElementById('lhr-qm-delete-confirm');
+              out.qmConfirmTextOk = !!(qmConf && qmConf.textContent.includes('本当に削除していいですか？'));
+
+              // Quick menu clear title -> save -> blank title rendered!
+              window.LessonHub.clearQuickTitleInput();
+              window.LessonHub.saveQuickTitle();
+              out.blankTitleAfterQuickSave = !document.querySelector('#sec-review .lhr-hero-title');
+
+              // 4) Open 2-column Detail Modal from Quick Menu
+              document.querySelector('#sec-review .lhr-pen-btn')?.click();
+              document.getElementById('lhr-qm-open-detail-btn')?.click();
+              const edOv = document.getElementById('lhr-ed-overlay');
+              const edTitleInp = document.getElementById('lhr-ed-title');
+              out.modalOpened = !!edOv;
+              out.modalPlaceholderOk = !!(edTitleInp && edTitleInp.getAttribute('placeholder') === 'タイトルなし');
+              out.modalNoHelperNoise = !!(edOv && !edOv.textContent.includes('AIが自動設定したタイトルの調整や'));
+              out.modalOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Edit title & vocab inside modal -> save
+              window.LessonHub.updateEditModalField('title', '更新後タイトル');
+              window.LessonHub.switchEditModalTab('content');
+              window.LessonHub.updateEditModalVocab(0, 'word', 'お会計');
+              window.LessonHub.saveInlineEditModal();
+              out.modalSavedTitleAndVocab = (document.querySelector('#sec-review .lhr-hero-title')?.textContent || '').trim() === '更新後タイトル'
+                && (document.getElementById('sec-review')?.textContent || '').includes('お会計');
+
+              // Delete Review Note via modal confirmation -> removes review WITHOUT deleting legacy 2026-12-28 board!
+              document.querySelector('#sec-review .lhr-pen-btn')?.click();
+              document.getElementById('lhr-qm-open-detail-btn')?.click();
+              document.getElementById('lhr-ed-delete-btn')?.click();
+              const edConf = document.getElementById('lhr-ed-delete-confirm');
+              out.modalDeleteConfirmOk = !!(edConf && edConf.textContent.includes('本当に削除していいですか？'));
+              document.getElementById('lhr-ed-delete-yes-btn')?.click();
+              out.reviewDeletedCleanly = (window.LessonHub.getStoredReviewsForStudent('0029') || []).length === 0;
+
+              // 5) Whiteboard tab: legacy '2026-12-31 授業の板書' auto-blanked + preserved 2026-12-28 board intact + slide removal works!
+              if (window.switchMypageTab) window.switchMypageTab('board');
+              const secBd = document.getElementById('sec-board');
+              out.wbAutoTitleBlanked = !document.querySelector('#sec-board .lhr-hero-title') && !(secBd?.textContent || '').includes('授業の板書');
+              out.wbLegacyBoardPreserved = (secBd?.textContent || '').includes('2026-12-28');
+              document.querySelector('#sec-board .lhr-pen-btn')?.click();
+              document.getElementById('lhr-qm-open-detail-btn')?.click();
+              window.LessonHub.updateEditModalField('title', 'て形の板書');
+              window.LessonHub.switchEditModalTab('boards');
+              window.LessonHub.removeEditModalBoard(1);
+              window.LessonHub.saveInlineEditModal();
+              out.wbEditedTitleAndSlide = (document.querySelector('#sec-board .lhr-hero-title')?.textContent || '').trim() === 'て形の板書'
+                && (document.querySelector('#sec-board .lhr-wb-stage-bar')?.textContent || '').includes('1 / 1');
+              out.wbStillNotInReview = (window.LessonHub.getStoredReviewsForStudent('0029') || []).length === 0;
+
+              // 6) Student view: NO pen icon on Review or Whiteboard
+              localStorage.removeItem('haku_teacher_session');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              window.LessonHub.init && window.LessonHub.onLessonTabActivated('board');
+              out.studentNoPenOnBoard = !document.querySelector('#sec-board .lhr-pen-btn');
+
+              out.ok = out.boardOnlyHiddenInReview && out.noBoardSubTabInReview && out.noLegacyEditTextBtns
+                && out.titleColorMatchesDate && out.titleSizeOk && out.penVisibleForTeacher
+                && out.qmOpened && out.qmLabelClean && out.qmPlaceholderOk && out.qmNoRedDelete && out.qmConfirmTextOk
+                && out.blankTitleAfterQuickSave && out.modalOpened && out.modalPlaceholderOk && out.modalNoHelperNoise
+                && out.modalSavedTitleAndVocab && out.modalDeleteConfirmOk && out.reviewDeletedCleanly
+                && out.wbAutoTitleBlanked && out.wbLegacyBoardPreserved && out.wbEditedTitleAndSlide && out.wbStillNotInReview
+                && out.studentNoPenOnBoard && out.qmOverflow <= 2 && out.modalOverflow <= 2;
+              localStorage.clear();
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g240_mp__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 550);
+        });
+        </script></body>"""
+
+        class _G240Handler(_hs240.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/mypage_g240.html':
+                    data = read_text('mypage.html').replace('</body>', _g240_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv240 = _hs240.ThreadingHTTPServer(('127.0.0.1', 0), _G240Handler)
+        _port240 = _srv240.server_address[1]
+        _th240.Thread(target=_srv240.serve_forever, daemon=True).start()
+        _hrr240 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws240 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd240:
+                    _r240 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws240}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd240}', _hrr240, '--virtual-time-budget=9000', '--dump-dom',
+                         f'http://127.0.0.1:{_port240}/mypage_g240.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m240 = re.search(r'<div id="__g240_mp__">([\s\S]*?)</div>', _r240.stdout)
+                _res240 = json.loads(_html240.unescape(_m240.group(1))) if _m240 else None
+                if not _res240 or not _res240.get('ok') or _res240.get('errs'):
+                    g240_issues.append(f"実Chrome E2E G240 ({_ws240}): {_res240}")
+        finally:
+            _srv240.shutdown()
+
+    _register_g_e2e(
+        'G240', tags=('mypage', 'portal'),
+        hints=('js/lesson_hub.js', 'js/lesson_enhancer.js', 'mypage.html', 'app.html'),
+        issues=g240_issues, run_fn=_e2e_run_G240,
+        only_if_static_ok=True,
+        fail_fn=lambda g240_issues=g240_issues: fail("G240: 復習ノート↔板書完全分離・タイトル色(#1E5A99)/15px＆自動仮タイトル空欄化・先生ペンマーク編集クイックメニュー＆赤色ゼロ2カラムモーダル 実Chrome E2E (FIX-256)", "; ".join(g240_issues[:5])),
+        ok_fn=lambda: ok("G240: 復習ノート↔板書完全分離（板書のみ日非表示・Review内板書タブ撤去・巻き込み削除ゼロ）・タイトル色(#1E5A99)＆15px・自動仮タイトル空欄化・先生専用ペンマーク[クイックメニュー＋赤色ゼロ左2カラム詳細モーダル＋確認付削除]・生徒画面非表示 PC1280/スマホ390 実Chrome E2E OK (FIX-256)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

@@ -11305,7 +11305,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=4890246491"></script>
-<script src="js/lesson_hub.js?v=9253677449"></script>
+<script src="js/lesson_hub.js?v=2791651485"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -27340,7 +27340,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:${isEd ? '#EBF5FF' : '#F8FAFC'};border:1px solid ${isEd ? '#9CC5F0' : '#E5EAF2'};font-size:12px;">
                                 <div style="min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                                   <span style="background:#FFFFFF;border:1px solid #CFD8E6;color:#283655;font-size:11px;font-weight:800;padding:1px 6px;border-radius:2px;font-variant-numeric:tabular-nums;">${dpEscapeHtml(rv.date || '')}</span>
-                                  <span style="font-weight:700;color:#181D27;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;">${dpEscapeHtml(rv.title || '')}</span>
+                                  ${rv.title ? `<span style="font-weight:700;color:#181D27;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;">${dpEscapeHtml(rv.title)}</span>` : `<span style="font-weight:500;color:#94A3B8;font-size:11.5px;">タイトルなし</span>`}
                                   <span style="color:#667085;font-size:11px;">${(rv.vocab || []).length}語</span>
                                 </div>
                                 <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">

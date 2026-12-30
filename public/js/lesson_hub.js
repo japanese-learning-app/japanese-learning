@@ -2361,9 +2361,64 @@
   let lightboxMediaRegistry = [];
   let reviewShowFurigana = true;
   let reviewNoteLang = 'both'; // 'both' | 'native' | 'ja'
+  let quickMenuState = { open: false, kind: '', targetId: '', confirmDelete: false };
+  let editModalState = {
+    open: false,
+    kind: '',
+    targetId: '',
+    tab: 'basic',
+    confirmDelete: false,
+    draft: null,
+    jsonError: ''
+  };
 
   function stripLeadingDecorEmoji(str) {
     return String(str || '').replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]+\s*/u, '').trim();
+  }
+
+  function isAutoPlaceholderTitle(rawTitle) {
+    const t = stripLeadingDecorEmoji(String(rawTitle || '')).trim();
+    if (!t) return true;
+    return /^(?:\d{4}-\d{2}-\d{2}\s*)?(?:授業の板書|テキスト授業の板書|のレッスン復習|板書ノート)$/.test(t);
+  }
+
+  function normalizeDisplayTitle(rawTitle) {
+    const cleaned = stripLeadingDecorEmoji(String(rawTitle || '')).trim();
+    if (!cleaned || isAutoPlaceholderTitle(cleaned)) return '';
+    return cleaned;
+  }
+
+  function hasReviewNoteContent(r) {
+    if (!r || typeof r !== 'object' || r.isLegacyArchive) return false;
+    if (r.isSample) return true;
+    if (r.entryKind === 'board') return false;
+    const hasVocab = Array.isArray(r.vocab) && r.vocab.length > 0;
+    const hasGrammar = Array.isArray(r.grammar) && r.grammar.length > 0;
+    const hasComment = String(r.teacherComment || '').trim().length > 0;
+    if (hasVocab || hasGrammar || hasComment) return true;
+    const hasBoards = Array.isArray(r.boards) && r.boards.length > 0;
+    if (hasBoards) return false;
+    return !!(r.entryKind === 'review' || normalizeDisplayTitle(r.title));
+  }
+
+  function isBoardOnlyEntry(r) {
+    if (!r || typeof r !== 'object') return false;
+    return Array.isArray(r.boards) && r.boards.length > 0 && !hasReviewNoteContent(r);
+  }
+
+  function resetInlineEditUiState() {
+    quickMenuState = { open: false, kind: '', targetId: '', confirmDelete: false };
+    editModalState = {
+      open: false,
+      kind: '',
+      targetId: '',
+      tab: 'basic',
+      confirmDelete: false,
+      draft: null,
+      jsonError: ''
+    };
+    const root = document.getElementById('lh-edit-modal-root');
+    if (root) root.innerHTML = '';
   }
 
   function registerLightboxMedia(src, title, downloadName) {
@@ -2405,7 +2460,14 @@
     download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
     chevDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
     clipboard: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>',
-    board: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
+    board: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+    boardSm: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+    editDoc: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+    close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    closeSm: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    plus: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+    sliders: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+    code: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
   };
 
   function ensureReviewV2Styles() {
@@ -2428,8 +2490,142 @@
         font-size: 12px; font-weight: 800; padding: 3px 9px; font-variant-numeric: tabular-nums; flex-shrink: 0;
       }
       .lhr-hero-title {
-        font-size: 18px; font-weight: 800; color: #1F3B5C; margin: 0;
+        font-size: 15px; font-weight: 800; color: #1E5A99; margin: 0;
         line-height: 1.35; letter-spacing: -0.01em;
+      }
+      /* Teacher-only inline pen icon, Quick Menu popover & Zero-Red 2-Column Edit Modal (FIX-256) */
+      .lhr-pen-wrap {
+        position: relative; display: inline-flex; align-items: center; flex-shrink: 0;
+      }
+      .lhr-pen-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border-radius: 2px; border: 1px solid transparent;
+        background: transparent; color: #4A6D92; cursor: pointer; flex-shrink: 0;
+        transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+        padding: 0;
+      }
+      .lhr-pen-btn:hover, .lhr-pen-btn.is-open {
+        background: #FFFFFF; border-color: #9CC5F0; color: #1E5A99;
+        box-shadow: 0 1px 2px rgba(30, 90, 153, 0.08);
+      }
+      .lhr-pen-btn:focus-visible { outline: 2px solid #1E5A99; outline-offset: 1px; }
+      .lhr-qm-popover {
+        position: absolute; top: calc(100% + 8px); left: 0;
+        width: 304px; max-width: calc(100vw - 32px);
+        background: #FFFFFF; border: 1px solid #D8E0EA; border-radius: 3px;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+        z-index: 6000; text-align: left; color: #1E293B;
+      }
+      .lhr-qm-top { padding: 12px 12px 11px; }
+      .lhr-qm-label { font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 7px; }
+      .lhr-qm-row { display: flex; gap: 6px; align-items: center; }
+      .lhr-qm-input-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+      .lhr-qm-input {
+        width: 100%; height: 34px; background: #F8FAFC; border: 1px solid #D5DEE8; border-radius: 2px;
+        padding: 0 26px 0 10px; font-size: 13px; color: #1E293B; font-family: inherit; outline: none;
+        box-sizing: border-box;
+      }
+      .lhr-qm-input::placeholder { color: #94A3B8; }
+      .lhr-qm-input:focus { background: #FFFFFF; border-color: #2F4066; box-shadow: 0 0 0 2px rgba(47, 64, 102, 0.10); }
+      .lhr-qm-clear-x {
+        position: absolute; right: 5px; width: 20px; height: 20px; border: none; background: transparent;
+        color: #94A3B8; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; padding: 0;
+      }
+      .lhr-qm-clear-x:hover { color: #334155; background: #E2E8F0; }
+      .lhr-qm-save-btn {
+        height: 34px; padding: 0 13px; background: #2F4066; color: #FFFFFF; border: 1px solid #2F4066;
+        border-radius: 2px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; font-family: inherit;
+      }
+      .lhr-qm-save-btn:hover { background: #22304F; }
+      .lhr-qm-divider { height: 1px; background: #EEF2F6; }
+      .lhr-qm-actions { padding: 5px; }
+      .lhr-qm-item {
+        width: 100%; height: 38px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        background: transparent; border: none; border-radius: 2px; color: #1E293B; font-size: 13px; font-weight: 600;
+        cursor: pointer; white-space: nowrap; font-family: inherit; text-align: left;
+      }
+      .lhr-qm-item:hover { background: #F4F7FB; }
+      .lhr-qm-item.is-muted { color: #64748B; }
+      .lhr-qm-item.is-muted:hover { background: #F1F5F9; color: #1E293B; }
+      .lhr-qm-confirm {
+        margin: 5px 3px 3px; padding: 11px 12px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 2px;
+      }
+      .lhr-ed-overlay {
+        position: fixed; inset: 0; background: rgba(15, 23, 42, 0.34); backdrop-filter: blur(2px);
+        z-index: 100090; display: flex; align-items: center; justify-content: center; padding: 16px;
+        box-sizing: border-box;
+      }
+      .lhr-ed-shell {
+        width: 100%; max-width: 720px; height: 540px; max-height: 88vh;
+        background: #FFFFFF; color: #1E293B; border: 1px solid #D5DEE8; border-radius: 3px;
+        box-shadow: 0 22px 54px rgba(15, 23, 42, 0.18); display: flex; flex-direction: column;
+        overflow: hidden; position: relative; box-sizing: border-box;
+      }
+      .lhr-ed-head {
+        padding: 13px 18px; border-bottom: 1px solid #E5EAF2; display: flex; align-items: center;
+        justify-content: space-between; flex-shrink: 0; background: #FFFFFF;
+      }
+      .lhr-ed-body { display: flex; flex: 1; min-height: 0; }
+      .lhr-ed-nav {
+        width: 176px; flex-shrink: 0; background: #F8FAFC; border-right: 1px solid #E5EAF2;
+        padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;
+      }
+      .lhr-ed-nav-list { display: flex; flex-direction: column; gap: 3px; }
+      .lhr-ed-nav-btn {
+        width: 100%; padding: 8px 11px; border: none; background: transparent; border-radius: 2px;
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-size: 12.5px; font-weight: 600; color: #475569; cursor: pointer; text-align: left; font-family: inherit;
+      }
+      .lhr-ed-nav-btn:hover { background: #EEF2F7; color: #1E293B; }
+      .lhr-ed-nav-btn.active {
+        background: #FFFFFF; color: #2F4066; font-weight: 700;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); outline: 1px solid #DCE4EE;
+      }
+      .lhr-ed-main {
+        flex: 1; min-width: 0; padding: 20px 22px; overflow-y: auto; box-sizing: border-box;
+      }
+      .lhr-ed-foot {
+        padding: 12px 18px; border-top: 1px solid #E5EAF2; background: #FFFFFF; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+      }
+      .lhr-ed-input, .lhr-ed-textarea {
+        width: 100%; background: #FFFFFF; border: 1px solid #D5DEE8; border-radius: 2px;
+        padding: 8px 11px; font-size: 13px; color: #1E293B; font-family: inherit; outline: none; box-sizing: border-box;
+      }
+      .lhr-ed-input::placeholder, .lhr-ed-textarea::placeholder { color: #94A3B8; }
+      .lhr-ed-input:focus, .lhr-ed-textarea:focus {
+        border-color: #2F4066; box-shadow: 0 0 0 2px rgba(47, 64, 102, 0.09);
+      }
+      .lhr-ed-btn-primary {
+        background: #2F4066; color: #FFFFFF; border: 1px solid #2F4066; border-radius: 2px;
+        padding: 7px 16px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+      }
+      .lhr-ed-btn-primary:hover { background: #22304F; }
+      .lhr-ed-btn-ghost {
+        background: #FFFFFF; color: #475569; border: 1px solid #D5DEE8; border-radius: 2px;
+        padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+      }
+      .lhr-ed-btn-ghost:hover { background: #F8FAFC; border-color: #94A3B8; color: #1E293B; }
+      .lhr-ed-btn-del-quiet {
+        background: transparent; color: #64748B; border: 1px solid transparent; border-radius: 2px;
+        padding: 7px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 7px; font-family: inherit; width: 100%; justify-content: flex-start;
+      }
+      .lhr-ed-btn-del-quiet:hover { background: #EEF2F7; color: #1E293B; }
+      .lhr-ed-btn-del-confirm {
+        background: #334155; color: #FFFFFF; border: 1px solid #334155; border-radius: 2px;
+        padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+      }
+      .lhr-ed-btn-del-confirm:hover { background: #1E293B; }
+      .lhr-ed-confirm-backdrop {
+        position: absolute; inset: 0; background: rgba(15, 23, 42, 0.28); backdrop-filter: blur(1px);
+        display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+      }
+      .lhr-ed-confirm-box {
+        width: 100%; max-width: 370px; background: #FFFFFF; border: 1px solid #CBD5E1;
+        border-radius: 3px; padding: 20px; box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18);
       }
       .lhr-hero-cta {
         background: #FFFFFF; color: #1E5A99; border: 1px solid #B6D7F8; border-radius: 2px;
@@ -2859,7 +3055,21 @@
       @media (max-width: 640px) {
         .lhr-title-hero, .lhr-hw-hero { padding: 11px 13px; gap: 9px; }
         .lhr-hero-left { gap: 8px; }
-        .lhr-hero-title, .lhr-hw-hero-title { font-size: 1rem; }
+        .lhr-hero-title { font-size: 14.5px; }
+        .lhr-hw-hero-title { font-size: 1rem; }
+        .lhr-qm-popover { left: -44px; width: min(296px, calc(100vw - 28px)); }
+        .lhr-ed-overlay { padding: 8px; }
+        .lhr-ed-shell { height: 90vh; max-height: 90vh; }
+        .lhr-ed-body { flex-direction: column; }
+        .lhr-ed-nav {
+          width: 100%; border-right: none; border-bottom: 1px solid #E5EAF2;
+          padding: 8px 10px; flex-direction: row; align-items: center; gap: 6px; overflow-x: auto;
+        }
+        .lhr-ed-nav-list { flex-direction: row; gap: 4px; flex: 1; }
+        .lhr-ed-nav-btn { width: auto; white-space: nowrap; padding: 6px 9px; }
+        .lhr-ed-nav-del-wrap { border-top: none !important; padding-top: 0 !important; flex-shrink: 0; }
+        .lhr-ed-btn-del-quiet { width: auto; white-space: nowrap; padding: 6px 8px; }
+        .lhr-ed-main { padding: 14px; }
         .lhr-comment-yellow { padding: 10px 13px; }
         .lhr-word-card-head { padding: 10px 13px; }
         .lhr-word-card-body { padding: 12px 13px; }
@@ -3472,7 +3682,7 @@
       const hasLesson = matches.length > 0;
       if (hasLesson) monthLessonCount += matches.length;
       const isSelected = iso === activeDate && hasLesson;
-      const titleTip = hasLesson ? matches.map(m => m.title).join(' / ') : (en ? `${iso} (No lesson)` : `${iso}（授業記録なし）`);
+      const titleTip = hasLesson ? (matches.map(m => normalizeDisplayTitle(m.title)).filter(Boolean).join(' / ') || iso) : (en ? `${iso} (No lesson)` : `${iso}（授業記録なし）`);
       const cls = isSelected ? 'selected' : (hasLesson ? 'saved' : 'unsaved');
       const legacyCls = hasLesson ? 'lh-cal-cell has-lesson' : 'lh-cal-cell';
       cellsHtml += `
@@ -3512,6 +3722,292 @@
   }
 
   // =========================================================================
+  // ✏️ TEACHER INLINE PEN QUICK MENU & ZERO-RED 2-COLUMN EDIT MODAL (FIX-256)
+  // =========================================================================
+  function buildQuickMenuHtml(kind, targetId, currentTitle) {
+    if (!isRealTeacher()) return '';
+    const isOpen = quickMenuState.open && quickMenuState.kind === kind && String(quickMenuState.targetId) === String(targetId);
+    const safeId = escapeHtml(String(targetId));
+    const safeTitle = escapeHtml(String(currentTitle || ''));
+    const delLabel = kind === 'board' ? 'この板書を削除' : 'このノートを削除';
+
+    let popoverHtml = '';
+    if (isOpen) {
+      popoverHtml = `
+        <div class="lhr-qm-popover" id="lhr-qm-popover" onclick="event.stopPropagation()">
+          <div class="lhr-qm-top">
+            <div class="lhr-qm-label">タイトル</div>
+            <div class="lhr-qm-row">
+              <div class="lhr-qm-input-wrap">
+                <input id="lhr-qm-title-input" type="text" class="lhr-qm-input" value="${safeTitle}" placeholder="タイトルなし" oninput="const b=document.getElementById('lhr-qm-clear-btn');if(b)b.style.display=this.value?'inline-flex':'none';" onkeydown="if(event.key==='Enter'){event.preventDefault();window.LessonHub.saveQuickTitle();} if(event.key==='Escape'){window.LessonHub.closeQuickMenu();}" />
+                <button type="button" id="lhr-qm-clear-btn" class="lhr-qm-clear-x" style="display:${currentTitle ? 'inline-flex' : 'none'};" onclick="window.LessonHub.clearQuickTitleInput()" title="クリア" aria-label="クリア">${LH_LINE_ICONS.closeSm}</button>
+              </div>
+              <button type="button" class="lhr-qm-save-btn" onclick="window.LessonHub.saveQuickTitle()">保存</button>
+            </div>
+          </div>
+          <div class="lhr-qm-divider"></div>
+          <div class="lhr-qm-actions">
+            <button type="button" class="lhr-qm-item" id="lhr-qm-open-detail-btn" onclick="window.LessonHub.openInlineEditModal('${kind}', '${safeId}', event)">
+              <span style="display:inline-flex;align-items:center;gap:8px;">
+                <span style="color:#475569;display:inline-flex;">${LH_LINE_ICONS.editDoc}</span>
+                <span>内容を詳しく編集</span>
+              </span>
+              <span style="color:#94A3B8;display:inline-flex;">${LH_LINE_ICONS.chevRight}</span>
+            </button>
+            ${!quickMenuState.confirmDelete ? `
+              <button type="button" class="lhr-qm-item is-muted" id="lhr-qm-delete-btn" onclick="window.LessonHub.requestQuickMenuDelete(event)">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span style="display:inline-flex;">${LH_LINE_ICONS.trash}</span>
+                  <span>${delLabel}</span>
+                </span>
+              </button>
+            ` : `
+              <div class="lhr-qm-confirm" id="lhr-qm-delete-confirm">
+                <div style="font-size:12.5px;font-weight:700;color:#1E293B;margin-bottom:3px;">本当に削除していいですか？</div>
+                <div style="font-size:12px;color:#64748B;margin-bottom:10px;">生徒の画面からも消えて元に戻せません。</div>
+                <div style="display:flex;justify-content:flex-end;gap:6px;">
+                  <button type="button" class="lhr-ed-btn-ghost" style="padding:5px 10px;font-size:12px;" onclick="window.LessonHub.cancelQuickMenuDelete(event)">キャンセル</button>
+                  <button type="button" class="lhr-ed-btn-del-confirm" id="lhr-qm-delete-yes-btn" style="padding:5px 11px;font-size:12px;" onclick="window.LessonHub.confirmQuickMenuDelete(event)">はい、削除する</button>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="lhr-pen-wrap" onclick="event.stopPropagation()">
+        <button type="button" class="lhr-pen-btn ${isOpen ? 'is-open' : ''}" data-pen-kind="${kind}" data-pen-target="${safeId}" onclick="window.LessonHub.toggleQuickMenu('${kind}', '${safeId}', event)" title="編集・削除" aria-label="編集・削除">${LH_LINE_ICONS.edit}</button>
+        ${popoverHtml}
+      </div>
+    `;
+  }
+
+  function syncEditModalBasicInputs() {
+    if (!editModalState.open || !editModalState.draft) return;
+    const tEl = document.getElementById('lhr-ed-title');
+    const dEl = document.getElementById('lhr-ed-date');
+    const cEl = document.getElementById('lhr-ed-comment');
+    const jEl = document.getElementById('lhr-ed-json');
+    if (tEl) editModalState.draft.title = tEl.value;
+    if (dEl) editModalState.draft.date = dEl.value;
+    if (cEl) editModalState.draft.teacherComment = cEl.value;
+    if (jEl) {
+      editModalState.draft.jsonText = jEl.value;
+    }
+  }
+
+  function ensureEditModalRoot() {
+    let root = document.getElementById('lh-edit-modal-root');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'lh-edit-modal-root';
+      document.body.appendChild(root);
+    }
+    return root;
+  }
+
+  function renderEditModalOverlay() {
+    const root = ensureEditModalRoot();
+    if (!editModalState.open || !editModalState.draft || !isRealTeacher()) {
+      root.innerHTML = '';
+      return;
+    }
+    ensureReviewV2Styles();
+    const isBoard = editModalState.kind === 'board';
+    const d = editModalState.draft;
+    const navItems = isBoard
+      ? [
+          { k: 'basic', icon: LH_LINE_ICONS.sliders, label: '基本情報', count: '' },
+          { k: 'boards', icon: LH_LINE_ICONS.boardSm, label: '板書', count: d.boards.length }
+        ]
+      : [
+          { k: 'basic', icon: LH_LINE_ICONS.sliders, label: '基本情報', count: '' },
+          { k: 'content', icon: LH_LINE_ICONS.book, label: '単語・言い換え', count: d.vocab.length + d.grammar.length },
+          { k: 'json', icon: LH_LINE_ICONS.code, label: 'AIデータ', count: '' }
+        ];
+
+    let rightBody = '';
+    if (editModalState.tab === 'basic') {
+      rightBody = `
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:460px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <label for="lhr-ed-title" style="font-size:12.5px;font-weight:700;color:#1E293B;">タイトル</label>
+              ${d.title ? `<button type="button" onclick="window.LessonHub.clearEditModalTitle()" style="background:none;border:none;color:#64748B;font-size:12px;font-weight:600;cursor:pointer;padding:0;">クリア</button>` : ''}
+            </div>
+            <input id="lhr-ed-title" type="text" class="lhr-ed-input" value="${escapeHtml(d.title)}" placeholder="タイトルなし" oninput="window.LessonHub.updateEditModalField('title', this.value)" />
+          </div>
+
+          <div style="max-width:190px;">
+            <label for="lhr-ed-date" style="display:block;font-size:12.5px;font-weight:700;color:#1E293B;margin-bottom:6px;">${isBoard ? '日付' : '授業日'}</label>
+            <input id="lhr-ed-date" type="date" class="lhr-ed-input" value="${escapeHtml(d.date)}" oninput="window.LessonHub.updateEditModalField('date', this.value)" />
+          </div>
+
+          ${!isBoard ? `
+            <div>
+              <label for="lhr-ed-comment" style="display:block;font-size:12.5px;font-weight:700;color:#1E293B;margin-bottom:6px;">先生からのひとこと</label>
+              <textarea id="lhr-ed-comment" rows="3" class="lhr-ed-textarea" placeholder="任意" oninput="window.LessonHub.updateEditModalField('teacherComment', this.value)">${escapeHtml(d.teacherComment)}</textarea>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    } else if (editModalState.tab === 'content' && !isBoard) {
+      rightBody = `
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:12.5px;font-weight:700;color:#1E293B;">単語（${d.vocab.length}語）</span>
+              <button type="button" class="lhr-ed-btn-ghost" style="padding:4px 10px;font-size:12px;" onclick="window.LessonHub.addEditModalVocab()">${LH_LINE_ICONS.plus}<span>追加</span></button>
+            </div>
+            ${d.vocab.length ? `
+              <div style="border:1px solid #E2E8F0;border-radius:2px;overflow:hidden;">
+                ${d.vocab.map((v, i) => `
+                  <div style="padding:10px 12px;background:${i % 2 === 0 ? '#FFFFFF' : '#FAFBFD'};border-bottom:${i < d.vocab.length - 1 ? '1px solid #E8EEF5' : 'none'};display:flex;flex-direction:column;gap:7px;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr 28px;gap:8px;align-items:center;">
+                      <input type="text" class="lhr-ed-input" style="padding:6px 9px;font-weight:700;" value="${escapeHtml(v.word || '')}" placeholder="単語" oninput="window.LessonHub.updateEditModalVocab(${i}, 'word', this.value)" />
+                      <input type="text" class="lhr-ed-input" style="padding:6px 9px;" value="${escapeHtml(v.reading || '')}" placeholder="読み（ひらがな）" oninput="window.LessonHub.updateEditModalVocab(${i}, 'reading', this.value)" />
+                      <button type="button" onclick="window.LessonHub.removeEditModalVocab(${i})" title="削除" style="width:28px;height:28px;border:none;background:transparent;color:#94A3B8;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onmouseover="this.style.background='#F1F5F9';this.style.color='#334155'" onmouseout="this.style.background='transparent';this.style.color='#94A3B8'">${LH_LINE_ICONS.trash}</button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                      <input type="text" class="lhr-ed-input" style="padding:6px 9px;background:#F8FAFC;" value="${escapeHtml(v.native || '')}" placeholder="母語訳" oninput="window.LessonHub.updateEditModalVocab(${i}, 'native', this.value)" />
+                      <input type="text" class="lhr-ed-input" style="padding:6px 9px;background:#F8FAFC;" value="${escapeHtml(v.en || '')}" placeholder="英語訳（任意）" oninput="window.LessonHub.updateEditModalVocab(${i}, 'en', this.value)" />
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div style="border:1px dashed #CBD5E1;border-radius:2px;padding:18px;text-align:center;font-size:12.5px;color:#64748B;">単語はありません</div>
+            `}
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:12.5px;font-weight:700;color:#1E293B;">自然な言い換え（${d.grammar.length}件）</span>
+              <button type="button" class="lhr-ed-btn-ghost" style="padding:4px 10px;font-size:12px;" onclick="window.LessonHub.addEditModalGrammar()">${LH_LINE_ICONS.plus}<span>追加</span></button>
+            </div>
+            ${d.grammar.length ? `
+              <div style="border:1px solid #E2E8F0;border-radius:2px;overflow:hidden;">
+                ${d.grammar.map((g, i) => `
+                  <div style="padding:10px 12px;background:#FFFFFF;border-bottom:${i < d.grammar.length - 1 ? '1px solid #E8EEF5' : 'none'};display:flex;flex-direction:column;gap:6px;">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="font-size:12px;font-weight:700;color:#64748B;width:44px;flex-shrink:0;">Before</span>
+                      <input type="text" class="lhr-ed-input" style="padding:6px 9px;" value="${escapeHtml(g.wrong || '')}" placeholder="元の表現" oninput="window.LessonHub.updateEditModalGrammar(${i}, 'wrong', this.value)" />
+                      <button type="button" onclick="window.LessonHub.removeEditModalGrammar(${i})" title="削除" style="width:28px;height:28px;border:none;background:transparent;color:#94A3B8;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onmouseover="this.style.background='#F1F5F9';this.style.color='#334155'" onmouseout="this.style.background='transparent';this.style.color='#94A3B8'">${LH_LINE_ICONS.trash}</button>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="font-size:12px;font-weight:700;color:#2F4066;width:44px;flex-shrink:0;">After</span>
+                      <input type="text" class="lhr-ed-input" style="padding:6px 9px;background:#F8FAFC;font-weight:700;" value="${escapeHtml(g.correct || '')}" placeholder="自然な表現" oninput="window.LessonHub.updateEditModalGrammar(${i}, 'correct', this.value)" />
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div style="border:1px dashed #CBD5E1;border-radius:2px;padding:14px;text-align:center;font-size:12.5px;color:#64748B;">自然な言い換えはありません</div>
+            `}
+          </div>
+        </div>
+      `;
+    } else if (editModalState.tab === 'boards' && isBoard) {
+      rightBody = d.boards.length ? `
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;">
+          ${d.boards.map((img, i) => `
+            <div style="border:1px solid #DCE4EE;border-radius:2px;background:#FFFFFF;overflow:hidden;">
+              <div style="height:96px;background:#F8FAFC;border-bottom:1px solid #E8EEF5;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px;">
+                <img ${buildMediaImgAttrs(img)} alt="板書 #${i + 1}" style="max-width:100%;max-height:100%;object-fit:contain;display:block;" />
+              </div>
+              <div style="padding:6px 9px;display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:12px;font-weight:600;color:#64748B;">#${i + 1}</span>
+                <button type="button" data-remove-board-idx="${i}" onclick="window.LessonHub.removeEditModalBoard(${i})" style="background:transparent;border:none;color:#64748B;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 5px;border-radius:2px;font-family:inherit;" onmouseover="this.style.background='#F1F5F9';this.style.color='#1E293B'" onmouseout="this.style.background='transparent';this.style.color='#64748B'">
+                  ${LH_LINE_ICONS.trash}<span>外す</span>
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `<div style="border:1px dashed #CBD5E1;border-radius:2px;padding:28px;text-align:center;font-size:12.5px;color:#64748B;">保存するとこの日の板書はすべて削除されます</div>`;
+    } else if (editModalState.tab === 'json' && !isBoard) {
+      rightBody = `
+        <div style="display:flex;flex-direction:column;gap:8px;height:100%;">
+          <div style="font-size:12px;color:#64748B;">AIで作ったJSONを貼り付けて上書きできます。</div>
+          ${editModalState.jsonError ? `<div style="padding:8px 10px;background:#F8FAFC;border:1px solid #334155;color:#1E293B;font-size:12px;font-weight:700;border-radius:2px;">${escapeHtml(editModalState.jsonError)}</div>` : ''}
+          <textarea id="lhr-ed-json" rows="12" class="lhr-ed-textarea" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55;background:#F8FAFC;flex:1;" oninput="window.LessonHub.updateEditModalJson(this.value)">${escapeHtml(d.jsonText || '')}</textarea>
+        </div>
+      `;
+    }
+
+    const delConfirmMsg = isBoard
+      ? `この日の板書（${escapeHtml(d.date)}${d.title ? `・${escapeHtml(d.title)}` : ''}）を削除します。<br/>生徒の画面からも消えて元に戻せません。`
+      : `この復習ノート（${escapeHtml(d.date)}${d.title ? `・${escapeHtml(d.title)}` : ''}）を削除します。<br/>生徒の画面からも消えて元に戻せません。`;
+
+    const confirmDialogHtml = editModalState.confirmDelete ? `
+      <div class="lhr-ed-confirm-backdrop" id="lhr-ed-delete-confirm" onclick="window.LessonHub.cancelEditModalDelete()">
+        <div class="lhr-ed-confirm-box" onclick="event.stopPropagation()">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:34px;height:34px;border-radius:2px;background:#F1F5F9;border:1px solid #DCE4EE;color:#334155;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+              ${LH_LINE_ICONS.trash}
+            </div>
+            <div style="font-size:14.5px;font-weight:800;color:#1E293B;">本当に削除していいですか？</div>
+          </div>
+          <p style="font-size:12.5px;color:#64748B;margin:0 0 18px 0;line-height:1.6;">${delConfirmMsg}</p>
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="lhr-ed-btn-ghost" onclick="window.LessonHub.cancelEditModalDelete()">キャンセル</button>
+            <button type="button" class="lhr-ed-btn-del-confirm" id="lhr-ed-delete-yes-btn" onclick="window.LessonHub.confirmEditModalDelete()">はい、削除する</button>
+          </div>
+        </div>
+      </div>
+    ` : '';
+
+    root.innerHTML = `
+      <div class="lhr-ed-overlay" id="lhr-ed-overlay" onclick="window.LessonHub.closeInlineEditModal()">
+        <div class="lhr-ed-shell" onclick="event.stopPropagation()">
+          <div class="lhr-ed-head">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <span style="font-size:14.5px;font-weight:800;color:#1E293B;">${isBoard ? '板書を編集' : '復習ノートを編集'}</span>
+              <span style="font-size:12px;font-weight:700;color:#64748B;background:#F1F5F9;padding:1px 8px;border-radius:2px;font-variant-numeric:tabular-nums;">${escapeHtml(d.date)}</span>
+            </div>
+            <button type="button" onclick="window.LessonHub.closeInlineEditModal()" aria-label="閉じる" style="width:28px;height:28px;border:none;background:transparent;color:#64748B;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" onmouseover="this.style.background='#F1F5F9'" onmouseout="this.style.background='transparent'">${LH_LINE_ICONS.close}</button>
+          </div>
+
+          <div class="lhr-ed-body">
+            <div class="lhr-ed-nav">
+              <div class="lhr-ed-nav-list">
+                ${navItems.map(it => `
+                  <button type="button" class="lhr-ed-nav-btn ${editModalState.tab === it.k ? 'active' : ''}" data-ed-tab="${it.k}" onclick="window.LessonHub.switchEditModalTab('${it.k}')">
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <span style="display:inline-flex;opacity:0.85;">${it.icon}</span>
+                      <span>${it.label}</span>
+                    </span>
+                    ${it.count !== '' ? `<span style="font-size:12px;color:#64748B;font-variant-numeric:tabular-nums;">${it.count}</span>` : ''}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="lhr-ed-nav-del-wrap" style="border-top:1px solid #E2E8F0;padding-top:10px;">
+                <button type="button" class="lhr-ed-btn-del-quiet" id="lhr-ed-delete-btn" onclick="window.LessonHub.requestEditModalDelete()">
+                  ${LH_LINE_ICONS.trash}<span>${isBoard ? '板書を削除' : 'ノートを削除'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lhr-ed-main">
+              ${rightBody}
+            </div>
+          </div>
+
+          <div class="lhr-ed-foot">
+            <button type="button" class="lhr-ed-btn-ghost" onclick="window.LessonHub.closeInlineEditModal()">キャンセル</button>
+            <button type="button" class="lhr-ed-btn-primary" id="lhr-ed-save-btn" onclick="window.LessonHub.saveInlineEditModal()">${LH_LINE_ICONS.check}<span>保存する</span></button>
+          </div>
+
+          ${confirmDialogHtml}
+        </div>
+      </div>
+    `;
+    hydrateRenderedPrivateMedia(root);
+  }
+
+  // =========================================================================
   // 📒 RENDER TAB 3: 授業の復習 (Plan C Underline Tabs + Unified No-Today Calendar)
   // =========================================================================
   function renderLessonReviewSection() {
@@ -3524,7 +4020,8 @@
     ensureMigratedReviewsLoaded(studentId);
     pullLessonHubCloud(studentId);
     const profile = getStudentProfile(studentId);
-    const allReviews = getReviews(studentId);
+    // Review tab strictly shows review notes ONLY (Whiteboard-only records are completely separated into Whiteboard tab)
+    const allReviews = getReviews(studentId).filter(hasReviewNoteContent);
     ensureCalendarInitialized(studentId, allReviews);
 
     const q = reviewSearchQuery.trim().toLowerCase();
@@ -3532,7 +4029,7 @@
     let filteredReviews = q
       ? allReviews.filter(r => {
           const hay = [
-            r.date, r.title, r.teacherComment || '', ...(r.tags || []),
+            r.date, normalizeDisplayTitle(r.title), r.teacherComment || '', ...(r.tags || []),
             ...(r.vocab || []).map(v => `${v.word} ${v.reading} ${v.native} ${v.en} ${v.nuance || ''} ${v.noteJa || ''} ${v.noteNative || ''}`),
             ...(r.grammar || []).map(g => `${g.wrong} ${g.correct} ${g.whyJa} ${g.whySub || ''}`)
           ].join(' ').toLowerCase();
@@ -3577,13 +4074,14 @@
       ? filteredReviews.map(r => {
           const isAct = r.id === selectedReviewId;
           const vCnt = Array.isArray(r.vocab) ? r.vocab.length : 0;
+          const rDispTitle = normalizeDisplayTitle(r.title);
           return `
             <button type="button" onclick="window.LessonHub.selectReview('${r.id}')" class="lh-date-card ${isAct ? 'active' : ''}">
               <div class="lh-date-top">
                 <span class="lh-date-pill">${escapeHtml(r.date)}</span>
                 ${vCnt > 0 ? `<span class="lh-date-counts">${en ? `${vCnt}w` : `${vCnt}語`}</span>` : ''}
               </div>
-              <div class="lh-date-title">${escapeHtml(r.title)}</div>
+              ${rDispTitle ? `<div class="lh-date-title">${escapeHtml(rDispTitle)}</div>` : ''}
             </button>
           `;
         }).join('')
@@ -3604,13 +4102,10 @@
     } else {
       const vList = currentRev.vocab || [];
       const gList = currentRev.grammar || [];
-      const boards = currentRev.boards || [];
-      if (activeBoardSlideIdx >= boards.length) activeBoardSlideIdx = 0;
 
-      // Normalize active sub-tab against available sections
+      // Normalize active sub-tab against available review sections (Whiteboards are strictly separated into Whiteboard tab)
       let subTab = activeReviewSubTab || 'overview';
-      if (!['overview', 'vocab', 'corr', 'board', 'all'].includes(subTab)) subTab = 'overview';
-      if (subTab === 'board' && boards.length === 0) subTab = 'overview';
+      if (!['overview', 'vocab', 'corr', 'all'].includes(subTab)) subTab = 'overview';
       if (subTab === 'vocab' && vList.length === 0) subTab = 'overview';
       if (subTab === 'corr' && gList.length === 0) subTab = 'overview';
       activeReviewSubTab = subTab;
@@ -3618,8 +4113,9 @@
       const showOverview = (subTab === 'overview' || subTab === 'all');
       const showVocab = (subTab === 'vocab' || subTab === 'all') && vList.length > 0;
       const showCorr = (subTab === 'corr' || subTab === 'all') && gList.length > 0;
-      const showBoard = (subTab === 'board' || subTab === 'all') && boards.length > 0;
       const teacherCommentTrimmed = String(currentRev.teacherComment || '').trim();
+      const currentRevDisplayTitle = normalizeDisplayTitle(currentRev.title);
+      const canTeacherEditRev = isRealTeacher() && !currentRev.isLegacyArchive && !currentRev.isSample;
 
       const savedFlags = vList.map(v => isWordInStudentMylist(studentId, v.word));
       const unsavedCount = savedFlags.filter(f => !f).length;
@@ -3801,44 +4297,21 @@
         `;
       }).join('');
 
-      const boardSectionHtml = showBoard ? `
-        <div id="lh-section-board-detail" style="margin-top:4px;">
-          <div class="lhr-sec-head" style="padding-bottom:8px; border-bottom:1px solid #DDE2EB;">
-            <div class="lhr-sec-head-left">
-              <h3 class="lhr-sec-h3">${en ? `Today's Whiteboard (${boards.length})` : `今日の板書（${boards.length}枚）`}</h3>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="lh-slide-btn" onclick="window.LessonHub.prevBoardSlide()" ${activeBoardSlideIdx === 0 ? 'disabled' : ''}>${en ? 'Prev' : '前の板書'}</button>
-              <span style="font-size:12px; font-weight:700; color:#475467;">${activeBoardSlideIdx + 1} / ${boards.length}</span>
-              <button type="button" class="lh-slide-btn" onclick="window.LessonHub.nextBoardSlide(${boards.length})" ${activeBoardSlideIdx >= boards.length - 1 ? 'disabled' : ''}>${en ? 'Next' : '次の板書'}</button>
-              <a ${buildMediaHrefAttrs(boards[activeBoardSlideIdx])} download="lesson_board_${currentRev.date}_${activeBoardSlideIdx + 1}.webp" class="lh-slide-btn" style="text-decoration:none;">${en ? 'Save image' : '板書画像を保存'}</a>
-            </div>
-          </div>
-          <div class="lh-board-frame" style="border:1px solid #DDE2EB; border-radius:0;">
-            <img ${buildMediaImgAttrs(boards[activeBoardSlideIdx])} alt="授業の板書スライド" />
-          </div>
-        </div>
-      ` : '';
-
       mainRightHtml = `
         <div class="${reviewShowFurigana ? '' : 'lhr-hide-furi'}">
           ${(currentRev.isSample && isRealTeacher()) ? `
             <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
-              <button type="button" onclick="window.LessonHub.dismissSampleData()" style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; padding:5px 11px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>見本サンプルを消す</span></button>
+              <button type="button" onclick="window.LessonHub.dismissSampleData()" style="background:#F8FAFC; border:1px solid #CBD5E1; color:#475569; padding:5px 11px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>見本サンプルを消す</span></button>
             </div>
-          ` : ((isRealTeacher() && !currentRev.isLegacyArchive && !currentRev.isSample) ? `
-            <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-              <button type="button" onclick="window.LessonHub.openEditReviewInPortal('${escapeHtml(currentRev.id)}')" style="background:#FFFFFF; border:1px solid #B6D7F8; color:#1E5A99; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;"><span>この復習ノートを編集</span></button>
-              <button type="button" onclick="window.LessonHub.promptDeleteReview('${escapeHtml(currentRev.id)}')" style="background:#FFFFFF; border:1px solid #FECACA; color:#DC2626; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.trash}<span>この復習ノートを削除</span></button>
-            </div>
-          ` : '')}
+          ` : ''}
 
-          <!-- タイトル枠（1行クリアスカイ #EBF5FF・白日付バッジ横並び・白ボタン「カードで復習 →」） -->
+          <!-- タイトル枠（1行クリアスカイ #EBF5FF・白日付バッジ横並び・タイトル未入力時は空欄・先生のみペンマーク直横） -->
           <div class="lhr-title-hero">
             <div class="lhr-hero-left">
               <span class="lhr-date-badge">${escapeHtml(currentRev.date)}</span>
-              <h3 class="lhr-hero-title">${escapeHtml(currentRev.title)}</h3>
+              ${currentRevDisplayTitle ? `<h3 class="lhr-hero-title">${escapeHtml(currentRevDisplayTitle)}</h3>` : ''}
               ${currentRev.isSample ? `<span style="background:#FFFDF7; border:1px solid #E8DEC0; color:#6D5116; padding:1px 8px; border-radius:2px; font-size:11.5px; font-weight:700;">${en ? 'Sample' : '見本サンプル'}</span>` : ''}
+              ${canTeacherEditRev ? buildQuickMenuHtml('review', currentRev.id, currentRevDisplayTitle) : ''}
             </div>
             ${vList.length ? (() => {
               const _ctaQs = new URLSearchParams();
@@ -3871,7 +4344,6 @@
               <button type="button" class="lhr-u-tab ${subTab === 'overview' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('overview')">${en ? 'Overview' : '一覧まとめ'}</button>
               ${vList.length ? `<button type="button" class="lhr-u-tab ${subTab === 'vocab' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('vocab')">${en ? `Vocab Details (${vList.length})` : `単語の解説 (${vList.length})`}</button>` : ''}
               ${gList.length ? `<button type="button" class="lhr-u-tab is-corr ${subTab === 'corr' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('corr')">${en ? `Rephrasing (${gList.length})` : `自然な言い換え (${gList.length})`}</button>` : ''}
-              ${boards.length ? `<button type="button" class="lhr-u-tab ${subTab === 'board' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('board')">${en ? `Whiteboard (${boards.length})` : `板書 (${boards.length})`}</button>` : ''}
               <button type="button" class="lhr-u-tab ${subTab === 'all' ? 'active' : ''}" onclick="window.LessonHub.switchReviewSubTab('all')">${en ? 'Show all' : 'すべて縦に表示'}</button>
             </div>
             <div class="lhr-opt-group">
@@ -3957,9 +4429,6 @@
               ${corrDetailCardsHtml}
             </div>
           ` : ''}
-
-          <!-- ④ 今日の板書 -->
-          ${boardSectionHtml}
         </div>
       `;
     }
@@ -4544,13 +5013,16 @@
       const boards = Array.isArray(r && r.boards) ? r.boards.filter(Boolean) : [];
       if (!boards.length) return;
       const dateStr = String((r && r.date) || '').trim() || 'undated';
-      const titleStr = stripLeadingDecorEmoji((r && r.title) || '授業の板書');
+      const rawTitle = (r && typeof r.boardTitle === 'string') ? r.boardTitle : (r && r.title);
+      const titleStr = normalizeDisplayTitle(rawTitle);
       if (!daysMap.has(dateStr)) {
-        daysMap.set(dateStr, { date: dateStr, title: titleStr, slides: [] });
+        daysMap.set(dateStr, { date: dateStr, title: titleStr, slides: [], sourceIds: [] });
       }
       const entry = daysMap.get(dateStr);
-      boards.forEach(img => {
-        entry.slides.push({ img, date: dateStr, title: titleStr, idx: entry.slides.length + 1 });
+      if (!entry.title && titleStr) entry.title = titleStr;
+      if (r && r.id && !entry.sourceIds.includes(r.id)) entry.sourceIds.push(r.id);
+      boards.forEach((img, bIdx) => {
+        entry.slides.push({ img, date: dateStr, title: entry.title, idx: entry.slides.length + 1, sourceId: r.id, sourceBoardIdx: bIdx });
       });
     });
     return Array.from(daysMap.values()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -4635,7 +5107,7 @@
                 <span class="lh-date-pill">${escapeHtml(day.date)}</span>
                 <span class="lh-date-counts">${en ? `${day.slides.length}p` : `${day.slides.length}枚`}</span>
               </div>
-              <div class="lh-date-title">${escapeHtml(day.title)}</div>
+              ${day.title ? `<div class="lh-date-title">${escapeHtml(day.title)}</div>` : ''}
             </button>
           `;
         }).join('')
@@ -4660,14 +5132,18 @@
       if (wbSlideIdx >= currentDay.slides.length) wbSlideIdx = 0;
       const curSlide = currentDay.slides[wbSlideIdx];
       const dlName = `board_${String(curSlide.date).replace(/[^0-9-]/g, '')}_${curSlide.idx}.webp`;
-      const lbIdx = registerLightboxMedia(curSlide.img, `${curSlide.date} · ${curSlide.title} (${curSlide.idx}/${currentDay.slides.length})`, dlName);
+      const lbCaption = currentDay.title
+        ? `${curSlide.date} · ${currentDay.title} (${curSlide.idx}/${currentDay.slides.length})`
+        : `${curSlide.date} (${curSlide.idx}/${currentDay.slides.length})`;
+      const lbIdx = registerLightboxMedia(curSlide.img, lbCaption, dlName);
 
       mainHtml = `
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div class="lhr-title-hero" style="margin-bottom:0;">
             <div class="lhr-hero-left">
               <span class="lhr-date-badge">${escapeHtml(currentDay.date)}</span>
-              <h3 class="lhr-hero-title">${escapeHtml(currentDay.title)}</h3>
+              ${currentDay.title ? `<h3 class="lhr-hero-title">${escapeHtml(currentDay.title)}</h3>` : ''}
+              ${isRealTeacher() ? buildQuickMenuHtml('board', currentDay.date, currentDay.title) : ''}
             </div>
             <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
               <button type="button" class="lhr-btn-outline" onclick="window.LessonHub.openMediaLightbox(${lbIdx})">${LH_LINE_ICONS.expand}<span>${en ? 'Zoom' : '拡大'}</span></button>
@@ -4677,7 +5153,7 @@
 
           <div class="lhr-wb-stage">
             <div class="lhr-wb-stage-canvas" onclick="window.LessonHub.openMediaLightbox(${lbIdx})">
-              <img ${buildMediaImgAttrs(curSlide.img)} alt="${escapeHtml(currentDay.title)} ${curSlide.idx}" />
+              <img ${buildMediaImgAttrs(curSlide.img)} alt="${escapeHtml(currentDay.title || currentDay.date)} ${curSlide.idx}" />
             </div>
             <div class="lhr-wb-stage-bar">
               <div style="font-size:12.5px; font-weight:700; color:#283655;">
@@ -5029,11 +5505,20 @@
         window.addEventListener('haku-lesson-hub-synced', (ev) => {
           const evSid = ev && ev.detail && ev.detail.studentId;
           if (!evSid || evSid === getTargetStudentId()) {
+            const qmInp = document.getElementById('lhr-qm-title-input');
+            if (quickMenuState.open && qmInp && document.activeElement === qmInp) return;
             renderAllHubViews();
           }
         });
         window.addEventListener('haku-ui-lang-changed', () => {
           renderAllHubViews();
+        });
+        document.addEventListener('click', () => {
+          if (quickMenuState.open) {
+            quickMenuState = { open: false, kind: '', targetId: '', confirmDelete: false };
+            renderLessonReviewSection();
+            renderBoardAlbumSection();
+          }
         });
         window.addEventListener('online', () => {
           const sid = getTargetStudentId();
@@ -5094,6 +5579,7 @@
       wbSlideIdx = 0;
       wbCalendarInitializedForStudent = null;
       wbCalendarInitializedHasBoards = false;
+      resetInlineEditUiState();
       renderAllHubViews();
     },
 
@@ -5124,6 +5610,7 @@
       wbSlideIdx = 0;
       wbCalendarInitializedForStudent = null;
       wbCalendarInitializedHasBoards = false;
+      resetInlineEditUiState();
       if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function' && window.AppAuth.hasTeacherSession()) {
         _isSwitchingHubStudent = true;
         try {
@@ -5250,17 +5737,19 @@
         return { ok: false, msg: 'ログインが必要です' };
       }
       const dateVal = (opts && opts.date) ? opts.date : getLocalIsoDate();
-      const titleVal = (opts && opts.title) ? opts.title : `${dateVal} テキスト授業の板書`;
+      const titleVal = (opts && typeof opts.title === 'string') ? normalizeDisplayTitle(opts.title) : '';
       const pages = (opts && Array.isArray(opts.pages)) ? opts.pages.filter(Boolean) : [];
       if (pages.length === 0) {
         return { ok: false, msg: '板書ページが空です' };
       }
       const stored = getStoredReviewsOnly(stId, false);
-      const sameDayIdx = stored.findIndex(r => r && r.date === dateVal && !r.isSample);
+      // Strictly separate Whiteboard from Review Notes: only merge into an existing board-only entry on the same day
+      const sameDayIdx = stored.findIndex(r => r && r.date === dateVal && !r.isSample && isBoardOnlyEntry(r));
       let existingSameDay = null;
       if (sameDayIdx >= 0) {
         existingSameDay = {
           ...stored[sameDayIdx],
+          entryKind: 'board',
           boards: [...(stored[sameDayIdx].boards || []), ...pages],
           updatedAt: Date.now()
         };
@@ -5274,6 +5763,7 @@
           id: 'rev_wb_' + Date.now(),
           date: dateVal,
           title: titleVal,
+          entryKind: 'board',
           updatedAt: Date.now(),
           tags: opts && opts.lessonTag ? [opts.lessonTag, '板書ノート'] : ['板書ノート'],
           vocab: [],
@@ -5536,7 +6026,7 @@
       const res = this.saveBoardPagesFromTextbookViewer({
         studentId: stId,
         date: dateVal,
-        title: `${dateVal} 授業の板書`,
+        title: '',
         pages
       });
       let cloudRes = { ok: true };
@@ -6224,7 +6714,7 @@
         return { ok: false, parseError: parsed.parseError };
       }
       const dateVal = String(o.date || getLocalYmd(new Date())).trim();
-      const titleVal = String(o.title || parsed.title || (parsed.vocab.slice(0, 3).map(v => v.word).join('・') || `${dateVal} のレッスン復習`)).trim();
+      const titleVal = normalizeDisplayTitle(o.title || parsed.title || '');
       const teacherComment = String(o.teacherComment || parsed.teacherComment || '').trim();
       if (!parsed.vocab.length && !parsed.grammar.length && !teacherComment) {
         return { ok: false, reason: 'empty_payload' };
@@ -6244,6 +6734,7 @@
             ...prev,
             date: dateVal,
             title: titleVal,
+            entryKind: 'review',
             teacherComment: teacherComment,
             tags: parsed.vocab.slice(0, 4).map(v => v.word),
             vocab: parsed.vocab,
@@ -6261,6 +6752,7 @@
           id: targetRevId,
           date: dateVal,
           title: titleVal,
+          entryKind: 'review',
           teacherComment: teacherComment,
           tags: parsed.vocab.slice(0, 4).map(v => v.word),
           vocab: parsed.vocab,
@@ -6319,7 +6811,528 @@
       const sid = String(studentId || getTargetStudentId() || '').trim();
       if (!sid) return [];
       ensureMigratedReviewsLoaded(sid);
-      return getStoredReviewsOnly(sid, false);
+      return getStoredReviewsOnly(sid, false).filter(hasReviewNoteContent);
+    },
+
+    // ---- Teacher Inline Pen Quick Menu & 2-Column Edit Modal API (FIX-256) ----
+    toggleQuickMenu(kind, targetId, ev) {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      if (!isRealTeacher()) return;
+      const same = quickMenuState.open && quickMenuState.kind === kind && String(quickMenuState.targetId) === String(targetId);
+      quickMenuState = same
+        ? { open: false, kind: '', targetId: '', confirmDelete: false }
+        : { open: true, kind, targetId: String(targetId), confirmDelete: false };
+      if (kind === 'board') renderBoardAlbumSection();
+      else renderLessonReviewSection();
+      if (quickMenuState.open) {
+        setTimeout(() => {
+          const inp = document.getElementById('lhr-qm-title-input');
+          if (inp) inp.focus();
+        }, 20);
+      }
+    },
+
+    closeQuickMenu() {
+      if (!quickMenuState.open) return;
+      const prevKind = quickMenuState.kind;
+      quickMenuState = { open: false, kind: '', targetId: '', confirmDelete: false };
+      if (prevKind === 'board') renderBoardAlbumSection();
+      else renderLessonReviewSection();
+    },
+
+    clearQuickTitleInput() {
+      const inp = document.getElementById('lhr-qm-title-input');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      const btn = document.getElementById('lhr-qm-clear-btn');
+      if (btn) btn.style.display = 'none';
+    },
+
+    saveQuickTitle() {
+      if (!isRealTeacher() || !quickMenuState.open) return;
+      const inp = document.getElementById('lhr-qm-title-input');
+      const nextTitle = normalizeDisplayTitle(inp ? inp.value : '');
+      const sid = getTargetStudentId();
+      const { kind, targetId } = quickMenuState;
+      const allExisting = getStoredReviewsOnly(sid, false);
+      const nowTs = Date.now();
+      let changed = false;
+
+      if (kind === 'review') {
+        const idx = allExisting.findIndex(r => r && String(r.id) === String(targetId));
+        if (idx >= 0) {
+          const updated = {
+            ...allExisting[idx],
+            title: nextTitle,
+            entryKind: 'review',
+            updatedAt: nowTs
+          };
+          delete updated._isStaticMigrated;
+          allExisting[idx] = updated;
+          changed = true;
+        }
+      } else if (kind === 'board') {
+        allExisting.forEach((r, idx) => {
+          if (!r || String(r.date || '').trim() !== String(targetId)) return;
+          if (!Array.isArray(r.boards) || r.boards.length === 0) return;
+          const updated = { ...r, updatedAt: nowTs };
+          delete updated._isStaticMigrated;
+          if (isBoardOnlyEntry(r)) {
+            updated.title = nextTitle;
+            updated.boardTitle = nextTitle;
+            updated.entryKind = 'board';
+          } else {
+            // Hybrid legacy entry: store independent boardTitle without altering Review title
+            updated.boardTitle = nextTitle;
+          }
+          allExisting[idx] = updated;
+          changed = true;
+        });
+      }
+
+      quickMenuState = { open: false, kind: '', targetId: '', confirmDelete: false };
+      if (changed) {
+        const cloudPromise = saveReviews(sid, allExisting);
+        cloudPromise.then(cr => {
+          if (!(cr && cr.ok)) {
+            showHubToast('⚠️ クラウド同期に失敗しました（後ほど再試行されます）', 'error');
+          }
+        });
+        renderAllHubViews();
+        showHubToast(nextTitle ? `タイトルを「${nextTitle}」に保存しました` : 'タイトルを空欄にしました');
+      } else {
+        renderAllHubViews();
+      }
+    },
+
+    requestQuickMenuDelete(ev) {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      if (!isRealTeacher() || !quickMenuState.open) return;
+      quickMenuState.confirmDelete = true;
+      if (quickMenuState.kind === 'board') renderBoardAlbumSection();
+      else renderLessonReviewSection();
+    },
+
+    cancelQuickMenuDelete(ev) {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      if (!quickMenuState.open) return;
+      quickMenuState.confirmDelete = false;
+      if (quickMenuState.kind === 'board') renderBoardAlbumSection();
+      else renderLessonReviewSection();
+    },
+
+    confirmQuickMenuDelete(ev) {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      if (!isRealTeacher() || !quickMenuState.open) return;
+      const { kind, targetId } = quickMenuState;
+      quickMenuState = { open: false, kind: '', targetId: '', confirmDelete: false };
+      const res = kind === 'board'
+        ? window.LessonHub.deleteBoardDay(targetId)
+        : window.LessonHub.deleteReview(targetId);
+      if (res && res.ok) {
+        showHubToast(kind === 'board' ? '板書を削除しました' : '復習ノートを削除しました');
+        res.cloudPromise.then(cr => {
+          if (!(cr && cr.ok)) {
+            showHubToast('⚠️ クラウド削除同期に失敗しました（後ほど再試行されます）', 'error');
+          }
+        });
+      }
+    },
+
+    openInlineEditModal(kind, targetId, ev) {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      if (!isRealTeacher()) return;
+      const sid = getTargetStudentId();
+      quickMenuState = { open: false, kind: '', targetId: '', confirmDelete: false };
+
+      if (kind === 'review') {
+        const rev = getStoredReviewsOnly(sid, false).find(r => r && String(r.id) === String(targetId));
+        if (!rev) return;
+        const cleanTitle = normalizeDisplayTitle(rev.title);
+        const draftObj = {
+          id: rev.id,
+          date: String(rev.date || getLocalIsoDate()).trim(),
+          title: cleanTitle,
+          teacherComment: String(rev.teacherComment || '').trim(),
+          vocab: (Array.isArray(rev.vocab) ? rev.vocab : []).map(v => ({ ...v })),
+          grammar: (Array.isArray(rev.grammar) ? rev.grammar : []).map(g => ({ ...g })),
+          boards: [],
+          jsonText: serializeReviewToEditableJson({ ...rev, title: cleanTitle }),
+          jsonDirty: false
+        };
+        editModalState = {
+          open: true,
+          kind: 'review',
+          targetId: String(rev.id),
+          tab: 'basic',
+          confirmDelete: false,
+          draft: draftObj,
+          jsonError: ''
+        };
+        renderLessonReviewSection();
+        renderEditModalOverlay();
+      } else if (kind === 'board') {
+        const days = collectStudentBoardDays(sid);
+        const day = days.find(d => d && String(d.date) === String(targetId));
+        if (!day) return;
+        editModalState = {
+          open: true,
+          kind: 'board',
+          targetId: String(day.date),
+          tab: 'basic',
+          confirmDelete: false,
+          draft: {
+            date: String(day.date || getLocalIsoDate()).trim(),
+            title: normalizeDisplayTitle(day.title),
+            teacherComment: '',
+            vocab: [],
+            grammar: [],
+            boards: day.slides.map(sl => sl.img),
+            originalBoards: day.slides.map(sl => sl.img),
+            jsonText: '',
+            jsonDirty: false
+          },
+          jsonError: ''
+        };
+        renderBoardAlbumSection();
+        renderEditModalOverlay();
+      }
+    },
+
+    closeInlineEditModal() {
+      editModalState = { open: false, kind: '', targetId: '', tab: 'basic', confirmDelete: false, draft: null, jsonError: '' };
+      renderEditModalOverlay();
+    },
+
+    switchEditModalTab(tab) {
+      if (!editModalState.open || !editModalState.draft) return;
+      syncEditModalBasicInputs();
+      if (tab === 'json' && editModalState.kind === 'review' && !editModalState.draft.jsonDirty) {
+        editModalState.draft.jsonText = serializeReviewToEditableJson({
+          title: editModalState.draft.title,
+          teacherComment: editModalState.draft.teacherComment,
+          vocab: editModalState.draft.vocab,
+          grammar: editModalState.draft.grammar
+        });
+      }
+      editModalState.tab = tab;
+      editModalState.jsonError = '';
+      renderEditModalOverlay();
+    },
+
+    clearEditModalTitle() {
+      if (!editModalState.open || !editModalState.draft) return;
+      editModalState.draft.title = '';
+      const inp = document.getElementById('lhr-ed-title');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+    },
+
+    updateEditModalField(key, val) {
+      if (!editModalState.open || !editModalState.draft) return;
+      const str = String(val || '');
+      editModalState.draft[key] = str;
+      const domId = key === 'title' ? 'lhr-ed-title' : (key === 'date' ? 'lhr-ed-date' : (key === 'teacherComment' ? 'lhr-ed-comment' : ''));
+      const domEl = domId ? document.getElementById(domId) : null;
+      if (domEl && domEl.value !== str) domEl.value = str;
+    },
+
+    updateEditModalVocab(idx, key, val) {
+      if (!editModalState.open || !editModalState.draft || !editModalState.draft.vocab[idx]) return;
+      editModalState.draft.vocab[idx][key] = String(val || '');
+      editModalState.draft.jsonDirty = false;
+    },
+
+    addEditModalVocab() {
+      if (!editModalState.open || !editModalState.draft) return;
+      syncEditModalBasicInputs();
+      editModalState.draft.vocab.push({ word: '', reading: '', native: '', en: '', examples: [], noteJa: '', noteNative: '', compare: [], related: [] });
+      editModalState.draft.jsonDirty = false;
+      renderEditModalOverlay();
+    },
+
+    removeEditModalVocab(idx) {
+      if (!editModalState.open || !editModalState.draft) return;
+      syncEditModalBasicInputs();
+      editModalState.draft.vocab.splice(idx, 1);
+      editModalState.draft.jsonDirty = false;
+      renderEditModalOverlay();
+    },
+
+    updateEditModalGrammar(idx, key, val) {
+      if (!editModalState.open || !editModalState.draft || !editModalState.draft.grammar[idx]) return;
+      editModalState.draft.grammar[idx][key] = String(val || '');
+      editModalState.draft.jsonDirty = false;
+    },
+
+    addEditModalGrammar() {
+      if (!editModalState.open || !editModalState.draft) return;
+      syncEditModalBasicInputs();
+      editModalState.draft.grammar.push({ wrong: '', correct: '', whyJa: '', whySub: '' });
+      editModalState.draft.jsonDirty = false;
+      renderEditModalOverlay();
+    },
+
+    removeEditModalGrammar(idx) {
+      if (!editModalState.open || !editModalState.draft) return;
+      syncEditModalBasicInputs();
+      editModalState.draft.grammar.splice(idx, 1);
+      editModalState.draft.jsonDirty = false;
+      renderEditModalOverlay();
+    },
+
+    removeEditModalBoard(idx) {
+      if (!editModalState.open || !editModalState.draft) return;
+      syncEditModalBasicInputs();
+      editModalState.draft.boards.splice(idx, 1);
+      renderEditModalOverlay();
+    },
+
+    updateEditModalJson(val) {
+      if (!editModalState.open || !editModalState.draft) return;
+      editModalState.draft.jsonText = String(val || '');
+      editModalState.draft.jsonDirty = true;
+      editModalState.jsonError = '';
+    },
+
+    requestEditModalDelete() {
+      if (!isRealTeacher() || !editModalState.open) return;
+      syncEditModalBasicInputs();
+      editModalState.confirmDelete = true;
+      renderEditModalOverlay();
+    },
+
+    cancelEditModalDelete() {
+      if (!editModalState.open) return;
+      editModalState.confirmDelete = false;
+      renderEditModalOverlay();
+    },
+
+    confirmEditModalDelete() {
+      if (!isRealTeacher() || !editModalState.open) return;
+      const { kind, targetId } = editModalState;
+      editModalState = { open: false, kind: '', targetId: '', tab: 'basic', confirmDelete: false, draft: null, jsonError: '' };
+      renderEditModalOverlay();
+      const res = kind === 'board'
+        ? window.LessonHub.deleteBoardDay(targetId)
+        : window.LessonHub.deleteReview(targetId);
+      if (res && res.ok) {
+        showHubToast(kind === 'board' ? '板書を削除しました' : '復習ノートを削除しました');
+        res.cloudPromise.then(cr => {
+          if (!(cr && cr.ok)) {
+            showHubToast('⚠️ クラウド削除同期に失敗しました（後ほど再試行されます）', 'error');
+          }
+        });
+      }
+    },
+
+    saveInlineEditModal() {
+      if (!isRealTeacher() || !editModalState.open || !editModalState.draft) return;
+      syncEditModalBasicInputs();
+      const sid = getTargetStudentId();
+      const d = editModalState.draft;
+      const nowTs = Date.now();
+
+      if (editModalState.kind === 'review') {
+        let nextVocab = (d.vocab || []).map(v => ({
+          ...v,
+          word: String(v.word || '').trim(),
+          reading: String(v.reading || v.word || '').trim(),
+          native: String(v.native || '').trim(),
+          en: String(v.en || '').trim()
+        })).filter(v => v.word);
+        let nextGrammar = (d.grammar || []).map(g => ({
+          ...g,
+          wrong: String(g.wrong || '').trim(),
+          correct: String(g.correct || '').trim()
+        })).filter(g => g.wrong || g.correct);
+        let nextTitle = normalizeDisplayTitle(d.title);
+        let nextComment = String(d.teacherComment || '').trim();
+        const nextDate = String(d.date || getLocalIsoDate()).trim();
+
+        if (d.jsonDirty && String(d.jsonText || '').trim()) {
+          const parsed = parseTeacherPayload(d.jsonText);
+          if (parsed && parsed.parseError) {
+            editModalState.tab = 'json';
+            editModalState.jsonError = parsed.parseError;
+            renderEditModalOverlay();
+            return;
+          }
+          nextVocab = parsed.vocab || [];
+          nextGrammar = parsed.grammar || [];
+          if (parsed.title !== undefined) nextTitle = normalizeDisplayTitle(parsed.title);
+          if (parsed.teacherComment !== undefined) nextComment = String(parsed.teacherComment || '').trim();
+        }
+
+        const allExisting = getStoredReviewsOnly(sid, false);
+        const idx = allExisting.findIndex(r => r && String(r.id) === String(editModalState.targetId));
+        if (idx >= 0) {
+          const prev = allExisting[idx];
+          const updated = {
+            ...prev,
+            date: nextDate,
+            title: nextTitle,
+            entryKind: 'review',
+            teacherComment: nextComment,
+            tags: nextVocab.slice(0, 4).map(v => v.word),
+            vocab: nextVocab,
+            grammar: nextGrammar,
+            boards: Array.isArray(prev.boards) ? prev.boards : [],
+            updatedAt: nowTs
+          };
+          delete updated._isStaticMigrated;
+          allExisting[idx] = updated;
+          const cloudPromise = saveReviews(sid, allExisting);
+          if (nextVocab.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
+            window.SmartDictionary.harvestLessonVocabulary(nextVocab, { source: 'teacher_inline_edit' });
+          }
+          cloudPromise.then(cr => {
+            if (!(cr && cr.ok)) {
+              showHubToast('⚠️ クラウド同期に失敗しました（後ほど再試行されます）', 'error');
+            }
+          });
+        }
+        selectedReviewId = String(editModalState.targetId);
+        calendarSelectedDate = nextDate;
+        editModalState = { open: false, kind: '', targetId: '', tab: 'basic', confirmDelete: false, draft: null, jsonError: '' };
+        renderEditModalOverlay();
+        renderAllHubViews();
+        showHubToast('復習ノートを保存しました');
+      } else if (editModalState.kind === 'board') {
+        const origDate = String(editModalState.targetId);
+        const nextDate = String(d.date || origDate || getLocalIsoDate()).trim();
+        const nextTitle = normalizeDisplayTitle(d.title);
+        const keptBoards = Array.isArray(d.boards) ? d.boards.filter(Boolean) : [];
+        const keptSet = new Set(keptBoards);
+        const removedR2Keys = (Array.isArray(d.originalBoards) ? d.originalBoards : [])
+          .filter(img => !keptSet.has(img) && isPrivateR2Key(img));
+
+        if (keptBoards.length === 0) {
+          editModalState = { open: false, kind: '', targetId: '', tab: 'basic', confirmDelete: false, draft: null, jsonError: '' };
+          renderEditModalOverlay();
+          const res = window.LessonHub.deleteBoardDay(origDate);
+          if (res && res.ok) showHubToast('板書を削除しました');
+          return;
+        }
+
+        const allExisting = getStoredReviewsOnly(sid, false);
+        const delSet = getDeletedReviewIdSet(sid);
+        const nextList = [];
+        let placedBoardEntry = false;
+
+        allExisting.forEach(r => {
+          if (!r) return;
+          const matchesDay = String(r.date || '').trim() === origDate && Array.isArray(r.boards) && r.boards.length > 0;
+          if (!matchesDay) {
+            nextList.push(r);
+            return;
+          }
+          if (isBoardOnlyEntry(r)) {
+            if (!placedBoardEntry) {
+              const updated = {
+                ...r,
+                date: nextDate,
+                title: nextTitle,
+                boardTitle: nextTitle,
+                entryKind: 'board',
+                boards: keptBoards,
+                updatedAt: nowTs
+              };
+              delete updated._isStaticMigrated;
+              nextList.push(updated);
+              placedBoardEntry = true;
+            } else {
+              delSet.add(String(r.id));
+            }
+          } else {
+            // Hybrid legacy record: preserve Review note untouched, move edited boards to clean board-only entry
+            const keptRev = { ...r, boards: [], updatedAt: nowTs };
+            delete keptRev.boardTitle;
+            delete keptRev._isStaticMigrated;
+            nextList.push(keptRev);
+          }
+        });
+
+        if (!placedBoardEntry) {
+          nextList.unshift({
+            id: 'rev_wb_' + nowTs,
+            date: nextDate,
+            title: nextTitle,
+            boardTitle: nextTitle,
+            entryKind: 'board',
+            tags: ['板書ノート'],
+            vocab: [],
+            grammar: [],
+            boards: keptBoards,
+            updatedAt: nowTs
+          });
+        }
+
+        try {
+          localStorage.setItem(STORAGE_DELETED_REVIEWS_PREFIX + sid, JSON.stringify(Array.from(delSet)));
+        } catch (e) {}
+        const cloudPromise = saveReviews(sid, nextList);
+        if (removedR2Keys.length > 0) cleanupDeletedPrivateMediaKeys(removedR2Keys);
+        cloudPromise.then(cr => {
+          if (!(cr && cr.ok)) {
+            showHubToast('⚠️ クラウド同期に失敗しました（後ほど再試行されます）', 'error');
+          }
+        });
+        wbSelectedDate = nextDate;
+        wbSlideIdx = 0;
+        editModalState = { open: false, kind: '', targetId: '', tab: 'basic', confirmDelete: false, draft: null, jsonError: '' };
+        renderEditModalOverlay();
+        renderAllHubViews();
+        showHubToast('板書を保存しました');
+      }
+    },
+
+    deleteBoardDay(boardDate, optStudentId) {
+      const sid = String(optStudentId || getTargetStudentId() || '').trim();
+      const targetDate = String(boardDate || '').trim();
+      if (!sid || !targetDate) return { ok: false, cloudPromise: Promise.resolve({ ok: false }) };
+      const allExisting = getStoredReviewsOnly(sid, false);
+      const delSet = getDeletedReviewIdSet(sid);
+      const r2KeysToDelete = [];
+      const remaining = [];
+      let changed = false;
+
+      allExisting.forEach(r => {
+        if (!r) return;
+        const hasBoardsOnDay = String(r.date || '').trim() === targetDate && Array.isArray(r.boards) && r.boards.length > 0;
+        if (!hasBoardsOnDay) {
+          remaining.push(r);
+          return;
+        }
+        changed = true;
+        r.boards.forEach(img => { if (isPrivateR2Key(img)) r2KeysToDelete.push(img); });
+        if (isBoardOnlyEntry(r)) {
+          if (r.id) delSet.add(String(r.id));
+        } else {
+          // Legacy hybrid record: keep the Review Note completely intact, only clear boards!
+          const keptRev = { ...r, boards: [], updatedAt: Date.now() };
+          delete keptRev.boardTitle;
+          delete keptRev._isStaticMigrated;
+          remaining.push(keptRev);
+        }
+      });
+
+      if (!changed) return { ok: false, cloudPromise: Promise.resolve({ ok: false }) };
+      try {
+        localStorage.setItem(STORAGE_DELETED_REVIEWS_PREFIX + sid, JSON.stringify(Array.from(delSet)));
+      } catch (e) {}
+      const cloudPromise = saveReviews(sid, remaining);
+      if (r2KeysToDelete.length > 0) cleanupDeletedPrivateMediaKeys(r2KeysToDelete);
+      if (wbSelectedDate === targetDate) {
+        wbSelectedDate = '';
+        wbSlideIdx = 0;
+      }
+      renderAllHubViews();
+      return { ok: true, cloudPromise, deletedR2Keys: r2KeysToDelete };
     },
 
     ensureMigratedReviewsLoaded(studentId, opts) {
@@ -6354,13 +7367,30 @@
       if (!sid || !rid) return { ok: false, cloudPromise: Promise.resolve({ ok: false }) };
       const allExisting = getStoredReviewsOnly(sid, false);
       const targetRev = allExisting.find(r => r && String(r.id) === rid);
-      const r2KeysToDelete = (targetRev && Array.isArray(targetRev.boards)) ? targetRev.boards.filter(isPrivateR2Key) : [];
+      const targetBoards = (targetRev && Array.isArray(targetRev.boards)) ? targetRev.boards.filter(Boolean) : [];
+      const preserveLegacyBoards = !!(targetRev && hasReviewNoteContent(targetRev) && targetBoards.length > 0);
+      const r2KeysToDelete = preserveLegacyBoards ? [] : targetBoards.filter(isPrivateR2Key);
       const delSet = getDeletedReviewIdSet(sid);
       delSet.add(rid);
       try {
         localStorage.setItem(STORAGE_DELETED_REVIEWS_PREFIX + sid, JSON.stringify(Array.from(delSet)));
       } catch (e) {}
       const remaining = allExisting.filter(r => r && String(r.id) !== rid);
+      if (preserveLegacyBoards) {
+        const preservedBoardTitle = normalizeDisplayTitle(typeof targetRev.boardTitle === 'string' ? targetRev.boardTitle : '');
+        remaining.unshift({
+          id: 'rev_wb_' + Date.now(),
+          date: targetRev.date || getLocalIsoDate(),
+          title: preservedBoardTitle,
+          boardTitle: preservedBoardTitle,
+          entryKind: 'board',
+          tags: ['板書ノート'],
+          vocab: [],
+          grammar: [],
+          boards: targetBoards,
+          updatedAt: Date.now()
+        });
+      }
       const cloudPromise = saveReviews(sid, remaining);
       if (r2KeysToDelete.length > 0) {
         cleanupDeletedPrivateMediaKeys(r2KeysToDelete);
@@ -6474,7 +7504,8 @@
     getEffectiveLessonSummary(optStudentId) {
       const sid = optStudentId || getTargetStudentId();
       ensureMigratedReviewsLoaded(sid);
-      const reviews = getStoredReviewsOnly(sid, true);
+      const allRecords = getStoredReviewsOnly(sid, true);
+      const reviews = allRecords.filter(hasReviewNoteContent);
       const hwList = getHomeworkList(sid, true);
       const pendingHw = hwList.filter(h => h && !h.completed);
       let seenSet = new Set();
@@ -6488,9 +7519,10 @@
       } catch (e) {}
       const unreadReviews = reviews.filter(r => r && r.id && !r.migratedFromGoogleDocs && !seenSet.has(r.id));
       const boards = [];
-      reviews.forEach(r => {
+      allRecords.forEach(r => {
+        const bTitle = normalizeDisplayTitle((r && typeof r.boardTitle === 'string') ? r.boardTitle : (r && r.title));
         (Array.isArray(r && r.boards) ? r.boards : []).forEach((img, idx) => {
-          boards.push({ date: r.date || '', title: r.title || '授業の板書', img, idx: idx + 1 });
+          boards.push({ date: r.date || '', title: bTitle, img, idx: idx + 1 });
         });
       });
       const isSamplePreview = isStudentAfterDraftPreview() && (

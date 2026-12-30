@@ -2762,7 +2762,7 @@
       try { revs = JSON.parse(localStorage.getItem('haku_lesson_reviews_' + sid) || '[]'); } catch (e) {}
       (Array.isArray(revs) ? revs : []).forEach(r => {
         (Array.isArray(r && r.boards) ? r.boards : []).forEach((img, idx) => {
-          items.push({ date: r.date || '', title: r.title || '授業の板書', img, idx: idx + 1 });
+          items.push({ date: r.date || '', title: (typeof r.boardTitle === 'string' ? r.boardTitle : (r.title || '')), img, idx: idx + 1 });
         });
       });
     }
@@ -4735,7 +4735,7 @@
   };
 })();
 </script>
-<script src="js/lesson_hub.js?v=9253677449"></script>
+<script src="js/lesson_hub.js?v=2791651485"></script>
 
 <!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
 <div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">
