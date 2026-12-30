@@ -3354,7 +3354,8 @@ body.dp-is-teacher .dp-general-only-block { display: none !important; }
 }
 body.dp-has-teacher-session .dp-mode-select { display: inline-flex; }
 .dp-student-draft-only-tab { display: none; }
-body.dp-has-teacher-session.dp-preview-student-after .dp-student-draft-only-tab { display: flex; }
+body.dp-has-teacher-session.dp-preview-student-after .dp-student-draft-only-tab,
+body.dp-student-lessons-unlocked .dp-student-draft-only-tab { display: flex; }
 .dp-draft-home-notice {
   display: none;
   align-items: center;
@@ -5860,7 +5861,8 @@ body.dp-is-teacher .dp-general-only-block { display: none !important; }
 }
 body.dp-has-teacher-session .dp-mode-select { display: inline-flex; }
 .dp-student-draft-only-tab { display: none; }
-body.dp-has-teacher-session.dp-preview-student-after .dp-student-draft-only-tab { display: flex; }
+body.dp-has-teacher-session.dp-preview-student-after .dp-student-draft-only-tab,
+body.dp-student-lessons-unlocked .dp-student-draft-only-tab { display: flex; }
 .dp-draft-home-notice {
   display: none;
   align-items: center;
@@ -6339,7 +6341,8 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   /* 先生モードのボトムバーは主要5タブ（ホーム/基礎/授業/生徒管理/JLPT）に整え、実践・メディア・マイページは3本線から1タップ */
   body.dp-is-teacher #dp-mob-practice,
   body.dp-is-teacher #dp-mob-media { display: none !important; }
-  body.dp-has-teacher-session.dp-preview-student-after #dp-mob-media { display: none !important; }
+  body.dp-has-teacher-session.dp-preview-student-after #dp-mob-media,
+  body.dp-student-lessons-unlocked #dp-mob-media { display: none !important; }
   .dp-prelogin-nav { padding: 10px 14px; }
   .dp-prelogin-nav button { white-space: nowrap; flex-shrink: 0; }
   .dp-student-switch-bar { padding: 14px; }
@@ -11302,7 +11305,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=6693530202"></script>
-<script src="js/lesson_hub.js?v=4561148759"></script>
+<script src="js/lesson_hub.js?v=7806377719"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -25458,10 +25461,26 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     window.dpSetLang(dpLang === 'ja' ? 'en' : 'ja');
   };
 
-  /* ---- 公開ロックフラグ（完成して生徒へ公開するまで必ず false 固定） ---- */
-  const DP_STUDENT_PORTAL_RELEASED = false;
+  /* ---- 公開ロックフラグ（生徒向け授業ポータルはログイン済み全生徒へ開放 / ログイン前・ホーム下書きは引き続き非公開 FIX-252） ---- */
+  const DP_STUDENT_PORTAL_RELEASED = true;
   const DP_PRELOGIN_SCREEN_RELEASED = false;
   const DP_HOME_TAB_RELEASED = false;
+
+  function dpCanAccessStudentLessonsTab() {
+    const auth = window.AppAuth;
+    if (!auth) return false;
+    const hasTeacher = !!(typeof auth.hasTeacherSession === 'function' && auth.hasTeacherSession());
+    if (hasTeacher) {
+      return dpGetTeacherPreviewMode() === 'student_after';
+    }
+    if (!DP_STUDENT_PORTAL_RELEASED) return false;
+    const isLoggedInStu = !!(typeof auth.isLoggedIn === 'function' && auth.isLoggedIn());
+    if (!isLoggedInStu) return false;
+    if (typeof auth.isLessonHubVisibleForCurrentUser === 'function') {
+      return !!auth.isLessonHubVisibleForCurrentUser();
+    }
+    return true;
+  }
 
   function dpGetTeacherPreviewMode() {
     const auth = window.AppAuth;
@@ -25530,7 +25549,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (hub === 'home') hub = 'basics';
     }
     if ((hub === 'teacher_lessons' || hub === 'teacher_students') && !isTeacherActive) hub = 'basics';
-    if (hub === 'student_lessons_draft' && !isStudentAfterPreview && !DP_STUDENT_PORTAL_RELEASED) hub = 'basics';
+    if (hub === 'student_lessons_draft' && !dpCanAccessStudentLessonsTab()) hub = 'basics';
     if (!valid.includes(hub)) hub = 'basics';
     dpCurrentHub = hub;
     valid.forEach(k => {
@@ -27493,11 +27512,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const isPreviewingStudentBefore = hasTeacher && mode === 'student_before' && !DP_PRELOGIN_SCREEN_RELEASED;
     const isPreviewingGeneral = hasTeacher && mode === 'general';
     const hasLoggedInStudent = !!(auth && typeof auth.isLoggedIn === 'function' && auth.isLoggedIn());
+    const studentLessonsUnlocked = !hasTeacher && dpCanAccessStudentLessonsTab();
     const canOpenHome = dpCanOpenDraftHome();
 
     document.body.classList.toggle('dp-has-teacher-session', hasTeacher);
     document.body.classList.toggle('dp-is-teacher', isTeacherActive);
     document.body.classList.toggle('dp-has-student', hasLoggedInStudent);
+    document.body.classList.toggle('dp-student-lessons-unlocked', studentLessonsUnlocked);
     document.body.classList.toggle('dp-preview-general', isPreviewingGeneral);
     document.body.classList.toggle('dp-preview-student-after', isPreviewingStudentAfter);
     document.body.classList.toggle('dp-preview-student-before', isPreviewingStudentBefore);
@@ -27642,7 +27663,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     // モードに応じた現在タブの安全なガード遷移
     if (!isTeacherActive && (dpCurrentHub === 'teacher_lessons' || dpCurrentHub === 'teacher_students')) {
       dpOpenHub('basics');
-    } else if (!isPreviewingStudentAfter && dpCurrentHub === 'student_lessons_draft') {
+    } else if (!dpCanAccessStudentLessonsTab() && dpCurrentHub === 'student_lessons_draft') {
       dpOpenHub('basics');
     } else if (!canOpenHome && dpCurrentHub === 'home') {
       dpOpenHub('basics');

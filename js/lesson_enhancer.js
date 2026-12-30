@@ -578,9 +578,9 @@
       '.le-wb-ink-dot { width:13px; height:13px; border-radius:999px; display:block; }',
       '.le-wb-hl-swatch { width:14px; height:10px; border-radius:1px; background:#FDE047; border:1px solid #EAB308; display:block; }',
       '.le-wb-sep { width:1px; height:18px; background:#DCE0E6; margin:0 3px; flex-shrink:0; }',
-      '.le-wb-pg-btn { height:26px; min-width:26px; padding:0 6px; border:1px solid #DCE0E6; border-radius:0px !important; background:#FFFFFF; color:#4A5568; font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }',
+      '.le-wb-pg-btn { height:26px; min-width:26px; padding:0 6px; border:1px solid #DCE0E6; border-radius:0px !important; background:#FFFFFF; color:#667085; font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }',
       '.le-wb-pg-btn:hover { border-color:#2B303A; color:#1E1F26; }',
-      '.le-wb-pg-btn.active { background:#2B303A; border-color:#2B303A; color:#FFFFFF; }',
+      '.le-wb-pg-btn.active { background:#FFFFFF !important; border:1.5px solid #2B303A !important; color:#2B303A !important; font-weight:800; }',
       '.le-wb-pg-btn.is-add { border-style:dashed; border-color:#B8C0CC; color:#2B303A; }',
       '.le-wb-settings-pop { position:absolute; top:44px; right:10px; width:268px; max-width:calc(100% - 20px); background:#FFFFFF; border:1px solid #CFD5DF; border-radius:0px !important; box-shadow:0 12px 28px rgba(30,31,38,0.14); z-index:80; padding:12px; display:none; font-size:12px; color:#1E1F26; }',
       '.le-wb-settings-pop.open { display:block; }',
@@ -597,7 +597,16 @@
       '#wb-direct-text { position:absolute; inset:0; z-index:10; padding:4px 20px 16px; margin:0; border:none; outline:none; background:transparent; font-family:"Klee One", "Klee", "UD Digi Kyokasho N-R", "YuKyokasho", "YuKyokasho Yoko", serif; font-size:20px; font-weight:400; line-height:40px; letter-spacing:0.03em; color:#1E1F26; white-space:pre-wrap; word-break:break-word; overflow-y:auto; caret-color:#2B303A; }',
       '#wb-direct-text.is-pen-mode { pointer-events:none; user-select:none; }',
       '#wb-direct-text.is-text-mode { pointer-events:auto; cursor:text; user-select:text; }',
-      '#wb-direct-text:empty::before { content:attr(data-placeholder); color:#A0AAB8; font-size:13.5px; pointer-events:none; }',
+      '#wb-canvas-wrap.is-tbox-mode { cursor:text; }',
+      '.le-wb-tbox { position:absolute; z-index:30; min-width:110px; max-width:340px; background:transparent; border:1px dashed transparent; border-radius:0px !important; padding:5px 10px; font-family:"Klee One", "Klee", "UD Digi Kyokasho N-R", "YuKyokasho", "YuKyokasho Yoko", serif; font-size:19px; font-weight:400; line-height:1.45; transition:border-color 0.12s ease, background-color 0.12s ease; }',
+      '.le-wb-tbox.is-passive { pointer-events:none; user-select:none; }',
+      '.le-wb-tbox.is-interactive { pointer-events:auto; cursor:move; }',
+      '.le-wb-tbox.is-interactive:hover { border:1px dashed #B8C0CC; }',
+      '.le-wb-tbox.is-interactive.selected { border:1px solid #2B303A; background:rgba(255,255,255,0.90); }',
+      '.le-wb-tbox-body { outline:none; white-space:pre-wrap; word-break:break-word; min-height:26px; cursor:text; }',
+      '.le-wb-tbox-close { position:absolute; top:-10px; right:-10px; width:20px; height:20px; border-radius:0px !important; border:1px solid #2B303A; background:#FFFFFF; color:#2B303A; font-family:-apple-system, BlinkMacSystemFont, sans-serif; font-size:11px; font-weight:700; line-height:1; display:none; align-items:center; justify-content:center; cursor:pointer; padding:0; }',
+      '.le-wb-tbox-close:hover { background:#2B303A; color:#FFFFFF; }',
+      '.le-wb-tbox.is-interactive.selected .le-wb-tbox-close { display:flex; }',
       '#wb-canvas { position:relative; z-index:20; }',
       '#wb-canvas.is-text-mode { pointer-events:none !important; }',
       '#wb-canvas.is-pen-mode { pointer-events:auto !important; cursor:crosshair; }',
@@ -627,13 +636,17 @@
     var activePenColor = '#1E1F26';
     var activeBg = wrap.dataset.bg || 'lined';
     var pageTexts = [{ text: '', color: '#1E1F26' }];
+    var pageBoxes = [[]];
+    var selectedBoxId = null;
     var pageTextsByScope = {};
+    var pageBoxesByScope = {};
     var lastTextScopeKey = '';
 
     var ICO = {
       pen: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
       eraser: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg>',
       text: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+      tbox: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" stroke-dasharray="3 2"/><path d="M8 8h8"/><path d="M12 8v8"/></svg>',
       undo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>',
       redo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>',
       gear: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
@@ -655,7 +668,7 @@
       return Array.isArray(arr) && arr.length ? arr.length : Math.max(1, pageTexts.length);
     }
 
-    // 1. 直接入力レイヤー（Klee One 400・40px横罫スナップ）を #wb-canvas-wrap に追加
+    // 1. 直接入力レイヤー（Klee One 400・40px横罫スナップ・薄い案内文なし）を #wb-canvas-wrap に追加
     var editor = document.getElementById('wb-direct-text');
     if (!editor) {
       editor = document.createElement('div');
@@ -663,10 +676,103 @@
       editor.className = 'is-pen-mode';
       editor.contentEditable = 'true';
       editor.spellcheck = false;
-      editor.setAttribute('data-placeholder', '「入力」を選ぶと横罫の上にそのまま日本語を入力できます（Enterで次の行へ）');
       wrap.insertBefore(editor, canvas);
     }
     canvas.classList.add('is-pen-mode');
+
+    function getCurPageBoxes() {
+      var idx = getCurPageIdx();
+      while (pageBoxes.length <= idx) pageBoxes.push([]);
+      return pageBoxes[idx];
+    }
+
+    function renderSplitTextBoxes() {
+      wrap.querySelectorAll('.le-wb-tbox').forEach(function (el) { el.remove(); });
+      var boxes = getCurPageBoxes();
+      var interactive = activeTool === 'tbox';
+      boxes.forEach(function (b) {
+        var el = document.createElement('div');
+        el.className = 'le-wb-tbox ' + (interactive ? 'is-interactive' : 'is-passive') + (interactive && selectedBoxId === b.id ? ' selected' : '');
+        el.style.left = b.x + 'px';
+        el.style.top = b.y + 'px';
+        el.style.color = b.color || '#1E1F26';
+        el.dataset.boxId = b.id;
+
+        el.onpointerdown = function (ev) {
+          if (activeTool !== 'tbox') return;
+          if (ev.target.classList.contains('le-wb-tbox-close') || ev.target.classList.contains('le-wb-tbox-body')) return;
+          ev.stopPropagation();
+          selectedBoxId = b.id;
+          wrap.querySelectorAll('.le-wb-tbox').forEach(function (x) { x.classList.toggle('selected', x.dataset.boxId === b.id); });
+          var startX = ev.clientX, startY = ev.clientY;
+          var origX = b.x, origY = b.y;
+          function onMove(me) {
+            b.x = Math.max(8, Math.min(Math.max(40, wrap.clientWidth - 120), Math.round(origX + (me.clientX - startX))));
+            b.y = Math.max(10, Math.min(Math.max(40, wrap.clientHeight - 40), Math.round(origY + (me.clientY - startY))));
+            el.style.left = b.x + 'px';
+            el.style.top = b.y + 'px';
+          }
+          function onUp() {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+          }
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        };
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'le-wb-tbox-close';
+        closeBtn.textContent = '✕';
+        closeBtn.title = '削除';
+        closeBtn.setAttribute('aria-label', 'テキスト枠を削除');
+        closeBtn.onclick = function (ev) {
+          ev.stopPropagation();
+          var arr = getCurPageBoxes();
+          var ri = arr.findIndex(function (x) { return x.id === b.id; });
+          if (ri >= 0) arr.splice(ri, 1);
+          if (selectedBoxId === b.id) selectedBoxId = null;
+          renderSplitTextBoxes();
+        };
+
+        var body = document.createElement('div');
+        body.className = 'le-wb-tbox-body';
+        body.contentEditable = interactive ? 'true' : 'false';
+        body.spellcheck = false;
+        body.innerText = b.text || '';
+        body.onfocus = function () {
+          selectedBoxId = b.id;
+          wrap.querySelectorAll('.le-wb-tbox').forEach(function (x) { x.classList.toggle('selected', x.dataset.boxId === b.id); });
+        };
+        body.oninput = function () {
+          b.text = String(body.innerText || '').replace(/\r\n/g, '\n');
+        };
+        body.onmousedown = function (ev) { if (activeTool === 'tbox') ev.stopPropagation(); };
+
+        el.appendChild(closeBtn);
+        el.appendChild(body);
+        wrap.appendChild(el);
+      });
+    }
+
+    wrap.addEventListener('mousedown', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.le-wb-tbox')) return;
+      if (activeTool === 'tbox') {
+        var r = wrap.getBoundingClientRect();
+        var x = Math.max(12, Math.min(Math.max(40, r.width - 150), Math.round(ev.clientX - r.left - 10)));
+        var y = Math.max(14, Math.min(Math.max(40, r.height - 46), Math.round(ev.clientY - r.top - 14)));
+        var boxes = getCurPageBoxes();
+        var nb = { id: 'ltb_' + Date.now() + '_' + Math.floor(Math.random() * 1000), x: x, y: y, color: activePenColor, text: '' };
+        boxes.push(nb);
+        selectedBoxId = nb.id;
+        renderSplitTextBoxes();
+        var bEl = wrap.querySelector('.le-wb-tbox[data-box-id="' + nb.id + '"] .le-wb-tbox-body');
+        if (bEl) setTimeout(function () { bEl.focus(); }, 10);
+      } else if (selectedBoxId) {
+        selectedBoxId = null;
+        renderSplitTextBoxes();
+      }
+    });
 
     function syncEditorToPageText() {
       var idx = getCurPageIdx();
@@ -720,6 +826,7 @@
         '  <span class="le-wb-sep"></span>',
         '  <button type="button" id="le-wb-btn-hl" class="le-wb-tbtn" title="蛍光マーカー" aria-label="蛍光マーカー"><span class="le-wb-hl-swatch"></span></button>',
         '  <button type="button" id="le-wb-btn-text" class="le-wb-tbtn" title="横罫にそのまま直接入力">' + ICO.text + '<span>入力</span></button>',
+        '  <button type="button" id="le-wb-btn-tbox" class="le-wb-tbtn" title="好きな位置にテキスト枠を配置">' + ICO.tbox + '<span>枠</span></button>',
         '  <button type="button" id="le-wb-btn-eraser" class="le-wb-tbtn" title="消しゴム" aria-label="消しゴム">' + ICO.eraser + '</button>',
         '  <span class="le-wb-sep"></span>',
         '  <button type="button" id="wb-undo-btn" class="le-wb-tbtn" disabled title="戻る" aria-label="戻る">' + ICO.undo + '</button>',
@@ -795,22 +902,28 @@
       var penB = document.getElementById('le-wb-btn-pen');
       var hlB = document.getElementById('le-wb-btn-hl');
       var txtB = document.getElementById('le-wb-btn-text');
+      var tboxB = document.getElementById('le-wb-btn-tbox');
       var erB = document.getElementById('le-wb-btn-eraser');
       if (penB) penB.classList.toggle('active', activeTool === 'pen');
       if (hlB) hlB.classList.toggle('subtle-active', activeTool === 'hl');
       if (txtB) txtB.classList.toggle('active', activeTool === 'text');
+      if (tboxB) tboxB.classList.toggle('active', activeTool === 'tbox');
       if (erB) erB.classList.toggle('active', activeTool === 'eraser');
       panel.querySelectorAll('.le-wb-ink-btn').forEach(function (b) {
         var c = (b.getAttribute('data-le-col') || '').toLowerCase();
-        b.classList.toggle('active', (activeTool === 'pen' || activeTool === 'text') && c === activePenColor.toLowerCase());
+        b.classList.toggle('active', (activeTool === 'pen' || activeTool === 'text' || activeTool === 'tbox') && c === activePenColor.toLowerCase());
       });
       var isTxt = activeTool === 'text';
+      var isTbox = activeTool === 'tbox';
+      wrap.classList.toggle('is-tbox-mode', isTbox);
       editor.classList.toggle('is-text-mode', isTxt);
       editor.classList.toggle('is-pen-mode', !isTxt);
-      canvas.classList.toggle('is-text-mode', isTxt);
-      canvas.classList.toggle('is-pen-mode', !isTxt);
+      canvas.classList.toggle('is-text-mode', isTxt || isTbox);
+      canvas.classList.toggle('is-pen-mode', !isTxt && !isTbox);
       editor.style.color = activePenColor;
-      if (isTxt) {
+      if (!isTbox) selectedBoxId = null;
+      renderSplitTextBoxes();
+      if (isTxt || isTbox) {
         var ring = document.getElementById('wb-pen-hover-ring');
         if (ring) ring.style.display = 'none';
       }
@@ -819,11 +932,11 @@
     function setSplitTool(tool, color) {
       activeTool = tool;
       if (color) {
-        if (tool === 'pen' || tool === 'text') activePenColor = color;
+        if (tool === 'pen' || tool === 'text' || tool === 'tbox') activePenColor = color;
       }
       if (typeof window.setWbTool === 'function') {
         var passColor = tool === 'hl' ? '#FDE047' : (tool === 'pen' ? activePenColor : '');
-        window.setWbTool(tool, passColor, null);
+        window.setWbTool(tool === 'tbox' ? 'text' : tool, passColor, null);
       }
       syncToolUi();
       if (tool === 'text') {
@@ -860,6 +973,7 @@
     document.getElementById('le-wb-btn-pen').addEventListener('click', function () { setSplitTool('pen', activePenColor); });
     document.getElementById('le-wb-btn-hl').addEventListener('click', function () { setSplitTool('hl', '#FDE047'); });
     document.getElementById('le-wb-btn-text').addEventListener('click', function () { setSplitTool('text', activePenColor); });
+    document.getElementById('le-wb-btn-tbox').addEventListener('click', function () { setSplitTool('tbox', activePenColor); });
     document.getElementById('le-wb-btn-eraser').addEventListener('click', function () { setSplitTool('eraser', ''); });
     panel.querySelectorAll('.le-wb-ink-btn').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -870,6 +984,12 @@
           syncEditorToPageText();
           syncToolUi();
           editor.focus();
+        } else if (activeTool === 'tbox') {
+          if (selectedBoxId) {
+            var hit = getCurPageBoxes().find(function (x) { return x && x.id === selectedBoxId; });
+            if (hit) hit.color = col;
+          }
+          syncToolUi();
         } else {
           setSplitTool('pen', col);
         }
@@ -923,8 +1043,10 @@
       var origSwitch = window.switchWbPage;
       window.switchWbPage = function (idx) {
         syncEditorToPageText();
+        selectedBoxId = null;
         origSwitch(idx);
         restoreEditorFromPageText(idx);
+        renderSplitTextBoxes();
         renderCompactPages();
       };
     }
@@ -933,9 +1055,12 @@
       var origAdd = window.addWbPage;
       window.addWbPage = function () {
         syncEditorToPageText();
+        selectedBoxId = null;
         origAdd();
         pageTexts.push({ text: '', color: activePenColor });
+        pageBoxes.push([]);
         restoreEditorFromPageText(getCurPageIdx());
+        renderSplitTextBoxes();
         renderCompactPages();
       };
     }
@@ -946,7 +1071,10 @@
         origClear();
         var idx = getCurPageIdx();
         pageTexts[idx] = { text: '', color: activePenColor };
+        pageBoxes[idx] = [];
+        selectedBoxId = null;
         editor.innerText = '';
+        renderSplitTextBoxes();
       };
     }
     if (typeof window.renderWbPagesBar === 'function' && !window.__leWrappedRenderPages) {
@@ -966,6 +1094,7 @@
         if (prevKey) {
           syncEditorToPageText();
           pageTextsByScope[prevKey] = pageTexts.map(function (p) { return { text: p.text, color: p.color }; });
+          pageBoxesByScope[prevKey] = pageBoxes.map(function (arr) { return (arr || []).map(function (b) { return { id: b.id, x: b.x, y: b.y, color: b.color, text: b.text }; }); });
         }
         origIso();
         var nextKey = (br && typeof br.getScopeKey === 'function') ? br.getScopeKey() : '';
@@ -975,7 +1104,14 @@
           } else {
             pageTexts = [{ text: '', color: activePenColor }];
           }
+          if (pageBoxesByScope[nextKey]) {
+            pageBoxes = pageBoxesByScope[nextKey].map(function (arr) { return (arr || []).map(function (b) { return { id: b.id, x: b.x, y: b.y, color: b.color, text: b.text }; }); });
+          } else {
+            pageBoxes = [[]];
+          }
+          selectedBoxId = null;
           restoreEditorFromPageText(getCurPageIdx());
+          renderSplitTextBoxes();
           renderCompactPages();
         }
         lastTextScopeKey = nextKey || prevKey;
@@ -1088,6 +1224,48 @@
       ctx.restore();
     }
 
+    function drawBoxesOnto(ctx, w, h, boxes, scaleRatio) {
+      if (!Array.isArray(boxes) || !boxes.length) return;
+      var s = scaleRatio || 1;
+      var fontSize = 19 * s;
+      var lineH = 27.5 * s;
+      var padX = 10 * s;
+      var padY = 5 * s;
+      var maxBoxW = 340 * s;
+      ctx.save();
+      ctx.font = '400 ' + fontSize + 'px "Klee One", "Klee", "UD Digi Kyokasho N-R", "YuKyokasho", serif';
+      ctx.textBaseline = 'top';
+      boxes.forEach(function (b) {
+        var raw = b && typeof b.text === 'string' ? b.text.replace(/\r\n/g, '\n') : '';
+        if (!raw.trim()) return;
+        var bx = (Number(b.x) || 0) * s + padX;
+        var by = (Number(b.y) || 0) * s + padY;
+        ctx.fillStyle = (b && b.color) || '#1E1F26';
+        var availW = Math.max(80 * s, Math.min(maxBoxW, w - bx - 12 * s));
+        var paras = raw.split('\n');
+        for (var p = 0; p < paras.length; p++) {
+          var ln = paras[p];
+          if (!ln) { by += lineH; continue; }
+          var cur = '';
+          for (var ci = 0; ci < ln.length; ci++) {
+            var ch = ln[ci];
+            if (cur && ctx.measureText(cur + ch).width > availW) {
+              if (by < h) ctx.fillText(cur, bx, by);
+              by += lineH;
+              cur = ch;
+            } else {
+              cur += ch;
+            }
+          }
+          if (cur) {
+            if (by < h) ctx.fillText(cur, bx, by);
+            by += lineH;
+          }
+        }
+      });
+      ctx.restore();
+    }
+
     async function exportSplitWbCompositePages() {
       syncEditorToPageText();
       var br = getBridge();
@@ -1104,11 +1282,13 @@
       var targetH = Math.round(cssH * scaleRatio);
       var bgStyle = wrap.dataset.bg || 'lined';
 
-      var total = Math.max(rawPages.length, pageTexts.length);
+      var total = Math.max(rawPages.length, pageTexts.length, pageBoxes.length);
       var out = [];
       for (var i = 0; i < total; i++) {
         var txtObj = pageTexts[i] || { text: '', color: activePenColor };
+        var boxArr = Array.isArray(pageBoxes[i]) ? pageBoxes[i] : [];
         var hasText = !!(txtObj.text && txtObj.text.trim().length > 0);
+        var hasBoxes = boxArr.some(function (b) { return b && String(b.text || '').trim().length > 0; });
         var strokeUrl = rawPages[i] || null;
         var strokeImg = null;
         var hasStroke = false;
@@ -1124,7 +1304,7 @@
             hasStroke = canvasHasVisibleInk(chk);
           }
         }
-        if (!hasText && !hasStroke) continue;
+        if (!hasText && !hasBoxes && !hasStroke) continue;
 
         var off = document.createElement('canvas');
         off.width = targetW;
@@ -1132,6 +1312,7 @@
         var octx = off.getContext('2d');
         drawBgOnto(octx, targetW, targetH, bgStyle, scaleRatio);
         drawTextOnto(octx, targetW, targetH, txtObj, scaleRatio);
+        drawBoxesOnto(octx, targetW, targetH, boxArr, scaleRatio);
         if (i === curIdx && hasStroke) {
           octx.drawImage(canvas, 0, 0, targetW, targetH);
         } else if (hasStroke && strokeImg) {

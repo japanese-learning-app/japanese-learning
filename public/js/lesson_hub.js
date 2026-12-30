@@ -1074,12 +1074,14 @@
       this.layeredMode = !!this.directTextId;
       this.pages = [null]; // DataURLs per page (transparent strokes in layeredMode)
       this.pageTexts = [{ text: '', color: '#1E1F26' }];
+      this.pageBoxes = [[]];
+      this.selectedBoxId = null;
       this.pageHasStroke = [false];
       this.pageBgImages = [null];
       this.currentPageIdx = 0;
       this.undoStack = [];
       this.redoStack = [];
-      this.tool = 'pen'; // 'pen' | 'highlighter' | 'eraser' | 'text'
+      this.tool = 'pen'; // 'pen' | 'highlighter' | 'eraser' | 'text' | 'tbox'
       this.color = '#1E1F26';
       this.penColor = '#1E1F26';
       this.hlColor = '#FDE047';
@@ -1226,7 +1228,7 @@
       };
 
       this.canvas.onpointerdown = (e) => {
-        if (this.tool === 'text') return;
+        if (this.tool === 'text' || this.tool === 'tbox') return;
         if (this.shouldIgnorePointer(e)) return;
         // ペン先(button===0)とペン消しゴム(button===5)のみ描画許可。サイドボタン右クリック(button===2)やホイール誤押しは無視
         if (e.button !== undefined && e.button !== 0 && e.button !== 5) {
@@ -1584,7 +1586,111 @@
           } catch (_) {}
         }
       };
+      this.attachTextBoxesLayer();
       this.syncLayeredMode();
+    }
+
+    getCurrentPageBoxes() {
+      while (this.pageBoxes.length <= this.currentPageIdx) this.pageBoxes.push([]);
+      return this.pageBoxes[this.currentPageIdx];
+    }
+
+    attachTextBoxesLayer() {
+      const stage = this.stageId ? document.getElementById(this.stageId) : null;
+      if (!stage) return;
+      if (!stage._lhTboxBound) {
+        stage._lhTboxBound = true;
+        stage.addEventListener('mousedown', (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest('.lh-v2-tbox')) return;
+          if (this.tool === 'tbox') {
+            const rect = stage.getBoundingClientRect();
+            const x = Math.max(12, Math.min(Math.max(40, rect.width - 150), Math.round(ev.clientX - rect.left - 10)));
+            const y = Math.max(14, Math.min(Math.max(40, rect.height - 46), Math.round(ev.clientY - rect.top - 14)));
+            const boxes = this.getCurrentPageBoxes();
+            const nb = { id: 'tb_' + Date.now() + '_' + Math.floor(Math.random() * 1000), x, y, color: this.penColor || '#1E1F26', text: '' };
+            boxes.push(nb);
+            this.selectedBoxId = nb.id;
+            this.renderTextBoxesDom();
+            const body = stage.querySelector(`.lh-v2-tbox[data-box-id="${nb.id}"] .lh-v2-tbox-body`);
+            if (body) setTimeout(() => body.focus(), 10);
+          } else if (this.selectedBoxId) {
+            this.selectedBoxId = null;
+            this.renderTextBoxesDom();
+          }
+        });
+      }
+      this.renderTextBoxesDom();
+    }
+
+    renderTextBoxesDom() {
+      const stage = this.stageId ? document.getElementById(this.stageId) : null;
+      if (!stage) return;
+      stage.querySelectorAll('.lh-v2-tbox').forEach(el => el.remove());
+      const boxes = this.getCurrentPageBoxes();
+      const interactive = this.tool === 'tbox';
+      boxes.forEach((b) => {
+        const el = document.createElement('div');
+        el.className = `lh-v2-tbox ${interactive ? 'is-interactive' : 'is-passive'} ${interactive && this.selectedBoxId === b.id ? 'selected' : ''}`;
+        el.style.left = b.x + 'px';
+        el.style.top = b.y + 'px';
+        el.style.color = b.color || '#1E1F26';
+        el.dataset.boxId = b.id;
+
+        el.onpointerdown = (ev) => {
+          if (this.tool !== 'tbox') return;
+          if (ev.target.classList.contains('lh-v2-tbox-close') || ev.target.classList.contains('lh-v2-tbox-body')) return;
+          ev.stopPropagation();
+          this.selectedBoxId = b.id;
+          stage.querySelectorAll('.lh-v2-tbox').forEach(x => x.classList.toggle('selected', x.dataset.boxId === b.id));
+          const startX = ev.clientX, startY = ev.clientY;
+          const origX = b.x, origY = b.y;
+          const onMove = (me) => {
+            b.x = Math.max(8, Math.min(Math.max(40, stage.clientWidth - 120), Math.round(origX + (me.clientX - startX))));
+            b.y = Math.max(10, Math.min(Math.max(40, stage.clientHeight - 40), Math.round(origY + (me.clientY - startY))));
+            el.style.left = b.x + 'px';
+            el.style.top = b.y + 'px';
+          };
+          const onUp = () => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        };
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'lh-v2-tbox-close';
+        closeBtn.textContent = '✕';
+        closeBtn.title = '削除';
+        closeBtn.setAttribute('aria-label', 'テキスト枠を削除');
+        closeBtn.onclick = (ev) => {
+          ev.stopPropagation();
+          const curArr = this.getCurrentPageBoxes();
+          const rmIdx = curArr.findIndex(x => x.id === b.id);
+          if (rmIdx >= 0) curArr.splice(rmIdx, 1);
+          if (this.selectedBoxId === b.id) this.selectedBoxId = null;
+          this.renderTextBoxesDom();
+        };
+
+        const body = document.createElement('div');
+        body.className = 'lh-v2-tbox-body';
+        body.contentEditable = interactive ? 'true' : 'false';
+        body.spellcheck = false;
+        body.innerText = b.text || '';
+        body.onfocus = () => {
+          this.selectedBoxId = b.id;
+          stage.querySelectorAll('.lh-v2-tbox').forEach(x => x.classList.toggle('selected', x.dataset.boxId === b.id));
+        };
+        body.oninput = () => {
+          b.text = String(body.innerText || '').replace(/\r\n/g, '\n');
+        };
+        body.onmousedown = (ev) => { if (this.tool === 'tbox') ev.stopPropagation(); };
+
+        el.appendChild(closeBtn);
+        el.appendChild(body);
+        stage.appendChild(el);
+      });
     }
 
     syncLayeredMode() {
@@ -1592,17 +1698,23 @@
       const ed = this.directTextId ? document.getElementById(this.directTextId) : null;
       const stage = this.stageId ? document.getElementById(this.stageId) : null;
       const isText = this.tool === 'text';
-      if (stage) stage.dataset.bg = this.bgStyle || 'lined';
+      const isTbox = this.tool === 'tbox';
+      if (stage) {
+        stage.dataset.bg = this.bgStyle || 'lined';
+        stage.classList.toggle('is-tbox-mode', isTbox);
+      }
       if (ed) {
         ed.classList.toggle('is-text-mode', isText);
         ed.classList.toggle('is-pen-mode', !isText);
         ed.style.color = this.penColor || '#1E1F26';
       }
       if (this.canvas) {
-        this.canvas.classList.toggle('is-text-mode', isText);
-        this.canvas.classList.toggle('is-pen-mode', !isText);
+        this.canvas.classList.toggle('is-text-mode', isText || isTbox);
+        this.canvas.classList.toggle('is-pen-mode', !isText && !isTbox);
       }
-      if (isText && this.hoverRing) this.hoverRing.style.display = 'none';
+      if (!isTbox) this.selectedBoxId = null;
+      this.renderTextBoxesDom();
+      if ((isText || isTbox) && this.hoverRing) this.hoverRing.style.display = 'none';
     }
 
     syncTextSnapshotFromDom() {
@@ -1699,6 +1811,48 @@
           row++;
         }
       }
+      ctx.restore();
+    }
+
+    drawTextBoxesToCtx(ctx, w, h, boxes, scaleRatio) {
+      if (!Array.isArray(boxes) || !boxes.length) return;
+      const s = scaleRatio || 1;
+      const fontSize = 19 * s;
+      const lineH = 27.5 * s;
+      const padX = 10 * s;
+      const padY = 5 * s;
+      const maxBoxW = 340 * s;
+      ctx.save();
+      ctx.font = `400 ${fontSize}px "Klee One", "Klee", "UD Digi Kyokasho N-R", "YuKyokasho", serif`;
+      ctx.textBaseline = 'top';
+      boxes.forEach((b) => {
+        const raw = b && typeof b.text === 'string' ? b.text.replace(/\r\n/g, '\n') : '';
+        if (!raw.trim()) return;
+        const bx = (Number(b.x) || 0) * s + padX;
+        let by = (Number(b.y) || 0) * s + padY;
+        ctx.fillStyle = (b && b.color) || '#1E1F26';
+        const availW = Math.max(80 * s, Math.min(maxBoxW, w - bx - 12 * s));
+        const paras = raw.split('\n');
+        for (let p = 0; p < paras.length; p++) {
+          const ln = paras[p];
+          if (!ln) { by += lineH; continue; }
+          let cur = '';
+          for (let ci = 0; ci < ln.length; ci++) {
+            const ch = ln[ci];
+            if (cur && ctx.measureText(cur + ch).width > availW) {
+              if (by < h) ctx.fillText(cur, bx, by);
+              by += lineH;
+              cur = ch;
+            } else {
+              cur += ch;
+            }
+          }
+          if (cur) {
+            if (by < h) ctx.fillText(cur, bx, by);
+            by += lineH;
+          }
+        }
+      });
       ctx.restore();
     }
 
@@ -1846,11 +2000,14 @@
       this.pageHasStroke[this.currentPageIdx] = false;
       this.pageBgImages[this.currentPageIdx] = null;
       this.pageTexts[this.currentPageIdx] = { text: '', color: this.penColor || '#1E1F26' };
+      this.pageBoxes[this.currentPageIdx] = [];
+      this.selectedBoxId = null;
       if (this.layeredMode && this.directTextId) {
         const ed = document.getElementById(this.directTextId);
         if (ed) ed.innerText = '';
       }
       this.drawBackgroundTemplate();
+      if (this.layeredMode) this.renderTextBoxesDom();
       this.saveCurrentPageSnapshot();
     }
 
@@ -1902,6 +2059,8 @@
       this.saveCurrentPageSnapshot();
       this.pages.push(null);
       this.pageTexts.push({ text: '', color: this.penColor || '#1E1F26' });
+      this.pageBoxes.push([]);
+      this.selectedBoxId = null;
       this.pageHasStroke.push(false);
       this.pageBgImages.push(null);
       this.currentPageIdx = this.pages.length - 1;
@@ -1914,6 +2073,7 @@
       if (idx < 0 || idx >= this.pages.length) return;
       this.saveCurrentPageSnapshot();
       this.currentPageIdx = idx;
+      this.selectedBoxId = null;
       this.undoStack = [];
       this.redoStack = [];
       this.drawBackgroundAndRestore();
@@ -1922,7 +2082,9 @@
     hasPageContent(idx) {
       if (!this.layeredMode) return !!this.pages[idx];
       const txt = (this.pageTexts[idx] && this.pageTexts[idx].text || '').trim();
-      return !!(this.pageHasStroke[idx] || txt.length > 0 || this.pageBgImages[idx]);
+      const boxes = Array.isArray(this.pageBoxes[idx]) ? this.pageBoxes[idx] : [];
+      const hasBoxTxt = boxes.some(b => b && String(b.text || '').trim().length > 0);
+      return !!(this.pageHasStroke[idx] || txt.length > 0 || hasBoxTxt || this.pageBgImages[idx]);
     }
 
     async renderCompositePageDataUrl(idx) {
@@ -1958,6 +2120,7 @@
         this.drawPaperBackgroundToCtx(octx, w, h, this.bgStyle || 'lined', scaleRatio);
       }
       this.drawDirectTextToCtx(octx, w, h, this.pageTexts[idx], scaleRatio);
+      this.drawTextBoxesToCtx(octx, w, h, this.pageBoxes[idx], scaleRatio);
       if (idx === this.currentPageIdx && this.canvas && this.pageHasStroke[idx]) {
         octx.drawImage(this.canvas, 0, 0, w, h);
       } else if (this.pages[idx]) {
@@ -1999,6 +2162,7 @@
       const octx = off.getContext('2d');
       this.drawPaperBackgroundToCtx(octx, w, h, this.bgStyle || 'lined', scaleRatio);
       this.drawDirectTextToCtx(octx, w, h, this.pageTexts[this.currentPageIdx], scaleRatio);
+      this.drawTextBoxesToCtx(octx, w, h, this.pageBoxes[this.currentPageIdx], scaleRatio);
       if (this.canvas && this.pageHasStroke[this.currentPageIdx]) {
         octx.drawImage(this.canvas, 0, 0, w, h);
       }
@@ -2708,7 +2872,7 @@
         border: 1px solid #DCE0E6;
         border-radius: 0px;
         background: #FFFFFF;
-        color: #4A5568;
+        color: #667085;
         font-family: inherit;
         font-size: 11.5px;
         font-weight: 700;
@@ -2718,7 +2882,7 @@
         justify-content: center;
       }
       .lh-v2-page-btn:hover { border-color: #2B303A; color: #1E1F26; }
-      .lh-v2-page-btn.active { background: #2B303A; border-color: #2B303A; color: #FFFFFF; }
+      .lh-v2-page-btn.active { background: #FFFFFF; border: 1.5px solid #2B303A; color: #2B303A; font-weight: 800; }
       .lh-v2-page-btn.is-add { border-style: dashed; border-color: #B8C0CC; color: #2B303A; }
       .lh-v2-save-btn {
         display: inline-flex;
@@ -2828,12 +2992,49 @@
       }
       .lh-v2-direct-text.is-pen-mode { pointer-events: none; user-select: none; }
       .lh-v2-direct-text.is-text-mode { pointer-events: auto; cursor: text; user-select: text; }
-      .lh-v2-direct-text:empty::before {
-        content: attr(data-placeholder);
-        color: #A0AAB8;
-        font-size: 14px;
-        pointer-events: none;
+      .lh-v2-stage.is-tbox-mode { cursor: text; }
+      .lh-v2-tbox {
+        position: absolute;
+        z-index: 30;
+        min-width: 110px;
+        max-width: 360px;
+        background: transparent;
+        border: 1px dashed transparent;
+        border-radius: 0px;
+        padding: 5px 10px;
+        font-family: 'Klee One', 'Klee', 'UD Digi Kyokasho N-R', 'YuKyokasho', 'YuKyokasho Yoko', serif;
+        font-size: 19px;
+        font-weight: 400;
+        line-height: 1.45;
+        transition: border-color 0.12s ease, background-color 0.12s ease;
       }
+      .lh-v2-tbox.is-passive { pointer-events: none; user-select: none; }
+      .lh-v2-tbox.is-interactive { pointer-events: auto; cursor: move; }
+      .lh-v2-tbox.is-interactive:hover { border: 1px dashed #B8C0CC; }
+      .lh-v2-tbox.is-interactive.selected { border: 1px solid #2B303A; background: rgba(255, 255, 255, 0.90); }
+      .lh-v2-tbox-body { outline: none; white-space: pre-wrap; word-break: break-word; min-height: 26px; cursor: text; }
+      .lh-v2-tbox-close {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        width: 20px;
+        height: 20px;
+        border-radius: 0px;
+        border: 1px solid #2B303A;
+        background: #FFFFFF;
+        color: #2B303A;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+      }
+      .lh-v2-tbox-close:hover { background: #2B303A; color: #FFFFFF; }
+      .lh-v2-tbox.is-interactive.selected .lh-v2-tbox-close { display: flex; }
       .lh-v2-stage canvas {
         position: absolute;
         inset: 0;
@@ -4481,6 +4682,7 @@
       pen: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
       eraser: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg>',
       text: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+      tbox: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" stroke-dasharray="3 2"/><path d="M8 8h8"/><path d="M12 8v8"/></svg>',
       undo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>',
       redo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>',
       gear: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
@@ -4490,16 +4692,17 @@
     const isPen = mainWhiteboard.tool === 'pen';
     const isHl = mainWhiteboard.tool === 'highlighter';
     const isText = mainWhiteboard.tool === 'text';
+    const isTbox = mainWhiteboard.tool === 'tbox';
     const isEraser = mainWhiteboard.tool === 'eraser';
     const penCol = mainWhiteboard.penColor || '#1E1F26';
-    const modeTxt = isText ? '直接入力（横罫をクリックして日本語入力）' : (isEraser ? '消しゴム' : (isHl ? '蛍光マーカー' : '手書きペン'));
+    const modeTxt = isText ? '直接入力' : (isTbox ? 'テキスト枠（クリックで配置）' : (isEraser ? '消しゴム' : (isHl ? '蛍光マーカー' : '手書きペン')));
 
     const inkBtns = [
       { c: '#1E1F26', id: 'wb-tool-pen-black', title: '黒' },
       { c: '#D64F72', id: 'wb-tool-pen-red', title: '赤' },
       { c: '#2E6F9E', id: 'wb-tool-pen-blue', title: '青' }
     ].map(it => {
-      const act = (isPen || isText) && penCol.toLowerCase() === it.c.toLowerCase();
+      const act = (isPen || isText || isTbox) && penCol.toLowerCase() === it.c.toLowerCase();
       return `<button type="button" id="${it.id}" class="lh-v2-ink-btn ${act ? 'active' : ''}" onclick="window.LessonHub.pickWbColor('${it.c}')" title="${it.title}" aria-label="${it.title}"><span class="lh-v2-ink-dot" style="background:${it.c};"></span></button>`;
     }).join('');
 
@@ -4526,6 +4729,7 @@
             <span class="lh-v2-sep"></span>
             <button type="button" id="wb-tool-hl" class="lh-v2-tbtn lh-wb-tool ${isHl ? 'subtle-active' : ''}" onclick="window.LessonHub.setWbTool('highlighter', '#FDE047', this)" title="蛍光マーカー" aria-label="蛍光マーカー"><span class="lh-v2-hl-swatch"></span></button>
             <button type="button" id="wb-tool-text" class="lh-v2-tbtn lh-wb-tool ${isText ? 'active' : ''}" onclick="window.LessonHub.setWbTool('text', '${penCol}', this)" title="横罫にそのまま直接入力">${WB_ICO.text}<span>入力</span></button>
+            <button type="button" id="wb-tool-tbox" class="lh-v2-tbtn lh-wb-tool ${isTbox ? 'active' : ''}" onclick="window.LessonHub.setWbTool('tbox', '${penCol}', this)" title="好きな位置にテキスト枠を配置">${WB_ICO.tbox}<span>枠</span></button>
             <button type="button" id="wb-tool-eraser" class="lh-v2-tbtn lh-wb-tool ${isEraser ? 'active' : ''}" onclick="window.LessonHub.setWbTool('eraser', '#FFFFFF', this)" title="消しゴム" aria-label="消しゴム">${WB_ICO.eraser}</button>
             <span class="lh-v2-sep"></span>
             <button type="button" class="lh-v2-tbtn" onclick="window.LessonHub.undoWb()" title="戻る" aria-label="戻る">${WB_ICO.undo}</button>
@@ -4593,9 +4797,9 @@
               <iframe src="${escapeHtml(studioTextbookUrl)}" title="授業テキスト"></iframe>
             </div>
           ` : ''}
-          <div id="teacher-wb-stage" class="lh-v2-stage" data-bg="${escapeHtml(mainWhiteboard.bgStyle || 'lined')}">
-            <div id="teacher-wb-text-editor" class="lh-v2-direct-text ${isText ? 'is-text-mode' : 'is-pen-mode'}" contenteditable="true" spellcheck="false" data-placeholder="「入力」を選ぶと横罫の上にそのまま日本語を入力できます（Enterで次の行へ）"></div>
-            <canvas id="teacher-wb-canvas" class="${isText ? 'is-text-mode' : 'is-pen-mode'}" width="960" height="440"></canvas>
+          <div id="teacher-wb-stage" class="lh-v2-stage ${isTbox ? 'is-tbox-mode' : ''}" data-bg="${escapeHtml(mainWhiteboard.bgStyle || 'lined')}">
+            <div id="teacher-wb-text-editor" class="lh-v2-direct-text ${isText ? 'is-text-mode' : 'is-pen-mode'}" contenteditable="true" spellcheck="false"></div>
+            <canvas id="teacher-wb-canvas" class="${(isText || isTbox) ? 'is-text-mode' : 'is-pen-mode'}" width="960" height="440"></canvas>
           </div>
         </div>
 
@@ -5123,15 +5327,16 @@
       setCls('wb-tool-pen-mode', 'active', tool === 'pen');
       setCls('wb-tool-hl', 'subtle-active', tool === 'highlighter');
       setCls('wb-tool-text', 'active', tool === 'text');
+      setCls('wb-tool-tbox', 'active', tool === 'tbox');
       setCls('wb-tool-eraser', 'active', tool === 'eraser');
-      setCls('wb-tool-pen-black', 'active', (tool === 'pen' || tool === 'text') && penCol === '#1e1f26');
-      setCls('wb-tool-pen-red', 'active', (tool === 'pen' || tool === 'text') && penCol === '#d64f72');
-      setCls('wb-tool-pen-blue', 'active', (tool === 'pen' || tool === 'text') && penCol === '#2e6f9e');
+      setCls('wb-tool-pen-black', 'active', (tool === 'pen' || tool === 'text' || tool === 'tbox') && penCol === '#1e1f26');
+      setCls('wb-tool-pen-red', 'active', (tool === 'pen' || tool === 'text' || tool === 'tbox') && penCol === '#d64f72');
+      setCls('wb-tool-pen-blue', 'active', (tool === 'pen' || tool === 'text' || tool === 'tbox') && penCol === '#2e6f9e');
       const lbl = document.getElementById('wb-mode-label');
       if (lbl) {
         lbl.textContent = tool === 'text'
-          ? '直接入力（横罫をクリックして日本語入力）'
-          : (tool === 'eraser' ? '消しゴム' : (tool === 'highlighter' ? '蛍光マーカー' : '手書きペン'));
+          ? '直接入力'
+          : (tool === 'tbox' ? 'テキスト枠（クリックで配置）' : (tool === 'eraser' ? '消しゴム' : (tool === 'highlighter' ? '蛍光マーカー' : '手書きペン')));
       }
       mainWhiteboard.syncLayeredMode();
     },
@@ -5144,7 +5349,7 @@
       } else if (tool === 'highlighter') {
         mainWhiteboard.hlColor = color || '#FDE047';
         mainWhiteboard.color = mainWhiteboard.hlColor;
-      } else if (tool === 'text') {
+      } else if (tool === 'text' || tool === 'tbox') {
         if (color) mainWhiteboard.penColor = color;
         mainWhiteboard.color = mainWhiteboard.penColor || '#1E1F26';
       } else if (color) {
@@ -5169,6 +5374,15 @@
           ed.style.color = color;
           mainWhiteboard.syncTextSnapshotFromDom();
           ed.focus();
+        }
+      } else if (mainWhiteboard.tool === 'tbox') {
+        mainWhiteboard.color = color;
+        if (mainWhiteboard.selectedBoxId) {
+          const hit = mainWhiteboard.getCurrentPageBoxes().find(b => b && b.id === mainWhiteboard.selectedBoxId);
+          if (hit) {
+            hit.color = color;
+            mainWhiteboard.renderTextBoxesDom();
+          }
         }
       } else {
         mainWhiteboard.tool = 'pen';

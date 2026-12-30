@@ -1672,8 +1672,10 @@
   .mp-lesson-pub-pill.is-closed:hover {
     background: #FEE2E2;
   }
-  /* 先生ビュー：トップバー右側の旧ボタン（板書・復習を作成 / ハク先生）は非表示（FIX-251） */
-  body.mp-mode-lesson.mp-is-teacher header .header-nav {
+  /* 先生ビュー：トップバー右側の旧ボタン（板書・復習を作成 / ハク先生）および「生徒詳細」文字・縦線を非表示（FIX-251 / FIX-252） */
+  body.mp-mode-lesson.mp-is-teacher header .header-nav,
+  body.mp-mode-lesson.mp-is-teacher header .header-divider,
+  body.mp-mode-lesson.mp-is-teacher header .brand-text {
     display: none !important;
   }
   /* 先生ビュー：生徒詳細カードの公開中ピル・生徒切替ドロップダウンを撤去し、右上に四角の「板書を作成」ボタンを配置（FIX-251） */
@@ -2900,7 +2902,7 @@
       if (isTeacherNow) {
         backLink.href = 'app.html?tab=teacher_students';
         backLink.textContent = en ? '← Back to Students' : '← 生徒管理に戻る';
-      } else if (isStudentAfter && mpCurrentPageMode === 'lesson') {
+      } else if (mpCurrentPageMode === 'lesson') {
         backLink.href = 'app.html?tab=student_lessons_draft';
         backLink.textContent = en ? '← Back to Lessons' : '← 授業に戻る';
       } else if (isStudentAfter && mpCurrentPageMode === 'self') {
@@ -4733,7 +4735,7 @@
   };
 })();
 </script>
-<script src="js/lesson_hub.js?v=4561148759"></script>
+<script src="js/lesson_hub.js?v=7806377719"></script>
 
 <!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
 <div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">

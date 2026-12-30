@@ -5408,7 +5408,7 @@ window.addEventListener('load', () => {
     for _app99_rel in ('app.html', 'public/app.html', '📱_日本語学習アプリ.html'):
         _ap99 = read_text(_app99_rel)
         for _tok99 in (
-            'const DP_STUDENT_PORTAL_RELEASED = false;',
+            'const DP_STUDENT_PORTAL_RELEASED = true;',
             'const DP_PRELOGIN_SCREEN_RELEASED = false;',
             'const DP_HOME_TAB_RELEASED = false;',
             'id="dp-teacher-mode-select"',
@@ -5456,7 +5456,8 @@ window.addEventListener('load', () => {
       out.stuHomeDisabled = !!(ribHome && ribHome.disabled);
       out.stuModeSelHidden = !vis('dp-teacher-mode-select');
       out.stuPreloginHidden = !vis('dp-draft-prelogin-stage');
-      out.stuDraftTabHidden = !vis('dp-rib-student-lessons-draft');
+      // FIX-252: 全ログイン生徒へ「授業」タブ開放（未ログイン＆一般プレビューでは引き続き完全非表示！）
+      out.stuLessonsTabVisible = vis('dp-rib-student-lessons-draft');
       dpOpenHub('home');
       out.stuHomeBlocked = !document.getElementById('dp-panel-home').classList.contains('is-active');
 
@@ -5525,7 +5526,7 @@ window.addEventListener('load', () => {
                     g99_issues.append(f"実Chrome E2E(G99) JSエラー: {_r99e.get('errs')}")
                 _req_flags99 = (
                     'guestHomeDisabled', 'guestModeSelHidden', 'guestPreloginHidden', 'guestStuDraftTabHidden', 'guestHomeBlocked',
-                    'stuModeLocked', 'stuHomeDisabled', 'stuModeSelHidden', 'stuPreloginHidden', 'stuDraftTabHidden', 'stuHomeBlocked',
+                    'stuModeLocked', 'stuHomeDisabled', 'stuModeSelHidden', 'stuPreloginHidden', 'stuLessonsTabVisible', 'stuHomeBlocked',
                     'teacherModeSelVisible', 'teacherHomeEnabled', 'teacherHomeOpened',
                     'saBannerVisible', 'saDraftTabVisible', 'saTeacherTabHidden', 'saHomeEnabled',
                     'sbPreloginVisible', 'sbHeaderHidden',
@@ -16781,8 +16782,8 @@ window.addEventListener('load', async () => {
         if _a194 != _b194:
             g194_issues.append(f"ミラー不一致: {_lbl194}")
 
-    if 'const DP_STUDENT_PORTAL_RELEASED = false;' not in _app194:
-        g194_issues.append("app.html の const DP_STUDENT_PORTAL_RELEASED = false; が変更されています")
+    if 'const DP_STUDENT_PORTAL_RELEASED = true;' not in _app194:
+        g194_issues.append("app.html の const DP_STUDENT_PORTAL_RELEASED = true; が設定されていません")
     if not re.search(r'id="portal-header-lesson-hub"[^>]*class="[^"]*teacher-strict-only', _app194):
         g194_issues.append("app.html の #portal-header-lesson-hub に teacher-strict-only が欠落")
     for _tok194 in ('dpDeleteStudentReviewFromPanel', 'dpRetryTeacherStudentCloudSync', 'dpTeacherReviewSubmitting', 'dp-tm-draft-error', 'dp-tm-cloud-status', 'dp-tm-review-submit-btn', 'haku-lesson-hub-synced'):
@@ -17021,16 +17022,22 @@ window.addEventListener('load', async () => {
                 out.tombstonePatched = window.__g194AppNet.lastReviewPatchBody.includes('deletedReviewIds') && window.__g194AppNet.lastReviewPatchBody.includes(okRes.id);
               }
 
-              // 4) Switch to logged-in Student (0020) on app.html: portal student_lessons_draft tab MUST stay unreleased!
+              // 4) Switch to logged-in Student (0020) on app.html (FIX-252: logged-in students can open Lessons tab, teacher-strict header button stays hidden; logged-out guest stays blocked!)
               localStorage.removeItem('haku_teacher_session');
               localStorage.setItem('haku_current_student_id', '0020');
               if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
               if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
               if (window.dpOpenHub) window.dpOpenHub('student_lessons_draft');
               const draftPanel = document.getElementById('dp-panel-student_lessons_draft');
-              const basicsPanel = document.getElementById('dp-panel-basics');
               const headerBtn = document.getElementById('portal-header-lesson-hub');
-              out.portalTabStillLocked = !!(draftPanel && !draftPanel.classList.contains('is-active') && basicsPanel && basicsPanel.classList.contains('is-active'));
+              const studentCanOpenLessons = !!(draftPanel && draftPanel.classList.contains('is-active'));
+              // Logged-out guest MUST stay blocked!
+              localStorage.removeItem('haku_current_student_id');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              if (window.dpOpenHub) window.dpOpenHub('student_lessons_draft');
+              const basicsPanel = document.getElementById('dp-panel-basics');
+              out.portalTabStillLocked = !!(studentCanOpenLessons && draftPanel && !draftPanel.classList.contains('is-active') && basicsPanel && basicsPanel.classList.contains('is-active'));
               out.headerHubHiddenForStudent = !headerBtn || getComputedStyle(headerBtn).display === 'none';
               out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
               localStorage.clear();
@@ -25071,6 +25078,246 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g235_issues=g235_issues: fail("G235: 全78課テキスト内板書の本保存＆Firestore同期根治・マイページ生徒詳細ヘッダー整理(四角『板書を作成』)・案1×カラー2＆横罫直接入力(Klee One 400) 実Chrome E2E (FIX-251)", "; ".join(g235_issues[:5])),
         ok_fn=lambda: ok("G235: 全78課テキスト内板書ダミー保存根治＆WebP合成＋Firestoreクラウド同期本実装・マイページ生徒詳細ヘッダー簡素化(旧右上2ボタン/公開ピル/生徒切替撤去＋四角#F5F7FA/#283655『板書を作成』移設)・板書UI案1×カラー2(チャコール無印#2B303A/『入力』/⚙設定集約)・横罫直接入力(Klee One 400/40px) PC1280/スマホ390 実Chrome E2E OK (FIX-251)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G236] 板書「⊞ 枠(テキストボックス)」追加(移動バーなし・選択時1px実線＋右上✕)・薄い案内文撤去・ページ番号枠のみ化・トップバー「生徒詳細」文字撤去・全ログイン生徒へ「授業」タブ開放(ログイン前非表示)＋実Chrome E2E (FIX-252)
+    # -----------------------------------------------------------------
+    g236_issues = []
+    for _p236_a, _p236_b in (
+        ('mypage.html', 'public/mypage.html'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('js/lesson_hub.js', 'public/js/lesson_hub.js'),
+        ('js/lesson_enhancer.js', 'public/js/lesson_enhancer.js'),
+    ):
+        if read_text(_p236_a) != read_text(_p236_b):
+            g236_issues.append(f"ミラー不一致: {_p236_a} != {_p236_b}")
+
+    _mp236 = read_text('mypage.html')
+    if 'body.mp-mode-lesson.mp-is-teacher header .brand-text' not in _mp236:
+        g236_issues.append("mypage.html にトップバー「生徒詳細」文字非表示ルールが欠落")
+    _lh236 = read_text('js/lesson_hub.js')
+    for _tok236 in ('id="wb-tool-tbox"', '<span>枠</span>', 'drawTextBoxesToCtx(', 'lh-v2-tbox-close'):
+        if _tok236 not in _lh236:
+            g236_issues.append(f"js/lesson_hub.js に FIX-252 必須要素 '{_tok236}' が欠落")
+    if '「入力」を選ぶと横罫の上にそのまま日本語を入力できます' in _lh236:
+        g236_issues.append("js/lesson_hub.js に撤去対象の薄い案内文が残存")
+    _le236 = read_text('js/lesson_enhancer.js')
+    for _tok236 in ('id="le-wb-btn-tbox"', '<span>枠</span>', 'drawBoxesOnto(', 'le-wb-tbox-close'):
+        if _tok236 not in _le236:
+            g236_issues.append(f"js/lesson_enhancer.js に FIX-252 必須要素 '{_tok236}' が欠落")
+    if '「入力」を選ぶと横罫の上にそのまま日本語を入力できます' in _le236:
+        g236_issues.append("js/lesson_enhancer.js に撤去対象の薄い案内文が残存")
+    _app236 = read_text('app.html')
+    for _tok236 in ('const DP_STUDENT_PORTAL_RELEASED = true;', 'function dpCanAccessStudentLessonsTab()', 'dp-student-lessons-unlocked'):
+        if _tok236 not in _app236:
+            g236_issues.append(f"app.html に全ログイン生徒授業タブ開放 '{_tok236}' が欠落")
+
+    def _e2e_run_G236(g236_issues=g236_issues):
+        import http.server as _hs236, socketserver as _ss236, threading as _th236, html as _html236
+
+        _inj_mp236 = """<script>
+        try {
+          localStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+          localStorage.setItem('haku_teacher_student_view_mode', 'false');
+          localStorage.setItem('haku_current_student_id', '0029');
+          localStorage.setItem('haku_ui_lang', 'ja');
+        } catch(e){}
+        window.__g236M = [];
+        window.addEventListener('error', e => window.__g236M.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { errs: window.__g236M, ok: false };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+              if (window.switchMypageTab) window.switchMypageTab('board');
+              const brand = document.querySelector('header .brand-text');
+              const div = document.querySelector('header .header-divider');
+              out.titleHidden = !!(brand && getComputedStyle(brand).display === 'none');
+              out.dividerHidden = !!(div && getComputedStyle(div).display === 'none');
+              document.getElementById('btn-toggle-teacher-preview')?.click();
+              const ed = document.getElementById('teacher-wb-text-editor');
+              out.noPlaceholder = !!(ed && !ed.getAttribute('data-placeholder'));
+              const pg1 = document.querySelector('#wb-page-pills .lh-v2-page-btn.active');
+              out.pageOutlineOnly = !!(pg1 && getComputedStyle(pg1).backgroundColor === 'rgb(255, 255, 255)' && getComputedStyle(pg1).borderTopColor === 'rgb(43, 48, 58)');
+              const tboxBtn = document.getElementById('wb-tool-tbox');
+              out.tboxLabel = tboxBtn ? tboxBtn.textContent.trim() : '';
+              tboxBtn && tboxBtn.click();
+              const stage = document.getElementById('teacher-wb-stage');
+              const sr = stage.getBoundingClientRect();
+              stage.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: sr.left + 120, clientY: sr.top + 80 }));
+              const box = stage.querySelector('.lh-v2-tbox.selected');
+              const closeBtn = box ? box.querySelector('.lh-v2-tbox-close') : null;
+              const body = box ? box.querySelector('.lh-v2-tbox-body') : null;
+              out.boxCreatedSolid = !!(box && getComputedStyle(box).borderTopStyle === 'solid' && getComputedStyle(box).borderTopColor === 'rgb(43, 48, 58)');
+              out.noMoveBar = !stage.textContent.includes('移動');
+              out.closeVisible = !!(closeBtn && getComputedStyle(closeBtn).display !== 'none');
+              if (body) {
+                body.innerText = 'テキスト枠テスト';
+                body.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+              if (window.UserProgress) {
+                window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+                window.UserProgress.syncLessonHubForStudent = async () => ({ ok: true, bytes: 1024 });
+              }
+              const saveRes = await window.LessonHub.saveWhiteboardOnly();
+              out.boxOnlySaved = !!(saveRes && saveRes.ok && saveRes.count === 1);
+              closeBtn && closeBtn.click();
+              out.boxDeleted = !stage.querySelector('.lh-v2-tbox');
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = out.titleHidden && out.dividerHidden && out.noPlaceholder && out.pageOutlineOnly
+                && out.tboxLabel === '枠' && out.boxCreatedSolid && out.noMoveBar && out.closeVisible
+                && out.boxOnlySaved && out.boxDeleted && out.overflow <= 2;
+              localStorage.clear();
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g236_m__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 420);
+        });
+        </script>"""
+
+        _inj_tb236 = """<script>
+        try {
+          localStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+          localStorage.setItem('haku_teacher_student_view_mode', 'false');
+          localStorage.setItem('haku_current_student_id', '0029');
+        } catch(e){}
+        window.__g236T = [];
+        window.addEventListener('error', e => window.__g236T.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { errs: window.__g236T, ok: false };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (typeof toggleWhiteboard === 'function') toggleWhiteboard();
+              await new Promise(r => setTimeout(r, 200));
+              const ed = document.getElementById('wb-direct-text');
+              out.noPlaceholder = !!(ed && !ed.getAttribute('data-placeholder'));
+              const pg1 = document.querySelector('#le-wb-pages-compact .le-wb-pg-btn.active');
+              out.pageOutlineOnly = !!(pg1 && getComputedStyle(pg1).backgroundColor === 'rgb(255, 255, 255)' && getComputedStyle(pg1).borderTopColor === 'rgb(43, 48, 58)');
+              const tboxBtn = document.getElementById('le-wb-btn-tbox');
+              out.tboxLabel = tboxBtn ? tboxBtn.textContent.trim() : '';
+              tboxBtn && tboxBtn.click();
+              const wrap = document.getElementById('wb-canvas-wrap');
+              const wr = wrap.getBoundingClientRect();
+              wrap.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: wr.left + 90, clientY: wr.top + 70 }));
+              const box = wrap.querySelector('.le-wb-tbox.selected');
+              const closeBtn = box ? box.querySelector('.le-wb-tbox-close') : null;
+              const body = box ? box.querySelector('.le-wb-tbox-body') : null;
+              out.boxCreatedSolid = !!(box && getComputedStyle(box).borderTopStyle === 'solid');
+              out.closeVisible = !!(closeBtn && getComputedStyle(closeBtn).display !== 'none');
+              if (body) {
+                body.innerText = 'テキスト内枠テスト';
+                body.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+              if (window.UserProgress) {
+                window.UserProgress.syncLessonHubForStudent = async () => ({ ok: true, bytes: 1024 });
+              }
+              const res = await window.saveWbPreview();
+              out.savedOk = !!(res && res.ok && res.studentId === '0029' && res.count === 1);
+              closeBtn && closeBtn.click();
+              out.deleted = !wrap.querySelector('.le-wb-tbox');
+              out.ok = out.noPlaceholder && out.pageOutlineOnly && out.tboxLabel === '枠'
+                && out.boxCreatedSolid && out.closeVisible && out.savedOk && out.deleted;
+              localStorage.clear();
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g236_t__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 280);
+        });
+        </script>"""
+
+        _inj_app236 = """<script>
+        try { localStorage.clear(); } catch(e){}
+        window.__g236A = [];
+        window.addEventListener('error', e => window.__g236A.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g236A, ok: false };
+            try {
+              const vis = (id) => { const el = document.getElementById(id); return !!(el && getComputedStyle(el).display !== 'none'); };
+              // 1) Guest (ログイン前): Lessons tab hidden & blocked
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              out.guestRibHidden = !vis('dp-rib-student-lessons-draft');
+              out.guestMobHidden = !vis('dp-mob-student_lessons_draft');
+              if (window.dpOpenHub) window.dpOpenHub('student_lessons_draft');
+              out.guestBlocked = !document.getElementById('dp-panel-student_lessons_draft').classList.contains('is-active');
+              // 2) Logged-in Student (0029 Chia shin): Lessons tab visible & openable with 3 cards
+              localStorage.setItem('haku_current_student_id', '0029');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              const isMob = window.innerWidth <= 768;
+              out.stuTabVisible = isMob ? vis('dp-mob-student_lessons_draft') : vis('dp-rib-student-lessons-draft');
+              out.stuDraftBannerHidden = !vis('dp-teacher-draft-banner');
+              if (window.dpOpenHub) window.dpOpenHub('student_lessons_draft');
+              const panel = document.getElementById('dp-panel-student_lessons_draft');
+              out.stuPanelOpened = !!(panel && panel.classList.contains('is-active'));
+              out.stuCardsCount = panel ? panel.querySelectorAll('.dp-lesson-card').length : 0;
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = out.guestRibHidden && out.guestMobHidden && out.guestBlocked
+                && out.stuTabVisible && out.stuDraftBannerHidden && out.stuPanelOpened
+                && out.stuCardsCount === 3 && out.overflow <= 2;
+              localStorage.clear();
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g236_a__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 420);
+        });
+        </script>"""
+
+        class _G236Handler(_hs236.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=REPO_ROOT, **kwargs)
+            def log_message(self, format, *args): pass
+            def do_GET(self):
+                _p = self.path.split('?')[0]
+                if _p == '/mypage_g236.html':
+                    _raw = read_text('mypage.html').replace('</body>', _inj_mp236 + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/01_Stage1/Stage1-Lesson1_g236.html':
+                    _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _inj_tb236 + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if _p == '/app_g236.html':
+                    _raw = read_text('app.html').replace('</body>', _inj_app236 + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+
+        _srv236 = _ss236.ThreadingTCPServer(('127.0.0.1', 0), _G236Handler)
+        _port236 = _srv236.server_address[1]
+        _th236.Thread(target=_srv236.serve_forever, daemon=True).start()
+        try:
+            for _lbl236, _url236, _tag236, _ws236 in (
+                ('MyPage G236 PC', f'http://127.0.0.1:{_port236}/mypage_g236.html?mode=lesson&tab=board&__e2e_test=1', '__g236_m__', '1280,820'),
+                ('Stage1-L1 G236 PC', f'http://127.0.0.1:{_port236}/01_Stage1/Stage1-Lesson1_g236.html?__e2e_test=1', '__g236_t__', '1280,820'),
+                ('Portal Lessons G236 PC', f'http://127.0.0.1:{_port236}/app_g236.html?__e2e_test=1', '__g236_a__', '1280,820'),
+                ('Portal Lessons G236 Mob', f'http://127.0.0.1:{_port236}/app_g236.html?__e2e_test=1', '__g236_a__', '390,844'),
+            ):
+                with tempfile.TemporaryDirectory() as _pd236:
+                    _r = subprocess.run(
+                        [CHROME_BIN, '--headless=new', f'--window-size={_ws236}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd236}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=6000', '--dump-dom', _url236],
+                        capture_output=True, text=True, timeout=35
+                    )
+                _m = re.search(rf'<div id="{_tag236}">([\s\S]*?)</div>', _r.stdout)
+                _res236 = json.loads(_html236.unescape(_m.group(1))) if _m else None
+                if not _res236 or not _res236.get('ok') or _res236.get('errs'):
+                    g236_issues.append(f"実Chrome E2E G236 ({_lbl236}): {_res236}")
+        finally:
+            _srv236.shutdown()
+
+    _register_g_e2e(
+        'G236', tags=('mypage', 'textbooks', 'portal', 'auth'),
+        hints=('mypage.html', 'app.html', 'js/lesson_hub.js', 'js/lesson_enhancer.js', '01_Stage1/Stage1-Lesson1.html'),
+        issues=g236_issues, run_fn=_e2e_run_G236,
+        only_if_static_ok=True,
+        fail_fn=lambda g236_issues=g236_issues: fail("G236: 板書「⊞ 枠(テキストボックス)」追加・薄い案内文撤去・ページ枠のみ化・トップバー「生徒詳細」撤去・全ログイン生徒授業タブ開放(ログイン前非表示) 実Chrome E2E (FIX-252)", "; ".join(g236_issues[:5])),
+        ok_fn=lambda: ok("G236: 板書「⊞ 枠(テキストボックス)」追加(移動バーなし・選択時1px実線＋右上✕・WebP合成保存)・薄い案内文撤去・ページ番号枠のみ化・トップバー「生徒詳細」撤去・全ログイン生徒へ「授業」タブ開放＆ログイン前完全非表示 PC1280/スマホ390 実Chrome E2E OK (FIX-252)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
