@@ -1391,7 +1391,7 @@ window.addEventListener('load', function() {
             for _attempt in range(2):
                 with tempfile.TemporaryDirectory(prefix='chrome_e2e_') as prof_dir:
                     res = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__e2e_test=1'],
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__e2e_test=1'],
                         capture_output=True, text=True, timeout=25
                     )
                 m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
@@ -1412,7 +1412,7 @@ window.addEventListener('load', function() {
             for _attempt in range(2):
                 with tempfile.TemporaryDirectory(prefix='chrome_parity_') as prof_dir:
                     res = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__colin_parity=1'],
                         capture_output=True, text=True, timeout=25
                     )
                 m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
@@ -1426,7 +1426,7 @@ window.addEventListener('load', function() {
             for _attempt in range(2):
                 with tempfile.TemporaryDirectory(prefix='chrome_tsync_') as prof_dir:
                     res = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__teacher_sync_e2e=1'],
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={prof_dir}', '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1', '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{port}/{page_rel}?__teacher_sync_e2e=1'],
                         capture_output=True, text=True, timeout=25
                     )
                 m = re.search(r'<div id="__e2e_result__">([\s\S]*?)</div>', res.stdout)
@@ -3249,7 +3249,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g42_') as _pd42:
                 _res42 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd42}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port42}/01_Stage1/Stage1-Lesson1.html?__e2e_test=1'],
@@ -3639,7 +3639,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g50_') as _pd50:
                 _res50 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd50}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port50}/jlpt_n1_vocab_quiz.html?from=app&mode=level&level=n1'],
@@ -3993,7 +3993,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g60_') as _pd60:
                 _res60 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd60}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port60}/01_Stage1/Stage1-Lesson1.html?step=6'],
@@ -4116,7 +4116,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g61_') as _pd61:
                 _res61 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd61}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port61}/02_Stage2/Stage2-Lesson1.html'],
@@ -4228,7 +4228,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g62_') as _pd62:
                 _res62 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd62}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port62}/07_Stage7/Stage7-Lesson1.html'],
@@ -5510,7 +5510,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g99_') as _pd99:
                 _res99 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd99}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port99}/app.html?__e2e_test=1'],
@@ -6704,7 +6704,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g130_') as _pd130:
                 _res130 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd130}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port130}/07_Stage7/Stage7-Lesson2.html'],
@@ -6798,7 +6798,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g131_') as _pd131:
                 _res131 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd131}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port131}/07_Stage7/Stage7-Lesson2.html'],
@@ -6990,7 +6990,7 @@ window.addEventListener('load', () => {
             def _run_g132(path_q, win_sz='1280,900'):
                 with tempfile.TemporaryDirectory(prefix='chrome_g132_') as _pd132:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd132}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=3500', '--dump-dom', f'http://127.0.0.1:{_port132}{path_q}'],
@@ -7154,7 +7154,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g133_') as _pd133:
                 _res133 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=360,780', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=360,780', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd133}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port133}/app.html?__e2e_test=1'],
@@ -7355,7 +7355,7 @@ setInterval(() => {
             ):
                 with tempfile.TemporaryDirectory(prefix='chrome_g134_') as _pd134:
                     _res134 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_win134}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_win134}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd134}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', _url134],
@@ -7510,7 +7510,7 @@ setInterval(() => {
             ):
                 with tempfile.TemporaryDirectory(prefix='chrome_g135_') as _pd135:
                     _res135 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_win135}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_win135}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd135}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', _url135],
@@ -7745,7 +7745,7 @@ setInterval(() => {
             ):
                 with tempfile.TemporaryDirectory(prefix='chrome_g136_') as _pd136:
                     _res136 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd136}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', _url136],
@@ -7886,7 +7886,7 @@ setInterval(() => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g137_') as _pd137:
                 _res137 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd137}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port137}/index.html?__e2e_test=1'],
@@ -8084,7 +8084,7 @@ setInterval(() => {
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g138_') as _pd138:
                 _res138 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd138}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port138}/index.html?__e2e_test=1'],
@@ -8355,7 +8355,7 @@ window.addEventListener('load', function(){
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g139_') as _pd139:
                 _res139 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd139}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port139}/textbooks.html?__e2e_test=1'],
@@ -8506,7 +8506,7 @@ window.addEventListener('load', function(){
         try:
             with tempfile.TemporaryDirectory(prefix='chrome_g140_') as _pd140:
                 _res140 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,900', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd140}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port140}/index.html?section=23&__e2e_test=1'],
@@ -8692,7 +8692,7 @@ window.addEventListener('load', function(){
             def _run141(path_q, win_sz):
                 with tempfile.TemporaryDirectory() as _pd141:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd141}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port141}{path_q}'],
@@ -8870,7 +8870,7 @@ window.addEventListener('load', function(){
             def _run142(path_q):
                 with tempfile.TemporaryDirectory() as _pd142:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd142}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port142}{path_q}'],
@@ -9088,7 +9088,7 @@ window.addEventListener('load', function(){
             def _run143(path_q, win_sz):
                 with tempfile.TemporaryDirectory() as _pd143:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd143}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port143}{path_q}'],
@@ -9294,7 +9294,7 @@ window.addEventListener('load', function(){
             def _run144(win_sz):
                 with tempfile.TemporaryDirectory() as _pd144:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd144}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP cdnjs.cloudflare.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5500', '--dump-dom', f'http://127.0.0.1:{_port144}/app.html?__e2e_test=1'],
@@ -9460,7 +9460,7 @@ window.addEventListener('load', function(){
             def _run145(path_q, win_sz):
                 with tempfile.TemporaryDirectory() as _pd145:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={win_sz}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd145}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port145}{path_q}'],
@@ -9592,7 +9592,7 @@ window.addEventListener('load', function(){
             for _ws146 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd146:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws146}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws146}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd146}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port146}/prelogin_draft.html?__e2e_test=1'],
@@ -9706,7 +9706,7 @@ window.addEventListener('load', function(){
             for _ws147 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd147:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws147}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws147}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd147}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port147}/prelogin_draft.html?__e2e_test=1'],
@@ -9802,7 +9802,7 @@ window.addEventListener('load', function(){
         try:
             with tempfile.TemporaryDirectory() as _pd148:
                 _r = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd148}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port148}/prelogin_draft.html?__e2e_test=1'],
@@ -9914,7 +9914,7 @@ window.addEventListener('load', function(){
             for _ws149 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd149:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws149}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws149}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd149}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port149}/prelogin_draft.html?__e2e_test=1'],
@@ -10037,7 +10037,7 @@ window.addEventListener('load', function(){
             for _ws150 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd150:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws150}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws150}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd150}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port150}/textbooks.html?__e2e_test=1'],
@@ -10130,7 +10130,7 @@ window.addEventListener('load', function(){
         try:
             with tempfile.TemporaryDirectory() as _pd151:
                 _r = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd151}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port151}/textbooks.html?__e2e_test=1'],
@@ -10234,7 +10234,7 @@ window.addEventListener('load', function(){
             for _ws152 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd152:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws152}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws152}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd152}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port152}/textbooks.html?__e2e_test=1'],
@@ -10333,7 +10333,7 @@ window.addEventListener('load', function(){
         try:
             with tempfile.TemporaryDirectory() as _pd153:
                 _r = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd153}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port153}/textbooks.html?__e2e_test=1'],
@@ -10501,7 +10501,7 @@ window.addEventListener('load', function(){
             for _ws154 in ('1280,820', '390,844', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd154:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws154}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws154}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd154}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port154}/prelogin_draft.html?__e2e_test=1'],
@@ -10645,7 +10645,7 @@ window.addEventListener('load', function(){
             for _ws155 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd155:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws155}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws155}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd155}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port155}/prelogin_draft.html?__e2e_test=1'],
@@ -10769,7 +10769,7 @@ window.addEventListener('load', function(){
             for _ws156 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd156:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws156}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws156}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd156}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port156}/prelogin_draft.html?__e2e_test=1'],
@@ -10882,7 +10882,7 @@ window.addEventListener('load', function(){
             for _ws157 in ('1280,820', '390,844', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd157:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws157}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws157}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd157}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port157}/prelogin_draft.html?__e2e_test=1'],
@@ -11001,7 +11001,7 @@ window.addEventListener('load', function(){
             for _ws158 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd158:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws158}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws158}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd158}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port158}/textbooks.html?__e2e_test=1'],
@@ -11100,7 +11100,7 @@ window.addEventListener('load', function(){
             for _ws159 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd159:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws159}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws159}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd159}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port159}/app.html?__e2e_test=1'],
@@ -11230,7 +11230,7 @@ window.addEventListener('load', function(){
             for _ws160 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd160:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws160}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws160}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd160}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port160}/app.html?__e2e_test=1'],
@@ -11249,7 +11249,7 @@ window.addEventListener('load', function(){
                     g160_issues.append(f"実Chrome E2E(G160 app {_ws160}): {_res160}")
             with tempfile.TemporaryDirectory() as _pd160i:
                 _ri = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd160i}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                      '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port160}/index.html?__e2e_test=1'],
@@ -11353,7 +11353,7 @@ window.addEventListener('load', function(){
             for _ws161 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd161:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws161}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws161}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd161}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port161}/dictionary.html?q=%E9%A3%9F%E3%81%B9%E3%82%8B&__e2e_test=1'],
@@ -11465,7 +11465,7 @@ window.addEventListener('load', function(){
             for _ws162 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd162:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws162}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws162}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd162}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=4000', '--dump-dom', f'http://127.0.0.1:{_port162}/textbooks.html?__e2e_test=1'],
@@ -11634,7 +11634,7 @@ window.addEventListener('load', async () => {
             for _ws163 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd163:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws163}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws163}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd163}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port163}/app.html?__e2e_test=1'],
@@ -11739,7 +11739,7 @@ window.addEventListener('load', async () => {
             for _ws164 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd164:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws164}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws164}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd164}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port164}/prelogin_draft.html?__e2e_test=1'],
@@ -11902,7 +11902,7 @@ window.addEventListener('load', async () => {
                 _is_pc165 = _ws165.startswith('1280')
                 with tempfile.TemporaryDirectory() as _pd165:
                     _r_app = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws165}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws165}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd165}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port165}/app.html?__e2e_test=1'],
@@ -11923,7 +11923,7 @@ window.addEventListener('load', async () => {
 
                 with tempfile.TemporaryDirectory() as _pd165d:
                     _r_dict = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws165}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws165}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd165d}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port165}/dictionary.html?__e2e_test=1'],
@@ -12029,7 +12029,7 @@ window.addEventListener('load', async () => {
             for _ws166 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd166:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws166}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws166}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd166}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port166}/prelogin_draft.html?__e2e_test=1'],
@@ -12214,7 +12214,7 @@ window.addEventListener('load', async () => {
             for _ws167 in ('1280,820', '390,844', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd167:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws167}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws167}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd167}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port167}/prelogin_draft.html?__e2e_test=1'],
@@ -12341,7 +12341,7 @@ window.addEventListener('load', async () => {
             for _ws168 in ('1280,820', '390,844', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd168:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws168}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws168}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd168}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port168}/prelogin_draft.html?__e2e_test=1'],
@@ -12537,7 +12537,7 @@ window.addEventListener('load', async () => {
             for _ws169 in ('1280,820', '360,800'):
                 with tempfile.TemporaryDirectory() as _pd169:
                     _r_app = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws169}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws169}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd169}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port169}/app.html?__e2e_test=1'],
@@ -12556,7 +12556,7 @@ window.addEventListener('load', async () => {
 
                 with tempfile.TemporaryDirectory() as _pd169d:
                     _r_dict = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws169}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws169}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd169d}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port169}/dictionary.html?__e2e_test=1'],
@@ -12720,7 +12720,7 @@ window.addEventListener('load', async () => {
             for _ws170 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd170:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws170}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws170}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd170}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port170}/prelogin_draft.html?__e2e_test=1'],
@@ -12840,7 +12840,7 @@ window.addEventListener('load', async () => {
                 _is_pc171 = _ws171.startswith('1280')
                 with tempfile.TemporaryDirectory() as _pd171:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws171}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws171}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd171}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port171}/prelogin_draft.html?__e2e_test=1'],
@@ -12962,7 +12962,7 @@ window.addEventListener('load', async () => {
             for _ws172 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd172:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws172}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws172}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd172}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port172}/prelogin_draft.html?__e2e_test=1'],
@@ -13074,7 +13074,7 @@ window.addEventListener('load', async () => {
                 _is_pc173 = not _ws173.startswith('390')
                 with tempfile.TemporaryDirectory() as _pd173:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws173}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws173}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd173}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port173}/prelogin_draft.html?__e2e_test=1'],
@@ -13191,7 +13191,7 @@ window.addEventListener('load', async () => {
         try:
             with tempfile.TemporaryDirectory() as _pd174a:
                 _rvq = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd174a}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port174}/jlpt_n2_vocab_quiz.html?__e2e_test=1'],
@@ -13204,7 +13204,7 @@ window.addEventListener('load', async () => {
 
             with tempfile.TemporaryDirectory() as _pd174b:
                 _rtb = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd174b}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port174}/jlpt_n2_grammar_textbook.html?__e2e_test=1'],
@@ -13392,7 +13392,7 @@ window.addEventListener('load', async () => {
                     _hrr175 += ', MAP unpkg.com 127.0.0.1'
                 with tempfile.TemporaryDirectory() as _pd175:
                     _ri175 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws175}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws175}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd175}',
                          _hrr175,
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port175}/index.html?__e2e_test=1'],
@@ -13413,7 +13413,7 @@ window.addEventListener('load', async () => {
             for _jp175 in ('jlpt_n5_vocab_cards.html', 'jlpt_n2_listening.html'):
                 with tempfile.TemporaryDirectory() as _pd175j:
                     _rj175 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd175j}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP unpkg.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port175}/{_jp175}?__e2e_test=1'],
@@ -13537,7 +13537,7 @@ window.addEventListener('load', async () => {
                 _is_pc176 = not _ws176.startswith('390')
                 with tempfile.TemporaryDirectory() as _pd176:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws176}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws176}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd176}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port176}/prelogin_draft.html?__e2e_test=1'],
@@ -13666,7 +13666,7 @@ window.addEventListener('load', async () => {
             for _ws177 in ('1280,820', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd177:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws177}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws177}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd177}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port177}/prelogin_draft.html?__e2e_test=1'],
@@ -13792,7 +13792,7 @@ window.addEventListener('load', async () => {
                 _is_pc178 = not _ws178.startswith('390')
                 with tempfile.TemporaryDirectory() as _pd178:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws178}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws178}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd178}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP api.fontshare.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port178}/prelogin_draft.html?__e2e_test=1'],
@@ -13974,7 +13974,7 @@ window.addEventListener('load', async () => {
             for _ws179 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd179:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws179}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws179}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd179}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port179}/app.html?__e2e_test=1'],
@@ -14179,7 +14179,7 @@ window.addEventListener('load', async () => {
         try:
             with tempfile.TemporaryDirectory() as _pd180a:
                 _ra180 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd180a}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port180}/app.html?__e2e_test=1'],
@@ -14195,7 +14195,7 @@ window.addEventListener('load', async () => {
 
             with tempfile.TemporaryDirectory() as _pd180m:
                 _rm180 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd180m}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port180}/mypage.html?__e2e_test=1'],
@@ -14310,7 +14310,7 @@ window.addEventListener('load', async () => {
         try:
             with tempfile.TemporaryDirectory() as _pd181:
                 _r181 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd181}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port181}/app.html?__e2e_test=1'],
@@ -14514,7 +14514,7 @@ window.addEventListener('load', async () => {
         try:
             with tempfile.TemporaryDirectory() as _pd182a:
                 _ra182 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd182a}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port182}/app.html?__e2e_test=1'],
@@ -14531,7 +14531,7 @@ window.addEventListener('load', async () => {
             for _ws182 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd182i:
                     _ri182 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws182}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws182}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd182i}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port182}/index.html?__e2e_test=1'],
@@ -14703,7 +14703,7 @@ window.addEventListener('load', async () => {
             for _ws183 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd183:
                     _r183 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws183}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws183}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd183}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port183}/app.html?__e2e_test=1'],
@@ -14892,7 +14892,7 @@ window.addEventListener('load', async () => {
             for _ws184 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd184:
                     _r184 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws184}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws184}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd184}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port184}/app.html?__e2e_test=1'],
@@ -15035,7 +15035,7 @@ window.addEventListener('load', async () => {
             for _ws185, _min_fs185 in (('1280,800', 20.0), ('390,844', 17.5)):
                 with tempfile.TemporaryDirectory() as _pd185:
                     _r185 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws185}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws185}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd185}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port185}/06_Stage6/Stage6-Lesson1.html?__e2e_test=1'],
@@ -15170,7 +15170,7 @@ window.addEventListener('load', async () => {
             for _ws186 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd186:
                     _r186 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws186}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws186}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd186}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port186}/textbooks.html?__e2e_test=1'],
@@ -15194,7 +15194,7 @@ window.addEventListener('load', async () => {
             ):
                 with tempfile.TemporaryDirectory() as _pd186b:
                     _r186b = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd186b}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', f'http://127.0.0.1:{_port186}{_lurl186}?__e2e_test=1'],
@@ -15437,7 +15437,7 @@ window.addEventListener('load', async () => {
             for _ws187 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd187a:
                     _r187a = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws187}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws187}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd187a}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port187}/app.html?__e2e_test=1'],
@@ -15463,7 +15463,7 @@ window.addEventListener('load', async () => {
 
                 with tempfile.TemporaryDirectory() as _pd187m:
                     _r187m = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws187}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws187}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd187m}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port187}/mypage.html?mode=lesson&tab=review&__e2e_test=1'],
@@ -15725,7 +15725,7 @@ window.addEventListener('load', async () => {
             for _ws188 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd188i:
                     _ri188 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws188}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws188}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd188i}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port188}/index.html?__e2e_test=1'],
@@ -15753,7 +15753,7 @@ window.addEventListener('load', async () => {
 
                 with tempfile.TemporaryDirectory() as _pd188j:
                     _rj188 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws188}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws188}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd188j}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port188}/jlpt_n2_vocab_cards.html?__e2e_test=1'],
@@ -15897,7 +15897,7 @@ window.addEventListener('load', async () => {
             for _ws189 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd189:
                     _r189 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws189}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws189}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd189}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port189}/app.html?__e2e_test=1'],
@@ -16195,7 +16195,7 @@ window.addEventListener('load', async () => {
             for _ws190 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd190:
                     _r190 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws190}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws190}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd190}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=8000', '--dump-dom', f'http://127.0.0.1:{_port190}/app.html?__e2e_test=1'],
@@ -16380,7 +16380,7 @@ window.addEventListener('load', async () => {
             for _ws191 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd191:
                     _r191 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws191}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws191}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd191}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port191}/mypage.html?mode=lesson&tab=review&__e2e_test=1'],
@@ -16686,7 +16686,7 @@ window.addEventListener('load', async () => {
             for _ws192 in ('1280,900', '390,844'):
                 with tempfile.TemporaryDirectory() as _p192a:
                     _r192a = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192a}',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192a}',
                          f'--window-size={_ws192}', f'--host-resolver-rules={_host_block192}',
                          '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port192}/index.html?__g192_mode=masked'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -16714,7 +16714,7 @@ window.addEventListener('load', async () => {
 
                 with tempfile.TemporaryDirectory() as _p192b:
                     _r192b = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192b}',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192b}',
                          f'--window-size={_ws192}', f'--host-resolver-rules={_host_block192}',
                          '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port192}/index.html?__g192_mode=fallback'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -16728,7 +16728,7 @@ window.addEventListener('load', async () => {
 
                 with tempfile.TemporaryDirectory() as _p192c:
                     _r192c = subprocess.run(
-                        [CHROME_BIN, '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192c}',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', f'--user-data-dir={_p192c}',
                          f'--window-size={_ws192}', f'--host-resolver-rules={_host_block192}',
                          '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port192}/jlpt_n2_vocab_cards.html?__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17074,7 +17074,7 @@ window.addEventListener('load', async () => {
                 # A) Guest block
                 with tempfile.TemporaryDirectory() as _pd194a:
                     _r194a = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd194a}', _hrr194, '--virtual-time-budget=6000', '--dump-dom',
                          f'http://127.0.0.1:{_port194}/mypage_guest.html?mode=lesson&tab=review'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17091,7 +17091,7 @@ window.addEventListener('load', async () => {
                 # B) Logged-in student access + 401 retry + tombstone + XSS sanitizer
                 with tempfile.TemporaryDirectory() as _pd194b:
                     _r194b = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd194b}', _hrr194, '--virtual-time-budget=7000', '--dump-dom',
                          f'http://127.0.0.1:{_port194}/mypage_stu.html?mode=lesson&tab=review'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17111,7 +17111,7 @@ window.addEventListener('load', async () => {
                 # C) Teacher paste hardening + delete tombstone + student portal tab locked
                 with tempfile.TemporaryDirectory() as _pd194c:
                     _r194c = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws194}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd194c}', _hrr194, '--virtual-time-budget=7000', '--dump-dom',
                          f'http://127.0.0.1:{_port194}/app_g194.html?__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17380,7 +17380,7 @@ window.addEventListener('load', async () => {
                 # A) mypage CTA link & teacher Edit button
                 with tempfile.TemporaryDirectory() as _pd195a:
                     _r195a = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd195a}', _hrr195, '--virtual-time-budget=6000', '--dump-dom',
                          f'http://127.0.0.1:{_port195}/mypage_g195.html?mode=lesson&tab=review&__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17399,7 +17399,7 @@ window.addEventListener('load', async () => {
                 # B) index.html narrowed to exact 2 lesson review cards
                 with tempfile.TemporaryDirectory() as _pd195b:
                     _r195b = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd195b}', _hrr195, '--virtual-time-budget=7000', '--dump-dom',
                          f'http://127.0.0.1:{_port195}/index_g195.html?source=lesson_review&lesson_date=2026-12-08&review_id=rev_g195_1&__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17420,7 +17420,7 @@ window.addEventListener('load', async () => {
                 # C) app.html edit review lossless overwrite + student switch cancel
                 with tempfile.TemporaryDirectory() as _pd195c:
                     _r195c = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws195}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd195c}', _hrr195, '--virtual-time-budget=7000', '--dump-dom',
                          f'http://127.0.0.1:{_port195}/app_g195.html?__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17650,7 +17650,7 @@ window.addEventListener('load', async () => {
             for _ws196 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd196a:
                     _r196a = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd196a}', _hrr196, '--virtual-time-budget=7000', '--dump-dom',
                          f'http://127.0.0.1:{_port196}/app_g196.html?__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17668,7 +17668,7 @@ window.addEventListener('load', async () => {
 
                 with tempfile.TemporaryDirectory() as _pd196b:
                     _r196b = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd196b}', _hrr196, '--virtual-time-budget=7000', '--dump-dom',
                          f'http://127.0.0.1:{_port196}/mypage_g196_teacher.html?mode=lesson&tab=review&__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17697,7 +17697,7 @@ window.addEventListener('load', async () => {
 
                 with tempfile.TemporaryDirectory() as _pd196c:
                     _r196c = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws196}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd196c}', _hrr196, '--virtual-time-budget=7000', '--dump-dom',
                          f'http://127.0.0.1:{_port196}/mypage_g196_student.html?mode=lesson&tab=review&__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -17845,7 +17845,7 @@ window.addEventListener('load', async () => {
                 for _role197, _path197 in (('teacher', 'mypage_g197_teacher.html'), ('student', 'mypage_g197_student.html')):
                     with tempfile.TemporaryDirectory() as _pd197:
                         _r197 = subprocess.run(
-                            [CHROME_BIN, '--headless=new', f'--window-size={_ws197}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                            [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws197}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                              f'--user-data-dir={_pd197}', _hrr197, '--virtual-time-budget=7000', '--dump-dom',
                              f'http://127.0.0.1:{_port197}/{_path197}?mode=lesson&tab=review'],
                             capture_output=True, text=True, errors='replace', timeout=30
@@ -17968,7 +17968,7 @@ window.addEventListener('load', async () => {
             for _ws198 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd198:
                     _r198 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws198}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws198}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd198}', _hrr198, '--virtual-time-budget=7000', '--dump-dom',
                          f'http://127.0.0.1:{_port198}/textbooks_g198.html?__e2e_test=1'],
                         capture_output=True, text=True, errors='replace', timeout=30
@@ -18149,7 +18149,7 @@ window.addEventListener('load', async () => {
             for _ws199 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd199:
                     _r199 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws199}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws199}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd199}', _hrr199, '--virtual-time-budget=8000', '--dump-dom',
                          f'http://127.0.0.1:{_port199}/mypage_g199.html?mode=lesson&tab=review'],
                         capture_output=True, text=True, errors='replace', timeout=35
@@ -18365,7 +18365,7 @@ window.addEventListener('load', async () => {
             for _ws200 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd200:
                     _r200 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws200}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws200}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd200}', _hrr200, '--virtual-time-budget=8000', '--dump-dom',
                          f'http://127.0.0.1:{_port200}/mypage_g200.html?mode=lesson&tab=homework'],
                         capture_output=True, text=True, errors='replace', timeout=35
@@ -18508,7 +18508,7 @@ window.addEventListener('load', async () => {
             for _ws201 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd201:
                     _r201 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws201}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws201}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd201}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port201}/06_Stage6/Stage6-Lesson1.html?__e2e_test=1'],
@@ -18785,7 +18785,7 @@ window.addEventListener('load', async () => {
             for _ws202 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd202:
                     _r202 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws202}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws202}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd202}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port202}/app.html?__e2e_test=1'],
@@ -19064,7 +19064,7 @@ window.addEventListener('load', async () => {
             for _ws203 in ('1280,800', '390,844'):
                 with tempfile.TemporaryDirectory() as _pd203:
                     _r203a = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws203}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws203}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd203}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port203}/app_g203.html?__e2e_test=1'],
@@ -19084,7 +19084,7 @@ window.addEventListener('load', async () => {
 
             with tempfile.TemporaryDirectory() as _pd203b:
                 _r203b = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd203b}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port203}/index_g203.html?__e2e_test=1'],
@@ -19099,7 +19099,7 @@ window.addEventListener('load', async () => {
 
             with tempfile.TemporaryDirectory() as _pd203c:
                 _r203c = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd203c}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port203}/mypage_g203.html?mode=lesson&tab=review&__e2e_test=1'],
@@ -19273,7 +19273,7 @@ window.addEventListener('load', async () => {
                 for _ws204, _is_mob in (('1280,800', False), ('390,844', True)):
                     with tempfile.TemporaryDirectory() as _pd204:
                         _r204 = subprocess.run(
-                            [CHROME_BIN, '--headless=new', f'--window-size={_ws204}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                            [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws204}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                              f'--user-data-dir={_pd204}',
                              '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                              '--virtual-time-budget=7000', '--dump-dom', f'http://127.0.0.1:{_port204}{_route204}?__e2e_test=1'],
@@ -19515,7 +19515,7 @@ window.addEventListener('load', async () => {
                 _pd205 = tempfile.mkdtemp(prefix='g205_chrome_')
                 try:
                     _r205 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws205}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws205}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd205}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=7000', '--dump-dom', f'http://127.0.0.1:{_port205}/__g205_test__.html'],
@@ -19887,7 +19887,7 @@ window.addEventListener('load', () => {
             def _run206_page(rel, ws):
                 with tempfile.TemporaryDirectory() as _pd206:
                     _rr = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={ws}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={ws}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd206}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=11000', '--dump-dom', f'http://127.0.0.1:{_port206}/{rel}?__e2e_test=1'],
@@ -20099,7 +20099,7 @@ window.addEventListener('load', async () => {
         try:
             with tempfile.TemporaryDirectory() as _pd207:
                 _r207 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd207}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port207}/app_g207.html?__e2e_test=1'],
@@ -20274,7 +20274,7 @@ window.addEventListener('load', () => {
             for _pg208, _ws208 in (('idx_g208.html', '1280,800'), ('app_g208.html', '390,844'), ('mp_g208.html', '1280,800')):
                 with tempfile.TemporaryDirectory() as _pd208:
                     _rr = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws208}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws208}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd208}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=10000', '--dump-dom', f'http://127.0.0.1:{_port208}/{_pg208}?__e2e_test=1'],
@@ -20502,7 +20502,7 @@ window.addEventListener('load', () => {
                 _proc209 = None
                 try:
                     _proc209 = subprocess.Popen(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws209}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws209}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd209}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                          f'http://127.0.0.1:{_port209}/{_pg209}'],
@@ -20760,7 +20760,7 @@ window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
             _proc210 = None
             try:
                 _proc210 = subprocess.Popen(
-                    [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd210}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                      f'http://127.0.0.1:{_port210}/g210_test.html?__e2e_test=1'],
@@ -21033,7 +21033,7 @@ window.addEventListener('load', () => {
                 _proc211 = None
                 try:
                     _proc211 = subprocess.Popen(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws211}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws211}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd211}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                          f'http://127.0.0.1:{_port211}/{_pg211}'],
@@ -21152,7 +21152,7 @@ window.addEventListener('load', () => {
                 _proc213 = None
                 try:
                     _proc213 = subprocess.Popen(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws213}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws213}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd213}',
                          f'http://127.0.0.1:{_port213}/{_pg213}'],
                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -21276,7 +21276,7 @@ window.addEventListener('load', () => {
         _proc214 = None
         try:
             _proc214 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd214}',
                  f'http://127.0.0.1:{_port214}/g214_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -21383,7 +21383,7 @@ window.addEventListener('load', () => {
         _proc215 = None
         try:
             _proc215 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd215}',
                  f'http://127.0.0.1:{_port215}/g215_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -21520,7 +21520,7 @@ window.addEventListener('load', () => {
             for _ws216, _is_mob216 in (('1280,820', False), ('375,667', True), ('340,667', True)):
                 with tempfile.TemporaryDirectory() as _pd216:
                     _r216 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws216}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws216}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd216}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port216}/index.html?__e2e_test=1'],
@@ -21636,7 +21636,7 @@ window.addEventListener('load', () => {
         try:
             with tempfile.TemporaryDirectory() as _pd217:
                 _r217 = subprocess.run(
-                    [CHROME_BIN, '--headless=new', '--window-size=375,667', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=375,667', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      f'--user-data-dir={_pd217}',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port217}/index.html?__e2e_test=1'],
@@ -21742,7 +21742,7 @@ window.addEventListener('load', () => {
             for _ws218 in ('1280,820', '375,667'):
                 with tempfile.TemporaryDirectory() as _pd218:
                     _r218 = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws218}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws218}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd218}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6500', '--dump-dom', f'http://127.0.0.1:{_port218}/index.html?__e2e_test=1'],
@@ -21937,7 +21937,7 @@ window.addEventListener('load', () => {
                 _proc212 = None
                 try:
                     _proc212 = subprocess.Popen(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws212}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws212}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd212}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1, MAP www.gstatic.com 127.0.0.1',
                          f'http://127.0.0.1:{_port212}/g212_test.html?__e2e_test=1'],
@@ -22074,7 +22074,7 @@ import { verifyLegacyStudentPasscode } from '/workers/tabito-api/src/index.js';
         _proc219 = None
         try:
             _proc219 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd219}',
                  f'http://127.0.0.1:{_port219}/g219_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -22319,7 +22319,7 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         _proc221 = None
         try:
             _proc221 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd221}',
                  f'http://127.0.0.1:{_port221}/g221_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -22553,7 +22553,7 @@ window.addEventListener('load', () => {
             proc = None
             try:
                 proc = subprocess.Popen(
-                    [CHROME_BIN, '--headless=new', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      f'--user-data-dir={pd}', f'http://127.0.0.1:{port}/{page_path}'],
                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -22719,7 +22719,7 @@ window.addEventListener('load', () => {
             proc = None
             try:
                 proc = subprocess.Popen(
-                    [CHROME_BIN, '--headless=new', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      f'--user-data-dir={pd}', f'http://127.0.0.1:{port}/app.html'],
                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -22840,7 +22840,7 @@ window.addEventListener('load', () => {
         _proc224 = None
         try:
             _proc224 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd224}', f'http://127.0.0.1:{_port224}/g224_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
             )
@@ -22973,7 +22973,7 @@ window.addEventListener('load', () => {
         _proc225 = None
         try:
             _proc225 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd225}', f'http://127.0.0.1:{_port225}/g225_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
             )
@@ -23109,7 +23109,7 @@ window.addEventListener('load', () => {
         _proc226 = None
         try:
             _proc226 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd226}', f'http://127.0.0.1:{_port226}/g226_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
             )
@@ -23235,7 +23235,7 @@ window.addEventListener('load', () => {
         _proc228 = None
         try:
             _proc228 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd228}', f'http://127.0.0.1:{_port228}/g228_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
             )
@@ -23471,7 +23471,7 @@ window.addEventListener('load', () => {
             proc = None
             try:
                 proc = subprocess.Popen(
-                    [CHROME_BIN, '--headless=new', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={w},{h}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                      '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                      f'--user-data-dir={pd}', f'http://127.0.0.1:{port}/{page_path}'],
                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
@@ -23592,7 +23592,7 @@ window.addEventListener('load', () => {
         _proc229 = None
         try:
             _proc229 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd229}', f'http://127.0.0.1:{_port229}/g229_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
             )
@@ -23763,7 +23763,7 @@ import { createWorkerHandler, BUILTIN_LEGACY_STUDENTS } from '/workers/tabito-ap
         _proc230 = None
         try:
             _proc230 = subprocess.Popen(
-                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                  f'--user-data-dir={_pd230}', f'http://127.0.0.1:{_port230}/g230_test.html'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
             )
@@ -23999,7 +23999,7 @@ window.addEventListener('load', () => {
                 _proc231 = None
                 try:
                     _proc231 = subprocess.Popen(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws231}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws231}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd231}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          f'http://127.0.0.1:{_port231}{_path231}'],
@@ -24311,7 +24311,7 @@ window.addEventListener('load', () => {
                 _proc232 = None
                 try:
                     _proc232 = subprocess.Popen(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws232}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws232}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd232}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          f'http://127.0.0.1:{_port232}/app_g232.html?__e2e_test=1'],
@@ -24546,7 +24546,7 @@ window.addEventListener('load', () => {
                 _proc233 = None
                 try:
                     _proc233 = subprocess.Popen(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws233}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws233}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd233}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          f'http://127.0.0.1:{_port233}{_path233}'],
@@ -24792,7 +24792,7 @@ window.addEventListener('load', () => {
             ):
                 with tempfile.TemporaryDirectory() as _pd234:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws234}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws234}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd234}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
                          '--virtual-time-budget=5000', '--dump-dom', _url234],
@@ -25058,7 +25058,7 @@ window.addEventListener('load', () => {
             ):
                 with tempfile.TemporaryDirectory() as _pd235:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws235}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws235}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd235}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', _url235],
@@ -25298,7 +25298,7 @@ window.addEventListener('load', () => {
             ):
                 with tempfile.TemporaryDirectory() as _pd236:
                     _r = subprocess.run(
-                        [CHROME_BIN, '--headless=new', f'--window-size={_ws236}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws236}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
                          f'--user-data-dir={_pd236}',
                          '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
                          '--virtual-time-budget=6000', '--dump-dom', _url236],
@@ -25345,6 +25345,61 @@ window.addEventListener('load', () => {
         fail("G193: 高速/フル2段階モード・Chrome並列実行・重複実行防止キャッシュ・スマート保護ゲート (FIX-209)", "; ".join(g193_issues[:5]))
     else:
         ok("G193: 高速/フル2段階モード(--fast/--full/--static-only)・Chrome並列実行(ThreadPoolExecutor)・B1一括jsc＆読込キャッシュ・重複実行スキップキャッシュ・減少永久禁止スマート保護ゲート OK (FIX-209)")
+
+    # -----------------------------------------------------------------
+    # [G237] macOS Headless Chrome の MacAppCodeSignClone 無効化（並列テスト時の「予期しない理由で終了」＆一時クローン残骸蓄積の根治）(FIX-253)
+    # -----------------------------------------------------------------
+    g237_issues = []
+    import ast as _ast237
+    _self237 = read_text('scripts/verify_all_regressions.py')
+    _tree237 = _ast237.parse(_self237)
+    _chrome_nodes237 = [
+        _n for _n in _ast237.walk(_tree237)
+        if isinstance(_n, _ast237.List) and _n.elts
+        and isinstance(_n.elts[0], _ast237.Name) and _n.elts[0].id == 'CHROME_BIN'
+    ]
+    if len(_chrome_nodes237) < 130:
+        g237_issues.append(f"verify_all_regressions.py 内の Chrome起動定義の検出数が異常 ({len(_chrome_nodes237)}件)")
+    _missing_noclone_lines237 = []
+    for _cn237 in _chrome_nodes237:
+        _has_flag237 = any(
+            isinstance(_el, _ast237.Constant) and isinstance(_el.value, str)
+            and '--disable-features=' in _el.value and 'MacAppCodeSignClone' in _el.value
+            for _el in _cn237.elts
+        )
+        if not _has_flag237:
+            _missing_noclone_lines237.append(_cn237.lineno)
+    if _missing_noclone_lines237:
+        g237_issues.append(
+            f"--disable-features=MacAppCodeSignClone 未指定のChrome起動が {len(_missing_noclone_lines237)} 箇所あります (行: {_missing_noclone_lines237[:5]})"
+        )
+    if args.mode != 'static' and os.path.exists(CHROME_BIN):
+        _darwin_tmp237 = ''
+        try:
+            _gc237 = subprocess.run(['getconf', 'DARWIN_USER_TEMP_DIR'], capture_output=True, text=True, timeout=5)
+            if _gc237.returncode == 0:
+                _darwin_tmp237 = _gc237.stdout.strip()
+        except Exception:
+            pass
+        _tmp_base237 = _darwin_tmp237 or tempfile.gettempdir()
+        _clone_dir237 = os.path.join(os.path.dirname(_tmp_base237.rstrip('/')), 'X', 'com.google.Chrome.code_sign_clone')
+        _before_clones237 = set(os.listdir(_clone_dir237)) if os.path.isdir(_clone_dir237) else set()
+        with tempfile.TemporaryDirectory(prefix='chrome_g237_') as _pd237:
+            _r237 = subprocess.run(
+                [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd237}', '--dump-dom', 'about:blank'],
+                capture_output=True, text=True, timeout=20
+            )
+        _after_clones237 = set(os.listdir(_clone_dir237)) if os.path.isdir(_clone_dir237) else set()
+        _leaked_clones237 = sorted(_after_clones237 - _before_clones237)
+        if _r237.returncode != 0 or '<html' not in _r237.stdout.lower():
+            g237_issues.append(f"MacAppCodeSignClone無効化での実Chrome起動失敗 (exit={_r237.returncode})")
+        if _leaked_clones237:
+            g237_issues.append(f"テスト用Chrome実行後に一時クローン残骸が増加 ({len(_leaked_clones237)}件: {_leaked_clones237[:3]})")
+    if g237_issues:
+        fail("G237: macOS Headless Chrome の MacAppCodeSignClone 無効化＆クローン残骸ゼロ検証 (FIX-253)", "; ".join(g237_issues[:5]))
+    else:
+        ok(f"G237: macOS Headless Chrome の MacAppCodeSignClone 無効化（全{len(_chrome_nodes237)}箇所AST検証・実Chrome起動で一時クローン増加0件＆DYLDクラッシュ根治）OK (FIX-253)")
 
     # -----------------------------------------------------------------
     # [F6] 回帰テスト項目数・保護台帳・Gitフックの減少禁止ラチェット検証 (FIX-016 / FIX-209)

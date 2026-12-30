@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 252,
-  "min_regression_checks": 265,
+  "min_protected_fixes": 253,
+  "min_regression_checks": 266,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1516,6 +1516,12 @@
       "category": "板書「⊞ 枠(テキストボックス)」追加(移動バーなし・選択時1px実線＋右上✕)・薄い案内文撤去・ページ番号枠のみ化・トップバー「生徒詳細」文字撤去・全ログイン生徒へ「授業」タブ開放(ログイン前は完全非表示)",
       "requirement": "①js/lesson_hub.jsおよびjs/lesson_enhancer.js(+public/)の板書ツールバー「T 入力」のすぐ横に自由配置テキストボックス「⊞ 枠」(#wb-tool-tbox / #le-wb-btn-tbox)を追加し、黒移動バーなし・未選択透明/ホバー点線・選択時1px実線枠(#2B303A)＋右上角の小さな四角✕削除ボタンのみ(枠縁ドラッグ移動＆Klee One 400＆WebP合成保存対応)で動作させること。②両板書から薄いプレースホルダー案内文を完全撤去し、選択中ページ番号(1,2...)を塗りつぶしなし・白背景＋1.5px枠線のみへ変更すること。③mypage.html(+public/)の先生ビュー生徒詳細トップバーから「生徒詳細」文字(.brand-text)と縦線(.header-divider)を非表示にし、「← 生徒管理に戻る」のみにすること。④app.html(+public/+📱_日本語学習アプリ.html)でDP_STUDENT_PORTAL_RELEASED=true＆dpCanAccessStudentLessonsTab()/body.dp-student-lessons-unlockedにより、全ログイン生徒(0001〜0030・Google参加生徒等)に「授業(宿題・復習ノート・板書アルバム)」タブを開放し、未ログイン(ゲスト)および先生通常プレビュー画面からは引き続き完全非表示・アクセス遮断を維持すること",
       "automated_check": "verify_all_regressions.py:G236 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html, Stage1-Lesson1.html & app.html verifying hidden '生徒詳細' title, no placeholder text, unfilled outline-only page badge, working '枠' textbox placement/solid-border+close-X/no-move-bar/WebP save, logged-in student 0029 seeing & opening Lessons tab with homework/review/board cards, guest blocked & hidden, and 0px overflow)"
+    },
+    {
+      "id": "FIX-253",
+      "category": "macOS Headless Chrome 並列E2Eテストの「予期しない理由で終了」DYLDクラッシュ＆一時クローン残骸蓄積根治",
+      "requirement": "scripts/verify_all_regressions.py 内の全 [CHROME_BIN, ...] ヘッドレスChrome起動箇所に --disable-features=MacAppCodeSignClone を必須付与し、macOS並列E2E実行時の com.google.Chrome.code_sign_clone 作成・削除競合による「Google Chrome が予期しない理由で終了しました。(DYLD Library missing)」ポップアップおよび一時クローン残骸の大量蓄積を永久に防止すること",
+      "automated_check": "verify_all_regressions.py:G237 (AST audit confirming 100% of [CHROME_BIN, ...] invocations include --disable-features=MacAppCodeSignClone + live headless Chrome run verifying exit=0 and 0 newly leaked com.google.Chrome.code_sign_clone directories)"
     }
   ]
 }
