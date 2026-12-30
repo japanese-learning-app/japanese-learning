@@ -23028,7 +23028,7 @@ window.addEventListener('load', () => {
         redeemCalls++;
         return new Response(JSON.stringify({
           ok: true, teacherId: 'owner_uid', billingMode: 'teacher_seat',
-          assignedStudentId: '0033', assignedPasscode: '6291', studentName: 'SIN LIN', studentLang: 'zh_TW'
+          assignedStudentId: '0033', assignedPasscode: '6291', studentName: 'Test Student', studentLang: 'zh_TW'
         }), { status: 200, headers: { 'Content-Type': 'application/json' } });
       }
       return origFetch(url, opts);
@@ -23045,7 +23045,7 @@ window.addEventListener('load', () => {
     const noFalseError = !document.getElementById('tv2-auth-status')?.classList.contains('is-error');
 
     // Case 2: Simulate return from mobile signInWithRedirect (async onAuthStateChanged fires with student Google user) -> auto-redeems into 0033!
-    cur = { uid: 'uid_sinlin', email: 'qu4j8j8jj@gmail.com', displayName: 'SIN LIN' };
+    cur = { uid: 'uid_student_test', email: 'student_test@example.com', displayName: 'Test Student' };
     listeners.forEach((fn) => fn(cur));
     await new Promise(r => setTimeout(r, 120));
     const autoRedeemedRedirect = (redeemCalls === 1 && localStorage.getItem('haku_current_student_id') === '0033' && sawForceRefreshOnRedeem);
@@ -23056,7 +23056,7 @@ window.addEventListener('load', () => {
     window.TabitoPlatformV2.openAuthModal({ mode: 'login', inviteToken: 'aaaa1111bbbb2222' });
     await new Promise(r => setTimeout(r, 60));
     const noAutoBurn = (redeemCalls === 1);
-    const hasOneTapJoin = !!document.getElementById('tv2-invite-join-now-btn') && (document.getElementById('tv2-inv-stu-account-bar')?.textContent || '').includes('qu4j8j8jj@gmail.com');
+    const hasOneTapJoin = !!document.getElementById('tv2-invite-join-now-btn') && (document.getElementById('tv2-inv-stu-account-bar')?.textContent || '').includes('student_test@example.com');
     document.getElementById('tv2-invite-join-now-btn').click();
     await new Promise(r => setTimeout(r, 100));
     const oneTapJoined0033 = (redeemCalls === 2 && localStorage.getItem('haku_current_student_id') === '0033');
@@ -23124,6 +23124,132 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g226_issues=g226_issues: fail("G226: 招待リンク誤誘導(Migrate)撤去・モバイルRedirect戻り自動連携・Googleログイン済1タップ参加＋実Chrome E2E (FIX-242)", "; ".join(g226_issues[:5])),
         ok_fn=lambda: ok("G226: 招待リンク経由の誤誘導(Migrate)撤去 / モバイルChrome Custom Tab signInWithRedirect戻り自動0033連携(forceRefresh) / 既存Googleログイン済1タップJoin Teacher's Class(先生誤消費防止) 実Chrome E2E OK (FIX-242)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G228] 入力プレースホルダーの実生徒名・実ID完全排除(山田 太郎/John Doe/0000)＆使用済招待リンク再アクセス時の本人自動復帰＋再訪自動セッション復元 (FIX-244)
+    # -----------------------------------------------------------------
+    g228_issues = []
+    _v2_228 = read_text('js/tabito_platform_v2.js')
+    _app228 = read_text('app.html')
+    _mp228 = read_text('mypage.html')
+    if _v2_228 != read_text('public/js/tabito_platform_v2.js'):
+        g228_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    if _app228 != read_text('public/app.html') or _app228 != read_text('📱_日本語学習アプリ.html'):
+        g228_issues.append("app.html と public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _mp228 != read_text('public/mypage.html'):
+        g228_issues.append("mypage.html と public/mypage.html が不一致")
+    if '例: 山田 太郎 / John Doe' not in _v2_228 or 'restoreSignedInStudentSessionIfNeeded' not in _v2_228:
+        g228_issues.append("js/tabito_platform_v2.js に仮名プレースホルダーまたは自動復帰関数が欠落")
+    for _fname228, _src228 in (('js/tabito_platform_v2.js', _v2_228), ('app.html', _app228), ('mypage.html', _mp228)):
+        for _m228 in re.finditer(r'placeholder="([^"]*)"', _src228):
+            _ph = _m228.group(1)
+            if re.search(r'(SIN\s*LIN|Colin|Midori|みどり|Kyle|Eason|Arun|Connor|0020)', _ph, re.IGNORECASE):
+                g228_issues.append(f"{_fname228} の placeholder に実生徒名/ID '{_ph}' が混入")
+
+    def _e2e_run_G228(g228_issues=g228_issues):
+        import http.server as _hs228, threading as _th228, urllib.parse as _up228_url, shutil as _sh228
+
+        _g228_html = """<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script>window.__E2E_BLOCK_FIRESTORE__ = true;</script>
+<script src="/js/tabito_platform_v2.js"></script>
+</head><body>
+<script>
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    const cur = { uid: 'uid_stu_returning', email: 'jane.doe@example.com', displayName: 'Jane Doe' };
+    window.TabitoPlatformV2.registerAuthAdapter({
+      getCurrentUser: () => cur,
+      getIdToken: async () => 'tok_jane',
+      signInWithGoogle: async () => ({ user: cur })
+    });
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async (url, opts) => {
+      if (String(url).includes('/api/invites/redeem')) {
+        return new Response(JSON.stringify({ ok: false, error: 'invite_already_used' }), { status: 409, headers: { 'Content-Type': 'application/json' } });
+      }
+      if (String(url).includes('/api/me')) {
+        return new Response(JSON.stringify({
+          ok: true, role: 'student', legacyStudentId: '0033', assignedPasscode: '8124', displayName: 'Jane Doe', lang: 'en'
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return origFetch(url, opts);
+    };
+
+    // 1. Verify generic dummy placeholder in Teacher Invite Modal
+    window.TabitoPlatformV2.openTeacherInviteModal({ lang: 'ja' });
+    const ph = document.getElementById('tv2-inv-label')?.getAttribute('placeholder') || '';
+    out.placeholderOk = (ph === '例: 山田 太郎 / John Doe');
+
+    // 2. Verify already-joined student clicking Join Teacher's Class on their own used invite link auto-recovers via /api/me
+    localStorage.clear();
+    window.TabitoPlatformV2.openAuthModal({ mode: 'login', inviteToken: 'abcd1234abcd1234' });
+    document.getElementById('tv2-invite-join-now-btn').click();
+    await new Promise(r => setTimeout(r, 120));
+    const stEl = document.getElementById('tv2-auth-status');
+    out.recoveredUsedInvite = (localStorage.getItem('haku_current_student_id') === '0033' && !!stEl && stEl.classList.contains('is-ok'));
+
+    // 3. Verify returning student auto-restore helper restores 0033 when localStorage is empty
+    localStorage.clear();
+    const restored = await window.TabitoPlatformV2.restoreSignedInStudentSessionIfNeeded();
+    out.returningRestoreOk = (restored === true && localStorage.getItem('haku_current_student_id') === '0033');
+
+    out.ok = out.placeholderOk && out.recoveredUsedInvite && out.returningRestoreOk;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g228_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _st228 = {'event': _th228.Event(), 'result': None}
+        class _H228(_hs228.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up228_url.urlparse(self.path).path == '/g228_test.html':
+                    b = _g228_html.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up228_url.urlparse(self.path).path == '/__g228_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _st228['result'] = json.loads(raw)
+                    except Exception: _st228['result'] = {'ok': False, 'raw': raw[:200]}
+                    _st228['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+        _srv228 = _hs228.ThreadingHTTPServer(('127.0.0.1', 0), _H228)
+        _port228 = _srv228.server_address[1]
+        _th228.Thread(target=_srv228.serve_forever, daemon=True).start()
+        _pd228 = tempfile.mkdtemp(prefix='g228_chrome_')
+        _proc228 = None
+        try:
+            _proc228 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd228}', f'http://127.0.0.1:{_port228}/g228_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _st228['event'].wait(timeout=18)
+        finally:
+            if _proc228 and _proc228.poll() is None:
+                _proc228.terminate()
+                try: _proc228.wait(timeout=3)
+                except Exception: _proc228.kill()
+            _sh228.rmtree(_pd228, ignore_errors=True)
+            _srv228.shutdown()
+        _res228 = _st228['result']
+        if not _res228 or not _res228.get('ok') or _res228.get('errs'):
+            g228_issues.append(f"実Chrome E2E G228: {_res228}")
+
+    _register_g_e2e(
+        'G228', tags=('auth', 'portal', 'mypage'),
+        hints=('js/tabito_platform_v2.js', 'app.html', 'mypage.html'),
+        issues=g228_issues, run_fn=_e2e_run_G228,
+        only_if_static_ok=True,
+        fail_fn=lambda g228_issues=g228_issues: fail("G228: 実生徒名プレースホルダー完全排除＆使用済招待リンク本人自動復帰＋再訪自動ログイン実Chrome E2E (FIX-244)", "; ".join(g228_issues[:5])),
+        ok_fn=lambda: ok("G228: 全入力欄プレースホルダーから実生徒名/ID完全排除(例: 山田 太郎 / John Doe / 0000)＆使用済招待リンク再アクセス時の本人/api/me自動復帰＋再訪時Google自動ログイン 実Chrome E2E OK (FIX-244)"),
     )
 
     # -----------------------------------------------------------------

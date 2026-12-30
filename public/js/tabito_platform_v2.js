@@ -468,7 +468,50 @@
           return true;
         }
       } catch (e) {}
+      this.scheduleReturningStudentRestore();
       return false;
+    }
+
+    async restoreSignedInStudentSessionIfNeeded() {
+      if (typeof window === 'undefined' || typeof localStorage === 'undefined') return false;
+      try {
+        if (localStorage.getItem('haku_teacher_session') === 'true') return false;
+        if (localStorage.getItem('haku_current_student_id')) return false;
+        if (!this.getRealSignedInUser()) return false;
+        const me = await this.getMyProfile();
+        if (me && me.ok && me.role === 'student' && me.legacyStudentId) {
+          return await this.activateLinkedStudentLocally({
+            studentId: me.legacyStudentId,
+            passcode: me.assignedPasscode,
+            name: me.displayName,
+            lang: me.lang
+          });
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    scheduleReturningStudentRestore() {
+      if (typeof window === 'undefined' || window.__E2E_BLOCK_FIRESTORE__) return;
+      if (this._returningRestoreBound) return;
+      this._returningRestoreBound = true;
+      let tried = false;
+      const runOnce = () => {
+        if (tried) return;
+        if (!this.getRealSignedInUser()) return;
+        tried = true;
+        this.restoreSignedInStudentSessionIfNeeded().catch(() => {});
+      };
+      if (this.getRealSignedInUser()) {
+        runOnce();
+      } else if (this.authAdapter && typeof this.authAdapter.onAuthStateChanged === 'function') {
+        const unsub = this.authAdapter.onAuthStateChanged((u) => {
+          if (u) {
+            runOnce();
+            try { unsub(); } catch (_) {}
+          }
+        });
+      }
     }
 
     // ------------------------------------------------------------------------
@@ -1147,7 +1190,7 @@
                 <div class="tv2-grid-2" style="margin-bottom:14px;">
                   <div class="tv2-field" style="margin-bottom:0;">
                     <label class="tv2-label" for="tv2-legacy-id">Student ID</label>
-                    <input class="tv2-input" id="tv2-legacy-id" type="text" placeholder="0020" ${realUser ? '' : 'disabled'} required />
+                    <input class="tv2-input" id="tv2-legacy-id" type="text" placeholder="0000" ${realUser ? '' : 'disabled'} required />
                   </div>
                   <div class="tv2-field" style="margin-bottom:0;">
                     <label class="tv2-label" for="tv2-legacy-pass">4-Digit Passcode</label>
@@ -1228,6 +1271,26 @@
             else setTimeout(() => this.closeActiveModal(), 1200);
           } catch (err) {
             setPendingRedirectToken('');
+            // If the SAME student re-opened their own already-used invite link, restore their linked account seamlessly!
+            if (err && (err.code === 'invite_already_used' || err.message === 'invite_already_used')) {
+              try {
+                const me = await this.getMyProfile();
+                if (me && me.ok && me.role === 'student' && me.legacyStudentId) {
+                  inviteRedeemedDone = true;
+                  await this.activateLinkedStudentLocally({
+                    studentId: me.legacyStudentId,
+                    passcode: me.assignedPasscode,
+                    name: me.displayName,
+                    lang: me.lang
+                  });
+                  stripUrlAuthParams();
+                  setStatus('Welcome back! You are already connected to your teacher\'s class.', true);
+                  if (typeof o.onSuccess === 'function') o.onSuccess({ method: methodName || 'google', inviteToken, alreadyJoined: true, me });
+                  else setTimeout(() => this.closeActiveModal(), 1200);
+                  return;
+                }
+              } catch (_) {}
+            }
             setStatus(formatAuthErr(err), false);
             if (joinBtn && document.body.contains(joinBtn)) joinBtn.disabled = false;
           } finally {
@@ -1438,7 +1501,7 @@
                 <span>${langJa ? '生徒の名前' : 'Student Name'}</span>
                 <span class="tv2-label-note">${langJa ? '※生徒には表示されません' : '*Not shown to the student'}</span>
               </label>
-              <input class="tv2-input" id="tv2-inv-label" type="text" placeholder="${langJa ? '例: SIN LIN / Ken' : 'e.g. Ken'}" />
+              <input class="tv2-input" id="tv2-inv-label" type="text" placeholder="${langJa ? '例: 山田 太郎 / John Doe' : 'e.g. John Doe'}" />
             </div>
             <div class="tv2-field">
               <label class="tv2-label" for="tv2-inv-lang">${langJa ? '生徒の母国語' : 'Student Language'}</label>

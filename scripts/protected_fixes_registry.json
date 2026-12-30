@@ -1,7 +1,7 @@
 {
   "version": "2026-12-30",
-  "min_protected_fixes": 243,
-  "min_regression_checks": 256,
+  "min_protected_fixes": 244,
+  "min_regression_checks": 257,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1462,6 +1462,12 @@
       "category": "先生マイページ(app.html/mypage.html)完全フルワイド化・上部バー撤去＆Google接続状態のクラウド設定内移設＋単語・授業復習完了通知のペールセージ刷新・上部トースト非表示化＆不要文言削除",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の先生マイページ表示時(body.dp-teacher-hub-fullbleed)およびmypage.html(+public/)の先生マイページ(body.mp-teacher-hub-active)において、外側の白背景余白と外枠(max-width/padding/border)を撤去して画面端から端まで目一杯フルワイドに表示すること（他タブや生徒マイページ表示時は解除して現状維持）。②app.htmlの.dpth-topbarおよびmypage.htmlヘッダーの#mp-th-google-pillを撤去し、Google接続中/未接続ステータス(#dp-th-cloud-google-status / #mp-th-cloud-google-status)を『クラウド・設定』カード内へ移設すること。③app.html生徒管理（復習ノート＋単語一括登録・単語だけ追加・まとめて単語配布）およびindex.html/js/app.js管理インポートの完了バナーをペールセージ(#F2F8F5/#C5DDD2/#264E40＋角丸確認ピルボタン)へ統一し、不要な『（ログイン済み生徒が見られます）』文言を削除すること。④単語・授業復習追加成功時およびauth.js生徒切替/プレビュー切替時の上部フローティングトースト通知を非表示にし、残存トースト色も濃エメラルドからペールセージへ統一すること",
       "automated_check": "verify_all_regressions.py:G227 (Static/Mirror Audit + PC 1440px & Mobile 390px Real Chrome E2E on app.html & mypage.html verifying fullbleed edge-to-edge Teacher MyPage without outer border/topbar, Google status inside Cloud Settings, Pale Sage review/word completion banners without logged-in-student text, suppressed top toasts on word/review save and student switch, and 0px overflow)"
+    },
+    {
+      "id": "FIX-244",
+      "category": "入力プレースホルダーの実生徒名・実ID完全排除（汎用仮名化）＆ 使用済招待リンク再アクセス時の本人自動復帰・再訪時自動ログイン",
+      "requirement": "①js/tabito_platform_v2.js・app.html・mypage.html(+public/+📱_日本語学習アプリ.html)のすべての入力プレースホルダーから実生徒名や実IDを完全排除し、汎用仮名（『例: 山田 太郎 / John Doe』『生徒名（例: 山田 太郎）』『0000』）へ統一すること。②すでに招待リンクで参加済みの生徒本人が誤って同じ招待リンクを再度開いた際、409 invite_already_usedで止めずGET /api/meで本人アカウントを確認して自動的にログイン状態へ復帰させること。③Googleログイン済み生徒が通常URL(/app)へ再訪した際もrestoreSignedInStudentSessionIfNeeded()で自動的に生徒セッションを復元すること",
+      "automated_check": "verify_all_regressions.py:G228 (Static/Mirror Placeholder Privacy Audit + Mobile 390px Real Chrome E2E verifying dummy placeholder '例: 山田 太郎 / John Doe', invite_already_used self-recovery via /api/me into 0033, and returning student auto-restore)"
     }
   ]
 }
