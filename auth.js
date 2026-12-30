@@ -2423,9 +2423,29 @@
       modal.style.display = 'flex';
     }
 
+    isLegacyGithubPagesHost(hostnameOverride) {
+      try {
+        const host = String(
+          hostnameOverride != null
+            ? hostnameOverride
+            : ((typeof window !== 'undefined' && window.__TEST_HOSTNAME__) || (typeof window !== 'undefined' && window.location && window.location.hostname) || '')
+        ).toLowerCase();
+        return /\.github\.io$/i.test(host);
+      } catch (_) {
+        return false;
+      }
+    }
+
     refreshTabitoV2ModalSection() {
       const box = document.getElementById('uauth-tabito-v2-section');
       if (!box) return;
+      // During closed beta on tabitojapanese.com, keep legacy *.github.io strictly classic ID / Password only
+      // (prevents Firebase auth/unauthorized-domain errors and avoids premature migration prompts for existing students).
+      if (this.isLegacyGithubPagesHost()) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
       const v2 = (typeof window !== 'undefined') ? window.TabitoPlatformV2 : null;
       if (!v2 || typeof v2.openAuthModal !== 'function') {
         box.style.display = 'none';

@@ -23495,6 +23495,119 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G227: 先生マイページ(app.html/mypage.html)完全フルワイド化(外枠・白余白・上バー撤去＆Google接続状態→クラウド・設定カード移設)＋単語/復習完了バナーペールセージ刷新(ノート/カード確認ピル・ログイン済み生徒文言削除)＋追加/生徒切替時の上部トースト完全非表示 実Chrome E2E OK (FIX-243)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G229] 旧サイト(*.github.io)ログイン画面ではGoogleログイン欄を自動非表示(ID/パスワード専用)＆auth/unauthorized-domain優しい案内化＋実Chrome E2E (FIX-245)
+    # -----------------------------------------------------------------
+    g229_issues = []
+    _auth229 = read_text('auth.js')
+    _v2_229 = read_text('js/tabito_platform_v2.js')
+    if _auth229 != read_text('public/auth.js'):
+        g229_issues.append("auth.js と public/auth.js が不一致")
+    if _v2_229 != read_text('public/js/tabito_platform_v2.js'):
+        g229_issues.append("js/tabito_platform_v2.js と public/js/tabito_platform_v2.js が不一致")
+    if 'isLegacyGithubPagesHost' not in _auth229:
+        g229_issues.append("auth.js に isLegacyGithubPagesHost 判定が欠落")
+    if 'auth/unauthorized-domain' not in _v2_229:
+        g229_issues.append("js/tabito_platform_v2.js に auth/unauthorized-domain の案内翻訳が欠落")
+
+    def _e2e_run_G229(g229_issues=g229_issues):
+        import http.server as _hs229, threading as _th229, urllib.parse as _up229_url, shutil as _sh229
+
+        _g229_html = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer">
+<script>window.__E2E_BLOCK_FIRESTORE__ = true;</script>
+<script src="/auth.js"></script>
+<script src="/js/tabito_platform_v2.js"></script>
+</head><body>
+<script>
+(async () => {
+  const out = { ok: false, errs: [] };
+  try {
+    // 1. Legacy *.github.io host -> Google login section MUST be hidden (classic ID / Password only!)
+    window.__TEST_HOSTNAME__ = 'japanese-learning-app.github.io';
+    window.AppAuth.openLoginModal();
+    const secLegacy = document.getElementById('uauth-tabito-v2-section');
+    const legacyHidden = !!(secLegacy && getComputedStyle(secLegacy).display === 'none' && !document.getElementById('uauth-tabito-v2-btn'));
+    const hasClassicInputs = !!(document.getElementById('uauth-id-input') && document.getElementById('uauth-pass-input'));
+
+    // 2. Production tabitojapanese.com host -> Google login button MUST be shown!
+    window.__TEST_HOSTNAME__ = 'tabitojapanese.com';
+    window.AppAuth.refreshTabitoV2ModalSection();
+    const prodShown = !!(secLegacy && getComputedStyle(secLegacy).display !== 'none' && document.getElementById('uauth-tabito-v2-btn'));
+    window.AppAuth.closeLoginModal();
+
+    // 3. Unauthorized-domain error shows friendly tabitojapanese.com message instead of raw Firebase console text
+    window.TabitoPlatformV2.registerAuthAdapter({
+      getCurrentUser: () => null,
+      getIdToken: async () => null,
+      signInWithGoogle: async () => { const e = new Error('Firebase: unauthorized'); e.code = 'auth/unauthorized-domain'; throw e; }
+    });
+    window.TabitoPlatformV2.openAuthModal({ mode: 'login' });
+    document.getElementById('tv2-google-btn').click();
+    await new Promise(r => setTimeout(r, 60));
+    const errTxt = document.getElementById('tv2-auth-status')?.textContent || '';
+    const friendlyDomainErr = errTxt.includes('https://tabitojapanese.com/app') && !errTxt.includes('Firebase console');
+
+    out.legacyHidden = legacyHidden;
+    out.hasClassicInputs = hasClassicInputs;
+    out.prodShown = prodShown;
+    out.friendlyDomainErr = friendlyDomainErr;
+    out.ok = legacyHidden && hasClassicInputs && prodShown && friendlyDomainErr;
+  } catch (e) { out.errs.push(String(e && e.stack ? e.stack : e)); }
+  await fetch('/__g229_done__', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) });
+})();
+</script></body></html>"""
+
+        _st229 = {'event': _th229.Event(), 'result': None}
+        class _H229(_hs229.SimpleHTTPRequestHandler):
+            def translate_path(self, path): return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def log_message(self, *args): pass
+            def do_GET(self):
+                if _up229_url.urlparse(self.path).path == '/g229_test.html':
+                    b = _g229_html.encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+                super().do_GET()
+            def do_POST(self):
+                if _up229_url.urlparse(self.path).path == '/__g229_done__':
+                    n = int(self.headers.get('Content-Length', '0') or '0')
+                    raw = self.rfile.read(n).decode('utf-8', errors='replace')
+                    try: _st229['result'] = json.loads(raw)
+                    except Exception: _st229['result'] = {'ok': False, 'raw': raw[:200]}
+                    _st229['event'].set()
+                    self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(b'{"ok":true}'); return
+                self.send_response(404); self.end_headers()
+        _srv229 = _hs229.ThreadingHTTPServer(('127.0.0.1', 0), _H229)
+        _port229 = _srv229.server_address[1]
+        _th229.Thread(target=_srv229.serve_forever, daemon=True).start()
+        _pd229 = tempfile.mkdtemp(prefix='g229_chrome_')
+        _proc229 = None
+        try:
+            _proc229 = subprocess.Popen(
+                [CHROME_BIN, '--headless=new', '--window-size=390,844', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                 f'--user-data-dir={_pd229}', f'http://127.0.0.1:{_port229}/g229_test.html'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+            )
+            _st229['event'].wait(timeout=18)
+        finally:
+            if _proc229 and _proc229.poll() is None:
+                _proc229.terminate()
+                try: _proc229.wait(timeout=3)
+                except Exception: _proc229.kill()
+            _sh229.rmtree(_pd229, ignore_errors=True)
+            _srv229.shutdown()
+        _res229 = _st229['result']
+        if not _res229 or not _res229.get('ok') or _res229.get('errs'):
+            g229_issues.append(f"実Chrome E2E G229: {_res229}")
+
+    _register_g_e2e(
+        'G229', tags=('auth', 'portal'),
+        hints=('auth.js', 'js/tabito_platform_v2.js'),
+        issues=g229_issues, run_fn=_e2e_run_G229,
+        only_if_static_ok=True,
+        fail_fn=lambda g229_issues=g229_issues: fail("G229: 旧サイト(*.github.io)Googleボタン非表示＆ID/パスワード専用化＋auth/unauthorized-domain案内化 実Chrome E2E (FIX-245)", "; ".join(g229_issues[:5])),
+        ok_fn=lambda: ok("G229: 旧サイト(*.github.io)ログイン画面でGoogleボタンを自動非表示(ID/パスワード専用・tabitojapanese.com本番では表示維持)＆auth/unauthorized-domain案内翻訳 実Chrome E2E OK (FIX-245)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

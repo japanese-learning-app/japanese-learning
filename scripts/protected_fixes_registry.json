@@ -1,7 +1,7 @@
 {
   "version": "2026-12-30",
-  "min_protected_fixes": 244,
-  "min_regression_checks": 257,
+  "min_protected_fixes": 245,
+  "min_regression_checks": 258,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1468,6 +1468,12 @@
       "category": "入力プレースホルダーの実生徒名・実ID完全排除（汎用仮名化）＆ 使用済招待リンク再アクセス時の本人自動復帰・再訪時自動ログイン",
       "requirement": "①js/tabito_platform_v2.js・app.html・mypage.html(+public/+📱_日本語学習アプリ.html)のすべての入力プレースホルダーから実生徒名や実IDを完全排除し、汎用仮名（『例: 山田 太郎 / John Doe』『生徒名（例: 山田 太郎）』『0000』）へ統一すること。②すでに招待リンクで参加済みの生徒本人が誤って同じ招待リンクを再度開いた際、409 invite_already_usedで止めずGET /api/meで本人アカウントを確認して自動的にログイン状態へ復帰させること。③Googleログイン済み生徒が通常URL(/app)へ再訪した際もrestoreSignedInStudentSessionIfNeeded()で自動的に生徒セッションを復元すること",
       "automated_check": "verify_all_regressions.py:G228 (Static/Mirror Placeholder Privacy Audit + Mobile 390px Real Chrome E2E verifying dummy placeholder '例: 山田 太郎 / John Doe', invite_already_used self-recovery via /api/me into 0033, and returning student auto-restore)"
+    },
+    {
+      "id": "FIX-245",
+      "category": "旧サイト(*.github.io)ログイン画面のGoogleログイン欄自動非表示（テスト期間中のID/パスワード専用化）＆ auth/unauthorized-domain 優しい案内翻訳",
+      "requirement": "①auth.js(+public/auth.js)のrefreshTabitoV2ModalSection()でisLegacyGithubPagesHost()により*.github.io（旧GitHub Pages）アクセス時は#uauth-tabito-v2-sectionを自動非表示にし、既存生徒が誤ってGoogleログインを押してauth/unauthorized-domainエラーに遭遇しないよう従来のID/パスワード入力専用に保つこと（新サイトtabitojapanese.comおよびローカル検証では引き続き表示）。②js/tabito_platform_v2.js(+public/)のformatAuthErr()でauth/unauthorized-domain発生時にFirebase開発者向け英語エラーを出さずhttps://tabitojapanese.com/appへの案内文を表示すること",
+      "automated_check": "verify_all_regressions.py:G229 (Static/Mirror Audit + Mobile 390px Real Chrome E2E verifying #uauth-tabito-v2-section hidden on japanese-learning-app.github.io, shown on tabitojapanese.com, and friendly auth/unauthorized-domain guidance)"
     }
   ]
 }

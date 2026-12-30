@@ -1061,6 +1061,9 @@
         if (code === 'Not signed in') {
           return 'Please complete Step 1 (Sign in with Google) first.';
         }
+        if (code === 'auth/unauthorized-domain' || /unauthorized-domain|not authorized for OAuth/i.test(code)) {
+          return 'Google sign-in is only available on https://tabitojapanese.com/app. Please open the new site URL or sign in with your Student ID.';
+        }
         return (err && err.message) || String(err);
       };
 
