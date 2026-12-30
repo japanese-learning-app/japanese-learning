@@ -94,7 +94,11 @@
     '0040': '20261231',
     '0041': '20261231',
     '0042': '20261231',
-    '0043': '20261231'
+    '0043': '20261231',
+    '0044': '20261231',
+    '0045': '20261231',
+    '0046': '20261231',
+    '0047': '20261231'
   };
   const MIGRATED_CARDS_CACHE = (typeof window !== 'undefined')
     ? (window.__HAKU_MIGRATED_CARDS_CACHE__ = window.__HAKU_MIGRATED_CARDS_CACHE__ || {})
