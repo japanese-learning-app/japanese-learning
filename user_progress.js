@@ -47,6 +47,8 @@
     }
     if (cardId.startsWith('class_word_0027_')) return studentId !== '0027';
     if (cardId.startsWith('class_word_0028_')) return studentId !== '0028';
+    if (cardId.startsWith('card_0023_')) return studentId !== '0023';
+    if (cardId.startsWith('card_0034_')) return studentId !== '0034';
     if (/^class_word_\d{4}$/.test(cardId)) {
       const num = parseInt(cardId.slice('class_word_'.length), 10);
       if (studentId === '0023' && Array.isArray(window.CLASS_ARUN_IDS) && window.CLASS_ARUN_IDS.includes(cardId)) {
@@ -1556,6 +1558,8 @@
       } else if (studentId === '0023') {
         (window.CLASS_ARUN_IDS || []).forEach(addBaselineId);
         (window.CLASS_ARUN_EXTRA_IDS || []).forEach(addBaselineId);
+      } else if (studentId === '0034') {
+        (window.CLASS_SINLIN_IDS || []).forEach(addBaselineId);
       } else if (studentId === '0010') {
         (window.CLASS_ELIIE_IDS || []).forEach(addBaselineId);
       } else if (studentId === '0027') {

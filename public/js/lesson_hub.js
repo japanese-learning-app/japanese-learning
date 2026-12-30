@@ -522,6 +522,57 @@
   }
 
   // ---- Storage Read/Write (Strictly Isolated per studentId!) + Firestore Sync ----
+  // Google Docs 移行済み復習ノート（生徒別遅延ロード・Firestore 1MB 非肥大・編集/削除オーバーライド完全対応）
+  const MIGRATED_REVIEWS_MANIFEST = {
+    '0023': '20261231',
+    '0034': '20261231'
+  };
+  const migratedReviewsCache = {};
+  const migratedReviewsPromiseMap = {};
+
+  function hasMigratedReviewsForStudent(studentId) {
+    const sid = String(studentId || '').trim();
+    return !!(sid && Object.prototype.hasOwnProperty.call(MIGRATED_REVIEWS_MANIFEST, sid));
+  }
+
+  function ensureMigratedReviewsLoaded(studentId, opts) {
+    const sid = String(studentId || '').trim();
+    if (!hasMigratedReviewsForStudent(sid)) return Promise.resolve([]);
+    if (Array.isArray(migratedReviewsCache[sid])) {
+      return Promise.resolve(migratedReviewsCache[sid]);
+    }
+    if (migratedReviewsPromiseMap[sid]) {
+      return migratedReviewsPromiseMap[sid];
+    }
+    if (typeof fetch !== 'function') return Promise.resolve([]);
+    const ver = MIGRATED_REVIEWS_MANIFEST[sid];
+    const url = `database/migrated_reviews/${encodeURIComponent(sid)}.json?v=${encodeURIComponent(ver)}`;
+    migratedReviewsPromiseMap[sid] = fetch(url, { cache: 'default' })
+      .then(resp => (resp && resp.ok) ? resp.json() : [])
+      .then(arr => {
+        const list = Array.isArray(arr)
+          ? arr.filter(r => r && r.id && !r.isLegacyArchive).map(r => ({ ...r, _isStaticMigrated: true, migratedFromGoogleDocs: true }))
+          : [];
+        migratedReviewsCache[sid] = list;
+        if (!(opts && opts.silent) && list.length > 0 && typeof window !== 'undefined') {
+          if (sid === getTargetStudentId()) {
+            calendarInitializedForStudent = null;
+            calendarInitializedHasReviews = false;
+            renderAllHubViews();
+          }
+          try {
+            window.dispatchEvent(new CustomEvent('haku-lesson-hub-synced', { detail: { studentId: sid, source: 'migrated_reviews' } }));
+          } catch (e) {}
+        }
+        return list;
+      })
+      .catch(() => {
+        delete migratedReviewsPromiseMap[sid];
+        return [];
+      });
+    return migratedReviewsPromiseMap[sid];
+  }
+
   function getDeletedReviewIdSet(studentId) {
     try {
       const arr = JSON.parse(localStorage.getItem(STORAGE_DELETED_REVIEWS_PREFIX + studentId) || '[]');
@@ -545,6 +596,19 @@
         }
       } catch (e) {}
     }
+    const staticMig = Array.isArray(migratedReviewsCache[String(studentId || '')])
+      ? migratedReviewsCache[String(studentId || '')]
+      : [];
+    if (staticMig.length > 0) {
+      const dynamicIds = new Set(stored.map(r => String((r && r.id) || '')));
+      const merged = stored.slice();
+      staticMig.forEach(r => {
+        const rid = String((r && r.id) || '');
+        if (!rid || delSet.has(rid) || dynamicIds.has(rid)) return;
+        merged.push({ ...r, _isStaticMigrated: true });
+      });
+      if (merged.length > 0) return sortReviewsLatestFirst(merged);
+    }
     if (stored.length > 0) return sortReviewsLatestFirst(stored);
     // In production, every student starts with 0 review notes until lessons are imported/saved.
     // Demo sample is limited to E2E test harness on TEST_DEMO_STUDENT_ID (0022) OR teacher's read-only student_after draft preview.
@@ -563,7 +627,7 @@
 
   function saveReviews(studentId, list) {
     const delSet = getDeletedReviewIdSet(studentId);
-    let cleanList = (Array.isArray(list) ? list : []).filter(r => r && !r.isLegacyArchive && !delSet.has(String(r.id || '')));
+    let cleanList = (Array.isArray(list) ? list : []).filter(r => r && !r.isLegacyArchive && !r._isStaticMigrated && !delSet.has(String(r.id || '')));
     if (studentId !== TEST_DEMO_STUDENT_ID) {
       cleanList = cleanList.filter(r => !r.isSample && !isSampleEntryId(r.id));
     }
@@ -655,7 +719,7 @@
       if (!window.firebase || !firebase.apps || !firebase.apps.length) return Promise.resolve({ ok: false, reason: 'no_firebase' });
       const db = firebase.firestore();
       return db.collection('students').doc(studentId).set({
-        lessonReviews: getStoredReviewsOnly(studentId, false),
+        lessonReviews: getStoredReviewsOnly(studentId, false).filter(r => !r._isStaticMigrated),
         lessonHomework: getHomeworkList(studentId, false),
         lessonDiaries: getDiaries(studentId, false),
         deletedReviewIds: Array.from(getDeletedReviewIdSet(studentId)),
@@ -3457,6 +3521,7 @@
 
     const en = isReviewUiEn();
     const studentId = getTargetStudentId();
+    ensureMigratedReviewsLoaded(studentId);
     pullLessonHubCloud(studentId);
     const profile = getStudentProfile(studentId);
     const allReviews = getReviews(studentId);
@@ -4956,6 +5021,7 @@
       const u = getActiveUser();
       if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
         teacherSelectedStudentId = u.id;
+        ensureMigratedReviewsLoaded(u.id);
       }
       renderAllHubViews();
       if (!window.__hakuLessonHubSyncListenerBound) {
@@ -5016,6 +5082,7 @@
       }
       if (u && u.id && u.id !== 'haku' && u.id !== 'admin') {
         teacherSelectedStudentId = u.id;
+        ensureMigratedReviewsLoaded(u.id);
       }
       selectedReviewId = null;
       calendarInitializedForStudent = null;
@@ -5045,6 +5112,7 @@
       // Privacy guard (FIX-254): Students can never switch target student even programmatically
       if (!isRealTeacher() && !isE2ETestMode()) return;
       teacherSelectedStudentId = stId;
+      ensureMigratedReviewsLoaded(stId);
       selectedReviewId = null;
       calendarInitializedForStudent = null;
       calendarInitializedHasReviews = false;
@@ -5188,13 +5256,19 @@
         return { ok: false, msg: '板書ページが空です' };
       }
       const stored = getStoredReviewsOnly(stId, false);
-      const existingSameDay = stored.find(r => r && r.date === dateVal && !r.isSample);
-      if (existingSameDay) {
-        existingSameDay.boards = [...(existingSameDay.boards || []), ...pages];
-        existingSameDay.updatedAt = Date.now();
+      const sameDayIdx = stored.findIndex(r => r && r.date === dateVal && !r.isSample);
+      let existingSameDay = null;
+      if (sameDayIdx >= 0) {
+        existingSameDay = {
+          ...stored[sameDayIdx],
+          boards: [...(stored[sameDayIdx].boards || []), ...pages],
+          updatedAt: Date.now()
+        };
+        delete existingSameDay._isStaticMigrated;
         if (opts && opts.lessonTag && !(existingSameDay.tags || []).includes(opts.lessonTag)) {
           existingSameDay.tags = [...(existingSameDay.tags || []), opts.lessonTag];
         }
+        stored[sameDayIdx] = existingSameDay;
       } else {
         stored.unshift({
           id: 'rev_wb_' + Date.now(),
@@ -6166,7 +6240,7 @@
         if (idx >= 0) {
           const prev = nextRevs[idx];
           targetRevId = prev.id;
-          nextRevs[idx] = {
+          const updatedItem = {
             ...prev,
             date: dateVal,
             title: titleVal,
@@ -6177,6 +6251,8 @@
             boards: Array.isArray(prev.boards) ? prev.boards : [],
             updatedAt: nowTs
           };
+          delete updatedItem._isStaticMigrated;
+          nextRevs[idx] = updatedItem;
           updatedExisting = true;
         }
       }
@@ -6242,7 +6318,16 @@
     getStoredReviewsForStudent(studentId) {
       const sid = String(studentId || getTargetStudentId() || '').trim();
       if (!sid) return [];
+      ensureMigratedReviewsLoaded(sid);
       return getStoredReviewsOnly(sid, false);
+    },
+
+    ensureMigratedReviewsLoaded(studentId, opts) {
+      return ensureMigratedReviewsLoaded(studentId, opts);
+    },
+
+    hasMigratedReviewsForStudent(studentId) {
+      return hasMigratedReviewsForStudent(studentId);
     },
 
     exportReviewAsJson(studentId, revId) {
@@ -6388,6 +6473,7 @@
 
     getEffectiveLessonSummary(optStudentId) {
       const sid = optStudentId || getTargetStudentId();
+      ensureMigratedReviewsLoaded(sid);
       const reviews = getStoredReviewsOnly(sid, true);
       const hwList = getHomeworkList(sid, true);
       const pendingHw = hwList.filter(h => h && !h.completed);
@@ -6400,7 +6486,7 @@
         const pArr = JSON.parse(sessionStorage.getItem('haku_draft_preview_seen_reviews') || '[]');
         if (Array.isArray(pArr)) pArr.forEach(x => seenSet.add(x));
       } catch (e) {}
-      const unreadReviews = reviews.filter(r => r && r.id && !seenSet.has(r.id));
+      const unreadReviews = reviews.filter(r => r && r.id && !r.migratedFromGoogleDocs && !seenSet.has(r.id));
       const boards = [];
       reviews.forEach(r => {
         (Array.isArray(r && r.boards) ? r.boards : []).forEach((img, idx) => {

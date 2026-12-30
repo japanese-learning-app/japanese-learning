@@ -64300,6 +64300,4269 @@ window.CLASS_VOCAB_DATA = [
     "category": "授業で習った言葉",
     "isCustom": true
   },
+  {
+    "id": "card_0034_0001",
+    "studentId": "0034",
+    "word": "斡旋",
+    "reading": "あっせん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "斡旋",
+      "zh_TW": "仲介、媒合、居中調解",
+      "en": "mediation, arrangement, job/housing placement"
+    },
+    "example": {
+      "ja": "<ruby>転職<rt>てんしょく</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>い、<ruby>知<rt>し</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いに<ruby>仕事<rt>しごと</rt></ruby>を<ruby>斡旋<rt>あっせん</rt></ruby>してもらえないか<ruby>頼<rt>たの</rt></ruby>んだ。",
+      "zh_TW": "想換工作，拜託熟人能不能幫忙媒合介紹工作。",
+      "en": "Wanting to change jobs, I asked an acquaintance if they could arrange a job placement for me."
+    },
+    "related": "⚠️ 「紹介」より硬く、間に立って積極的に条件調整や手続きを進めるニュアンスがあります。友達同士のカジュアルな紹介には普通「紹介」を使います。 / 語氣比「紹介」更正式，帶有「積極居中協調、促成媒合」的含義。朋友之間一般的介紹通常用「紹介」，不用「斡旋」。 | 🆚 斡旋（あっせん）: やや硬め。間に立って積極的に条件調整や取り持ちをするニュアンス。 / 紹介（しょうかい）: 最も一般的で幅広い。日常会話でもビジネスでも使える「紹介」。 / 仲介（ちゅうかい）: 不動産売買や契約など、双方の中間人としてつなぐ役割を強調。 | 関連語: 紹介（しょうかい）、仲介（ちゅうかい）、斡旋業者（あっせんぎょうしゃ）、転職（てんしょく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0002",
+    "studentId": "0034",
+    "word": "面接",
+    "reading": "めんせつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "面接",
+      "zh_TW": "面試、面談",
+      "en": "interview, personal consultation"
+    },
+    "example": {
+      "ja": "<ruby>来週<rt>らいしゅう</rt></ruby>、<ruby>気<rt>き</rt></ruby>になっていた<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>面接<rt>めんせつ</rt></ruby>がある。<ruby>緊張<rt>きんちょう</rt></ruby>しているが、しっかり<ruby>準備<rt>じゅんび</rt></ruby>して<ruby>臨<rt>のぞ</rt></ruby>みたい。",
+      "zh_TW": "下週有一直很感興趣的公司的面試。雖然很緊張，但想做好充分準備去應試。",
+      "en": "Next week I have an interview with a company I have been interested in. I am nervous, but I want to prepare thoroughly and give it my best."
+    },
+    "related": "⚠️ 「面接に行く」だけでなく、定番の動詞セットは「面接を受ける」「面接に通る／合格する」です。医療や福祉では医師・カウンセラーとの「面談」も指します。 / 常見固定搭配是「面接を受ける（參加面試）」「面接に合格する／通る（通過面試）」。在醫療與社福領域也指醫師或諮商師與當事人的面談。 | 🆚 面接（めんせつ）: 採用試験・入試など、合否や適性を見極めるための対面審査。 / 面談（めんだん）: 評価よりも相談・すり合わせ・情報交換を目的とした対話（カジュアル面談・個人面談）。 | 関連語: 志望動機（しぼうどうき）、自己PR（じこぴーあーる）、御社（おんしゃ）、内定（ないてい）、面接官（めんせつかん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0003",
+    "studentId": "0034",
+    "word": "今年中に",
+    "reading": "ことしじゅうに",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "今年中に",
+      "zh_TW": "今年內、在今年結束前",
+      "en": "within this year, by the end of this year"
+    },
+    "example": {
+      "ja": "<ruby>今年中<rt>ことしじゅう</rt></ruby>に<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>資格<rt>しかく</rt></ruby>を<ruby>取<rt>と</rt></ruby>りたいと<ruby>思<rt>おも</rt></ruby>っています。",
+      "zh_TW": "我想在今年內考取日文證照。",
+      "en": "I hope to earn a Japanese language certification before the end of this year."
+    },
+    "related": "⚠️ 「中」の読み方に注意！「今年中（ことしじゅう）に」のように期間全体・期限を表すときは「じゅう」（濁る）で、「授業中（じゅぎょうちゅう）」のように進行中は「ちゅう」と読みます。 / 注意「中」的讀音！「今年中（ことしじゅう）に」表示在某期間內／期限之前時要唸濁音「じゅう」；表示動作進行中（如「授業中」）才唸「ちゅう」。 | 🆚 今年中に（ことしじゅうに）: 今年の終わり（12月31日）までのどこかの時点で完了するイメージ。 / 今年まで（ことしまで）: 今年を最後に継続が終わるイメージ（例：このサービスは今年まで）。 | 関連語: 今月中に（こんげつじゅうに）、今週中に（こんしゅうじゅうに）、今日中に（きょうじゅうに）、期限（きげん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0004",
+    "studentId": "0034",
+    "word": "今探しています",
+    "reading": "いまさがしています",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "今探しています",
+      "zh_TW": "現在正在找",
+      "en": "I am currently looking for..."
+    },
+    "example": {
+      "ja": "<ruby>今<rt>いま</rt></ruby>、<ruby>日本<rt>にほん</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>ける<ruby>仕事<rt>しごと</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しています。",
+      "zh_TW": "我現在正在找可以在日本工作的職缺。",
+      "en": "I am currently looking for a job where I can work in Japan."
+    },
+    "related": "⚠️ 「探す」は探し求める動作（look for）、「見つける」は発見する結果（find）なので混同に注意。「仕事を見つけています」ではなく「仕事を探しています」が自然です。 / 「探す」是「尋找」的過程，「見つける」是「找到」的結果，兩者不要混淆。表達「現在正在找工作」要用「仕事を探しています」。 | 🆚 探す（さがす）: 仕事や部屋など、欲しいもの・条件に合うものを求める。 / 捜す（さがす）: なくした鍵や行方不明の人など、見えなくなったものを探し出す。 / 見つける（みつける）: 探した結果として「発見する・見つかる」。 | 関連語: 探す（さがす）、捜す（さがす）、見つける（みつける）、見つかる（みつかる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0005",
+    "studentId": "0034",
+    "word": "読み",
+    "reading": "よみ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "読み",
+      "zh_TW": "閱讀能力；漢字的讀法；預測・判斷",
+      "en": "reading (ability); kanji reading; prediction, reading of a situation"
+    },
+    "example": {
+      "ja": "<ruby>試験<rt>しけん</rt></ruby>の<ruby>長文<rt>ちょうぶん</rt></ruby>は、まだ<ruby>読<rt>よ</rt></ruby>みが<ruby>遅<rt>おそ</rt></ruby>くて<ruby>時間<rt>じかん</rt></ruby>が<ruby>足<rt>た</rt></ruby>りなくなることがある。",
+      "zh_TW": "考試的長篇文章，我閱讀速度還是有點慢，有時會時間不夠。",
+      "en": "For long exam passages, my reading is still slow and I sometimes run out of time."
+    },
+    "related": "⚠️ 「読む」の名詞形で、①読解力（読みが遅い）、②漢字の読み方（この漢字の読みは？）、③先の予測（読みが当たった）の3つの意味を使い分けます。 / 是動詞「読む」的名詞形，具有三個常見意思：①閱讀速度或能力；②漢字的讀音；③對局勢的預測、推斷（如「読みが当たった」猜中了）。 | 🆚 読み（よみ）: 読解力・漢字の読み方に加え、状況の「予測・見通し」も表せる。 / 読み方（よみかた）: 漢字や文章の「読む方法・発音」に絞った分かりやすい表現。 | 関連語: 読み方（よみかた）、読解（どっかい）、予測（よそく）、音読み（おんよみ）、訓読み（くんよみ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0006",
+    "studentId": "0034",
+    "word": "流暢に",
+    "reading": "りゅうちょうに",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "流暢に",
+      "zh_TW": "流利地、流暢地",
+      "en": "fluently, smoothly"
+    },
+    "example": {
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けているが、まだ<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>流暢<rt>りゅうちょう</rt></ruby>に<ruby>話<rt>はな</rt></ruby>せるレベルには<ruby>達<rt>たっ</rt></ruby>していない。",
+      "zh_TW": "雖然每天持續練習，但還沒達到能流利說日語的水準。",
+      "en": "I keep practicing every day, but I have not yet reached the level where I can speak Japanese fluently."
+    },
+    "related": "⚠️ 「流暢」はな形容詞なので、動詞を修飾するときは「流暢に話す」、名詞を修飾するときは「流暢な日本語」と「に／な」を正しく使い分けます。 / 「流暢」是な形容詞，修飾動詞時要用「流暢に話す」，修飾名詞時要用「流暢な日本語」。 | 🆚 流暢（りゅうちょう）: 丁寧・フォーマル。ビジネスや文章でも使える上品な表現。 / ペラペラ（ぺらぺら）: 日常会話の定番口語。親しみやすいがビジネス文書には不向き。 | 関連語: ペラペラ（ぺらぺら）、滑らか（なめらか）、堪能（たんのう）、会話力（かいわりょく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0007",
+    "studentId": "0034",
+    "word": "割合",
+    "reading": "わりあい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "割合",
+      "zh_TW": "比例、比率；相對地、意外地",
+      "en": "ratio, proportion; comparatively, surprisingly"
+    },
+    "example": {
+      "ja": "この<ruby>映画<rt>えいが</rt></ruby>は<ruby>割合<rt>わりあい</rt></ruby><ruby>面白<rt>おもしろ</rt></ruby>かったが、<ruby>週<rt>しゅう</rt></ruby>に<ruby>一回<rt>いっかい</rt></ruby><ruby>見<rt>み</rt></ruby>るほどではない。",
+      "zh_TW": "這部電影意外地滿好看的，但還不到每週看一次的程度。",
+      "en": "This movie was surprisingly entertaining, though not enough to watch once a week."
+    },
+    "related": "⚠️ ①名詞「比例・比率」と②副詞「意外と・比較的」（割合（に）簡単だった）の2つの用法があります。副詞の日常口語では「割と（わりと）」の方が今どきで自然です。 / 同時有①名詞「比例、比率」與②副詞「相對地、意外地」兩種用法。日常口語當副詞用時，現代日本人更常說「割と（わりと）」。 | 🆚 割合（わりあい）: 名詞（比例）と副詞（意外と・比較的）の両方で使える。 / 割と（わりと）: 副詞専用。日常会話で「意外と・けっこう」と言うときの最定番。 / 比率（ひりつ）: 名詞専用。データや統計など、やや硬めの文脈で使われる。 | 関連語: 割と（わりと）、比率（ひりつ）、割合が高い（わりあいがたかい）、パーセント（ぱーせんと）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0008",
+    "studentId": "0034",
+    "word": "週に一回",
+    "reading": "しゅうにいっかい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "週に一回",
+      "zh_TW": "一週一次、每週一次",
+      "en": "once a week"
+    },
+    "example": {
+      "ja": "<ruby>週<rt>しゅう</rt></ruby>に<ruby>一回<rt>いっかい</rt></ruby>はジムに<ruby>通<rt>かよ</rt></ruby>って、<ruby>運動<rt>うんどう</rt></ruby><ruby>不足<rt>ぶそく</rt></ruby>を<ruby>解消<rt>かいしょう</rt></ruby>するようにしている。",
+      "zh_TW": "我盡量每週去一次健身房，解決運動不足的問題。",
+      "en": "I try to go to the gym once a week to make up for a lack of exercise."
+    },
+    "related": "⚠️ 「❌一週に一回」は不自然！「週」だけで「1週間あたり」の意味があるため「一」は付けません。時間の長さを言うときだけ「一週間（いっしゅうかん）」を使います。 / 切勿說成「❌一週に一回」！日文「週」本身就帶有每週的意思，不可加「一」。只有在說時間長度時才用「一週間（一個星期）」。 | 🆚 週に一回（しゅうにいっかい）: 1週間あたりの「頻度」を表す正しい自然な表現。 / 一週間（いっしゅうかん）: 7日間という「時間の長さ」を表す（例：一週間休む）。 | 関連語: 一週間（いっしゅうかん）、週一（しゅういち）、月に一回（つきにいっかい）、年に一回（ねんにいっかい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0009",
+    "studentId": "0034",
+    "word": "就職",
+    "reading": "しゅうしょく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "就職",
+      "zh_TW": "就業、就職",
+      "en": "finding employment, getting a job"
+    },
+    "example": {
+      "ja": "<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>したら、<ruby>東京<rt>とうきょう</rt></ruby>のIT<ruby>企業<rt>きぎょう</rt></ruby>に<ruby>就職<rt>しゅうしょく</rt></ruby>したいと<ruby>考<rt>かんが</rt></ruby>えている。",
+      "zh_TW": "我打算大學畢業後，到東京的資訊科技公司就職。",
+      "en": "After graduating from university, I am thinking about getting a job at an IT company in Tokyo."
+    },
+    "related": "⚠️ 学校を卒業して初めて会社に入る時によく「就職」を使い、社会人が別の会社へ移る時は「転職（てんしょく）」と使い分けるのが一般的です。 / 通常指畢業後進入職場或開始就業；若已經在工作而轉換跑道換公司，日文習慣明確區分為「転職（てんしょく）」。 | 🆚 就職（しゅうしょく）: 新たに職に就くこと。特に新卒で企業に入社する文脈で多い。 / 転職（てんしょく）: 今の仕事を辞めて別の会社・職種に移ること。 / 退職（たいしょく）: 勤めていた会社を辞めること（定年退職・自己都合退職）。 | 関連語: 就職活動（しゅうしょくかつどう）、就活（しゅうかつ）、転職（てんしょく）、退職（たいしょく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0010",
+    "studentId": "0034",
+    "word": "賃貸",
+    "reading": "ちんたい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "賃貸",
+      "zh_TW": "租賃、租屋",
+      "en": "rental, lease (especially housing)"
+    },
+    "example": {
+      "ja": "<ruby>最近<rt>さいきん</rt></ruby>の<ruby>若者<rt>わかもの</rt></ruby>は<ruby>就職<rt>しゅうしょく</rt></ruby>したあとも<ruby>賃貸<rt>ちんたい</rt></ruby>に<ruby>住<rt>す</rt></ruby>み<ruby>続<rt>つづ</rt></ruby>ける<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>く、<ruby>家<rt>いえ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>人<rt>ひと</rt></ruby>は<ruby>減<rt>へ</rt></ruby>っている。",
+      "zh_TW": "最近的年輕人就業後仍繼續租屋的人很多，買房的人正在減少。",
+      "en": "Many young people nowadays continue living in rental housing even after getting a job, and fewer people are buying homes."
+    },
+    "related": "⚠️ 日本の賃貸契約では家賃のほかに「敷金（しきん＝押金）」や「礼金（れいきん＝給房東的謝禮金，退租不退）」などの初期費用がかかる物件があります。 / 日本租屋文化與台灣不同，除了房租外，初期常有「敷金（押金）」與「礼金（給房東的謝禮金，退租時不會退還）」等費用。 | 🆚 賃貸（ちんたい）: 家賃を払って借りる住居（賃貸マンション・賃貸物件）。 / 購入（こうにゅう）: 自分の所有物として買うこと。住居では「持ち家」とも対比される。 | 関連語: 家賃（やちん）、敷金（しきん）、礼金（れいきん）、持ち家（もちいえ）、不動産（ふどうさん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0011",
+    "studentId": "0034",
+    "word": "若者",
+    "reading": "わかもの",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "若者",
+      "zh_TW": "年輕人",
+      "en": "young people, youth"
+    },
+    "example": {
+      "ja": "<ruby>最近<rt>さいきん</rt></ruby>の<ruby>若者<rt>わかもの</rt></ruby><ruby>言葉<rt>ことば</rt></ruby>は、ニュースを<ruby>見<rt>み</rt></ruby>ていても<ruby>意味<rt>いみ</rt></ruby>がすぐには<ruby>分<rt>わ</rt></ruby>からないことがある。",
+      "zh_TW": "最近的年輕人流行語，有時候連看新聞都沒辦法馬上聽懂意思。",
+      "en": "Sometimes I cannot immediately understand modern youth slang even when I hear it on the news."
+    },
+    "related": "⚠️ 「若い者」ではなく、固定の複合語「若者（わかもの）」を使うのが自然です。「若い者」は年配の人が目下を少し上から呼ぶ響きが出ます。また「若者の〇〇離れ」のように間に名詞を入れます。 / 表示一般意義的「年輕人」要用固定複合詞「若者」，避免直譯成「若い者」（後者帶點長輩對晚輩的古風或居高臨下感）。表示年輕人不再熱衷某事物時要說「若者の〇〇離れ（如若者の車離れ）」。 | 🆚 若者（わかもの）: 若い世代というグループ全体を指す自然な複合語。 / 若い人（わかいひと）: 目の前の1人や複数人を丁寧に指す日常表現。 | 関連語: 若者言葉（わかものことば）、若い人（わかいひと）、世代（せだい）、若者文化（わかものぶんか）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0012",
+    "studentId": "0034",
+    "word": "〜と思う",
+    "reading": "とおもう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-01",
+    "meaning": {
+      "ja": "〜と思う",
+      "zh_TW": "我覺得〜、我認為〜",
+      "en": "I think that..."
+    },
+    "example": {
+      "ja": "このチームは<ruby>練習量<rt>れんしゅうりょう</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いと<ruby>思<rt>おも</rt></ruby>うので、<ruby>本番<rt>ほんばん</rt></ruby>でも<ruby>力<rt>ちから</rt></ruby>を<ruby>発揮<rt>はっき</rt></ruby>できるはずだ。",
+      "zh_TW": "我覺得這支隊伍的練習量很多，正式上場應該也能發揮實力。",
+      "en": "I think this team practices a lot, so they should be able to perform well on the big day."
+    },
+    "related": "⚠️ 接続の罠に注意！い形容詞（強い・多い・いい）には絶対に「だ」を付けません（❌多いだと思う → ⭕多いと思う）。「だ」を付けるのは名詞とな形容詞（上手だと思う・本物だと思う）だけです。 / 接續超級容易出錯！い形容詞（強い、多い、いい等）後面絕對不能加「だ」（❌多いだと思う → ⭕多いと思う）；只有「名詞」和「な形容詞」才要加「だ」（上手だと思う）。 | 🆚 〜と思う（とおもう）: 今その場で浮かんだ自分個人の意見・感想を表す。 / 〜と思っている（とおもっている）: 以前からずっと持ち続けている考えや、第三者の意見を表す。 | 関連語: 意見（いけん）、考える（かんがえる）、普通形（ふつうけい）、賛成（さんせい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0013",
+    "studentId": "0034",
+    "word": "壊した / 壊れた",
+    "reading": "こわした / こわれた",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "壊した / 壊れた",
+      "zh_TW": "弄壞了 / 壞掉了",
+      "en": "broke (something) / got broken, broke down"
+    },
+    "example": {
+      "ja": "A：これ<ruby>壊<rt>こわ</rt></ruby>れてるよ。B：ごめん、<ruby>僕<rt>ぼく</rt></ruby>が<ruby>壊<rt>こわ</rt></ruby>した。",
+      "zh_TW": "A：這個壞掉了喔。B：抱歉，是我弄壞的。",
+      "en": "A: This is broken. B: Sorry, I broke it."
+    },
+    "related": "⚠️ 責任のニュアンスの違いに注意！「壊れた（自動詞）」はモノ自体が壊れた客観的事実、「壊した（他動詞）」は誰かが壊したという責任・行為を明確にします。 / 注意責任歸屬的差異！「壊れた（自動詞）」客觀描述東西本身壞掉了；「壊した（他動詞）」則強調「是某人弄壞的」，帶有責任感。 | 🆚 壊す（こわす）: 他動詞。人などが対象を破壊する・故障させる（責任が人にある）。 / 壊れる（こわれる）: 自動詞。物自体が故障・破損する（客観的な現象）。 | 関連語: 壊す（こわす）、壊れる（こわれる）、故障する（こしょうする）、修理する（しゅうりする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0014",
+    "studentId": "0034",
+    "word": "〜の後に",
+    "reading": "のあとに",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "〜の後に",
+      "zh_TW": "在〜之後",
+      "en": "after..."
+    },
+    "example": {
+      "ja": "<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>後<rt>あと</rt></ruby>に<ruby>少<rt>すこ</rt></ruby>し<ruby>話<rt>はな</rt></ruby>せますか？",
+      "zh_TW": "開完會之後可以聊一下嗎？",
+      "en": "Could we talk for a bit after the meeting?"
+    },
+    "related": "⚠️ 接続に注意！名詞の後ろは「名詞＋の後に」（食事の後に）、動詞の後ろは「動詞た形＋後に」（食べた後に）となり、動詞の後ろに「の」は入れません。 / 注意接續差異！接名詞時要加「の」（食事の後に）；接動詞時要用た形直接接（食べた後に），動詞後面不可加「の」。 | 🆚 〜た後に（たあとに）: 時間的な前後順序を客観的に述べる。 / 〜てから（てから）: 前の行動を済ませて次に進む、強い連動・順序感がある。 | 関連語: 〜てから（てから）、〜の前に（のまえに）、その後（そのあと）、食後（しょくご）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0015",
+    "studentId": "0034",
+    "word": "どうするか決めた方がいいと言われました",
+    "reading": "どうするかきめたほうがいいといわれました",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "どうするか決めた方がいいと言われました",
+      "zh_TW": "被說最好決定一下要怎麼做",
+      "en": "I was told that I should decide what to do"
+    },
+    "example": {
+      "ja": "<ruby>上司<rt>じょうし</rt></ruby>に「<ruby>早<rt>はや</rt></ruby>めにどうするか<ruby>決<rt>き</rt></ruby>めた<ruby>方<rt>ほう</rt></ruby>がいい」と<ruby>言<rt>い</rt></ruby>われました。",
+      "zh_TW": "上司對我說「最好早點決定要怎麼做」。",
+      "en": "My boss told me, 'You should decide what to do soon.'"
+    },
+    "related": "⚠️ 「どうするか（疑問詞＋か）」は名詞のかたまり（間接疑問文）として機能するため、そのまま「決める」の目的語になります。「どうするかを」の「を」は省略されるのが自然です。 / 「どうするか」是間接疑問句，直接當作「決める」的受詞，口語中通常自然省略「を」，不會說成「どうするかを」。 | 🆚 〜た方がいい（たほうがいい）: 「こうした方が得・安全だ」というアドバイスや勧め。 / 〜と言われました（といわれました）: 相手から言われた内容を客観的に伝える受身表現。 | 関連語: 決める（きめる）、〜た方がいい（たほうがいい）、言われる（いわれる）、アドバイス（あどばいす）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0016",
+    "studentId": "0034",
+    "word": "色々な〜",
+    "reading": "いろいろな",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "色々な〜",
+      "zh_TW": "各式各樣的〜、種種〜",
+      "en": "various, all kinds of"
+    },
+    "example": {
+      "ja": "<ruby>旅行<rt>りょこう</rt></ruby>では<ruby>色々<rt>いろいろ</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れた。",
+      "zh_TW": "旅行中走訪了各式各樣的地方。",
+      "en": "I visited all kinds of places during my trip."
+    },
+    "related": "⚠️ 「❌色々の場所」は誤り！「色々」はな形容詞なので名詞の前は「色々な場所」にします。副詞として動詞につなぐときは「色々と考える」と「と」を使います。 / 不可說「❌色々の場所」！「色々」是な形容詞，修飾名詞時一定要用「色々な」。當副詞修飾動詞時則用「色々と（想了很多、發生很多事）」。 | 🆚 色々な（いろいろな）: 標準形で丁寧な場面や文章でも使える。 / いろんな（いろんな）: 「色々な」の自然な口語短縮形。日常会話では最もよく聞く。 / 様々（さまざま）: 「色々」より硬め・書き言葉寄り（様々な意見）。 | 関連語: いろんな（いろんな）、様々（さまざま）、多種多様（たしゅたよう）、色々ある（いろいろある）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0017",
+    "studentId": "0034",
+    "word": "〜し / 〜たり〜たり",
+    "reading": "し / たり・たり",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "〜し / 〜たり〜たり",
+      "zh_TW": "既〜又〜（列舉理由） / 時而〜時而〜（列舉動作）",
+      "en": "and also (listing reasons/traits) / doing things like ... and ... (listing actions)"
+    },
+    "example": {
+      "ja": "あの<ruby>店<rt>みせ</rt></ruby>は<ruby>安<rt>やす</rt></ruby>いし、<ruby>量<rt>りょう</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いし、<ruby>人気<rt>にんき</rt></ruby>があるのは<ruby>当然<rt>とうぜん</rt></ruby>だ。",
+      "zh_TW": "那家店又便宜、份量又多，會受歡迎是理所當然的。",
+      "en": "That restaurant is cheap and the portions are generous, so it is no surprise that it is popular."
+    },
+    "related": "⚠️ 「〜たり〜たり」は最後に必ず「する／します／して」を付けます（❌散歩したり、料理したり。→ ⭕散歩したり、料理したりする）。「〜し」は理由や特徴を積み上げるときに使います。 / 「〜たり〜たり」結尾一定要接「する（します／して等）」，不可直接結束句子。「〜し」則是用來累積多個理由或特徵來支撐結論。 | 🆚 〜し（し）: 複数の理由や特徴を積み上げて結論を裏付ける。 / 〜たり〜たりする（たり・たりする）: 代表的な動作を挙げて「〜などする」と例示する。 | 関連語: 〜とか（とか）、〜など（など）、列挙（れっきょ）、過ごす（すごす）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0018",
+    "studentId": "0034",
+    "word": "そんな感じ",
+    "reading": "そんなかんじ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "そんな感じ",
+      "zh_TW": "那種感覺、大概就像那樣",
+      "en": "that kind of feeling, something like that"
+    },
+    "example": {
+      "ja": "A：<ruby>雰囲気<rt>ふんいき</rt></ruby>はどんな<ruby>感<rt>かん</rt></ruby>じ？ B：<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いた<ruby>感<rt>かん</rt></ruby>じで、そんな<ruby>感<rt>かん</rt></ruby>じかな。",
+      "zh_TW": "A：氣氛是什麼感覺？ B：是那種沉穩的感覺，大概就像那樣吧。",
+      "en": "A: What is the atmosphere like? B: It has a calm vibe—something like that."
+    },
+    "related": "⚠️ 「❌それみたい」と直訳せず、「そんな感じ」「〜みたいな感じ」と言うのがネイティブらしい自然な日本語です。 / 想說「就像那樣」時不要直譯成「❌それみたい」，日語口語中說「そんな感じ」或「〜みたいな感じ」才自然道地。 | 🆚 そんな感じ（そんなかんじ）: 直前の話題を受けて「だいたいそんなイメージ・雰囲気」と言う定番口語。 / 〜みたいな感じ（みたいなかんじ）: 具体的な例を出して「〜に似た雰囲気」と説明する表現。 | 関連語: こんな感じ（こんなかんじ）、あんな感じ（あんなかんじ）、どんな感じ（どんなかんじ）、雰囲気（ふんいき）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0019",
+    "studentId": "0034",
+    "word": "1期・2期",
+    "reading": "いっき・にき",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "1期・2期",
+      "zh_TW": "（動畫的）第一季・第二季",
+      "en": "Season 1 / Season 2 (of an anime series)"
+    },
+    "example": {
+      "ja": "<ruby>1期<rt>いっき</rt></ruby>は<ruby>展開<rt>てんかい</rt></ruby>が<ruby>遅<rt>おそ</rt></ruby>くて<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>挫折<rt>ざせつ</rt></ruby>したけど、<ruby>2期<rt>にき</rt></ruby>からネトフリで<ruby>一気<rt>いっき</rt></ruby><ruby>見<rt>み</rt></ruby>したら<ruby>面白<rt>おもしろ</rt></ruby>かった。",
+      "zh_TW": "第一季劇情進展太慢中途棄追了，但從第二季開始在 Netflix 一口氣追完覺得超好看。",
+      "en": "Season 1 was slow so I gave up halfway, but binge-watching from Season 2 on Netflix was really fun."
+    },
+    "related": "⚠️ 「1期」は「いちき」ではなく促音の「いっき」と読みます！アニメでは「1期・2期」、海外ドラマなどでは「シーズン1・シーズン2」と呼び分けるのが一般的です。 / 注意讀音！「1期」要唸促音「いっき」，不是「いちき」。日文講日本動畫常用「1期・2期」，講美劇或韓劇則較常用「シーズン1・シーズン2」。 | 🆚 1期・2期（いっき・にき）: 主に日本のアニメのシーズンを数えるときの定番表現。 / シーズン（しーずん）: 海外ドラマやNetflixオリジナル作品などで広く使われる。 | 関連語: 続編（ぞくへん）、一気見（いっきみ）、シーズン（しーずん）、最終回（さいしゅうかい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0020",
+    "studentId": "0034",
+    "word": "話の展開が遅い",
+    "reading": "はなしのてんかいがおそい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "話の展開が遅い",
+      "zh_TW": "劇情進展緩慢、節奏很慢",
+      "en": "the plot develops slowly, the pacing is slow"
+    },
+    "example": {
+      "ja": "このドラマは<ruby>前半<rt>ぜんはん</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>の<ruby>展開<rt>てんかい</rt></ruby>が<ruby>遅<rt>おそ</rt></ruby>いけれど、<ruby>後半<rt>こうはん</rt></ruby>で<ruby>急展開<rt>きゅうてんかい</rt></ruby>して<ruby>目<rt>め</rt></ruby>が<ruby>離<rt>はな</rt></ruby>せなくなる。",
+      "zh_TW": "這部劇前半段劇情進展很慢，但後半段急轉直下讓人目不轉睛。",
+      "en": "The plot of this drama moves slowly in the first half, but it takes a sudden turn in the second half and keeps you hooked."
+    },
+    "related": "⚠️ 「展開（てんかい）」は物語の進み方だけでなく、ビジネスで「海外展開（海外市場への進出）」や「新商品を展開する」という意味でもよく使われます。 / 「展開」除了指故事劇情推進外，在商業領域也很常用來指「拓展業務、布局市場」（如「海外展開」拓展海外市場）。 | 🆚 展開が遅い（てんかいがおそい）: 物語のストーリー自体がなかなか前に進まないこと。 / テンポが良い（てんぽがいい）: リズムよくサクサク進み、見ていて飽きないこと。 | 関連語: 急展開（きゅうてんかい）、予想外の展開（よそうがいのてんかい）、あらすじ（あらすじ）、ネタバレ（ねたばれ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0021",
+    "studentId": "0034",
+    "word": "ネトフリ",
+    "reading": "ねとふり",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "ネトフリ",
+      "zh_TW": "Netflix（網飛・口語簡稱）",
+      "en": "Netflix (casual Japanese abbreviation)"
+    },
+    "example": {
+      "ja": "<ruby>週末<rt>しゅうまつ</rt></ruby>はどこにも<ruby>出<rt>で</rt></ruby>かけず、ずっとネトフリで<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていた。",
+      "zh_TW": "週末哪裡都沒去，一直在家用 Netflix 看電影。",
+      "en": "I did not go out anywhere over the weekend and just watched movies on Netflix the whole time."
+    },
+    "related": "⚠️ 友達同士の日常会話では圧倒的に「ネトフリ」ですが、ビジネスや年配の方との丁寧な場面では正式名称の「ネットフリックス」と言う方が安心です。 / 年輕人和朋友聊天幾乎都說「ネトフリ」，但在商務或與長輩正式交談時，說全稱「ネットフリックス」會比較妥當。 | 🆚 ネトフリ（ねとふり）: 日常会話でよく使われる親しみやすい略称。 / アマプラ（あまぷら）: Amazonプライム・ビデオの略称。ネトフリとよく並べて話題になる。 | 関連語: ネットフリックス（ねっとふりっくす）、アマプラ（あまぷら）、動画配信（どうがはいしん）、サブスク（さぶすく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0022",
+    "studentId": "0034",
+    "word": "呼ばれる / 聞かれる",
+    "reading": "よばれる / きかれる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "呼ばれる / 聞かれる",
+      "zh_TW": "被叫到・被叫去 / 被問到（受身形）",
+      "en": "to be called (summoned) / to be asked (passive form)"
+    },
+    "example": {
+      "ja": "<ruby>突然<rt>とつぜん</rt></ruby><ruby>上司<rt>じょうし</rt></ruby>に<ruby>会議室<rt>かいぎしつ</rt></ruby>に<ruby>呼<rt>よ</rt></ruby>ばれて、<ruby>色々<rt>いろいろ</rt></ruby>と<ruby>聞<rt>き</rt></ruby>かれた。",
+      "zh_TW": "突然被上司叫去會議室，被問了很多問題。",
+      "en": "I was suddenly called into the meeting room by my boss and asked all sorts of questions."
+    },
+    "related": "⚠️ 受身形の活用に注意！1グループ（五段動詞）は「あ段＋れる」（呼ぶ→呼ばれる、聞く→聞かれる）、2グループ（一段動詞）は「られる」（食べる→食べられる）、3グループは「する→される」「来る→来られる（こられる）」です。 / 注意被動形的變化規則！第一類（五段動詞）改あ段＋れる（呼ぶ→呼ばれる、聞く→聞かれる）；第二類（一段動詞）去る＋られる；第三類「する→される」、「来る→来られる（こられる）」。 | 🆚 呼ばれる（よばれる）: 名前を呼ばれたり、部屋や場所へ呼び出されたりする。 / 聞かれる（きかれる）: 質問される・尋ねられる。文脈によっては「話を盗み聞きされる」意味にもなる。 | 関連語: 呼ぶ（よぶ）、聞く（きく）、受身形（うけみけい）、質問される（しつもんされる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0023",
+    "studentId": "0034",
+    "word": "引き止める",
+    "reading": "ひきとめる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "引き止める",
+      "zh_TW": "挽留、勸留",
+      "en": "to hold back, to persuade someone to stay"
+    },
+    "example": {
+      "ja": "<ruby>辞<rt>や</rt></ruby>めようとしたら<ruby>上司<rt>じょうし</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>き<ruby>止<rt>と</rt></ruby>められ、<ruby>会議室<rt>かいぎしつ</rt></ruby>で<ruby>上層部<rt>じょうそうぶ</rt></ruby>に<ruby>呼<rt>よ</rt></ruby>ばれて<ruby>色々<rt>いろいろ</rt></ruby>と<ruby>聞<rt>き</rt></ruby>かれた。",
+      "zh_TW": "想辭職的時候被上司挽留，還在會議室被高層叫去問了很多問題。",
+      "en": "When I tried to quit, my boss tried to talk me into staying, and senior management called me into a meeting room to ask me various things."
+    },
+    "related": "⚠️ 「引き止める」と「引き留める」はどちらも同じ意味で使われます（新聞等では「引き止める」が一般的）。退職や帰ろうとする相手を「行かないで」と止める表現です。 / 寫成「引き止める」或「引き留める」意思幾乎相同，用於勸留想離職、想離開或準備回家的人。 | 🆚 引き止める（ひきとめる）: 辞めたり去ったりしようとする人に残るよう説得する。 / 止める（とめる）: 動きや行動全般をストップさせる広い意味（車を止める・けんかを止める）。 | 関連語: 退職（たいしょく）、説得する（せっとくする）、思いとどまる（おもいとどまる）、辞める（やめる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0024",
+    "studentId": "0034",
+    "word": "独り言",
+    "reading": "ひとりごと",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "独り言",
+      "zh_TW": "自言自語",
+      "en": "talking to oneself, soliloquy, muttering to oneself"
+    },
+    "example": {
+      "ja": "<ruby>仕事<rt>しごと</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>しすぎて、<ruby>思<rt>おも</rt></ruby>わず<ruby>独<rt>ひと</rt></ruby>り<ruby>言<rt>ごと</rt></ruby>が<ruby>出<rt>で</rt></ruby>てしまった。",
+      "zh_TW": "工作太專心了，不知不覺就自言自語起來了。",
+      "en": "I was so absorbed in my work that I unintentionally started talking to myself."
+    },
+    "related": "⚠️ 「言」が連濁して「ひとりごと」になります（❌ひとりこと）。漢字は「一人言」ではなく「独り言」と書くのが一般的です。 / 注意連濁！「言」要唸濁音「ごと」（ひとりごと），且習慣寫作「独り言」而非「一人言」。 | 🆚 独り言（ひとりごと）: 相手に聞かせるつもりなく一人で声に出す言葉。 / つぶやく（つぶやく）: 小声でボソッと独り言を言う動詞（SNSへの投稿にも使う）。 | 関連語: つぶやく（つぶやく）、思わず（おもわず）、ぼやく（ぼやく）、声に出す（こえにだす）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0025",
+    "studentId": "0034",
+    "word": "会議室",
+    "reading": "かいぎしつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "会議室",
+      "zh_TW": "會議室",
+      "en": "meeting room, conference room"
+    },
+    "example": {
+      "ja": "<ruby>午後<rt>ごご</rt></ruby>の<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせのために、<ruby>空<rt>あ</rt></ruby>いている<ruby>会議室<rt>かいぎしつ</rt></ruby>を<ruby>予約<rt>よやく</rt></ruby>しておいた。",
+      "zh_TW": "為了下午的討論會，我先預約了一間空著的會議室。",
+      "en": "I reserved an available meeting room in advance for this afternoon's discussion."
+    },
+    "related": "⚠️ 「会議」はミーティングそのもの、「会議室」はそれを行う部屋です。動詞は「会議室を予約する／押さえる（おさえる）」「会議室を取る」がよく使われます。 / 「会議」指會議本身，「会議室」指開會的房間。職場常見搭配有「会議室を予約する（預約會議室）」「会議室を押さえる（先把會議室訂下來）」。 | 🆚 会議室（かいぎしつ）: 社内ミーティングや打ち合わせ全般に使う部屋。 / 応接室（おうせつしつ）: 取引先や来客を丁寧にもてなすためのソファ等がある部屋。 | 関連語: 予約する（よやくする）、押さえる（おさえる）、打ち合わせ（うちあわせ）、応接室（おうせつしつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0026",
+    "studentId": "0034",
+    "word": "検査",
+    "reading": "けんさ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "検査",
+      "zh_TW": "檢查、檢驗",
+      "en": "inspection, examination, medical test"
+    },
+    "example": {
+      "ja": "<ruby>病院<rt>びょういん</rt></ruby>で<ruby>血液<rt>けつえき</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けたところ、<ruby>特<rt>とく</rt></ruby>に<ruby>異常<rt>いじょう</rt></ruby>はなかった。",
+      "zh_TW": "在醫院做了抽血檢查，結果沒有特別異常。",
+      "en": "I had a blood test at the hospital, and there were no particular abnormalities."
+    },
+    "related": "⚠️ ①医療の検査（血液検査・精密検査・再検査）と②空港・工場などの審査・チェック（税関検査・手荷物検査・品質検査）の幅広い意味を持ちます。 / 用途很廣，包含①醫療檢查（血液檢查、精密檢查、複檢）與②海關、機場、工廠等的審查檢驗（海關檢查、隨身行李檢查、品質檢驗）。 | 🆚 検査（けんさ）: 医療の精密チェックや空港・品質などの公的・専門的な調べ。 / 点検（てんけん）: エレベーターや車など機械・設備を1項目ずつ確認すること。 | 関連語: 血液検査（けつえきけんさ）、再検査（さいけんさ）、税関検査（ぜいかんけんさ）、健康診断（けんこうしんだん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0027",
+    "studentId": "0034",
+    "word": "上層部",
+    "reading": "じょうそうぶ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "上層部",
+      "zh_TW": "高層、上層管理團隊",
+      "en": "upper management, senior leadership, executives"
+    },
+    "example": {
+      "ja": "<ruby>新<rt>あたら</rt></ruby>しいプロジェクトを<ruby>始<rt>はじ</rt></ruby>めるには、<ruby>上層部<rt>じょうそうぶ</rt></ruby>の<ruby>承認<rt>しょうにん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>だ。",
+      "zh_TW": "要啟動新專案，必須先獲得高層的批准。",
+      "en": "Approval from upper management is required to start the new project."
+    },
+    "related": "⚠️ 目の前の直属の上司1人ではなく、社長・役員・部長クラスなど「組織の上の方で意思決定をする人たち全体」を指す言葉です。 / 不是指單一位直屬主管，而是指社長、董事、部長級等「在組織上層負責做重大決策的一群高層人員」。 | 🆚 上層部（じょうそうぶ）: 組織の上位で意思決定を行う層全般（企業・団体どちらにも使える）。 / 経営陣（けいえいじん）: 会社の経営を担う社長・役員メンバーに特化した表現。 / 幹部（かんぶ）: 組織の中枢を担う中心メンバー・リーダー層。 | 関連語: 経営陣（けいえいじん）、幹部（かんぶ）、上司（じょうし）、承認（しょうにん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0028",
+    "studentId": "0034",
+    "word": "気まずい",
+    "reading": "きまずい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "気まずい",
+      "zh_TW": "尷尬的、氣氛僵硬不自在的",
+      "en": "awkward, uncomfortable (atmosphere/relationship)"
+    },
+    "example": {
+      "ja": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>意見<rt>いけん</rt></ruby>がぶつかって、その<ruby>後<rt>あと</rt></ruby>しばらく<ruby>気<rt>き</rt></ruby>まずかったです。",
+      "zh_TW": "在會議上意見相衝，之後有一段時間氣氛很尷尬。",
+      "en": "Our opinions clashed in the meeting, and it was awkward for a while afterward."
+    },
+    "related": "⚠️ 自分の体験を伝えるときは「❌気まずいと思いました」ではなく、過去形で直接「⭕気まずかったです」と言うのが自然！また「恥ずかしい（害羞／丟臉）」とは異なり、人と人との間の微妙な空気を指します。 / 表達自己當時覺得尷尬時，直接用過去式「気まずかったです」最自然，不要說成「❌気まずいと思いました」。另外它不同於「恥ずかしい（害羞、丟臉）」，專門形容人際間尷尬不自在的氣氛。 | 🆚 気まずい（きまずい）: 対人関係や場の空気がぎこちなく、居心地が悪い感じ。 / 恥ずかしい（はずかしい）: 自分の失敗を見られたり照れたりして顔が赤くなるような気持ち。 | 関連語: 沈黙（ちんもく）、ぎこちない（ぎこちない）、居心地が悪い（いごこちがわるい）、恥ずかしい（はずかしい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0029",
+    "studentId": "0034",
+    "word": "保険適用外 / 自費診療",
+    "reading": "ほけんてきようがい / じひしんりょう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "保険適用外 / 自費診療",
+      "zh_TW": "健保不給付（保險適用外） / 自費診療",
+      "en": "not covered by health insurance / out-of-pocket medical treatment"
+    },
+    "example": {
+      "ja": "この<ruby>歯<rt>は</rt></ruby>の<ruby>治療<rt>ちりょう</rt></ruby>は<ruby>保険適用外<rt>ほけんてきようがい</rt></ruby>なので、<ruby>全額<rt>ぜんがく</rt></ruby><ruby>自費<rt>じひ</rt></ruby>で<ruby>支払<rt>しはら</rt></ruby>いました。",
+      "zh_TW": "這個牙齒治療不在健保給付範圍內，所以我全額自費支付了。",
+      "en": "This dental treatment is not covered by insurance, so I paid the full amount out of pocket."
+    },
+    "related": "⚠️ 日本の国民健康保険・社会保険では通常の診察は原則「3割負担（30%）」ですが、保険適用外・自費診療は100%全額自己負担になるため高額になりやすいです。 / 日本全民健保一般看診只需自付三成（3割負担），但只要屬於「保険適用外」或「自費診療」，就必須 100% 全額自費，費用差距很大。 | 🆚 保険適用外（ほけんてきようがい）: ある治療・薬が健康保険の対象から外れていること。 / 自費診療（じひしんりょう）: 健康保険を使わず全額自己負担で受ける診療形態（美容・矯正など）。 / 自由診療（じゆうしんりょう）: 「自費診療」とほぼ同義。医療機関の案内でよく使われる専門寄り表現。 | 関連語: 自由診療（じゆうしんりょう）、3割負担（さんわりふたん）、健康保険（けんこうほけん）、自己負担（じこふたん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0030",
+    "studentId": "0034",
+    "word": "奥歯",
+    "reading": "おくば",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "奥歯",
+      "zh_TW": "臼齒、後排牙齒",
+      "en": "back tooth, molar"
+    },
+    "example": {
+      "ja": "<ruby>右<rt>みぎ</rt></ruby>の<ruby>奥歯<rt>おくば</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>ししみるので、<ruby>今週中<rt>こんしゅうじゅう</rt></ruby>に<ruby>歯医者<rt>はいしゃ</rt></ruby>を<ruby>予約<rt>よやく</rt></ruby>するつもりだ。",
+      "zh_TW": "右邊的臼齒有點敏感痠痛，我打算這週內預約牙醫。",
+      "en": "My right back tooth feels a bit sensitive, so I plan to book a dentist appointment within this week."
+    },
+    "related": "⚠️ 「歯」が連濁して「おくば」と読みます（❌おくは）。歯医者で場所を伝えるときに「前歯（まえば）」「親知らず（おやしらず）」と一緒に覚えておくと便利です。 / 注意連濁！「歯」要唸濁音「ば」（おくば）。去日本看牙醫時，和「前歯（門牙）」「親知らず（智齒）」一起記超級實用。 | 🆚 奥歯（おくば）: 口の奥側にある臼歯全般。 / 親知らず（おやしらず）: 一番奥に生えてくる第3大臼歯（智齒）。 | 関連語: 前歯（まえば）、犬歯（けんし）、親知らず（おやしらず）、虫歯（むしば）、歯医者（はいしゃ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0031",
+    "studentId": "0034",
+    "word": "背中",
+    "reading": "せなか",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "背中",
+      "zh_TW": "背部、背後",
+      "en": "back (of the body)"
+    },
+    "example": {
+      "ja": "<ruby>転職<rt>てんしょく</rt></ruby>を<ruby>迷<rt>まよ</rt></ruby>っていたとき、<ruby>親友<rt>しんゆう</rt></ruby>の<ruby>一言<rt>ひとこと</rt></ruby>が<ruby>背中<rt>せなか</rt></ruby>を<ruby>押<rt>お</rt></ruby>してくれた。",
+      "zh_TW": "在我猶豫要不要換工作的時候，摯友的一句話推了我一把。",
+      "en": "When I was hesitating about changing jobs, a word from my close friend gave me the push I needed."
+    },
+    "related": "⚠️ 体の「背中が痛い」だけでなく、「背中を押す（比喩：迷っている人を励まして勇気づける）」という超定番の慣用表現もぜひセットで覚えましょう！ / 除了身體部位「背中が痛い（背痛）」之外，慣用語「背中を押す（推人一把、鼓勵支持）」在日常對話中也非常常見！ | 🆚 背中（せなか）: 肩の下から腰の上にかけての後ろ側全体。 / 腰（こし）: 背中のさらに下、ウエスト〜骨盤あたりの部位（腰痛＝ようつう）。 | 関連語: 背中を押す（せなかをおす）、腰（こし）、肩（かた）、猫背（ねこぜ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0032",
+    "studentId": "0034",
+    "word": "腕",
+    "reading": "うで",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "腕",
+      "zh_TW": "手臂；手藝、技術・本領",
+      "en": "arm; skill, ability, craftsmanship"
+    },
+    "example": {
+      "ja": "<ruby>歯医者<rt>はいしゃ</rt></ruby>で<ruby>奥歯<rt>おくば</rt></ruby>の<ruby>治療<rt>ちりょう</rt></ruby>をしてから<ruby>背中<rt>せなか</rt></ruby>まで<ruby>疲<rt>つか</rt></ruby>れてしまい、<ruby>腕<rt>うで</rt></ruby>も<ruby>重<rt>おも</rt></ruby>くなった。",
+      "zh_TW": "在牙醫做了臼齒的治療後，連背部都累了，手臂也變得沉重。",
+      "en": "After getting my molar treated at the dentist, even my back got tired and my arms felt heavy too."
+    },
+    "related": "⚠️ 体の「腕（手臂）」だけでなく、「腕がいい（技術がすごい）」「腕を磨く（技術を上達させる）」「腕が上がる」など「能力・技術」の比喩表現が非常に多い語です！ / 除了指身體的「手臂」外，還經常比喻「技術、功力、手藝」（如「腕を磨く」磨練技術、「腕が上がる」功力提升、「腕前」手藝），非常常考也很常用。 | 🆚 腕（うで）: 肩〜手首の「手臂」、および「技術・スキル」の比喩。 / 手（て）: 手首から指先までの部分（手を洗う・手をつなぐ）。 | 関連語: 腕前（うでまえ）、腕を磨く（うでをみがく）、腕が上がる（うでがあがる）、腕を組む（うでをくむ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0033",
+    "studentId": "0034",
+    "word": "あまり〜じゃない",
+    "reading": "あまりじゃない",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "あまり〜じゃない",
+      "zh_TW": "不太〜、不怎麼〜",
+      "en": "not very..., not really..."
+    },
+    "example": {
+      "ja": "<ruby>麻酔<rt>ますい</rt></ruby>が<ruby>効<rt>き</rt></ruby>いていたので、<ruby>治療<rt>ちりょう</rt></ruby>は<ruby>思<rt>おも</rt></ruby>ったほどあまり<ruby>痛<rt>いた</rt></ruby>くなかった。",
+      "zh_TW": "因為麻醉有發揮作用，治療沒有想像中那麼痛，不太痛。",
+      "en": "Since the anesthesia worked well, the treatment did not hurt very much—less than I expected."
+    },
+    "related": "⚠️ 「あまり」は必ず否定形とセットで使います（あまり痛くない／あまり好きじゃない／あまり食べない）。肯定文「❌あまり好きです」は誤りです。 / 「あまり」一定要搭配否定形（あまり〜ない／〜じゃない），不可接肯定句（❌あまり好きです）。 | 🆚 あまり〜ない（あまり・ない）: 「不太〜」という穏やかな否定（口語：あんまり〜ない）。 / 全然〜ない（ぜんぜん・ない）: 「完全不〜・一點也不〜」というゼロに近い強い否定。 / そんなに〜ない（そんなに・ない）: 相手の言葉や予想に対して「沒有那麼〜」と打ち消す。 | 関連語: あんまり（あんまり）、全然（ぜんぜん）、そんなに（そんなに）、それほど（それほど）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0034",
+    "studentId": "0034",
+    "word": "〜に何回",
+    "reading": "になんかい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "〜に何回",
+      "zh_TW": "每（期間）幾次",
+      "en": "how many times per (period)"
+    },
+    "example": {
+      "ja": "<ruby>健康診断<rt>けんこうしんだん</rt></ruby>は<ruby>年<rt>ねん</rt></ruby>に<ruby>何回<rt>なんかい</rt></ruby><ruby>受<rt>う</rt></ruby>ければいいですか？",
+      "zh_TW": "健康檢查一年要做幾次才好呢？",
+      "en": "How many times a year should I get a health checkup?"
+    },
+    "related": "⚠️ 「一週間に何回？」「一ヶ月に何回？」「年に何回？」のように「期間＋に＋何回」で頻度を尋ねます。「〜の中で何回」と直訳せず「に」を使うのがポイントです。 / 詢問頻率固定用「期間＋に＋何回」（如「一週間に何回？」「年に何回？」），助詞一定要用「に」。 | 🆚 一週間に何回（いっしゅうかんになんかい）: 「一週間」を明示した丁寧で分かりやすい聞き方。 / 週に何回（しゅうになんかい）: より簡潔で日常会話で最もよく使われる自然な聞き方。 | 関連語: 週に一回（しゅうにいっかい）、一ヶ月（いっかげつ）、頻度（ひんど）、何回（なんかい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0035",
+    "studentId": "0034",
+    "word": "健康診断",
+    "reading": "けんこうしんだん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "健康診断",
+      "zh_TW": "健康檢查",
+      "en": "health checkup, medical checkup"
+    },
+    "example": {
+      "ja": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>健康診断<rt>けんこうしんだん</rt></ruby>で<ruby>再検査<rt>さいけんさ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>が<ruby>届<rt>とど</rt></ruby>いたので、<ruby>来週<rt>らいしゅう</rt></ruby><ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く。",
+      "zh_TW": "公司健康檢查寄來了複檢通知，所以我下週要去醫院。",
+      "en": "I received a notice for a follow-up test from my company health checkup, so I am going to the hospital next week."
+    },
+    "related": "⚠️ 動詞は「健康診断をする」ではなく「健康診断を受ける」が自然です。さらに詳しい全身の精密健診（原則自費）は「人間ドック（にんげんどっく）」と言います。 / 搭配動詞要用「健康診断を受ける（接受健康檢查）」。若是更全面、通常需自費的全身精密健檢，日文稱為「人間ドック」。 | 🆚 健康診断（けんこうしんだん）: 会社や自治体で定期的に受ける一般的な健康チェック。 / 人間ドック（にんげんどっく）: より多くの項目を詳しく調べる精密健診（原則自費）。 | 関連語: 人間ドック（にんげんどっく）、再検査（さいけんさ）、検査（けんさ）、健診（けんしん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0036",
+    "studentId": "0034",
+    "word": "妊娠",
+    "reading": "にんしん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "妊娠",
+      "zh_TW": "懷孕",
+      "en": "pregnancy"
+    },
+    "example": {
+      "ja": "<ruby>姉<rt>あね</rt></ruby>が<ruby>妊娠<rt>にんしん</rt></ruby>していると<ruby>知<rt>し</rt></ruby>って、<ruby>家族<rt>かぞく</rt></ruby>みんなでとても<ruby>喜<rt>よろこ</rt></ruby>んだ。",
+      "zh_TW": "得知姊姊懷孕的消息，全家人大家都非常開心。",
+      "en": "When we found out my older sister is pregnant, the whole family was overjoyed."
+    },
+    "related": "⚠️ 妊娠中の体調不良（吐き気など）は「つわり（孕吐）」と言います。漢字は同じでも日本語の読みは「にんしん」なので音読みをしっかり覚えましょう。 / 懷孕初期的孕吐不適日文稱為「つわり」。雖然與中文漢字相同，但要記牢日文讀音「にんしん」以及相關搭配詞。 | 🆚 妊娠（にんしん）: 日常会話から医療まで最も標準的に使われる表現。 / ご懐妊（ごかいにん）: とても改まった敬語・お祝いの場面で使われる丁寧な表現。 | 関連語: 妊娠中（にんしんちゅう）、つわり（つわり）、出産（しゅっさん）、流産（りゅうざん）、妊婦（にんぷ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0037",
+    "studentId": "0034",
+    "word": "産休",
+    "reading": "さんきゅう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "産休",
+      "zh_TW": "產假",
+      "en": "maternity leave"
+    },
+    "example": {
+      "ja": "<ruby>同僚<rt>どうりょう</rt></ruby>が<ruby>妊娠<rt>にんしん</rt></ruby>を<ruby>報告<rt>ほうこく</rt></ruby>してくれて、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>産休<rt>さんきゅう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るそうだ。",
+      "zh_TW": "同事向我報告了她懷孕的好消息，聽說從下個月開始就要請產假了。",
+      "en": "My colleague told me she is pregnant and said she will start her maternity leave next month."
+    },
+    "related": "⚠️ 「産休（産前産後休業）」と「育休（育児休業）」は別制度です。日本では産休は出産予定日の6週前〜産後8週間、育休はその後子どもが原則1歳になるまで取得できます。 / 日本明確區分「産休（產前產後假）」與「育休（育嬰留職停薪）」。日本産休為預產期前6週至產後8週，之後則可申請育休照顧孩子至原則1歲。 | 🆚 産休（さんきゅう）: 出産前後（産前6週〜産後8週）に母親が取る休業。 / 育休（いくきゅう）: 産休の後、子育てのために父母どちらも取得できる休業。 | 関連語: 育休（いくきゅう）、出産（しゅっさん）、復帰（ふっき）、有給休暇（ゆうきゅうきゅうか）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0038",
+    "studentId": "0034",
+    "word": "部署",
+    "reading": "ぶしょ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "部署",
+      "zh_TW": "部門（公司・組織內的單位）",
+      "en": "department, division (in a company)"
+    },
+    "example": {
+      "ja": "<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>他<rt>ほか</rt></ruby>の<ruby>部署<rt>ぶしょ</rt></ruby>に<ruby>異動<rt>いどう</rt></ruby>することになり、<ruby>今<rt>いま</rt></ruby><ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎをしている。",
+      "zh_TW": "我下個月要調到其他部門了，現在正在做業務交接。",
+      "en": "I am transferring to another department next month, so I am currently handing over my work."
+    },
+    "related": "⚠️ 台湾華語の「部署（配置・アレンジ）」とは意味が異なり、日本語の「部署」は会社の中の「営業部・人事部」などの「部門（Department）」を指します！日台漢字ズレ注意。 / 台日漢字意思不同！台灣中文的「部署」常指「安排、調度（如超前部署）」，但日文的「部署」是指公司裡的「部門（如業務部、人資部）」。 | 🆚 部署（ぶしょ）: 自分が所属する会社内の部門全般を日常・ビジネスで広く指す。 / 部門（ぶもん）: より大きな事業領域（営業部門・開発部門）や賞のカテゴリーを指す。 | 関連語: 異動（いどう）、所属（しょぞく）、引き継ぎ（ひきつぎ）、部門（ぶもん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0039",
+    "studentId": "0034",
+    "word": "編み物",
+    "reading": "あみもの",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "編み物",
+      "zh_TW": "編織、毛線編織",
+      "en": "knitting, crocheting"
+    },
+    "example": {
+      "ja": "<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>に<ruby>編<rt>あ</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えて、<ruby>自分<rt>じぶん</rt></ruby>でマフラーを<ruby>編<rt>あ</rt></ruby>めるようになった。",
+      "zh_TW": "冬天期間學了編織，現在已經會自己織圍巾了。",
+      "en": "I learned knitting over the winter and became able to knit a scarf myself."
+    },
+    "related": "⚠️ 「編む（あむ）」＋「物（もの）」の複合語。道具によって「棒針（ぼうばり＝棒針）」と「かぎ針（かぎばり＝鉤針）」を使い分けます（どちらも連濁して「ばり」）。 / 由動詞「編む（編織）」＋「物」構成。常見工具分為「棒針（ぼうばり）」和「かぎ針（かぎばり，鉤針）」，注意「針」都有連濁唸「ばり」。 | 🆚 編み物（あみもの）: 毛糸などを針で「編む」手芸（ニット・マフラー等）。 / 裁縫（さいほう）: 布を針と糸で「縫う」こと（ソーイング・服のお直し等）。 | 関連語: 毛糸（けいと）、棒針（ぼうばり）、かぎ針（かぎばり）、手芸（しゅげい）、編む（あむ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0040",
+    "studentId": "0034",
+    "word": "習い事",
+    "reading": "ならいごと",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "習い事",
+      "zh_TW": "才藝課、進修課程（固定去學某項技能）",
+      "en": "lessons, extracurricular classes (piano, calligraphy, etc.)"
+    },
+    "example": {
+      "ja": "<ruby>習<rt>なら</rt></ruby>い<ruby>事<rt>ごと</rt></ruby>の<ruby>費用<rt>ひよう</rt></ruby>がかかるので、<ruby>編<rt>あ</rt></ruby>み<ruby>物<rt>もの</rt></ruby>のように<ruby>自分<rt>じぶん</rt></ruby>でできる<ruby>趣味<rt>しゅみ</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>う。",
+      "zh_TW": "才藝課需要花費不少費用，所以我覺得像編織這樣自己就能做的興趣也很重要。",
+      "en": "Since taking lessons costs money, I think hobbies you can do on your own like knitting are important too."
+    },
+    "related": "⚠️ 「事」が連濁して「ならいごと」と読みます（❌ならいこと）。学校の必修授業ではなく、ピアノ・書道・水泳・語学など自主的に通って学ぶ稽古事を指します。 / 注意連濁！「事」唸濁音「ごと」（ならいごと）。不是指學校必修課，而是鋼琴、書法、游泳、外語等自己花錢定期去學的才藝或技能課程。 | 🆚 習い事（ならいごと）: 教室や先生について定期的に学ぶレッスン・お稽古。 / 趣味（しゅみ）: 教室に通わなくても自分が好きで楽しむ活動全般（読書・映画など）。 | 関連語: 趣味（しゅみ）、お稽古（おけいこ）、通う（かよう）、月謝（げっしゃ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0041",
+    "studentId": "0034",
+    "word": "費用",
+    "reading": "ひよう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-14",
+    "meaning": {
+      "ja": "費用",
+      "zh_TW": "費用、花費、經費",
+      "en": "cost, expense"
+    },
+    "example": {
+      "ja": "<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しの<ruby>初期<rt>しょき</rt></ruby><ruby>費用<rt>ひよう</rt></ruby>をできるだけ<ruby>抑<rt>おさ</rt></ruby>えたいと<ruby>思<rt>おも</rt></ruby>っている。",
+      "zh_TW": "我想盡可能壓低搬家的初期費用。",
+      "en": "I want to keep the initial moving expenses as low as possible."
+    },
+    "related": "⚠️ 「費用（全体的な出費・コスト）」「代金（商品の支払い）」「料金（電気・電車などのサービス使用料）」の使い分けを押さえると一気に自然になります。 / 留意近義詞區別：「費用」泛指整體開銷成本；「代金」指商品貨款；「料金」指水電、交通、入場等服務費。 | 🆚 費用（ひよう）: 何かを実行するのにかかるトータルの出費・コスト（引っ越し費用・治療費用）。 / 代金（だいきん）: 品物・商品と引き換えに払うお金（商品代金・食事代金）。 / 料金（りょうきん）: 施設やインフラなどのサービス利用料（電気料金・乗車料金・入場料金）。 | 関連語: 代金（だいきん）、料金（りょうきん）、初期費用（しょきひよう）、予算（よさん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0042",
+    "studentId": "0034",
+    "word": "福利厚生",
+    "reading": "ふくりこうせい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "福利厚生",
+      "zh_TW": "員工福利、福利制度",
+      "en": "employee benefits, welfare benefits"
+    },
+    "example": {
+      "ja": "この<ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>給料<rt>きゅうりょう</rt></ruby>はそこそこだが、<ruby>福利厚生<rt>ふくりこうせい</rt></ruby>がとても<ruby>充実<rt>じゅうじつ</rt></ruby>しているので<ruby>人気<rt>にんき</rt></ruby>がある。",
+      "zh_TW": "這家公司薪水普普通通，但員工福利非常完善，所以很受歡迎。",
+      "en": "The salary at this company is just average, but its employee benefits are very generous, so it is popular."
+    },
+    "related": "⚠️ 給料そのものではなく、社会保険・住宅手当・退職金・社員食堂・休暇制度など「給料以外の待遇」を指します。就活や転職で非常に重視されるキーワードです。 / 不是指薪水本身，而是指公司除了薪資以外提供給員工的各種福利待遇（社會保險、住宅補助、退休金、員工餐廳等），求職時非常受重視。 | 🆚 法定福利（ほうていふくり）: 法律で加入が義務付けられている社会保険など。 / 法定外福利（ほうていがいふくり）: 会社が独自に用意する家賃補助・食堂・特別休暇など。 | 関連語: 住宅手当（じゅうたくてあて）、退職金（たいしょくきん）、社会保険（しゃかいほけん）、充実する（じゅうじつする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0043",
+    "studentId": "0034",
+    "word": "一泊二日",
+    "reading": "いっぱくふつか",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "一泊二日",
+      "zh_TW": "兩天一夜",
+      "en": "one night and two days (overnight trip)"
+    },
+    "example": {
+      "ja": "<ruby>友達<rt>ともだち</rt></ruby>と<ruby>温泉旅館<rt>おんせんりょかん</rt></ruby>に<ruby>一泊二日<rt>いっぱくふつか</rt></ruby>で<ruby>行<rt>い</rt></ruby>ってきた。",
+      "zh_TW": "和朋友去溫泉旅館玩了兩天一夜。",
+      "en": "I went on a one-night, two-day trip to a hot spring inn with my friends."
+    },
+    "related": "⚠️ 中国語と語順が逆なので要注意！中国語は「兩天一夜（日数→泊数）」ですが、日本語は必ず「一泊二日（泊数→日数）」の順で言います。読みも「いっぱく・ふつか」「にはく・みっか」と特殊です。 / 台日語順完全相反，超級容易搞混！中文先講天數「兩天一夜」，日文一定先講住宿晚數再講天數「一泊二日（いっぱくふつか）」；三天兩夜則是「二泊三日（にはくみっか）」。 | 🆚 一泊二日（いっぱくふつか）: 1晩宿泊して2日間滞在する行程（兩天一夜）。 / 日帰り（ひがえり）: 宿泊せずにその日のうちに往復して帰ってくること（當天來回）。 | 関連語: 二泊三日（にはくみっか）、日帰り（ひがえり）、宿泊する（しゅくはくする）、温泉旅館（おんせんりょかん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0044",
+    "studentId": "0034",
+    "word": "ヨーグルト",
+    "reading": "よーぐると",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "ヨーグルト",
+      "zh_TW": "優格",
+      "en": "yogurt"
+    },
+    "example": {
+      "ja": "<ruby>朝<rt>あさ</rt></ruby>はいつもヨーグルトにフルーツを<ruby>乗<rt>の</rt></ruby>せて<ruby>食<rt>た</rt></ruby>べている。",
+      "zh_TW": "我早上都習慣在優格上加水果一起吃。",
+      "en": "In the morning, I always eat yogurt topped with fruit."
+    },
+    "related": "⚠️ 英語の yogurt が語源の外来語で、長音「ー」の位置（よーぐると）に注意。日本のスーパーでは「無糖（むとう）」「加糖（かとう）」「脂肪ゼロ」などの表示を確認して選びます。 / 源自英文 yogurt，注意片假名長音位置「ヨーグルト」。日本超市買優格時可留意包裝上的「無糖（無糖）」「加糖（含糖）」「脂肪ゼロ（零脂肪）」標示。 | 🆚 プレーンヨーグルト（ぷれーんよーぐると）: 砂糖や香料を加えていないシンプルな無糖タイプが多い。 / 飲むヨーグルト（のむよーぐると）: ストローやコップでそのまま飲めるドリンクタイプ（優酪乳）。 | 関連語: 乳酸菌（にゅうさんきん）、無糖（むとう）、加糖（かとう）、飲むヨーグルト（のむよーぐると）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0045",
+    "studentId": "0034",
+    "word": "人工授精",
+    "reading": "じんこうじゅせい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "人工授精",
+      "zh_TW": "人工授精",
+      "en": "artificial insemination (IUI)"
+    },
+    "example": {
+      "ja": "<ruby>夫婦<rt>ふうふ</rt></ruby>は<ruby>長年<rt>ながねん</rt></ruby>の<ruby>不妊<rt>ふにん</rt></ruby>に<ruby>悩<rt>なや</rt></ruby>み、<ruby>人工授精<rt>じんこうじゅせい</rt></ruby>にチャレンジすることにした。",
+      "zh_TW": "這對夫妻長年為不孕所苦，決定嘗試人工授精。",
+      "en": "Having struggled with infertility for years, the couple decided to try artificial insemination."
+    },
+    "related": "⚠️ 「人工授精」は「授（さずける）」を使い、「体外受精（試管嬰兒）」は「受（うける）」を使います！漢字の違いと医療方法の違いの両方に注意しましょう。 / 注意漢字和技術差異！「人工授精」用「授」（將精子送入體內、在體內自然受精），而「体外受精（試管嬰兒）」用「受」（在體外完成受精後再植入子宮），兩者步驟與費用都不同。 | 🆚 人工授精（じんこうじゅせい）: 精子を直接子宮内へ送り、体内での自然な受精を助ける方法。 / 体外受精（たいがいじゅせい）: 卵子と精子を体の外で受精させ、受精卵を子宮へ戻す方法（試管嬰兒）。 | 関連語: 不妊治療（ふにんちりょう）、体外受精（たいがいじゅせい）、排卵日（はいらんび）、妊娠（にんしん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0046",
+    "studentId": "0034",
+    "word": "展示",
+    "reading": "てんじ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "展示",
+      "zh_TW": "展示、展出、陳列",
+      "en": "exhibition, display, showcase"
+    },
+    "example": {
+      "ja": "<ruby>美術館<rt>びじゅつかん</rt></ruby>では、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しい<ruby>企画展<rt>きかくてん</rt></ruby>で<ruby>貴重<rt>きちょう</rt></ruby>な<ruby>作品<rt>さくひん</rt></ruby>が<ruby>展示<rt>てんじ</rt></ruby>される<ruby>予定<rt>よてい</rt></ruby>だ。",
+      "zh_TW": "美術館預計從下個月開始，在新的企劃特展中展出珍貴的作品。",
+      "en": "At the art museum, rare works are scheduled to be exhibited in a new special exhibition starting next month."
+    },
+    "related": "⚠️ 「展示する」の目的語は「作品・商品・展示品」などモノ自体です。「企画展（イベント）」は「開催される／開かれる」と言い、「企画展で作品が展示される」のように使い分けます。 / 「展示する」的受詞通常是「作品、展示品、商品」等物品本身；如果是整個特展或活動，動詞會說「企画展が開催される（舉辦特展）」，再說「企画展で作品が展示される（在特展中展出作品）」。 | 🆚 展示（てんじ）: 作品や品物を並べて見せる「行為・状態」そのもの。 / 展覧会（てんらんかい）: 美術館や博物館などで開かれる正式な「イベント全体」の名称。 / 展示会（てんじかい）: 企業の新製品や業界向けブースが並ぶ商談・紹介イベント。 | 関連語: 展示会（てんじかい）、展覧会（てんらんかい）、展示品（てんじひん）、企画展（きかくてん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0047",
+    "studentId": "0034",
+    "word": "ベランダ",
+    "reading": "べらんだ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "ベランダ",
+      "zh_TW": "陽台（通常上方有遮雨棚或樓板）",
+      "en": "veranda, covered balcony"
+    },
+    "example": {
+      "ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は、ベランダでコーヒーを<ruby>飲<rt>の</rt></ruby>みながらのんびりするのが<ruby>好<rt>す</rt></ruby>きだ。",
+      "zh_TW": "我喜歡在假日的早上，一邊在陽台喝咖啡一邊悠閒放空。",
+      "en": "On weekend mornings, I like relaxing on the veranda while drinking coffee."
+    },
+    "related": "⚠️ 日本の不動産では、上に屋根（上階の床）があるのが「ベランダ」、屋根がなく外に張り出しているのが「バルコニー」と厳密に区別します（日常会話では両方「ベランダ」と呼ぶ人も多いです）。 / 日本建築與房地產會細分：「ベランダ」上方有遮蔽（上層樓板或屋簷），「バルコニー」上方沒有遮蔽、直接突出於外牆。不過日常聊天時常混用，兩者都可對應台灣的「陽台」。 | 🆚 ベランダ（べらんだ）: 上に屋根や上階の床がある一般的な陽台。日本のマンションで最も身近。 / バルコニー（ばるこにー）: 上に屋根がなく開放感のある張り出し式陽台（ルーフバルコニー等）。 / 屋上（おくじょう）: ビルやマンションの最上部全体（頂樓）。 | 関連語: バルコニー（ばるこにー）、屋上（おくじょう）、洗濯物を干す（せんたくものをほす）、日当たり（ひあたり）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0048",
+    "studentId": "0034",
+    "word": "ぼったくり",
+    "reading": "ぼったくり",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "ぼったくり",
+      "zh_TW": "坑錢、敲竹槓、亂開天價（黑店）",
+      "en": "rip-off, overcharging, price gouging"
+    },
+    "example": {
+      "ja": "<ruby>観光地<rt>かんこうち</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>でぼったくりに<ruby>遭<rt>あ</rt></ruby>って、たった<ruby>一杯<rt>いっぱい</rt></ruby>のビールに<ruby>5000円<rt>ごせんえん</rt></ruby>も<ruby>払<rt>はら</rt></ruby>わされた。",
+      "zh_TW": "在觀光景點的店裡被敲竹槓，光一杯啤酒就被迫付了 5000 日圓。",
+      "en": "I got ripped off at a shop in a tourist area and was forced to pay 5,000 yen for just a single glass of beer."
+    },
+    "related": "⚠️ かなり口語的で強いマイナスイメージのある言葉です。動詞は「ぼったくる」、被害に遭ったときは受身で「ぼったくられた」や「ぼったくりに遭う（あう）」と言います。 / 屬於非常口語且帶有強烈負面評價的字眼。動詞是「ぼったくる」，被坑錢時常說被動形「ぼったくられた」或「ぼったくりに遭う」。 | 🆚 ぼったくり（ぼったくり）: 日常会話でよく使われる砕けた表現。「悪質に高額を取る」語感。 / 法外な値段（ほうがいなねだん）: やや硬め・ニュース寄り。常識を外れた高すぎる価格。 | 関連語: ぼったくる（ぼったくる）、法外な値段（ほうがいなねだん）、観光地（かんこうち）、詐欺（さぎ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0049",
+    "studentId": "0034",
+    "word": "代わりに",
+    "reading": "かわりに",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "代わりに",
+      "zh_TW": "代替〜、替〜；作為交換、相對地",
+      "en": "instead of, on behalf of; in exchange for, in return"
+    },
+    "example": {
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>上司<rt>じょうし</rt></ruby>が<ruby>休<rt>やす</rt></ruby>みなので、<ruby>代<rt>か</rt></ruby>わりに<ruby>私<rt>わたし</rt></ruby>が<ruby>会議<rt>かいぎ</rt></ruby>に<ruby>出<rt>で</rt></ruby>ることになった。",
+      "zh_TW": "今天上司請假，所以改由我代替他出席會議。",
+      "en": "My boss is off today, so it was decided that I would attend the meeting on their behalf."
+    },
+    "related": "⚠️ ①「Aの代わりにBがやる（取代・代理）」と②「Aする代わりにBしてもらう／Aだが代わりにBだ（交換・相殺）」の2つの意味があります。接続は「名詞＋の代わりに」「動詞普通形・い形容詞＋代わりに」「な形容詞＋な代わりに」。 / 有兩種重要用法：①「取代、代理」（A沒做，改由B做）；②「作為交換、一好一壞互相抵銷」（A和B同時存在，帶有平衡彌補的語感）。名詞後要加「の」（母の代わりに）。 | 🆚 代わりに（かわりに）: 「代替」または「交換・トレードオフ（一長一短の相殺）」を表す。 / 〜けど（けど）: 単純な逆接・前置き。交換や相殺のニュアンスは弱い。 | 関連語: 代理（だいり）、代替（だいたい）、交換（こうかん）、お返し（おかえし）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0050",
+    "studentId": "0034",
+    "word": "具合が悪い",
+    "reading": "ぐあいがわるい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "具合が悪い",
+      "zh_TW": "身體不舒服；狀況不好、運作不順",
+      "en": "to feel unwell, to be out of sorts; to be out of order"
+    },
+    "example": {
+      "ja": "<ruby>朝<rt>あさ</rt></ruby>から<ruby>胃<rt>い</rt></ruby>の<ruby>具合<rt>ぐあい</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くて、<ruby>何<rt>なに</rt></ruby>も<ruby>食<rt>た</rt></ruby>べる<ruby>気<rt>き</rt></ruby>がしない。",
+      "zh_TW": "從早上開始胃就不太舒服，什麼都吃不下。",
+      "en": "My stomach has been feeling off since this morning, so I do not feel like eating anything."
+    },
+    "related": "⚠️ 人の体調だけでなく、「パソコンの具合が悪い」「胃の具合が悪い」「ドアの具合が悪い」のように体の特定部位や機械・状況の調子にも広く使えるのが「体調が悪い」との違いです。 / 不只用來講「身體不舒服」，也可以講特定器官（胃の具合が悪い）或機器（パソコンの具合が悪い，電腦狀況不好），用途比「体調が悪い」更廣。 | 🆚 具合が悪い（ぐあいがわるい）: やや口語的で幅広い。人の体調にも機械・特定部位にも使える。 / 体調が悪い（たいちょうがわるい）: 人の健康コンディション専用。ビジネスや改まった場でも自然。 | 関連語: 体調が悪い（たいちょうがわるい）、調子が悪い（ちょうしがわるい）、体調不良（たいちょうふりょう）、お大事に（おだいじに）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0051",
+    "studentId": "0034",
+    "word": "風邪をひく",
+    "reading": "かぜをひく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "風邪をひく",
+      "zh_TW": "感冒、著涼",
+      "en": "to catch a cold"
+    },
+    "example": {
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>から<ruby>風邪<rt>かぜ</rt></ruby>をひいてしまって、<ruby>喉<rt>のど</rt></ruby>がとても<ruby>痛<rt>いた</rt></ruby>い。",
+      "zh_TW": "從昨天開始感冒了，喉嚨非常痛。",
+      "en": "I caught a cold yesterday and my throat really hurts."
+    },
+    "related": "⚠️ 「風邪（かぜ）」は特殊な読み（熟字訓）で、動詞は必ず「ひく（通常ひらがな）」とセットで使います。今まさに風邪の症状がある状態は「風邪をひいている」と「〜ている」を使います！ / 「風邪（かぜ）」是特殊讀音，且固定搭配動詞「ひく」（通常寫平假名）。注意：「風邪をひいた」指得感冒這個事件，「風邪をひいている」才指現在正感冒中！ | 🆚 風邪をひく（かぜをひく）: 一般的な風邪にかかること。 / 風邪気味（かぜぎみ）: まだ本格的ではないが「ちょっと喉が痛い・寒気がする」など初期の兆候。 | 関連語: 風邪気味（かぜぎみ）、治る（なおる）、喉が痛い（のどがいたい）、熱が出る（ねつがでる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0052",
+    "studentId": "0034",
+    "word": "海鮮",
+    "reading": "かいせん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "海鮮",
+      "zh_TW": "海鮮",
+      "en": "seafood"
+    },
+    "example": {
+      "ja": "<ruby>北海道<rt>ほっかいどう</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったら、ぜひ<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>海鮮<rt>かいせん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べてみたい。",
+      "zh_TW": "如果去北海道，我一定要嚐嚐新鮮的海鮮。",
+      "en": "If I go to Hokkaido, I definitely want to try some fresh seafood."
+    },
+    "related": "⚠️ 日常のレストランやメニューでは「海鮮（海鮮丼・海鮮料理）」が定番で、栄養表示・レシピ本・ニュースなど少し硬い場面では「魚介類（ぎょかいるい）」がよく使われます。 / 日常對話、餐廳菜單和觀光區幾乎都用「海鮮（如海鮮丼）」；營養標示、食譜或新聞等較正式書面語則常改用「魚介類（ぎょかいるい）」。 | 🆚 海鮮（かいせん）: 飲食店や日常会話でよく使われる美味しそうな響きの言葉。 / 魚介類（ぎょかいるい）: 魚類と貝類・甲殻類をまとめた少し硬め・書面寄りの分類語。 | 関連語: 海鮮丼（かいせんどん）、魚介類（ぎょかいるい）、新鮮（しんせん）、刺身（さしみ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0053",
+    "studentId": "0034",
+    "word": "しょっぱい / 酸っぱい",
+    "reading": "しょっぱい / すっぱい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "しょっぱい / 酸っぱい",
+      "zh_TW": "鹹的 / 酸的",
+      "en": "salty / sour"
+    },
+    "example": {
+      "ja": "このラーメンはスープが<ruby>少<rt>すこ</rt></ruby>ししょっぱいけど、<ruby>麺<rt>めん</rt></ruby>はとても<ruby>美味<rt>おい</rt></ruby>しい。",
+      "zh_TW": "這碗拉麵的湯頭有一點鹹，但麵條非常好吃。",
+      "en": "The broth of this ramen is a bit salty, but the noodles are delicious."
+    },
+    "related": "⚠️ 音が似ているので聞き間違え注意！「しょっぱい」は鹹（塩味）、「酸っぱい（すっぱい）」は酸（レモンや酢の味）です。関西では「しょっぱい」を「辛い（からい）」と言うこともあります。 / 發音很像，小心搞混！「しょっぱい」是「鹹」，「酸っぱい（すっぱい）」才是「酸」。另外關西地區有時也會把「鹹」說成「辛い（からい）」。 | 🆚 しょっぱい（しょっぱい）: 塩味が強いこと。関東をはじめ日常会話で最も自然。 / 塩辛い（しおからい）: 「しょっぱい」のやや書き言葉寄り・全国共通の言い方。 / 酸っぱい（すっぱい）: レモンや酢などの酸味。 | 関連語: 塩辛い（しおからい）、甘い（あまい）、辛い（からい）、苦い（にがい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0054",
+    "studentId": "0034",
+    "word": "忘年会",
+    "reading": "ぼうねんかい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "忘年会",
+      "zh_TW": "忘年會（年末尾牙聚餐）",
+      "en": "year-end party"
+    },
+    "example": {
+      "ja": "<ruby>今年<rt>ことし</rt></ruby>の<ruby>忘年会<rt>ぼうねんかい</rt></ruby>は、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くの<ruby>居酒屋<rt>いざかや</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われることになった。",
+      "zh_TW": "今年的忘年會決定在公司附近的居酒屋舉辦。",
+      "en": "It was decided that this year's year-end party will be held at an izakaya near the office."
+    },
+    "related": "⚠️ 台湾の「尾牙（ウェイヤー）」に少し似ていますが、日本の「忘年会」は豪華な抽選会よりも、12月に会社や部署・友人同士で居酒屋等に集まり「今年の苦労を忘れて労い合う飲み会」という色合いが強いです。 / 類似台灣的「尾牙」，但日本「忘年会」多在12月舉辦，重點是部門同事或朋友聚在居酒屋吃飯喝酒、忘掉一年辛勞，不一定像台灣尾牙那樣有盛大抽獎表演。 | 🆚 忘年会（ぼうねんかい）: 12月頃に1年の苦労を労うために開く年末の聚会。 / 新年会（しんねんかい）: 年が明けて1月頃に新年を祝って開く聚会。 | 関連語: 新年会（しんねんかい）、居酒屋（いざかや）、幹事（かんじ）、飲み会（のみかい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0055",
+    "studentId": "0034",
+    "word": "特別感",
+    "reading": "とくべつかん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "特別感",
+      "zh_TW": "特別感、與眾不同的氛圍",
+      "en": "a sense of specialness, special feeling"
+    },
+    "example": {
+      "ja": "このホテルは<ruby>部屋<rt>へや</rt></ruby>から<ruby>見<rt>み</rt></ruby>える<ruby>夜景<rt>やけい</rt></ruby>がとても<ruby>綺麗<rt>きれい</rt></ruby>で、<ruby>特別感<rt>とくべつかん</rt></ruby>を<ruby>味<rt>あじ</rt></ruby>わえる。",
+      "zh_TW": "這間飯店從房間看出去的夜景非常漂亮，能感受到滿滿的特別感。",
+      "en": "The night view from the room at this hotel is gorgeous, giving you a real sense of specialness."
+    },
+    "related": "⚠️ 名詞・形容詞＋「感（かん）」は「〜という雰囲気・感じ」を作る非常に便利な造語法です（特別感・高級感・安心感・非日常感）。 / 「〜感」是日文非常實用的造詞法，表示「某種氛圍或感受」，例如「高級感」「安心感」「非日常感」，常出現在飯店與餐廳文案中。 | 🆚 特別感（とくべつかん）: 普段よりちょっと贅沢・記念日らしい「特別さ」の感覚。 / 非日常感（ひにちじょうかん）: 普段の生活から完全に離れて別世界に来たような感覚（旅行・リゾート等）。 | 関連語: 高級感（こうきゅうかん）、安心感（あんしんかん）、非日常感（ひにちじょうかん）、演出する（えんしゅつする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0056",
+    "studentId": "0034",
+    "word": "大して",
+    "reading": "たいして",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "大して",
+      "zh_TW": "並不太〜、沒什麼特別〜（後接否定）",
+      "en": "not very..., not particularly... (used with negative)"
+    },
+    "example": {
+      "ja": "<ruby>噂<rt>うわさ</rt></ruby>ではすごく<ruby>美味<rt>おい</rt></ruby>しいと<ruby>聞<rt>き</rt></ruby>いていたが、<ruby>実際<rt>じっさい</rt></ruby><ruby>食<rt>た</rt></ruby>べてみたら<ruby>大<rt>たい</rt></ruby>して<ruby>美味<rt>おい</rt></ruby>しくなかった。",
+      "zh_TW": "聽說非常好吃，但實際吃吃看之後覺得並沒有特別好吃。",
+      "en": "I had heard rumors that it was super delicious, but when I actually tried it, it was not that great."
+    },
+    "related": "⚠️ 「大して」はほぼ必ず否定形とセットで使います（大して美味しくない／大したことない）。一方、連体詞「大した＋名詞」（例：大した人だ＝了不起的人）は肯定でも使い意味の方向が変わるので区別しましょう！ / 「大して」幾乎一定要搭配否定形使用（大して〜ない，沒什麼了不起、並不太〜）。相對地，「大した＋名詞」可用於肯定句表示「很厲害的、了不起的」（如「大した人だ」），兩者方向不同要分開記！ | 🆚 大して〜ない（たいして・ない）: 「思ったほど・言うほど〜ではない」と少し冷めた率直なニュアンス。 / 大した（たいした）: 名詞の前に付き、肯定文では「すごい・立派な」、否定文では「大したことない」を表す。 | 関連語: 大したことない（たいしたことない）、大した（たいした）、あまり（あまり）、それほど（それほど）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0057",
+    "studentId": "0034",
+    "word": "施設",
+    "reading": "しせつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "施設",
+      "zh_TW": "設施、機構、場所",
+      "en": "facility, institution"
+    },
+    "example": {
+      "ja": "この<ruby>街<rt>まち</rt></ruby>には<ruby>子供<rt>こども</rt></ruby><ruby>向<rt>む</rt></ruby>けのレジャー<ruby>施設<rt>しせつ</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なくて、<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>遊<rt>あそ</rt></ruby>びに<ruby>行<rt>い</rt></ruby>く<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>困<rt>こま</rt></ruby>る。",
+      "zh_TW": "這座城市給小孩玩的休閒設施很少，假日想帶小孩出去玩都不知道要去哪裡。",
+      "en": "There are few leisure facilities for kids in this town, so it is hard to find places to go on weekends."
+    },
+    "related": "⚠️ スポーツ・娯楽などの「硬體設施（レジャー施設・公共施設）」だけでなく、福祉の「介護施設・児童養護施設」などの「機構」も指します。「施設に入る」は福祉・介護施設へ入居する意味で使われることが多いです。 / 不只指硬體建築（公共設施、休閒設施），也指提供照護服務的「機構」（長照機構、育幼院）。單獨說「施設に入る」時常指「入住安養機構或育幼院」。 | 🆚 施設（しせつ）: 建物全体や運営機関そのもの（商業施設・介護施設）。 / 設備（せつび）: 建物の中に備え付けられたエアコン・Wi-Fi・エレベーター等の機器。 | 関連語: 公共施設（こうきょうしせつ）、商業施設（しょうぎょうしせつ）、介護施設（かいごしせつ）、設備（せつび）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0058",
+    "studentId": "0034",
+    "word": "水着",
+    "reading": "みずぎ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "水着",
+      "zh_TW": "泳衣、泳裝",
+      "en": "swimsuit, swimwear"
+    },
+    "example": {
+      "ja": "<ruby>夏休<rt>なつやす</rt></ruby>みに<ruby>海<rt>うみ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くので、<ruby>新<rt>あたら</rt></ruby>しい<ruby>水着<rt>みずぎ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いに<ruby>行<rt>い</rt></ruby>った。",
+      "zh_TW": "因為暑假要去海邊，所以我去買了新的泳衣。",
+      "en": "Since I am going to the beach over summer vacation, I went to buy a new swimsuit."
+    },
+    "related": "⚠️ 「着」が連濁して「みずぎ」と読みます（❌みずき）。男女・ビキニ・ワンピース問わず泳ぐ服の総称です。動詞は「水着を着る（きる）」を使います。 / 注意連濁！「着」要唸濁音「ぎ」（みずぎ）。不論男女款、比基尼或連身泳衣都統稱「水着」，動詞搭配「着る」。 | 🆚 水着（みずぎ）: 男女やデザインを問わず泳ぐ服すべてを指す総称。 / 海パン（かいぱん）: 男性用の海水パンツを指すカジュアルな口語表現。 | 関連語: 海水浴（かいすいよく）、水着姿（みずぎすがた）、着替える（きがえる）、ビキニ（びきに）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0059",
+    "studentId": "0034",
+    "word": "乗り物 / 飲み物",
+    "reading": "のりもの / のみもの",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "乗り物 / 飲み物",
+      "zh_TW": "交通工具（遊樂設施） / 飲料",
+      "en": "vehicle, ride / drink, beverage"
+    },
+    "example": {
+      "ja": "バスや<ruby>電車<rt>でんしゃ</rt></ruby>などの<ruby>乗<rt>の</rt></ruby>り<ruby>物<rt>もの</rt></ruby>に<ruby>乗<rt>の</rt></ruby>るときは、いつも<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>持<rt>も</rt></ruby>ち<ruby>歩<rt>ある</rt></ruby>くようにしている。",
+      "zh_TW": "搭公車或電車等交通工具時，我都習慣隨身帶著飲料。",
+      "en": "Whenever I ride vehicles like buses or trains, I always make sure to carry a drink with me."
+    },
+    "related": "⚠️ どちらも「動詞ます形＋物（もの）」の便利な造語パターン！なお「乗り物」は電車・バスだけでなく遊園地のアトラクションも指します。また「飲み物」は丁寧語で「お飲み物」とよく使います。 / 兩者都是超好用的「動詞ます形去ます＋物（用來做某動作的東西）」構詞法！另外「乗り物」除了交通工具，在遊樂園也指遊樂設施；餐廳服務生常禮貌說「お飲み物」。 | 🆚 乗り物（のりもの）: 電車・バス・車・飛行機などの交通手段や遊園地のライド全般。 / 飲み物（のみもの）: 水・お茶・コーヒー・ジュース・お酒など飲むもの全般。 | 関連語: 乗り物酔い（のりものよい）、食べ物（たべもの）、読み物（よみもの）、お飲み物（おのみもの）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0060",
+    "studentId": "0034",
+    "word": "貸切",
+    "reading": "かしきり",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-28",
+    "meaning": {
+      "ja": "貸切",
+      "zh_TW": "包場、包下、私人獨享（貸切）",
+      "en": "private charter, reserved exclusively, private booking"
+    },
+    "example": {
+      "ja": "<ruby>新婚旅行<rt>しんこんりょこう</rt></ruby>で<ruby>泊<rt>と</rt></ruby>まった<ruby>旅館<rt>りょかん</rt></ruby>には<ruby>貸切風呂<rt>かしきりぶろ</rt></ruby>があって、<ruby>二人<rt>ふたり</rt></ruby>きりでゆっくり<ruby>温泉<rt>おんせん</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しめた。",
+      "zh_TW": "蜜月旅行住的旅館裡有私人包場湯屋，兩人可以獨自悠閒地享受溫泉。",
+      "en": "The inn we stayed at on our honeymoon had a private bath, so the two of us could relax and enjoy the hot spring all by ourselves."
+    },
+    "related": "⚠️ 「貸切風呂（かしきりぶろ）」のように後ろに「風呂」が付くと連濁して「ぶろ」になります。動詞は「貸し切る（かしきる）」、状態は「貸切にする」「貸切状態」と言います。 / 搭配「風呂」組成溫泉旅館常見詞「貸切風呂（私人湯屋）」時要注意連濁唸「かしきりぶろ」。動詞形是「貸し切る（包下整個空間）」。 | 🆚 貸切（かしきり）: 空間・店・バス・浴場を丸ごと独占して利用すること。 / 個室（こしつ）: 店の中にある仕切られた1つのプライベート空間（包廂）。 | 関連語: 貸切風呂（かしきりぶろ）、貸切バス（かしきりばす）、貸し切る（かしきる）、個室（こしつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0061",
+    "studentId": "0034",
+    "word": "請け負う / 〜に頼まれる / 依頼される",
+    "reading": "うけおう / にたのまれる / いらいされる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-05",
+    "meaning": {
+      "ja": "請け負う / 〜に頼まれる / 依頼される",
+      "zh_TW": "承包・承接 / 被拜託 / 被正式委託",
+      "en": "to undertake, contract / to be asked (a favor) / to be formally requested or commissioned"
+    },
+    "example": {
+      "ja": "この<ruby>建設会社<rt>けんせつがいしゃ</rt></ruby>は、<ruby>市<rt>し</rt></ruby>から<ruby>依頼<rt>いらい</rt></ruby>されて<ruby>新<rt>あたら</rt></ruby>しい<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>建設<rt>けんせつ</rt></ruby><ruby>工事<rt>こうじ</rt></ruby>を<ruby>請<rt>う</rt></ruby>け<ruby>負<rt>お</rt></ruby>うことになった。",
+      "zh_TW": "這家建設公司受市政府委託，決定承包新圖書館的建設工程。",
+      "en": "This construction company was commissioned by the city to undertake the construction work for the new library."
+    },
+    "related": "⚠️ フォーマル度と責任の重さが違います！日常のちょっとした頼み事は「頼まれる」、仕事の正式な発注は「依頼される」、契約・責任をもって完遂を引き受けるのが「請け負う」です。 / 三者的正式程度與責任感不同：「頼まれる」最口語私人；「依頼される」用於工作商務的正式委託；「請け負う」強調主動簽約承包、承諾負責完成到底。 | 🆚 請け負う（うけおう）: 契約・報酬を伴い、完成まで責任をもって仕事を引き受ける。 / 〜に頼まれる（にたのまれる）: 日常会話で最も身近な「被拜託」。大小さまざまな用事に使える。 / 依頼される（いらいされる）: ビジネスや公的な場面で正式に業務・協力を頼まれる。 | 関連語: 下請け（したうけ）、引き受ける（ひきうける）、依頼（いらい）、頼む（たのむ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0062",
+    "studentId": "0034",
+    "word": "冷蔵庫",
+    "reading": "れいぞうこ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-05",
+    "meaning": {
+      "ja": "冷蔵庫",
+      "zh_TW": "冰箱",
+      "en": "refrigerator, fridge"
+    },
+    "example": {
+      "ja": "<ruby>買<rt>か</rt></ruby>ってきた<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>は、すぐに<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れておいてください。",
+      "zh_TW": "買回來的牛奶，請馬上放進冰箱裡喔。",
+      "en": "Please put the milk you bought straight into the fridge."
+    },
+    "related": "⚠️ 「冷蔵庫（れいぞうこ）」は家電本体（冷蔵室＋冷凍室を含む）を指し、凍らせて長期保存する部分や専用機は「冷凍庫（れいとうこ）」と区別します。 / 「冷蔵庫」通常泛指整台電冰箱（含冷藏與冷凍），而專門結凍長期保存的冷凍層或獨立冷凍櫃則稱為「冷凍庫（れいとうこ）」。 | 🆚 冷蔵庫（れいぞうこ）: 食品を冷やして保存する家電全体（または冷蔵用スペース）。 / 冷凍庫（れいとうこ）: 氷点下で食品を凍らせて長期保存する場所・専用家電。 | 関連語: 冷凍庫（れいとうこ）、冷蔵室（れいぞうしつ）、冷やす（ひやす）、保存する（ほぞんする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0063",
+    "studentId": "0034",
+    "word": "残り物",
+    "reading": "のこりもの",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-05",
+    "meaning": {
+      "ja": "残り物",
+      "zh_TW": "剩菜、剩下的東西",
+      "en": "leftovers, remaining items"
+    },
+    "example": {
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>残<rt>のこ</rt></ruby>り<ruby>物<rt>もの</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って、<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>炒<rt>いた</rt></ruby>め<ruby>物<rt>もの</rt></ruby>を<ruby>作<rt>つく</rt></ruby>った。",
+      "zh_TW": "用昨天剩下的蔬菜，做了一道簡單的炒菜。",
+      "en": "I used yesterday's leftover vegetables to make a quick stir-fry."
+    },
+    "related": "⚠️ 「残り物には福がある（のこりものにはふくがある）」という有名なことわざがあり、くじ引きや分け前で最後に残った人へ「良いことが残っているよ！」と明るく励ますときに使います。 / 日本有句很常用的正向諺語「残り物には福がある（剩下的東西裡藏著福氣）」，常用在分東西時安慰最後拿到剩下選項的人。 | 🆚 残り物（のこりもの）: 家庭の冷蔵庫に残った食材・おかずや、選び残りの品全般。 / 食べ残し（たべのこし）: お皿の上で食べきれずに残してしまった食事。 | 関連語: 残り物には福がある（のこりものにはふくがある）、炒め物（いためもの）、食べ残し（たべのこし）、余る（あまる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0064",
+    "studentId": "0034",
+    "word": "自信を持つ / 自信がつく",
+    "reading": "じしんをもつ / じしんがつく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-05",
+    "meaning": {
+      "ja": "自信を持つ / 自信がつく",
+      "zh_TW": "抱持自信 / 產生・建立起自信",
+      "en": "to have confidence / to gain confidence"
+    },
+    "example": {
+      "ja": "<ruby>何度<rt>なんど</rt></ruby>も<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねたことで、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>自信<rt>じしん</rt></ruby>がついてきた。<ruby>今度<rt>こんど</rt></ruby>の<ruby>発表<rt>はっぴょう</rt></ruby>では<ruby>自信<rt>じしん</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>話<rt>はな</rt></ruby>したい。",
+      "zh_TW": "因為反覆練習了好幾次，漸漸建立起自信了。下次發表我想要有自信地說出來。",
+      "en": "Through practicing over and over again, I have gradually gained confidence. I want to speak with confidence at the next presentation."
+    },
+    "related": "⚠️ 「自信を持つ」は意識的な心構え・励まし（「自信を持って！」）、「自信がつく」は経験や練習の結果として自然に自信が育つ変化（「練習して自信がついてきた」）を表します。同音語「地震・自身」と漢字混同注意！ / 「自信を持つ」強調主動抱持的心態（常用來鼓勵人「自信を持って！」）；「自信がつく」強調因為練習或經驗累積而自然產生自信的結果。另外注意同音漢字「自信・地震・自身」別寫錯！ | 🆚 自信を持つ（じしんをもつ）: 自分の意思で自信を抱く・維持する（励ましの「自信を持って！」に使う）。 / 自信がつく（じしんがつく）: 努力や成功体験の結果として、自然と自信が身につく。 | 関連語: 自信（じしん）、経験を積む（けいけんをつむ）、自信をなくす（じしんをなくす）、堂々と（どうどうと）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0065",
+    "studentId": "0034",
+    "word": "豆乳",
+    "reading": "とうにゅう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-05",
+    "meaning": {
+      "ja": "豆乳",
+      "zh_TW": "豆漿",
+      "en": "soy milk"
+    },
+    "example": {
+      "ja": "<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>の<ruby>代<rt>か</rt></ruby>わりに<ruby>豆乳<rt>とうにゅう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って、ヘルシーなスムージーを<ruby>作<rt>つく</rt></ruby>ってみた。",
+      "zh_TW": "我用豆漿代替牛奶，試著做了健康的果昔。",
+      "en": "I used soy milk instead of cow's milk to make a healthy smoothie."
+    },
+    "related": "⚠️ 日本のスーパーでは「無調整豆乳（むちょうせいとうにゅう＝無糖純豆漿）」と「調製豆乳（ちょうせいとうにゅう＝加糖調味過、較順口）」に分かれています。台湾の無糖／有糖と同じ感覚でチェックすると便利です！ / 日本超市的豆漿主要分兩種：「無調整豆乳（純豆漿、不加糖鹽）」與「調製豆乳（有微調糖分鹽分、較好入口）」，就像台灣分無糖與有糖豆漿，買之前記得看包裝！ | 🆚 無調整豆乳（むちょうせいとうにゅう）: 大豆と水だけで作った無糖タイプ。料理や豆乳鍋にも使いやすい。 / 調製豆乳（ちょうせいとうにゅう）: 砂糖や塩などを少し加えて飲みやすく調整したタイプ。 | 関連語: 無調整豆乳（むちょうせいとうにゅう）、調製豆乳（ちょうせいとうにゅう）、豆乳鍋（とうにゅうなべ）、大豆（だいず）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0066",
+    "studentId": "0034",
+    "word": "自給自足",
+    "reading": "じきゅうじそく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-05",
+    "meaning": {
+      "ja": "自給自足",
+      "zh_TW": "自給自足",
+      "en": "self-sufficiency"
+    },
+    "example": {
+      "ja": "<ruby>定年後<rt>ていねんご</rt></ruby>は<ruby>田舎<rt>いなか</rt></ruby>に<ruby>移住<rt>いじゅう</rt></ruby>して、<ruby>野菜<rt>やさい</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てながら<ruby>自給自足<rt>じきゅうじそく</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>りたい。",
+      "zh_TW": "退休後想搬到鄉下，一邊種菜一邊過自給自足的生活。",
+      "en": "After retiring, I want to move to the countryside and live a self-sufficient life growing my own vegetables."
+    },
+    "related": "⚠️ 「自給（じきゅう）自足（じそく）」の読みを正確に覚えましょう。田舎暮らし（いなかぐらし）や地方創生、食料自給率（しょくりょうじきゅうりつ）などの話題とよく一緒に出てきます。 / 雖然與中文漢字完全相同，要注意日文音讀「じきゅうじそく」。常與「田舎暮らし（鄉下生活）」「食料自給率（糧食自給率）」等關鍵字一起出現。 | 🆚 自給自足（じきゅうじそく）: 自分の暮らしに必要な食料などを自分自身で作って満たすこと。 / 地産地消（ちさんちしょう）: 地元でとれた農産物などをその地域の中で消費すること。 | 関連語: 田舎暮らし（いなかぐらし）、移住（いじゅう）、食料自給率（しょくりょうじきゅうりつ）、地方創生（ちほうそうせい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0067",
+    "studentId": "0034",
+    "word": "家庭菜園",
+    "reading": "かていさいえん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-05",
+    "meaning": {
+      "ja": "家庭菜園",
+      "zh_TW": "家庭菜園（自家小菜園）",
+      "en": "home vegetable garden, kitchen garden"
+    },
+    "example": {
+      "ja": "ベランダで<ruby>始<rt>はじ</rt></ruby>めた<ruby>家庭菜園<rt>かていさいえん</rt></ruby>だが、<ruby>思<rt>おも</rt></ruby>いのほか<ruby>立派<rt>りっぱ</rt></ruby>なきゅうりが<ruby>収穫<rt>しゅうかく</rt></ruby>できた。",
+      "zh_TW": "雖然只是在陽台開始的家庭菜園，卻意外收穫了非常飽滿漂亮的小黃瓜。",
+      "en": "It is just a home garden I started on my veranda, yet I managed to harvest surprisingly impressive cucumbers."
+    },
+    "related": "⚠️ プロのビジネスとしての「農業（のうぎょう）」ではなく、自宅の庭やベランダで趣味・自家消費のために野菜を育てる小さな畑を指します。庭がない人が畑を借りる仕組みは「市民農園（しみんのうえん）」と言います。 / 不同於營利性質的「農業」，是指在自家院子或陽台以興趣與自用為主的小規模種菜。如果家裡沒院子、向政府或民間租地種菜，則稱為「市民農園」。 | 🆚 家庭菜園（かていさいえん）: 自宅の庭やベランダで趣味・自家用に楽しむ小規模な菜園。 / 市民農園（しみんのうえん）: 自治体や農家が貸し出す区画を借りて野菜を育てるレンタル農園。 | 関連語: 市民農園（しみんのうえん）、収穫（しゅうかく）、育てる（そだてる）、農業（のうぎょう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0068",
+    "studentId": "0034",
+    "word": "自家製",
+    "reading": "じかせい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-05",
+    "meaning": {
+      "ja": "自家製",
+      "zh_TW": "自製、自家製",
+      "en": "homemade, house-made"
+    },
+    "example": {
+      "ja": "このカフェのケーキは<ruby>全<rt>すべ</rt></ruby>て<ruby>自家製<rt>じかせい</rt></ruby>で、<ruby>保存料<rt>ほぞんりょう</rt></ruby>を<ruby>一切<rt>いっさい</rt></ruby><ruby>使<rt>つか</rt></ruby>っていない。",
+      "zh_TW": "這間咖啡廳的蛋糕全部都是自家手工製作的，完全沒有使用防腐劑。",
+      "en": "All the cakes at this café are house-made and contain no preservatives whatsoever."
+    },
+    "related": "⚠️ 「自家製」は「自分の家・自分の店で作った（既製品ではない）」という作り手を強調し、「手作り（てづくり）」は「機械ではなく人の手で作った」という作り方を強調します。 / 「自家製」強調的是「由自己家或本店親手製作、非買現成」；「手作り（手工製作）」則強調「以手工而非機器量產」，兩者意思有重疊但焦點不同。 | 🆚 自家製（じかせい）: 自分の家やお店で一から作ったこと（外注・既製品との対比）。 / 手作り（てづくり）: 機械に頼らず人の手で丁寧に作ったこと（温かみ・ハンドメイド感）。 | 関連語: 手作り（てづくり）、市販（しはん）、保存料（ほぞんりょう）、梅酒（うめしゅ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0069",
+    "studentId": "0034",
+    "word": "治療",
+    "reading": "ちりょう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-12",
+    "meaning": {
+      "ja": "治療",
+      "zh_TW": "治療",
+      "en": "medical treatment, therapy"
+    },
+    "example": {
+      "ja": "この<ruby>病気<rt>びょうき</rt></ruby>は<ruby>早期<rt>そうき</rt></ruby><ruby>発見<rt>はっけん</rt></ruby>できれば、<ruby>治療<rt>ちりょう</rt></ruby>によって<ruby>完治<rt>かんち</rt></ruby>する<ruby>可能性<rt>かのうせい</rt></ruby>が<ruby>高<rt>たか</rt></ruby>い。",
+      "zh_TW": "這種病如果能及早發現，透過治療完全痊癒的可能性很高。",
+      "en": "If this illness is detected early, there is a high chance of a full recovery through treatment."
+    },
+    "related": "⚠️ 主語によって動詞が変わります！医師側が「患者を治療する」、患者側が「（病院で）治療を受ける」と正しく使い分けましょう。 / 依主詞不同搭配不同動詞：醫師對病人用「治療する」，病患去看病則要用「治療を受ける（接受治療）」。 | 🆚 治療（ちりょう）: 病気やけがを治すための医療行為そのもの。 / 診察（しんさつ）: 医師が患者の症状を見て診断すること（まず診察→次に治療）。 | 関連語: 完治（かんち）、治療費（ちりょうひ）、早期発見（そうきはっけん）、診察（しんさつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0070",
+    "studentId": "0034",
+    "word": "麻酔 / 麻薬",
+    "reading": "ますい / まやく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-12",
+    "meaning": {
+      "ja": "麻酔 / 麻薬",
+      "zh_TW": "麻醉（醫療用） / 毒品、麻藥（違禁品）",
+      "en": "anesthesia / illegal narcotics, drugs"
+    },
+    "example": {
+      "ja": "<ruby>手術<rt>しゅじゅつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>全身<rt>ぜんしん</rt></ruby><ruby>麻酔<rt>ますい</rt></ruby>をかけられ、<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めたときにはもう<ruby>手術<rt>しゅじゅつ</rt></ruby>が<ruby>終<rt>お</rt></ruby>わっていた。",
+      "zh_TW": "手術前施打了全身麻醉，等我醒來的時候手術已經結束了。",
+      "en": "I was put under general anesthesia before the surgery, and by the time I woke up, the operation was already over."
+    },
+    "related": "⚠️ 漢字が似ていますが意味は天と地ほどの差！「麻酔」は手術や歯医者で使う合法の医療処置、「麻薬」は法律で厳しく禁止された違法薬物なので絶対に言い間違えないよう要注意！ / 漢字很像但性質天差地遠！「麻酔」是手術或看牙時合法且正當的醫療麻醉；「麻薬」則是受法律嚴格管制的違法毒品，絕對不可以講錯！ | 🆚 麻酔（ますい）: 医師が痛みや意識を一時的に抑える合法の医療処置。 / 麻薬（まやく）: 強い依存性と有害性があり法律で規制される違法薬物（毒品）。 | 関連語: 全身麻酔（ぜんしんますい）、局所麻酔（きょくしょますい）、手術（しゅじゅつ）、麻酔が切れる（ますいがきれる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0071",
+    "studentId": "0034",
+    "word": "パニックになる",
+    "reading": "ぱにっくになる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-12",
+    "meaning": {
+      "ja": "パニックになる",
+      "zh_TW": "陷入恐慌、驚慌失措、慌了手腳",
+      "en": "to panic, to freak out"
+    },
+    "example": {
+      "ja": "<ruby>発表<rt>はっぴょう</rt></ruby>の<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>頭<rt>あたま</rt></ruby>が<ruby>真<rt>ま</rt></ruby>っ<ruby>白<rt>しろ</rt></ruby>になり、<ruby>思<rt>おも</rt></ruby>わずパニックになってしまった。",
+      "zh_TW": "發表到一半腦袋突然一片空白，我不禁陷入了恐慌。",
+      "en": "My mind went completely blank halfway through my presentation, and I ended up panicking."
+    },
+    "related": "⚠️ 日常の「一時的に焦って頭が真っ白になる」場面は「パニックになる」でOK。医療上の心の病気である「パニック障害（恐慌症）」とは別物なので使い分けましょう。 / 日常生活中突然慌了手腳、腦袋一片空白時說「パニックになる」就很自然；醫學上的心理疾病「恐慌症」則是專有名詞「パニック障害」，兩者不同。 | 🆚 パニックになる（ぱにっくになる）: 日常会話で最も自然な「驚慌失措・慌てる」。 / パニックに陥る（ぱにっくにおちいる）: ニュースや文章で使われるやや硬めの書き言葉表現。 | 関連語: パニック障害（ぱにっくしょうがい）、頭が真っ白になる（あたまがまっしろになる）、慌てる（あわてる）、焦る（あせる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0072",
+    "studentId": "0034",
+    "word": "カバーする / フォローする",
+    "reading": "かばーする / ふぉろーする",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-12",
+    "meaning": {
+      "ja": "カバーする / フォローする",
+      "zh_TW": "彌補・補位 / 支援・協助・圓場（社群媒體：追蹤）",
+      "en": "to cover (a gap/weakness) / to support, assist, back up (also: to follow on social media)"
+    },
+    "example": {
+      "ja": "<ruby>新人<rt>しんじん</rt></ruby>がミスをしないよう、<ruby>先輩<rt>せんぱい</rt></ruby>が<ruby>隣<rt>となり</rt></ruby>でしっかりフォローしながら、<ruby>抜<rt>ぬ</rt></ruby>け<ruby>漏<rt>も</rt></ruby>れがあれば<ruby>都度<rt>つど</rt></ruby>カバーしていた。",
+      "zh_TW": "前輩在旁邊細心支援照顧新人避免他出錯，要是有任何遺漏的地方也隨時幫忙補位。",
+      "en": "So the new hire would not make mistakes, the senior colleague closely supported them from the side and covered any oversights as they came up."
+    },
+    "related": "⚠️ どちらも日本の職場で超頻出ですが役割が違います！「カバー」は欠けた穴・仕事量・弱点を補うこと、「フォロー」は隣で支えたり発言の後に助け舟を出したりすること。またSNSでの「フォローする」は「追蹤」という全く別の意味です！ / 兩者都是日本職場高頻外來語但重點不同：「カバー」偏重「補上具體缺口、代打工作、彌補弱點」；「フォロー」偏重「在旁陪同支援、幫忙補充圓場」。另外在社群媒體上，「フォローする」則是「追蹤帳號」的完全不同意思！ | 🆚 カバーする（かばーする）: 足りない部分・抜け漏れ・欠席者の業務など具体的な「穴を埋める」。 / フォローする（ふぉろーする）: 人に寄り添って支援する・気まずい発言を丸く収める（SNSでは「追蹤」）。 | 関連語: アフターフォロー（あふたーふぉろー）、サポートする（さぽーとする）、補う（おぎなう）、フォロワー（ふぉろわー）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0073",
+    "studentId": "0034",
+    "word": "ほぐす",
+    "reading": "ほぐす",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-12",
+    "meaning": {
+      "ja": "ほぐす",
+      "zh_TW": "揉開放鬆（肌肉）；緩和（緊張氣氛）；撥散（食材）",
+      "en": "to loosen, massage out (stiff muscles); to ease (tension); to break up, flake (food)"
+    },
+    "example": {
+      "ja": "<ruby>面接<rt>めんせつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、<ruby>軽<rt>かる</rt></ruby>くストレッチをして<ruby>体<rt>からだ</rt></ruby>をほぐし、<ruby>緊張<rt>きんちょう</rt></ruby>もほぐすようにした。",
+      "zh_TW": "面試前我做了輕度伸展操放鬆身體，同時也讓緊張的心情緩和下來。",
+      "en": "Before the interview, I did some light stretching to loosen up my body and ease my nerves as well."
+    },
+    "related": "⚠️ ①体・筋肉（肩をほぐす）、②気持ち・雰囲気（緊張をほぐす）、③食材（ひき肉・麺・焼き魚をほぐす）の3つの意味すべてに「固まったものを柔らかく緩める」という共通イメージがあります！ / 三個看似不同的意思其實共享同一個核心畫面「把僵硬、緊繃或結塊的東西弄鬆」：①放鬆肌肉；②緩和緊張或氣氛；③把麵條、絞肉、魚肉撥散。 | 🆚 ほぐす（ほぐす）: 他動詞。自分の手や工夫で「固まった体・緊張・食材を緩める」。 / ほぐれる（ほぐれる）: 自動詞。体や緊張が「自然と柔らかくなる・和らぐ」。 | 関連語: ほぐれる（ほぐれる）、ストレッチ（すとれっち）、緊張（きんちょう）、肩こり（かたこり）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0074",
+    "studentId": "0034",
+    "word": "思い当たる節がある",
+    "reading": "おもいあたるふしがある",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-12",
+    "meaning": {
+      "ja": "思い当たる節がある",
+      "zh_TW": "確實有印象、有跡可循、想起來確有此事",
+      "en": "something rings a bell, to have a clue or idea why"
+    },
+    "example": {
+      "ja": "<ruby>財布<rt>さいふ</rt></ruby>がなくなったと<ruby>聞<rt>き</rt></ruby>いて、そういえばカフェに<ruby>忘<rt>わす</rt></ruby>れてきたかもしれないと、<ruby>思<rt>おも</rt></ruby>い<ruby>当<rt>あ</rt></ruby>たる<ruby>節<rt>ふし</rt></ruby>があった。",
+      "zh_TW": "聽說錢包不見了，這麼一想，確實有印象好像忘在咖啡廳了。",
+      "en": "Hearing that my wallet was missing, it rang a bell that I might have left it at the café."
+    },
+    "related": "⚠️ 慣用句なので「思い当たる＋節（ふし）＋がある／ない」のかたまりで覚えます。「節」はここでは「心当たりのポイント・手がかり」という意味です。 / 是固定慣用語，整句一起背最自然！這裡的「節（ふし）」指「能聯想到的線索或片段」，否定形是「思い当たる節がない（毫無頭緒）」。 | 🆚 思い当たる節がある（おもいあたるふしがある）: 具体的な手がかりや出来事にハッと思い至る、表現力豊かな慣用句。 / 心当たりがある（こころあたりがある）: より短く日常会話で広く使える「有頭緒・有印象」。 | 関連語: 心当たり（こころあたり）、思い当たる（おもいあたる）、手がかり（てがかり）、見当がつく（けんとうがつく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0075",
+    "studentId": "0034",
+    "word": "紙タバコ",
+    "reading": "かみたばこ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-12",
+    "meaning": {
+      "ja": "紙タバコ",
+      "zh_TW": "紙菸、傳統香菸",
+      "en": "traditional paper cigarette, combustible cigarette"
+    },
+    "example": {
+      "ja": "<ruby>健康<rt>けんこう</rt></ruby><ruby>志向<rt>しこう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まり、<ruby>紙<rt>かみ</rt></ruby>タバコから<ruby>加熱式<rt>かねつしき</rt></ruby>タバコに<ruby>切<rt>き</rt></ruby>り<ruby>替<rt>か</rt></ruby>える<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えている。",
+      "zh_TW": "隨著健康意識抬頭，從紙菸改抽加熱式菸品的人越來越多。",
+      "en": "With growing health consciousness, more people are switching from traditional paper cigarettes to heated tobacco products."
+    },
+    "related": "⚠️ 「電子タバコ（ニコチンなしリキッド式等）」や「加熱式タバコ（IQOSなど煙が少なく火を使わないタイプ）」と区別するために生まれた現代語です。日本の飲食店では「加熱式タバコのみ可」という席もよく見かけます。 / 為了和「電子タバコ（電子菸）」及「加熱式タバコ（加熱菸，如 IQOS）」區分才普及的現代用語。在日本餐廳常見「僅限加熱式菸品（加熱式タバコのみOK）、紙菸不可」的標示。 | 🆚 紙タバコ（かみたばこ）: 紙で巻いたタバコに火をつけて燃やす従来型。 / 加熱式タバコ（かねつしきたばこ）: タバコ葉を燃やさず専用機器で加熱して吸うタイプ（IQOS等）。 / 電子タバコ（でんしたばこ）: 液体（リキッド）を電気で蒸気にして吸うタイプ。 | 関連語: 加熱式タバコ（かねつしきたばこ）、電子タバコ（でんしたばこ）、禁煙（きんえん）、喫煙所（きつえんじょ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0076",
+    "studentId": "0034",
+    "word": "退勤",
+    "reading": "たいきん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-12",
+    "meaning": {
+      "ja": "退勤",
+      "zh_TW": "下班、打卡下班",
+      "en": "leaving work, clocking out for the day"
+    },
+    "example": {
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>残業<rt>ざんぎょう</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、<ruby>退勤<rt>たいきん</rt></ruby>したのは<ruby>夜<rt>よる</rt></ruby><ruby>10時<rt>じゅうじ</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎていた。",
+      "zh_TW": "今天加班很多，下班的時候已經超過晚上 10 點了。",
+      "en": "I had a lot of overtime today, so it was already past 10 p.m. when I finished work."
+    },
+    "related": "⚠️ 「退社（たいしゃ）」は①下班と②離職・辭職の2つの意味があり誤解されやすいですが、「退勤（たいきん）」は「その日の勤務を終えて下班する」という1つの意味だけなので明確で便利です！ / 「退社」同時有「下班」和「離職」兩種意思，容易造成誤會；而「退勤」只有單純「結束今天工作、下班」的意思，表達起來最精準不會歧義！ | 🆚 退勤（たいきん）: 「1日の勤務を終える（下班）」専用。在宅勤務でも使える。 / 退社（たいしゃ）: ①会社を出る（下班）と②会社を辞める（離職）の2つの意味がある。 / 出勤（しゅっきん）: 「退勤」の対義語。仕事のために職場へ出ること（上班）。 | 関連語: 出勤（しゅっきん）、退社（たいしゃ）、定時退勤（ていじたいきん）、残業（ざんぎょう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0077",
+    "studentId": "0034",
+    "word": "電波が悪い",
+    "reading": "でんぱがわるい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "電波が悪い",
+      "zh_TW": "訊號不好、收訊差",
+      "en": "to have bad reception, weak signal"
+    },
+    "example": {
+      "ja": "<ruby>地下<rt>ちか</rt></ruby>のレストランに<ruby>入<rt>はい</rt></ruby>ると、<ruby>急<rt>きゅう</rt></ruby>に<ruby>電波<rt>でんぱ</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くなってメッセージが<ruby>送<rt>おく</rt></ruby>れなくなった。",
+      "zh_TW": "一走進地下室的餐廳，訊號突然變差，訊息就傳不出去了。",
+      "en": "When I walked into the basement restaurant, the reception suddenly got bad and I couldn't send messages."
+    },
+    "related": "⚠️ 「電波」は本来無線全般を指しますが、会話ではスマホの回線・受信状況のこと。「Wi-Fi」の場合は「Wi-Fiが弱い／つながらない」と言うことも多いです。なお、俗語の「電波系（不思議な言動をする人）」とはまったく別の意味なので注意。 / 「電波」原本泛指各種無線電波，但在日常對話中幾乎都專指手機訊號；若是講 Wi-Fi，也常說「Wi-Fiが弱い／つながらない」。另外，網路俗語「電波系（言行奇特的人）」是完全不同的意思，別搞混了。 | 🆚 電波が悪い（でんぱがわるい）: スマホなどの受信状態が不安定・弱いこと。 / 電波が入らない（でんぱがはいらない）: 電波がまったく届かず通信できない状態。 / 圏外（けんがい）: 通信エリアの外に出て完全にサービス対象外になっていること。 | 関連語: 電波が入らない（でんぱがはいらない）、電波が弱い（でんぱがよわい）、圏外（けんがい）、通信速度（つうしんそくど）、途切れる（とぎれる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0078",
+    "studentId": "0034",
+    "word": "風邪がうつる",
+    "reading": "かぜがうつる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "風邪がうつる",
+      "zh_TW": "被傳染感冒",
+      "en": "to catch a cold from someone"
+    },
+    "example": {
+      "ja": "<ruby>家族<rt>かぞく</rt></ruby>の<ruby>誰<rt>だれ</rt></ruby>かが<ruby>風邪<rt>かぜ</rt></ruby>をひくと、すぐにほかの<ruby>家族<rt>かぞく</rt></ruby>にも<ruby>風邪<rt>かぜ</rt></ruby>がうつってしまう。",
+      "zh_TW": "家人只要有一個人感冒，馬上就會傳染給其他家人。",
+      "en": "Whenever someone in the family catches a cold, it quickly spreads to the rest of the family."
+    },
+    "related": "⚠️ 自動詞「うつる」と他動詞「うつす」の方向ミスに要注意！「風邪がうつる」＝自分が人からうつされる、「（人）に風邪をうつす」＝自分が人にうつしてしまう。また「うつる」には「写真に写る」「鏡に映る」「別の場所に移る」などの同音異義語もあり、病気のときはひらがな表記が一般的です。 / 務必區分自動詞「うつる」和他動詞「うつす」的方向！「風邪がうつる」是「自己被別人傳染感冒」，「（人）に風邪をうつす」則是「自己把感冒傳染給別人」，助詞和主詞方向完全相反。另外「うつる」還有「写る（拍進去）」「映る（映照）」「移る（移動）」等同音詞，講生病傳染時通常直接寫平假名。 | 🆚 風邪がうつる（かぜがうつる）: 自動詞。他人の風邪が自分（や別の人）に伝染する。 / 風邪をうつす（かぜをうつす）: 他動詞。自分の風邪を他の人に伝染させてしまう。 / 感染する（かんせんする）: やや硬め・医療用語。ウイルスや細菌全般に使う。 | 関連語: 風邪をうつす（かぜをうつす）、風邪をひく（かぜをひく）、感染する（かんせんする）、予防（よぼう）、免疫（めんえき）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0079",
+    "studentId": "0034",
+    "word": "節約する",
+    "reading": "せつやくする",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "節約する",
+      "zh_TW": "節約、節省、省吃儉用",
+      "en": "to save, to economize, to cut back on"
+    },
+    "example": {
+      "ja": "<ruby>一人<rt>ひとり</rt></ruby><ruby>暮<rt>ぐ</rt></ruby>らしを<ruby>始<rt>はじ</rt></ruby>めてから、<ruby>食費<rt>しょくひ</rt></ruby>を<ruby>節約<rt>せつやく</rt></ruby>するために<ruby>自炊<rt>じすい</rt></ruby>を<ruby>頑張<rt>がんば</rt></ruby>っている。",
+      "zh_TW": "開始一個人住之後，為了節省伙食費，很努力地自己煮飯。",
+      "en": "Since I started living alone, I've been cooking for myself to save on food expenses."
+    },
+    "related": "⚠️ お金だけでなく「時間・電気・水・ガス・食費」など幅広い資源に使えます。なお、お金を貯めること自体は「貯金する（ちょきんする）」、度を越して出し惜しみするマイナス表現は「ケチ」なので使い分けましょう。 / 「節約する」不只用在金錢，也常用在時間、電力、水資源、伙食費等各種對象。另外，單純把錢存起來是「貯金する（存錢）」，過度吝嗇的負面說法則是「ケチ（小氣）」，要注意區分。 | 🆚 節約する（せつやくする）: 無駄を減らして出費や時間・資源を抑えること。 / 貯金する（ちょきんする）: お金を使わずに蓄えること自体に焦点がある。 / 節電する（せつでんする）: 特に電気の使用量を抑えることに特化した言葉。 | 関連語: 節約家（せつやくか）、自炊（じすい）、食費（しょくひ）、節電（せつでん）、貯金（ちょきん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0080",
+    "studentId": "0034",
+    "word": "一食",
+    "reading": "いっしょく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "一食",
+      "zh_TW": "一餐、一頓飯",
+      "en": "one meal"
+    },
+    "example": {
+      "ja": "<ruby>忙<rt>いそが</rt></ruby>しくてお<ruby>昼<rt>ひる</rt></ruby>を<ruby>一食<rt>いっしょく</rt></ruby><ruby>抜<rt>ぬ</rt></ruby>いてしまうことが、<ruby>最近<rt>さいきん</rt></ruby>よくある。",
+      "zh_TW": "最近常常因為太忙而少吃一頓午餐。",
+      "en": "Lately I've been so busy that I often end up skipping lunch."
+    },
+    "related": "⚠️ 読み方は促音になって「いっしょく」（❌いちしょく）。同じように「一食抜く（いっしょくぬく＝1回食事を飛ばす）」「一日一食（いちにちいっしょく）」「一食あたり（1回分の平均）」のようにセットで覚えるととても便利です。 / 讀音會促音化唸作「いっしょく」，不是「いちしょく」喔！建議連同「一食抜く（少吃一餐）」「一日一食（一天一餐）」「一食あたり（平均每餐）」一起記起來最實用。 | 🆚 一食（いっしょく）: 朝・昼・晩などの「1回分の食事」。回数や単価を数える。 / 一品（いっぴん）: 食事の中の「おかず1種類（1皿）」。 / 一人前（いちにんまえ）: 1人分の料理の量（例：ラーメン一人前）。 | 関連語: 一食抜く（いっしょくぬく）、一日三食（いちにちさんしょく）、一食分（いっしょくぶん）、食生活（しょくせいかつ）、外食（がいしょく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0081",
+    "studentId": "0034",
+    "word": "お見舞い",
+    "reading": "おみまい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "お見舞い",
+      "zh_TW": "探病、慰問（品）",
+      "en": "visiting someone who is sick/hospitalized; get-well gift or message"
+    },
+    "example": {
+      "ja": "<ruby>入院<rt>にゅういん</rt></ruby>している<ruby>同僚<rt>どうりょう</rt></ruby>のお<ruby>見舞<rt>みま</rt></ruby>いに、<ruby>花束<rt>はなたば</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>病院<rt>びょういん</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れた。",
+      "zh_TW": "我帶著花束去醫院探望住院的同事。",
+      "en": "I visited the hospital with a bouquet of flowers to see my hospitalized colleague."
+    },
+    "related": "⚠️ 日本の入院見舞いでは「鉢植えの花（根付く＝寝付くを連想）」「椿（花が丸ごと落ちる）」「菊（仏花を連想）」など縁起の悪い贈り物は避けるのがマナーです。また、病気だけでなく「暑中お見舞い」「災害のお見舞い」など季節や被害への気遣いにも使われます。 / 在日本探病時有許多文化禁忌：例如避免送「盆栽」（「根付く（生根）」諧音同「寝付く（臥病在床）」）、山茶花（整朵掉落）、菊花（聯想到喪禮）等。此外，「お見舞い」不只用在探病，也用於季節問候（暑中お見舞い）或災後慰問（災害のお見舞い）。 | 🆚 お見舞い（おみまい）: 病気・けが・災害などで大変な人を訪ねて励ますこと。 / お祝い（おいわい）: 結婚・出産・退院など喜ばしい出来事を祝うこと。 / 快気祝い（かいきいわい）: 病気が治ったあとに、お見舞いをくれた人へ贈るお返し。 | 関連語: 入院（にゅういん）、退院（たいいん）、お見舞いの品（おみまいのしな）、お見舞い金（おみまいきん）、快気祝い（かいきいわい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0082",
+    "studentId": "0034",
+    "word": "しんどい",
+    "reading": "しんどい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "しんどい",
+      "zh_TW": "好累、很吃力、吃不消、身心俱疲",
+      "en": "exhausting, tough, draining, worn out"
+    },
+    "example": {
+      "ja": "<ruby>残業<rt>ざんぎょう</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いて、<ruby>正直<rt>しょうじき</rt></ruby>かなりしんどい。",
+      "zh_TW": "連續加班，老實說真的相當吃不消。",
+      "en": "With all this continuous overtime, I'm honestly feeling really worn out."
+    },
+    "related": "⚠️ くだけた口語表現のため、上司や取引先へのフォーマルな報告には不向きです（ビジネスでは「大変です」「負担が大きいです」などを使う）。また最近の若者言葉では、推しが好きすぎて感情があふれるときに「尊すぎてしんどい」とポジティブに使うこともあります。 / 「しんどい」是比較隨性的口語說法，不適合對上司或客戶等正式商務場合使用（正式場合建議用「大変です」「負担が大きいです」）。另外在現代年輕人流行語中，看到本命太可愛、情緒滿溢時，也會正面地說「尊すぎてしんどい（太美好了受不了）」。 | 🆚 しんどい（しんどい）: 心身が重く、つらくて耐えがたい感覚に特化した口語。 / きつい（きつい）: 仕事や運動が大変、または服・靴が物理的に狭いことにも使う。 / 疲れた（つかれた）: 最も標準的で中立的な表現。軽めの疲労にも使える。 | 関連語: きつい（きつい）、だるい（だるい）、疲れる（つかれる）、残業（ざんぎょう）、限界（げんかい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0083",
+    "studentId": "0034",
+    "word": "欠かせない",
+    "reading": "かかせない",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "欠かせない",
+      "zh_TW": "不可或缺、必不可少",
+      "en": "indispensable, essential, cannot do without"
+    },
+    "example": {
+      "ja": "この<ruby>調味料<rt>ちょうみりょう</rt></ruby>は、<ruby>我<rt>わ</rt></ruby>が<ruby>家<rt>や</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>に<ruby>欠<rt>か</rt></ruby>かせない<ruby>存在<rt>そんざい</rt></ruby>だ。",
+      "zh_TW": "這個調味料，是我們家做菜不可或缺的存在。",
+      "en": "This seasoning is indispensable to our home cooking."
+    },
+    "related": "⚠️ 助詞は必ず「〜に欠かせない」を使います（❌「〜を欠かせない」）。「欠かす（省く・欠ける状態にする）」の可能形否定「欠かせない」が元になっているため、すでに否定の形になっています。 / 助詞固定搭配「〜に欠かせない」（不要誤用成「〜を欠かせない」喔！）。原形是「欠かす（省略、缺少）」加上可能形否定，本身就已經帶有「不能缺少」的意思。 | 🆚 欠かせない（かかせない）: 「それがないと困る・成り立たない」という強い必須感。 / 必要だ（ひつようだ）: 最も基本的でフラットな「要る・必要である」の表現。 / 不可欠だ（ふかけつだ）: 「欠かせない」の漢語版。論文・ニュース・ビジネス文書向けの硬い言い方。 | 関連語: 不可欠（ふかけつ）、必須（ひっす）、必要（ひつよう）、存在（そんざい）、人材（じんざい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0084",
+    "studentId": "0034",
+    "word": "スキマ時間",
+    "reading": "すきまじかん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "スキマ時間",
+      "zh_TW": "零碎時間、空檔時間",
+      "en": "spare moments, pockets of free time, gap time"
+    },
+    "example": {
+      "ja": "スキマ<ruby>時間<rt>じかん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って、ポッドキャストで<ruby>英語<rt>えいご</rt></ruby>のリスニングを<ruby>鍛<rt>きた</rt></ruby>えている。",
+      "zh_TW": "我利用零碎時間，透過 Podcast 鍛鍊英語聽力。",
+      "en": "I use my spare moments to train my English listening skills with podcasts."
+    },
+    "related": "⚠️ 漢字の「隙間時間」と意味も読み方（すきまじかん）も完全に同じです。片仮名「スキマ」で書くと軽やかで現代的・親しみやすい印象になり、アプリ紹介や勉強法の記事で特によく使われます。 / 和漢字寫法「隙間時間」意思和讀音（すきまじかん）完全相同。用片假名「スキマ」書寫會顯得更輕鬆、有現代感，因此特別常見於學習 App 廣告、效率文章或自我成長書籍的標題中。 | 🆚 スキマ時間（すきまじかん）: 予定の合間に生まれる数分〜十数分の短い空き時間。効率活用の文脈で多用。 / 空き時間（あきじかん）: 予定が入っていない時間全般。1〜2時間以上のまとまった空きにも使う。 / 暇な時間（ひまなじかん）: やることがなくて手持ち無沙汰な時間。少し退屈なニュアンスを含むこともある。 | 関連語: 隙間時間（すきまじかん）、空き時間（あきじかん）、活用する（かつようする）、有効活用（ゆうこうかつよう）、時短（じたん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0085",
+    "studentId": "0034",
+    "word": "連携する",
+    "reading": "れんけいする",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "連携する",
+      "zh_TW": "協同合作、聯動、串聯",
+      "en": "to collaborate closely, to coordinate, to integrate/link (systems)"
+    },
+    "example": {
+      "ja": "<ruby>災害<rt>さいがい</rt></ruby><ruby>発生時<rt>はっせいじ</rt></ruby>には、<ruby>行政<rt>ぎょうせい</rt></ruby>と<ruby>地域<rt>ちいき</rt></ruby><ruby>住民<rt>じゅうみん</rt></ruby>が<ruby>連携<rt>れんけい</rt></ruby>して<ruby>対応<rt>たいおう</rt></ruby>することが<ruby>重要<rt>じゅうよう</rt></ruby>だ。",
+      "zh_TW": "災害發生時，行政單位和地區居民協同合作應對是很重要的。",
+      "en": "When a disaster occurs, it is important for local authorities and residents to coordinate their response."
+    },
+    "related": "⚠️ 組織や人の「緊密なチームワーク（部署間で連携する）」だけでなく、IT・スマホ分野では「アプリ同士をつなぐ（カレンダーと連携する／アカウント連携）」という意味でも非常に頻繁に使われます。 / 除了指組織、部門間的緊密協作（部署間で連携する），在數位與 App 領域也非常常用來指「系統串聯、帳號連動」（例如：カレンダーと連携する＝與行事曆同步連動、アカウント連携＝帳號綁定）。 | 🆚 連携する（れんけいする）: 組織・部門・システム同士が密接に連絡し合って一体的に動くこと。 / 協力する（きょうりょくする）: 同じ目的のために力を合わせること。日常から仕事まで幅広く使える。 / 提携する（ていけいする）: 企業や団体同士が正式な契約・パートナーシップを結んで協力すること。 | 関連語: 協力（きょうりょく）、提携（ていけい）、連携プレー（れんけいぷれー）、部署（ぶしょ）、情報共有（じょうほうきょうゆう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0086",
+    "studentId": "0034",
+    "word": "想定する",
+    "reading": "そうていする",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "想定する",
+      "zh_TW": "假設、預想、設想",
+      "en": "to assume, to anticipate, to expect (a scenario)"
+    },
+    "example": {
+      "ja": "<ruby>地震<rt>じしん</rt></ruby>や<ruby>台風<rt>たいふう</rt></ruby>などを<ruby>想定<rt>そうてい</rt></ruby>した<ruby>避難<rt>ひなん</rt></ruby><ruby>訓練<rt>くんれん</rt></ruby>が、<ruby>毎年<rt>まいとし</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われている。",
+      "zh_TW": "學校每年都會舉行假設地震、颱風等狀況的避難演練。",
+      "en": "Evacuation drills anticipating earthquakes and typhoons are held at schools every year."
+    },
+    "related": "⚠️ 似ている言葉「想像する（そうぞうする）」は頭の中で自由に思い描くことですが、「想定する」は「実際に起こり得るケースを事前に見積もって対策を考える」という現実的・論理的なニュアンスです。日常会話では「想定内」「想定外」の形がとてもよく使われます。 / 別和「想像する（在腦中自由想像）」搞混！「想定する」帶有「事先預估可能發生的現實狀況，並據此做準備」的邏輯與務實感。日常對話中最常聽到的是「想定内（在預料之內）」和「想定外（超出預期）」。 | 🆚 想定する（そうていする）: 準備や計画のために、起こり得る状況をあらかじめ仮定すること。 / 想像する（そうぞうする）: 経験や知識をもとに頭の中で自由にイメージすること。 / 予想する（よそうする）: 試合の勝敗や天気など、未来の結果を予測すること。 | 関連語: 想定内（そうていない）、想定外（そうていがい）、予想（よそう）、想像（そうぞう）、避難訓練（ひなんくんれん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0087",
+    "studentId": "0034",
+    "word": "筆順",
+    "reading": "ひつじゅん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "筆順",
+      "zh_TW": "筆順（書寫筆畫順序；日常口語多說「書き順」）",
+      "en": "stroke order (formal/written; everyday: kakijun)"
+    },
+    "example": {
+      "ja": "<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えるときは、<ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>も<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>覚<rt>おぼ</rt></ruby>えると、<ruby>字<rt>じ</rt></ruby>がきれいに<ruby>書<rt>か</rt></ruby>けるようになる。",
+      "zh_TW": "記漢字的時候，如果連筆順一起記，就能寫出漂亮的字。",
+      "en": "When learning kanji, memorizing the stroke order along with them helps you write much neater characters."
+    },
+    "related": "⚠️ 「筆順（ひつじゅん）」と「書き順（かきじゅん）」は意味が完全に同じです。ただし、辞書や教科書の項目名など硬めの場面では「筆順」、日常会話や子どもに教える場面では「書き順」の方がずっと自然です。 / 「筆順（ひつじゅん）」和「書き順（かきじゅん）」意思完全相同！不過「筆順」偏書面正式（常見於字典、教科書標示），平常聊天或教小朋友寫字時說「書き順」會更自然。 | 🆚 筆順（ひつじゅん）: やや硬め・書き言葉。漢和辞典・教科書・書道などで使われる。 / 書き順（かきじゅん）: 日常会話で最も自然な言い方。意味は「筆順」とまったく同じ。 / 画数（かくすう）: 筆を運ぶ順番ではなく、その漢字の「合計の筆画の数」。 | 関連語: 書き順（かきじゅん）、画数（かくすう）、漢字（かんじ）、書道（しょどう）、部首（ぶしゅ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0088",
+    "studentId": "0034",
+    "word": "試す",
+    "reading": "ためす",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "試す",
+      "zh_TW": "試試看、嘗試、測試",
+      "en": "to try out, to test"
+    },
+    "example": {
+      "ja": "このアプリが<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>便利<rt>べんり</rt></ruby>かどうか、まず<ruby>無料版<rt>むりょうばん</rt></ruby>で<ruby>試<rt>ため</rt></ruby>してみることにした。",
+      "zh_TW": "我決定先用免費版試試看，這個 App 到底方不方便。",
+      "en": "I decided to try the free version first to see if this app is really useful."
+    },
+    "related": "⚠️ 文型の「〜てみる」と似ていますが、「試す」は「効果・使いやすさ・実力などを確かめる」というはっきりした目的意識があるのが特徴です。会話では「試してみる」「試しにやってみる」と組み合わせることも多いです。 / 和句型「〜てみる（試著做看看）」很像，但「試す」本身強調「有目的地去驗證效果、性能或合不合適」。口語中也很常合併說「試してみる」或「試しにやってみる」。 | 🆚 試す（ためす）: 効果・性能・実力などを検証する目的で実際にやってみること。 / 試着する（しちゃくする）: 買う前に服や靴を身につけてサイズ感を試すこと。 / 試食する（ししょくする）: 味を確かめるために食品を少し食べてみること。 | 関連語: 試しに（ためしに）、試食（ししょく）、試着（しちゃく）、お試し（おためし）、実力（じつりょく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0089",
+    "studentId": "0034",
+    "word": "履歴",
+    "reading": "りれき",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "履歴",
+      "zh_TW": "紀錄（瀏覽／購買紀錄等）、經歷",
+      "en": "history (log/record), personal background"
+    },
+    "example": {
+      "ja": "スマホのブラウザの<ruby>検索<rt>けんさく</rt></ruby><ruby>履歴<rt>りれき</rt></ruby>を、たまに<ruby>整理<rt>せいり</rt></ruby>して<ruby>削除<rt>さくじょ</rt></ruby>している。",
+      "zh_TW": "我偶爾會整理並刪除手機瀏覽器的搜尋紀錄。",
+      "en": "I occasionally organize and delete the search history on my smartphone browser."
+    },
+    "related": "⚠️ 台湾華語の「履歷」は就職用の履歴書を思い浮かべやすいですが、日本語で「履歴」単体で使うとスマホやPCの「検索履歴・閲覧履歴・購入履歴・通話履歴」などデジタル上の操作ログを指すことが非常に多いです。就職用の書類は必ず「履歴書（りれきしょ）」と言います。 / 中文的「履歷」通常先聯想到求職履歷表，但日文單獨說「履歴」時，非常常用來指手機或電腦的數位紀錄（如検索履歴＝搜尋紀錄、購入履歴＝購買紀錄、通話履歴＝通話紀錄）！求職用的履歷表則一定要說「履歴書（りれきしょ）」。 | 🆚 履歴（りれき）: 検索・購入・通話など過去の操作ログや経歴の記録全般。 / 履歴書（りれきしょ）: 就職・アルバイト応募時に提出する学歴・職歴をまとめた書類。 / 記録（きろく）: 出来事や数値を書き残すこと全般（スポーツ記録、会議の記録など）。 | 関連語: 履歴書（りれきしょ）、検索履歴（けんさくりれき）、購入履歴（こうにゅうりれき）、通話履歴（つうわりれき）、経歴（けいれき）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0090",
+    "studentId": "0034",
+    "word": "教材",
+    "reading": "きょうざい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "教材",
+      "zh_TW": "教材、學習材料",
+      "en": "teaching materials, learning resources"
+    },
+    "example": {
+      "ja": "この<ruby>日本語<rt>にほんご</rt></ruby><ruby>教材<rt>きょうざい</rt></ruby>は、<ruby>初心者<rt>しょしんしゃ</rt></ruby>にもわかりやすく<ruby>作<rt>つく</rt></ruby>られている。",
+      "zh_TW": "這套日語教材設計得連初學者也很容易理解。",
+      "en": "This Japanese learning material is designed to be easy to understand even for beginners."
+    },
+    "related": "⚠️ 「教科書（きょうかしょ）」は学校などで使う製本された本を指しますが、「教材（きょうざい）」は本だけでなくプリント・動画・音声・学習アプリなど、学ぶためのツール全般を含む広い言葉です。 / 「教科書（課本）」主要指紙本教科書籍，而「教材」的範圍廣得多，包含講義、影片、音檔、線上課程與學習 App 等所有教學與自學資源。 | 🆚 教材（きょうざい）: 本・プリント・動画・アプリなど学習に使う素材全般。 / 教科書（きょうかしょ）: 学校や講座で基本の軸として使うテキスト本。 / 参考書（さんこうしょ）: 受験や資格試験の自習・補強のために使う解説本。 | 関連語: 教科書（きょうかしょ）、参考書（さんこうしょ）、問題集（もんだいしゅう）、オンライン教材（おんらいんきょうざい）、デジタル教材（でじたるきょうざい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0091",
+    "studentId": "0034",
+    "word": "責任",
+    "reading": "せきにん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "責任",
+      "zh_TW": "責任",
+      "en": "responsibility, accountability"
+    },
+    "example": {
+      "ja": "プロジェクトが<ruby>失敗<rt>しっぱい</rt></ruby>した<ruby>場合<rt>ばあい</rt></ruby>、<ruby>誰<rt>だれ</rt></ruby>が<ruby>責任<rt>せきにん</rt></ruby>を<ruby>取<rt>と</rt></ruby>るのか、<ruby>事前<rt>じぜん</rt></ruby>にはっきりさせておくべきだ。",
+      "zh_TW": "如果專案失敗的話，應該事先明確好由誰來承擔責任。",
+      "en": "We should make it clear in advance who will take responsibility if the project fails."
+    },
+    "related": "⚠️ 組み合わせる動詞でニュアンスが大きく変わるので要注意！「責任を取る」＝失敗・トラブル後に謝罪や辞任などで後始末をつける（事後）、「責任を果たす」＝任された役割をきちんとやり遂げる（前向き・事前〜完遂）。 / 搭配不同動詞時語氣差異很大，務必區分！「責任を取る」是「出事、失敗之後承擔後果（如道歉、辭職、賠償）」；「責任を果たす」則是「好好完成被交付的任務、盡到本分」，帶有正面語感。 | 🆚 責任を取る（せきにんをとる）: ミスや失敗が起きた後に、謝罪・賠償・辞任などで落とし前をつける。 / 責任を果たす（せきにんをはたす）: 任された仕事や義務を最後までしっかりやり遂げる（ポジティブ）。 / 義務（ぎむ）: 法律やルールによって必ず行わなければならないこと。 | 関連語: 責任者（せきにんしゃ）、責任感（せきにんかん）、無責任（むせきにん）、自己責任（じこせきにん）、義務（ぎむ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0092",
+    "studentId": "0034",
+    "word": "個別",
+    "reading": "こべつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "個別",
+      "zh_TW": "個別、單獨、一對一",
+      "en": "individual, separate, one-on-one, customized"
+    },
+    "example": {
+      "ja": "この<ruby>塾<rt>じゅく</rt></ruby>では、<ruby>生徒<rt>せいと</rt></ruby><ruby>一人<rt>ひとり</rt></ruby>ひとりのレベルに<ruby>合<rt>あ</rt></ruby>わせて<ruby>個別<rt>こべつ</rt></ruby>に<ruby>指導<rt>しどう</rt></ruby>してくれる。",
+      "zh_TW": "這間補習班會配合每個學生的程度，進行個別指導。",
+      "en": "This cram school provides individualized instruction tailored to each student's level."
+    },
+    "related": "⚠️ 「個別（こべつ）」は「一人ひとり・一件ごとに分けて対応する」というやり方に焦点があり、「個人（こじん）」は「会社や団体ではなく1人の人間」という主体を指します。副詞的に使うときは「個別に連絡します」のように「に」をつけます。 / 「個別」著重於「針對每個人、每件事分別處理的方式」，而「個人」則指相對於公司或團體的「單獨一個人」。當副詞用時要加「に」，例如「個別に連絡します（個別聯繫）」。 | 🆚 個別（こべつ）: 一つひとつ・一人ひとりに分けて別々に対応すること。 / 団体（だんたい）: 複数の人が集まったグループ・まとまり（対義語的）。 / 一括（いっかつ）: 分けずに全部まとめて一度に処理・支払いすること。 | 関連語: 個別指導（こべつしどう）、個別面談（こべつめんだん）、団体（だんたい）、個人（こじん）、一括（いっかつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0093",
+    "studentId": "0034",
+    "word": "決済",
+    "reading": "けっさい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "決済",
+      "zh_TW": "結帳、付款、支付（交易結算）",
+      "en": "payment, settlement (of a transaction)"
+    },
+    "example": {
+      "ja": "このお<ruby>店<rt>みせ</rt></ruby>ではクレジットカードだけでなく、スマホでのキャッシュレス<ruby>決済<rt>けっさい</rt></ruby>も<ruby>利用<rt>りよう</rt></ruby>できる。",
+      "zh_TW": "這間店不只可以用信用卡，也可以用手機進行無現金支付。",
+      "en": "At this shop, you can use not only credit cards but also smartphone cashless payment."
+    },
+    "related": "⚠️ そっくりな言葉に要注意！「決済（けっさい）」＝買い物の支払い処理、「決算（けっさん）」＝会社の年間・四半期の財務まとめ、「決裁（けっさい・同音）」＝上司が書類に正式な承認印を押すこと。漢字と意味をしっかり区別しましょう。 / 小心三個極易混淆的詞！「決済（けっさい）」是買東西刷卡或電子支付的「付款結算」；「決算（けっさん）」是公司年度財務「結算」；「決裁（けっさい，同音！）」則是主管在公文上簽核「批准」。 | 🆚 決済（けっさい）: 商品購入やサービスの支払い処理を完了させること。 / 決算（けっさん）: 企業や団体が一定期間の収入・支出・利益をまとめること。 / 会計（かいけい）: レストランやお店でレジの支払いをすること（より日常的）。 | 関連語: キャッシュレス決済（きゃっしゅれすけっさい）、電子決済（でんしけっさい）、決算（けっさん）、決裁（けっさい）、会計（かいけい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0094",
+    "studentId": "0034",
+    "word": "進捗",
+    "reading": "しんちょく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "進捗",
+      "zh_TW": "進度、進展",
+      "en": "progress, status (of work or a project)"
+    },
+    "example": {
+      "ja": "<ruby>週<rt>しゅう</rt></ruby>に<ruby>一度<rt>いちど</rt></ruby>、チーム<ruby>全員<rt>ぜんいん</rt></ruby>でプロジェクトの<ruby>進捗<rt>しんちょく</rt></ruby>を<ruby>共有<rt>きょうゆう</rt></ruby>するミーティングを<ruby>行<rt>おこな</rt></ruby>っている。",
+      "zh_TW": "我們每週舉行一次會議，讓團隊全員共享專案進度。",
+      "en": "Once a week, we hold a meeting with the whole team to share project progress."
+    },
+    "related": "⚠️ 「捗」の読み方に要注意！「しんほ」ではなく「しんちょく」と読みます。ビジネスでは超定番の重要語ですが、プライベートな会話で友達に使うと少し仕事っぽく硬いため、日常では「進み具合（すすみぐあい）」「どこまで進んだ？」と言うのが自然です。 / 小心「捗」的讀音！要唸作「しんちょく」，不要誤唸成「しんほ」喔！在職場上是超高頻率單字，但跟朋友私下聊天時用會顯得太像開會，日常口語說「進み具合（進展狀況）」或「どこまで進んだ？（進度到哪了？）」更自然。 | 🆚 進捗（しんちょく）: 仕事やプロジェクトが計画に対してどれくらい進んでいるか（ビジネス定番）。 / 進展（しんてん）: 停滞していた状況や交渉・関係などが前へ動くこと。 / 進み具合（すすみぐあい）: 「進捗」のやさしい口語表現。普段の会話で自然。 | 関連語: 進捗状況（しんちょくじょうきょう）、進捗報告（しんちょくほうこく）、進捗管理（しんちょくかんり）、進展（しんてん）、納期（のうき）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0095",
+    "studentId": "0034",
+    "word": "添削",
+    "reading": "てんさく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "添削",
+      "zh_TW": "批改、修改、潤飾",
+      "en": "correction, proofreading and editing (of writing)"
+    },
+    "example": {
+      "ja": "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>作文<rt>さくぶん</rt></ruby>を<ruby>書<rt>か</rt></ruby>いたら、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>添削<rt>てんさく</rt></ruby>してもらうようにしている。",
+      "zh_TW": "我習慣寫完日語作文後，就請老師幫忙批改。",
+      "en": "Whenever I write a Japanese essay, I make a habit of having my teacher correct it."
+    },
+    "related": "⚠️ 先生や編集者など専門知識のある人が、文章の良い点・誤りを見つけて具体的に直してあげること。自分の文章を自分で読み返して直す場合は「添削する」とは言わず、「見直す（みなおす）」「推敲する（すいこうする）」を使います。 / 「添削」強調由老師、編輯等專業人士仔細檢查文章並給予具體修改建議。如果是自己重看並修改自己的文章，通常不說「添削」，而是用「見直す（重新檢查）」或「推敲する（推敲潤飾）」。 | 🆚 添削（てんさく）: 先生やプロが作文・小論文・履歴書などをチェックして直すこと。 / 校正（こうせい）: 出版物や記事の誤字脱字・事実誤認などをチェックすること。 / 直す（なおす）: 間違いを修正する最も日常的で広い言い方。 | 関連語: 作文（さくぶん）、校正（こうせい）、推敲（すいこう）、修正（しゅうせい）、見直す（みなおす）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0096",
+    "studentId": "0034",
+    "word": "向いている",
+    "reading": "むいている",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-25",
+    "meaning": {
+      "ja": "向いている",
+      "zh_TW": "適合（某份工作、角色等）",
+      "en": "to be suited for, to be cut out for"
+    },
+    "example": {
+      "ja": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>細<rt>こま</rt></ruby>かい<ruby>作業<rt>さぎょう</rt></ruby>が<ruby>得意<rt>とくい</rt></ruby>なので、<ruby>経理<rt>けいり</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>に<ruby>向<rt>む</rt></ruby>いていると<ruby>思<rt>おも</rt></ruby>う。",
+      "zh_TW": "她擅長細膩的工作，我覺得她很適合做會計。",
+      "en": "She's good at detailed work, so I think she's well suited for accounting."
+    },
+    "related": "⚠️ 「〜に向いている／〜には向いていない」と助詞「に」を使います。人の性格や適性が仕事・役割に合致するかを表すときに最適で、服のサイズや食べ物の味の相性には通常「合う（あう）」を使います。また「向く」には「南を向いている（面朝南方）」という物理的な向きの意味もあります。 / 助詞固定用「〜に向いている／〜には向いていない」。專門用來描述一個人的性格或特質適不適合某份工作、角色或活動；若是衣服尺寸、口味或兩人合不合拍，則常用「合う（あう）」。另外「向く」本義也有「面向某個方向（如：南を向いている）」的意思。 | 🆚 向いている（むいている）: 性格や能力の適性が、ある仕事・役割に合っている状態。 / 向いていない（むいていない）: 否定形。その仕事や役割に適性がないと感じる状態。 / 合う（あう）: 服のサイズ・味・職場の雰囲気・人間関係など幅広く「しっくりくる」。 | 関連語: 向いていない（むいていない）、向き不向き（むきふむき）、適性（てきせい）、得意（とくい）、合う（あう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0097",
+    "studentId": "0034",
+    "word": "満足していない",
+    "reading": "まんぞくしていない",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-22",
+    "meaning": {
+      "ja": "満足していない",
+      "zh_TW": "不滿足、不太滿意",
+      "en": "not satisfied, unsatisfied"
+    },
+    "example": {
+      "ja": "<ruby>給料<rt>きゅうりょう</rt></ruby>には<ruby>満足<rt>まんぞく</rt></ruby>しているが、<ruby>人間<rt>にんげん</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>にはあまり<ruby>満足<rt>まんぞく</rt></ruby>していない。",
+      "zh_TW": "對薪水算滿意，但對人際關係不太滿意。",
+      "en": "I'm satisfied with my salary, but I'm not very satisfied with the workplace relationships."
+    },
+    "related": "⚠️ 人の気持ちとして「今満足していない」と言うとき、❌「満足じゃない」は少し硬く不自然に聞こえます。必ず動詞の状態形「満足している／満足していない」を使い、対象には助詞「に」をつけましょう（〜に満足していない）。 / 表達人當下的心情「不滿意」時，說「満足じゃない」會顯得生硬不自然！務必使用動詞狀態形「満足している／満足していない」，且對象助詞搭配「に」（〜に満足していない）。 | 🆚 満足していない（まんぞくしていない）: 自分の気持ちとして今満足という状態にない最も自然な表現。 / 不満がある（ふまんがある）: 「満足していない」より一歩進んで、明確な不平・文句があるニュアンス。 / 納得していない（なっとくしていない）: 理由や決定を心から受け入れられずに引っかかっていること。 | 関連語: 満足する（まんぞくする）、不満（ふまん）、納得する（なっとくする）、満足度（まんぞくど）、自己満足（じこまんぞく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0098",
+    "studentId": "0034",
+    "word": "役職",
+    "reading": "やくしょく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-22",
+    "meaning": {
+      "ja": "役職",
+      "zh_TW": "職位、職稱（尤指管理職位）",
+      "en": "job title, official post, managerial position"
+    },
+    "example": {
+      "ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>入社<rt>にゅうしゃ</rt></ruby><ruby>5年目<rt>ごねんめ</rt></ruby>にして、<ruby>初<rt>はじ</rt></ruby>めて<ruby>役職<rt>やくしょく</rt></ruby>に<ruby>就<rt>つ</rt></ruby>いた。",
+      "zh_TW": "他進公司第 5 年，第一次就任了管理職位。",
+      "en": "In his fifth year at the company, he took on a managerial position for the first time."
+    },
+    "related": "⚠️ 会社・組織内で責任や権限を伴うポジション（係長・課長・部長など）を指すことが多く、作家・教授・インフルエンサーなど対外的な肩書き全般を指す「肩書き（かたがき）」より範囲が限定的です。動詞は「役職に就く（つく）」が定番です。 / 「役職」多半特指公司或組織內部帶有管理權責的職位（如課長、部長等）；若是對外泛指各種身分頭銜（如作家、教授、網紅等），則用範圍更廣的「肩書き（かたがき）」。常用動詞是「役職に就く（就任職位）」。 | 🆚 役職（やくしょく）: 会社や組織の中で管理責任・権限を持つポジション（課長・部長など）。 / 肩書き（かたがき）: 名刺やプロフィールに書く対外的な身分・称号全般。 / 職種（しょくしゅ）: 営業・エンジニア・事務など「仕事の内容の種類」。 | 関連語: 肩書き（かたがき）、管理職（かんりしょく）、役職手当（やくしょくてあて）、昇進（しょうしん）、平社員（ひらしゃいん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0099",
+    "studentId": "0034",
+    "word": "架空",
+    "reading": "かくう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-22",
+    "meaning": {
+      "ja": "架空",
+      "zh_TW": "虛構、架空",
+      "en": "fictional, imaginary, fabricated"
+    },
+    "example": {
+      "ja": "この<ruby>小説<rt>しょうせつ</rt></ruby>に<ruby>出<rt>で</rt></ruby>てくる<ruby>街<rt>まち</rt></ruby>は、<ruby>実在<rt>じつざい</rt></ruby>する<ruby>場所<rt>ばしょ</rt></ruby>ではなく<ruby>架空<rt>かくう</rt></ruby>の<ruby>設定<rt>せってい</rt></ruby>だ。",
+      "zh_TW": "這部小說裡出現的城鎮，並非真實存在的地方，而是虛構的設定。",
+      "en": "The town that appears in this novel isn't a real place, but a fictional setting."
+    },
+    "related": "⚠️ 小説や映画では「架空の人物・世界」と中立的・創作的に使いますが、ニュースや防犯では「架空請求（存在しない利用料を請求する詐欺）」「架空の取引」のように違法・詐欺の文脈でもよく出ます。文脈でニュアンスが変わるので注意しましょう。 / 在小說、電影中是中性的創作詞彙（如「架空の人物＝虛構人物」），但在新聞或防詐騙話題中，常出現負面／違法的「架空請求（假帳單詐騙）」「架空の取引（虛假交易）」，語氣會依情境不同而改變。 | 🆚 架空（かくう）: 現実には存在せず、創作や偽造で作られたもの。 / 実在（じつざい）: 実際にこの世に存在すること（対義語）。 / 空想（くうそう）: 現実離れしたことを頭の中で楽しく思い描く行為。 | 関連語: 実在（じつざい）、架空請求（かくうせいきゅう）、フィクション（ふぃくしょん）、空想（くうそう）、設定（せってい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0100",
+    "studentId": "0034",
+    "word": "候補",
+    "reading": "こうほ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-22",
+    "meaning": {
+      "ja": "候補",
+      "zh_TW": "候選（人）、人選、備選方案",
+      "en": "candidate, contender, option"
+    },
+    "example": {
+      "ja": "<ruby>今回<rt>こんかい</rt></ruby>の<ruby>大会<rt>たいかい</rt></ruby>では、<ruby>彼女<rt>かのじょ</rt></ruby>が<ruby>優勝<rt>ゆうしょう</rt></ruby><ruby>候補<rt>こうほ</rt></ruby>の<ruby>一人<rt>ひとり</rt></ruby>として<ruby>注目<rt>ちゅうもく</rt></ruby>されている。",
+      "zh_TW": "這次大賽中，她被視為冠軍候補之一而受到矚目。",
+      "en": "In this tournament, she is attracting attention as one of the top contenders for the championship."
+    },
+    "related": "⚠️ 選挙や大会の「候補者・優勝候補」だけでなく、日常会話でレストランや旅行先を複数ピックアップするときにも「旅行の候補が3つある」のように気軽に使える万能ワードです。動詞は「候補に挙がる（あがる）」「候補に挙げる」が定番です。 / 不只用在比賽的「優勝候補（奪冠熱門）」或選舉的「候補者」，日常和朋友挑餐廳、選旅遊景點時說「旅行の候補が3つある（有三個候選地點）」也非常自然好用！常用搭配是「候補に挙がる（被列為候選）」。 | 🆚 候補（こうほ）: 選ばれる可能性がある有力な人選・プラン（人にも物・日程にも使える）。 / 選択肢（せんたくし）: 選べる複数の案そのもの。「候補」より客観的で機械的な響き。 / 有力（ゆうりょく）: 勝つ・選ばれる可能性が特に高いこと（例：有力候補）。 | 関連語: 候補者（こうほしゃ）、優勝候補（ゆうしょうこうほ）、第一候補（だいいちこうほ）、候補日（こうほび）、立候補（りっこうほ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0101",
+    "studentId": "0034",
+    "word": "脳卒中",
+    "reading": "のうそっちゅう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-29",
+    "meaning": {
+      "ja": "脳卒中",
+      "zh_TW": "腦中風",
+      "en": "stroke (cerebrovascular accident)"
+    },
+    "example": {
+      "ja": "<ruby>父<rt>ちち</rt></ruby>は<ruby>数年前<rt>すうねんまえ</rt></ruby>に<ruby>脳卒中<rt>のうそっちゅう</rt></ruby>で<ruby>倒<rt>たお</rt></ruby>れたが、リハビリのおかげで<ruby>日常<rt>にちじょう</rt></ruby><ruby>生活<rt>せいかつ</rt></ruby>に<ruby>支障<rt>ししょう</rt></ruby>はない。",
+      "zh_TW": "父親幾年前因腦中風倒下，但多虧復健，日常生活沒有障礙。",
+      "en": "My father collapsed from a stroke several years ago, but thanks to rehabilitation, it doesn't affect his daily life."
+    },
+    "related": "⚠️ 「卒中」は促音になって「のうそっちゅう」と読みます（❌のうそつちゅう）。また「脳卒中」は総称で、血管が詰まる「脳梗塞（のうこうそく）」と血管が破れる「脳出血（のうしゅっけつ）」の両方を含みます。 / 讀音會促音化唸作「のうそっちゅう」，不是「のうそつちゅう」喔！此外「脳卒中」是統稱，包含血管阻塞的「脳梗塞（腦梗塞）」與血管破裂的「脳出血（腦出血）」。 | 🆚 脳卒中（のうそっちゅう）: 脳の血管トラブルによる病気の総称（脳梗塞・脳出血などを含む）。 / 脳梗塞（のうこうそく）: 脳の血管が詰まって血流が止まるタイプの脳卒中。 / 脳出血（のうしゅっけつ）: 脳の血管が破れて出血するタイプの脳卒中。 | 関連語: 脳梗塞（のうこうそく）、脳出血（のうしゅっけつ）、高血圧（こうけつあつ）、リハビリ（りはびり）、後遺症（こういしょう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0102",
+    "studentId": "0034",
+    "word": "老人ホーム",
+    "reading": "ろうじんほーむ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-29",
+    "meaning": {
+      "ja": "老人ホーム",
+      "zh_TW": "養老院、安養中心",
+      "en": "nursing home, retirement home, senior care facility"
+    },
+    "example": {
+      "ja": "<ruby>一人<rt>ひとり</rt></ruby><ruby>暮<rt>ぐ</rt></ruby>らしの<ruby>祖母<rt>そぼ</rt></ruby>が<ruby>心配<rt>しんぱい</rt></ruby>なので、<ruby>家族<rt>かぞく</rt></ruby>で<ruby>老人<rt>ろうじん</rt></ruby>ホームへの<ruby>入居<rt>にゅうきょ</rt></ruby>を<ruby>検討<rt>けんとう</rt></ruby>している。",
+      "zh_TW": "因為擔心獨居的祖母，家人正在考慮讓她入住養老院。",
+      "en": "Because we're worried about my grandmother living alone, our family is considering moving her into a nursing home."
+    },
+    "related": "⚠️ 「老人ホーム」は泊まり込みで暮らす施設を指し、昼間だけ通って夕方自宅へ帰る施設は「デイサービス（通所介護）」と呼んで区別します。福祉・行政の正式な場面では「高齢者施設」「介護施設」という表現もよく使われます。 / 「老人ホーム」指高齡者長期入住生活的機構；如果是白天去活動照護、晚上回自己家住的日照中心，日文會稱為「デイサービス」。在正式福祉或新聞場合也常用「高齢者施設」「介護施設」。 | 🆚 老人ホーム（ろうじんほーむ）: 高齢者が入居して暮らす施設を指す日常的な総称。 / 介護施設（かいごしせつ）: 入居型だけでなく通い型も含めた介護サービス施設全般のやや硬い呼び方。 / デイサービス（でいさーびす）: 自宅から昼間だけ通って食事・入浴・レクリエーションを受ける施設。 | 関連語: 介護施設（かいごしせつ）、入居（にゅうきょ）、デイサービス（でいさーびす）、高齢者（こうれいしゃ）、介護（かいご）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0103",
+    "studentId": "0034",
+    "word": "敬老の日",
+    "reading": "けいろうのひ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-29",
+    "meaning": {
+      "ja": "敬老の日",
+      "zh_TW": "敬老節",
+      "en": "Respect for the Aged Day (Japanese national holiday)"
+    },
+    "example": {
+      "ja": "<ruby>敬老<rt>けいろう</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>には、<ruby>毎年<rt>まいとし</rt></ruby><ruby>孫<rt>まご</rt></ruby>たちが<ruby>祖父母<rt>そふぼ</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れて<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>食事<rt>しょくじ</rt></ruby>をする。",
+      "zh_TW": "每年敬老節，孫子孫女們都會去祖父母家探望並一起吃飯。",
+      "en": "On Respect for the Aged Day, the grandchildren visit their grandparents' house every year to eat together."
+    },
+    "related": "⚠️ 以前は9月15日固定でしたが、現在はハッピーマンデー制度により「毎年9月の第3月曜日」です。年によって日付が変わる（9月15日〜21日の間）ので気をつけましょう。 / 以前固定是 9 月 15 日，但現在配合日本「快樂星期一制度」，改為「每年 9 月的第 3 個星期一」，每年的實際日期會在 9 月 15 日到 21 日之間變動。 | 🆚 敬老の日（けいろうのひ）: 9月第3月曜日。祖父母や高齢者を敬い長寿を祝う日本の祝日。 / 母の日（ははのひ）: 5月第2日曜日。母親に感謝を伝える日（祝日ではない）。 / こどもの日（こどものひ）: 5月5日。子どもの成長と幸福を願う日本の国民の祝日。 | 関連語: 祝日（しゅくじつ）、祖父母（そふぼ）、長寿（ちょうじゅ）、連休（れんきゅう）、感謝（かんしゃ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0104",
+    "studentId": "0034",
+    "word": "家系",
+    "reading": "かけい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-29",
+    "meaning": {
+      "ja": "家系",
+      "zh_TW": "家系、家族血統、世家",
+      "en": "family lineage, family line, pedigree"
+    },
+    "example": {
+      "ja": "うちは<ruby>代々<rt>だいだい</rt></ruby><ruby>教師<rt>きょうし</rt></ruby>の<ruby>家系<rt>かけい</rt></ruby>で、<ruby>両親<rt>りょうしん</rt></ruby>も<ruby>祖父母<rt>そふぼ</rt></ruby>も<ruby>学校<rt>がっこう</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>だった。",
+      "zh_TW": "我們家是世代教師世家，父母和祖父母都是學校老師。",
+      "en": "We come from a family of teachers—both my parents and my grandparents were schoolteachers."
+    },
+    "related": "⚠️ 同じ漢字「家系」でも、読み方でまったく別の意味になるので大注意！「かけい」＝家族の血統・世家、「いえけい」＝横浜発祥の濃厚とんこつ醤油ラーメンの系統（家系ラーメン）！会話では文脈でしっかり見分けましょう。 / 同一個漢字「家系」有兩種完全不同的讀音與意思，超級容易搞混！「かけい」＝家族血脈、世家；「いえけい」＝橫濱發源的濃厚豚骨醬油拉麵流派（家系拉麵）！務必依上下文判斷。 | 🆚 家系（かけい）: 先祖から代々続く家族の血筋・つながり。 / 家系ラーメン（いえけいらーめん）: 読み方が「いえけい」。横浜発祥の豚骨醤油ラーメンの流派。 / 家柄（いえがら）: その家の社会的な格式や伝統的な評判に焦点がある言葉。 | 関連語: 家系図（かけいず）、先祖（せんぞ）、代々（だいだい）、家柄（いえがら）、血筋（ちすじ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0105",
+    "studentId": "0034",
+    "word": "本性",
+    "reading": "ほんしょう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-29",
+    "meaning": {
+      "ja": "本性",
+      "zh_TW": "本性、真面目",
+      "en": "true nature, true colors"
+    },
+    "example": {
+      "ja": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>優<rt>やさ</rt></ruby>しいふりをしているが、お<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むと<ruby>本性<rt>ほんしょう</rt></ruby>が<ruby>現<rt>あらわ</rt></ruby>れて<ruby>態度<rt>たいど</rt></ruby>が<ruby>急変<rt>きゅうへん</rt></ruby>する。",
+      "zh_TW": "他平常裝得很溫柔，但一喝酒就會露出本性，態度突然大變。",
+      "en": "He pretends to be nice normally, but once he drinks, his true colors show and his attitude changes completely."
+    },
+    "related": "⚠️ 読み方は「ほんしょう」（❌ほんせい）。ほとんどの場合「普段は隠していた悪い一面・ずるい性格が表に出る」というネガティブな文脈で使われます。なお、似た言葉「正体（しょうたい）」は「本当の身分・誰か」に焦点があります。 / 讀音是「ほんしょう」（不是「ほんせい」喔！）。幾乎都用在負面情境，指「平常隱藏起來的陰暗面或真實壞脾氣露了出來」。近義詞「正体（しょうたい）」則側重於「真實身分」而非性格。 | 🆚 本性（ほんしょう）: 普段隠している「本来の性格・裏の顔」。主にネガティブな意味。 / 正体（しょうたい）: 隠されていた「本当の身分・中身」（例：犯人の正体）。 / 本音（ほんね）: 建前ではなく「心の中で本当に思っていること」。中立的。 | 関連語: 正体（しょうたい）、本音（ほんね）、本性を現す（ほんしょうをあらわす）、裏表（うらおもて）、素顔（すがお）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0106",
+    "studentId": "0034",
+    "word": "1日目",
+    "reading": "いちにちめ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "1日目",
+      "zh_TW": "第一天、首日",
+      "en": "Day 1, the first day"
+    },
+    "example": {
+      "ja": "<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>1日目<rt>いちにちめ</rt></ruby>は、ホテルにチェックインしてから<ruby>近<rt>ちか</rt></ruby>くを<ruby>散策<rt>さんさく</rt></ruby>した。",
+      "zh_TW": "旅行的第一天，辦理好飯店入住後在附近悠閒散了步。",
+      "en": "On Day 1 of the trip, after checking into the hotel, I strolled around the neighborhood."
+    },
+    "related": "⚠️ 読み方の超重要ミスに注意！1日目は必ず「いちにちめ」と読み、❌「ついたちめ」とは言いません（「ついたち」は毎月1日の日付専用）。なお、2日目は「ふつかめ」、3日目は「みっかめ」になります。 / 超級容易唸錯的陷阱！「1日目」一定要唸作「いちにちめ」，絕對不能唸「ついたちめ」（「ついたち」只能用來講每個月的 1 號）！而 2 日目是「ふつかめ」、3 日目是「みっかめ」。 | 🆚 1日目（いちにちめ）: 複数日続く日程を順番に数える「第1日」。個人的な旅行・習慣にも自然。 / 初日（しょにち）: 映画公開・公演・セールなど公的なイベントが幕を開ける第1日。 / 1日（ついたち）: カレンダー上の「毎月1日」という日付。 | 関連語: 初日（しょにち）、2日目（ふつかめ）、最終日（さいしゅうび）、旅程（りょてい）、日程（にってい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0107",
+    "studentId": "0034",
+    "word": "初日",
+    "reading": "しょにち",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "初日",
+      "zh_TW": "開幕第一天、首日、上映首日（讀「はつひ」時：元旦第一道曙光）",
+      "en": "opening day, first day (of an event/run/sale); (read hatsuhi) first sunrise of the New Year"
+    },
+    "example": {
+      "ja": "<ruby>話題<rt>わだい</rt></ruby>のアニメ<ruby>映画<rt>えいが</rt></ruby>の<ruby>初日<rt>しょにち</rt></ruby><ruby>舞台<rt>ぶたい</rt></ruby><ruby>挨拶<rt>あいさつ</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってきた。",
+      "zh_TW": "我去看話題動畫電影的上映首日映前見面會了。",
+      "en": "I went to see the opening-day stage greeting for the buzzed-about anime movie."
+    },
+    "related": "⚠️ 読み方が2つあります！イベントや公演・セールの第1日は「しょにち」、元旦の朝日は「はつひ（主に「初日の出（はつひので）」）」と読みます。また、個人的なダイエットや普段の旅行には少し大げさなので、その場合は「1日目（いちにちめ）」を使いましょう。 / 有兩種讀音！電影上映、演唱會、特賣會等活動開幕第一天讀作「しょにち」；元旦第一道曙光則讀作「はつひ」（多說「初日の出」）。另外，若是個人減肥或普通私人旅行說「初日」會有點太隆重，改用「1日目」更自然。 | 🆚 初日（しょにち）: 公演・映画・セール・大会などがスタートする「幕開けの第1日」。 / 1日目（いちにちめ）: 日数カウントとしての第1日。個人的な予定や旅行に幅広く使える。 / 千秋楽（せんしゅうらく）: 舞台・公演・相撲などの「最終日」（初日の対義語）。 | 関連語: 公開初日（こうかいしょにち）、千秋楽（せんしゅうらく）、初日の出（はつひので）、開幕（かいまく）、大盛況（だいせいきょう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0108",
+    "studentId": "0034",
+    "word": "仕事納めの日",
+    "reading": "しごとおさめのひ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "仕事納めの日",
+      "zh_TW": "年末最後一個工作日、歲末收工日",
+      "en": "last working day of the year"
+    },
+    "example": {
+      "ja": "<ruby>仕事<rt>しごと</rt></ruby><ruby>納<rt>おさ</rt></ruby>めの<ruby>日<rt>ひ</rt></ruby>は、<ruby>午前中<rt>ごぜんちゅう</rt></ruby>にオフィスを<ruby>大掃除<rt>おおそうじ</rt></ruby>して、<ruby>午後<rt>ごご</rt></ruby>は<ruby>打<rt>う</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げをする。",
+      "zh_TW": "在年末最後一個工作日，上午會把辦公室大掃除，下午則舉行收工聚餐。",
+      "en": "On the last working day of the year, we thoroughly clean the office in the morning and have a wrap-up party in the afternoon."
+    },
+    "related": "⚠️ 「納め」の読み方は「おさめ」（❌のうめ）。日常会話では短く「仕事納め」と言うことも非常に多いです（例：「明日が仕事納めです」）。年明け最初の出勤日は「仕事始め（しごとはじめ）」と言います。 / 「納め」要唸作「おさめ」（不要唸成「のうめ」喔！）。日常對話中很常簡稱「仕事納め」（例如：「明日が仕事納めです＝明天是今年最後一天上班」）。新年假期結束後的開工日則叫「仕事始め（しごとはじめ）」。 | 🆚 仕事納め（しごとおさめ）: その年の仕事をすべて終える年末の最終営業日。 / 仕事始め（しごとはじめ）: お正月休み明けの、新年最初の出勤日（通常1月4日ごろ）。 / 納会（のうかい）: 仕事納めの日に社内で行う年末の締めくくりの会食・茶話会。 | 関連語: 仕事納め（しごとおさめ）、仕事始め（しごとはじめ）、大掃除（おおそうじ）、納会（のうかい）、年末年始（ねんまつねんし）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0109",
+    "studentId": "0034",
+    "word": "ノルマ",
+    "reading": "のるま",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "ノルマ",
+      "zh_TW": "業績責任額、定額指標、硬性任務量",
+      "en": "quota, mandatory target, assigned workload"
+    },
+    "example": {
+      "ja": "<ruby>今月<rt>こんげつ</rt></ruby>の<ruby>営業<rt>えいぎょう</rt></ruby>ノルマを<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>達成<rt>たっせい</rt></ruby>することができて、<ruby>安心<rt>あんしん</rt></ruby>した。",
+      "zh_TW": "順利達成了這個月的業務業績配額，總算鬆了一口氣。",
+      "en": "I was relieved that I safely met this month's sales quota."
+    },
+    "related": "⚠️ よくセットで使う動詞「ノルマを課す」の「課す」は「かす」と読みます（読み間違いに注意）。また、「目標（もくひょう）」が前向き・自主的なニュアンスなのに対し、「ノルマ」は「達成しないと怒られる・評価が下がる」という義務感やプレッシャーが強く伴います。 / 常見搭配動詞「ノルマを課す（指派／設定硬性指標）」的「課す」要讀作「かす」，注意別唸錯喔！另外，「目標」語感較正面自主，而「ノルマ」帶有很強的強制性與業績壓力感。 | 🆚 ノルマ（のるま）: 必ず達成しなければならない強制力・プレッシャーの強い割当量。 / 目標（もくひょう）: 目指すゴール全般。前向き・中立的な響き。 / 課題（かだい）: 解決すべき問題点や、出された宿題・テーマ。 | 関連語: 目標（もくひょう）、達成する（たっせいする）、未達（みたつ）、営業ノルマ（えいぎょうのるま）、プレッシャー（ぷれっしゃー）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0110",
+    "studentId": "0034",
+    "word": "パズル",
+    "reading": "ぱずる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "パズル",
+      "zh_TW": "益智遊戲、拼圖、字謎",
+      "en": "puzzle, jigsaw puzzle, brainteaser"
+    },
+    "example": {
+      "ja": "<ruby>休日<rt>きゅうじつ</rt></ruby>に<ruby>1000<rt>せん</rt></ruby>ピースのジグソーパズルを<ruby>完成<rt>かんせい</rt></ruby>させた。",
+      "zh_TW": "我在休假日完成了一幅 1000 片的拼圖。",
+      "en": "On my day off, I completed a 1,000-piece jigsaw puzzle."
+    },
+    "related": "⚠️ 日本語の「パズル」はピースをはめる「ジグソーパズル」だけでなく、数独・クロスワード・スマホのパズルゲームまで幅広く含みます。動詞の使い分けに注意：謎解き系は「パズルを解く（とく）」、ピース系は「パズルを組み立てる／完成させる／やる」。 / 日文的「パズル」不只指「拼圖（ジグソーパズル）」，還包含數獨、填字遊戲、手機消消樂等各種益智遊戲。動詞搭配略有不同：解謎類用「パズルを解く（解開謎題）」，拼圖類則用「パズルを組み立てる／完成させる（拼好拼圖）」。 | 🆚 パズル（ぱずる）: ジグソーパズルから数独・スマホゲームまで含む総称。 / ジグソーパズル（じぐそーぱずる）: 絵のピースをはめ合わせて1枚の絵を完成させるパズル。 / なぞなぞ（なぞなぞ）: 言葉のひっかけや連想で答える口頭のクイズ。 | 関連語: ジグソーパズル（じぐそーぱずる）、ピース（ぴーす）、数独（すうどく）、パズルを解く（ぱずるをとく）、脳トレ（のうとれ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0111",
+    "studentId": "0034",
+    "word": "寿命",
+    "reading": "じゅみょう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "寿命",
+      "zh_TW": "壽命（生命長度；家電、電池等的使用壽命）",
+      "en": "lifespan, life expectancy; service life (of appliances/batteries)"
+    },
+    "example": {
+      "ja": "<ruby>医療<rt>いりょう</rt></ruby>や<ruby>栄養<rt>えいよう</rt></ruby><ruby>状態<rt>じょうたい</rt></ruby>の<ruby>向上<rt>こうじょう</rt></ruby>により、<ruby>人<rt>ひと</rt></ruby>の<ruby>平均<rt>へいきん</rt></ruby><ruby>寿命<rt>じゅみょう</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>より<ruby>大<rt>おお</rt></ruby>きく<ruby>延<rt>の</rt></ruby>びた。",
+      "zh_TW": "隨著醫療和營養狀況的提升，人類的平均壽命比過去大幅延長了。",
+      "en": "Thanks to improvements in healthcare and nutrition, average human life expectancy has lengthened significantly compared to the past."
+    },
+    "related": "⚠️ 人や動物だけでなく、スマホのバッテリー・家電・車などの「使える期間（耐用年数）」にも日常的によく使います（例：「電池の寿命が来た」）。また、すごく怖い思いをしたときの慣用句「寿命が縮まる（ちぢまる）＝とてもびっくりする・肝を冷やす」も頻出です！ / 不只用來指人和動物的壽命，日常也非常常用於手機電池、家電或汽車的「使用壽命」（如「電池の寿命が来た＝電池壽命到了」）。另外，嚇一大跳時的慣用語「寿命が縮まる（嚇得少活好幾年）」也非常常見喔！ | 🆚 寿命（じゅみょう）: 生き物の一生の長さ、または機械・電池が正常に使える期間。 / 健康寿命（けんこうじゅみょう）: 介護などを必要とせず、健康に日常生活を送れる期間。 / 賞味期限（しょうみきげん）: 食品をおいしく食べられる期限（食べ物に「寿命」は普通使わない）。 | 関連語: 平均寿命（へいきんじゅみょう）、健康寿命（けんこうじゅみょう）、長寿（ちょうじゅ）、寿命を全うする（じゅみょうをまっとうする）、寿命が縮まる（じゅみょうがちぢまる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0112",
+    "studentId": "0034",
+    "word": "全うする",
+    "reading": "まっとうする",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "全うする",
+      "zh_TW": "貫徹、完成、盡完、享盡",
+      "en": "to fulfill, to accomplish completely, to live out"
+    },
+    "example": {
+      "ja": "<ruby>長年<rt>ながねん</rt></ruby><ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らした<ruby>愛犬<rt>あいけん</rt></ruby>は、<ruby>家族<rt>かぞく</rt></ruby>に<ruby>見守<rt>みまも</rt></ruby>られながら<ruby>寿命<rt>じゅみょう</rt></ruby>を<ruby>全<rt>まっと</rt></ruby>うした。",
+      "zh_TW": "長年陪伴我們生活的愛犬，在家人的守護下安詳地走完了牠的一生。",
+      "en": "Our beloved dog, who lived with us for many years, lived out its full natural lifespan surrounded by family."
+    },
+    "related": "⚠️ 読み方の大難関！「全」を「まっと」と読み「まっとうする」になります（❌ぜんうする／❌まったうする）。かなり硬めで格調高い表現なので、普段の軽い日常会話では「最後までやり遂げる」「きちんと果たす」と言い換えるのが自然です。 / 讀音大魔王！「全うする」要唸作「まっとうする」，千萬別唸成「ぜんうする」或「まったうする」喔！語氣比較正式莊重，平常輕鬆聊天時改說「最後までやり遂げる（做到最後）」會比較不那麼誇張。 | 🆚 全うする（まっとうする）: 命や使命・職務などを最後まで完全にやり切る（重み・格調がある）。 / やり遂げる（やりとげる）: 困難な仕事や目標を最後まで成し遂げる（より日常的）。 / 果たす（はたす）: 約束・義務・役割などをきちんと実行すること。 | 関連語: 天寿（てんじゅ）、使命（しめい）、職務（しょくむ）、やり遂げる（やりとげる）、果たす（はたす）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0113",
+    "studentId": "0034",
+    "word": "太る",
+    "reading": "ふとる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "太る",
+      "zh_TW": "變胖、長胖",
+      "en": "to gain weight, to put on weight"
+    },
+    "example": {
+      "ja": "<ruby>最近<rt>さいきん</rt></ruby><ruby>運動<rt>うんどう</rt></ruby><ruby>不足<rt>ぶそく</rt></ruby>と<ruby>間食<rt>かんしょく</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いて、<ruby>少<rt>すこ</rt></ruby>し<ruby>太<rt>ふと</rt></ruby>ってしまった。",
+      "zh_TW": "最近持續缺乏運動又愛吃零食，稍微變胖了。",
+      "en": "With a lack of exercise and constant snacking lately, I've gained a little weight."
+    },
+    "related": "⚠️ 「太る」は体重が増える変化の動詞なので、現在の体形を言うときは「太っている」を使います。また、相手に向かって直接「太りましたね」「太っていますね」と言うのは日本では非常に失礼にあたるため、自分のことや一般論で使うのが基本マナーです。 / 「太る」是表示體重增加的變化動詞，描述目前胖的狀態要用「太っている」。另外，在日本直接對別人說「太りましたね（你變胖了）」非常失禮，日常多半只用來講自己或一般體質話題喔！ | 🆚 太る（ふとる）: 体重が増えて体が大きくなること（動詞）。 / 痩せる（やせる）: 体重が減って細くなること（対義語）。 / ぽっちゃり（ぽっちゃり）: 少しまるみがあって可愛らしい印象のやわらかい言い方。 | 関連語: 痩せる（やせる）、体重（たいじゅう）、正月太り（しょうがつぶとり）、体質（たいしつ）、ダイエット（だいえっと）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0114",
+    "studentId": "0034",
+    "word": "細い",
+    "reading": "ほそい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "細い",
+      "zh_TW": "細的、纖細的、苗條的；狹窄的",
+      "en": "thin, slender, slim, narrow"
+    },
+    "example": {
+      "ja": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby>ヨガを<ruby>続<rt>つづ</rt></ruby>けているので、<ruby>体<rt>からだ</rt></ruby>が<ruby>細<rt>ほそ</rt></ruby>くてとても<ruby>健康的<rt>けんこうてき</rt></ruby>だ。",
+      "zh_TW": "她每天持續做瑜珈，身材纖細又非常健康。",
+      "en": "Because she does yoga every day, she has a slender and very healthy build."
+    },
+    "related": "⚠️ 「細い」と「薄い（うすい）」の使い分けに注意！ペン・麺・道・指・体など「細長いもの・幅や筒の太さ」は「細い」、紙・本・スマホなど「平らなものの厚み」は「薄い」です。また、人に対して「細いですね」と言うと「スタイルがよくてスラッとしている」という褒め言葉になることが多いです。 / 小心區分「細い」和「薄い（薄的）」！筆、麵條、小路、手指、身材等細長或圓柱狀物體用「細い」；紙張、書本、手機等平面厚度則用「薄い」。此外，誇別人「細いですね」通常是稱讚對方「苗條、纖細」，比說「痩せている」更有稱讚感。 | 🆚 細い（ほそい）: 線・棒・道・手足・体形などの幅や太さが小さいこと。 / 薄い（うすい）: 紙・板・服など平らなものの厚みが小さいこと（味や色が淡い意味も）。 / 太い（ふとい）: 「細い」の対義語。ペン・道・腕などの太さが大きいこと。 | 関連語: 太い（ふとい）、薄い（うすい）、食が細い（しょくがほそい）、細長い（ほそながい）、スリム（すりむ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0115",
+    "studentId": "0034",
+    "word": "兵役",
+    "reading": "へいえき",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "兵役",
+      "zh_TW": "兵役",
+      "en": "military service, conscription"
+    },
+    "example": {
+      "ja": "<ruby>世界<rt>せかい</rt></ruby>には、<ruby>一定<rt>いってい</rt></ruby>の<ruby>年齢<rt>ねんれい</rt></ruby>になると<ruby>兵役<rt>へいえき</rt></ruby>の<ruby>義務<rt>ぎむ</rt></ruby>がある<ruby>制度<rt>せいど</rt></ruby>を<ruby>採用<rt>さいよう</rt></ruby>している<ruby>国<rt>くに</rt></ruby>もある。",
+      "zh_TW": "世界上有些國家採用了達到一定年齡後必須服兵役的制度。",
+      "en": "Around the world, some countries adopt a system in which military service is required upon reaching a certain age."
+    },
+    "related": "⚠️ ニュースや社会制度の説明で使われる客観的な用語です。動詞は「兵役に就く（つく＝服役を開始する）」「兵役を終える」「兵役が免除される（めんじょされる）」が定番です。制度そのものを指すときは「兵役制度」「徴兵制（ちょうへいせい）」と言います。 / 屬於新聞與社會制度說明時使用的客觀詞彙。常見動詞搭配為「兵役に就く（服兵役）」「兵役を終える（退伍、完成兵役）」「兵役が免除される（免役）」。談論制度本身時常說「兵役制度」或「徴兵制（徵兵制）」。 | 🆚 兵役（へいえき）: 軍務に服する務めやその期間そのもの。 / 徴兵制（ちょうへいせい）: 一定の年齢に達した国民に兵役を義務づける制度。 / 志願制（しがんせい）: 義務ではなく、希望者が自ら応募して入隊する制度。 | 関連語: 兵役制度（へいえきせいど）、兵役義務（へいえきぎむ）、徴兵制（ちょうへいせい）、志願制（しがんせい）、免除（めんじょ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0116",
+    "studentId": "0034",
+    "word": "生まれながら",
+    "reading": "うまれながら",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "生まれながら",
+      "zh_TW": "天生、生來",
+      "en": "by nature, from birth, naturally born"
+    },
+    "example": {
+      "ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>生<rt>う</rt></ruby>まれながらのアスリートと<ruby>言<rt>い</rt></ruby>われるほど、<ruby>運動<rt>うんどう</rt></ruby><ruby>神経<rt>しんけい</rt></ruby>がずば<ruby>抜<rt>ぬ</rt></ruby>けている。",
+      "zh_TW": "他的運動神經非常出眾，甚至被大家稱為天生的運動員。",
+      "en": "His athletic ability is so extraordinary that people call him a born athlete."
+    },
+    "related": "⚠️ 名詞を修飾するときは「生まれながらの〜」（例：生まれながらの才能）、動詞や形容詞につなぐときは「生まれながらに〜／生まれながらにして〜」の形を使います。日常会話でもっとカジュアルに言いたいときは「生まれつき（うまれつき）」がとても便利です。 / 修飾名詞時要接「の」（例：生まれながらの才能＝天生的才華）；接動詞或形容詞時則用「生まれながらに〜」或「生まれながらにして〜」。日常口語想說得更輕鬆自然，用「生まれつき（天生的）」非常道地！ | 🆚 生まれながら（うまれながら）: やや硬め・印象的。才能や資質を強調して褒めるときなどに多用。 / 生まれつき（うまれつき）: 日常会話で最も自然。体質・髪質・性格など身近なことにも広く使える。 / 先天性（せんてんせい）: 医学・科学の専門用語で「生まれたときから備わっていること」。 | 関連語: 生まれつき（うまれつき）、才能（さいのう）、資質（ししつ）、天性（てんせい）、素質（そしつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0117",
+    "studentId": "0034",
+    "word": "アスリート",
+    "reading": "あすりーと",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "アスリート",
+      "zh_TW": "運動員、選手",
+      "en": "athlete, competitive sports player"
+    },
+    "example": {
+      "ja": "トップアスリートたちは、<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>食事<rt>しょくじ</rt></ruby>や<ruby>睡眠<rt>すいみん</rt></ruby>の<ruby>管理<rt>かんり</rt></ruby>も<ruby>徹底<rt>てってい</rt></ruby>している。",
+      "zh_TW": "頂尖運動員們連每天的飲食和睡眠管理都非常徹底。",
+      "en": "Top athletes are extremely thorough about managing their daily diet and sleep as well."
+    },
+    "related": "⚠️ 英語の「athlete」が由来ですが、日本語では休日に趣味で運動する人ではなく、本格的に競技やトレーニングに取り組む「トップ選手・競技者」を指すのが普通です。趣味で走る人などは「ランナー」「スポーツ愛好家」と言います。 / 雖然源自英文「athlete」，但在日文中通常不用於週末休閒運動的一般人，而是特指接受專業訓練、參與正式競技的「專業運動員、選手」。若只是興趣慢跑等，會說「ランナー（跑者）」或「スポーツ愛好家」。 | 🆚 アスリート（あすりーと）: 高度なトレーニングと競技力を持つスポーツ選手。洗練された現代的表現。 / スポーツ選手（すぽーつせんしゅ）: 小学生からプロまで幅広く使える最も標準的な日本語表現。 / 競技者（きょうぎしゃ）: スポーツ大会や競技に参加する人を指す硬めの書き言葉。 | 関連語: スポーツ選手（すぽーつせんしゅ）、プロアスリート（ぷろあすりーと）、トレーニング（とれーにんぐ）、体力（たいりょく）、運動神経（うんどうしんけい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0118",
+    "studentId": "0034",
+    "word": "気質",
+    "reading": "きしつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "気質",
+      "zh_TW": "氣質、性情（讀「かたぎ」時：行風、職人氣派）",
+      "en": "temperament, disposition; (read katagi) professional ethos, spirit"
+    },
+    "example": {
+      "ja": "<ruby>同<rt>おな</rt></ruby>じ<ruby>環境<rt>かんきょう</rt></ruby>で<ruby>育<rt>そだ</rt></ruby>った<ruby>兄弟<rt>きょうだい</rt></ruby>でも、<ruby>生<rt>う</rt></ruby>まれ<ruby>持<rt>も</rt></ruby>った<ruby>気質<rt>きしつ</rt></ruby>はまったく<ruby>違<rt>ちが</rt></ruby>うことがある。",
+      "zh_TW": "就算是在相同環境下長大的兄弟，天生帶有的性情也可能完全不同。",
+      "en": "Even siblings raised in the same environment can have completely different innate temperaments."
+    },
+    "related": "⚠️ 台湾華語話者が最も間違えやすい漢字語の一つ！台湾華語の「有氣質（上品・エレガント）」という意味は日本語の「気質」にはありません（上品さを言うときは「上品だ」「品がある」を使います）。また、読み方が2つあり、「きしつ」＝生まれ持った性情、「かたぎ」＝職業や集団特有の気風（例：職人気質＝しょくにんかたぎ）です！ / 台灣學習者最容易誤用的漢字詞之一！中文說「她很有氣質」是指「優雅、有涵養」，但日文的「気質」完全沒有「優雅」的意思（想說有氣質要用「上品（じょうひん）」「品がある」）！日文「気質」讀「きしつ」指天生的性情、脾氣；讀「かたぎ」則指特定行業或群體特有的風骨（如：職人気質＝しょくにんかたぎ）。 | 🆚 気質（きしつ）: 生まれ持った性情・行動の傾向（また「かたぎ」＝職業・集団特有の気風）。 / 上品（じょうひん）: 台湾華語の「有氣質（エレガント・品格がある）」に相当する日本語。 / 性格（せいかく）: 日常会話で最も広く使う「その人の人柄・パーソナリティ」。 | 関連語: 職人気質（しょくにんかたぎ）、性格（せいかく）、上品（じょうひん）、品がある（ひんがある）、性質（せいしつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0119",
+    "studentId": "0034",
+    "word": "〜歩",
+    "reading": "〜ほ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-10-21",
+    "meaning": {
+      "ja": "〜歩",
+      "zh_TW": "～步（計算步數的量詞）",
+      "en": "... step(s), pace(s) (counter for steps)"
+    },
+    "example": {
+      "ja": "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>毎日<rt>まいにち</rt></ruby><ruby>1日<rt>いちにち</rt></ruby><ruby>1万歩<rt>いちまんぽ</rt></ruby>を<ruby>目標<rt>もくひょう</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>いている。",
+      "zh_TW": "為了健康，我以每天走一萬步為目標在走路。",
+      "en": "For my health, I walk with a goal of 10,000 steps every day."
+    },
+    "related": "⚠️ 数字によって「ほ／ぽ／っぽ」と音が大きく変わるので超注意！1歩（いっぽ）・3歩（さんぽ）・6歩（ろっぽ）・8歩（はっぽ）・10歩（じゅっぽ）・何歩（なんぽ）・1万歩（いちまんぽ）は「ぽ／っぽ」になり、2歩（にほ）・4歩（よんほ）・5歩（ごほ）・7歩（ななほ）・9歩（きゅうほ）は「ほ」のままです！ / 搭配不同數字時讀音變化很大，務必牢記！1歩（いっぽ）、3歩（さんぽ）、6歩（ろっぽ）、8歩（はっぽ）、10歩（じゅっぽ）、何歩（なんぽ）、1万歩（いちまんぽ）會變半濁音或促音；2歩（にほ）、4歩（よんほ）、5歩（ごほ）、7歩（ななほ）、9歩（きゅうほ）則維持「ほ」。 | 🆚 〜歩（〜ほ）: 歩く歩数、および比喩的な前進のステップを数える助数詞。 / 歩数（ほすう）: 歩いた歩きの合計の数（例：歩数計＝ほすうけい）。 / 歩幅（ほはば）: 一歩で足が前に進む距離の幅。 | 関連語: 一歩（いっぽ）、歩数計（ほすうけい）、万歩計（まんぽけい）、歩幅（ほはば）、一歩踏み出す（いっぽふみだす）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0120",
+    "studentId": "0034",
+    "word": "応急処置",
+    "reading": "おうきゅうしょち",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-11-03",
+    "meaning": {
+      "ja": "応急処置",
+      "zh_TW": "緊急處理、急救措施、臨時應急處理",
+      "en": "first aid, emergency treatment, temporary fix"
+    },
+    "example": {
+      "ja": "<ruby>学校<rt>がっこう</rt></ruby>でAEDの<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>や<ruby>応急<rt>おうきゅう</rt></ruby><ruby>処置<rt>しょち</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>習<rt>なら</rt></ruby>った。",
+      "zh_TW": "我在學校學習了 AED 的使用方法和急救處理方式。",
+      "en": "At school, I learned how to use an AED and how to perform first aid."
+    },
+    "related": "⚠️ 「応急」の読み方は「おうきゅう（おうきゅうしょち）」です。読み間違いに注意しましょう。また、けがや急病の医療的な救急手当てだけでなく、壊れた機械・設備・メガネなどを「とりあえずテープで仮止めする」ような日常の「一時しのぎの仮対応」にもよく使われます。 / 注意讀音是「おうきゅうしょち」，別把「おうきゅう」唸錯了喔！除了醫療上的急救（First aid），日常生活中東西或設備壞掉、先用膠帶暫時固定撐一下的「臨時應急處理」也常說「応急処置」。 | 🆚 応急処置（おうきゅうしょち）: けが・急病の救急対応に加え、壊れた物の仮修理にも幅広く使える。 / 応急手当（おうきゅうてあて）: 主に人のけがや急病に対する一時的な手当て（医療寄り）。 / 治療（ちりょう）: 病院で医師が行う本格的な回復のための医療行為。 | 関連語: 応急手当（おうきゅうてあて）、ファーストエイド（ふぁーすとえいど）、救急箱（きゅうきゅうばこ）、手当て（てあて）、救命（きゅうめい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0121",
+    "studentId": "0034",
+    "word": "包帯",
+    "reading": "ほうたい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-11-03",
+    "meaning": {
+      "ja": "包帯",
+      "zh_TW": "繃帶",
+      "en": "bandage"
+    },
+    "example": {
+      "ja": "<ruby>傷口<rt>きずぐち</rt></ruby>を<ruby>消毒<rt>しょうどく</rt></ruby>したあと、しっかり<ruby>包帯<rt>ほうたい</rt></ruby>を<ruby>巻<rt>ま</rt></ruby>いた。",
+      "zh_TW": "消毒傷口之後，我牢牢地纏上了繃帶。",
+      "en": "After disinfecting the wound, I wrapped a bandage firmly around it."
+    },
+    "related": "⚠️ 組み合わせる動詞に要注意！包帯はぐるぐる巻きつけるので必ず「包帯を巻く（まく）」を使います（❌「包帯を貼る」はNG。「貼る」は絆創膏や湿布に使います）。外すときは「包帯を取る／外す／解く（ほどく）」、交換は「包帯を取り替える」と言います。 / 務必記住固定動詞搭配！纏繃帶一定要說「包帯を巻く（纏繃帶）」，不能說「貼る」（「貼る」是用在 OK 繃「絆創膏」或貼布「湿布」的）。拆下時說「包帯を外す／取る」，換藥時說「包帯を取り替える（換繃帶）」。 | 🆚 包帯（ほうたい）: 傷口や関節を保護・固定するために巻く長い布（「巻く」を使う）。 / 絆創膏（ばんそうこう）: 小さな切り傷・擦り傷に直接貼るテープ（「貼る」を使う）。 / ガーゼ（がーぜ）: 傷口に直接あてて血液や体液を吸収する柔らかい滅菌布。 | 関連語: ガーゼ（がーぜ）、絆創膏（ばんそうこう）、ギプス（ぎぷす）、三角巾（さんかくきん）、消毒（しょうどく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0122",
+    "studentId": "0034",
+    "word": "地下鉄",
+    "reading": "ちかてつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-11-03",
+    "meaning": {
+      "ja": "地下鉄",
+      "zh_TW": "地下鐵、捷運（地下路線）",
+      "en": "subway, metro, underground railway"
+    },
+    "example": {
+      "ja": "<ruby>大都市<rt>だいとし</rt></ruby>の<ruby>地下鉄<rt>ちかてつ</rt></ruby>は<ruby>路線<rt>ろせん</rt></ruby>が<ruby>複雑<rt>ふくざつ</rt></ruby>で、<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えが<ruby>難<rt>むずか</rt></ruby>しいことがある。",
+      "zh_TW": "大都市的地下鐵路線很複雜，有時候轉乘並不容易。",
+      "en": "Subway lines in big cities can be complex, and making transfers is sometimes tricky."
+    },
+    "related": "⚠️ 台湾では地上高架も含めて「捷運（MRT）」と呼ぶことが多いですが、日本では主に地下を走る路線（東京メトロ・都営地下鉄・大阪メトロなど）を「地下鉄」と呼び、地上を走る「JR」や「私鉄（してつ）」と区別して話します。乗り物全般をまとめて呼ぶときは「電車」を使うことも多いです。 / 在台灣不論高架或地下都統稱「捷運」，但在日本「地下鉄」通常特指行駛在地下的地鐵系統（如東京 Metro、都營地下鐵），會和地面上的 JR 或私鐵區分；不過日常口語中若不特別區分，也常直接統稱「電車」。 | 🆚 地下鉄（ちかてつ）: 主に地下を走る都市鉄道（東京メトロ・都営地下鉄など）。 / 電車（でんしゃ）: 電気で走る列車全般。日常会話では地下鉄も含めて広く使う。 / 私鉄（してつ）: JRや公営以外の民間鉄道会社が運営する路線（小田急・阪急など）。 | 関連語: 路線図（ろせんず）、乗り換え（のりかえ）、終電（しゅうでん）、始発（しはつ）、私鉄（してつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0123",
+    "studentId": "0034",
+    "word": "自殺",
+    "reading": "じさつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-11-03",
+    "meaning": {
+      "ja": "自殺",
+      "zh_TW": "自殺",
+      "en": "suicide"
+    },
+    "example": {
+      "ja": "<ruby>悩<rt>なや</rt></ruby>みを<ruby>抱<rt>かか</rt></ruby>える<ruby>人<rt>ひと</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>え、<ruby>自殺<rt>じさつ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐための<ruby>相談<rt>そうだん</rt></ruby><ruby>窓口<rt>まどぐち</rt></ruby>がある。",
+      "zh_TW": "社會上設有支持面臨煩惱的人、防止自殺的諮詢窗口。",
+      "en": "There are consultation hotlines and support desks to help people carrying heavy worries and prevent suicide."
+    },
+    "related": "⚠️ 非常にデリケートな言葉のため、普段の雑談で軽く使うことは避け、ニュース・社会問題・メンタルヘルス対策などの客観的な文脈で使います。なお、ビジネスやスポーツで無謀な判断を指す比喩表現「自殺行為（じさつこうい＝自滅行為）」もよく知られています。 / 屬於非常敏感的詞彙，平常閒聊時避免輕率使用，多出現在新聞報導、社會議題或心理健康預防等客觀語境中。此外，商場或比賽中形容自取滅亡的魯莽決定，也會用比喻詞「自殺行為（自尋死路、自毀行為）」。 | 🆚 自殺（じさつ）: 自ら命を絶つことを指す直接的・客観的な表現。 / 自死（じし）: 遺族への配慮や支援活動の場で選ばれることがある、より静かな表現。 / 自殺行為（じさつこうい）: ビジネスや試合などで自ら破滅を招く無謀な行動を指す比喩表現。 | 関連語: 自殺予防（じさつよぼう）、自殺防止（じさつぼうし）、相談窓口（そうだんまどぐち）、メンタルヘルス（めんたるへるす）、自殺行為（じさつこうい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0124",
+    "studentId": "0034",
+    "word": "飛び降り自殺",
+    "reading": "とびおりじさつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-11-03",
+    "meaning": {
+      "ja": "飛び降り自殺",
+      "zh_TW": "跳樓自殺、墜樓自殺",
+      "en": "suicide by jumping (from a height)"
+    },
+    "example": {
+      "ja": "<ruby>高層<rt>こうそう</rt></ruby>ビルの<ruby>屋上<rt>おくじょう</rt></ruby>や<ruby>橋<rt>はし</rt></ruby>では、<ruby>飛<rt>と</rt></ruby>び<ruby>降<rt>お</rt></ruby>り<ruby>自殺<rt>じさつ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐための<ruby>高<rt>たか</rt></ruby>い<ruby>柵<rt>さく</rt></ruby>が<ruby>設置<rt>せっち</rt></ruby>されている。",
+      "zh_TW": "高樓頂樓和大橋上設置了高防護欄，以防止墜落與跳樓自殺。",
+      "en": "High safety fences are installed on the rooftops of tall buildings and on bridges to prevent suicide by jumping."
+    },
+    "related": "⚠️ センシティブな言葉のため、ニュースや安全対策（転落防止柵・屋上の施錠など）の客観的な文脈で使います。また、高所からの「飛び降り」と、駅のホームから線路へ降りる「飛び込み（とびこみ）」は区別して呼ばれるのが一般的です。 / 屬於敏感詞彙，一般僅用於新聞或公共安全設施（如防護柵欄、頂樓門禁等）的客觀討論中。另外，從高處跳下稱「飛び降り」，從車站月台跳入軌道則通常另外區分為「飛び込み（跳軌）」。 | 🆚 飛び降り（とびおり）: ビル・橋などの高い場所から下へ飛び降りること。 / 飛び込み（とびこみ）: 駅のホームから線路へ入ること、または水泳競技の「飛び込み」。 / 転落事故（てんらくじこ）: 故意ではなく誤って高い場所やホームから落ちる事故。 | 関連語: 飛び降り（とびおり）、飛び込み（とびこみ）、ホームドア（ほーむどあ）、柵（さく）、転落事故（てんらくじこ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0125",
+    "studentId": "0034",
+    "word": "護身術",
+    "reading": "ごしんじゅつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-11-03",
+    "meaning": {
+      "ja": "護身術",
+      "zh_TW": "防身術、自衛術",
+      "en": "self-defense, art of self-defense"
+    },
+    "example": {
+      "ja": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>身<rt>み</rt></ruby>を<ruby>守<rt>まも</rt></ruby>るために、<ruby>護身術<rt>ごしんじゅつ</rt></ruby>を<ruby>習<rt>なら</rt></ruby>い<ruby>始<rt>はじ</rt></ruby>めた。",
+      "zh_TW": "為了保護自己，我開始學習防身術。",
+      "en": "I started learning self-defense to protect myself."
+    },
+    "related": "⚠️ 「護」は濁音で「ごしんじゅつ」と読みます（❌こしんじゅつ）。単に相手を倒す技だけでなく、危険を察知して距離を取る・大声を出す・逃げるといった実践的な防犯意識も含みます。 / 「護」要讀濁音「ごしんじゅつ」（不是「こしんじゅつ」喔！）。防身術不只是擊退對方的武術招式，也包含察覺危險、保持安全距離、大聲呼救與迅速脫身等防範觀念。 | 🆚 護身術（ごしんじゅつ）: いざというときに自分の身を守るための実践的な技や逃げ方。 / 武道（ぶどう）: 柔道・剣道・空手・合気道など、礼儀や精神修養も含めた伝統競技。 / 防犯（ぼうはん）: 鍵の強化や防犯ブザーなど、犯罪被害を未然に防ぐ対策全般。 | 関連語: 防犯（ぼうはん）、防犯ブザー（ぼうはんぶざー）、合気道（あいきどう）、身を守る（みをまもる）、自衛（じえい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0126",
+    "studentId": "0034",
+    "word": "時間制限",
+    "reading": "じかんせいげん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-11-03",
+    "meaning": {
+      "ja": "時間制限",
+      "zh_TW": "時間限制",
+      "en": "time limit, time restriction"
+    },
+    "example": {
+      "ja": "<ruby>食<rt>た</rt></ruby>べ<ruby>放題<rt>ほうだい</rt></ruby>のコースは<ruby>2時間<rt>にじかん</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby><ruby>制限<rt>せいげん</rt></ruby>が<ruby>設<rt>もう</rt></ruby>けられている。",
+      "zh_TW": "吃到飽的方案設有 2 小時的時間限制。",
+      "en": "The all-you-can-eat course has a two-hour time limit."
+    },
+    "related": "⚠️ 語順が逆の「制限時間（せいげんじかん）」と意味はほぼ同じですが、微妙な使い分けがあります。「時間制限」は「制限というルールがあること（時間制限がある／を設ける）」に焦点があり、「制限時間」は「決められた時間そのもの（制限時間は60分です／制限時間内に終わらせる）」によく使われます。 / 和語序顛倒的「制限時間（限時）」意思幾乎相同，但用法略有側重：「時間制限」著重於「設有時間限制這項規定（時間制限がある／を設ける）」；「制限時間」則更常指「被規定的那段時間本身（制限時間は60分です／制限時間内に）」。 | 🆚 時間制限（じかんせいげん）: 時間を区切る「ルール・条件」に焦点（例：時間制限を設ける）。 / 制限時間（せいげんじかん）: 割り当てられた「時間そのもの」に焦点（例：制限時間は60分です）。 / 締め切り（しめきり）: 書類・応募・原稿などを提出できる最終期限（デッドライン）。 | 関連語: 制限時間（せいげんじかん）、タイムリミット（たいむりみっと）、締め切り（しめきり）、無制限（むせいげん）、食べ放題（たべほうだい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0034_0127",
+    "studentId": "0034",
+    "word": "消費が早い",
+    "reading": "しょうひがはやい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-11-03",
+    "meaning": {
+      "ja": "消費が早い",
+      "zh_TW": "消耗得快、用得很快",
+      "en": "consumed quickly, drains fast, runs out quickly"
+    },
+    "example": {
+      "ja": "スマートフォンのアプリをたくさん<ruby>使<rt>つか</rt></ruby>うと、バッテリーの<ruby>消費<rt>しょうひ</rt></ruby>が<ruby>早<rt>はや</rt></ruby>い。",
+      "zh_TW": "使用很多手機 App 的話，電池電量消耗得很快。",
+      "en": "Using lots of smartphone apps drains the battery quickly."
+    },
+    "related": "⚠️ 漢字は「早い（すぐ無くなる）」と「速い（ペースが速い）」の両方が使われますが、日常会話でスマホの充電や日用品について話すときは、より口語的な「減りが早い（へりがはやい）」（例：「最近スマホの充電の減りが早い」）も非常によく使われます！ / 漢字「早い」和「速い」都很常見；不過在日常聊天講到手機電量或日用品一下子就用光時，日本人也非常常改說更口語的「減りが早い（掉得很快、少得很快）」，例如「充電の減りが早い（電量掉很快）」！ | 🆚 消費が早い（しょうひがはやい）: 電気・電池・日用品・食材などが短期間でどんどん使われて無くなること。 / 減りが早い（へりがはやい）: より話し言葉寄り。「充電の減りが早い」「靴底の減りが早い」など日常で超定番。 / 長持ちする（ながもちする）: 反対に、電池や食材・製品が長いあいだ持つこと。 | 関連語: 減りが早い（へりがはやい）、消費量（しょうひりょう）、バッテリーの持ち（ばってりーのもち）、節約（せつやく）、長持ちする（ながもちする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0001",
+    "studentId": "0023",
+    "word": "集中 vs 力を入れる",
+    "reading": "しゅうちゅう / ちからをいれる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-01",
+    "meaning": {
+      "ja": "集中 vs 力を入れる",
+      "en": "to concentrate / focus mentally vs. to put effort / emphasis into"
+    },
+    "example": {
+      "ja": "<ruby>試験<rt>しけん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>は<ruby>勉強<rt>べんきょう</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>しました。",
+      "en": "Before the exam, I concentrated on studying."
+    },
+    "related": "⚠️ 「集中する」は頭や意識を1点に向けること、「力を入れる」はエネルギーや優先度を注ぐこと。例えば「今年スピーキングに集中する」より「スピーキングに力を入れる」のほうが長期の注力には自然です。 / 集中する is mental focus/concentration in the moment or on a task, while 力を入れる means investing energy, resources, or priority into something. For a year-long goal like speaking, 力を入れる sounds more natural than 集中する. | 🆚 集中する（しゅうちゅうする）: 頭や意識を1つのことに向けて、他のことを気にせず取り組む。 / 力を入れる（ちからをいれる）: 特定の分野にエネルギー・時間・重視を注ぐ（物理的に力む意味も）。 | 関連語: 集中力（しゅうちゅうりょく）、専念する（せんねんする）、力を抜く（ちからをぬく）、取り組む（とりくむ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0002",
+    "studentId": "0023",
+    "word": "〜の時 vs 〜の頃",
+    "reading": "のとき / のころ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-01",
+    "meaning": {
+      "ja": "〜の時 vs 〜の頃",
+      "en": "when / at the time of (specific) vs. back when / around the time of (broad period)"
+    },
+    "example": {
+      "ja": "<ruby>学生<rt>がくせい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>、<ruby>毎日<rt>まいにち</rt></ruby><ruby>自転車<rt>じてんしゃ</rt></ruby>で<ruby>通<rt>かよ</rt></ruby>っていました。",
+      "en": "When I was a student, I commuted by bicycle every day."
+    },
+    "related": "⚠️ 「〜の頃」は「若い頃・子供の頃・学生の頃」のような「ある程度の幅がある時期」に使い、一瞬の出来事（×ドアを開けた頃）には使えません。一瞬・条件なら必ず「〜の時」を使います。 / 〜の頃 is for broad, somewhat vague periods (若い頃, 子供の頃, 学生の頃) and cannot be used for a single moment (never ドアを開けた頃). Use 〜の時 for specific moments or conditions. | 🆚 時（とき）: 特定の時点や条件をはっきり指す。動詞・名詞どちらにも広く使える。 / 頃（ころ）: 「だいたいその時期」という幅のある期間。懐かしく柔らかい響き。 | 関連語: 子供の頃（こどものころ）、若い頃（わかいころ）、学生時代（がくせいじだい）、当時（とうじ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0003",
+    "studentId": "0023",
+    "word": "遠い vs 近い",
+    "reading": "とおい / ちかい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-01",
+    "meaning": {
+      "ja": "遠い vs 近い",
+      "en": "far / distant vs. near / close"
+    },
+    "example": {
+      "ja": "<ruby>駅<rt>えき</rt></ruby>から<ruby>遠<rt>とお</rt></ruby>いので、バスで<ruby>通<rt>かよ</rt></ruby>っています。",
+      "en": "It's far from the station, so I commute by bus."
+    },
+    "related": "⚠️ 「遠い」は「とーい」と伸ばす長音ですが、ひらがなでは「とうい」ではなく必ず「とおい」と書きます。また「近い」は距離だけでなく「関係が近い」「締め切りが近い」のように時間・心理にも使えます。 / Watch the spelling of 遠い: it is とおい (not とうい). Both words work not just for physical distance, but also for time (締め切りが近い), relationships (距離が近い), and memories (遠い昔). | 🆚 遠い（とおい）: 距離・時間・関係などが離れていること。 / 近い（ちかい）: 距離・時間・関係などがすぐそばにあること。 | 関連語: 近く（ちかく）、遠く（とおく）、近所（きんじょ）、距離（きょり）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0004",
+    "studentId": "0023",
+    "word": "やりたいこと vs したいこと",
+    "reading": "やりたいこと / したいこと",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-01",
+    "meaning": {
+      "ja": "やりたいこと vs したいこと",
+      "en": "things I want to do (energetic/casual vs. neutral/standard)"
+    },
+    "example": {
+      "ja": "<ruby>死<rt>し</rt></ruby>ぬ<ruby>前<rt>まえ</rt></ruby>にやりたいことのリストを<ruby>作<rt>つく</rt></ruby>りました。",
+      "en": "I made a bucket list of things I want to do before I die."
+    },
+    "related": "⚠️ どちらも自然でほぼ言い換え可能ですが、ビジネス面接など改まった場では「やりたいこと」より「したいこと」のほうがやや落ち着いた丁寧な印象になります。 / Both are completely natural and often interchangeable, though in formal settings like a job interview, したいこと sounds slightly calmer and more polished than the energetic やりたいこと. | 🆚 やりたいこと（やりたいこと）: カジュアルで積極的・ワクワク感のある「やりたいこと」。 / したいこと（したいこと）: 標準的で落ち着いたニュアンス。丁寧な場面にも馴染む。 | 関連語: 目標（もくひょう）、計画（けいかく）、夢（ゆめ）、挑戦（ちょうせん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0005",
+    "studentId": "0023",
+    "word": "〜という〜",
+    "reading": "という",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "〜という〜",
+      "en": "a 〜 called 〜, known as 〜"
+    },
+    "example": {
+      "ja": "「もののけ<ruby>姫<rt>ひめ</rt></ruby>」というアニメを<ruby>見<rt>み</rt></ruby>たことがありますか？",
+      "en": "Have you ever seen an anime called Princess Mononoke?"
+    },
+    "related": "⚠️ 相手が知らないかもしれない名前（店名・作品名・地名など）を紹介するときに「〜という＋名詞」を使うと一気に自然な日本語になります。 / Adding という before a category noun (e.g., 「〇〇」という映画, 「〇〇」というお店) is the most natural way to introduce a name your listener might not know yet. | 🆚 という（という）: 標準形で、丁寧な会話から書き言葉まで幅広く使える。 / っていう（っていう）: 「という」の砕けた話し言葉バージョン。友達同士で非常に頻出。 | 関連語: ということ（ということ）、っていう（っていう）、〜と言う（という）、名前（なまえ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0006",
+    "studentId": "0023",
+    "word": "簡潔に vs 簡単に",
+    "reading": "かんけつに / かんたんに",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "簡潔に vs 簡単に",
+      "en": "concisely / briefly to the point vs. simply / casually / lightly"
+    },
+    "example": {
+      "ja": "<ruby>簡潔<rt>かんけつ</rt></ruby>に<ruby>自己紹介<rt>じこしょうかい</rt></ruby>してください。",
+      "en": "Please introduce yourself concisely."
+    },
+    "related": "⚠️ クラスやカジュアルな場で「簡潔に自己紹介してください」と言うと少しビジネス面接っぽく硬く聞こえます。親しみやすく頼むなら「簡単に自己紹介してください」のほうがずっと自然です！ / Saying 簡潔に自己紹介してください in a casual class can sound a bit crisp or interview-like. For a warm, relaxed tone, 簡単に自己紹介してください is much more natural! | 🆚 簡潔に（かんけつに）: 無駄な情報を省いて、要点だけを短く的確にまとめること。ややビジネス寄り。 / 簡単に（かんたんに）: 肩の力を抜いて軽く・シンプルに説明すること。親しみやすく日常的。 | 関連語: 簡潔（かんけつ）、簡単（かんたん）、要点（ようてん）、わかりやすく（わかりやすく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0007",
+    "studentId": "0023",
+    "word": "苦手 vs 嫌い",
+    "reading": "にがて / きらい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "苦手 vs 嫌い",
+      "en": "not good with / not a fan of (softer) vs. dislike / hate (direct)"
+    },
+    "example": {
+      "ja": "<ruby>実<rt>じつ</rt></ruby>は<ruby>辛<rt>から</rt></ruby>いものが<ruby>少<rt>すこ</rt></ruby>し<ruby>苦手<rt>にがて</rt></ruby>です。",
+      "en": "Actually, I'm not really good with spicy food."
+    },
+    "related": "⚠️ 日本語の丁寧な会話では、食べ物や人に対して「嫌い」と直接言うとキツく聞こえることがあります。角を立てずに伝えたいときは「ちょっと苦手です」を使うのがネイティブの鉄則です！ / In polite Japanese conversation, saying 嫌い directly (especially about food someone offers or about people) can sound blunt. Softening it to ちょっと苦手です is a key Japanese social skill! | 🆚 苦手（にがて）: 得意ではない・ちょっと合わないという柔らかく丁寧な表現。角が立たない。 / 嫌い（きらい）: はっきりとした拒否感・嫌悪感を表す直接的な表現。 | 関連語: 得意（とくい）、好き（すき）、大嫌い（だいきらい）、無理（むり）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0008",
+    "studentId": "0023",
+    "word": "行く vs 通う",
+    "reading": "いく / かよう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "行く vs 通う",
+      "en": "to go (single trip) vs. to commute / attend regularly"
+    },
+    "example": {
+      "ja": "<ruby>明日<rt>あした</rt></ruby><ruby>図書館<rt>としょかん</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "I'm going to the library tomorrow."
+    },
+    "related": "⚠️ ジム・学校・会社・習い事・病院など、同じ場所へ定期的に何度も行く習慣を言いたいときは「行っています」より「通っています」を使うとグッとネイティブらしくなります！ / Whenever you go to the same place on a regular schedule (gym, school, work, lessons, clinic), 通っています sounds much more natural and idiomatic than 行っています! | 🆚 行く（いく）: ある場所へ移動すること。定期的・反復的な意味は含まない。 / 通う（かよう）: 学校・職場・ジム・病院など、同じ場所に繰り返し定期的に行くこと。 | 関連語: 通勤（つうきん）、通学（つうがく）、定期券（ていきけん）、習い事（ならいごと）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0009",
+    "studentId": "0023",
+    "word": "旅行 vs 旅",
+    "reading": "りょこう / たび",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "旅行 vs 旅",
+      "en": "trip / vacation (practical) vs. journey / travels (poetic / open-ended)"
+    },
+    "example": {
+      "ja": "<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "I'm going on a trip with my family next month."
+    },
+    "related": "⚠️ 友達との週末プランや普通の観光には「旅行（旅行に行く）」が圧倒的に自然です。「旅」は一人旅・発見・人生の比喩など、少しロマンチック・自由な響きを出したいときに使います。 / For normal vacations or weekend trips with friends/family, 旅行 is the everyday default (旅行に行く). 旅 carries a freer, more poetic, discovery-oriented feel (一人旅 = solo journey, 人生の旅 = journey of life). | 🆚 旅行（りょこう）: 日程や観光先を決めて楽しむ、一般的・実用的なトラベル。 / 旅（たび）: 自由さや発見・人生の比喩を含む、少し詩的でロマンチックな響き。 | 関連語: 一人旅（ひとりたび）、海外旅行（かいがいりょこう）、日帰り旅行（ひがえりりょこう）、旅に出る（たびにでる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0010",
+    "studentId": "0023",
+    "word": "散策 vs 散歩",
+    "reading": "さんさく / さんぽ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "散策 vs 散歩",
+      "en": "leisurely exploratory stroll (sightseeing) vs. casual everyday walk"
+    },
+    "example": {
+      "ja": "<ruby>古<rt>ふる</rt></ruby>い<ruby>町並<rt>まちな</rt></ruby>みを<ruby>散策<rt>さんさく</rt></ruby>しました。",
+      "en": "I strolled through the old townscape."
+    },
+    "related": "⚠️ 犬を連れて近所を歩くときに「犬と散策する」と言うと少し不自然です！普段の気楽な歩きは「散歩」、旅行先で町並みや自然を見て回るのは「散策」と使い分けましょう。 / Saying 犬と散策する sounds oddly formal/travel-brochure-like! Use 散歩 for casual everyday walks (with a dog or around the block) and 散策 for atmospheric sightseeing strolls. | 🆚 散策（さんさく）: 景色や町並みを楽しみながら歩いて見て回る、観光・旅向きのやや上品な言葉。 / 散歩（さんぽ）: 近所や公園を気軽に歩く、日常的でカジュアルなウォーキング。 | 関連語: 町並み（まちなみ）、散歩コース（さんぽこーす）、ぶらぶらする（ぶらぶらする）、ハイキング（はいきんぐ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0011",
+    "studentId": "0023",
+    "word": "元々 vs 元",
+    "reading": "もともと / もと",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "元々 vs 元",
+      "en": "originally / from the start (adverb) vs. former / ex- / original (prefix/noun)"
+    },
+    "example": {
+      "ja": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>元々<rt>もともと</rt></ruby><ruby>大阪<rt>おおさか</rt></ruby><ruby>出身<rt>しゅっしん</rt></ruby>です。",
+      "en": "She is originally from Osaka."
+    },
+    "related": "⚠️ 「元々」は副詞なので名詞の前にそのままつけられません（×元々カレ ➔ ○元カレ）。一方「元」は「元カレ」「元の場所」のように名詞の前につけて使います！ / 元々 is an adverb and cannot modify a noun directly (never 元々カレ — use 元カレ). 元 acts as a prefix ('ex-/former') or noun (元の場所 = the original place). | 🆚 元々（もともと）: 副詞。「最初から・本来は」という元の状態を文全体にかける。 / 元（もと）: 接頭辞・名詞。「元〜（former/ex-）」や「元の〜（original）」を作る。 | 関連語: 元カレ（もとかれ）、元カノ（もとかの）、元の場所（もとのばしょ）、本来（ほんらい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0012",
+    "studentId": "0023",
+    "word": "帰りました vs 帰ってません",
+    "reading": "かえりました / かえってません",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "帰りました vs 帰ってません",
+      "en": "went home / returned (completed) vs. haven't come home yet (continuing state)"
+    },
+    "example": {
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>りました。",
+      "en": "I went home early yesterday."
+    },
+    "related": "⚠️ 「まだ〜」とセットにして「まだ帰っていない」と言いたいとき、×「まだ帰りませんでした」は不自然！今もまだ家にいない状態なので必ず「まだ帰って（い）ません」を使います。 / With まだ ('still not yet'), never say まだ帰りませんでした! Because the state of 'not being home yet' continues right now, you must use まだ帰っていません (or spoken まだ帰ってません). | 🆚 帰りました（かえりました）: 帰宅という行動がすでに終わった過去の事実。 / 帰ってません（かえってません）: 「帰っていません」の自然な口語。今もまだ帰ってきていない継続状態。 | 関連語: 帰る（かえる）、帰宅する（きたくする）、まだ（まだ）、もう（もう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0013",
+    "studentId": "0023",
+    "word": "寂しい vs 恋しい",
+    "reading": "さびしい / こいしい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "寂しい vs 恋しい",
+      "en": "lonely / feeling empty vs. missing / yearning for (something specific)"
+    },
+    "example": {
+      "ja": "<ruby>友達<rt>ともだち</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>して<ruby>寂<rt>さび</rt></ruby>しいです。",
+      "en": "I feel lonely since my friend moved away."
+    },
+    "related": "⚠️ 英語の 'I miss X' を日本語で言いたいとき、「Xが寂しい」とは言えません！特定の故郷・料理・季節・人を恋しく思うときは「Xが恋しい」または「Xに会いたい／Xが食べたい」を使います。 / You can't translate 'I miss X' as Xが寂しい! To say you miss a specific place, food, or season, use Xが恋しい (or simply Xに会いたい for people / Xが食べたい for food). | 🆚 寂しい（さびしい）: 一人ぼっち・物足りないという自分の孤独な気持ち。 / 恋しい（こいしい）: 離れた場所・料理・季節・人などを「懐かしい、戻りたい」と強く思うこと。 | 関連語: 懐かしい（なつかしい）、故郷（こきょう）、ホームシック（ほーむしっく）、会いたい（あいたい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0014",
+    "studentId": "0023",
+    "word": "何人か〜 vs いくつか〜 vs 〜か",
+    "reading": "なんにんか / いくつか / か",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "何人か〜 vs いくつか〜 vs 〜か",
+      "en": "a few people vs. a few things / some vs. about / or so"
+    },
+    "example": {
+      "ja": "<ruby>何人<rt>なんにん</rt></ruby>か<ruby>友達<rt>ともだち</rt></ruby>を<ruby>招待<rt>しょうたい</rt></ruby>しました。",
+      "en": "I invited a few friends."
+    },
+    "related": "⚠️ 「何＋助数詞＋か」の後ろには通常「が」「を」を省略することが多く、「何人か友達を招待しました」「いくつか質問があります」のように助詞なしでつなげると非常に自然です！ / 何人か and いくつか act like adverbs of quantity, so you usually place them smoothly without a particle right after (いくつか質問があります, 何人か友達を招待しました). | 🆚 何人か（なんにんか）: はっきりした人数は言わず「数人の人」を表す。 / いくつか（いくつか）: モノ・質問・理由などが「2〜数個ある」ことを表す。 | 関連語: 何回か（なんかいか）、何日か（なんにちか）、少し（すこし）、数人（すうにん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0015",
+    "studentId": "0023",
+    "word": "入ってる vs 入ってない",
+    "reading": "はいってる / はいってない",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-05-31",
+    "meaning": {
+      "ja": "入ってる vs 入ってない",
+      "en": "is it in there / does it contain 〜 vs. it's not in there / doesn't contain 〜"
+    },
+    "example": {
+      "ja": "このスープ、<ruby>玉<rt>たま</rt></ruby>ねぎ<ruby>入<rt>はい</rt></ruby>ってる？",
+      "en": "Does this soup have onions in it?"
+    },
+    "related": "⚠️ 教科書では「入っています／入っていません」と習いますが、レストランや友達との会話では「い」が抜けた「入ってる？／入ってないよ」（丁寧なら「入ってますか？／入ってません」）が圧倒的に自然です！ / Textbooks teach 入っています / 入っていません, but in real spoken Japanese people almost always drop the い: casual 入ってる？/ 入ってないよ, polite 入ってますか？/ 入ってません. | 🆚 入ってる（はいってる）: 「入っている」の自然な口語短縮形。含まれていることを確認するとき。 / 入ってない（はいってない）: 「入っていない」の自然な口語短縮形。含まれていないことを伝えるとき。 | 関連語: 入る（はいる）、材料（ざいりょう）、アレルギー（あれるぎー）、含まれる（ふくまれる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0016",
+    "studentId": "0023",
+    "word": "連続",
+    "reading": "れんぞく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-01",
+    "meaning": {
+      "ja": "連続",
+      "en": "consecutive, continuous, in a row"
+    },
+    "example": {
+      "ja": "<ruby>3日<rt>みっか</rt></ruby><ruby>連続<rt>れんぞく</rt></ruby>で<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っています。",
+      "en": "It has been raining for three consecutive days."
+    },
+    "related": "⚠️ 「3日連続で雨が降っている」のように「（数字＋単位）＋連続で」が会話の鉄板パターンです！ / The go-to spoken pattern is [number + unit] + 連続で (e.g., 3日連続で = for 3 days in a row, 2時間連続で = for 2 hours straight). | 🆚 連続（れんぞく）: 途切れずに回数や日数が続けて並ぶこと（「3日連続」など）。 / 継続（けいぞく）: 学習や習慣などをあきらめずに長く続けていくこと。 | 関連語: 連続ドラマ（れんぞくどらま）、連続記録（れんぞくきろく）、継続（けいぞく）、続く（つづく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0017",
+    "studentId": "0023",
+    "word": "酔う vs 船酔い vs 気分が悪い",
+    "reading": "よう / ふなよい / きぶんがわるい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-01",
+    "meaning": {
+      "ja": "酔う vs 船酔い vs 気分が悪い",
+      "en": "to get drunk / motion-sick vs. seasickness vs. feeling unwell"
+    },
+    "example": {
+      "ja": "<ruby>船<rt>ふね</rt></ruby>に<ruby>酔<rt>よ</rt></ruby>ってしまいました。",
+      "en": "I got seasick."
+    },
+    "related": "⚠️ 「酔う」はお酒だけでなく車・船・VRなどの「乗り物酔い」にも使います！「お酒に酔う」「船に酔う」どちらも助詞は「に」です。また「気分が悪い」は体調不良だけでなく、嫌な気持ちになったとき（精神的）にも使います。 / 酔う covers BOTH alcohol ('get drunk': お酒に酔う) and motion sickness (船に酔う / 車に酔う), always taking the particle に. 気分が悪い usually means feeling physically sick/nauseous, though it can also mean 'feeling offended/unpleasant' in context. | 🆚 酔う（よう）: お酒または乗り物の揺れでフラフラ・気持ち悪くなる動詞。 / 船酔い（ふなよい）: 船に乗って気持ち悪くなること（名詞・する動詞）。 / 気分が悪い（きぶんがわるい）: 原因を特定せず「体調が悪い・吐き気がする」と伝える汎用表現。 | 関連語: 車酔い（くるまよい）、乗り物酔い（のりものよい）、二日酔い（ふつかよい）、酔い止め（よいどめ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0018",
+    "studentId": "0023",
+    "word": "平日 vs 週末",
+    "reading": "へいじつ / しゅうまつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-01",
+    "meaning": {
+      "ja": "平日 vs 週末",
+      "en": "weekday (Mon–Fri) vs. weekend (Sat–Sun)"
+    },
+    "example": {
+      "ja": "<ruby>平日<rt>へいじつ</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>があるので<ruby>忙<rt>いそが</rt></ruby>しいです。",
+      "en": "I'm busy on weekdays because of work."
+    },
+    "related": "⚠️ 日本のカレンダーでは祝日（しゅくじつ＝public holiday）は「平日」に含まれません。また会話では「週末」と並んで「土日（どにち＝Sat & Sun）」も非常によく使います！ / In Japan, public holidays (祝日) are not counted as 平日 even if they fall Mon–Fri. In casual speech, 土日 (Sat & Sun) is just as common as 週末! | 🆚 平日（へいじつ）: 月曜日から金曜日までの通常の仕事・学校の日（祝日を除く）。 / 週末（しゅうまつ）: 土曜日と日曜日。標準的でビジネスでも日常でも使える。 / 土日（どにち）: 「土曜日・日曜日」の口語表現。友達同士の会話で超定番。 | 関連語: 土日（どにち）、祝日（しゅくじつ）、連休（れんきゅう）、休日（きゅうじつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0019",
+    "studentId": "0023",
+    "word": "飽きやすい vs 飽きっぽい vs 飽き性",
+    "reading": "あきやすい / あきっぽい / あきしょう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-01",
+    "meaning": {
+      "ja": "飽きやすい vs 飽きっぽい vs 飽き性",
+      "en": "easy to get bored of vs. easily bored / fickle vs. the type who gets bored easily"
+    },
+    "example": {
+      "ja": "<ruby>私<rt>わたし</rt></ruby>は<ruby>飽<rt>あ</rt></ruby>きやすい<ruby>性格<rt>せいかく</rt></ruby>です。",
+      "en": "I have a personality that gets bored easily."
+    },
+    "related": "⚠️ 自分の性格を会話で語るときは「飽きっぽいんです」「私、飽き性なので…」がネイティブに一番人気！「飽きやすい」は性格だけでなく「飽きやすいゲーム」のようにモノにも使えます。 / When describing your own personality in conversation, 飽きっぽい and 飽き性 sound the most natural and native! 飽きやすい also works for things/activities that get dull quickly. | 🆚 飽きやすい（あきやすい）: 人にもモノにも使える標準的な言い方（「飽きやすい性格／味」）。 / 飽きっぽい（あきっぽい）: すぐ興味を失ってしまう人の性格を言う、くだけた話し言葉。 / 飽き性（あきしょう）: 「すぐ飽きるタイプの人」を指す名詞。自己分析の会話で超定番。 | 関連語: 飽きる（あきる）、三日坊主（みっかぼうず）、熱しやすく冷めやすい（ねっしやすくさめやすい）、長続き（ながつづき）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0020",
+    "studentId": "0023",
+    "word": "聞きたいことがある",
+    "reading": "ききたいことがある",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-21",
+    "meaning": {
+      "ja": "聞きたいことがある",
+      "en": "I have something I want to ask"
+    },
+    "example": {
+      "ja": "ちょっと<ruby>聞<rt>き</rt></ruby>きたいことがあるんですが、<ruby>今<rt>いま</rt></ruby>いいですか？",
+      "en": "I have something I'd like to ask you—is now a good time?"
+    },
+    "related": "⚠️ 実際に相手に話しかけるときは「ちょっと聞きたいことがあるんですが、今いいですか？」のように「ちょっと」と「〜んですが」をつけると、グッと礼儀正しく自然な切り出しになります！ / In real conversation, softening it with ちょっと and 〜んですが (ちょっと聞きたいことがあるんですが、今いいですか？) makes it sound super polite and natural! | 🆚 聞きたいことがある（ききたいことがある）: 「これから質問しますよ」と柔らかく予告するクッション表現。 / 聞いてもいいですか（きいてもいいですか）: 「質問していいですか？」と直接許可を求める表現。 | 関連語: 質問（しつもん）、相談したいことがある（そうだんしたいことがある）、お聞きする（おききする）、今いいですか（いまいいですか）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0021",
+    "studentId": "0023",
+    "word": "うまくいく vs うまくいかない",
+    "reading": "うまくいく / うまくいかない",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-21",
+    "meaning": {
+      "ja": "うまくいく vs うまくいかない",
+      "en": "to go well / work out vs. to not go well / not work out"
+    },
+    "example": {
+      "ja": "<ruby>面接<rt>めんせつ</rt></ruby>がうまくいきますように。",
+      "en": "I hope the interview goes well."
+    },
+    "related": "⚠️ 「うまく」は「上手い（うまい）」から来ていますが、この慣用表現では「上手く行く」よりひらがなで「うまくいく」と書くのが一般的で読みやすいです。 / Usually written in hiragana (うまくいく / うまくいかない) rather than kanji (上手く行く). Note that いく here means 'to progress/turn out', not physically going somewhere. | 🆚 うまくいく（うまくいく）: 計画・仕事・人間関係などが思い通りに順調に進むこと。 / うまくいかない（うまくいかない）: 思うように進まず、つまずいたり結果が出ないこと。 | 関連語: 順調（じゅんちょう）、成功する（せいこうする）、失敗する（しっぱいする）、調子（ちょうし）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0022",
+    "studentId": "0023",
+    "word": "輸入 vs 輸出",
+    "reading": "ゆにゅう / ゆしゅつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-21",
+    "meaning": {
+      "ja": "輸入 vs 輸出",
+      "en": "import vs. export"
+    },
+    "example": {
+      "ja": "<ruby>日本<rt>にほん</rt></ruby>はエネルギー<ruby>資源<rt>しげん</rt></ruby>の<ruby>多<rt>おお</rt></ruby>くを<ruby>輸入<rt>ゆにゅう</rt></ruby>に<ruby>頼<rt>たよ</rt></ruby>っています。",
+      "en": "Japan relies heavily on imports for its energy resources."
+    },
+    "related": "⚠️ 漢字の2文字目で一発で見分けられます！「入（はいる）」＝国の中に入れる「輸入（import）」、「出（だす）」＝国の外へ出す「輸出（export）」！ / Easy kanji trick: 入 (enter) = 輸入 (import, bringing IN); 出 (exit) = 輸出 (export, sending OUT)! | 🆚 輸入（ゆにゅう）: 海外から自国へ商品や資源を買い入れること（Import）。 / 輸出（ゆしゅつ）: 自国から海外へ商品や製品を売り出すこと（Export）。 | 関連語: 輸出入（ゆしゅつにゅう）、輸入品（ゆにゅうひん）、貿易（ぼうえき）、国産（こくさん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0023",
+    "studentId": "0023",
+    "word": "どこらへん vs どのあたり",
+    "reading": "どこらへん / どのあたり",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-21",
+    "meaning": {
+      "ja": "どこらへん vs どのあたり",
+      "en": "whereabouts / roughly where (casual) vs. which area / around where (neutral/polite)"
+    },
+    "example": {
+      "ja": "<ruby>東京<rt>とうきょう</rt></ruby>のどこらへんに<ruby>住<rt>す</rt></ruby>んでるの？",
+      "en": "Roughly whereabouts in Tokyo do you live?"
+    },
+    "related": "⚠️ 「どこらへん」は友達同士や打ち解けた会話にぴったりですが、上司や初対面の年上の人に使うと少し砕けすぎます！丁寧な場面では「どのあたり（どちらのあたり）」を選びましょう。 / どこらへん is super natural and friendly in casual chat, but a bit too informal for a boss or an older stranger—use どのあたり (or even politer どの辺りにお住まいですか) when being polite! | 🆚 どこらへん（どこらへん）: 友達同士・カジュアルな会話で使う「だいたいどの辺？」。 / どのあたり（どのあたり）: カジュアルにも敬語にも使える、上品で標準的な「どの辺り？」。 | 関連語: この辺（このへん）、そのあたり（そのあたり）、近所（きんじょ）、お住まい（おすまい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0024",
+    "studentId": "0023",
+    "word": "湿度",
+    "reading": "しつど",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-22",
+    "meaning": {
+      "ja": "湿度",
+      "en": "humidity"
+    },
+    "example": {
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>湿度<rt>しつど</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くてじめじめします。",
+      "en": "The humidity is high today, and the air feels muggy."
+    },
+    "related": "⚠️ 「湿度が高い（high humidity）／湿度が低い（low humidity）」と「高い・低い」をセットで使います（×湿度が多い とは言いません）。 / Always pair 湿度 with 高い / 低い (湿度が高い = high humidity, 湿度が低い = low humidity), never 多い / 少ない! | 🆚 湿度（しつど）: 空気中にどれだけ水分があるかを表す数値・状態（湿度60%など）。 / 湿気（しっけ）: 部屋・服・お菓子などがジメッと湿る感じ（カビや髪のうねりの原因）。 | 関連語: 湿気（しっけ）、乾燥（かんそう）、蒸し暑い（むしあつい）、湿度計（しつどけい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0025",
+    "studentId": "0023",
+    "word": "〜の方が好き vs 一番好きです",
+    "reading": "のほうがすき / いちばんすきです",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-22",
+    "meaning": {
+      "ja": "〜の方が好き vs 一番好きです",
+      "en": "I like 〜 better / I prefer 〜 (comparing 2) vs. I like 〜 the most / my favorite (superlative)"
+    },
+    "example": {
+      "ja": "コーヒーよりお<ruby>茶<rt>ちゃ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+      "en": "I like tea better than coffee."
+    },
+    "related": "⚠️ 2つを比べるときは「AよりBの方が好きです」、3つ以上や全体の中からトップを挙げるときは「〜の中でAが一番好きです」と範囲の違いに注意しましょう！ / Use 〜の方が好き when comparing two options (AよりBの方が好き = I prefer B over A), and 一番好き when picking your #1 favorite out of a larger group (〜の中でAが一番好き)! | 🆚 〜の方が好き（のほうがすき）: 2つの候補を比べて「こっちのほうが好み」と言う比較表現。 / 一番好き（いちばんすき）: 全体や3つ以上の中でナンバーワンを挙げる最上級表現。 | 関連語: お気に入り（おきにいり）、好み（このみ）、大好き（だいすき）、比べる（くらべる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0026",
+    "studentId": "0023",
+    "word": "恋愛 vs 恋愛映画",
+    "reading": "れんあい / れんあいえいが",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-22",
+    "meaning": {
+      "ja": "恋愛 vs 恋愛映画",
+      "en": "romance / romantic love vs. romance movie"
+    },
+    "example": {
+      "ja": "<ruby>恋愛<rt>れんあい</rt></ruby>と<ruby>結婚<rt>けっこん</rt></ruby>は<ruby>別<rt>べつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I think romance and marriage are separate things."
+    },
+    "related": "⚠️ 「恋愛」は単独で「恋愛する（恋をする）」として使うほか、他の名詞の前につけて「恋愛映画」「恋愛小説」「恋愛ドラマ」「恋愛相談」のようにジャンル名を作るのに大活躍します！ / 恋愛 works both alone (恋愛をする = be in love / date) and as a handy genre prefix: 恋愛映画 (romance movie), 恋愛ドラマ (romance drama), 恋愛小説 (romance novel), 恋愛相談 (relationship advice). | 🆚 恋愛（れんあい）: お互いに惹かれ合い、付き合ったり愛し合ったりする関係・ロマンス全般。 / 恋愛映画（れんあいえいが）: 恋愛をテーマにした映画ジャンル（「ラブストーリー」とも言う）。 | 関連語: 恋愛小説（れんあいしょうせつ）、恋愛相談（れんあいそうだん）、恋愛体質（れんあいたいしつ）、恋（こい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0027",
+    "studentId": "0023",
+    "word": "足 vs 指 vs 背中",
+    "reading": "あし / ゆび / せなか",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-22",
+    "meaning": {
+      "ja": "足 vs 指 vs 背中",
+      "en": "leg / foot vs. finger / toe vs. (upper) back"
+    },
+    "example": {
+      "ja": "<ruby>足<rt>あし</rt></ruby>が<ruby>疲<rt>つか</rt></ruby>れました。",
+      "en": "My legs / feet are tired."
+    },
+    "related": "⚠️ 英語と切り分けが違う3大ポイントに注意！①「足」は脚全体(leg)も足首から下(foot)も両方含む ②「指」は手の指(finger)も足の指(toe)も両方「指」 ③「背中」は背中の上部〜中央で、腰(lower back)は「腰（こし）」と言います！ / Watch three big English-vs-Japanese body-part splits! (1) 足 covers both 'leg' and 'foot'. (2) 指 covers both 'finger' (手の指) and 'toe' (足の指). (3) 背中 is the upper/mid back, while the lower back/waist is 腰 (こし)! | 🆚 足（あし）: 太ももからつま先までの脚全体(leg)と足首から下(foot)の両方。 / 指（ゆび）: 手の指(finger)と足の指(toe)の両方を指す。 / 背中（せなか）: 胴体の後ろ側の上部〜中央（下部は「腰（こし）」）。 | 関連語: 腰（こし）、肩（かた）、腕（うで）、首（くび）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0028",
+    "studentId": "0023",
+    "word": "細い vs 太い",
+    "reading": "ほそい / ふとい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-22",
+    "meaning": {
+      "ja": "細い vs 太い",
+      "en": "thin / slender / narrow vs. thick / wide / sturdy"
+    },
+    "example": {
+      "ja": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>背<rt>せ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くて<ruby>細<rt>ほそ</rt></ruby>いです。",
+      "en": "She is tall and slender."
+    },
+    "related": "⚠️ 人の体に対して「細いですね」は褒め言葉になることが多いですが、直接「太いですね」と言うのはかなり失礼なので要注意！体格がしっかりしている人には「がっしりしている」「筋肉質ですね」などが自然です。 / Be very careful using 太い about people's bodies—it can sound rude! 細い is often a compliment ('slender/slim'), whereas for a broad/muscular build use がっしりしている (sturdy/broad) or 筋肉質 (muscular). For gaining weight, use the verb 太る (ふとる). | 🆚 細い（ほそい）: 棒状・道・体・麺などがスリムで細いこと。 / 太い（ふとい）: 木の幹・ロープ・ペン・麺・腕などが太くしっかりしていること。 | 関連語: 太る（ふとる）、痩せる（やせる）、薄い（うすい）、厚い（あつい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0029",
+    "studentId": "0023",
+    "word": "身長 vs 背",
+    "reading": "しんちょう / せ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-22",
+    "meaning": {
+      "ja": "身長 vs 背",
+      "en": "height (numerical / formal) vs. height / stature (everyday descriptive)"
+    },
+    "example": {
+      "ja": "<ruby>身長<rt>しんちょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby>センチですか？",
+      "en": "How tall are you (in centimeters)?"
+    },
+    "related": "⚠️ 「背が高い／背が低い」は超自然ですが、「背は何センチですか？」はやや不自然！具体的な数字（センチ）を聞いたり測ったりするときは必ず「身長（身長は何センチですか？／身長を測る）」を使います！ / Use 身長 when asking for or giving a number (身長は何センチですか？, 身長を測る), and use 背 when casually describing someone as tall/short (背が高い / 背が低い) or growing taller (背が伸びる)! | 🆚 身長（しんちょう）: センチなどの数値・健康診断・公式な測定としての「身長」。 / 背（せ）: 「背が高い・低い・伸びる」など日常会話で見た目を表す「背丈」。 | 関連語: 背が高い（せがたかい）、背が伸びる（せがのびる）、身長制限（しんちょうせいげん）、体重（たいじゅう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0030",
+    "studentId": "0023",
+    "word": "散歩",
+    "reading": "さんぽ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-28",
+    "meaning": {
+      "ja": "散歩",
+      "en": "walk, casual stroll"
+    },
+    "example": {
+      "ja": "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>犬<rt>いぬ</rt></ruby>と<ruby>散歩<rt>さんぽ</rt></ruby>するのが<ruby>日課<rt>にっか</rt></ruby>です。",
+      "en": "Walking my dog every morning is part of my daily routine."
+    },
+    "related": "⚠️ 「散歩する」「散歩に行く」どちらも超自然！「近所を散歩する（歩く場所には「を」）」の助詞にも注目しましょう。 / Both 散歩する and 散歩に行く are super natural. Notice the particle を for the place you walk through (公園を散歩する / 近所を散歩する). | 🆚 散歩（さんぽ）: 近所や公園を気軽に歩く、日常的でカジュアルなウォーキング。 / 散策（さんさく）: 観光地や古い町並みなどをゆっくり味わって歩く、やや上品な表現。 | 関連語: 散歩する（さんぽする）、散歩コース（さんぽこーす）、日課（にっか）、散策（さんさく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0031",
+    "studentId": "0023",
+    "word": "悩んでいます vs 考えています",
+    "reading": "なやんでいます / かんがえています",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-28",
+    "meaning": {
+      "ja": "悩んでいます vs 考えています",
+      "en": "I'm troubled / struggling over vs. I'm thinking about / considering"
+    },
+    "example": {
+      "ja": "<ruby>進路<rt>しんろ</rt></ruby>のことで<ruby>悩<rt>なや</rt></ruby>んでいます。",
+      "en": "I'm struggling / troubled over my future path."
+    },
+    "related": "⚠️ 英語では両方 'I'm thinking about...' になりがちですが、「悩んでいます」は心の負担・つらさ・行き詰まりを含み、「考えています」は冷静に検討している中立なトーンです！ / Big emotional difference! 悩んでいます signals stress, emotional weight, or feeling stuck in a dilemma, while 考えています is calm, rational consideration with no heavy burden implied. | 🆚 悩んでいます（なやんでいます）: 答えが出ず、心に負担や苦しさを感じて思い悩んでいる状態。 / 考えています（かんがえています）: 計画や選択肢を頭の中で冷静に検討している中立な状態。 / 迷っています（まよっています）: 複数の選択肢のどれを選ぶか決めきれず揺れている状態。 | 関連語: 悩む（なやむ）、考える（かんがえる）、迷う（まよう）、進路（しんろ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0032",
+    "studentId": "0023",
+    "word": "前回・今回・次回",
+    "reading": "ぜんかい / こんかい / じかい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-28",
+    "meaning": {
+      "ja": "前回・今回・次回",
+      "en": "last time / this time / next time"
+    },
+    "example": {
+      "ja": "<ruby>前回<rt>ぜんかい</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>で<ruby>習<rt>なら</rt></ruby>ったことを<ruby>復習<rt>ふくしゅう</rt></ruby>しましょう。",
+      "en": "Let's review what we learned in last time's class."
+    },
+    "related": "⚠️ 「今回（こんかい）」は「今日」や「今度」と似ていますが、シリーズになっている出来事（レッスン・会議・テスト・旅行・ドラマの回など）の「今回の回」を指すときにバシッと決まります！ / Perfect for recurring events like lessons, meetings, exams, trips, or episodes! Don't forget 毎回 (まいかい = every time) and 今回限り (こんかいかぎり = just this once) to round out the set. | 🆚 前回（ぜんかい）: 1つ前の回（前回の授業、前回の会議など）。 / 今回（こんかい）: 今まさに話題にしているこの回（今回のテスト、今回の旅行など）。 / 次回（じかい）: この次に行われる回（次回のレッスン、次回予告など）。 | 関連語: 毎回（まいかい）、今回限り（こんかいかぎり）、今度（こんど）、次回予告（じかいよこく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0033",
+    "studentId": "0023",
+    "word": "中毒性",
+    "reading": "ちゅうどくせい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-29",
+    "meaning": {
+      "ja": "中毒性",
+      "en": "addictiveness, addictive quality"
+    },
+    "example": {
+      "ja": "このゲームは<ruby>中毒性<rt>ちゅうどくせい</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いから<ruby>気<rt>き</rt></ruby>をつけて。",
+      "en": "This game is highly addictive, so be careful."
+    },
+    "related": "⚠️ 「中毒（ちゅうどく）」単体は「食中毒（food poisoning）」「アルコール中毒」など医学的・ネガティブな意味もありますが、「中毒性がある／中毒性が高い」はグルメ・音楽・ゲームへのポジティブな褒め言葉として日常で大人気です！ / While 中毒 alone also means medical 'poisoning' (食中毒 = food poisoning) or clinical addiction, 中毒性がある / 中毒性が高い is super popular as an enthusiastic compliment for catchy songs, delicious snacks, and fun games! | 🆚 中毒性がある（ちゅうどくせいがある）: ゲーム・曲・食べ物などがやめられないほど強い魅力を持っていること。 / クセになる（くせになる）: 独特の味わいや面白さにハマって「また欲しくなる」カジュアル表現。 | 関連語: 中毒（ちゅうどく）、食中毒（しょくちゅうどく）、クセになる（くせになる）、ハマる（はまる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0034",
+    "studentId": "0023",
+    "word": "片付ける vs 綺麗にする",
+    "reading": "かたづける / きれいにする",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-06-29",
+    "meaning": {
+      "ja": "片付ける vs 綺麗にする",
+      "en": "to tidy up / put things away vs. to clean / make clean & neat"
+    },
+    "example": {
+      "ja": "<ruby>部屋<rt>へや</rt></ruby>を<ruby>片付<rt>かたづ</rt></ruby>けてから<ruby>友達<rt>ともだち</rt></ruby>を<ruby>招待<rt>しょうたい</rt></ruby>します。",
+      "en": "I'll tidy up my room before inviting friends over."
+    },
+    "related": "⚠️ 英語の 'clean my room' は日本語では2つに分かれます！散らかった服や本を元の場所に戻して整頓するのが「片付ける」、ホコリや汚れを拭いたり洗ったりしてピカピカにするのが「綺麗にする／掃除する」です！ / English 'clean the room' splits into two actions in Japanese: 片付ける = decluttering and putting things back where they belong; 綺麗にする (or 掃除する) = washing, wiping, or scrubbing away dirt so it's spotless! | 🆚 片付ける（かたづける）: 散らかったモノを元の場所に戻し、整頓・整理すること（order）。 / 綺麗にする（きれいにする）: 拭く・洗うなどして汚れを取り、清潔で美しい状態にすること（cleanliness）。 / 掃除する（そうじする）: 掃除機かけ・拭き掃除・掃き掃除など「掃除という家事全般」を行うこと。 | 関連語: 片付く（かたづく）、掃除する（そうじする）、整理整頓（せいりせいとん）、散らかる（ちらかる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0035",
+    "studentId": "0023",
+    "word": "引っ越す",
+    "reading": "ひっこす",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-02",
+    "meaning": {
+      "ja": "引っ越す",
+      "en": "to move (house), to relocate"
+    },
+    "example": {
+      "ja": "<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>東京<rt>とうきょう</rt></ruby>から<ruby>大阪<rt>おおさか</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>す<ruby>予定<rt>よてい</rt></ruby>です。",
+      "en": "I'm planning to move from Tokyo to Osaka next month."
+    },
+    "related": "⚠️ 「引っ越す」は動詞、「引っ越し」は名詞です。移動先には助詞「に」を使います（例：大阪に引っ越す）。 / 引っ越す is the verb, while 引っ越し is the noun ('a move'). Use the particle に for the new destination (大阪に引っ越す) and から for the place you are leaving. | 🆚 引っ越し（ひっこし）: 名詞形。「引っ越しの準備」「引っ越し祝い」のように使います。 / 転居する（てんきょする）: 手続きや書類などで使う硬め・フォーマルな言い方。 / 移住する（いじゅうする）: 海外や地方など、別の地域・国へ生活拠点を大きく移すイメージ。 | 関連語: 引っ越し（ひっこし）、引っ越し業者（ひっこしぎょうしゃ）、引っ越し祝い（ひっこしいわい）、新居（しんきょ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0036",
+    "studentId": "0023",
+    "word": "帰り",
+    "reading": "かえり",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-02",
+    "meaning": {
+      "ja": "帰り",
+      "en": "the way back, return journey, going home"
+    },
+    "example": {
+      "ja": "<ruby>仕事<rt>しごと</rt></ruby>の<ruby>帰<rt>かえ</rt></ruby>りに、スーパーで<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>帰<rt>かえ</rt></ruby>ります。",
+      "en": "I'll pick up milk at the supermarket on my way home from work."
+    },
+    "related": "⚠️ 「帰りに〜する（on my way home, I'll ...）」は日常で超頻出の表現です。「行き」と対比して覚えましょう。 / 帰りに〜する ('on the way home, ...') is one of the most useful everyday Japanese patterns—e.g., 帰りにスーパーに寄る (stop by the supermarket on the way home). | 🆚 帰り（かえり）: 家や出発地へ戻る道中。 / 行き（いき）: 目的地へ向かう道中（対義語）。 / 往復（おうふく）: 行きと帰りの両方を表すフォーマルな表現（例：往復切符）。 | 関連語: 行き（いき）、行き帰り（いきかえり）、帰り道（かえりみち）、往復（おうふく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0037",
+    "studentId": "0023",
+    "word": "好きだけど",
+    "reading": "すきだけど",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-03",
+    "meaning": {
+      "ja": "好きだけど",
+      "en": "I like ~, but... (な-adjective + だけど pattern)"
+    },
+    "example": {
+      "ja": "<ruby>料理<rt>りょうり</rt></ruby>は<ruby>好<rt>す</rt></ruby>きだけど、あまり<ruby>上手<rt>じょうず</rt></ruby>じゃないです。",
+      "en": "I like cooking, but I'm not very good at it."
+    },
+    "related": "⚠️ 「好き」はな形容詞なので、「けど・が・でも」の前には必ず「だ」が必要です（❌好きけど → ⭕好きだけど）。い形容詞（高いけど・好きじゃないけど）には「だ」を入れません！ / 好き is a な-adjective, so you MUST put だ before けど / が / でも (❌ 好きけど → ⭕ 好きだけど). By contrast, い-adjectives connect directly without だ (高いけど, 好きじゃないけど). | 🆚 好きだけど（すきだけど）: カジュアル〜丁寧な日常会話で最もよく使う言い方。 / 好きですが（すきですが）: より丁寧でフォーマルな言い方。仕事や初対面の相手に適切。 / 好きだが（すきだが）: 文章やニュースなどで使う硬めの書き言葉。 | 関連語: 〜だけど（だけど）、〜ですが（ですが）、〜だから（だから）、上手（じょうず）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0038",
+    "studentId": "0023",
+    "word": "動画を見る",
+    "reading": "どうがをみる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-03",
+    "meaning": {
+      "ja": "動画を見る",
+      "en": "to watch a video / videos"
+    },
+    "example": {
+      "ja": "<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>によく<ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ます。",
+      "en": "I often watch videos before going to bed."
+    },
+    "related": "⚠️ 「❌動画をする」は誤り！動画・映画・テレビなどは必ず動詞「見る」とセットで「動画を見る」と言います。 / Never say ❌ 動画をする! Videos, movies, and TV always pair with 見る (to watch): 動画を見る, 映画を見る, テレビを見る. | 🆚 動画を見る（どうがをみる）: YouTubeやSNSなどの映像を視聴すること。 / 動画を撮る（どうがをとる）: スマホやカメラで動画を撮影すること。 / 動画を投稿する（どうがをとうこうする）: YouTubeやSNSに動画をアップロードすること。 | 関連語: 動画（どうが）、動画を撮る（どうがをとる）、動画を投稿する（どうがをとうこうする）、動画を編集する（どうがをへんしゅうする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0039",
+    "studentId": "0023",
+    "word": "関係ある",
+    "reading": "かんけいある",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-04",
+    "meaning": {
+      "ja": "関係ある",
+      "en": "to be related, to be relevant, to have a connection"
+    },
+    "example": {
+      "ja": "それは<ruby>今日<rt>きょう</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>と<ruby>関係<rt>かんけい</rt></ruby>ありますか。",
+      "en": "Is that relevant to today's topic?"
+    },
+    "related": "⚠️ 「二人はどんな関係ですか（What is their relationship?）」と聞くときは「〜がありますか」ではなく「〜ですか」のほうが自然です。「関係がある」は「関連性がある・つながりがある」という意味で使います。 / To ask 'What is their relationship?', say 二人はどんな関係ですか (not 関係がありますか). Use 関係(が)ある to talk about relevance or a connection between topics, events, or factors. | 🆚 関係がある（かんけいがある）: 丁寧・標準的な「関連がある・つながりがある」。 / 関係ない（かんけいない）: 無関係・関係がないこと（対義表現）。 / 関連する（かんれんする）: ビジネスやニュースで使う硬めの「関係する」。 | 関連語: 関係ない（かんけいない）、関係者（かんけいしゃ）、人間関係（にんげんかんけい）、関連する（かんれんする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0040",
+    "studentId": "0023",
+    "word": "初心者",
+    "reading": "しょしんしゃ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-05",
+    "meaning": {
+      "ja": "初心者",
+      "en": "beginner, newcomer"
+    },
+    "example": {
+      "ja": "<ruby>私<rt>わたし</rt></ruby>はまだ<ruby>初心者<rt>しょしんしゃ</rt></ruby>なので、<ruby>簡単<rt>かんたん</rt></ruby>なことしかできません。",
+      "en": "I'm still a beginner, so I can only do simple things."
+    },
+    "related": "⚠️ 「初心者マーク（若葉マーク）」は日本で運転免許を取って1年未満の車に貼る義務がある緑と黄色のマークです！ / Cultural note: In Japan, new drivers must put a green-and-yellow 初心者マーク (beginner's badge) on their car for their first year! | 🆚 初心者（しょしんしゃ）: スキルや趣味を始めたばかりの「ビギナー」。 / 新人（しんじん）: 会社・職場・チームに新しく入ったばかりの「新メンバー」。 / 上級者（じょうきゅうしゃ）: 高い実力・経験を持つ「エキスパート・アドバンス層」（対義語）。 | 関連語: 初心者向け（しょしんしゃむけ）、中級者（ちゅうきゅうしゃ）、上級者（じょうきゅうしゃ）、初心（しょしん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0041",
+    "studentId": "0023",
+    "word": "〜だけ食べる",
+    "reading": "だけたべる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-05",
+    "meaning": {
+      "ja": "〜だけ食べる",
+      "en": "only eat ~, just eat ~ (neutral statement)"
+    },
+    "example": {
+      "ja": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>野菜<rt>やさい</rt></ruby>だけ<ruby>食<rt>た</rt></ruby>べます。",
+      "en": "Today I'll just eat vegetables."
+    },
+    "related": "⚠️ 「〜だけ」は肯定文でも否定文でも使えますが、「今日は野菜だけ食べます」のように肯定文で使うと、感情を込めないフラットな事実・選択を表します。 / Unlike 〜しか, 〜だけ pairs with a positive verb to express a neutral fact or simple choice without sounding critical or complaining. | 🆚 〜だけ食べる（だけたべる）: 中立な事実・自分の選択として「〜だけ食べる」。肯定動詞と使います。 / 〜しか食べない（しかたべない）: 「それ以外は一切ない・足りない」という制限のニュアンス。必ず否定動詞。 | 関連語: 〜しか食べない（しかたべない）、〜だけ（だけ）、〜のみ（のみ）、選択（せんたく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0042",
+    "studentId": "0023",
+    "word": "二度寝",
+    "reading": "にどね",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-08",
+    "meaning": {
+      "ja": "二度寝",
+      "en": "going back to sleep (after waking up once)"
+    },
+    "example": {
+      "ja": "アラームで<ruby>一度<rt>いちど</rt></ruby><ruby>起<rt>お</rt></ruby>きたけど、<ruby>二度寝<rt>にどね</rt></ruby>してしまって<ruby>遅刻<rt>ちこく</rt></ruby>しました。",
+      "en": "I woke up once when the alarm went off, but I went back to sleep and ended up late."
+    },
+    "related": "⚠️ 「寝坊する（ねぼうする＝oversleep）」とは違い、「二度寝」は一度目覚ましや自然起床で目が覚めたあとに「あと5分…」ともう一度寝てしまう行為そのものを指します。 / Distinct from 寝坊する (to oversleep): 二度寝 specifically describes waking up once (e.g., to your alarm) and deciding to fall back asleep for 'just five more minutes'—a super relatable Japanese word with no single English equivalent! | 🆚 二度寝（にどね）: 一度目が覚めたあとに、もう一度寝てしまうこと。 / 寝坊する（ねぼうする）: 起きるべき時間を過ぎて寝過ごしてしまうこと（oversleep）。 / 朝寝坊（あさねぼう）: 朝遅くまで寝ていること（名詞・する動詞）。 | 関連語: 二度寝する（にどねする）、寝坊する（ねぼうする）、遅刻する（ちこくする）、目覚まし時計（めざましどけい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0043",
+    "studentId": "0023",
+    "word": "褒め言葉",
+    "reading": "ほめことば",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-10",
+    "meaning": {
+      "ja": "褒め言葉",
+      "en": "compliment, words of praise"
+    },
+    "example": {
+      "ja": "「<ruby>頑張<rt>がんば</rt></ruby>っているね」という<ruby>言葉<rt>ことば</rt></ruby>は、シンプルだけどとても<ruby>嬉<rt>うれ</rt></ruby>しい<ruby>褒<rt>ほ</rt></ruby>め<ruby>言葉<rt>ことば</rt></ruby>です。",
+      "en": "'You're working so hard' is simple, yet it's a really nice compliment."
+    },
+    "related": "⚠️ 日本では褒められたときに「いえいえ、そんなことないです」と謙遜（けんそん）する習慣がありますが、最近は「ありがとうございます、嬉しいです！」と素直に受け取るのもとても好印象です。 / Cultural tip: Traditionally in Japan people deflect compliments modestly (謙遜する: いえいえ、そんなことないです), though nowadays warmly replying ありがとうございます、嬉しいです！ ('Thank you, that makes me happy!') is increasingly appreciated too. | 🆚 褒め言葉（ほめことば）: 相手を心から認めて喜ばせる「コンプリメント・称賛の言葉」。 / お世辞（おせじ）: 相手を持ち上げるための社交辞令・本心ではない「おべっか（flattery）」。 / 謙遜する（けんそんする）: 褒められたときに控えめに「いえいえ」と受け流すこと。 | 関連語: 褒める（ほめる）、褒められる（ほめられる）、お世辞（おせじ）、謙遜する（けんそんする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0044",
+    "studentId": "0023",
+    "word": "どれくらいかかりますか",
+    "reading": "どれくらいかかりますか",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-12",
+    "meaning": {
+      "ja": "どれくらいかかりますか",
+      "en": "About how long does it take? / About how much does it cost?"
+    },
+    "example": {
+      "ja": "この<ruby>工事<rt>こうじ</rt></ruby>はどれくらいかかりますか。",
+      "en": "About how long will this construction take?"
+    },
+    "related": "⚠️ 「❌いつくらいかかりますか」は誤り！「いつ」は時間の一点（When?＝来週？3時？）を聞く言葉で、所要時間・金額・距離などの「長さ・量（How long / How much?）」を聞くときは必ず「どれくらい／どのくらい」を使います！ / Common error: ❌ いつくらいかかりますか! いつ asks for a point in time ('When?'), whereas どれくらい / どのくらい asks for a duration, amount, or cost ('How long / How much?'). | 🆚 どれくらい（どれくらい）: 時間・お金・距離・程度などの「長さや量（how long / how much）」。 / いつ（いつ）: 日時・タイミングの「一点（when）」（例：いつ来ますか？）。 / 所要時間（しょようじかん）: 駅・地図アプリ・案内表示で使うフォーマルな「必要な時間」。 | 関連語: どのくらい（どのくらい）、かかる（かかる）、所要時間（しょようじかん）、いつ（いつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0045",
+    "studentId": "0023",
+    "word": "エアコン",
+    "reading": "えあこん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-15",
+    "meaning": {
+      "ja": "エアコン",
+      "en": "air conditioner / AC (in Japan, usually a dual cooling-and-heating unit)"
+    },
+    "example": {
+      "ja": "<ruby>夏<rt>なつ</rt></ruby>はエアコンなしでは<ruby>眠<rt>ねむ</rt></ruby>れません。",
+      "en": "In summer I can't sleep without the air conditioner."
+    },
+    "related": "⚠️ 英語の「AC」と同じように使えますが、日本のエアコンは冷房と暖房の両方が1台に入っているのが普通です。オン・オフは「エアコンをつける／消す（切る）」と言います。 / Unlike in some countries where 'AC' only cools, a Japanese エアコン almost always has both cooling (冷房) and heating (暖房) functions. Use つける to turn it on and 消す or 切る to turn it off. | 🆚 冷房（れいぼう）: 部屋を涼しくする機能・モードのこと。 / 暖房（だんぼう）: 部屋を暖かくする機能・モードのこと。 / クーラー（くーらー）: 冷房専用の機械や、古い呼び方として冷房を指す口語。今は「エアコン」が主流。 | 関連語: 冷房（れいぼう）、暖房（だんぼう）、除湿（じょしつ）、設定温度（せっていおんど）、扇風機（せんぷうき）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0046",
+    "studentId": "0023",
+    "word": "変わり者",
+    "reading": "かわりもの",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-17",
+    "meaning": {
+      "ja": "変わり者",
+      "en": "eccentric person / oddball / quirky person"
+    },
+    "example": {
+      "ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>変<rt>か</rt></ruby>わり<ruby>者<rt>もの</rt></ruby>だけど、とても<ruby>良<rt>よ</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>です。",
+      "en": "He's a bit of an oddball, but he's a very nice person."
+    },
+    "related": "⚠️ 文脈や言い方によって「ユニークで面白い人」という親しみにも、「ちょっと変な人」という軽いネガティブ表現にもなります。褒め言葉として安全に言いたいときは「個性的」「ユニーク」の方が無難です。 / Depending on tone, 変わり者 can sound affectionate ('lovable oddball') or mildly critical ('weirdo'). If you want to sound strictly complimentary, 個性的 (individualistic) or ユニーク (unique) is safer. | 🆚 個性的（こせいてき）: その人ならではの個性が光っている、ポジティブで丁寧な言い方。 / 変な人（へんなひと）: もっと口語的で直接的。文脈によっては警戒感やネガティブさが出やすい。 / 変人（へんじん）: かなり極端な変わり者を指す強い言葉。 | 関連語: 個性的（こせいてき）、ユニーク（ゆにーく）、変人（へんじん）、マイペース（まいぺーす）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0047",
+    "studentId": "0023",
+    "word": "共感する",
+    "reading": "きょうかんする",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-17",
+    "meaning": {
+      "ja": "共感する",
+      "en": "to empathize with / to relate to (noun: 共感 = empathy)"
+    },
+    "example": {
+      "ja": "<ruby>彼女<rt>かのじょ</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>は<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>の<ruby>共感<rt>きょうかん</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>びました。",
+      "en": "Her story resonated with and earned the empathy of many people."
+    },
+    "related": "⚠️ 助詞は必ず「〜に共感する」です（「〜を共感する」はNG！）。また「かわいそうに思う」という意味の「同情（sympathy/pity）」とはニュアンスが異なります。 / Always use the particle に: [feeling/story] に共感する (never を!). Also distinguish it from 同情 (sympathy/pity): 共感 means genuinely sharing or relating to someone's feeling, not feeling sorry for them from above. | 🆚 同情する（どうじょうする）: 相手の不幸や苦労を「かわいそうだ」と思う気持ち（sympathy / pity）。 / 賛成する（さんせいする）: 意見や提案に「それでいい」と同意すること。感情の共有より論理的な同意。 | 関連語: 共感（きょうかん）、同情（どうじょう）、寄り添う（よりそう）、理解する（りかいする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0048",
+    "studentId": "0023",
+    "word": "会いに来た",
+    "reading": "あいにきた",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-18",
+    "meaning": {
+      "ja": "会いに来た",
+      "en": "came to meet / came to see (verb stem + に来る = come in order to ~)"
+    },
+    "example": {
+      "ja": "わざわざ<ruby>会<rt>あ</rt></ruby>いに<ruby>来<rt>き</rt></ruby>てくれてありがとう。",
+      "en": "Thank you for going out of your way to come see me."
+    },
+    "related": "⚠️ 「会うに来た」はNG！目的を表す「〜に来る／〜に行く」の前は、辞書形ではなく必ず「ます形の語幹（会います → 会い）」を使います。 / Never say 会うに来た! To express 'come/go in order to [verb],' ALWAYS attach に来る / に行く to the verb stem (the ます-form without ます: 会います -> 会い + に来た = 会いに来た). | 🆚 会いに行く（あいにいく）: 自分が相手のところへ移動するときは「行く」を使う。 / 会うために来た（あうためにきた）: 「ために」を使う場合のみ辞書形OK。ただし日常会話では「会いに来た」の方がずっと自然。 | 関連語: 会う（あう）、食べに行く（たべにいく）、見に来る（みにくる）、わざわざ（わざわざ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0049",
+    "studentId": "0023",
+    "word": "馬",
+    "reading": "うま",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-20",
+    "meaning": {
+      "ja": "馬",
+      "en": "horse"
+    },
+    "example": {
+      "ja": "<ruby>子供<rt>こども</rt></ruby>の<ruby>頃<rt>ころ</rt></ruby>、<ruby>近<rt>ちか</rt></ruby>くの<ruby>牧場<rt>ぼくじょう</rt></ruby>で<ruby>馬<rt>うま</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ったことがあります。",
+      "en": "When I was a kid, I rode a horse at a nearby ranch."
+    },
+    "related": "⚠️ 馬の数え方は大きい動物なので「1頭（いっとう）、2頭（にとう）」を使います。また慣用句の「馬が合う（うまがあう）」は「気が合う・相性がとても良い」という日常でもよく使う表現です！ / Count horses with 頭 (とう: 1頭, 2頭) rather than 匹. Also note the fun everyday idiom 馬が合う ('to hit it off / click really well with someone')! | 🆚 乗馬（じょうば）: 趣味やスポーツとして馬に乗ること。 / 競馬（けいば）: 馬のレースを観戦・投票する競技。 | 関連語: 乗馬（じょうば）、競馬（けいば）、牧場（ぼくじょう）、子馬（こうま）、馬が合う（うまがあう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0050",
+    "studentId": "0023",
+    "word": "蝉",
+    "reading": "せみ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "蝉",
+      "en": "cicada"
+    },
+    "example": {
+      "ja": "<ruby>夏<rt>なつ</rt></ruby>になると、<ruby>蝉<rt>せみ</rt></ruby>の<ruby>鳴<rt>な</rt></ruby>き<ruby>声<rt>ごえ</rt></ruby>がうるさいくらい<ruby>聞<rt>き</rt></ruby>こえてきます。",
+      "en": "Once summer arrives, the cicadas get so loud it's almost overwhelming."
+    },
+    "related": "⚠️ 漢字「蝉」は画数が多いため、実際の日常やSNS・メールではカタカナで「セミ」と書くことが非常に多いです。また虫や鳥が声を出す動詞は「泣く」ではなく「鳴く（なく）」を使います！ / Because the kanji 蝉 is complex, it is very commonly written in katakana as セミ in everyday life. Also note the kanji for the verb 'chirp/buzz': use 鳴く (animal/insect sounds), NOT 泣く (human crying). | 🆚 鳴く（なく）: 虫・鳥・動物が声を出すこと（人以外の「鳴き声」）。 / 蝉時雨（せみしぐれ）: たくさんの蝉が一斉に鳴く声を時雨（雨音）に例えた美しい季語・詩的表現。 | 関連語: 鳴き声（なきごえ）、蝉時雨（せみしぐれ）、抜け殻（ぬけがら）、夏休み（なつやすみ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0051",
+    "studentId": "0023",
+    "word": "1週間に〜回",
+    "reading": "いっしゅうかんにかい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "1週間に〜回",
+      "en": "~ times per week (explicit phrasing using 一週間)"
+    },
+    "example": {
+      "ja": "<ruby>1週間<rt>いっしゅうかん</rt></ruby>に<ruby>2回<rt>にかい</rt></ruby>くらい、<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>り<ruby>置<rt>お</rt></ruby>きしています。",
+      "en": "About twice a week, I do some meal prep."
+    },
+    "related": "⚠️ 「1週間（いっしゅうかん）」の促音「っ」に注意！意味は「週に〜回」と全く同じですが、「1週間あたり〜回」と期間を丁寧にハッキリ言いたいときによく使います。 / Watch the small っ in いっしゅうかん! Same meaning as 週に〜回, just spelling out 'one week' explicitly—very clear for learners and natural in polite conversation. | 🆚 週に〜回（しゅうにかい）: 日常会話でよりスッキリ短く言える定番表現。 / 2週間に1回（にしゅうかんにいっかい）: 2週間や3週間など複数週の頻度を言うときは必ず「〜週間に〜回」の形を使う。 | 関連語: 週に〜回（しゅうにかい）、一週間（いっしゅうかん）、週末（しゅうまつ）、平日（へいじつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0052",
+    "studentId": "0023",
+    "word": "モチベ（上がる・下がる）",
+    "reading": "もちべ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-21",
+    "meaning": {
+      "ja": "モチベ（上がる・下がる）",
+      "en": "motivation (モチベが上がる = motivation goes up / モチベが下がる = motivation drops)"
+    },
+    "example": {
+      "ja": "<ruby>好<rt>す</rt></ruby>きな<ruby>曲<rt>きょく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>くと、<ruby>勉強<rt>べんきょう</rt></ruby>へのモチベが<ruby>上<rt>あ</rt></ruby>がります。",
+      "en": "Listening to music I like boosts my motivation to study."
+    },
+    "related": "⚠️ 「モチベーション」のカジュアルな略語なので、友達同士・SNS・職場の雑談では大活躍しますが、改まったビジネス文書や面接では略さず「モチベーション」または「意欲（いよく）」を使いましょう。 / モチベ is casual slang shortened from モチベーション. Super natural with friends, coworkers, and on social media—just use the full word モチベーション (or 意欲) in formal emails or job interviews. | 🆚 やる気（やるき）: 最も日常的な和語表現。「やる気が出る／やる気が出ない」と使う。 / 意欲（いよく）: 「学習意欲」「仕事への意欲」のようにフォーマル・書き言葉で使う語。 | 関連語: モチベーション（もちべーしょん）、やる気（やるき）、意欲（いよく）、保つ（たもつ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0053",
+    "studentId": "0023",
+    "word": "筋トレ",
+    "reading": "きんとれ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-24",
+    "meaning": {
+      "ja": "筋トレ",
+      "en": "strength training / weight training / working out (muscle training)"
+    },
+    "example": {
+      "ja": "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>健康<rt>けんこう</rt></ruby>のためにジムで<ruby>筋<rt>きん</rt></ruby>トレを<ruby>始<rt>はじ</rt></ruby>めました。",
+      "en": "I recently started strength training at the gym for my health."
+    },
+    "related": "⚠️ 「筋肉トレーニング」の超定番略語ですが、テレビや雑誌・ジム・日常会話のどこでも「筋トレ」が標準語として通じます！動詞は「筋トレする／筋トレをする」。 / Short for 筋肉トレーニング, yet 筋トレ is the universal standard word everywhere—in gyms, magazines, and everyday speech! Verb: 筋トレ(を)する. | 🆚 有酸素運動（ゆうさんそうんどう）: ジョギング・水泳・ウォーキングなど酸素を取り込みながら続ける運動（cardio）。 / 運動（うんどう）: 筋トレ・スポーツ・散歩など体を動かすこと全般を指す広い言葉。 | 関連語: 筋肉（きんにく）、筋肉痛（きんにくつう）、有酸素運動（ゆうさんそうんどう）、プロテイン（ぷろていん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0054",
+    "studentId": "0023",
+    "word": "〜にとって vs 〜によると",
+    "reading": "〜にとって／〜によると",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-24",
+    "meaning": {
+      "ja": "〜にとって vs 〜によると",
+      "en": "for ~ / from ~'s perspective (〜にとって) vs according to ~ (〜によると)"
+    },
+    "example": {
+      "ja": "<ruby>天気予報<rt>てんきよほう</rt></ruby>によると<ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>だそうですが、<ruby>雨<rt>あめ</rt></ruby>が<ruby>苦手<rt>にがて</rt></ruby>な<ruby>私<rt>わたし</rt></ruby>にとっては<ruby>憂鬱<rt>ゆううつ</rt></ruby>なニュースです。",
+      "en": "According to the weather forecast, it's supposed to rain tomorrow—and for me, since I dislike rain, that's depressing news."
+    },
+    "related": "⚠️ 見た目が似ているのでJLPTでも超頻出の混同ポイント！「〜にとって」は人・立場からの評価（for me / to students）、一方「〜によると」は情報源の引用（according to the news）で、文末はほぼ必ず「〜そうだ／〜らしい／〜とのことだ」の伝聞表現とセットになります！ / Classic JLPT look-alike trap! 〜にとって = standpoint/perspective ('for me / from ~'s viewpoint,' followed by a value judgment). 〜によると = source of information ('according to [news/forecast/person],' almost always paired at the end of the sentence with hearsay like 〜そうだ or 〜らしい)! | 🆚 〜にとって（にとって）: 「〜の立場から見れば（for ~）」。後ろには「大切・大変・嬉しい」などの評価が来る。 / 〜によると（によると）: 「〜の情報によれば（according to ~）」。後ろには「〜そうだ／〜らしい」などの伝聞が来る。 / 〜に対して（にたいして）: 行動や態度が向かう相手・対象（toward ~）、または対比を表す別文型。 | 関連語: 〜にとって（にとって）、〜によると（によると）、〜によれば（によれば）、〜に対して（にたいして）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0055",
+    "studentId": "0023",
+    "word": "行動する",
+    "reading": "こうどうする",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-29",
+    "meaning": {
+      "ja": "行動する",
+      "en": "to act; to take action; to behave/move"
+    },
+    "example": {
+      "ja": "<ruby>文句<rt>もんく</rt></ruby>を<ruby>言<rt>い</rt></ruby>うだけでなく、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>行動<rt>こうどう</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>です。",
+      "en": "It's important not just to complain, but to actually take action."
+    },
+    "related": "⚠️ 「実際に行動を起こす（take action）」のほかに、「集団で行動する（act/move as a group）」「不審な行動（suspicious behavior）」のように「振る舞い・動き」を表す使い方もあります。 / Besides 'taking action' (turning thought into action), 行動 also means 'behavior/conduct' or 'moving around together' (e.g., グループで行動する, move around as a group). | 🆚 行動する（こうどうする）: 意思や計画を持って実際にアクションを起こす・振る舞う。 / 動く（うごく）: 物理的な動きも含む、よりカジュアルで広い「動く・行動する」。 / 活動する（かつどうする）: クラブ・ボランティア・仕事など、一定の目的で継続的に行う動き。 | 関連語: 行動力（こうどうりょく）、行動に移す（こうどうにうつす）、動く（うごく）、実行する（じっこうする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0056",
+    "studentId": "0023",
+    "word": "金遣いが荒い",
+    "reading": "かねづかいがあらい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-07-30",
+    "meaning": {
+      "ja": "金遣いが荒い",
+      "en": "to spend money carelessly; to be a big spender / spendthrift"
+    },
+    "example": {
+      "ja": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>金遣<rt>かねづか</rt></ruby>いが<ruby>荒<rt>あら</rt></ruby>いので、<ruby>給料日<rt>きゅうりょうび</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にはいつもお<ruby>金<rt>かね</rt></ruby>がありません。",
+      "en": "He's reckless with money, so he's always broke right before payday."
+    },
+    "related": "⚠️ 「遣い（つかい）」が連濁して「かねづかい」になります（かな表記も「づ」で「ず」ではないので注意！）。また「荒い（あらい）」は「激しい・乱暴だ」という意味の慣用表現です。 / Watch the rendaku spelling and reading: かねづかい (with づ, not つ or ず). 荒い (rough/wild) is used idiomatically here to mean reckless/extravagant spending. | 🆚 金遣いが荒い（かねづかいがあらい）: お金を計画なく勢いでどんどん使ってしまう習慣を表す慣用句。 / 浪費家（ろうひか）: 無駄遣いが多い「人そのもの」を指す名詞。 / 節約家（せつやくか）: 無駄を省いて堅実にお金を守る人（対義語）。 | 関連語: 金遣い（かねづかい）、浪費家（ろうひか）、節約家（せつやくか）、給料日（きゅうりょうび）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0057",
+    "studentId": "0023",
+    "word": "痛い",
+    "reading": "いたい",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-01",
+    "meaning": {
+      "ja": "痛い",
+      "en": "painful; hurts; (figuratively) a tough blow / cringey"
+    },
+    "example": {
+      "ja": "<ruby>昨日<rt>きのう</rt></ruby><ruby>転<rt>ころ</rt></ruby>んでから、<ruby>膝<rt>ひざ</rt></ruby>がずっと<ruby>痛<rt>いた</rt></ruby>いです。",
+      "en": "Ever since I fell yesterday, my knee has been hurting nonstop."
+    },
+    "related": "⚠️ ①体や心の痛み（頭が痛い・胸が痛い）が基本ですが、②「痛い出費（a painful expense）」「痛いミス（a costly mistake）」、さらに若者言葉で③「イタい人（cringey person）」という比喩用法もあります。 / Besides (1) physical/emotional pain (頭が痛い, headache), watch for (2) 'costly/painful' (痛い出費, painful expense; 痛いミス, costly mistake) and (3) casual slang イタい meaning 'cringey / painful to watch.' | 🆚 痛い（いたい）: 自分の痛みや一般的な痛さを表すい形容詞。 / 痛み（いたみ）: 名詞形。「痛みがある」「痛みが引く」のように病院などでよく使う。 / 痛がる（いたがる）: 他の人が「痛い」と感じて苦しそうな様子を表す動詞。 | 関連語: 痛み（いたみ）、痛み止め（いたみどめ）、痛がる（いたがる）、頭痛（ずつう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0058",
+    "studentId": "0023",
+    "word": "目が覚める",
+    "reading": "めがさめる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-01",
+    "meaning": {
+      "ja": "目が覚める",
+      "en": "to wake up (become conscious); (figuratively) to come to one's senses"
+    },
+    "example": {
+      "ja": "<ruby>今朝<rt>けさ</rt></ruby>は<ruby>鳥<rt>とり</rt></ruby>の<ruby>鳴<rt>な</rt></ruby>き<ruby>声<rt>ごえ</rt></ruby>で<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めました。",
+      "en": "This morning, I woke up to the sound of birds chirping."
+    },
+    "related": "⚠️ 「目が覚める（意識がハッキリして眠りから覚める）」と「起きる（ベッドから体を起こすことも含む）」は微妙に違います！例：「6時に目が覚めたけど、実際に起きたのは7時だった（I woke up at 6, but didn't actually get out of bed until 7）」。また「覚める（眠り・酔いから戻る）」と「冷める（熱・気持ちが冷える）」の漢字の違いにも注意！ / Subtle difference from 起きる: 目が覚める means becoming awake/conscious (even while still lying in bed), whereas 起きる includes physically getting up! Also watch the kanji: 覚める (wake up/sober up) vs 冷める (cool down). | 🆚 目が覚める（めがさめる）: 眠りから意識が戻る・眠気が飛ぶこと（布団の中にいても使える）。 / 起きる（おきる）: 目覚めて布団やベッドから体を起こすことまで広く指す。 / 起こされる（おこされる）: 他の人やアラームによって無理やり目を覚まされること（受け身）。 | 関連語: 起きる（おきる）、目覚まし時計（めざましどけい）、寝坊する（ねぼうする）、目覚め（めざめ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0059",
+    "studentId": "0023",
+    "word": "何という／何ていう",
+    "reading": "なんという／なんていう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-02",
+    "meaning": {
+      "ja": "何という／何ていう",
+      "en": "what is ~ called? (何という = standard/polite vs 何ていう = casual spoken)"
+    },
+    "example": {
+      "ja": "ねえ、これ<ruby>何<rt>なん</rt></ruby>ていう<ruby>映画<rt>えいが</rt></ruby>だっけ？",
+      "en": "Hey, what's this movie called again?"
+    },
+    "related": "⚠️ 意味はまったく同じですが丁寧さ（レジスター）が違います！「何という＋名詞」は書き言葉や丁寧な会話、「何ていう＋名詞」は「という」が縮約した口語表現なので、目上の人や接客では「何という〜でしょうか」を使いましょう。 / Identical in meaning, purely a difference in register! 何という + noun is standard/polite/written, while 何ていう + noun is the casual spoken contraction (という → ていう). Use 何という with superiors or customers. | 🆚 何という（なんという）: 縮約しない標準形。書き言葉や目上の人への丁寧な質問に最適。 / 何ていう（なんていう）: 「という」が縮んだ自然な話し言葉。日常会話で最もよく使う。 / 何と言いますか（なんといいますか）: 名詞を後ろに置かず、そのまま「〜は何と呼びますか」と丁寧に尋ねる形。 | 関連語: 何と言いますか（なんといいますか）、何ていうんだっけ（なんていうんだっけ）、呼び方（よびかた）、名前（なまえ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0060",
+    "studentId": "0023",
+    "word": "〜だけ／〜しか〜ない",
+    "reading": "〜だけ／〜しか〜ない",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-02",
+    "meaning": {
+      "ja": "〜だけ／〜しか〜ない",
+      "en": "only ~ (だけ = neutral vs しか〜ない = always negative, emphasizes 'not enough / nothing but')"
+    },
+    "example": {
+      "ja": "<ruby>財布<rt>さいふ</rt></ruby>には<ruby>千円<rt>せんえん</rt></ruby>だけ<ruby>入<rt>はい</rt></ruby>っています。",
+      "en": "There is only 1,000 yen in my wallet. (neutral fact)"
+    },
+    "related": "⚠️ 最重要ルール：「しか」の後ろは【必ず否定形（〜ない・〜ません）】にします！「千円しか入っています」は文法エラーなので絶対NG！肯定文で「only」を言いたいときは必ず「だけ」を使います。 / Golden grammar rule: しか MUST ALWAYS end with a negative verb (〜ない / 〜ません)! Saying 千円しか入っています is ungrammatical—use だけ with affirmative verbs, and しか〜ない when emphasizing 'only (and that's too little).' | 🆚 だけ（だけ）: 中立的な「only」。肯定文にも否定文にも使える。 / しか（しか）: 必ず否定形とペアで使い、「少ない・足りない」という気持ちを強く出す。 / ばかり（ばかり）: 「そればっかり」と、同じものや同じことばかりに偏っているニュアンス。 | 関連語: 〜しかない（しかない）、好きなだけ（すきなだけ）、たった（たった）、ばかり（ばかり）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0061",
+    "studentId": "0023",
+    "word": "移る／移す",
+    "reading": "うつる／うつす",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-02",
+    "meaning": {
+      "ja": "移る／移す",
+      "en": "to move / transfer / spread (移る = intransitive vs 移す = transitive)"
+    },
+    "example": {
+      "ja": "<ruby>新<rt>あたら</rt></ruby>しいオフィスに<ruby>移<rt>うつ</rt></ruby>ることになったので、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>移<rt>うつ</rt></ruby>す<ruby>準備<rt>じゅんび</rt></ruby>をしています。",
+      "en": "Since we're moving to a new office, I'm getting ready to move our belongings over."
+    },
+    "related": "⚠️ 最重要の自他動詞ペア！「〜が移る（自動詞：場所・病気・匂いなどが勝手に移動する・広がる）」vs「〜を移す（他動詞：人が意図的に荷物・データ・席などを移動させる、または誰かに風邪をうつす）」。 / Classic transitive/intransitive pair! 〜が移る (intransitive: something moves, shifts, or spreads on its own) vs 〜を移す (transitive: someone moves/transfers something—or passes a cold to someone). | 🆚 移る（うつる）: 自動詞。自分や物事・風邪などが別の場所・人へ移動する（〜が／〜に移る）。 / 移す（うつす）: 他動詞。荷物・データ・席・風邪などを別の場所や人へ移動させる（〜を移す）。 / 写す（うつす）: ノートを書き写したり写真を撮ったりするときの「うつす」（別漢字）。 | 関連語: 風邪が移る（かぜがうつる）、風邪を移す（かぜをうつす）、次の話題に移る（つぎのわだいにうつる）、移動する（いどうする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0062",
+    "studentId": "0023",
+    "word": "吸収される",
+    "reading": "きゅうしゅうされる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-04",
+    "meaning": {
+      "ja": "吸収される",
+      "en": "to be absorbed (by another company in a merger); to be absorbed (water, nutrients, knowledge)"
+    },
+    "example": {
+      "ja": "この<ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>来年<rt>らいねん</rt></ruby>、<ruby>大手<rt>おおて</rt></ruby><ruby>企業<rt>きぎょう</rt></ruby>に<ruby>吸収<rt>きゅうしゅう</rt></ruby>されることになりました。",
+      "en": "This company is set to be absorbed by a major corporation next year."
+    },
+    "related": "⚠️ ①ビジネス文脈では「別の大企業に取り込まれて元の法人格がなくなる（吸収合併）」という専門的な意味、②日常・科学文脈では「水・栄養・知識などが吸い込まれる（水分が吸収される）」という広い意味の2つを押さえておきましょう！ / Covers two main contexts: (1) business M&A (a company being absorbed and dissolved into a larger company—吸収合併), and (2) everyday/physical absorption (water, nutrients, or new knowledge being absorbed). | 🆚 吸収される（きゅうしゅうされる）: 他社に完全に取り込まれて統合される（元の会社はなくなる）。 / 買収される（ばいしゅうされる）: 他社に買い取られること（子会社として独立した名前が残ることも多い）。 / 吸収合併（きゅうしゅうがっぺい）: 一社が残り、もう一社がそこへ吸収される形の合併。 | 関連語: 吸収合併（きゅうしゅうがっぺい）、吸収する（きゅうしゅうする）、買収される（ばいしゅうされる）、存続会社（そんぞくがいしゃ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0063",
+    "studentId": "0023",
+    "word": "ご飯が冷める",
+    "reading": "ごはんがさめる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-07",
+    "meaning": {
+      "ja": "ご飯が冷める",
+      "en": "the food/meal gets cold (cools down)"
+    },
+    "example": {
+      "ja": "<ruby>話<rt>はなし</rt></ruby>に<ruby>夢中<rt>むちゅう</rt></ruby>になっていたら、ご<ruby>飯<rt>はん</rt></ruby>がすっかり<ruby>冷<rt>さ</rt></ruby>めてしまいました。",
+      "en": "I got so absorbed in the conversation that my food went completely cold."
+    },
+    "related": "⚠️ ①「冷める（自動詞：熱い料理が自然にぬるく・冷たくなる）」vs「冷ます（他動詞：ふーふー吹いて意図的に冷たくする）」のペアに注意！②また「冷たい（最初から冷たいアイスなど）」とは違い、「冷める」はもともと温かかったものが温度を失うときにだけ使います。 / Watch two traps! (1) Intransitive 冷める (food cools down on its own) vs transitive 冷ます (deliberately cool hot soup down). (2) Unlike 冷たい (already cold, like ice cream), 冷める ONLY describes something that was originally hot losing its heat! | 🆚 冷める（さめる）: 自動詞。もともと熱かった料理や気持ちが時間とともに冷えていくこと。 / 冷ます（さます）: 他動詞。熱いスープやお湯などを人の手でわざと冷たくすること。 / 冷たい（つめたい）: 温度が低い状態を表すい形容詞（変化のプロセスではなく状態そのもの）。 | 関連語: 冷ます（さます）、冷たい（つめたい）、温める（あたためる）、彼氏に冷める（かれしにさめる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0064",
+    "studentId": "0023",
+    "word": "流す",
+    "reading": "ながす",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-09",
+    "meaning": {
+      "ja": "流す",
+      "en": "to play/stream (music, video, background audio); to flush / let flow (water, tears); to let slide"
+    },
+    "example": {
+      "ja": "カフェでは、いつも<ruby>静<rt>しず</rt></ruby>かなジャズが<ruby>流<rt>なが</rt></ruby>されています。",
+      "en": "Quiet jazz is always playing in the background at the cafe."
+    },
+    "related": "⚠️ 重要な多義語です！今回の授業のメインは①「音楽や動画をBGMとして流す（play/stream）」ですが、日常では②「トイレの水を流す（flush）」「涙・汗を流す（shed）」、③「気にせず聞き流す（let a comment slide）」の意味も超頻出です！ / Super versatile polysemous verb! The lesson's main meaning is (1) playing/streaming background audio or video (音楽を流す, アニメを流す), but also remember (2) flushing water / shedding tears or sweat (トイレを流す, 涙を流す), and (3) letting remarks slide (聞き流す). | 🆚 流す（ながす）: 空間に音楽や動画をBGMのようにかけ続ける（また水を流す・涙を流す）。 / 再生する（さいせいする）: アプリや機械で動画・音声の再生ボタンを押して動かす、より機能的な動詞。 / 流れる（ながれる）: 自動詞。音楽や川の水が自然と流れていること（「店内ではジャズが流れている」）。 | 関連語: 音楽を流す（おんがくをながす）、流れる（ながれる）、再生する（さいせいする）、聞き流す（ききながす）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0065",
+    "studentId": "0023",
+    "word": "偶然／たまたま",
+    "reading": "ぐうぜん／たまたま",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-09",
+    "meaning": {
+      "ja": "偶然／たまたま",
+      "en": "by coincidence / by chance (偶然 = formal/objective vs たまたま = casual/personal 'happened to')"
+    },
+    "example": {
+      "ja": "<ruby>駅<rt>えき</rt></ruby>で<ruby>偶然<rt>ぐうぜん</rt></ruby><ruby>昔<rt>むかし</rt></ruby>の<ruby>同僚<rt>どうりょう</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いました。",
+      "en": "I coincidentally ran into a former coworker at the station."
+    },
+    "related": "⚠️ 「たまたま」は話し言葉の副詞なので、「たまたまの産物」「たまたまな出来事」のように名詞を修飾することはできません！名詞・な形容詞として使う場合（「偶然の出会い」「単なる偶然だ」）は必ず「偶然」を使います。 / Grammar & register trap! たまたま is strictly a conversational adverb (you CANNOT say たまたまの出来事). Whenever you need a noun or modifier ('a coincidence' / 'chance meeting'), you MUST use 偶然 (e.g., 偶然の出会い, ただの偶然). | 🆚 偶然（ぐうぜん）: 客観的・やや硬め。名詞や「偶然の〜」の形でも使える。 / たまたま（たまたま）: 日常会話向けの副詞。「ちょうど運良く〜だった（happened to）」に最適。 / 必然（ひつぜん）: 偶然ではなく、そうなるのが当然だったこと（対義語）。 | 関連語: 偶然にも（ぐうぜんにも）、必然（ひつぜん）、運がいい（うんがいい）、思いがけず（おもいがけず）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0066",
+    "studentId": "0023",
+    "word": "封筒",
+    "reading": "ふうとう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-14",
+    "meaning": {
+      "ja": "封筒",
+      "en": "envelope"
+    },
+    "example": {
+      "ja": "<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>なので、<ruby>厚手<rt>あつで</rt></ruby>の<ruby>封筒<rt>ふうとう</rt></ruby>に<ruby>入<rt>い</rt></ruby>れて<ruby>郵送<rt>ゆうそう</rt></ruby>しました。",
+      "en": "Since it was an important document, I put it in a sturdy envelope and mailed it."
+    },
+    "related": "⚠️ 「封（ふう：閉じる）」＋「筒（とう：入れ物）」。手紙・書類・お祝いのお金を入れる袋をまとめて「封筒」と言います。数えるときの助詞・助数詞は薄くて平たいので「1枚・2枚（まい）」や「1通・2通（つう：中身を入れて送る手紙として）」を使います。 / Literally 'seal + tube/sleeve' (封 + 筒). Count empty envelopes with 〜枚 (flat items), and sealed mailed letters inside envelopes with 〜通 (つう). | 🆚 封筒（ふうとう）: 手紙や書類を入れて送ったり渡したりする紙の入れ物。 / 切手（きって）: 郵便を送るために封筒の角に貼るスタンプ。 / 宛名（あてな）: 封筒の表に書く送り先の住所と名前。 | 関連語: 切手（きって）、宛名（あてな）、郵送する（ゆうそうする）、開封する（かいふうする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0067",
+    "studentId": "0023",
+    "word": "言われてみれば…",
+    "reading": "いわれてみれば",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-14",
+    "meaning": {
+      "ja": "言われてみれば…",
+      "en": "now that you mention it...; come to think of it..."
+    },
+    "example": {
+      "ja": "「あの<ruby>二人<rt>ふたり</rt></ruby>、<ruby>最近<rt>さいきん</rt></ruby><ruby>仲<rt>なか</rt></ruby>がいいよね」「<ruby>言<rt>い</rt></ruby>われてみれば、<ruby>前<rt>まえ</rt></ruby>はあんなに<ruby>話<rt>はな</rt></ruby>してなかったかも。」",
+      "en": "'Those two seem really close lately, huh?' 'Now that you mention it, they didn't used to talk that much before.'"
+    },
+    "related": "⚠️ 「そういえば（by the way / speaking of which）」との違いに注目！「そういえば」は自分がふと別の話を思い出したときに使いますが、「言われてみれば」は【相手が今言ったことに対して】「あ、たしかに言われるまで気づかなかったけどそうだね！」とハッと納得するときに使います。 / Great contrast with そういえば! Use そういえば when YOU suddenly recall a new/related point ('Oh, by the way...'), whereas 言われてみれば responds directly to what SOMEONE ELSE just said ('Now that you point it out, I hadn't noticed—you're right!'). | 🆚 言われてみれば（いわれてみれば）: 相手の指摘を聞いて初めて「あ、たしかにそうだね！」と納得する相槌。 / そういえば（そういえば）: 今の話から連想して、自分から新しい話題や思い出したことを切り出す表現。 / 確かに（たしかに）: 相手の意見に「その通りだね」とシンプルに同意する表現。 | 関連語: 言われてみると（いわれてみると）、そういえば（そういえば）、確かに（たしかに）、気づく（きづく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0068",
+    "studentId": "0023",
+    "word": "聞いたことがあります",
+    "reading": "きいたことがあります",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-16",
+    "meaning": {
+      "ja": "聞いたことがあります",
+      "en": "I have heard (this) before / I have been asked (this) before"
+    },
+    "example": {
+      "ja": "この<ruby>質問<rt>しつもん</rt></ruby>は、これまでに<ruby>何度<rt>なんど</rt></ruby>も<ruby>聞<rt>き</rt></ruby>いたことがあります。",
+      "en": "I've heard this question many times before."
+    },
+    "related": "⚠️ 過去の経験を表すときは「聞かれます」（習慣・一般論）ではなく「聞いたことがあります」（聞いた経験）や「聞かれたことがあります」（質問された経験）を使います。特に「質問された経験」を正確に言いたい場合は受身の「聞かれたことがあります」が自然です。 / To describe a past experience, do not use plain passive 聞かれます ('I get asked [in general/habitually]'). Use 聞いたことがあります ('I have heard [it] before') or, when specifically emphasizing that others have asked you a question in the past, the passive experiential 聞かれたことがあります ('I have been asked [it] before'). | 🆚 聞いたことがあります（きいたことがあります）: 「過去に聞いた経験がある」を表す丁寧な表現。 / 聞かれたことがあります（きかれたことがあります）: 受身＋経験。「人から質問された経験がある」を正確に表す。 / 聞かれます（きかれます）: 現在の受身形。「（普段よく）人から聞かれる」という習慣や一般的事実に使う。 | 関連語: 聞かれたことがあります（きかれたことがあります）、初めて聞かれました（はじめてきかれました）、行ったことがあります（いったことがあります）、質問する（しつもんする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0069",
+    "studentId": "0023",
+    "word": "私にはどうすることもできない vs どうしようもない",
+    "reading": "わたしにはどうすることもできない／どうしようもない",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-16",
+    "meaning": {
+      "ja": "私にはどうすることもできない vs どうしようもない",
+      "en": "there's nothing I personally can do about it vs. nothing can be done / it's hopeless"
+    },
+    "example": {
+      "ja": "<ruby>彼<rt>かれ</rt></ruby>がそう<ruby>決<rt>き</rt></ruby>めた<ruby>以上<rt>いじょう</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>にはどうすることもできません。",
+      "en": "Since he has decided that, there's nothing I personally can do about it."
+    },
+    "related": "⚠️ 「どうしようもない」を人に使うと「どうしようもない人だ（＝救いようがないダメな人）」という強い批判になるので要注意！状況に使うときは「打つ手がない」という意味です。 / Be careful when applying どうしようもない to a person (どうしようもない人): it means 'a hopeless/irredeemable person,' which is quite harsh! Used for situations, it simply means 'there's nothing to be done.' | 🆚 私にはどうすることもできない（わたしにはどうすることもできない）: 「私個人の力では何もできない」と自分の限界に焦点を当てる。 / どうしようもない（どうしようもない）: 状況全体として解決策がなく、誰にも打つ手がないニュアンス。 / 仕方がない（しかたがない）: 「やむを得ない・しょうがない」と現実を受け入れる定番表現。 | 関連語: 仕方がない（しかたがない）、諦める（あきらめる）、お手上げ（おてあげ）、無力（むりょく）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0070",
+    "studentId": "0023",
+    "word": "見れなかった vs 見えなかった",
+    "reading": "みれなかった／みえなかった",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-16",
+    "meaning": {
+      "ja": "見れなかった vs 見えなかった",
+      "en": "couldn't watch/see (missed opportunity) vs. wasn't visible (couldn't see physically)"
+    },
+    "example": {
+      "ja": "<ruby>仕事<rt>しごと</rt></ruby>が<ruby>忙<rt>いそ</rt></ruby>しくて、<ruby>楽<rt>たの</rt></ruby>しみにしていたドラマが<ruby>見<rt>み</rt></ruby>れませんでした。",
+      "en": "I was too busy with work and couldn't watch the drama I was looking forward to."
+    },
+    "related": "⚠️ 「忙しくてドラマが見えなかった」は不自然！予定や時間の都合で見逃した場合は可能形の「見れなかった／見られなかった」、霧・暗さ・障害物で視界に入らなかった場合は自発の「見えなかった」を使います。 / Saying 忙しくてドラマが見えなかった is unnatural! Use potential 見れなかった / 見られなかった when you lacked the chance or time to watch, and spontaneous 見えなかった when physical conditions (fog, darkness, an obstacle) blocked visibility. | 🆚 見られなかった（みられなかった）: 「見る」の正式な可能形の否定。文章・ビジネス・試験ではこちらを使う。 / 見えなかった（みえなかった）: 暗さや障害物などで物理的に視界に入らなかったこと。 / 聞こえなかった（きこえなかった）: 聴覚版の自発表現。「音が耳に入らなかった」。 | 関連語: 見られなかった（みられなかった）、聞こえなかった（きこえなかった）、見逃す（みのがす）、視界（しかい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0071",
+    "studentId": "0023",
+    "word": "〜のうちに入らない",
+    "reading": "のうちにはいらない",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "〜のうちに入らない",
+      "en": "doesn't count as ~ / isn't included among ~"
+    },
+    "example": {
+      "ja": "ジムに<ruby>一回<rt>いっかい</rt></ruby><ruby>行<rt>い</rt></ruby>っただけでは、<ruby>運動習慣<rt>うんどうしゅうかん</rt></ruby>のうちには<ruby>入<rt>はい</rt></ruby>らないと<ruby>思<rt>おも</rt></ruby>います。",
+      "en": "I don't think going to the gym just once counts as having an exercise habit."
+    },
+    "related": "⚠️ 「数として足りない・基準を満たしていない」と軽く否定したり謙遜・ツッコミをしたりする表現です。肯定形の「〜のうちに入る」もよく使います。 / Used to dismiss or downplay something as falling short of qualifying for a category. The affirmative counterpart 〜のうちに入る ('counts as ~') is also common. | 🆚 〜のうちに入らない（のうちにはいらない）: 会話的で実感がこもった「〜とは言えない・カウントされない」。 / 含まれない（ふくまれない）: 客観的・事務的な「リストや範囲に含まれていない」。 | 関連語: 含まれる（ふくまれる）、数える（かぞえる）、範囲（はんい）、習慣（しゅうかん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0072",
+    "studentId": "0023",
+    "word": "一つのもの vs 一つのこと",
+    "reading": "ひとつのもの／ひとつのこと",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "一つのもの vs 一つのこと",
+      "en": "one thing (tangible object) vs. one thing (abstract matter/event)"
+    },
+    "example": {
+      "ja": "<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>の<ruby>品<rt>しな</rt></ruby>は、たとえ<ruby>古<rt>ふる</rt></ruby>くなっても、<ruby>一<rt>ひと</rt></ruby>つのものとして<ruby>大事<rt>だいじ</rt></ruby>にしたいです。",
+      "en": "Even if it gets old, I want to treasure this cherished memento as one important object."
+    },
+    "related": "⚠️ 英語ではどちらも one thing なので混同しやすい重要ポイント！目に見えて触れる具体的なモノは「もの」、悩み・出来事・考え方など形のない抽象的な事柄は「こと」を使います。 / A major trap for English speakers since both translate to 'one thing'! Use もの for concrete, physical objects you can touch or see, and こと for intangible matters, events, ideas, or worries. | 🆚 もの（もの）: 手で触れる・目に見える具体的な品物や存在。 / こと（こと）: 出来事・話題・考え・状況など形のない抽象的な事柄。 | 関連語: 大事なもの（だいじなもの）、大事なこと（だいじなこと）、品物（しなもの）、出来事（できごと）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0073",
+    "studentId": "0023",
+    "word": "出会う vs 出会える",
+    "reading": "であう／であえる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "出会う vs 出会える",
+      "en": "to meet/encounter vs. to be able to meet / be fortunate enough to meet"
+    },
+    "example": {
+      "ja": "<ruby>旅先<rt>たびさき</rt></ruby>で、<ruby>思<rt>おも</rt></ruby>いがけず<ruby>素敵<rt>すてき</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>と<ruby>出会<rt>であ</rt></ruby>いました。",
+      "en": "While traveling, I unexpectedly encountered a wonderful person."
+    },
+    "related": "⚠️ 友達との待ち合わせには「会う」を使い、「出会う」は人生の転機になる人や素敵な本・音楽との偶然・運命的なめぐり合いに使います。「出会える」にすると「出会う幸運・機会に恵まれる」感謝のニュアンスが強まります。 / Use 会う for routine meetups with friends. 出会う implies a meaningful, unexpected, or fateful encounter (with a person, book, or opportunity). Its potential form 出会える adds gratitude or good fortune ('was fortunate enough to meet'). | 🆚 出会う（であう）: 印象深い人や素敵な物事と初めてめぐり合うこと。 / 出会える（であえる）: 可能形。「幸運にも出会う機会を得られる」という喜び・感謝を込める。 / 会う（あう）: 日常的な約束や再会で人に会う中立的な動詞。 | 関連語: 出会い（であい）、会う（あう）、巡り合う（めぐりあう）、縁（えん）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0074",
+    "studentId": "0023",
+    "word": "整理する vs 整理整頓",
+    "reading": "せいりする／せいりせいとん",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-18",
+    "meaning": {
+      "ja": "整理する vs 整理整頓",
+      "en": "to sort out / organize vs. organizing and keeping things tidy (4-character set phrase)"
+    },
+    "example": {
+      "ja": "<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しを<ruby>機<rt>き</rt></ruby>に、<ruby>要<rt>い</rt></ruby>らない<ruby>物<rt>もの</rt></ruby>を<ruby>整理<rt>せいり</rt></ruby>することにしました。",
+      "en": "Taking the move as an opportunity, I decided to sort through and declutter things I don't need."
+    },
+    "related": "⚠️ 「整理」は要らないものを分けて捨てる・頭の中やデータをまとめること、「整頓」は必要なものを定位置にきれいに並べることです。「整理整頓」は主に部屋・机・職場など物理空間に使い、「気持ちを整理整頓する」とは通常言いません（気持ちを整理する）。 / 整理 focuses on sorting, decluttering, and organizing (usable for physical items, data, or feelings like 気持ちを整理する). 整理整頓 pairs sorting with neatly arranging things in their proper places—used for physical spaces (desks, classrooms, workplaces), NOT abstract feelings. | 🆚 整理する（せいりする）: 不要なものを除いて分類・まとめる。データや気持ちにも使える。 / 整理整頓（せいりせいとん）: 要る物・要らない物を分けて、きれいに定位置へ並べて保つこと。 / 片付ける（かたづける）: 散らかったものを元の場所に戻す、最も日常的な動詞。 | 関連語: 整頓する（せいとんする）、片付ける（かたづける）、断捨離（だんしゃり）、書類（しょるい）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0075",
+    "studentId": "0023",
+    "word": "植物",
+    "reading": "しょくぶつ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-23",
+    "meaning": {
+      "ja": "植物",
+      "en": "plant / flora"
+    },
+    "example": {
+      "ja": "<ruby>日<rt>ひ</rt></ruby><ruby>当<rt>あ</rt></ruby>たりの<ruby>良<rt>よ</rt></ruby>い<ruby>窓際<rt>まどぎわ</rt></ruby>に<ruby>植物<rt>しょくぶつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>くと、<ruby>元気<rt>げんき</rt></ruby>に<ruby>育<rt>そだ</rt></ruby>ちます。",
+      "en": "If you place a plant by a sunny window, it grows well."
+    },
+    "related": "🆚 植物（しょくぶつ）: 花・草・木など植物全般を指す広い言葉。 / 観葉植物（かんようしょくぶつ）: 室内で葉の美しさを楽しむための鉢植え・インテリア植物。 / 動物（どうぶつ）: 「植物」と対になる「動物」。 | 関連語: 観葉植物（かんようしょくぶつ）、動物（どうぶつ）、育てる（そだてる）、水をやる（みずをやる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0076",
+    "studentId": "0023",
+    "word": "偉いね vs 偉い vs 偉そう",
+    "reading": "えらいね／えらい／えらそう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-23",
+    "meaning": {
+      "ja": "偉いね vs 偉い vs 偉そう",
+      "en": "that's admirable! vs. admirable / high-ranking vs. acting high and mighty / arrogant"
+    },
+    "example": {
+      "ja": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>早起<rt>はやお</rt></ruby>きして<ruby>勉強<rt>べんきょう</rt></ruby>しているなんて、<ruby>偉<rt>えら</rt></ruby>いね！",
+      "en": "Getting up early every day to study—that's really admirable!"
+    },
+    "related": "⚠️ 最重要トラップ！「偉そう」は「立派に見える」という褒め言葉ではなく、「態度が大きい・上から目線だ」という完全にマイナスの意味です！また「偉いね」は年下・同僚・親しい人に使う褒め言葉なので、上司や目上の人に直接「社長、偉いですね！」と言うと失礼になります。 / Two huge traps! (1) 偉そう is NEVER a compliment—it means 'acting arrogant / high and mighty.' (2) 偉いね is warm praise used toward peers, kids, or juniors; saying 偉いですね directly to a boss or senior sounds patronizing! | 🆚 偉いね（えらいね）: 努力や行動を温かく褒めるカジュアルな言葉（目上の人へは避ける）。 / 偉い（えらい）: ①立派・感心だ、②（会社や社会で）地位が高い。 / 偉そう（えらそう）: 態度が大きく威張っている、上から目線（マイナス評価）。 | 関連語: 態度が大きい（たいどがおおきい）、上から目線（うえからめせん）、立派（りっぱ）、褒める（ほめる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0077",
+    "studentId": "0023",
+    "word": "拒否される vs 断られる",
+    "reading": "きょひされる／ことわられる",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-23",
+    "meaning": {
+      "ja": "拒否される vs 断られる",
+      "en": "to be rejected/denied (formal/strong) vs. to be turned down (everyday/neutral)"
+    },
+    "example": {
+      "ja": "<ruby>入国<rt>にゅうこく</rt></ruby><ruby>審査<rt>しんさ</rt></ruby>で<ruby>入国<rt>にゅうこく</rt></ruby>を<ruby>拒否<rt>きょひ</rt></ruby>され、そのまま<ruby>帰国<rt>きこく</rt></ruby>することになりました。",
+      "en": "I was denied entry at immigration and ended up having to return home right away."
+    },
+    "related": "⚠️ 友達の誘いや日常のお願いを断られたときに「拒否された」と言うと、すごく冷たく突っぱねられた・強い拒絶反応を受けたように聞こえます。普段の誘いや頼み事には「断られる」を使いましょう。 / Using 拒否された for a friend declining a hangout sounds overly harsh or dramatic, as if they coldly shut you down. Use 断られる for everyday invitations and favors, and reserve 拒否される for official denials or firm, flat-out refusals. | 🆚 拒否される（きょひされる）: 公的・事務的、または強い拒絶で受け入れられないこと。 / 断られる（ことわられる）: 誘い・頼み事・提案などを辞退される日常的・中立的な表現。 / 却下される（きゃっかされる）: 企画書や申請・訴えなどが正式な審査でボツになること。さらに硬め。 | 関連語: 断る（ことわる）、拒否する（きょひする）、却下される（きゃっかされる）、辞退する（じたいする）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0078",
+    "studentId": "0023",
+    "word": "手の甲／足の甲",
+    "reading": "てのこう／あしのこう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-26",
+    "meaning": {
+      "ja": "手の甲／足の甲",
+      "en": "back of the hand / top of the foot"
+    },
+    "example": {
+      "ja": "<ruby>日<rt>ひ</rt></ruby><ruby>焼<rt>や</rt></ruby>け<ruby>止<rt>ど</rt></ruby>めを<ruby>塗<rt>ぬ</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は、<ruby>手<rt>て</rt></ruby>の<ruby>甲<rt>こう</rt></ruby>も<ruby>忘<rt>わす</rt></ruby>れずに<ruby>塗<rt>ぬ</rt></ruby>ってください。",
+      "en": "When applying sunscreen, don't forget to apply it to the back of your hands too."
+    },
+    "related": "⚠️ 英語では「手の後ろ（back of the hand）」「足の上（top of the foot）」と別々に言いますが、日本語ではどちらも亀の甲羅（こうら）と同じ漢字「甲（こう）」を使います。反対側はそれぞれ「手のひら」「足の裏」です。 / English splits these into 'back of the hand' and 'top of the foot,' but Japanese uses the exact same word 甲 (こう, originally 'shell,' as in a turtle shell) for the upper/outer side of both! Their opposites are 手のひら (palm) and 足の裏 (sole). | 🆚 手の甲（てのこう）: 手の外側の面（爪・指の関節が見える側）。反対は「手のひら」。 / 足の甲（あしのこう）: 足の上側の面（靴ひもが当たる側）。反対は「足の裏」。 / 手のひら（てのひら）: 手の内側の平らな面。 | 関連語: 手のひら（てのひら）、足の裏（あしのうら）、手首（てくび）、足首（あしくび）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0079",
+    "studentId": "0023",
+    "word": "〜カ国／〜カ国語",
+    "reading": "かこく／かこくご",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-26",
+    "meaning": {
+      "ja": "〜カ国／〜カ国語",
+      "en": "~ countries / ~ languages (counters)"
+    },
+    "example": {
+      "ja": "<ruby>彼女<rt>かのじょ</rt></ruby>はこれまでに30カ<ruby>国<rt>こく</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>を<ruby>旅<rt>たび</rt></ruby>し、3カ<ruby>国語<rt>こくご</rt></ruby>を<ruby>話<rt>はな</rt></ruby>すことができます。",
+      "en": "She has traveled to over 30 countries so far and can speak three languages."
+    },
+    "related": "⚠️ 「1カ国＝いっかこく」「6カ国＝ろっかこく」「8カ国＝はっかこく」「10カ国＝じゅっかこく」と促音（っ）になる音変化に注意！表記は「3カ国」「3ヶ国」「3か国」のどれも見かけますが、読みはすべて同じです。 / Watch the small っ sound changes: 1カ国 (いっかこく), 6カ国 (ろっかこく), 8カ国 (はっかこく), 10カ国 (じゅっかこく)! You may see カ, ヶ, or か in writing (3カ国 / 3ヶ国 / 3か国), all read the exact same way. | 🆚 〜カ国（かこく）: 国の数を数える助数詞（例：10カ国を旅する）。 / 〜カ国語（かこくご）: 話せる・使える言語の数を数える助数詞（例：3カ国語を話す）。 / 多言語（たげんご）: 複数の言語に対応していること（例：多言語対応の案内）。 | 関連語: 国（くに）、語学（ごがく）、多言語（たげんご）、バイリンガル（ばいりんがる）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0080",
+    "studentId": "0023",
+    "word": "基礎",
+    "reading": "きそ",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-08-30",
+    "meaning": {
+      "ja": "基礎",
+      "en": "basics / foundation / groundwork"
+    },
+    "example": {
+      "ja": "<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>するなら、まずは<ruby>文法<rt>ぶんぽう</rt></ruby>の<ruby>基礎<rt>きそ</rt></ruby>をしっかり<ruby>固<rt>かた</rt></ruby>めた<ruby>方<rt>ほう</rt></ruby>がいいです。",
+      "en": "If you're going to study Japanese, it's best to first build a solid foundation in grammar."
+    },
+    "related": "⚠️ 「基本」と似ていますが、「基礎」は建物を支える土台のように『その上に発展・応用を積み上げるための最初の土台』というイメージがあります。「基礎を固める」が鉄板のセット表現です。 / Close to 基本 ('fundamentals/rules'), but 基礎 evokes the structural foundation of a building upon which advanced skills (応用) are built. Remember the classic collocation 基礎を固める ('to solidify one's foundation'). | 🆚 基礎（きそ）: 次のステップや応用を積み上げるための土台・スタートライン。 / 基本（きほん）: 守るべき中心的なルール・原則・スタンダード。 / 応用（おうよう）: 「基礎」の対義語。土台をもとに実際の場面へ発展させて使うこと。 | 関連語: 基礎知識（きそちしき）、基礎的（きそてき）、基本（きほん）、応用（おうよう）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0081",
+    "studentId": "0023",
+    "word": "真面目に",
+    "reading": "まじめに",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-13",
+    "meaning": {
+      "ja": "真面目に",
+      "en": "seriously / diligently / earnestly"
+    },
+    "example": {
+      "ja": "<ruby>彼<rt>かれ</rt></ruby>はいつも<ruby>真面目<rt>まじめ</rt></ruby>に<ruby>仕事<rt>しごと</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んでいます。",
+      "en": "He always approaches his work seriously and diligently."
+    },
+    "related": "⚠️ 「真面目」は①コツコツ誠実に取り組む（褒め言葉）のほか、文脈によっては②冗談が通じにくい・堅すぎる（生真面目）というニュアンスになることもあります。また口語で「まじで？（＝本当に？）」は「真面目」から生まれたスラングです！ / Usually positive ('diligent, earnest, sincere'), though in some contexts it can hint at being overly stiff/by-the-book. Fun native fact: the super common casual slang マジで? ('Seriously? / For real?') evolved from 真面目! | 🆚 真面目（まじめ）: 手を抜かず誠実・熱心な性格や態度。 / 不真面目（ふまじめ）: 「真面目」の対義語。やる気がなくいい加減な態度。 / 真剣（しんけん）: 一つの物事に全神経を集中して本気で向き合う強いニュアンス。 | 関連語: 不真面目（ふまじめ）、真剣（しんけん）、ふざける（ふざける）、取り組む（とりくむ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0082",
+    "studentId": "0023",
+    "word": "喉が乾く",
+    "reading": "のどがかわく",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-17",
+    "meaning": {
+      "ja": "喉が乾く",
+      "en": "to be thirsty / to get thirsty"
+    },
+    "example": {
+      "ja": "<ruby>運動<rt>うんどう</rt></ruby>した<ruby>後<rt>あと</rt></ruby>は、<ruby>喉<rt>のど</rt></ruby>が<ruby>乾<rt>かわ</rt></ruby>いてたまりません。",
+      "en": "After exercising, I get unbearably thirsty."
+    },
+    "related": "⚠️ 漢字の使い分けに注意！洗濯物や手が乾くのは「乾く」、喉が渇く（水分が欲しい）は本来「渇く（さんずい）」が正式な漢字です。ただ日常のスマホ入力では「喉が乾く」もよく見かけます。また「今喉が渇いている」と言いたいときは状態を表す「〜た形（喉が渇いた！）」を使うのがネイティブ流です。 / Kanji tip: 渇く (with the water radical) is technically the precise kanji for thirst, while 乾く is for drying laundry—though 乾く is also widely typed casually. Grammar tip: to say 'I'm thirsty right now,' natives naturally use past tense 喉が渇いた! (just like お腹が空いた! for 'I'm hungry!'). | 🆚 喉が渇く（のどがかわく）: 水分が欲しいときの正式な漢字表記（さんずいの「渇」）。 / お腹が空く（おなかがすく）: 空腹を感じる対の表現。「お腹が空いた！」で「お腹すいた」。 / 水分補給（すいぶんほきゅう）: 熱中症予防や運動時に水を飲むこと（やや硬めの健康用語）。 | 関連語: 喉が渇く（のどがかわく）、お腹が空く（おなかがすく）、水分補給（すいぶんほきゅう）、カラカラ（からから）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0083",
+    "studentId": "0023",
+    "word": "話しかける vs 声をかける",
+    "reading": "はなしかける／こえをかける",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-20",
+    "meaning": {
+      "ja": "話しかける vs 声をかける",
+      "en": "to strike up a conversation with vs. to call out to / reach out / offer help"
+    },
+    "example": {
+      "ja": "<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>外国人<rt>がいこくじん</rt></ruby>に<ruby>話<rt>はな</rt></ruby>しかけられて、<ruby>少<rt>すこ</rt></ruby>し<ruby>驚<rt>おどろ</rt></ruby>きました。",
+      "en": "I was a little surprised when a foreigner started talking to me on the train."
+    },
+    "related": "⚠️ どちらも人に自分からアプローチして話すことですが、「話しかける」は『会話を始める・おしゃべりする』ことが目的、「声をかける」は『大丈夫ですか？と気遣う・一緒に飲もうと誘う・ちょっと呼び止める』など一言かける広い場面に使います！ / Both mean initiating speech toward someone, but with an important nuance: 話しかける emphasizes starting a conversation/chatting, while 声をかける is broader and warmer—checking on someone in trouble, saying hi, or inviting someone along (飲みに行こうと声をかけた). | 🆚 話しかける（はなしかける）: 会話やおしゃべりを始めるために自分から話すこと。 / 声をかける（こえをかける）: 挨拶・気遣い・誘い・助けの申し出など、一言アプローチすること全般。 / 呼びかける（よびかける）: 大勢や社会に向けて注意・協力を訴えること（例：節電を呼びかける）。 | 関連語: 呼びかける（よびかける）、挨拶する（あいさつする）、誘う（さそう）、お声がけ（おこえがけ）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  },
+  {
+    "id": "card_0023_mig_0084",
+    "studentId": "0023",
+    "word": "値引き交渉",
+    "reading": "ねびきこうしょう",
+    "category": "授業で習った言葉",
+    "savedDate": "2026-09-30",
+    "meaning": {
+      "ja": "値引き交渉",
+      "en": "price negotiation / haggling for a discount"
+    },
+    "example": {
+      "ja": "フリーマーケットでは、<ruby>値引<rt>ねび</rt></ruby>き<ruby>交渉<rt>こうしょう</rt></ruby>ができることが<ruby>多<rt>おお</rt></ruby>いです。",
+      "en": "At flea markets, you can often negotiate for a lower price."
+    },
+    "related": "⚠️ 日本ではコンビニや百貨店・普通の飲食店では値引き交渉はしませんが、家電量販店・車や不動産の購入・引っ越し見積もり・フリマアプリ（メルカリ等）ではよく行われます！カジュアルな日常動詞は「値切る（ねぎる）」。 / Cultural tip: In Japan, people do NOT haggle at regular shops, supermarkets, or restaurants—but 値引き交渉 IS common at big electronics stores, car dealerships, moving companies, real estate, and flea-market apps (like Mercari)! Casual verb: 値切る ('to haggle'). | 🆚 値引き交渉（ねびきこうしょう）: 売り手と値段を下げるよう話し合うこと。丁寧・ビジネスでも使える。 / 値切る（ねぎる）: 「安くして！」と値段を下げさせるカジュアルな動詞。 / 交渉する（こうしょうする）: 価格だけでなく条件や契約全般について話し合う広い動詞。 | 関連語: 値切る（ねぎる）、値引き（ねびき）、交渉する（こうしょうする）、割引（わりびき）",
+    "isCustom": true,
+    "migratedFromGoogleDocs": true
+  }
 ];
 
 window.CLASS_ARUN_IDS = ["class_word_1603", "class_word_1181", "class_word_0387", "class_word_1604", "class_word_1605", "class_word_1606", "class_word_1607", "class_word_0112", "class_word_1608", "class_word_1609", "class_word_1610", "class_word_1611", "class_word_1612", "class_word_1613", "class_word_1614", "class_word_1615", "class_word_1616", "class_word_1617", "class_word_1598", "class_word_1618", "class_word_1619", "class_word_1281", "class_word_1620", "class_word_1621", "class_word_1622", "class_word_1623", "class_word_1624", "class_word_1432", "class_word_1335", "class_word_1625", "class_word_1626", "class_word_1627", "class_word_1628", "class_word_1629", "class_word_1630", "class_word_1631", "class_word_1632", "class_word_1633", "class_word_1369", "class_word_1634", "class_word_1635", "class_word_1636", "class_word_1637", "class_word_1638", "class_word_0003", "class_word_1639", "class_word_1640", "class_word_1641", "class_word_0336", "class_word_1642", "class_word_0155", "class_word_1643", "class_word_1644", "class_word_1645", "class_word_1646", "class_word_1647", "class_word_1648", "class_word_1649", "class_word_1650", "class_word_1651", "class_word_1652", "class_word_1653", "class_word_1654", "class_word_1131", "class_word_1655", "class_word_0291", "class_word_1252", "class_word_1656", "class_word_1657", "class_word_1459", "class_word_1658", "class_word_1659", "class_word_0476", "class_word_1660", "class_word_1661", "class_word_1329", "class_word_1662", "class_word_1663", "class_word_1664", "class_word_1665", "class_word_0526", "class_word_1585", "class_word_1666", "class_word_1667", "class_word_1668", "class_word_1669", "class_word_1345", "class_word_1066", "class_word_0172", "class_word_1670", "class_word_1671", "class_word_1186", "class_word_1672", "class_word_0417", "class_word_1673", "class_word_1674", "class_word_1675", "class_word_1676", "class_word_1677", "class_word_0474", "class_word_1678", "class_word_1679", "class_word_0912", "class_word_1680", "class_word_1681", "class_word_1682", "class_word_1683", "class_word_1684", "class_word_1685", "class_word_1686", "class_word_1687", "class_word_1688", "class_word_1689", "class_word_1690", "class_word_1691", "class_word_1692", "class_word_0227", "class_word_1693", "class_word_1694", "class_word_1439", "class_word_1695", "class_word_1696", "class_word_1697", "class_word_1698", "class_word_1699", "class_word_1700", "class_word_0401", "class_word_1701", "class_word_0114", "class_word_1702", "class_word_1703", "class_word_0462", "class_word_0403", "class_word_1704", "class_word_1705", "class_word_1706", "class_word_1707", "class_word_1708", "class_word_1709", "class_word_1412", "class_word_1710", "class_word_1711", "class_word_0266", "class_word_1055", "class_word_0555", "class_word_0029", "class_word_1464", "class_word_1712", "class_word_0012", "class_word_1115", "class_word_0376", "class_word_1713", "class_word_1714", "class_word_1715", "class_word_1716", "class_word_1717", "class_word_1718", "class_word_1719", "class_word_1720", "class_word_1721", "class_word_1434", "class_word_0557", "class_word_1722", "class_word_1723", "class_word_1724", "class_word_1725", "class_word_1726", "class_word_1497", "class_word_1498", "class_word_1727", "class_word_1728", "class_word_1729", "class_word_1730", "class_word_1513", "class_word_1731", "class_word_1732", "class_word_1733", "class_word_1734", "class_word_1349", "class_word_0081", "class_word_1735", "class_word_1736", "class_word_1737", "class_word_1241", "class_word_1738", "class_word_0702", "class_word_1739", "class_word_1740", "class_word_1741", "class_word_1742", "class_word_1743", "class_word_1744", "class_word_1745", "class_word_1428", "class_word_1430", "class_word_1746", "class_word_1747", "class_word_1748", "class_word_1749", "class_word_1750", "class_word_1751", "class_word_0247", "class_word_1468", "class_word_1752", "class_word_1753", "class_word_0929", "class_word_0014", "class_word_1754", "class_word_0303", "class_word_1755", "class_word_1756", "class_word_0636", "class_word_1757", "class_word_1758", "class_word_0672", "class_word_1759", "class_word_1760", "class_word_1761", "class_word_1762", "class_word_1763", "class_word_1764", "class_word_1765", "class_word_1766", "class_word_1767", "class_word_1768", "class_word_1769", "class_word_1770", "class_word_1771", "class_word_1772", "class_word_1773", "class_word_1774", "class_word_1337", "class_word_1775", "class_word_1776", "class_word_1777", "class_word_1778", "class_word_1779", "class_word_1780", "class_word_1781", "class_word_1782", "class_word_1783", "class_word_1784", "class_word_1785", "class_word_1786", "class_word_0385", "class_word_1787", "class_word_1788", "class_word_1105", "class_word_1789", "class_word_1790", "class_word_1791", "class_word_0845", "class_word_1792", "class_word_1793", "class_word_1794", "class_word_1795", "class_word_1796", "class_word_1797", "class_word_1798", "class_word_1572", "class_word_1799", "class_word_1800", "class_word_1144", "class_word_1801", "class_word_1802", "class_word_1803", "class_word_1804", "class_word_1805", "class_word_1806", "class_word_1807", "class_word_1489", "class_word_1808", "class_word_1809", "class_word_1810", "class_word_1811", "class_word_1812", "class_word_1813", "class_word_0217", "class_word_1814", "class_word_1815", "class_word_1816", "class_word_1817", "class_word_0055", "class_word_1069", "class_word_1818", "class_word_1819", "class_word_1820", "class_word_1821", "class_word_1209", "class_word_1822", "class_word_1823", "class_word_0170", "class_word_1824", "class_word_1825", "class_word_1826", "class_word_1827", "class_word_1828", "class_word_1829", "class_word_1830", "class_word_1831", "class_word_1832", "class_word_1833", "class_word_1834", "class_word_1835", "class_word_1836", "class_word_1837", "class_word_1838", "class_word_1839", "class_word_1840", "class_word_1841", "class_word_1842", "class_word_1843", "class_word_0116", "class_word_1844", "class_word_1845", "class_word_1846", "class_word_1847", "class_word_1848", "class_word_1849", "class_word_1850", "class_word_1851", "class_word_1852", "class_word_1853", "class_word_1854", "class_word_1855", "class_word_1856", "class_word_0591", "class_word_1857", "class_word_0886", "class_word_1858", "class_word_1859", "class_word_1860", "class_word_1861", "class_word_1862", "class_word_1202", "class_word_0425", "class_word_1863", "class_word_1327", "class_word_1864", "class_word_1865", "class_word_1866", "class_word_1867", "class_word_1868", "class_word_1869", "class_word_1870", "class_word_1871", "class_word_1872", "class_word_0335", "class_word_1873", "class_word_1874", "class_word_0841", "class_word_1875", "class_word_1876", "class_word_1877", "class_word_1878", "class_word_1879", "class_word_1880", "class_word_1881", "class_word_1882", "class_word_1883", "class_word_1884", "class_word_1885", "class_word_1886", "class_word_1887", "class_word_1888", "class_word_1889", "class_word_1426", "class_word_1890", "class_word_1891", "class_word_1892", "class_word_1893", "class_word_1894", "class_word_1895", "class_word_1896", "class_word_1897", "class_word_1898", "class_word_1899", "class_word_1900", "class_word_1901", "class_word_1902", "class_word_1903", "class_word_1904", "class_word_1905", "class_word_1906", "class_word_1907", "class_word_1908", "class_word_1909", "class_word_1910", "class_word_1911", "class_word_1912", "class_word_1913", "class_word_0693", "class_word_1914", "class_word_1915", "class_word_1916", "class_word_0883", "class_word_1917", "class_word_1918", "class_word_1919", "class_word_1920", "class_word_1921", "class_word_1922", "class_word_1923", "class_word_1924", "class_word_1925", "class_word_1926", "class_word_1927", "class_word_1928", "class_word_1180", "class_word_1929", "class_word_1930", "class_word_1931", "class_word_1932", "class_word_1933", "class_word_1934", "class_word_1935", "class_word_1936", "class_word_1937", "class_word_0769", "class_word_1938", "class_word_1939", "class_word_1503", "class_word_1940", "class_word_1941", "class_word_1942", "class_word_1943", "class_word_1944", "class_word_0289", "class_word_1945", "class_word_1946", "class_word_1947", "class_word_1948", "class_word_1949", "class_word_1950", "class_word_1951", "class_word_1952", "class_word_1521", "class_word_1953", "class_word_1954", "class_word_1955", "class_word_1956", "class_word_1957", "class_word_1958", "class_word_1959", "class_word_1960", "class_word_1961", "class_word_1962", "class_word_1963", "class_word_1964", "class_word_1965", "class_word_1966", "class_word_1967", "class_word_1968", "class_word_1969", "class_word_1970", "class_word_1971", "class_word_1972", "class_word_1973", "class_word_1974", "class_word_1975", "class_word_1976", "class_word_1977", "class_word_1978", "class_word_1979", "class_word_1980", "class_word_1981", "class_word_1982", "class_word_0429", "class_word_1983", "class_word_0898", "class_word_1984", "class_word_1985", "class_word_1986", "class_word_1987", "class_word_1988", "class_word_1989", "class_word_0465", "class_word_0459", "class_word_1990", "class_word_1991", "class_word_1992", "class_word_1993", "class_word_1994", "class_word_1995", "class_word_0471", "class_word_1996", "class_word_0242", "class_word_0729", "class_word_1997", "class_word_1998", "class_word_1130", "class_word_0621", "class_word_1999", "class_word_2000", "class_word_2001", "class_word_2002", "class_word_2003", "class_word_2004", "class_word_2005", "class_word_2006", "class_word_2007", "class_word_2008", "class_word_2009", "class_word_2010", "class_word_2011", "class_word_2012", "class_word_2013", "class_word_2014", "class_word_2015", "class_word_2016", "class_word_2017", "class_word_2018", "class_word_2019", "class_word_1482", "class_word_0797", "class_word_2020", "class_word_2021", "class_word_2022", "class_word_2023", "class_word_2024", "class_word_2025", "class_word_2026", "class_word_2027"];
@@ -64316,4 +68579,6 @@ window.CLASS_DANIEL_EXTRA_IDS = ["card_daniel_001", "card_daniel_002", "card_dan
 
 window.CLASS_ELIIE_IDS = ["card_1791710688293_deirhe__祖父", "card_1791710688303_fh3t7j__小弟", "card_1791710688311_9zfvb5__上課", "card_1791710688319_zs3yra__查某囝", "card_1791710688325_7evzn9__表兄弟", "card_1791710688336_q6wafx__毋是", "card_1791710688346_73s76l__毋是按呢", "card_1791710688353_f3bg8v__國小學生", "card_1791710688364_qe1b03__國中學生", "card_1791710688376_iy5cb6__高中學生", "card_1791710688382_9oq0pi__大學生", "card_1791710688402_ry1bj3__請問你是佗一位？", "card_1791710688408_d265ew__教室", "card_1791710688415_he8qrr__辭典", "card_1791710688423_uigyv2__拊仔", "card_1791710688436_hob5io__家己煮", "card_1791710688454_nx4xci__趁錢", "card_1791710688468_79djqd__銀行", "card_1791710688474_g6755p__事務所", "card_1791710688480_rwo43z__桌仔", "card_1791710688494_kh4lzt__會議室", "card_1791710688516_ik2gk3__有飼", "card_1791710688526_e0wuwh__感情好", "card_1791710688541_0y0x7v__無好", "card_1791710688558_cwqljh__大人", "card_1791710688572_8rnism__揀食", "card_1791710688584_skej7u__茄仔", "card_1791710688591_goll5a__青椒", "card_1791710688597_v9gkjw__紅菜頭", "card_1791710688604_h9kaib__口感", "card_1791710688612_euyhaw__日式蒸卵", "card_eliie_kyuushoku", "card_eliie_kangoshi", "card_eliie_nuigurumi", "card_eliie_ryourinin", "card_eliie_anaba", "card_eliie_okashizukuri"];
 
-window.CLASS_ARUN_EXTRA_IDS = ["card_0023_shitami", "card_0023_suugakusha", "card_0023_houritsu", "card_0023_irairasuru", "card_0023_koukai", "card_0023_hikoukai", "card_0023_okodukai", "card_0023_koukai_regret", "card_0023_kuchipaku", "card_0023_nokawarini", "card_0023_manten", "card_0023_tensai", "card_0023_souko", "card_0023_otoshita", "card_0023_burikko", "card_0023_damasareru", "card_0023_karimenkyo", "card_0023_shuukan", "card_0023_kitanai", "card_0023_chirakatteiru", "card_0023_shitsugyouritsu"];
+window.CLASS_ARUN_EXTRA_IDS = ["card_0023_shitami", "card_0023_suugakusha", "card_0023_houritsu", "card_0023_irairasuru", "card_0023_koukai", "card_0023_hikoukai", "card_0023_okodukai", "card_0023_koukai_regret", "card_0023_kuchipaku", "card_0023_nokawarini", "card_0023_manten", "card_0023_tensai", "card_0023_souko", "card_0023_otoshita", "card_0023_burikko", "card_0023_damasareru", "card_0023_karimenkyo", "card_0023_shuukan", "card_0023_kitanai", "card_0023_chirakatteiru", "card_0023_shitsugyouritsu", "card_0023_mig_0001", "card_0023_mig_0002", "card_0023_mig_0003", "card_0023_mig_0004", "card_0023_mig_0005", "card_0023_mig_0006", "card_0023_mig_0007", "card_0023_mig_0008", "card_0023_mig_0009", "card_0023_mig_0010", "card_0023_mig_0011", "card_0023_mig_0012", "card_0023_mig_0013", "card_0023_mig_0014", "card_0023_mig_0015", "card_0023_mig_0016", "card_0023_mig_0017", "card_0023_mig_0018", "card_0023_mig_0019", "card_0023_mig_0020", "card_0023_mig_0021", "card_0023_mig_0022", "card_0023_mig_0023", "card_0023_mig_0024", "card_0023_mig_0025", "card_0023_mig_0026", "card_0023_mig_0027", "card_0023_mig_0028", "card_0023_mig_0029", "card_0023_mig_0030", "card_0023_mig_0031", "card_0023_mig_0032", "card_0023_mig_0033", "card_0023_mig_0034", "card_0023_mig_0035", "card_0023_mig_0036", "card_0023_mig_0037", "card_0023_mig_0038", "card_0023_mig_0039", "card_0023_mig_0040", "card_0023_mig_0041", "card_0023_mig_0042", "card_0023_mig_0043", "card_0023_mig_0044", "card_0023_mig_0045", "card_0023_mig_0046", "card_0023_mig_0047", "card_0023_mig_0048", "card_0023_mig_0049", "card_0023_mig_0050", "card_0023_mig_0051", "card_0023_mig_0052", "card_0023_mig_0053", "card_0023_mig_0054", "card_0023_mig_0055", "card_0023_mig_0056", "card_0023_mig_0057", "card_0023_mig_0058", "card_0023_mig_0059", "card_0023_mig_0060", "card_0023_mig_0061", "card_0023_mig_0062", "card_0023_mig_0063", "card_0023_mig_0064", "card_0023_mig_0065", "card_0023_mig_0066", "card_0023_mig_0067", "card_0023_mig_0068", "card_0023_mig_0069", "card_0023_mig_0070", "card_0023_mig_0071", "card_0023_mig_0072", "card_0023_mig_0073", "card_0023_mig_0074", "card_0023_mig_0075", "card_0023_mig_0076", "card_0023_mig_0077", "card_0023_mig_0078", "card_0023_mig_0079", "card_0023_mig_0080", "card_0023_mig_0081", "card_0023_mig_0082", "card_0023_mig_0083", "card_0023_mig_0084"];
+
+window.CLASS_SINLIN_IDS = ["card_0034_0001", "card_0034_0002", "card_0034_0003", "card_0034_0004", "card_0034_0005", "card_0034_0006", "card_0034_0007", "card_0034_0008", "card_0034_0009", "card_0034_0010", "card_0034_0011", "card_0034_0012", "card_0034_0013", "card_0034_0014", "card_0034_0015", "card_0034_0016", "card_0034_0017", "card_0034_0018", "card_0034_0019", "card_0034_0020", "card_0034_0021", "card_0034_0022", "card_0034_0023", "card_0034_0024", "card_0034_0025", "card_0034_0026", "card_0034_0027", "card_0034_0028", "card_0034_0029", "card_0034_0030", "card_0034_0031", "card_0034_0032", "card_0034_0033", "card_0034_0034", "card_0034_0035", "card_0034_0036", "card_0034_0037", "card_0034_0038", "card_0034_0039", "card_0034_0040", "card_0034_0041", "card_0034_0042", "card_0034_0043", "card_0034_0044", "card_0034_0045", "card_0034_0046", "card_0034_0047", "card_0034_0048", "card_0034_0049", "card_0034_0050", "card_0034_0051", "card_0034_0052", "card_0034_0053", "card_0034_0054", "card_0034_0055", "card_0034_0056", "card_0034_0057", "card_0034_0058", "card_0034_0059", "card_0034_0060", "card_0034_0061", "card_0034_0062", "card_0034_0063", "card_0034_0064", "card_0034_0065", "card_0034_0066", "card_0034_0067", "card_0034_0068", "card_0034_0069", "card_0034_0070", "card_0034_0071", "card_0034_0072", "card_0034_0073", "card_0034_0074", "card_0034_0075", "card_0034_0076", "card_0034_0077", "card_0034_0078", "card_0034_0079", "card_0034_0080", "card_0034_0081", "card_0034_0082", "card_0034_0083", "card_0034_0084", "card_0034_0085", "card_0034_0086", "card_0034_0087", "card_0034_0088", "card_0034_0089", "card_0034_0090", "card_0034_0091", "card_0034_0092", "card_0034_0093", "card_0034_0094", "card_0034_0095", "card_0034_0096", "card_0034_0097", "card_0034_0098", "card_0034_0099", "card_0034_0100", "card_0034_0101", "card_0034_0102", "card_0034_0103", "card_0034_0104", "card_0034_0105", "card_0034_0106", "card_0034_0107", "card_0034_0108", "card_0034_0109", "card_0034_0110", "card_0034_0111", "card_0034_0112", "card_0034_0113", "card_0034_0114", "card_0034_0115", "card_0034_0116", "card_0034_0117", "card_0034_0118", "card_0034_0119", "card_0034_0120", "card_0034_0121", "card_0034_0122", "card_0034_0123", "card_0034_0124", "card_0034_0125", "card_0034_0126", "card_0034_0127"];

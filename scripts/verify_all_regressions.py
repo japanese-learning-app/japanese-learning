@@ -18030,8 +18030,8 @@ window.addEventListener('load', async () => {
               localStorage.setItem('haku_teacher_student_view_mode', 'false');
               localStorage.setItem('haku_ui_lang', 'ja');
 
-              // 1) Verify every student starts with 0 review notes & NO legacy archive, while Arun's MyList stays intact
-              const zeroIds = ['0023', '0012', '0020', '0022'];
+              // 1) Verify unmigrated students start with 0 review notes & NO legacy archive anywhere (0023 now has real migrated notes, not legacy archive)
+              const zeroIds = ['0012', '0020', '0022', '0016'];
               out.allStartZero = true;
               out.noArchiveAnywhere = true;
               for (const sid of zeroIds) {
@@ -18047,9 +18047,15 @@ window.addEventListener('load', async () => {
                 }
               }
 
-              // Switch to Arun (0023) and check his MyList still holds his existing vocabulary
+              // Switch to Arun (0023) and check his MyList still holds his existing vocabulary & no legacy archive appears
               localStorage.setItem('haku_current_student_id', '0023');
               if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.LessonHub && window.LessonHub.changeTeacherTargetStudent) window.LessonHub.changeTeacherTargetStudent('0023');
+              if (window.switchMypageTab) window.switchMypageTab('review');
+              const arunTxt0 = (document.getElementById('sec-review')?.textContent || '');
+              if (arunTxt0.includes('単語アーカイブ') || arunTxt0.includes('これまでの復習') || arunTxt0.includes('髪がボサボサ')) {
+                out.noArchiveAnywhere = false;
+              }
               if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
               out.arunMylistIntact = (window.UserProgress ? window.UserProgress.getUnifiedMylist().length : 0) >= 500;
 
@@ -18081,7 +18087,8 @@ window.addEventListener('load', async () => {
 
               // Verify stored order is strictly latest-first and mergeStudentReviewArrays also sorts latest-first
               const storedDates = (window.LessonHub.getStoredReviewsForStudent('0023') || []).map(r => r.date);
-              out.sortedLatestFirst = JSON.stringify(storedDates) === JSON.stringify(['2026-12-22', '2026-10-15', '2026-09-01']);
+              const isStrictlyDescending = storedDates.length >= 3 && storedDates.every((d, idx) => idx === 0 || storedDates[idx - 1] >= d);
+              out.sortedLatestFirst = isStrictlyDescending && storedDates[0] === '2026-12-22' && storedDates[1] === '2026-10-15' && storedDates.includes('2026-09-01');
               const mergedDates = window.UserProgress.mergeStudentReviewArrays('0023',
                 [{ id: 'r_old', date: '2026-01-10', updatedAt: 100 }],
                 [{ id: 'r_new', date: '2026-12-24', updatedAt: 200 }, { id: 'r_mid', date: '2026-06-05', updatedAt: 150 }],
@@ -25751,6 +25758,244 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         only_if_static_ok=True,
         fail_fn=lambda g238_issues=g238_issues: fail("G238: LessonHub 1MB上限永久回避(lesson_hub_chunks原子分割＆bd_*画像外部化・既存板書保護)・78課/スタジオR2退避・生徒切替二重ロック・Workers引継ぎチャンク修正 実Chrome E2E (FIX-254)", "; ".join(g238_issues[:5])),
         ok_fn=lambda: ok("G238: LessonHub 1MB上限永久回避(1.3MB同日12枚板書を全チャンク450KB未満へ原子分割・Chia shin既存板書100%保護・読込欠損時上書き中止)・78課/スタジオ板書R2退避・生徒ログイン切替/保存先二重ロック・Workers引継ぎAPI(cards＆lesson_hub_chunks完全吸上げ) PC1280/スマホ390 実Chrome E2E OK (FIX-254)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G239] Arun(0023・44回/594語＋差分84カード)＆Sin Lin(0034・13回[タブ25統合]/128語＋全127カード) Google Docs復習ノート＆フラッシュカード移行・遅延ロード/Firestore非肥大/編集・削除オーバーライド/生徒分離 実Chrome E2E (FIX-255)
+    # -----------------------------------------------------------------
+    g239_issues = []
+    for _rel239 in (
+        'database/migrated_reviews/0023.json',
+        'database/migrated_reviews/0034.json',
+        'database/class_vocab_data.js',
+        'js/lesson_hub.js',
+        'js/app.js',
+        'user_progress.js',
+        'app.html',
+    ):
+        _t239 = read_text(_rel239)
+        if _t239 != read_text('public/' + _rel239):
+            g239_issues.append(f"{_rel239} と public/{_rel239} が不一致です")
+    if read_text('app.html') != read_text('📱_日本語学習アプリ.html'):
+        g239_issues.append("app.html と 📱_日本語学習アプリ.html が不一致です")
+
+    try:
+        _rev23_data = json.loads(read_text('database/migrated_reviews/0023.json'))
+        _rev34_data = json.loads(read_text('database/migrated_reviews/0034.json'))
+        if len(_rev23_data) != 44:
+            g239_issues.append(f"0023.json の授業回数が異常 ({len(_rev23_data)} != 44)")
+        if sum(len(r.get('vocab', [])) for r in _rev23_data) != 594:
+            g239_issues.append("0023.json の総単語数が594と不一致")
+        if _rev23_data[0].get('date') != '2026-10-10':
+            g239_issues.append(f"0023.json の最新日付が2026-10-10ではありません: {_rev23_data[0].get('date')}")
+        if any(r.get('teacherComment', '') != '' for r in _rev23_data + _rev34_data):
+            g239_issues.append("移行済み復習ノートに捏造された teacherComment が混入しています")
+        if len(_rev34_data) != 13:
+            g239_issues.append(f"0034.json の授業回数が異常 ({len(_rev34_data)} != 13)")
+        if sum(len(r.get('vocab', [])) for r in _rev34_data) != 128:
+            g239_issues.append("0034.json の総単語数が128と不一致")
+        if _rev34_data[0].get('date') != '2026-11-03':
+            g239_issues.append(f"0034.json の最新日付が2026-11-03ではありません: {_rev34_data[0].get('date')}")
+        _r34_1021 = [r for r in _rev34_data if r.get('date') == '2026-10-21']
+        if not _r34_1021 or len(_r34_1021[0].get('vocab', [])) != 14:
+            g239_issues.append("0034.json の 2026-10-21 にタブ25統合済みの14語が揃っていません")
+        for _bad_tok239 in ('はづかしがりや', 'おうちゅうしょち', '郷暮らし', 'ノルマを課す（かざす）'):
+            if _bad_tok239 in read_text('database/migrated_reviews/0034.json') or _bad_tok239 in read_text('database/migrated_reviews/0023.json'):
+                g239_issues.append(f"移行JSONに修正済み元ノート誤記が残存: {_bad_tok239}")
+    except Exception as _e239:
+        g239_issues.append(f"migrated_reviews JSON パース失敗: {_e239}")
+
+    _lh239 = read_text('js/lesson_hub.js')
+    for _tok239 in ('MIGRATED_REVIEWS_MANIFEST', 'ensureMigratedReviewsLoaded', '_isStaticMigrated', '!r.migratedFromGoogleDocs'):
+        if _tok239 not in _lh239:
+            g239_issues.append(f"js/lesson_hub.js に {_tok239} が欠落")
+    _fc239 = read_text('js/app.js')
+    for _tok239a in ("card_0023_", "card_0034_", "__HAKU_MIGRATED_REVIEWS_FC_CACHE__"):
+        if _tok239a not in _fc239:
+            g239_issues.append(f"js/app.js に {_tok239a} が欠落")
+    _up239 = read_text('user_progress.js')
+    for _tok239u in ("card_0023_", "card_0034_", "CLASS_SINLIN_IDS"):
+        if _tok239u not in _up239:
+            g239_issues.append(f"user_progress.js に {_tok239u} が欠落")
+    _cv239 = read_text('database/class_vocab_data.js')
+    if 'window.CLASS_SINLIN_IDS' not in _cv239 or 'card_0034_0127' not in _cv239 or 'card_0023_mig_0084' not in _cv239:
+        g239_issues.append("database/class_vocab_data.js に Sin Lin(127枚) / Arun差分(84枚) が不足しています")
+
+    def _e2e_run_G239():
+        import html as _html239, http.server as _hs239, threading as _th239
+
+        _g239_mp_inj = r"""<script>
+        window.__g239_err = []; window.addEventListener('error', e => window.__g239_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g239_err };
+            try {
+              localStorage.clear();
+              // 1) Arun (0023) student view: 44 migrated notes, latest 2026-10-10, 0 unread spam, 0 localStorage bloat
+              localStorage.setItem('haku_current_student_id', '0023');
+              localStorage.setItem('haku_ui_lang', 'en');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              await window.LessonHub.ensureMigratedReviewsLoaded('0023');
+              if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+              if (window.switchMypageTab) window.switchMypageTab('review');
+              const arunRevs = window.LessonHub.getStoredReviewsForStudent('0023');
+              const arunSum = window.LessonHub.getEffectiveLessonSummary('0023');
+              out.arunRevCount = arunRevs.length;
+              out.arunLatest = arunRevs[0] ? arunRevs[0].date : '';
+              out.arunUnread = (arunSum.unreadReviews || []).length;
+              out.arunLsEmpty = localStorage.getItem('haku_lesson_reviews_0023') === null;
+              out.arunHeroRendered = !!(document.querySelector('#sec-review .lhr-date-badge') && document.querySelector('#sec-review .lhr-date-badge').textContent.includes('2026-10-10'));
+              out.arunOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              const arunMl = window.UserProgress.getUnifiedMylist();
+              out.arunMylistCount = arunMl.length;
+              out.arunHasDiffCard = arunMl.some(v => v && (v.id === 'card_0023_mig_0001' || v.word === '集中 vs 力を入れる'));
+
+              // 2) Edit override & Delete tombstone on migrated notes (teacher mode, zero localStorage bloat)
+              localStorage.setItem('haku_teacher_session', 'true');
+              localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              const editRes = window.LessonHub.publishReviewFromTeacherPanel('0023', {
+                replaceReviewId: 'rev_migrated_0023_20261010',
+                date: '2026-10-10',
+                title: 'Edited Oct 10 Title',
+                rawData: JSON.stringify({ title: 'Edited Oct 10 Title', vocab: [{ word: 'お小遣い', reading: 'おこづかい', native: 'allowance', en: '' }] }),
+                autoSaveCards: false
+              });
+              const rawDynAfterEdit = JSON.parse(localStorage.getItem('haku_lesson_reviews_0023') || '[]');
+              const arunAfterEdit = window.LessonHub.getStoredReviewsForStudent('0023');
+              out.editOnly1Dyn = editRes.ok && editRes.updatedExisting && rawDynAfterEdit.length === 1;
+              out.editKeeps44 = arunAfterEdit.length === 44 && arunAfterEdit[0].title === 'Edited Oct 10 Title';
+
+              window.LessonHub.deleteReview('rev_migrated_0023_20260501', '0023');
+              const arunAfterDel = window.LessonHub.getStoredReviewsForStudent('0023');
+              const rawDynAfterDel = JSON.parse(localStorage.getItem('haku_lesson_reviews_0023') || '[]');
+              out.delDropsTo43 = arunAfterDel.length === 43 && !arunAfterDel.some(r => r.id === 'rev_migrated_0023_20260501');
+              out.delNoBloat = rawDynAfterDel.length === 1;
+
+              // 3) Sin Lin (0034): 13 migrated notes (incl. 10/21 merged 14 words), 127 MyList cards, zero leak to Colin (0020)
+              localStorage.setItem('haku_students', JSON.stringify([
+                ...window.AppAuth.getStudents(),
+                { id: '0034', name: 'Sin Lin', lang: 'zh_TW', passcode: '1234' }
+              ]));
+              localStorage.setItem('haku_current_student_id', '0034');
+              localStorage.setItem('haku_ui_lang', 'ja');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              await window.LessonHub.ensureMigratedReviewsLoaded('0034');
+              window.LessonHub.changeTeacherTargetStudent('0034');
+              if (window.switchMypageTab) window.switchMypageTab('review');
+              const slRevs = window.LessonHub.getStoredReviewsForStudent('0034');
+              const sl1021 = slRevs.find(r => r.date === '2026-10-21');
+              out.slRevCount = slRevs.length;
+              out.slLatest = slRevs[0] ? slRevs[0].date : '';
+              out.sl1021VocabCount = sl1021 ? (sl1021.vocab || []).length : 0;
+              out.sl1021HasTab25 = !!(sl1021 && (sl1021.vocab || []).some(v => v.word === '寿命') && (sl1021.vocab || []).some(v => v.word === '兵役'));
+              out.slOverflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              const slMl = window.UserProgress.getUnifiedMylist();
+              out.slMylistCount = slMl.length;
+
+              // 4) Strict isolation: Colin (0020) must have 0 migrated reviews & 0 cards from 0023/0034
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.UserProgress && window.UserProgress.init) window.UserProgress.init();
+              const colinMl = window.UserProgress.getUnifiedMylist();
+              out.colinIsolated = colinMl.length === 83 && !colinMl.some(v => v && (String(v.id || '').startsWith('card_0034_') || String(v.id || '').startsWith('card_0023_'))) && window.LessonHub.getStoredReviewsForStudent('0020').length === 0;
+
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g239_mp__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script></body>"""
+
+        _g239_fc_inj = r"""<script>
+        window.__g239_fc_err = []; window.addEventListener('error', e => window.__g239_fc_err.push(String(e.message || e)));
+        localStorage.clear();
+        localStorage.setItem('haku_students', JSON.stringify([{ id: '0034', name: 'Sin Lin', lang: 'zh_TW', passcode: '1234' }]));
+        localStorage.setItem('haku_current_student_id', '0034');
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { ok: false, errs: window.__g239_fc_err };
+            try {
+              const banner = document.getElementById('fc-lesson-review-banner');
+              const bTxt = banner ? banner.textContent : '';
+              out.bannerVisible = !!(banner && banner.style.display !== 'none' && bTxt.includes('2026-11-03') && bTxt.includes('8'));
+              out.fcMylistCount = (window.UserProgress && window.UserProgress.getUnifiedMylist) ? window.UserProgress.getUnifiedMylist().length : 0;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            localStorage.clear();
+            const d = document.createElement('div'); d.id = '__g239_fc__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 1800);
+        });
+        </script></body>"""
+
+        class _G239Handler(_hs239.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/mypage_g239.html':
+                    data = read_text('mypage.html').replace('</body>', _g239_mp_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/index_g239.html':
+                    data = read_text('index.html').replace('</body>', _g239_fc_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv239 = _hs239.ThreadingHTTPServer(('127.0.0.1', 0), _G239Handler)
+        _port239 = _srv239.server_address[1]
+        _th239.Thread(target=_srv239.serve_forever, daemon=True).start()
+        _hrr239 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws239 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd239:
+                    _r239 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws239}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd239}', _hrr239, '--virtual-time-budget=9000', '--dump-dom',
+                         f'http://127.0.0.1:{_port239}/mypage_g239.html?mode=lesson&tab=review'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m239 = re.search(r'<div id="__g239_mp__">([\s\S]*?)</div>', _r239.stdout)
+                _res239 = json.loads(_html239.unescape(_m239.group(1))) if _m239 else None
+                if (not _res239 or not _res239.get('ok') or _res239.get('errs')
+                    or _res239.get('arunRevCount') != 44 or _res239.get('arunLatest') != '2026-10-10'
+                    or _res239.get('arunUnread') != 0 or not _res239.get('arunLsEmpty')
+                    or not _res239.get('arunHeroRendered') or _res239.get('arunOverflow', 99) > 2
+                    or _res239.get('arunMylistCount', 0) < 600 or not _res239.get('arunHasDiffCard')
+                    or not _res239.get('editOnly1Dyn') or not _res239.get('editKeeps44')
+                    or not _res239.get('delDropsTo43') or not _res239.get('delNoBloat')
+                    or _res239.get('slRevCount') != 13 or _res239.get('slLatest') != '2026-11-03'
+                    or _res239.get('sl1021VocabCount') != 14 or not _res239.get('sl1021HasTab25')
+                    or _res239.get('slOverflow', 99) > 2 or _res239.get('slMylistCount') != 127
+                    or not _res239.get('colinIsolated')):
+                    g239_issues.append(f"実Chrome E2E G239 mypage ({_ws239}): {_res239}")
+
+            with tempfile.TemporaryDirectory() as _pd239f:
+                _r239f = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,800', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     f'--user-data-dir={_pd239f}', _hrr239, '--virtual-time-budget=9000', '--dump-dom',
+                     f'http://127.0.0.1:{_port239}/index_g239.html?source=lesson_review&lesson_date=2026-11-03&review_id=rev_migrated_0034_20261103'],
+                    capture_output=True, text=True, errors='replace', timeout=35
+                )
+            _m239f = re.search(r'<div id="__g239_fc__">([\s\S]*?)</div>', _r239f.stdout)
+            _res239f = json.loads(_html239.unescape(_m239f.group(1))) if _m239f else None
+            if (not _res239f or not _res239f.get('ok') or _res239f.get('errs')
+                or not _res239f.get('bannerVisible') or _res239f.get('fcMylistCount') != 127):
+                g239_issues.append(f"実Chrome E2E G239 index カードで復習連動: {_res239f}")
+        finally:
+            _srv239.shutdown()
+
+    _register_g_e2e(
+        'G239', tags=('mypage', 'flashcards', 'portal'),
+        hints=('database/migrated_reviews/0023.json', 'database/migrated_reviews/0034.json', 'database/class_vocab_data.js', 'js/lesson_hub.js', 'js/app.js', 'user_progress.js', 'app.html'),
+        issues=g239_issues, run_fn=_e2e_run_G239,
+        only_if_static_ok=True,
+        fail_fn=lambda g239_issues=g239_issues: fail("G239: Arun(0023・44回/594語＋差分84カード)＆Sin Lin(0034・13回/128語＋全127カード) Google Docs復習ノート＆フラッシュカード移行 実Chrome E2E (FIX-255)", "; ".join(g239_issues[:5])),
+        ok_fn=lambda: ok("G239: Arun(0023・44回/594語＋差分84枚)＆Sin Lin(0034・13回[タブ25統合14語]/128語＋全127枚) 復習ノート遅延ロード・Firestore/localStorage非肥大・編集/削除オーバーライド・カードで復習連動・Colin(0020)完全分離 PC1280/スマホ390 実Chrome E2E OK (FIX-255)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

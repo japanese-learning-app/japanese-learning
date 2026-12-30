@@ -6929,7 +6929,7 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_8366645515';
+    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_4414598321';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -8843,6 +8843,8 @@
     }
     if (cardId.startsWith('class_word_0027_')) return studentId !== '0027';
     if (cardId.startsWith('class_word_0028_')) return studentId !== '0028';
+    if (cardId.startsWith('card_0023_')) return studentId !== '0023';
+    if (cardId.startsWith('card_0034_')) return studentId !== '0034';
     // 連番レンジ class_word_0001..1602 の所有者チェック（Arun 0023 の公式 CLASS_ARUN_IDS は許可）
     if (/^class_word_\d{4}$/.test(cardId)) {
       const num = parseInt(cardId.slice('class_word_'.length), 10);
@@ -21385,15 +21387,38 @@
     if (sid && sid !== 'guest') {
       try {
         const storedRevs = JSON.parse(localStorage.getItem(`haku_lesson_reviews_${sid}`) || '[]');
-        if (Array.isArray(storedRevs)) {
+        const cachedMig = (window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__ && Array.isArray(window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__[sid]))
+          ? window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__[sid]
+          : [];
+        const allRevs = [...(Array.isArray(storedRevs) ? storedRevs : []), ...cachedMig];
+        if (allRevs.length > 0) {
           if (cleanRevId) {
-            matchedRev = storedRevs.find(r => r && String(r.id) === cleanRevId) || null;
+            matchedRev = allRevs.find(r => r && String(r.id) === cleanRevId) || null;
           }
           if (!matchedRev && cleanDate) {
-            matchedRev = storedRevs.find(r => r && String(r.date || '').trim() === cleanDate) || null;
+            matchedRev = allRevs.find(r => r && String(r.date || '').trim() === cleanDate) || null;
           }
         }
       } catch (e) {}
+      if (!matchedRev && (sid === '0023' || sid === '0034' || cleanRevId.startsWith('rev_migrated_'))) {
+        window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__ = window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__ || {};
+        window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__ = window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__ || {};
+        if (!window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__[sid] && !window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__[sid] && typeof fetch === 'function') {
+          window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__[sid] = true;
+          fetch(`database/migrated_reviews/${encodeURIComponent(sid)}.json?v=20261231`, { cache: 'default' })
+            .then(res => (res && res.ok) ? res.json() : [])
+            .then(arr => {
+              window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__[sid] = Array.isArray(arr) ? arr : [];
+              window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__[sid] = false;
+              launchLessonReviewStudyDeck(cleanDate, cleanRevId);
+            })
+            .catch(() => {
+              window.__HAKU_MIGRATED_REVIEWS_FC_CACHE__[sid] = [];
+              window.__HAKU_MIGRATED_REVIEWS_FC_FETCHING__[sid] = false;
+            });
+          return true;
+        }
+      }
     }
 
     const effectiveDate = cleanDate || (matchedRev && /^\d{4}-\d{2}-\d{2}$/.test(String(matchedRev.date || '').trim()) ? String(matchedRev.date).trim() : '');

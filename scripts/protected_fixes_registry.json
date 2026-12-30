@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 254,
-  "min_regression_checks": 267,
+  "min_protected_fixes": 255,
+  "min_regression_checks": 268,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1528,6 +1528,12 @@
       "category": "LessonHub（復習ノート・板書・日記・宿題）Firestore 1MB上限永久回避（lesson_hub_chunks原子分割＆巨大画像bd_*外部化・既存板書保護）・78課＆スタジオ板書R2退避・生徒ログイン切替/保存先二重ロック・Workers引継ぎチャンクバグ根治",
       "requirement": "①user_progress.js(+public/)で、生徒の復習ノート・板書・日記・宿題が260KB超または既存ドキュメント合算650KB超（もしくはHTTP 400サイズ超過返却時）になった場合、巨大data:image/*をbd_0..へ外部化しrv_0../dy_0../hw_0..とともにstudents/{sid}/lesson_hub_chunks/へ先に原子保存してからメインを更新し、読込（syncFromCloud/pullLessonHubForStudent/onSnapshot）時に既存インラインデータと自動合体すること（読込欠損時は上書き中止で既存板書ロストゼロ）。②js/lesson_enhancer.jsおよびjs/lesson_hub.js(+public/)の78課テキスト板書・先生スタジオ板書公開でGoogle認証＋UID紐づけ済みの場合は非公開R2へ自動退避し、未紐づけ4桁生徒は安全フォールバックすること。③app.html(+public/+📱_日本語学習アプリ.html)・js/lesson_hub.js・js/lesson_enhancer.jsで非先生ログイン時は生徒切替プルダウンを完全非表示・disabled・空とし、保存関数やchangeTeacherTargetStudent()もコード内部で本人のみに二重ロックすること。④workers/tabito-api/src/index.jsの/api/migration/claim-legacy-studentでstudents/{legacyId}/mylist_chunksのcards/customCards両形式およびlesson_hub_chunks(bd/rv/dy/hw)を100%吸い上げてusers/{uid}と非公開R2へ移行すること",
       "automated_check": "verify_all_regressions.py:G238 (Static/Mirror Audit + Real Chrome E2E verifying 1.3MB 12-board same-day save under strict 1MB mock Firestore staying <450KB/doc with atomic chunk-first write order, Chia shin 0029 existing board 100% preserved, incomplete-read abort guard, Workers claim-legacy-student migrating legacy cards & lesson_hub_chunks to users/{uid} + Private R2, student login isolation on app.html & Stage1-Lesson1.html PC1280/Mobile390, and 78-lesson R2 board upgrade)"
+    },
+    {
+      "id": "FIX-255",
+      "category": "Arun(0023・44回/594語＋差分84カード)＆Sin Lin(0034・13回[タブ25統合]/128語＋全127カード) Google Docs復習ノート＆フラッシュカード移行（遅延ロード・Firestore/localStorage非肥大・編集/削除オーバーライド・カードで復習連動・生徒分離）",
+      "requirement": "①database/migrated_reviews/0023.json(44回/594語/最新2026-10-10)および0034.json(13回[10/21にタブ25 9語統合で14語]/128語/最新2026-11-03)とpublic/ミラーを整備し、teacherComment空・全漢字<ruby>・純粋ひらがな読み・政治/デリケート語の中立安全例文・元ノート誤記修正を保証すること。②js/lesson_hub.js(+public/)のMIGRATED_REVIEWS_MANIFEST/ensureMigratedReviewsLoadedにより対象生徒のみ遅延ロードし、未編集の静的移行ノートはlocalStorage/Firestoreへ書き出さず（Firestore 1MB非肥大）、編集・板書追加・削除時は動的オーバーライド/墓石で全端末反映し、移行済ノートは未確認アラートをスパムしないこと。③database/class_vocab_data.js(+public/)へSin Lin(0034)全127枚(CLASS_SINLIN_IDS)とArun(0023)未登録差分84枚(CLASS_ARUN_EXTRA_IDS)を重複ゼロで登録し、js/app.js＆user_progress.jsのcard_0023_/card_0034_生徒分離ガードとlaunchLessonReviewStudyDeck()の移行JSON自動読込連動により、両生徒のマイリスト一致・『カードで復習→』即起動・他生徒(Colin 0020等)混入ゼロを保証すること",
+      "automated_check": "verify_all_regressions.py:G239 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html & index.html verifying Arun 44 notes/600+ cards & zero localStorage bloat & edit override/delete tombstone, Sin Lin 13 notes[10/21 14w]/127 cards & lesson-review card deck launch, zero unread spam, Colin 0020 isolation, and 0px overflow)"
     }
   ]
 }
