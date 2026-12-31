@@ -6034,11 +6034,15 @@
     if (Array.isArray(activeDeck)) activeDeck.forEach(applyOne);
   }
 
+  const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_4414598321';
+
   function loadFlashcardLangPack(lang) {
     if (!lang || lang === 'ja') return Promise.resolve(null);
     try {
       if (window.SmartDictionary) {
-        if (typeof window.SmartDictionary.setDisplayLang === 'function') {
+        if (typeof window.SmartDictionary.setPreferredLang === 'function') {
+          window.SmartDictionary.setPreferredLang(lang);
+        } else if (typeof window.SmartDictionary.setDisplayLang === 'function') {
           window.SmartDictionary.setDisplayLang(lang);
         }
         if (lang !== 'en' && typeof window.SmartDictionary.loadLanguagePack === 'function') {
@@ -6063,8 +6067,8 @@
             if (typeof renderCurrentCard === 'function') renderCurrentCard();
             if (typeof renderFolderOverview === 'function') renderFolderOverview();
             const myView = document.getElementById('viewMylist');
-            if (myView && !myView.classList.contains('hidden') && typeof renderMylist === 'function') {
-              renderMylist();
+            if (myView && !myView.classList.contains('hidden') && typeof renderMylistView === 'function') {
+              renderMylistView();
             }
           }
         }
@@ -6123,8 +6127,14 @@
       const hit = (w.id && pack[w.id]) || (w.word && pack[w.word]);
       if (hit && hit.m) nat = hit.m;
     }
-    if (!nat && window.SmartDictionary && typeof window.SmartDictionary.getLangMeaningSync === 'function') {
-      try { nat = window.SmartDictionary.getLangMeaningSync(w.word, lg) || ''; } catch (e) {}
+    if (!nat && window.SmartDictionary) {
+      try {
+        if (typeof window.SmartDictionary.getTranslationSync === 'function') {
+          nat = window.SmartDictionary.getTranslationSync(w.word, null, lg) || '';
+        } else if (typeof window.SmartDictionary.getLangMeaningSync === 'function') {
+          nat = window.SmartDictionary.getLangMeaningSync(w.word, lg) || '';
+        }
+      } catch (e) {}
     }
     if (!pack) loadJlptTabLangPack(lv, lg);
     if (nat && enText && nat.trim().toLowerCase() !== enText.trim().toLowerCase()) {
@@ -6154,6 +6164,14 @@
   window.__loadFcLangPack = loadFlashcardLangPack;
   window.__loadJlptTabLangPack = loadJlptTabLangPack;
   window.__isTeacherModeActive = isTeacherModeActive;
+  window.__FC_QUIZ_HELPERS__ = {
+    conjugateJapaneseVerb,
+    getBaseVerbFromConjugated,
+    isCorruptedJapaneseInEnglishField,
+    getBilingualMeaning,
+    getCardSortTimestamp,
+    toHiragana
+  };
 
   // Helper to find a student's native translation when card meaning is English-only
   function getFallbackMeaningForWord(word, lang) {
@@ -6186,10 +6204,12 @@
     }
     // 4. Check SmartDictionary 11-language pack (es/de/id/vi/th/zh_TW/zh_CN/zh_HK/ko/fr)
     try {
-      if (window.SmartDictionary && typeof window.SmartDictionary.getLangMeaningSync === 'function') {
+      if (window.SmartDictionary) {
         const cleanW = String(word).split(/[・（(／/]/)[0].trim();
-        const sdHit = window.SmartDictionary.getLangMeaningSync(word, lang)
-          || (cleanW && cleanW !== word ? window.SmartDictionary.getLangMeaningSync(cleanW, lang) : '');
+        const sdLookup = (term) => (typeof window.SmartDictionary.getTranslationSync === 'function'
+          ? window.SmartDictionary.getTranslationSync(term, null, lang)
+          : (typeof window.SmartDictionary.getLangMeaningSync === 'function' ? window.SmartDictionary.getLangMeaningSync(term, lang) : ''));
+        const sdHit = sdLookup(word) || (cleanW && cleanW !== word ? sdLookup(cleanW) : '');
         if (sdHit && typeof sdHit === 'string') return sdHit;
       }
     } catch (e) {}
@@ -6226,6 +6246,18 @@
     return '';
   }
 
+  // 英訳欄に日本語が丸ごと誤混入しているか判定（英語訳中の括弧付き日本語補足 e.g. "just one day (duration — NOT ついたち!)" は正常保持 FIX-272）
+  function isCorruptedJapaneseInEnglishField(str) {
+    if (!str || typeof str !== 'string') return false;
+    const jpMatches = str.match(/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/g);
+    if (!jpMatches) return false;
+    const latinMatches = str.match(/[A-Za-z]/g);
+    if (latinMatches && latinMatches.length >= 2 && latinMatches.length >= jpMatches.length) {
+      return false;
+    }
+    return true;
+  }
+
   function getBilingualMeaning(meaningObj, lang, cardWord) {
     if (!meaningObj) return '—';
     const targetLang = lang || currentLang;
@@ -6248,8 +6280,8 @@
     nativeMeaning = cleanDistinction(nativeMeaning);
     enMeaning = cleanDistinction(enMeaning);
 
-    // 日本語が英語欄に誤混入していた場合はクリアして辞書から正規英語訳を補完
-    if (enMeaning && /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(enMeaning)) {
+    // 日本語が英語欄に誤混入していた場合のみクリアして辞書から正規英語訳を補完（英語＋日本語補足は保護）
+    if (isCorruptedJapaneseInEnglishField(enMeaning)) {
       enMeaning = '';
     }
     if (!enMeaning && cardWord) {
@@ -6929,7 +6961,6 @@
   // --- Data Loading & Persistence ---
   function initData() {
     // Master data version check to ensure newly added cards & furigana updates are immediately visible
-    const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_4414598321';
     const savedVersion = localStorage.getItem('haku_vocab_version');
 
     // 🛡️ Active Auto-Heal: Purge/clean any cards in localStorage where meaning was polluted with "vs" distinction
@@ -13013,8 +13044,8 @@
         enMeaning = card.meanings.join(', ');
       }
 
-      // Safeguard: Ensure enMeaning is NEVER Japanese kanji/kana, and auto-fill from dictionary if missing
-      if (enMeaning && /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(enMeaning)) {
+      // Safeguard: Ensure enMeaning is not corrupted Japanese-only, while preserving English notes with parenthetical Japanese
+      if (isCorruptedJapaneseInEnglishField(enMeaning)) {
         enMeaning = '';
       }
       if (!enMeaning) {
@@ -13231,38 +13262,70 @@
         group: '3グループ (サ変)'
       };
     }
-    if (dictForm === '来る' || dictForm === 'くる') {
+    if (dictForm === '来る' || dictForm === 'くる' || (dictForm.endsWith('来る') && dictForm.length >= 3)) {
+      const pre = dictForm.slice(0, -2);
+      const isKana = dictForm === 'くる';
       return {
-        dict: '来る',
-        masu: '来ます',
-        nai: '来ない',
-        te: '来て',
-        ta: '来た',
-        pot: '来られる',
+        dict: isKana ? 'くる' : (pre + '来る'),
+        masu: isKana ? 'きます' : (pre + '来ます'),
+        nai: isKana ? 'こない' : (pre + '来ない'),
+        te: isKana ? 'きて' : (pre + '来て'),
+        ta: isKana ? 'きた' : (pre + '来た'),
+        pot: isKana ? 'こられる' : (pre + '来られる'),
         group: '3グループ (カ変)'
       };
     }
-    if (dictForm === '行く' || dictForm === 'いく') {
+    if (dictForm === '行く' || dictForm === 'いく' || dictForm.endsWith('行く')) {
+      const pre = dictForm === 'いく' ? '' : dictForm.slice(0, -2);
+      const isKana = dictForm === 'いく';
       return {
-        dict: '行く',
-        masu: '行きます',
-        nai: '行かない',
-        te: '行って',
-        ta: '行った',
-        pot: '行ける',
+        dict: isKana ? 'いく' : (pre + '行く'),
+        masu: isKana ? 'いきます' : (pre + '行きます'),
+        nai: isKana ? 'いかない' : (pre + '行かない'),
+        te: isKana ? 'いって' : (pre + '行って'),
+        ta: isKana ? 'いった' : (pre + '行った'),
+        pot: isKana ? 'いける' : (pre + '行ける'),
+        group: '1グループ (五段)'
+      };
+    }
+    if (dictForm === 'ある' || dictForm === '有る' || dictForm === '在る') {
+      const stemA = dictForm.slice(0, -1);
+      return {
+        dict: dictForm,
+        masu: stemA + 'ります',
+        nai: 'ない',
+        te: stemA + 'って',
+        ta: stemA + 'った',
+        pot: 'あり得る',
         group: '1グループ (五段)'
       };
     }
 
-    const ichidanPrefixes = ['食べ', '見', '寝', '起き', '開け', '閉め', '教え', '答', '着', '出', '借', '忘', '変え', '助け', '覚'];
-    const isIchidanExplicit = ichidanPrefixes.some(p => dictForm.startsWith(p));
+    const ichidanExactOrSuffix = [
+      '見る', '着る', '出る', '寝る', '居る', 'いる', '似る', '煮る', '得る', '経る',
+      '借りる', '答える', '覚える', '教える', '起きる', '開ける', '閉める', '忘れる',
+      '変える', '助ける', '食べる', '調べる', '考える', '始める', '続ける', '見せる',
+      '見つける', '集める', '決める', '止める', '辞める', '入れる', '上げる', '下げる',
+      '投げる', '逃げる', '負ける', '掛ける', '付ける', '受ける', '焼ける', '届ける',
+      '遅れる', '別れる', '生まれる', '慣れる', '疲れる', '晴れる', '濡れる', '倒れる',
+      '壊れる', '折れる', '切れる', '割れる', '汚れる', '落ちる', '降りる', '過ぎる',
+      '浴びる', '伸びる', '信じる', '感じる', '閉じる', 'できる', '出来る'
+    ];
+    const godanExceptions = [
+      '作る', '帰る', '入る', '走る', '知る', '切る', '要る', '限る', '喋る', '減る',
+      '滑る', '蹴る', '焦る', '練る', '照る', '握る', '散る', '混じる', '交じる',
+      '裏切る', '遮る', '茂る', '嘲る', '覆る', '蘇る', 'ちぎる', 'かじる', 'いじる', 'ひねる'
+    ];
     const endsWithRu = dictForm.endsWith('る');
+    const cleanReading = String(reading || '').replace(/<[^>]+>/g, '').trim();
     const secondLast = dictForm.length >= 2 ? dictForm[dictForm.length - 2] : '';
-    const isIorE = /[いきしちにひみりえけせてねべめれ]/.test(secondLast);
-    const godanExceptions = ['作る', '帰る', '入る', '走る', '知る', '切る', '要る', '限る', '喋る', '減る', '滑る'];
-    const isGodanException = godanExceptions.some(g => dictForm.endsWith(g));
-    
-    const isIchidan = (isIchidanExplicit || (endsWithRu && isIorE)) && !isGodanException;
+    const readingSecondLast = (cleanReading.endsWith('る') && cleanReading.length >= 2) ? cleanReading[cleanReading.length - 2] : '';
+    const isIorE = /[いきしちにひみりぎじぢびぴえけせてねへめれげぜでべぺ]/.test(secondLast)
+      || (secondLast && /[\u4e00-\u9fff]/.test(secondLast) && /[いきしちにひみりぎじぢびぴえけせてねへめれげぜでべぺ]/.test(readingSecondLast));
+    const isGodanException = godanExceptions.some(g => dictForm === g || dictForm.endsWith(g));
+    const isIchidanExplicit = ichidanExactOrSuffix.some(ic => dictForm === ic || (ic.length >= 2 && dictForm.endsWith(ic)));
+
+    const isIchidan = endsWithRu && !isGodanException && (isIchidanExplicit || isIorE);
 
     if (isIchidan && endsWithRu) {
       const stem = dictForm.slice(0, -1);
@@ -13306,38 +13369,120 @@
     return null;
   }
 
-  // Resolves the dictionary form of a conjugated verb
+  // Resolves the dictionary form of a conjugated verb (ます形・ない形・て形・た形・可能形 全対応 FIX-272)
   function getBaseVerbFromConjugated(word, category) {
     if (!word) return '';
     word = word.replace(/<rt>[^<]*<\/rt>/g, '').replace(/<\/?ruby>/g, '').trim();
-    
+    const cat = String(category || '');
+    const pool = (window.INITIAL_VOCAB_DATA || []);
+
+    // ます形
+    if (word.endsWith('します')) return word.slice(0, -3) + 'する';
+    if (word === '来ます' || word === 'きます') return '来る';
+    if (word === '行きます' || word === 'いきます') return '行く';
+    if (word.endsWith('ます') && word.length >= 3) {
+      const stem = word.slice(0, -2);
+      const ichi = stem + 'る';
+      const cIchi = conjugateJapaneseVerb(ichi);
+      if (cIchi && cIchi.masu === word) return ichi;
+      const iToU = { 'い': 'う', 'き': 'く', 'ぎ': 'ぐ', 'し': 'す', 'ち': 'つ', 'に': 'ぬ', 'び': 'ぶ', 'み': 'む', 'り': 'る' };
+      const lastC = stem[stem.length - 1];
+      if (iToU[lastC]) {
+        const goCand = stem.slice(0, -1) + iToU[lastC];
+        const cGo = conjugateJapaneseVerb(goCand);
+        if (cGo && cGo.masu === word) return goCand;
+      }
+    }
+
+    // ない形
     if (word.endsWith('しない')) return word.slice(0, -3) + 'する';
     if (word === '来ない' || word === 'こない') return '来る';
     if (word === '行かない' || word === 'いかない') return '行く';
-    
-    if (word.endsWith('ない')) {
+    if (word.endsWith('ない') && word.length >= 3) {
       const stem = word.slice(0, -2);
       const ichidanCandidate = stem + 'る';
       const c1 = conjugateJapaneseVerb(ichidanCandidate);
       if (c1 && c1.nai === word) return ichidanCandidate;
-      
       const aToU = { 'わ': 'う', 'か': 'く', 'が': 'ぐ', 'さ': 'す', 'た': 'つ', 'な': 'ぬ', 'ば': 'ぶ', 'ま': 'む', 'ら': 'る' };
       const lastChar = stem[stem.length - 1];
       if (aToU[lastChar]) {
         return stem.slice(0, -1) + aToU[lastChar];
       }
     }
+
+    // て形
     if (word.endsWith('して')) return word.slice(0, -2) + 'する';
     if (word === '来て' || word === 'きて') return '来る';
     if (word === '行って' || word === 'いって') return '行く';
     if (word.endsWith('て') || word.endsWith('で')) {
-      const pool = (window.INITIAL_VOCAB_DATA || []);
       const found = pool.find(c => {
-        const conj = conjugateJapaneseVerb(c.word);
+        if (!c || !c.word || c.word === word) return false;
+        const conj = conjugateJapaneseVerb(c.word, c.reading, c.category);
         return conj && conj.te === word;
       });
       if (found) return found.word;
+      if (word.endsWith('て') && word.length >= 2) {
+        const ichi = word.slice(0, -1) + 'る';
+        const cI = conjugateJapaneseVerb(ichi);
+        if (cI && cI.te === word) return ichi;
+      }
     }
+
+    // た形
+    if (word.endsWith('した')) return word.slice(0, -2) + 'する';
+    if (word === '来た' || word === 'きた') return '来る';
+    if (word === '行った' || word === 'いった') return '行く';
+    if ((word.endsWith('た') || word.endsWith('だ')) && word.length >= 2) {
+      const foundTa = pool.find(c => {
+        if (!c || !c.word || c.word === word) return false;
+        const conj = conjugateJapaneseVerb(c.word, c.reading, c.category);
+        return conj && conj.ta === word;
+      });
+      if (foundTa) return foundTa.word;
+      if (word.endsWith('いた') && word.length >= 3) {
+        const candK = word.slice(0, -2) + 'く';
+        const cK = conjugateJapaneseVerb(candK);
+        if (cK && cK.ta === word) return candK;
+      }
+      if (word.endsWith('いだ') && word.length >= 3) {
+        const candG = word.slice(0, -2) + 'ぐ';
+        const cG = conjugateJapaneseVerb(candG);
+        if (cG && cG.ta === word) return candG;
+      }
+      if (word.endsWith('た') && !word.endsWith('った')) {
+        const ichiTa = word.slice(0, -1) + 'る';
+        const cI = conjugateJapaneseVerb(ichiTa);
+        if (cI && cI.ta === word) return ichiTa;
+      }
+    }
+
+    // 可能形
+    if (word === '来られる' || word === 'こられる') return '来る';
+    if (word === 'できる' && cat.includes('可能形')) return 'する';
+    if (word.endsWith('できる') && word.length >= 4 && cat.includes('可能形')) {
+      return word.slice(0, -3) + 'する';
+    }
+    if (word.endsWith('られる') && word.length >= 4) {
+      const ichiPot = word.slice(0, -3) + 'る';
+      const cP = conjugateJapaneseVerb(ichiPot);
+      if (cP && cP.pot === word) return ichiPot;
+    }
+    if (cat.includes('可能形') && word.endsWith('る') && word.length >= 3) {
+      const foundPot = pool.find(c => {
+        if (!c || !c.word || c.word === word) return false;
+        const conj = conjugateJapaneseVerb(c.word, c.reading, c.category);
+        return conj && conj.pot === word;
+      });
+      if (foundPot) return foundPot.word;
+      const eToU = { 'え': 'う', 'け': 'く', 'げ': 'ぐ', 'せ': 'す', 'て': 'つ', 'ね': 'ぬ', 'べ': 'ぶ', 'め': 'む', 'れ': 'る' };
+      const prevC = word[word.length - 2];
+      if (eToU[prevC]) {
+        const candPot = word.slice(0, -2) + eToU[prevC];
+        const cP2 = conjugateJapaneseVerb(candPot);
+        if (cP2 && cP2.pot === word) return candPot;
+      }
+    }
+
     return word;
   }
 
@@ -13836,6 +13981,31 @@
     return result;
   }
 
+  // Extracts the exact Japanese surface form masked in the sentence (for grammatical consistency in Type A fill-in-the-blank FIX-272)
+  function extractMaskedSurfaceInSentence(sentenceHtml, word, reading = '') {
+    if (!sentenceHtml || !word) return '';
+    const safeHtml = (typeof formatRubyHtml === 'function') ? formatRubyHtml(sentenceHtml) : String(sentenceHtml);
+    const tokens = tokenizeQuizRubyHtml(safeHtml);
+    const spans = findQuizTargetSpansInTokens(tokens, word, reading);
+    if (!spans || spans.length === 0) return '';
+    const sp = spans[0];
+    if (!sp || typeof sp.startTok !== 'number' || typeof sp.endTok !== 'number') return '';
+    const startTok = tokens[sp.startTok];
+    const endTok = tokens[sp.endTok];
+    if (!startTok || !endTok) return '';
+    let surf = '';
+    if (sp.startTok === sp.endTok) {
+      surf = (startTok.surface || '').slice(sp.startCharOffset || 0, sp.endCharOffset);
+    } else {
+      surf += (startTok.surface || '').slice(sp.startCharOffset || 0);
+      for (let i = sp.startTok + 1; i < sp.endTok; i++) {
+        surf += (tokens[i] && tokens[i].surface) ? tokens[i].surface : '';
+      }
+      surf += (endTok.surface || '').slice(0, sp.endCharOffset);
+    }
+    return surf.trim();
+  }
+
   function canCardBeFillBlank(card) {
     if (!card || !card.word || !card.example || !card.example.ja) return false;
     const masked = maskTargetWordInSentence(card.example.ja, card.word, card.reading || '');
@@ -14096,8 +14266,8 @@
       const sn = c.section_num;
       if (sn === undefined || sn === null) return;
       if (!map.has(sn)) {
-        const title = (typeof getSectionTitle === 'function')
-          ? getSectionTitle(sn, c.section_title || `Unit ${sn}`)
+        const title = (typeof getBilingualSectionTitle === 'function')
+          ? getBilingualSectionTitle(sn, c.section_title || `Unit ${sn}`, currentLang)
           : (c.section_title || `Unit ${sn}`);
         map.set(sn, { section_num: sn, title: String(title || `Unit ${sn}`).trim(), count: 0 });
       }
@@ -14700,18 +14870,23 @@
       if (hasVerbConjugation) {
         const conj = conjugateJapaneseVerb(currentQuestionMeta.baseWord, quizCurrentQuestion.reading, quizCurrentQuestion.category);
         if (conj) {
+          const maskedSurface = extractMaskedSurfaceInSentence(exObj.ja || '', quizCurrentQuestion.word, quizCurrentQuestion.reading || '');
+          const expectedFillWord = (maskedSurface && maskedSurface.length >= 2) ? maskedSurface : quizCurrentQuestion.word;
+          currentQuestionMeta.expectedWord = expectedFillWord;
+          const isExactCardWord = (expectedFillWord === quizCurrentQuestion.word);
           const formCandidates = [
-            { id: quizCurrentQuestion.id, word: quizCurrentQuestion.word, reading: quizCurrentQuestion.reading || '', meaning: quizCurrentQuestion.meaning, formLabel: '正解' },
+            { id: isExactCardWord ? quizCurrentQuestion.id : 'f_expected', word: expectedFillWord, reading: isExactCardWord ? (quizCurrentQuestion.reading || '') : '', meaning: quizCurrentQuestion.meaning, formLabel: '正解' },
             { id: 'f_masu', word: conj.masu, reading: '', meaning: { en: 'masu-form' }, formLabel: 'ます形' },
             { id: 'f_nai', word: conj.nai, reading: '', meaning: { en: 'nai-form' }, formLabel: 'ない形' },
             { id: 'f_te', word: conj.te, reading: '', meaning: { en: 'te-form' }, formLabel: 'て形' },
+            { id: 'f_ta', word: conj.ta, reading: '', meaning: { en: 'ta-form' }, formLabel: 'た形' },
             { id: 'f_dict', word: conj.dict, reading: '', meaning: { en: 'dictionary-form' }, formLabel: '辞書形' },
             { id: 'f_pot', word: conj.pot, reading: '', meaning: { en: 'potential-form' }, formLabel: '可能形' }
           ];
-          const uniqueWords = new Set([quizCurrentQuestion.word]);
-          const selectedForms = [{ id: quizCurrentQuestion.id, word: quizCurrentQuestion.word, reading: quizCurrentQuestion.reading || '', meaning: quizCurrentQuestion.meaning, formLabel: '正解' }];
-          formCandidates.forEach(fc => {
-            if (!uniqueWords.has(fc.word) && selectedForms.length < 4) {
+          const uniqueWords = new Set([expectedFillWord]);
+          const selectedForms = [formCandidates[0]];
+          formCandidates.slice(1).forEach(fc => {
+            if (fc.word && !uniqueWords.has(fc.word) && selectedForms.length < 4) {
               uniqueWords.add(fc.word);
               selectedForms.push(fc);
             }
@@ -14732,23 +14907,37 @@
       if (sentenceBox) sentenceBox.classList.add('hidden');
 
       const conj = conjugateJapaneseVerb(currentQuestionMeta.baseWord, quizCurrentQuestion.reading, quizCurrentQuestion.category);
-      let targetFormName = 'ない形（否定）';
-      let wrongPattern = currentQuestionMeta.baseWord + 'ない';
+      const catStr = String(quizCurrentQuestion.category || '');
+      let targetFormName = 'ます形';
+      let expectedConjWord = conj ? conj.masu : quizCurrentQuestion.word;
+      let wrongPattern = currentQuestionMeta.baseWord + 'ます';
 
-      if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('てform') || quizCurrentQuestion.word.endsWith('て') || quizCurrentQuestion.word.endsWith('で')) {
+      if (catStr.includes('てform') || catStr.includes('て形') || (currentQuestionMeta.baseWord !== quizCurrentQuestion.word && (quizCurrentQuestion.word.endsWith('て') || quizCurrentQuestion.word.endsWith('で')))) {
         targetFormName = 'て形';
+        expectedConjWord = conj ? conj.te : quizCurrentQuestion.word;
         wrongPattern = currentQuestionMeta.baseWord.slice(0, -1) + 'りて';
-      } else if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('可能形')) {
+      } else if (catStr.includes('たform') || catStr.includes('た形') || (currentQuestionMeta.baseWord !== quizCurrentQuestion.word && (quizCurrentQuestion.word.endsWith('た') || quizCurrentQuestion.word.endsWith('だ')))) {
+        targetFormName = 'た形（過去）';
+        expectedConjWord = conj ? conj.ta : quizCurrentQuestion.word;
+        wrongPattern = currentQuestionMeta.baseWord.slice(0, -1) + 'りた';
+      } else if (catStr.includes('可能形') || (conj && quizCurrentQuestion.word === conj.pot && currentQuestionMeta.baseWord !== quizCurrentQuestion.word)) {
         targetFormName = '可能形（できる）';
+        expectedConjWord = conj ? conj.pot : quizCurrentQuestion.word;
         wrongPattern = currentQuestionMeta.baseWord + 'られる';
-      } else if (quizCurrentQuestion.category && quizCurrentQuestion.category.includes('ないform') || quizCurrentQuestion.word.endsWith('ない')) {
+      } else if (catStr.includes('ないform') || catStr.includes('ない形') || (currentQuestionMeta.baseWord !== quizCurrentQuestion.word && quizCurrentQuestion.word.endsWith('ない'))) {
         targetFormName = 'ない形（否定）';
+        expectedConjWord = conj ? conj.nai : quizCurrentQuestion.word;
         wrongPattern = currentQuestionMeta.baseWord + 'ない';
       } else {
         targetFormName = 'ます形';
+        expectedConjWord = conj ? conj.masu : quizCurrentQuestion.word;
         wrongPattern = currentQuestionMeta.baseWord + 'ます';
       }
+      if (wrongPattern === expectedConjWord) {
+        wrongPattern = currentQuestionMeta.baseWord + 'り';
+      }
       currentQuestionMeta.formName = targetFormName;
+      currentQuestionMeta.expectedWord = expectedConjWord;
 
       if (promptEl) promptEl.textContent = isJa ? '指定された活用形を選んでください' : 'Select the requested verb form';
       if (textEl) {
@@ -14764,18 +14953,20 @@
       if (hintEl) hintEl.textContent = conj ? conj.group : (quizCurrentQuestion.category || '');
 
       if (conj) {
+        const isOrigTarget = (expectedConjWord === quizCurrentQuestion.word);
         const poolOptions = [
-          { id: quizCurrentQuestion.id, word: quizCurrentQuestion.word, reading: quizCurrentQuestion.reading || '', meaning: quizCurrentQuestion.meaning, formLabel: targetFormName },
+          { id: isOrigTarget ? quizCurrentQuestion.id : 'f_expected', word: expectedConjWord, reading: isOrigTarget ? (quizCurrentQuestion.reading || '') : '', meaning: quizCurrentQuestion.meaning, formLabel: targetFormName },
           { id: 'f_wrong', word: wrongPattern, reading: '', meaning: { en: 'Incorrect form' }, formLabel: '誤答例' },
           { id: 'f_masu', word: conj.masu, reading: '', meaning: { en: 'masu-form' }, formLabel: 'ます形' },
           { id: 'f_te', word: conj.te, reading: '', meaning: { en: 'te-form' }, formLabel: 'て形' },
+          { id: 'f_ta', word: conj.ta, reading: '', meaning: { en: 'ta-form' }, formLabel: 'た形' },
           { id: 'f_nai', word: conj.nai, reading: '', meaning: { en: 'nai-form' }, formLabel: 'ない形' },
           { id: 'f_dict', word: conj.dict, reading: '', meaning: { en: 'dict-form' }, formLabel: '辞書形' }
         ];
         const uniqueWords = new Set();
         const selectedForms = [];
         poolOptions.forEach(p => {
-          if (!uniqueWords.has(p.word) && selectedForms.length < 4) {
+          if (p.word && !uniqueWords.has(p.word) && selectedForms.length < 4) {
             uniqueWords.add(p.word);
             selectedForms.push(p);
           }
@@ -14867,13 +15058,15 @@
     const feedbackBox = document.getElementById('quizFeedbackBox');
     if (feedbackBox) feedbackBox.classList.remove('hidden');
 
-    const isCorrect = (selectedCard.id === quizCurrentQuestion.id || selectedCard.word === quizCurrentQuestion.word);
+    const expectedAnswerWord = (currentQuestionMeta && currentQuestionMeta.expectedWord) || quizCurrentQuestion.word;
+    const isCorrect = (selectedCard.word === expectedAnswerWord)
+      || (expectedAnswerWord === quizCurrentQuestion.word && selectedCard.id === quizCurrentQuestion.id);
     const allCards = container.querySelectorAll('.quiz-choice-card');
 
     // Reveal meaning & audio button on ALL 4 choice cards with gentle pastel styling
     allCards.forEach(cardEl => {
       const cWord = cardEl.getAttribute('data-card-word');
-      const isTarget = (cWord === quizCurrentQuestion.word);
+      const isTarget = (cWord === expectedAnswerWord);
       const isChosenWrong = (cardEl === clickedBtn && !isCorrect);
 
       const panel = cardEl.querySelector('.choice-meaning-panel');
@@ -14917,7 +15110,9 @@
     const resultRow = document.getElementById('quizResultRow');
     const resultIcon = document.getElementById('quizResultIcon');
     const msgEl = document.getElementById('quizFeedbackMessage');
-    const targetRubyHtml = buildQuizRubyWord(quizCurrentQuestion.word, quizCurrentQuestion.reading);
+    const targetRubyHtml = (expectedAnswerWord === quizCurrentQuestion.word)
+      ? buildQuizRubyWord(quizCurrentQuestion.word, quizCurrentQuestion.reading)
+      : escapeHtml(expectedAnswerWord);
 
     if (isCorrect) {
       quizScore++;
@@ -15446,11 +15641,6 @@
     return cards;
   }
 
-  // Helper to convert Katakana to Hiragana for uniform Gojuon (Japanese alphabetical) sorting
-  function toHiragana(str) {
-    return (str || '').replace(/[\u30a1-\u30f6]/g, m => String.fromCharCode(m.charCodeAt(0) - 0x60));
-  }
-
   function getGojuonSortKey(card) {
     if (!card) return '';
     const raw = card.reading || card.word || '';
@@ -15482,6 +15672,17 @@
         const val = Number(m[1]);
         if (val >= 1500000000000 && val <= 3000000000000) {
           return val;
+        }
+      }
+    }
+
+    // 2.5. Migrated / review-linked cards with YYYY-MM-DD savedDate (FIX-272)
+    if (card.savedDate && typeof card.savedDate === 'string') {
+      const dm = card.savedDate.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (dm) {
+        const dt = Date.UTC(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3]));
+        if (!isNaN(dt) && dt > 0) {
+          return dt + (originalIndex != null ? originalIndex : 0);
         }
       }
     }
@@ -19765,9 +19966,13 @@
 
       // 11言語パック (database/dict_langs/{lang}.json) から優先取得
       let sdNative = '';
-      if (currentLang && currentLang !== 'en' && currentLang !== 'ja' && window.SmartDictionary && typeof window.SmartDictionary.getLangMeaningSync === 'function') {
+      if (currentLang && currentLang !== 'en' && currentLang !== 'ja' && window.SmartDictionary) {
         try {
-          sdNative = window.SmartDictionary.getLangMeaningSync(d.w || enriched.w, currentLang) || '';
+          if (typeof window.SmartDictionary.getTranslationSync === 'function') {
+            sdNative = window.SmartDictionary.getTranslationSync(d.w || enriched.w, null, currentLang) || '';
+          } else if (typeof window.SmartDictionary.getLangMeaningSync === 'function') {
+            sdNative = window.SmartDictionary.getLangMeaningSync(d.w || enriched.w, currentLang) || '';
+          }
         } catch (e) {}
       }
 

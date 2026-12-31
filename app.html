@@ -93,7 +93,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=M+PLUS+1p:wght@500&family=Noto+Sans+JP:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
-<script src="database/r2_tts_manifest.js?v=5909846595" defer></script>
+<script src="database/r2_tts_manifest.js?v=9418510384" defer></script>
 <script src="database/expression_multilevel_engine.js?v=4323354651" defer></script>
 <script src="database/keigo_drill_all_data.js?v=6304113002" defer></script>
 <style>
@@ -9918,14 +9918,14 @@ body.dp-teacher-hub-fullbleed .dpth-main {
         <a href="mypage.html?mode=lesson&tab=homework" class="dp-lesson-card">
           <span class="dp-lesson-card-arrow">→</span>
           <span class="dp-lesson-card-icon"><svg width="42" height="42" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="18" width="56" height="62" rx="4"/><path d="M36 18v-4a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v4"/><polyline points="34,44 43,53 62,34"/><line x1="34" y1="65" x2="62" y2="65"/></svg></span>
-          <div class="dp-lesson-card-title">今回の宿題</div>
-          <div class="dp-lesson-card-desc">先生から届いた課題を確認して、そのままアプリから提出できます</div>
+          <div class="dp-lesson-card-title">宿題・日記の添削</div>
+          <div class="dp-lesson-card-desc">選択中の生徒から届いた宿題・日記を確認し、赤ペン添削や返却ができます</div>
         </a>
         <a href="mypage.html?mode=lesson&tab=review" class="dp-lesson-card">
           <span class="dp-lesson-card-arrow">→</span>
           <span class="dp-lesson-card-icon"><svg width="42" height="42" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20h48a4 4 0 0 1 4 4v52a4 4 0 0 1-4 4H22V20z"/><line x1="32" y1="20" x2="32" y2="80"/><line x1="42" y1="36" x2="62" y2="36"/><line x1="42" y1="48" x2="62" y2="48"/><line x1="42" y1="60" x2="54" y2="60"/></svg></span>
           <div class="dp-lesson-card-title">授業の復習・共有ノート</div>
-          <div class="dp-lesson-card-desc">前回のレッスンで出てきた単語や先生からのまとめを、いつでも見返せます</div>
+          <div class="dp-lesson-card-desc">選択中の生徒の復習ノート・単語・言い換え表現を作成・編集・確認できます</div>
         </a>
         <a href="mypage.html?mode=lesson&tab=board&studio=1" class="dp-lesson-card">
           <span class="dp-lesson-card-arrow">→</span>
@@ -12006,13 +12006,13 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=9257623753"></script>
+<script src="js/smart_dictionary.js?v=1580585047"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=6082683026"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=3236708028"></script>
 <script src="user_progress.js?v=4964088950"></script>
-<script src="js/lesson_hub.js?v=0532553563"></script>
+<script src="js/lesson_hub.js?v=7565531384"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -16618,9 +16618,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const progress = UserProgress.getProgress ? UserProgress.getProgress() : UserProgress.data;
 
     let unlockedStages = 0;
-    for (let s = 1; s <= 12; s++) {
-      if (progress.unlockedStages && (Array.isArray(progress.unlockedStages) ? progress.unlockedStages.includes(s) : progress.unlockedStages[s])) {
-        unlockedStages++;
+    if (progress && progress.allUnlocked) {
+      unlockedStages = 14;
+    } else {
+      for (let s = 1; s <= 14; s++) {
+        if (progress && progress.unlockedStages && (Array.isArray(progress.unlockedStages) ? progress.unlockedStages.includes(s) : progress.unlockedStages[s])) {
+          unlockedStages++;
+        }
       }
     }
     if (unlockedStages === 0) unlockedStages = 1;
@@ -26967,14 +26971,132 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     document.body.appendChild(ov);
   }
 
+  const DP_AI_REVIEW_PROMPT_TEMPLATE = [
+    'あなたは日本語教師のアシスタントです。以下の授業メモから、Webアプリの「復習ノート＋フラッシュカード同時登録」にそのまま貼り付けられる【100%有効なJSONコードブロック1本のみ】を作成してください（余計な挨拶やラベル文字は入れないこと）。',
+    '',
+    '【生徒の言語】英語 / 韓国語 / 台湾華語 / 香港広東語 / 簡体字中国語 / フランス語（指定に合わせて出力）',
+    '',
+    '【品質・安全の絶対ルール】',
+    '1. 入力ミス自動訂正：メモに誤字・読み間違い・助詞ミス・不自然な日本語があれば必ず訂正し、正しい自然な日本語でデータを作る。',
+    '2. ふりがな・読み仮名の100%検品：readingは純粋なひらがなのみ。<ruby>漢字<rt>かんじ</rt></ruby>タグは examples[].jp のみで使用し、他の欄（word/noteJa/watchoutJa/compare/grammar）には絶対に使わず「単語（よみ）」形式で書く。',
+    '3. 文脈重視＋多義語の別義明記：前後の語から授業のメイン意味を1番目（examples[0]）に置きつつ、別の重要な意味がある場合（例：同期＝会社の同期／データ同期）は必ず noteJa/noteNative/watchout に明記する。',
+    '4. TPO警告（⚠️）・助詞・自他動詞・同音異義語：友達専用・上司NG語には ⚠️ を明記。普段ひらがな／カタカナが一般的な語、定番の助詞セット、自他動詞ペア、同音異義語（移行/意向/以降など）も補足する。',
+    '5. 非英語生徒は常に「native（母国語）＋ en（英語）」両方を入れる。英語生徒のときは examples[].en を必ず空文字 "" にする（二重表示防止）。',
+    '6. 先生からのひとこと（teacherComment）はメモに明示指定がない限り必ず "" にする（AIが創作・捏造しない）。',
+    '7. compare[].term と related[] は自己進化型辞書と連携するため必ず「単語（ひらがな読み）」形式で揃える。grammar.correct は音声再生しやすい1つの完成文にする。',
+    '8. 個人情報マスキング：生徒・家族の実名、勤務先、最寄り駅などは「友達」「同僚」「駅」等の一般表現へ自動置換する。25語以上の大量メモは端折らず前半・後半に分けて出力する。',
+    '9. 政治・歴史・デリケート語ルール：一般単語の例文では政治・歴史・思想対立を避け、日常・仕事・旅行・食事等の安全な場面のみで作る。授業で実際に出た単語そのものの収録はOKだが、他国との問題・国際摩擦を招く例文（特定国・政権・領土・歴史認識・紛争への言及や批判）や過度に刺激的な描写は【絶対禁止】とし、中立・安全な文脈のみを使うこと。',
+    '',
+    '【出力JSON形式】',
+    '{',
+    '  "date": "YYYY-MM-DD",',
+    '  "title": "20〜30文字以内の授業テーマ（日付・絵文字なし）",',
+    '  "teacherComment": "",',
+    '  "vocab": [',
+    '    {',
+    '      "word": "純粋な1見出し語",',
+    '      "reading": "ひらがなよみ",',
+    '      "native": "簡潔な母国語訳",',
+    '      "en": "concise English meaning (英語生徒は空文字)",',
+    '      "watchoutJa": "間違えやすいポイント・⚠️TPO注意（なければ空文字）",',
+    '      "watchoutNative": "Native translation of watchout (なければ空文字)",',
+    '      "examples": [{ "jp": "<ruby>自然<rt>しぜん</rt></ruby>な<ruby>例文<rt>れいぶん</rt></ruby>。", "native": "母国語訳", "en": "English (英語生徒は必ず空文字)" }],',
+    '      "noteJa": "[日常会話] 丁寧さ・教科書と口語の違い・助詞セット・別義など",',
+    '      "noteNative": "Native explanation matching noteJa",',
+    '      "compare": [{ "term": "似た語（にたご）", "descJa": "違い", "descNative": "difference" }],',
+    '      "related": ["関連語（かんれんご）"]',
+    '    }',
+    '  ],',
+    '  "grammar": [',
+    '    { "wrong": "Beforeの文", "correct": "最も自然な1つの完成文", "whyJa": "温かいトーンの解説", "whySub": "Native explanation" }',
+    '  ]',
+    '}'
+  ].join('\n');
+
+  window.dpCopyAiReviewPrompt = function(btnEl) {
+    const done = () => {
+      if (btnEl) {
+        const orig = btnEl.dataset.origLabel || btnEl.innerHTML;
+        btnEl.dataset.origLabel = orig;
+        btnEl.innerHTML = `${TM_ICONS.check}<span>コピーしました！</span>`;
+        setTimeout(() => { if (document.body.contains(btnEl)) btnEl.innerHTML = orig; }, 2200);
+      }
+      if (typeof dpShowTmToast === 'function') dpShowTmToast('AI用プロンプトをクリップボードにコピーしました');
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(DP_AI_REVIEW_PROMPT_TEMPLATE).then(done).catch(() => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = DP_AI_REVIEW_PROMPT_TEMPLATE;
+          ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          done();
+        } catch (e) {}
+      });
+    } else {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = DP_AI_REVIEW_PROMPT_TEMPLATE;
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        done();
+      } catch (e) {}
+    }
+  };
+
   window.dpOpenPasteHelpModal = function() {
     dpOpenTmModal(`
       <div class="tm-band">
-        <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.helpCircle}<span>データ貼り付け</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;">${TM_ICONS.helpCircle}<span>データ貼り付けガイド ＆ AIプロンプト基準</span></span>
         <button type="button" onclick="dpCloseTmModal()" style="background:none;border:none;color:#475467;cursor:pointer;display:inline-flex;">${TM_ICONS.x}</button>
       </div>
-      <div style="padding:22px 20px; font-size:13.5px; font-weight:700; color:#1F2D3D;">説明</div>
-      <div style="padding:0 20px 16px; display:flex; justify-content:flex-end;">
+      <div id="dp-paste-help-body" style="padding:16px 20px; max-height:72vh; overflow-y:auto; display:flex; flex-direction:column; gap:14px; font-size:12.5px; color:#344054; line-height:1.65;">
+        <div style="background:#F4F7FC; border:1px solid #CFD9EA; padding:12px 14px;">
+          <div style="font-weight:800; color:#1F3B5C; margin-bottom:6px;">基本の3ステップ（1回の貼り付けで全部完了）</div>
+          <ol style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:3px;">
+            <li>AI（専用チャット / ChatGPT / Gemini等）に<strong>「生徒の言語＋授業メモ」</strong>を送る</li>
+            <li>出力された <strong>JSON（復習ノート＋単語一括）</strong> または <strong>5列TSV（単語だけ）</strong> をコピー</li>
+            <li>この欄に貼り付けて保存 ➔ <strong>①復習ノート ②フラッシュカード ③自己進化型辞書</strong> へ一括反映されます</li>
+          </ol>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+          <div style="background:#FFFFFF; border:1px solid #DDE2EB; padding:10px 12px;">
+            <div style="font-weight:800; color:#283655; margin-bottom:4px;">復習ノート＋単語一括（JSON）</div>
+            <div style="font-size:12px; color:#475467;">単語・例文・注意点・似た言葉・関連語・ピンク言い換え（Before→After）を1回で登録。<code>title</code> や <code>teacherComment</code> が空なら左欄の入力を保持します。</div>
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #DDE2EB; padding:10px 12px;">
+            <div style="font-weight:800; color:#283655; margin-bottom:4px;">単語だけ追加（5列 / 3列TSV）</div>
+            <div style="font-size:12px; color:#475467;">タブ区切り5列（<code>語(よみ) / 訳 / 例文 / 例文訳 / 解説</code>）または3列（<code>単語 / 読み / 訳</code>）をそのまま貼り付け可能です。</div>
+          </div>
+        </div>
+
+        <div style="background:#FFFDF7; border:1px solid #E8DEC0; padding:12px 14px;">
+          <div style="font-weight:800; color:#6D5116; margin-bottom:6px;">全講師共通・AI作成時の品質＆安全 絶対ルール</div>
+          <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:12px;">
+            <li><strong>ふりがな100%検品：</strong><code>&lt;ruby&gt;</code> タグは <code>examples[].jp</code> のみ使用。他欄は「単語（よみ）」形式。</li>
+            <li><strong>文脈重視＋多義語の別義明記：</strong>授業のメイン意味を1番目（<code>examples[0]</code>）にし、別義（例：同期＝会社／データ同期）や <strong>⚠️TPO注意</strong>・助詞セット・自他動詞・同音異義語を解説欄へ必ず記載。</li>
+            <li><strong>英語生徒の二重表示防止：</strong>英語生徒は <code>examples[].en</code> を必ず空文字 <code>""</code>。非英語生徒は常に <code>native</code>＋<code>en</code> 両方を記載。</li>
+            <li><strong>ひとこと捏造禁止・個人情報マスキング：</strong><code>teacherComment</code> はメモ指定時のみ。実名・勤務先・最寄り駅は一般表現へ置換。25語以上は分割出力。</li>
+            <li><strong>政治・歴史・デリケート語ルール：</strong>一般例文では日常・仕事等の安全な場面のみ。授業で出た単語の収録はOKだが、<strong>他国との問題・国際摩擦を招く例文は絶対禁止</strong>（中立・安全な文脈のみ）。</li>
+          </ul>
+        </div>
+
+        <div style="background:#F8FAFC; border:1px solid #DDE2EB; padding:12px 14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <span style="font-weight:800; color:#1F3B5C;">他AIへそのまま貼れる「最新プロンプト」</span>
+            <button type="button" id="dp-btn-copy-ai-prompt" class="tm-btn-primary" style="min-height:30px; padding:4px 12px; font-size:12px;" onclick="dpCopyAiReviewPrompt(this)">${TM_ICONS.copy || ''}<span>プロンプトをコピー</span></button>
+          </div>
+          <pre style="margin:0; padding:10px; background:#FFFFFF; border:1px solid #E2E8F0; font-size:11px; line-height:1.5; max-height:160px; overflow:auto; white-space:pre-wrap; word-break:break-word; color:#334155;">${dpEscapeHtml(DP_AI_REVIEW_PROMPT_TEMPLATE)}</pre>
+        </div>
+      </div>
+      <div style="padding:12px 20px 16px; border-top:1px solid #EEF2F7; display:flex; justify-content:flex-end;">
         <button type="button" class="tm-btn-primary" onclick="dpCloseTmModal()">閉じる</button>
       </div>
     `);
@@ -27529,6 +27651,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (cloudRes && cloudRes.ok) {
         dpEditingReviewId = '';
         dpEditingReviewStudentId = '';
+        dpTeacherDraftDate = dpGetLocalTodayYmd();
         dpTeacherDraftTitle = '';
         dpTeacherDraftComment = '';
         dpTeacherDraftPayload = '';
@@ -28312,8 +28435,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       try {
         const revs = JSON.parse(localStorage.getItem('haku_lesson_reviews_' + sid) || '[]');
         const seen = new Set(JSON.parse(localStorage.getItem('haku_seen_reviews_' + sid) || '[]'));
+        const deletedIds = new Set(JSON.parse(localStorage.getItem('haku_deleted_review_ids_' + sid) || '[]').map(String));
         if (Array.isArray(revs) && revs.length > 0) {
-          unreadReviews = revs.filter(r => r && r.id && !seen.has(r.id));
+          unreadReviews = revs.filter(r => {
+            if (!r || !r.id || seen.has(r.id) || deletedIds.has(String(r.id))) return false;
+            if (r.migratedFromGoogleDocs || r._isStaticMigrated || r.isLegacyArchive) return false;
+            if (r.entryKind === 'board') return false;
+            const hasVocab = Array.isArray(r.vocab) && r.vocab.length > 0;
+            const hasGrammar = Array.isArray(r.grammar) && r.grammar.length > 0;
+            const hasComment = String(r.teacherComment || '').trim().length > 0;
+            if (!hasVocab && !hasGrammar && !hasComment && Array.isArray(r.boards) && r.boards.length > 0) return false;
+            return hasVocab || hasGrammar || hasComment || r.entryKind === 'review';
+          });
         }
       } catch (e) {}
     }
@@ -28745,7 +28878,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const visibleStudents = allStudents.filter((s) => !s.hidden);
       let notes = {}, recents = {};
       try { notes = JSON.parse(localStorage.getItem('haku_teacher_student_notes') || '{}') || {}; } catch (_) {}
-      try { recents = JSON.parse(localStorage.getItem('haku_teacher_student_recents') || '{}') || {}; } catch (_) {}
+      try {
+        const liveRecents = JSON.parse(localStorage.getItem('haku_teacher_recent_students_v1') || '{}') || {};
+        const legacyRecents = JSON.parse(localStorage.getItem('haku_teacher_student_recents') || '{}') || {};
+        recents = { ...legacyRecents };
+        Object.keys(liveRecents).forEach((k) => {
+          const v = Number(liveRecents[k] || 0);
+          const prev = Number(recents[k] || 0);
+          if (v > prev) recents[k] = v;
+        });
+      } catch (_) {}
 
       const notifs = [];
       let pendingHw = 0;

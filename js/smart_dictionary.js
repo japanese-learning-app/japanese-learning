@@ -1829,11 +1829,15 @@
     normalizeLangCode: normalizeLangCode,
     getActiveStudentLang: getActiveStudentLang,
     setPreferredLang: setPreferredLang,
+    setDisplayLang: setPreferredLang,
     loadLanguagePack: loadLanguagePack,
     getLoadedLangPack: getLoadedLangPack,
     detectDisplayLangForQuery: detectDisplayLangForQuery,
     getSingleLangMeanings: getSingleLangMeanings,
     getTranslationSync: getTranslationSync,
+    getLangMeaningSync: function (word, langOverride) {
+      return getTranslationSync(word, null, langOverride);
+    },
     getTranslationAsync: getTranslationAsync,
     isSafeJapaneseTerm: isSafeJapaneseTerm,
     checkSafetyForSharedDict: checkSafetyForSharedDict,

@@ -2566,13 +2566,13 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="database/r2_tts_manifest.js?v=5909846595"></script>
+<script src="database/r2_tts_manifest.js?v=9418510384"></script>
 <script src="js/google_tts_engine.js?v=5379090245"></script>
 <script src="database/class_vocab_data.js?v=2324537265"></script>
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=9257623753"></script>
+<script src="js/smart_dictionary.js?v=1580585047"></script>
 <script src="js/data.js?v=5831841920"></script>
 <script src="auth.js?v=6082683026"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
@@ -2580,20 +2580,161 @@
 <script src="user_progress.js?v=4964088950"></script>
 
 <script>
-  // STAGES METADATA
+  // STAGES METADATA — Full 15-Stage / 78-Lesson Catalog synced 1:1 with textbooks.html & lesson_enhancer.js (A-11 / FIX-272)
   const STAGES_CONFIG = [
-    { num: 1, title: "Stage 1: 出会い・自己紹介", titleEn: "Stage 1: Introductions & Basics", sub: "Lesson 1〜4 + 総復習", subEn: "Lessons 1–4 + Review", lessons: ["Stage1-Lesson1", "Stage1-Lesson2", "Stage1-Lesson3", "Stage1-Lesson4", "Stage1-総復習"] },
-    { num: 2, title: "Stage 2: 買い物・日常の行動", titleEn: "Stage 2: Shopping & Daily Actions", sub: "Lesson 1〜4 + 総復習", subEn: "Lessons 1–4 + Review", lessons: ["Stage2-Lesson1", "Stage2-Lesson2", "Stage2-Lesson3", "Stage2-Lesson4", "Stage2-総復習"] },
-    { num: 3, title: "Stage 3: 移動・スケジュール", titleEn: "Stage 3: Movement & Schedules", sub: "Lesson 1〜5 + 総復習", subEn: "Lessons 1–5 + Review", lessons: ["Stage3-Lesson1", "Stage3-Lesson2", "Stage3-Lesson3", "Stage3-Lesson4", "Stage3-Lesson5", "Stage3-総復習"] },
-    { num: 4, title: "Stage 4: 授受・形容詞の基礎", titleEn: "Stage 4: Giving/Receiving & Adjectives", sub: "Lesson 1〜5 + 総復習", subEn: "Lessons 1–5 + Review", lessons: ["Stage4-Lesson1", "Stage4-Lesson2", "Stage4-Lesson3", "Stage4-Lesson4", "Stage4-Lesson5", "Stage4-総復習"] },
-    { num: 5, title: "Stage 5: 嗜好・希望・存在表現", titleEn: "Stage 5: Likes, Wants & Existence", sub: "Lesson 1〜3 + 総復習", subEn: "Lessons 1–3 + Review", lessons: ["Stage5-Lesson1", "Stage5-Lesson2", "Stage5-Lesson3", "Stage5-総復習"] },
-    { num: 6, title: "Stage 6: 数量詞・て形の基本活用", titleEn: "Stage 6: Counters & Te-form Basics", sub: "Lesson 1〜4 + 総復習", subEn: "Lessons 1–4 + Review", lessons: ["Stage6-Lesson1", "Stage6-Lesson2", "Stage6-Lesson3", "Stage6-Lesson4", "Stage6-総復習"] },
-    { num: 7, title: "Stage 7: て形応用・ない形・動詞分類", titleEn: "Stage 7: Te-form, Nai-form & Verb Groups", sub: "Lesson 1〜5 + 総復習", subEn: "Lessons 1–5 + Review", lessons: ["Stage7-Lesson1", "Stage7-Lesson2", "Stage7-Lesson3", "Stage7-Lesson4", "Stage7-Lesson5", "Stage7-総復習"] },
-    { num: 8, title: "Stage 8: 辞書形・た形・普通体体系", titleEn: "Stage 8: Dictionary, Ta & Plain Forms", sub: "Lesson 1〜5 + 総復習", subEn: "Lessons 1–5 + Review", lessons: ["Stage8-Lesson1", "Stage8-Lesson2", "Stage8-Lesson3", "Stage8-Lesson4", "Stage8-Lesson5", "Stage8-総復習"] },
-    { num: 9, title: "Stage 9: 引用・連体修飾・条件表現", titleEn: "Stage 9: Quotes, Modifiers & Conditionals", sub: "Lesson 1〜3 + 総復習", subEn: "Lessons 1–3 + Review", lessons: ["Stage9-Lesson1", "Stage9-Lesson2", "Stage9-Lesson3", "Stage9-総復習"] },
-    { num: 10, title: "Stage 10: 可能・受身・使役・敬語", titleEn: "Stage 10: Potential, Passive, Causative & Keigo", sub: "Lesson 1〜4 + 総復習", subEn: "Lessons 1–4 + Review", lessons: ["Stage10-Lesson1", "Stage10-Lesson2", "Stage10-Lesson3", "Stage10-Lesson4", "Stage10-総復習"] },
-    { num: 11, title: "Stage 11: 目的・授受表現・複合動詞", titleEn: "Stage 11: Purpose, Favors & Compound Verbs", sub: "Lesson 1〜4 + 総復習", subEn: "Lessons 1–4 + Review", lessons: ["Stage11-Lesson1", "Stage11-Lesson2", "Stage11-Lesson3", "Stage11-Lesson4", "Stage11-総復習"] },
-    { num: 12, title: "Stage 12: 推量・伝聞・使役受身・最高敬語", titleEn: "Stage 12: Conjecture, Hearsay & Advanced Keigo", sub: "Lesson 1〜4 + 総復習", subEn: "Lessons 1–4 + Review", lessons: ["Stage12-Lesson1", "Stage12-Lesson2", "Stage12-Lesson3", "Stage12-Lesson4", "Stage12-総復習"] }
+    {
+      num: 0, title: "Pre-Stage：日本語の入口と文字のルール", titleEn: "Pre-Stage: Japanese Basics & Writing Scripts", sub: "Lesson 1〜3（全3課）", subEn: "Lessons 1–3 (3 lessons)",
+      lessons: [
+        { id: "P-1", file: "00_Pre-Stage/PreStage_BasicRules.html", title: "Lesson 1: 日本語の基本ルール＆教室フレーズ", titleEn: "Lesson 1: Japanese Basic Rules & Classroom Phrases" },
+        { id: "P-2", file: "00_Pre-Stage/PreStage-Lesson2.html", title: "Lesson 2: ひらがな読み入門", titleEn: "Lesson 2: Hiragana Reading Basics" },
+        { id: "P-3", file: "00_Pre-Stage/PreStage-Lesson3.html", title: "Lesson 3: カタカナ読み入門", titleEn: "Lesson 3: Katakana Reading Basics" }
+      ]
+    },
+    {
+      num: 1, title: "Stage 1：わたし・モノ・場所・存在", titleEn: "Stage 1: Myself, Things, Places & Existence", sub: "Lesson 1〜6（全6課）", subEn: "Lessons 1–6 (6 lessons)",
+      lessons: [
+        { id: "1-1", legacyId: "Stage1-Lesson1", file: "01_Stage1/Stage1-Lesson1.html", title: "1-1: 〜は〜です / じゃありません / ですか？", titleEn: "1-1: 〜は〜です (Name, Job & Nationality)" },
+        { id: "1-2", legacyId: "Stage1-Lesson2", file: "01_Stage1/Stage1-Lesson2.html", title: "1-2: 助詞「の」・「も」＆ 家族の呼び方", titleEn: "1-2: Particles の & も + Family Terms" },
+        { id: "1-3", legacyId: "Stage1-Lesson3", file: "01_Stage1/Stage1-Lesson3.html", title: "1-3: これ・それ・あれ / この・その・あの", titleEn: "1-3: Pointing to Things (これ・それ・あれ)" },
+        { id: "1-4", legacyId: "Stage1-Lesson4", file: "01_Stage1/Stage1-Lesson4.html", title: "1-4: ここ・そこ・あそこ / なに・だれ・どこ", titleEn: "1-4: Places & Questions (ここ・なに・だれ・どこ)" },
+        { id: "1-5", file: "01_Stage1/Stage1-Lesson5.html", title: "1-5: 〜に〜があります・います / 〜や〜と", titleEn: "1-5: Existence (あります / います)" },
+        { id: "1-6", file: "01_Stage1/Stage1-Lesson6.html", title: "1-6: 位置名詞10語 ＋ Stage 1 まとめ", titleEn: "1-6: Position Words + Stage 1 Wrap-Up" }
+      ]
+    },
+    {
+      num: 2, title: "Stage 2：数字・時間・毎日の行動", titleEn: "Stage 2: Numbers, Time & Daily Actions", sub: "Lesson 1〜6（全6課）", subEn: "Lessons 1–6 (6 lessons)",
+      lessons: [
+        { id: "2-1", legacyId: "Stage2-Lesson1", file: "02_Stage2/Stage2-Lesson1.html", title: "2-1: 数字（1〜1万）・いくらですか・年齢", titleEn: "2-1: Numbers, Prices & Age" },
+        { id: "2-2", legacyId: "Stage2-Lesson2", file: "02_Stage2/Stage2-Lesson2.html", title: "2-2: 日付・曜日・時刻・〜から〜まで", titleEn: "2-2: Dates, Days, Time & 〜から〜まで" },
+        { id: "2-3", legacyId: "Stage2-Lesson3", file: "02_Stage2/Stage2-Lesson3.html", title: "2-3: もの・人の数え方（頻出助数詞5種）", titleEn: "2-3: Counting Things & People" },
+        { id: "2-4", legacyId: "Stage2-Lesson4", file: "02_Stage2/Stage2-Lesson4.html", title: "2-4: 基本動詞ます形4変化 ＋ する動詞", titleEn: "2-4: Polite Verbs (ます 4 Forms)" },
+        { id: "2-5", file: "02_Stage2/Stage2-Lesson5.html", title: "2-5: 移動＆行動の助詞（へ・で・を・と・に）", titleEn: "2-5: Action Particles & Frequency Adverbs" },
+        { id: "2-6", file: "02_Stage2/Stage2-Lesson6.html", title: "2-6: お誘い 〜ませんか / 〜ましょう", titleEn: "2-6: Invitations & Backchanneling" }
+      ]
+    },
+    {
+      num: 3, title: "Stage 3：感想・好み・比較・願い", titleEn: "Stage 3: Impressions, Comparisons & Desires", sub: "Lesson 1〜6（全6課）", subEn: "Lessons 1–6 (6 lessons)",
+      lessons: [
+        { id: "3-1", legacyId: "Stage3-Lesson1", file: "03_Stage3/Stage3-Lesson1.html", title: "3-1: い形容詞・な形容詞（現在・名詞修飾）", titleEn: "3-1: i-Adjectives & na-Adjectives" },
+        { id: "3-2", legacyId: "Stage3-Lesson2", file: "03_Stage3/Stage3-Lesson2.html", title: "3-2: 形容詞・名詞の過去形 ＆ どうでしたか", titleEn: "3-2: Past Tense Adjectives" },
+        { id: "3-3", legacyId: "Stage3-Lesson3", file: "03_Stage3/Stage3-Lesson3.html", title: "3-3: 好み・能力 好き・上手・わかる（が）", titleEn: "3-3: Likes & Skills (好き・上手・わかる)" },
+        { id: "3-4", legacyId: "Stage3-Lesson4", file: "03_Stage3/Stage3-Lesson4.html", title: "3-4: 比較と最上級 より / どちらが / 一番", titleEn: "3-4: Comparisons & Superlatives" },
+        { id: "3-5", legacyId: "Stage3-Lesson5", file: "03_Stage3/Stage3-Lesson5.html", title: "3-5: 理由「〜から」＆ 形容詞の名詞化「〜の」", titleEn: "3-5: Giving Reasons (〜から) & 〜の" },
+        { id: "3-6", file: "03_Stage3/Stage3-Lesson6.html", title: "3-6: 願望 ほしい・たい・目的移動", titleEn: "3-6: Desires (ほしい・たい) & Purpose" }
+      ]
+    },
+    {
+      num: 4, title: "Stage 4：お願い・今の行動・文をつなぐ", titleEn: "Stage 4: Te-Form — Requests, Ongoing & Joining", sub: "Lesson 1〜5（全5課）", subEn: "Lessons 1–5 (5 lessons)",
+      lessons: [
+        { id: "4-1", legacyId: "Stage4-Lesson1", file: "04_Stage4/Stage4-Lesson1.html", title: "4-1: 動詞3グループの見分け方 ＆ て形変換", titleEn: "4-1: 3 Verb Groups & Te-Form" },
+        { id: "4-2", legacyId: "Stage4-Lesson2", file: "04_Stage4/Stage4-Lesson2.html", title: "4-2: 丁寧なおねがい 〜てください ＋ 枕詞", titleEn: "4-2: Polite Requests (〜てください)" },
+        { id: "4-3", legacyId: "Stage4-Lesson3", file: "04_Stage4/Stage4-Lesson3.html", title: "4-3: 今の進行 〜ています① ＋ 〜ましょうか", titleEn: "4-3: Ongoing Actions (〜ています)" },
+        { id: "4-4", legacyId: "Stage4-Lesson4", file: "04_Stage4/Stage4-Lesson4.html", title: "4-4: 動作をつなぐ Vて、Vて ＆ Vてから", titleEn: "4-4: Chaining Actions (Vて、Vて)" },
+        { id: "4-5", legacyId: "Stage4-Lesson5", file: "04_Stage4/Stage4-Lesson5.html", title: "4-5: 形容詞・名詞をつなぐ 〜くて・〜で", titleEn: "4-5: Joining Adjectives (〜くて・〜で)" }
+      ]
+    },
+    {
+      num: 5, title: "Stage 5：ルール・マナー・体調ケア", titleEn: "Stage 5: Rules, Manners, Health & Nai-Form", sub: "Lesson 1〜5（全5課）", subEn: "Lessons 1–5 (5 lessons)",
+      lessons: [
+        { id: "5-1", legacyId: "Stage5-Lesson1", file: "05_Stage5/Stage5-Lesson1.html", title: "5-1: 許可 〜てもいいですか ＆ 禁止 〜てはいけません", titleEn: "5-1: Permission & Prohibition" },
+        { id: "5-2", legacyId: "Stage5-Lesson2", file: "05_Stage5/Stage5-Lesson2.html", title: "5-2: ない形 変換 ＆ 〜ないでください", titleEn: "5-2: Nai-Form & Please Don't" },
+        { id: "5-3", legacyId: "Stage5-Lesson3", file: "05_Stage5/Stage5-Lesson3.html", title: "5-3: 義務 〜なければなりません ＆ 不要 〜なくてもいい", titleEn: "5-3: Must vs Don't Have To" },
+        { id: "5-4", file: "05_Stage5/Stage5-Lesson4.html", title: "5-4: 体・病気の症状 × 許可・義務（病院・薬局）", titleEn: "5-4: Health & Symptoms at a Clinic" },
+        { id: "5-5", file: "05_Stage5/Stage5-Lesson5.html", title: "5-5: 付帯状況 〜ないで ＋ Stage 5 まとめ", titleEn: "5-5: Without Doing (〜ないで)" }
+      ]
+    },
+    {
+      num: 6, title: "Stage 6：経験・特技・本音トーク（N5完成！）", titleEn: "Stage 6: Experiences, Abilities & Plain Form (N5)", sub: "Lesson 1〜8（全8課）", subEn: "Lessons 1–8 (8 lessons)",
+      lessons: [
+        { id: "6-1", legacyId: "Stage6-Lesson1", file: "06_Stage6/Stage6-Lesson1.html", title: "6-1: 辞書形 ＋ 趣味は〜ことです / 〜ことができます", titleEn: "6-1: Dictionary Form, Hobbies & Can Do" },
+        { id: "6-2", legacyId: "Stage6-Lesson2", file: "06_Stage6/Stage6-Lesson2.html", title: "6-2: た形 ＆ 経験 〜たことがあります", titleEn: "6-2: Ta-Form & Life Experiences" },
+        { id: "6-3", legacyId: "Stage6-Lesson3", file: "06_Stage6/Stage6-Lesson3.html", title: "6-3: 可能動詞 ＋ 見える・聞こえる ＋ 〜しか〜ない", titleEn: "6-3: Potential Verbs & Can See/Hear" },
+        { id: "6-4", legacyId: "Stage6-Lesson4", file: "06_Stage6/Stage6-Lesson4.html", title: "6-4: 行動の前後 〜前に / 〜た後で", titleEn: "6-4: Before & After (前に / 後で)" },
+        { id: "6-5", file: "06_Stage6/Stage6-Lesson5.html", title: "6-5: 列挙 〜たり〜たりします ＆ 変化 〜くなります", titleEn: "6-5: Listing (〜たり〜たり) & Becoming" },
+        { id: "6-6", file: "06_Stage6/Stage6-Lesson6.html", title: "6-6: 普通形（タメ口）＋ 〜と思います / と言いました", titleEn: "6-6: Plain Form, Opinions & Quoting" },
+        { id: "6-7", file: "06_Stage6/Stage6-Lesson7.html", title: "6-7: N5総復習①：日常必須語彙ブースト", titleEn: "6-7: JLPT N5 Review 1: Daily Vocab" },
+        { id: "6-8", file: "06_Stage6/Stage6-Lesson8.html", title: "6-8: N5総復習②：疑問詞・動詞・形容詞総仕上げ", titleEn: "6-8: JLPT N5 Review 2: Graduation Check" }
+      ]
+    },
+    {
+      num: 7, title: "Stage 7：自然な理由・気持ち・日常会話ブースト（N4）", titleEn: "Stage 7: Natural Explanations & Everyday Fluency (N4)", sub: "Lesson 1〜5（全5課）", subEn: "Lessons 1–5 (5 lessons)",
+      lessons: [
+        { id: "7-1", legacyId: "Stage7-Lesson1", file: "07_Stage7/Stage7-Lesson1.html", title: "7-1: 事情の「〜んです」＆ 丁寧な理由「〜ので」", titleEn: "7-1: Context (〜んです) & Polite Reason (〜ので)" },
+        { id: "7-2", legacyId: "Stage7-Lesson2", file: "07_Stage7/Stage7-Lesson2.html", title: "7-2: 名詞修飾節 ＆ 名詞化「〜のは・〜のが・〜のを」", titleEn: "7-2: Noun Modifiers & Nominalizing" },
+        { id: "7-3", legacyId: "Stage7-Lesson3", file: "07_Stage7/Stage7-Lesson3.html", title: "7-3: 同時進行「〜ながら」＆ 理由の列挙「〜し、〜し」", titleEn: "7-3: While Doing (〜ながら) & 〜し、〜し" },
+        { id: "7-4", legacyId: "Stage7-Lesson4", file: "07_Stage7/Stage7-Lesson4.html", title: "7-4: 試行「〜てみます」＆ 感情の原因「〜て・〜で」", titleEn: "7-4: Try Doing (〜てみる) & Emotional Causes" },
+        { id: "7-5", legacyId: "Stage7-Lesson5", file: "07_Stage7/Stage7-Lesson5.html", title: "7-5: 埋め込み疑問「疑問詞＋か / 〜かどうか」", titleEn: "7-5: Embedded Questions (か / かどうか)" }
+      ]
+    },
+    {
+      num: 8, title: "Stage 8：人とのやりとりと感謝（授受ファミリー）", titleEn: "Stage 8: Giving, Receiving & Grateful Requests", sub: "Lesson 1〜3（全3課）", subEn: "Lessons 1–3 (3 lessons)",
+      lessons: [
+        { id: "8-1", legacyId: "Stage8-Lesson1", file: "08_Stage8/Stage8-Lesson1.html", title: "8-1: モノの授受「あげます・もらいます・くれます」", titleEn: "8-1: Giving & Receiving Items" },
+        { id: "8-2", legacyId: "Stage8-Lesson2", file: "08_Stage8/Stage8-Lesson2.html", title: "8-2: 行動の恩恵「〜てあげます・もらいます・くれます」", titleEn: "8-2: Doing & Receiving Favors" },
+        { id: "8-3", legacyId: "Stage8-Lesson3", file: "08_Stage8/Stage8-Lesson3.html", title: "8-3: 丁寧な依頼「〜ていただけませんか」", titleEn: "8-3: Very Polite Requests (〜ていただけませんか)" }
+      ]
+    },
+    {
+      num: 9, title: "Stage 9：モノの状態・段取り・失敗・変化の移動", titleEn: "Stage 9: Transitive/Intransitive, Te-States & Motion", sub: "Lesson 1〜6（全6課）", subEn: "Lessons 1–6 (6 lessons)",
+      lessons: [
+        { id: "9-1", legacyId: "Stage9-Lesson1", file: "09_Stage9/Stage9-Lesson1.html", title: "9-1: 自動詞 vs 他動詞", titleEn: "9-1: Transitive vs Intransitive Pairs" },
+        { id: "9-2", legacyId: "Stage9-Lesson2", file: "09_Stage9/Stage9-Lesson2.html", title: "9-2: 結果の状態［自動詞］ています②", titleEn: "9-2: Resulting States (ています)" },
+        { id: "9-3", legacyId: "Stage9-Lesson3", file: "09_Stage9/Stage9-Lesson3.html", title: "9-3: 意図的な準備状態［他動詞］てあります", titleEn: "9-3: Prepared States (てあります)" },
+        { id: "9-4", file: "09_Stage9/Stage9-Lesson4.html", title: "9-4: 事前準備と放置 〜ておきます", titleEn: "9-4: Doing in Advance (〜ておきます)" },
+        { id: "9-5", file: "09_Stage9/Stage9-Lesson5.html", title: "9-5: 完了と後悔 〜てしまいます（〜ちゃった）", titleEn: "9-5: Completion & Oops! (〜てしまいます)" },
+        { id: "9-6", file: "09_Stage9/Stage9-Lesson6.html", title: "9-6: 移動と変化 〜てきます / 〜ていきます", titleEn: "9-6: Go & Come Back / Gradual Change" }
+      ]
+    },
+    {
+      num: 10, title: "Stage 10：時・4大条件（と・たら・なら・ば）・相談", titleEn: "Stage 10: Time, 4 Conditionals & Giving Advice", sub: "Lesson 1〜5（全5課）", subEn: "Lessons 1–5 (5 lessons)",
+      lessons: [
+        { id: "10-1", legacyId: "Stage10-Lesson1", file: "10_Stage10/Stage10-Lesson1.html", title: "10-1: 時と期間 〜とき ＆ 〜間／間に", titleEn: "10-1: When (〜とき) & While (〜間/間に)" },
+        { id: "10-2", legacyId: "Stage10-Lesson2", file: "10_Stage10/Stage10-Lesson2.html", title: "10-2: 必然条件 〜と（道案内・機械・自然）", titleEn: "10-2: Automatic Results (〜と)" },
+        { id: "10-3", legacyId: "Stage10-Lesson3", file: "10_Stage10/Stage10-Lesson3.html", title: "10-3: 万能仮定 〜たら ＆ 逆接条件 〜ても", titleEn: "10-3: If/When (〜たら) & Even If (〜ても)" },
+        { id: "10-4", legacyId: "Stage10-Lesson4", file: "10_Stage10/Stage10-Lesson4.html", title: "10-4: 話題条件 〜なら ＋ 条件形 〜ば", titleEn: "10-4: Topic If (〜なら) & 〜ば" },
+        { id: "10-5", file: "10_Stage10/Stage10-Lesson5.html", title: "10-5: 相談と助言 〜たらいいですか / たほうがいい", titleEn: "10-5: Asking & Giving Advice" }
+      ]
+    },
+    {
+      num: 11, title: "Stage 11：使い心地・見た目（様態そう）・計画・目標", titleEn: "Stage 11: Reviews, Looks Like, Plans & Goals", sub: "Lesson 1〜5（全5課）", subEn: "Lessons 1–5 (5 lessons)",
+      lessons: [
+        { id: "11-1", legacyId: "Stage11-Lesson1", file: "11_Stage11/Stage11-Lesson1.html", title: "11-1: 〜やすい・〜にくい / 〜すぎる / 〜にする", titleEn: "11-1: Easy/Hard, Too Much & Make It" },
+        { id: "11-2", legacyId: "Stage11-Lesson2", file: "11_Stage11/Stage11-Lesson2.html", title: "11-2: 様態 〜そう（おいしそう）＋ 〜かもしれない", titleEn: "11-2: Looks Like (様態〜そう) & Might" },
+        { id: "11-3", legacyId: "Stage11-Lesson3", file: "11_Stage11/Stage11-Lesson3.html", title: "11-3: 意向形 ＋ 〜ようと思っています / つもり / 予定", titleEn: "11-3: Volitional Form & Future Plans" },
+        { id: "11-4", legacyId: "Stage11-Lesson4", file: "11_Stage11/Stage11-Lesson4.html", title: "11-4: 意志目的「〜ために」vs 用途・費用「〜のに」", titleEn: "11-4: Purpose (〜ために) vs Use (〜のに)" },
+        { id: "11-5", file: "11_Stage11/Stage11-Lesson5.html", title: "11-5: 目標と習慣「〜ように / 〜ようになる / 〜ようにしています」", titleEn: "11-5: Growth & Daily Habits (〜ように)" }
+      ]
+    },
+    {
+      num: 12, title: "Stage 12：標識・タイミング・確信＆逆接・伝聞推量", titleEn: "Stage 12: Signs, Timing, Expectation & Hearsay", sub: "Lesson 1〜4（全4課）", subEn: "Lessons 1–4 (4 lessons)",
+      lessons: [
+        { id: "12-1", legacyId: "Stage12-Lesson1", file: "12_Stage12/Stage12-Lesson1.html", title: "12-1: 命令形・禁止形 / 〜という意味 / 〜とおりに", titleEn: "12-1: Signs, Meaning & Just As (〜とおりに)" },
+        { id: "12-2", legacyId: "Stage12-Lesson2", file: "12_Stage12/Stage12-Lesson2.html", title: "12-2: タイミングの描写「〜ところだ / 〜たばかりだ」", titleEn: "12-2: Exact Timing & Just Did" },
+        { id: "12-3", legacyId: "Stage12-Lesson3", file: "12_Stage12/Stage12-Lesson3.html", title: "12-3: 確信「〜はずだ」× 予想外の逆接「〜のに」", titleEn: "12-3: Expectation (はず) × Contrast (のに)" },
+        { id: "12-4", legacyId: "Stage12-Lesson4", file: "12_Stage12/Stage12-Lesson4.html", title: "12-4: 伝聞「〜そうだ」＋ 根拠推量「〜ようだ / みたいだ」", titleEn: "12-4: Hearsay & Sensory Inference" }
+      ]
+    },
+    {
+      num: 13, title: "Stage 13：視点の転換（受身形・使役形・使役受身形）", titleEn: "Stage 13: Shifting Perspective — Passive & Causative", sub: "Lesson 1〜4（全4課）", subEn: "Lessons 1–4 (4 lessons)",
+      lessons: [
+        { id: "13-1", file: "13_Stage13/Stage13-Lesson1.html", title: "13-1: 受身形①（直接受身 ／ 〜によって）", titleEn: "13-1: Direct Passive & 〜によって" },
+        { id: "13-2", file: "13_Stage13/Stage13-Lesson2.html", title: "13-2: 受身形②（迷惑の受身：雨に降られた・踏まれた）", titleEn: "13-2: Suffering / Indirect Passive" },
+        { id: "13-3", file: "13_Stage13/Stage13-Lesson3.html", title: "13-3: 使役形（させる：食べさせる / 自由にさせる）", titleEn: "13-3: Causative Form (Make / Let)" },
+        { id: "13-4", file: "13_Stage13/Stage13-Lesson4.html", title: "13-4: 使役受身形 ＆ 〜させていただけませんか", titleEn: "13-4: Causative-Passive & Polite Permission" }
+      ]
+    },
+    {
+      num: 14, title: "Stage 14：大人の日本語・ビジネス敬語マスター（N4完成！）", titleEn: "Stage 14: Business Keigo Master (JLPT N4 Complete!)", sub: "Lesson 1〜7（全7課）", subEn: "Lessons 1–7 (7 lessons)",
+      lessons: [
+        { id: "14-1", file: "14_Stage14/Stage14-Lesson1.html", title: "14-1: 敬語の全体地図 ＆ 授受の敬語", titleEn: "14-1: Keigo Map & Polite Giving/Receiving" },
+        { id: "14-2", file: "14_Stage14/Stage14-Lesson2.html", title: "14-2: 尊敬語（いらっしゃる・おっしゃる / お〜になる）", titleEn: "14-2: Honorific Language (尊敬語)" },
+        { id: "14-3", file: "14_Stage14/Stage14-Lesson3.html", title: "14-3: 謙譲語・丁重語（参る・伺う・お〜する）", titleEn: "14-3: Humble Language (謙譲語・丁重語)" },
+        { id: "14-4", file: "14_Stage14/Stage14-Lesson4.html", title: "14-4: ビジネス＆丁寧コミュニケーション総合ロールプレイ", titleEn: "14-4: Real-World Keigo Roleplay" },
+        { id: "14-5", file: "14_Stage14/Stage14-Lesson5.html", title: "14-5: N4総復習①：暮らし・仕事・社会・気持ち語彙", titleEn: "14-5: JLPT N4 Review 1: Daily & Work Vocab" },
+        { id: "14-6", file: "14_Stage14/Stage14-Lesson6.html", title: "14-6: N4総復習②：必須動詞・形容詞・副詞＆文法横断", titleEn: "14-6: JLPT N4 Review 2: Grammar Cross-Drill" },
+        { id: "14-7", file: "14_Stage14/Stage14-Lesson7.html", title: "14-7: N4完全卒業テスト＆総合実戦ロールプレイ", titleEn: "14-7: JLPT N4 Final Graduation Roleplay" }
+      ]
+    }
   ];
 
   function getMpUiLang() {
@@ -2984,26 +3125,32 @@
     const container = document.getElementById('stages-roadmap-container');
     if (!container || !window.UserProgress) return;
     const en = isMpEn();
+    const escRm = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     container.innerHTML = '';
 
     STAGES_CONFIG.forEach(stage => {
-      const isUnlocked = window.UserProgress.isStageUnlocked(stage.num);
+      const isUnlocked = stage.num === 0 || window.UserProgress.isStageUnlocked(stage.num);
       let completedInStage = 0;
 
       const card = document.createElement('div');
       card.className = 'stage-roadmap-card';
 
-      // Check completions
-      const itemsHtml = stage.lessons.map(lId => {
-        const isDone = window.UserProgress.isLessonCompleted(lId);
+      // Check completions against canonical 78-lesson IDs (e.g. "1-1") + legacy ID fallback ("Stage1-Lesson1")
+      const itemsHtml = stage.lessons.map(lessonObj => {
+        const lId = typeof lessonObj === 'string' ? lessonObj : lessonObj.id;
+        const legacyId = typeof lessonObj === 'string' ? '' : (lessonObj.legacyId || '');
+        const href = typeof lessonObj === 'string' ? ('lessons/' + encodeURIComponent(lId) + '.html') : lessonObj.file;
+        const isDone = window.UserProgress.isLessonCompleted(lId) || (legacyId ? window.UserProgress.isLessonCompleted(legacyId) : false);
         if (isDone) completedInStage++;
-        const displayLessonId = en ? lId.replace('-総復習', ' Review') : lId;
+        const displayLabel = typeof lessonObj === 'string'
+          ? (en ? lId.replace('-総復習', ' Review') : lId)
+          : (en ? (lessonObj.titleEn || lessonObj.title || lId) : (lessonObj.title || lId));
         return `
           <li class="lesson-check-item">
-            <a href="lessons/${encodeURIComponent(lId)}.html">
-              <span>${displayLessonId}</span>
+            <a href="${escRm(href)}">
+              <span>${escRm(displayLabel)}</span>
             </a>
-            <button class="btn-toggle-check ${isDone ? 'checked' : ''}" onclick="toggleLesson('${lId}')" title="${en ? (isDone ? 'Mark incomplete' : 'Mark complete') : (isDone ? '完了を取り消す' : '完了にする')}">
+            <button class="btn-toggle-check ${isDone ? 'checked' : ''}" onclick="toggleLesson('${escRm(lId)}', '${escRm(legacyId)}')" title="${en ? (isDone ? 'Mark incomplete' : 'Mark complete') : (isDone ? '完了を取り消す' : '完了にする')}">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
             </button>
           </li>
@@ -3015,8 +3162,8 @@
       card.innerHTML = `
         <div class="stage-roadmap-top">
           <div>
-            <div class="stage-roadmap-title">${en ? (stage.titleEn || stage.title) : stage.title}</div>
-            <div class="stage-roadmap-sub">${en ? (stage.subEn || stage.sub) : stage.sub}</div>
+            <div class="stage-roadmap-title">${escRm(en ? (stage.titleEn || stage.title) : stage.title)}</div>
+            <div class="stage-roadmap-sub">${escRm(en ? (stage.subEn || stage.sub) : stage.sub)}</div>
           </div>
           <span class="stage-unlock-tag ${isUnlocked ? 'unlocked' : 'locked'}">
             ${en ? (isUnlocked ? 'Unlocked' : 'Locked') : (isUnlocked ? '解放中' : 'ロック中')}
@@ -3039,9 +3186,17 @@
     });
   }
 
-  function toggleLesson(lessonId) {
+  function toggleLesson(lessonId, legacyId) {
     if (window.UserProgress) {
-      window.UserProgress.toggleLessonCompleted(lessonId);
+      const wasDone = window.UserProgress.isLessonCompleted(lessonId) || (legacyId ? window.UserProgress.isLessonCompleted(legacyId) : false);
+      if (typeof window.UserProgress.setLessonCompleted === 'function') {
+        window.UserProgress.setLessonCompleted(lessonId, !wasDone);
+        if (legacyId && wasDone && window.UserProgress.isLessonCompleted(legacyId)) {
+          window.UserProgress.setLessonCompleted(legacyId, false);
+        }
+      } else {
+        window.UserProgress.toggleLessonCompleted(lessonId);
+      }
       updateProfileUI();
     }
   }
@@ -3652,7 +3807,8 @@
     const params = new URLSearchParams(window.location.search);
     const urlMode = params.get('mode');
     const urlTab = params.get('tab');
-    const initLessonMode = (urlMode === 'lesson' || urlTab === 'review' || urlTab === 'homework' || urlTab === 'board');
+    const urlStudio = params.get('studio') === '1';
+    const initLessonMode = (urlMode === 'lesson' || urlTab === 'review' || urlTab === 'homework' || urlTab === 'board' || urlStudio);
 
     const canAccessLessonModeNow = () => {
       if (window.location.search.indexOf('__e2e_test=1') >= 0) return true;
@@ -3690,7 +3846,7 @@
       const allowLesson = canAccessLessonModeNow();
       if (initLessonMode && allowLesson && mpCurrentPageMode !== 'lesson') {
         applyMypageMode('lesson');
-        switchMypageTab(urlTab && ['review', 'homework', 'board'].includes(urlTab) ? urlTab : 'review');
+        switchMypageTab(urlTab && ['review', 'homework', 'board'].includes(urlTab) ? urlTab : (urlStudio ? 'board' : 'review'));
       } else if (!allowLesson && mpCurrentPageMode === 'lesson') {
         applyMypageMode('self');
         switchMypageTab('vocab');
@@ -3936,7 +4092,16 @@
     let studentNotes = {};
     let studentRecents = {};
     try { studentNotes = JSON.parse(localStorage.getItem('haku_teacher_student_notes') || '{}') || {}; } catch (_) {}
-    try { studentRecents = JSON.parse(localStorage.getItem('haku_teacher_student_recents') || '{}') || {}; } catch (_) {}
+    try {
+      const liveRecents = JSON.parse(localStorage.getItem('haku_teacher_recent_students_v1') || '{}') || {};
+      const legacyRecents = JSON.parse(localStorage.getItem('haku_teacher_student_recents') || '{}') || {};
+      studentRecents = { ...legacyRecents };
+      Object.keys(liveRecents).forEach((k) => {
+        const v = Number(liveRecents[k] || 0);
+        const prev = Number(studentRecents[k] || 0);
+        if (v > prev) studentRecents[k] = v;
+      });
+    } catch (_) {}
 
     const unifiedNotifs = [];
     let pendingHwDiaryCount = 0;
@@ -4715,7 +4880,7 @@
   };
 })();
 </script>
-<script src="js/lesson_hub.js?v=0532553563"></script>
+<script src="js/lesson_hub.js?v=7565531384"></script>
 
 <!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
 <div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">

@@ -198,6 +198,46 @@ def collect_flashcard_texts() -> list:
     return texts
 
 
+def collect_migrated_example_texts() -> list:
+    """Collect example sentences from per-student migrated_cards/*.json & migrated_reviews/*.json."""
+    import glob as _glob
+    texts = []
+    for fp in sorted(_glob.glob(os.path.join(REPO_ROOT, "database", "migrated_cards", "*.json"))):
+        try:
+            with open(fp, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            cards = data if isinstance(data, list) else data.get("cards", [])
+            for c in cards:
+                if not isinstance(c, dict):
+                    continue
+                ex = c.get("example")
+                if isinstance(ex, dict) and ex.get("ja"):
+                    texts.append(str(ex["ja"]))
+                elif isinstance(ex, str) and ex:
+                    texts.append(ex)
+        except Exception:
+            pass
+    for fp in sorted(_glob.glob(os.path.join(REPO_ROOT, "database", "migrated_reviews", "*.json"))):
+        try:
+            with open(fp, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            revs = data if isinstance(data, list) else data.get("reviews", [])
+            for r in revs:
+                if not isinstance(r, dict):
+                    continue
+                for v in r.get("vocab", []) or []:
+                    if not isinstance(v, dict):
+                        continue
+                    for ex in v.get("examples", []) or []:
+                        if isinstance(ex, dict) and ex.get("jp"):
+                            texts.append(str(ex["jp"]))
+                    if v.get("exampleJa"):
+                        texts.append(str(v["exampleJa"]))
+        except Exception:
+            pass
+    return texts
+
+
 def publish_texts(raw_texts: list, dry_run: bool = False, limit_chars: int = HARD_SAFETY_CHAR_CAP, workers: int = 6):
     r2 = R2Client()
     manifest = load_manifest()
@@ -267,6 +307,7 @@ def main():
     parser = argparse.ArgumentParser(description="Publish Official Google Cloud TTS (Neural2) MP3s to Cloudflare R2")
     parser.add_argument("--text", action="append", help="Japanese text to synthesize and upload to R2")
     parser.add_argument("--scan-flashcards", action="store_true", help="Scan flashcards (class_vocab_data.js & js/data.js)")
+    parser.add_argument("--scan-migrated-examples", action="store_true", help="Scan migrated_cards & migrated_reviews example sentences")
     parser.add_argument("--from-json", help="Path to a JSON array of Japanese strings to publish")
     parser.add_argument("--dry-run", action="store_true", help="Count new items/characters without calling TTS API")
     parser.add_argument("--limit-chars", type=int, default=HARD_SAFETY_CHAR_CAP, help="Max characters to synthesize in this run")
@@ -285,6 +326,8 @@ def main():
         texts.extend(args.text)
     if args.scan_flashcards:
         texts.extend(collect_flashcard_texts())
+    if args.scan_migrated_examples:
+        texts.extend(collect_migrated_example_texts())
     if args.from_json:
         with open(args.from_json, "r", encoding="utf-8") as f:
             arr = json.load(f)

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 271,
-  "min_regression_checks": 284,
+  "min_protected_fixes": 272,
+  "min_regression_checks": 285,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1630,6 +1630,12 @@
       "category": "ホーム画面 神戸アイスブルー×シャープ全面刷新・①下線タブ英語言い換え・案A講師画像・1行宿題帯",
       "requirement": "app.html（およびpublic/・📱ミラー）の上部ヘッダー＆濃紺リボン＆スマホ下バー(#2F4066)の色は現行のまま一切変更せず、ホーム画面(#dp-panel-home)本文を神戸アイスブルー(#F3F8FB/#D4E4EE/#24527A)×シャープ角(3px)×太い上線なし(均一1px枠)へ刷新すること。上段2列は左(先)=How do you say this in Japanese?（右上の『3スタイル変換』文字なし・①下線タブ切替・音声＆マイリスト保存連動）、右(後)=CONTINUE LEARNING（進捗・マイリスト数同期・クイック導線）とし、中段はログイン前準拠の写真ベースDaily Picksカルーセル（公開中教材先頭）、下段2列はインタラクティブ投票バーのWEEKLY TOPIC＋案Aオンライン授業写真(images/home/live_tutor_lesson.jpg)付きLIVE SPEAKINGカード、最下段は3列PRカードで構成すること。また#portal-current-hw-bannerをスマホでも折り返さない1行コンパクト宿題帯へ統一し、ホームタブの準備中ロック(先生プレビュー専用)を厳守すること",
       "automated_check": "verify_all_regressions.py:G255 (Static/Mirror Audit of app.html/public/📱 & images/home/live_tutor_lesson.jpg + PC 1280px & Mobile 390px Real Chrome E2E verifying locked #2F4066 top ribbon, Left=Phrase Converter/Right=Continue Learning order, uniform <=1.5px top borders, English title without 3スタイル変換, live underline tab & preset switching, Weekly Topic live voting, Plan A tutor & Daily Picks image load, compact <=54px 1-line homework banner, and 0px mobile overflow)"
+    },
+    {
+      "id": "FIX-272",
+      "category": "Aランク一括改修（A-1〜A-8・A-9移行例文R2音声・A-11 15ステージ78課ロードマップ連動）",
+      "requirement": "①(A-1)js/app.jsで実践テストType Bの期待活用形(expectedWord)正解判定・た形/可能形逆活用(getBaseVerbFromConjugated)・五段/一段精密判定(見つかる/出来上がる/ある/煮る等)・Type A穴埋め活用表面形一致を修復すること。②(A-2)js/app.jsの存在しない関数呼出(setDisplayLang→setPreferredLang, getLangMeaningSync→getTranslationSync, renderMylist→renderMylistView, getSectionTitle→getBilingualSectionTitle)・CURRENT_DATA_VERSIONスコープ・重複toHiragana巻き上げ上書きを修正し、js/smart_dictionary.jsへ後方互換エイリアスも備えること。③(A-3)英訳欄の括弧付き日本語補足(例:just one day (duration — NOT ついたち!))を誤消去しないisCorruptedJapaneseInEnglishFieldを導入すること。④(A-4)getCardSortTimestampでmigrated_cardsのsavedDateソートに対応すること。⑤(A-5)app.htmlのdpOpenPasteHelpModal(旧「説明」2文字)へ最新app-lesson-review-builder全ルール(多義語/TPO⚠️/政治国際摩擦絶対禁止/英語examples[].en空/25語分割等)とワンクリックコピーAIプロンプトを実装すること。⑥(A-6)js/lesson_hub.jsとapp.htmlでpublishLessonReviewのJSON対応・バッチ同期・ミニクイズ正解ランダム化、パーサー改善(単語帳/WordPress保護・3/4列TSV・ex.ja/before/after・々＆送り仮名ルビ)、2カラム編集モーダルのタイトル/コメント保護＆カード同期、長文日記(245字超)チャンク赤ペン差分、日記ローカル日付統一・削除UI・空カレンダー日CTA到達・赤ペンツールバー同期・編集後日付リセット・板書のみ幽霊未読通知根治を行うこと。⑦(A-7)app.html/mypage.htmlのhaku_teacher_recent_students_v1フォローアップ読取修正＆mypage.html?studio=1開放。⑧(A-8)teacher_dashboard.htmlのStage 13/14台本追加・haku_lesson_hub_hidden_v2_公開判定・クラウド提出トレイ統合・showDashToast修正・新統合画面案内バナー追加。⑨(A-9)publish_tts_to_r2.pyへ--scan-migrated-examplesを追加し、移行カード＆移行復習ノートの全4,361例文を公式Neural2でR2配信＆マニフェスト同期すること。⑩(A-11)mypage.html STAGES_CONFIGをtextbooks.htmlと1:1一致する全15ステージ78課(P-1〜14-7・レガシーID互換・404ゼロ)へ刷新し、app.htmlのステージ解放上限を14へ修正すること",
+      "automated_check": "verify_all_regressions.py:G256 (Static/Mirror Audit across js/app.js, js/smart_dictionary.js, js/lesson_hub.js, app.html, mypage.html, teacher_dashboard.html, scripts/publish_tts_to_r2.py, database/r2_tts_manifest.json + Real Chrome E2E verifying A-1 conjugation/deinflection, A-2 SmartDict/toHiragana, A-3 English note preservation, A-4 savedDate sort, A-5 AI help modal, A-6 parser/600-char red-pen diff/ghost unread fix, A-7 studio=1 & recents, A-8 Stage 14-4 script popup, A-9 R2 manifest migrated coverage, and A-11 15-stage 78-lesson roadmap sync)"
     }
   ]
 }

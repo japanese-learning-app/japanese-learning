@@ -709,11 +709,22 @@
           <p class="dash-header-sub">生徒の進捗メモ・宿題/日記の提出チェック・画面共有セーフ台本・授業準備を1画面に集約</p>
         </div>
         <div class="dash-header-actions">
-          <a href="app.html" class="hdr-chip">🏠 総合ポータル</a>
-          <a href="index.html?view=admin" class="hdr-chip">⚡ 単語一括追加・生徒管理</a>
-          <a href="mypage.html?studio=1" class="hdr-chip accent">🎨 ペンタブ黒板を開く</a>
+          <a href="app.html?tab=teacher_students" class="hdr-chip accent">🎓 新・生徒管理＆ノート一括登録</a>
+          <a href="app.html?tab=mypage" class="hdr-chip">🏠 先生司令塔マイページ</a>
+          <a href="mypage.html?mode=lesson&tab=board&studio=1" class="hdr-chip">🎨 ペンタブ黒板を開く</a>
         </div>
       </header>
+
+      <!-- Modern Unified Hub Migration Notice (A-8 / FIX-272) -->
+      <div id="td-modern-hub-banner" style="background:#EFF5FB; border:1.5px solid #B7CEE6; border-radius:12px; padding:12px 16px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div style="font-size:0.84rem; color:#1F3B5C; font-weight:700; line-height:1.5;">
+          ✨ <strong>先生用の新統合画面が稼働中です：</strong>生徒管理・復習ノート一括登録・4色通知は <code>app.html</code> の統合タブでさらに高速＆リアルタイムに管理できます（この画面は別窓カンペ台本 ＆ 補助管理用として最新同期対応済みです）。
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="app.html?tab=teacher_students" class="act-btn primary">🎓 生徒管理へ</a>
+          <a href="app.html?tab=mypage" class="act-btn">🏠 先生司令塔へ</a>
+        </div>
+      </div>
 
       <!-- KPI Cards -->
       <section class="kpi-grid">
@@ -734,11 +745,11 @@
 
         <button type="button" class="kpi-card" onclick="switchDashTab('scripts')">
           <div class="kpi-label"><span>📖 先生用カンペ・台本</span></div>
-          <div class="kpi-val">全13ステージ</div>
-          <div class="kpi-sub">Pre-Stage〜Stage 12（画面共有セーフ別窓）</div>
+          <div class="kpi-val">全15ステージ</div>
+          <div class="kpi-sub">Pre-Stage〜Stage 14（全78課・別窓セーフ）</div>
         </button>
 
-        <button type="button" class="kpi-card" onclick="window.location.href='mypage.html?tab=review'">
+        <button type="button" class="kpi-card" onclick="window.location.href='mypage.html?mode=lesson&tab=review'">
           <div class="kpi-label"><span>📒 授業復習 ＆ 板書アルバム</span></div>
           <div class="kpi-val" id="kpi-reviews-val">0件</div>
           <div class="kpi-sub">生徒別の復習ノート・ペンタブ黒板へ</div>
@@ -900,7 +911,7 @@
   <div id="dash-toast" class="toast-bar"></div>
 
   <script src="auth.js?v=6082683026"></script>
-  <script src="js/smart_dictionary.js?v=9257623753"></script>
+  <script src="js/smart_dictionary.js?v=1580585047"></script>
   <script src="user_progress.js?v=4964088950"></script>
   <script>
     (function () {
@@ -922,19 +933,21 @@
       };
 
       const STAGE_OPTIONS = [
-        '', 'Pre-Stage',
-        'Stage 1 - Lesson 1', 'Stage 1 - Lesson 2', 'Stage 1 - Lesson 3', 'Stage 1 - Lesson 4', 'Stage 1 - 総復習',
-        'Stage 2 - Lesson 1', 'Stage 2 - Lesson 2', 'Stage 2 - Lesson 3', 'Stage 2 - Lesson 4', 'Stage 2 - 総復習',
-        'Stage 3 - Lesson 1', 'Stage 3 - Lesson 2', 'Stage 3 - Lesson 3', 'Stage 3 - Lesson 4', 'Stage 3 - Lesson 5', 'Stage 3 - 総復習',
-        'Stage 4 - Lesson 1', 'Stage 4 - Lesson 2', 'Stage 4 - Lesson 3', 'Stage 4 - Lesson 4', 'Stage 4 - Lesson 5', 'Stage 4 - 総復習',
-        'Stage 5 - Lesson 1', 'Stage 5 - Lesson 2', 'Stage 5 - Lesson 3', 'Stage 5 - 総復習',
-        'Stage 6 - Lesson 1', 'Stage 6 - Lesson 2', 'Stage 6 - Lesson 3', 'Stage 6 - Lesson 4', 'Stage 6 - 総復習',
-        'Stage 7 - Lesson 1', 'Stage 7 - Lesson 2', 'Stage 7 - Lesson 3', 'Stage 7 - Lesson 4', 'Stage 7 - Lesson 5', 'Stage 7 - 総復習',
-        'Stage 8 - Lesson 1', 'Stage 8 - Lesson 2', 'Stage 8 - Lesson 3', 'Stage 8 - Lesson 4', 'Stage 8 - Lesson 5', 'Stage 8 - 総復習',
-        'Stage 9 - Lesson 1', 'Stage 9 - Lesson 2', 'Stage 9 - Lesson 3', 'Stage 9 - 総復習',
-        'Stage 10 - Lesson 1', 'Stage 10 - Lesson 2', 'Stage 10 - Lesson 3', 'Stage 10 - 総復習',
-        'Stage 11 - Lesson 1', 'Stage 11 - Lesson 2', 'Stage 11 - Lesson 3', 'Stage 11 - Lesson 4', 'Stage 11 - 総復習',
-        'Stage 12 - Lesson 1', 'Stage 12 - Lesson 2', 'Stage 12 - Lesson 3', 'Stage 12 - Lesson 4', 'Stage 12 - Lesson 5', 'Stage 12 - 総復習',
+        '', 'Pre-Stage - Lesson 1', 'Pre-Stage - Lesson 2', 'Pre-Stage - Lesson 3',
+        'Stage 1 - Lesson 1', 'Stage 1 - Lesson 2', 'Stage 1 - Lesson 3', 'Stage 1 - Lesson 4', 'Stage 1 - Lesson 5', 'Stage 1 - Lesson 6',
+        'Stage 2 - Lesson 1', 'Stage 2 - Lesson 2', 'Stage 2 - Lesson 3', 'Stage 2 - Lesson 4', 'Stage 2 - Lesson 5', 'Stage 2 - Lesson 6',
+        'Stage 3 - Lesson 1', 'Stage 3 - Lesson 2', 'Stage 3 - Lesson 3', 'Stage 3 - Lesson 4', 'Stage 3 - Lesson 5', 'Stage 3 - Lesson 6',
+        'Stage 4 - Lesson 1', 'Stage 4 - Lesson 2', 'Stage 4 - Lesson 3', 'Stage 4 - Lesson 4', 'Stage 4 - Lesson 5',
+        'Stage 5 - Lesson 1', 'Stage 5 - Lesson 2', 'Stage 5 - Lesson 3', 'Stage 5 - Lesson 4', 'Stage 5 - Lesson 5',
+        'Stage 6 - Lesson 1', 'Stage 6 - Lesson 2', 'Stage 6 - Lesson 3', 'Stage 6 - Lesson 4', 'Stage 6 - Lesson 5', 'Stage 6 - Lesson 6', 'Stage 6 - Lesson 7', 'Stage 6 - Lesson 8',
+        'Stage 7 - Lesson 1', 'Stage 7 - Lesson 2', 'Stage 7 - Lesson 3', 'Stage 7 - Lesson 4', 'Stage 7 - Lesson 5',
+        'Stage 8 - Lesson 1', 'Stage 8 - Lesson 2', 'Stage 8 - Lesson 3',
+        'Stage 9 - Lesson 1', 'Stage 9 - Lesson 2', 'Stage 9 - Lesson 3', 'Stage 9 - Lesson 4', 'Stage 9 - Lesson 5', 'Stage 9 - Lesson 6',
+        'Stage 10 - Lesson 1', 'Stage 10 - Lesson 2', 'Stage 10 - Lesson 3', 'Stage 10 - Lesson 4', 'Stage 10 - Lesson 5',
+        'Stage 11 - Lesson 1', 'Stage 11 - Lesson 2', 'Stage 11 - Lesson 3', 'Stage 11 - Lesson 4', 'Stage 11 - Lesson 5',
+        'Stage 12 - Lesson 1', 'Stage 12 - Lesson 2', 'Stage 12 - Lesson 3', 'Stage 12 - Lesson 4',
+        'Stage 13 - Lesson 1', 'Stage 13 - Lesson 2', 'Stage 13 - Lesson 3', 'Stage 13 - Lesson 4',
+        'Stage 14 - Lesson 1', 'Stage 14 - Lesson 2', 'Stage 14 - Lesson 3', 'Stage 14 - Lesson 4', 'Stage 14 - Lesson 5', 'Stage 14 - Lesson 6', 'Stage 14 - Lesson 7',
         'フリートーク / JLPT対策'
       ];
 
@@ -942,7 +955,9 @@
         {
           stageNum: 0, code: 'Pre-Stage', title: '文字と日本語の基礎ルール',
           lessons: [
-            { num: 0, name: 'Lesson 0: ひらがな・カタカナと発音ルール', fc: '#00・#01', file: '00_Pre-Stage/PreStage_BasicRules.html', core: '日本語は「1文字＝1拍（手拍子リズム）」。長音は2拍、小さい「っ」は1拍お休み！', intro: '手を叩きながら「お・ば・さ・ん（4拍）」vs「お・ば・あ・さ・ん（5拍）」を聞き比べて笑ってもらう。', trap: '英語のアクセント感覚で長音を短く切ってしまう ➔ 指を2本立てて伸ばすジェスチャーで直す。' }
+            { num: 1, name: 'Lesson 1: 日本語の基本ルール（3文字・1拍・語順）＆ 教室フレーズ', fc: '#00・#01', file: '00_Pre-Stage/PreStage_BasicRules.html', core: '日本語は「1文字＝1拍（手拍子リズム）」。長音は2拍、小さい「っ」は1拍お休み！', intro: '手を叩きながら「お・ば・さ・ん（4拍）」vs「お・ば・あ・さ・ん（5拍）」を聞き比べて笑ってもらう。', trap: '英語のアクセント感覚で長音を短く切ってしまう ➔ 指を2本立てて伸ばすジェスチャーで直す。' },
+            { num: 2, name: 'Lesson 2: ひらがな読み入門（清音・濁音・拗音・長音・促音）', fc: '#00', file: '00_Pre-Stage/PreStage-Lesson2.html', core: '濁点（゛）・半濁点（゜）・小さい「ゃゅょ」はセットで1拍！身近なメニューから読む。', intro: '「すし・そば・うどん・ラーメン」など実物のメニュー単語を声に出して成功体験を作る。', trap: '「し・ち・つ」の混同や「びょういん（病院）vs びよういん（美容院）」の拍数ミスを楽しく確認。' },
+            { num: 3, name: 'Lesson 3: カタカナ読み入門（外来語・ソ/ン・シ/ツの見分け方）', fc: '#01', file: '00_Pre-Stage/PreStage-Lesson3.html', core: '「シ・ツ」と「ソ・ン」は書き始めの向き（横向き vs 縦向き）で一発判別！', intro: '「コーヒー・ホテル・トイレ・コンビニ」など旅行で今すぐ役立つカタカナをクイズ形式で読む。', trap: '英語のスペル発音のまま読んでしまう ➔ 日本語の母音リズム（co-fee → コー・ヒー）を体感させる。' }
           ]
         },
         {
@@ -1052,8 +1067,28 @@
             { num: 1, name: 'Lesson 1: 直後（〜たばかり）・推量（〜はず）', fc: '#72', file: '12_Stage12/Stage12-Lesson1.html', core: '「〜たばかり」＝本人の感覚で「ついさっき！」（1年前でもOK）。「〜はず」＝根拠ありの99%確信！', intro: '「先月日本に来たばかりです」「もうすぐ着くはずです」で感覚を共有。', trap: '「〜たところ（本当に秒単位の直後）」との違いは「3ヶ月前でも『ばかり』はOK！」の一言。' },
             { num: 2, name: 'Lesson 2: 伝聞（普通形＋そうです）・〜ようだ', fc: '#73', file: '12_Stage12/Stage12-Lesson2.html', core: 'ニュースや人から聞いた噂＝「普通形＋そうです（〜によると）」。Stage 11の「おいしそう」と形で区別！', intro: '「おいしいそうです（聞いた）」vs「おいしそうです（見た）」の1文字差クイズ！', trap: '「い」が残るかどうかで意味が180度変わる鉄板ポイントを図示する。' },
             { num: 3, name: 'Lesson 3: 使役動詞（〜せる／させる）・許可依頼', fc: '#74', file: '12_Stage12/Stage12-Lesson3.html', core: '「〜させてください」＝「私にやらせてください！」の丁寧なお願い（仕事で超頻出）。', intro: '「少し考えさせてください」「今日は早く帰らせてください」の即戦力フレーズから入る。', trap: '受身（〜られる）と使役（〜させる）が混ざりやすい ➔ まず「〜させてください」の型で定着。' },
-            { num: 4, name: 'Lesson 4: 尊敬語（お〜になります・いらっしゃる等）', fc: '#74', file: '12_Stage12/Stage12-Lesson4.html', core: '尊敬語＝【相手のアクション】をキラキラ上に持ち上げる！主語はいつも「相手（社長・お客様）」。', intro: '自分と相手の位置を手の上下で表し、相手の動きだけ持ち上げるイメージを見せる。', trap: '自分の行動に尊敬語を使ってしまうミス ➔ 「自分の話には絶対使わない！」を合言葉に。' },
-            { num: 5, name: 'Lesson 5: 謙譲語（お〜します・伺います・拝見します）', fc: '#74', file: '12_Stage12/Stage12-Lesson5.html', core: '謙譲語＝【自分のアクション】をペコリと下げて相手を立てる！主語はいつも「私」。', intro: '「私がお持ちします」「メールを拝見しました」のビジネス鉄板3フレーズをロールプレイ。', trap: '尊敬語と謙譲語がごちゃつく ➔ 「主語が【相手＝尊敬】【自分＝謙譲】」の1ルールで整理！' }
+            { num: 4, name: 'Lesson 4: 伝聞「〜そうだ（〜によると）」＋ 根拠推量「〜ようだ / 〜みたいだ / 〜がする」', fc: '#74・#77', file: '12_Stage12/Stage12-Lesson4.html', core: 'ニュースや人から聞いた噂＝「普通形＋そうです（〜によると）」。五感の推量は「〜ようだ／みたいだ／〜がする」。', intro: '「おいしいそうです（聞いた）」vs「おいしそうです（見た）」の1文字差クイズ！', trap: '「い」が残るかどうかで意味が180度変わる鉄板ポイントを図示する。' }
+          ]
+        },
+        {
+          stageNum: 13, code: 'Stage 13', title: '視点の転換（受身形・使役形・使役受身形）',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 受身形①（直接受身：褒められた ／ 無生物・歴史の「〜によって」）', fc: '#78', file: '13_Stage13/Stage13-Lesson1.html', core: '「誰が誰にされたか」主語を自分側に寄せて話す形！作品や発明は「〜によって」を使う。', intro: '「先生に褒められました！」「この本は100年前に書かれました」と身近な話題から導入。', trap: '「〜に」と「〜によって」の使い分け ➔ 発明・建築・小説の作者は「によって」と整理。' },
+            { num: 2, name: 'Lesson 2: 受身形②（日本語ならではの「迷惑の受身」：雨に降られた・踏まれた）', fc: '#78', file: '13_Stage13/Stage13-Lesson2.html', core: '自分のせいじゃないのに困った！「うわっ、迷惑！😢」の気持ちを表す日本語特有の受身。', intro: '満員電車や傘なしの絵で「足を踏まれました」「雨に降られました」と共感トーク。', trap: '英語にない自動詞の受身（降られた・泣かれた）➔ 「被害を受けた自分の気持ち」が主語と伝える。' },
+            { num: 3, name: 'Lesson 3: 使役形（させる：子どもに野菜を食べさせる / 自由にさせる）', fc: '#79', file: '13_Stage13/Stage13-Lesson3.html', core: '使役は①強制（make: 野菜を食べさせる）②許可（let: 好きなことをさせる）の2つの顔！', intro: '「親は子どもに勉強させます（強制）」vs「好きな音楽を聞かせます（許可）」の2枚対比。', trap: '自動詞は「〜を（走らせる）」、他動詞は「〜に（食べさせる）」の助詞の選び方に注意。' },
+            { num: 4, name: 'Lesson 4: 使役受身形（待たされた）＆ 最強ビジネス許可「〜させていただけませんか」', fc: '#79', file: '13_Stage13/Stage13-Lesson4.html', core: '「〜させられた（待たされた・残業させられた）」＝仕方なくやらされた感！「〜させていただけませんか」＝超丁寧なお願い。', intro: '「1時間も待たされました…」「明日休ませていただけませんか？」の日常＆職場ロールプレイ。', trap: '五段動詞の短縮形（待たされた・飲まされた）と「〜させてください」との丁寧度差を確認。' }
+          ]
+        },
+        {
+          stageNum: 14, code: 'Stage 14', title: '大人の日本語・ビジネス敬語マスター（N4完成！）',
+          lessons: [
+            { num: 1, name: 'Lesson 1: 敬語の全体地図 ＆ 授受の敬語（くださる・いただく・差し上げる）', fc: '#80・#93', file: '14_Stage14/Stage14-Lesson1.html', core: '敬語は3つだけ：尊敬（相手↑）・謙譲（自分↓）・丁寧（です/ます）。授受の矢印を敬語版にアップデート！', intro: '上司・お客様との矢印図で「くださる（相手→私）」と「いただく（私←相手）」を一発整理。', trap: '「差し上げる」を目上の人へ直接言うと少し上から目線に響くことがあるため「お渡しする」も補足。' },
+            { num: 2, name: 'Lesson 2: 尊敬語（いらっしゃる・おっしゃる / お〜になる / お〜ください）', fc: '#80・#93', file: '14_Stage14/Stage14-Lesson2.html', core: '主語はいつも【相手（お客様・社長）】！特別動詞5個＋「お＋ます形＋になる」で9割カバー。', intro: '「いらっしゃいますか？」「どちらにお住まいですか？」の接客・ビジネス会話から導入。', trap: '自分の行動に尊敬語を使ってしまうミス ➔ 「自分の話には絶対使わない！」を合言葉に。' },
+            { num: 3, name: 'Lesson 3: 謙譲語・丁重語（参る・伺う・申す / お〜する / でございます）', fc: '#80・#93', file: '14_Stage14/Stage14-Lesson3.html', core: '主語はいつも【自分】！自分をペコリと下げて相手を立てる。「拝見する・伺う・お送りする」が最強3語。', intro: '「メールを拝見しました」「明日10時に伺います」の即戦力フレーズをロールプレイ。', trap: '二重敬語（おっしゃられる・ご覧になられる）を避け、シンプルで自然な1段階敬語を意識させる。' },
+            { num: 4, name: 'Lesson 4: ビジネス＆丁寧コミュニケーション総合ロールプレイ ＋ N4完全卒業！', fc: '#80〜#93', file: '14_Stage14/Stage14-Lesson4.html', core: '電話・メール・訪問・お断りまで、尊敬語と謙譲語を会話の中でリアルタイムに切り替える実践回！', intro: '受付・会議室案内・日程調整のミニロールプレイで「相手＝尊敬／自分＝謙譲」を体感。', trap: '「了解しました」は上司NG ➔ 「承知いたしました／かしこまりました」へ即言い換え。' },
+            { num: 5, name: 'Lesson 5: N4総復習①：暮らし・仕事・社会・気持ち語彙ブースト', fc: '#84〜#91', file: '14_Stage14/Stage14-Lesson5.html', core: 'N4必須の暮らし・仕事・社会・感情語彙をリアルな会話トピックの中でアウトプット定着！', intro: '生徒の最近の仕事や休日の出来事をN4語彙3つ以上使って話してもらう。', trap: '似ている語彙のコロケーション（経験をする／相談に乗る／間に合う）を例文でセット定着。' },
+            { num: 6, name: 'Lesson 6: N4総復習②：必須動詞・形容詞・副詞ブースト＆文法横断ドリル', fc: '#81〜#95', file: '14_Stage14/Stage14-Lesson6.html', core: '受身・使役・条件4種・授受・自他動詞をごちゃ混ぜで瞬時に使い分ける横断トレーニング！', intro: '同じ場面を「丁寧／普通／受身／使役」で言い換えるスピード変換ゲーム。', trap: '条件4種（と・たら・なら・ば）と自他動詞の助詞（が vs を）の最終弱点チェック。' },
+            { num: 7, name: 'Lesson 7: N4完全卒業テスト＆総合実戦ロールプレイ（全2,217語完全制覇！）', fc: '#81〜#96', file: '14_Stage14/Stage14-Lesson7.html', core: '全78課・2,217語の集大成！旅行・生活・職場・自由会話まで自信を持って話せる卒業ステージ！', intro: 'Pre-Stageからここまで到達した成長を一緒に称えてから、総合ロールプレイに挑戦！', trap: '細かいミスより「止まらず言い換えて伝え切る力」を最大評価してN3ステップへ繋ぐ。' }
           ]
         }
       ];
@@ -1084,13 +1119,27 @@
         return !!(window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function' && window.AppAuth.hasTeacherSession());
       }
 
+      function getLocalTodayIso() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
       function getMylistCountForStudent(sid) {
         try {
+          if (window.UserProgress && typeof window.UserProgress.getEffectiveMylistCountForStudent === 'function') {
+            return Number(window.UserProgress.getEffectiveMylistCountForStudent(sid) || 0);
+          }
           const raw = localStorage.getItem('haku_mylist_' + sid);
           const removed = new Set(JSON.parse(localStorage.getItem('haku_removed_ids_' + sid) || '[]'));
           const arr = raw ? JSON.parse(raw) : [];
-          if (!Array.isArray(arr)) return 0;
-          return arr.filter(id => id && !removed.has(id)).length;
+          const idSet = new Set(Array.isArray(arr) ? arr.filter(id => id && !removed.has(id)) : []);
+          const customRaw = localStorage.getItem('haku_custom_cards_' + sid);
+          const customArr = customRaw ? JSON.parse(customRaw) : [];
+          if (Array.isArray(customArr)) {
+            customArr.forEach(c => { if (c && c.id && !removed.has(c.id)) idSet.add(c.id); });
+          }
+          const migMeta = JSON.parse(localStorage.getItem('haku_migrated_cards_count_' + sid) || '0');
+          return Math.max(idSet.size, Number(migMeta || 0));
         } catch (e) {
           return 0;
         }
@@ -1098,9 +1147,10 @@
 
       function isHubVisibleForStudent(sid) {
         try {
-          return localStorage.getItem('haku_lesson_hub_visible_' + sid) === 'true';
+          if (localStorage.getItem('haku_lesson_hub_hidden_v2_' + sid) === 'true') return false;
+          return true;
         } catch (e) {
-          return false;
+          return true;
         }
       }
 
@@ -1408,7 +1458,7 @@
 
               <div class="card-actions">
                 ${sub.hasGreenSubmission ? `
-                  <button type="button" class="act-btn green" onclick="openStudentDestination('${escapeHtml(st.id)}', 'mypage.html?tab=homework')">
+                  <button type="button" class="act-btn green" onclick="openStudentDestination('${escapeHtml(st.id)}', 'mypage.html?mode=lesson&tab=homework')">
                     🟢 提出を確認・添削する
                   </button>
                   ${sub.unseenHomework > 0 ? `
@@ -1423,7 +1473,7 @@
                 <button type="button" class="act-btn" onclick="openStudentDestination('${escapeHtml(st.id)}', 'index.html')">
                   🃏 カード確認
                 </button>
-                <button type="button" class="act-btn" onclick="openStudentDestination('${escapeHtml(st.id)}', 'mypage.html?tab=review')">
+                <button type="button" class="act-btn" onclick="openStudentDestination('${escapeHtml(st.id)}', 'mypage.html?mode=lesson&tab=review')">
                   📒 復習・板書
                 </button>
               </div>
@@ -1465,7 +1515,9 @@
         const tray = document.getElementById('submissions-tray-list');
         if (!tray || !window.AppAuth) return;
         const subAll = window.AppAuth.getAllSubmissionsSummary();
+        const cloudSubMap = (typeof window.AppAuth.getCloudSubmissionsMap === 'function') ? (window.AppAuth.getCloudSubmissionsMap() || {}) : {};
         const items = [];
+        const seenKeys = new Set();
 
         (subAll.studentsWithGreen || []).forEach(({ student }) => {
           try {
@@ -1488,6 +1540,8 @@
                     _hwParts.push('🔊 音読OK');
                   }
                   const ansPreview = _hwParts.length ? _hwParts.join(' ｜ ') : '提出済み';
+                  const dedupKey = `${student.id}:homework:${hw.id}`;
+                  seenKeys.add(dedupKey);
                   items.push({
                     kind: 'homework',
                     student,
@@ -1509,6 +1563,8 @@
                   const preview = d.studentText
                     ? d.studentText.slice(0, 70) + (d.studentText.length > 70 ? '…' : '')
                     : (d.photoDataUrl ? '📷 手書きノートの写真が提出されています' : '日記提出あり');
+                  const dedupKey = `${student.id}:diary:${d.id}`;
+                  seenKeys.add(dedupKey);
                   items.push({
                     kind: 'diary',
                     student,
@@ -1521,6 +1577,27 @@
               });
             }
           } catch (e) {}
+          // Cloud submission metadata fallback (prevents KPI vs Tray mismatch on fresh browsers FIX-272)
+          const cMeta = cloudSubMap[student.id];
+          if (cMeta && Array.isArray(cMeta.items)) {
+            cMeta.items.forEach(ci => {
+              if (!ci || !ci.id) return;
+              const isDiary = ci.kind === 'diary';
+              const kindNorm = isDiary ? 'diary' : 'homework';
+              const dedupKey = `${student.id}:${kindNorm}:${ci.id}`;
+              if (seenKeys.has(dedupKey)) return;
+              seenKeys.add(dedupKey);
+              items.push({
+                kind: kindNorm,
+                student,
+                id: ci.id,
+                lessonUrl: ci.lessonUrl || '',
+                title: isDiary ? (ci.mode === 'photo' ? '📷 写真日記の提出（クラウド同期）' : '✍️ 日記の提出（クラウド同期）') : (ci.title || '宿題提出（クラウド同期）'),
+                detail: ci.score ? `📝 ${ci.score}` : (ci.title || 'クラウドから未確認の提出を検知しました'),
+                date: ci.tsIso ? String(ci.tsIso).slice(0, 10) : ''
+              });
+            });
+          }
         });
 
         if (items.length === 0) {
@@ -1542,7 +1619,7 @@
               <div style="font-size:0.84rem; color:var(--muted); margin-top:3px;">${escapeHtml(it.detail)}</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="act-btn green" onclick="openStudentDestination('${escapeHtml(it.student.id)}', '${escapeHtml(it.lessonUrl || 'mypage.html?tab=homework')}')">
+              <button type="button" class="act-btn green" onclick="openStudentDestination('${escapeHtml(it.student.id)}', '${escapeHtml(it.lessonUrl || 'mypage.html?mode=lesson&tab=homework')}')">
                 ${it.kind === 'diary' ? '🖊️ 赤ペン添削を開く' : (it.lessonUrl ? '📖 テキスト宿題を確認 →' : '👀 宿題を確認する')}
               </button>
               ${it.kind === 'homework' ? `
@@ -1584,7 +1661,7 @@
         try {
           const key = 'haku_student_homework_' + sid;
           const list = JSON.parse(localStorage.getItem(key) || '[]');
-          const today = new Date().toISOString().slice(0, 10);
+          const today = getLocalTodayIso();
           list.unshift({
             id: 'hw_' + Date.now(),
             date: today,
@@ -1691,7 +1768,7 @@
         const r = (document.getElementById('manual-dict-reading')?.value || '').trim();
         const m = (document.getElementById('manual-dict-meaning')?.value || '').trim();
         if (!w || !m) {
-          showToast('単語と意味を入力してください');
+          showDashToast('単語と意味を入力してください');
           return;
         }
         window.SmartDictionary.addEntry({
@@ -1704,7 +1781,7 @@
         document.getElementById('manual-dict-reading').value = '';
         document.getElementById('manual-dict-meaning').value = '';
         renderAutoDictList();
-        showToast(`「${w}」をアプリ内蔵辞書＆全生徒共有辞書に追加しました！`);
+        showDashToast(`「${w}」をアプリ内蔵辞書＆全生徒共有辞書に追加しました！`);
       };
 
       window.removeAutoDictEntryFromDash = function (word) {
@@ -1712,12 +1789,12 @@
         if (typeof window.SmartDictionary.deleteFromSharedCloudAndBlock === 'function') {
           window.SmartDictionary.deleteFromSharedCloudAndBlock(word).then(() => {
             renderAutoDictList();
-            showToast(`「${word}」を削除し永久ブロックリストに登録しました`);
+            showDashToast(`「${word}」を削除し永久ブロックリストに登録しました`);
           });
         } else {
           window.SmartDictionary.removeAutoAddedEntry(word);
           renderAutoDictList();
-          showToast(`「${word}」を自動追加リストから削除しました`);
+          showDashToast(`「${word}」を自動追加リストから削除しました`);
         }
       };
 
@@ -1725,7 +1802,7 @@
         if (!window.SmartDictionary) return;
         const jsonStr = JSON.stringify(window.SmartDictionary.getAutoAddedEntries(), null, 2);
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(jsonStr).then(() => showToast('自動追加辞書のJSONをコピーしました！'));
+          navigator.clipboard.writeText(jsonStr).then(() => showDashToast('自動追加辞書のJSONをコピーしました！'));
         }
       };
 

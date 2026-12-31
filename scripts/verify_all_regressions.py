@@ -29029,6 +29029,236 @@ import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
         ok_fn=lambda: ok("G255: ホーム画面 神戸アイスブルー×シャープ全面刷新（上バー#2F4066維持・左Phrase Converter英語タイトル①下線タブ/右CONTINUE LEARNING・濃い上線撤去・Daily Picks写真・週間投票バー・案A講師画像・1行宿題帯・PC/スマホ0pxはみ出し）実Chrome E2E OK (FIX-271)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G256] Aランク一括改修（A-1〜A-8・A-9移行例文R2音声・A-11 15ステージ78課ロードマップ連動）実Chrome E2E (FIX-272)
+    # -----------------------------------------------------------------
+    g256_issues = []
+    for _r256, _p256 in (
+        ('js/app.js', 'public/js/app.js'),
+        ('js/smart_dictionary.js', 'public/js/smart_dictionary.js'),
+        ('js/lesson_hub.js', 'public/js/lesson_hub.js'),
+        ('app.html', 'public/app.html'),
+        ('mypage.html', 'public/mypage.html'),
+        ('teacher_dashboard.html', 'public/teacher_dashboard.html'),
+        ('database/r2_tts_manifest.js', 'public/database/r2_tts_manifest.js'),
+    ):
+        if read_text(_r256) != read_text(_p256):
+            g256_issues.append(f"{_r256} と {_p256} が不一致")
+    _appjs256 = read_text('js/app.js')
+    _sd256 = read_text('js/smart_dictionary.js')
+    _lh256 = read_text('js/lesson_hub.js')
+    _app256 = read_text('app.html')
+    _mp256 = read_text('mypage.html')
+    _td256 = read_text('teacher_dashboard.html')
+    _tts256 = read_text('scripts/publish_tts_to_r2.py')
+
+    # A-1..A-4 static checks
+    for _t in ('isCorruptedJapaneseInEnglishField', 'extractMaskedSurfaceInSentence', 'currentQuestionMeta.expectedWord', 'ichidanExactOrSuffix', 'card.savedDate', 'getBilingualSectionTitle', 'renderMylistView', 'setPreferredLang'):
+        if _t not in _appjs256:
+            g256_issues.append(f"js/app.js にA-1〜A-4必須要素 '{_t}' が欠落")
+    if len(re.findall(r'\bfunction\s+toHiragana\s*\(', _appjs256)) != 1:
+        g256_issues.append("js/app.js の toHiragana 定義数が1件ではありません（巻き上げ重複）")
+    if 'setDisplayLang: setPreferredLang' not in _sd256 or 'getLangMeaningSync:' not in _sd256:
+        g256_issues.append("js/smart_dictionary.js に後方互換エイリアスが欠落")
+
+    # A-5..A-8 static checks
+    for _t in ('DP_AI_REVIEW_PROMPT_TEMPLATE', 'dpCopyAiReviewPrompt', '他国との問題・国際摩擦を招く例文は絶対禁止', 'haku_teacher_recent_students_v1', 'for (let s = 1; s <= 14; s++)'):
+        if _t not in _app256:
+            g256_issues.append(f"app.html にA-5〜A-11必須要素 '{_t}' が欠落")
+    if '>説明</div>' in _app256:
+        g256_issues.append("app.html に旧プレースホルダー '説明' モーダルが残存")
+    for _t in ('buildSingleChunkRedPenDiffHtml', 'stripJsonTrailingCommasSafely', 'convertParenRubySafely', 'deleteHomeworkItem', 'deleteDiaryEntry', "selectedReviewId === '__none__'"):
+        if _t not in _lh256:
+            g256_issues.append(f"js/lesson_hub.js にA-6必須要素 '{_t}' が欠落")
+    for _t in ('14_Stage14/Stage14-Lesson7.html', '00_Pre-Stage/PreStage_BasicRules.html', 'haku_teacher_recent_students_v1', "params.get('studio') === '1'"):
+        if _t not in _mp256:
+            g256_issues.append(f"mypage.html にA-7/A-11必須要素 '{_t}' が欠落")
+    for _t in ('Stage 13', 'Stage 14', 'haku_lesson_hub_hidden_v2_', 'getCloudSubmissionsMap', 'td-modern-hub-banner', 'getLocalTodayIso'):
+        if _t not in _td256:
+            g256_issues.append(f"teacher_dashboard.html にA-8必須要素 '{_t}' が欠落")
+    if 'showToast(' in _td256:
+        g256_issues.append("teacher_dashboard.html に未定義関数 showToast() 呼び出しが残存")
+
+    # A-9 migrated examples R2 manifest coverage check
+    if 'collect_migrated_example_texts' not in _tts256 or '--scan-migrated-examples' not in _tts256:
+        g256_issues.append("scripts/publish_tts_to_r2.py に --scan-migrated-examples が欠落")
+    _m256_data = json.load(open(os.path.join(REPO_ROOT, 'database/r2_tts_manifest.json'), encoding='utf-8'))
+    _m256_hashes = set(_m256_data.get('hashes', []))
+    if len(_m256_hashes) < 31500:
+        g256_issues.append(f"A-9 R2マニフェスト件数不足 ({len(_m256_hashes)} < 31500)")
+
+    # A-11 verify all 78 lesson files referenced in mypage.html STAGES_CONFIG exist on disk
+    _mp_files256 = re.findall(r'file:\s*"([^"]+\.html)"', _mp256)
+    if len(_mp_files256) != 78:
+        g256_issues.append(f"mypage.html STAGES_CONFIG のレッスンファイル数が78ではありません ({len(_mp_files256)}件)")
+    else:
+        _missing_mp256 = [fp for fp in _mp_files256 if not os.path.exists(os.path.join(REPO_ROOT, fp))]
+        if _missing_mp256:
+            g256_issues.append(f"mypage.html STAGES_CONFIG に404ファイルあり: {_missing_mp256[:3]}")
+
+    def _e2e_run_G256(g256_issues=g256_issues):
+        import http.server as _hs256, threading as _th256, html as _html256
+        class _G256Handler(_hs256.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                if self.path.startswith('/__g256_e2e.html'):
+                    body = """<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="__g256_out__"></div><script>
+(async function(){
+  const results = {};
+  const loadFrame = (url, w) => new Promise((res, rej) => {
+    const ifr = document.createElement('iframe');
+    ifr.style.cssText = 'width:' + (w || 1280) + 'px;height:900px;border:none;';
+    document.body.appendChild(ifr);
+    ifr.onload = () => setTimeout(() => res(ifr), 700);
+    ifr.onerror = rej;
+    ifr.src = url;
+  });
+  try {
+    // 1) index.html (A-1..A-4)
+    const fIdx = await loadFrame('/index.html');
+    const iw = fIdx.contentWindow;
+    const h = iw.__FC_QUIZ_HELPERS__;
+    const cMitsukaru = h.conjugateJapaneseVerb('見つかる', 'みつかる');
+    const cAru = h.conjugateJapaneseVerb('ある', 'ある');
+    const cNiru = h.conjugateJapaneseVerb('煮る', 'にる');
+    const bTabeta = h.getBaseVerbFromConjugated('食べた', 'た形 ①');
+    const bTaberareru = h.getBaseVerbFromConjugated('食べられる', '可能形 ①');
+    const bNomeru = h.getBaseVerbFromConjugated('飲める', '可能形 ①');
+    const enNoteKept = !h.isCorruptedJapaneseInEnglishField('just one day (duration — NOT ついたち!)');
+    const jpOnlyFlagged = h.isCorruptedJapaneseInEnglishField('食べる');
+    const tsOld = h.getCardSortTimestamp({ id: 'mig_1', savedDate: '2026-01-10' }, 0);
+    const tsNew = h.getCardSortTimestamp({ id: 'mig_2', savedDate: '2026-12-20' }, 1);
+    const hiraNorm = h.toHiragana('ＡＢＣカタカナ');
+    results.a1_a4 = {
+      ok: cMitsukaru && cMitsukaru.te === '見つかって' && cMitsukaru.masu === '見つかります'
+        && cAru && cAru.nai === 'ない'
+        && cNiru && cNiru.te === '煮て'
+        && bTabeta === '食べる' && bTaberareru === '食べる' && bNomeru === '飲む'
+        && enNoteKept && jpOnlyFlagged
+        && tsNew > tsOld
+        && hiraNorm === 'abcかたかな'
+        && typeof iw.SmartDictionary.setDisplayLang === 'function'
+        && typeof iw.SmartDictionary.getLangMeaningSync === 'function',
+      cMitsukaru, cAru, cNiru, bTabeta, bTaberareru, bNomeru, enNoteKept, jpOnlyFlagged, tsDiff: tsNew - tsOld, hiraNorm
+    };
+    fIdx.remove();
+
+    // 2) mypage.html?studio=1 (A-6, A-7, A-11)
+    localStorage.setItem('haku_teacher_session', 'true');
+    localStorage.setItem('haku_current_student_id', '0020');
+    localStorage.removeItem('haku_teacher_preview_mode');
+    localStorage.removeItem('haku_teacher_student_view_mode');
+    const fMp = await loadFrame('/mypage.html?studio=1&__e2e_test=1');
+    const mw = fMp.contentWindow, md = fMp.contentDocument;
+    const studioVis = !!md.getElementById('teacher-studio-panel') && mw.getComputedStyle(md.getElementById('teacher-studio-panel')).display !== 'none';
+    const pJson = mw.LessonHub.parseTeacherPayload('{"title":"テスト","vocab":[{"word":"同期","reading":"どうき","native":"同梯","en":"same-year colleague","examples":[{"ja":"同期と飲みます。","native":"跟同梯喝酒"}]}],"grammar":[{"before":"私は推しです","after":"私はファンです","whyJa":"解説"}]}');
+    const pTsv = mw.LessonHub.parseTeacherPayload('単語\\t読み\\t訳\\n単語帳\\tたんごちょう\\tvocab book\\nWordPress\\tわーどぷれす\\tCMS\\n飲み会（のみかい）\\t聚餐 (drinking party)\\t時々（ときどき）日本の本（ほん）と飲み会（のみかい）に行く。\\tSometimes\\t解説');
+    // Test 600+ char red-pen diff in diary editor
+    const longBefore = '今日は朝から公園に行って友達と一緒に散歩しました。'.repeat(18) + 'カフェを飲みました。';
+    const longAfter = '今日は朝から公園に行って友達と一緒に散歩しました。'.repeat(18) + 'カフェでコーヒーを飲みました。';
+    localStorage.setItem('haku_student_diaries_0020', JSON.stringify([{ id: 'd_long_256', date: '2026-12-31', mode: 'text', studentText: longBefore, status: 'pending' }]));
+    mw.LessonHub.switchHomeworkSubTab('diary');
+    mw.LessonHub.openInlineDiaryEditor('d_long_256');
+    mw.LessonHub.updateInlineDiaryField('d_long_256', 'correctedText', longAfter);
+    const diffHtml = (md.getElementById('lhr-diary-diff-live-d_long_256') || {}).innerHTML || '';
+    const longDiffOk = diffHtml.includes('lhr-diff-add') && diffHtml.includes('コーヒー');
+    // Check roadmap 78 lessons & 1-1 sync
+    if (mw.UserProgress && typeof mw.UserProgress.setLessonCompleted === 'function') {
+      mw.UserProgress.setLessonCompleted('1-1', true);
+    }
+    if (typeof mw.renderRoadmap === 'function') mw.renderRoadmap();
+    const rmLinks = Array.from(md.querySelectorAll('#stages-roadmap-container .lesson-check-item a'));
+    const rmChecked = md.querySelectorAll('#stages-roadmap-container .btn-toggle-check.checked').length;
+    const has14_7 = rmLinks.some(a => (a.getAttribute('href') || '') === '14_Stage14/Stage14-Lesson7.html');
+    results.a6_a7_a11 = {
+      ok: studioVis
+        && pJson && pJson.vocab.length === 1 && pJson.vocab[0].exampleJa === '同期と飲みます。' && pJson.grammar.length === 1 && pJson.grammar[0].correct === '私はファンです'
+        && pTsv && pTsv.vocab.length === 3 && pTsv.vocab[0].word === '単語帳' && pTsv.vocab[1].word === 'WordPress'
+        && pTsv.vocab[2].exampleJa.includes('<ruby>時々<rt>ときどき</rt></ruby>')
+        && pTsv.vocab[2].exampleJa.includes('日本の<ruby>本<rt>ほん</rt></ruby>')
+        && pTsv.vocab[2].exampleJa.includes('<ruby>飲み会<rt>のみかい</rt></ruby>')
+        && longDiffOk
+        && rmLinks.length === 78 && has14_7 && rmChecked >= 1,
+      studioVis, pJsonCount: pJson && pJson.vocab.length, pTsvWords: pTsv && pTsv.vocab.map(x => x.word),
+      pTsvEx2: pTsv && pTsv.vocab[2] && pTsv.vocab[2].exampleJa, longDiffOk, rmLinksLen: rmLinks.length, has14_7, rmChecked
+    };
+    fMp.remove();
+
+    // 3) app.html (A-5 help modal + A-6 ghost unread banner fix)
+    localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([
+      { id: 'rev_board_only_256', date: '2026-12-31', entryKind: 'board', title: '板書', vocab: [], grammar: [], boards: ['data:image/webp;base64,AA=='] }
+    ]));
+    localStorage.setItem('haku_seen_reviews_0020', '[]');
+    const fApp = await loadFrame('/app.html');
+    const aw = fApp.contentWindow, ad = fApp.contentDocument;
+    aw.dpOpenPasteHelpModal();
+    const helpTxt = (ad.getElementById('dp-paste-help-body') || {}).textContent || '';
+    const hasCopyPromptBtn = !!ad.getElementById('dp-btn-copy-ai-prompt');
+    aw.dpCloseTmModal();
+    const noticesTxt = (ad.getElementById('dp-student-lesson-notices') || {}).textContent || '';
+    const noGhostUnread = !noticesTxt.includes('確認していない授業の復習ノート') && !noticesTxt.includes('unread lesson review');
+    results.a5_a6_app = {
+      ok: helpTxt.includes('他国との問題') && helpTxt.includes('examples[].en') && hasCopyPromptBtn && noGhostUnread,
+      hasCopyPromptBtn, noGhostUnread, helpLen: helpTxt.length
+    };
+    fApp.remove();
+
+    // 4) teacher_dashboard.html Stage 14-4 script popup (A-8)
+    const fTd = await loadFrame('/teacher_dashboard.html?mode=script_popup&stage=14&lesson=4');
+    const tdTxt = (fTd.contentDocument.getElementById('script-popup-container') || {}).textContent || '';
+    results.a8_td = {
+      ok: tdTxt.includes('Stage 14') && tdTxt.includes('ロールプレイ'),
+      snippet: tdTxt.slice(0, 140)
+    };
+    fTd.remove();
+
+    const ok = !!(results.a1_a4.ok && results.a6_a7_a11.ok && results.a5_a6_app.ok && results.a8_td.ok);
+    document.getElementById('__g256_out__').textContent = JSON.stringify({ ok, results });
+  } catch (e) {
+    document.getElementById('__g256_out__').textContent = JSON.stringify({ ok: false, err: String(e && (e.stack || e.message || e)), results });
+  }
+})();
+</script></body></html>""".encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                super().do_GET()
+
+        _srv256 = _hs256.ThreadingHTTPServer(('127.0.0.1', 0), _G256Handler)
+        _port256 = _srv256.server_address[1]
+        _th256.Thread(target=_srv256.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g256_') as _pd256:
+                _r256 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--window-size=1360,960',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     f'--user-data-dir={_pd256}', '--virtual-time-budget=12000', '--dump-dom',
+                     f'http://127.0.0.1:{_port256}/__g256_e2e.html'],
+                    capture_output=True, text=True, timeout=60
+                )
+            _m256 = re.search(r'<div id="__g256_out__">([\s\S]*?)</div>', _r256.stdout)
+            _res256 = json.loads(_html256.unescape(_m256.group(1))) if _m256 else None
+            if not _res256 or not _res256.get('ok'):
+                g256_issues.append(f"実Chrome E2E G256 失敗: {_res256}")
+        finally:
+            _srv256.shutdown()
+
+    _register_g_e2e(
+        'G256', tags=('flashcards', 'mypage', 'portal', 'dict'),
+        hints=('js/app.js', 'js/smart_dictionary.js', 'js/lesson_hub.js', 'app.html', 'mypage.html', 'teacher_dashboard.html', 'scripts/publish_tts_to_r2.py', 'database/r2_tts_manifest.json'),
+        issues=g256_issues, run_fn=_e2e_run_G256,
+        only_if_static_ok=True,
+        fail_fn=lambda g256_issues=g256_issues: fail("G256: Aランク一括改修(A-1〜A-8/A-9移行例文R2音声/A-11 78課ロードマップ) 実Chrome E2E (FIX-272)", "; ".join(g256_issues[:5])),
+        ok_fn=lambda: ok("G256: Aランク一括改修(A-1活用＆逆活用/A-2欠落関数＆toHiragana重複修正/A-3英訳補足保護/A-4 savedDateソート/A-5 AI貼付ガイド＆プロンプト/A-6パーサー＆長文赤ペン差分＆削除UI＆幽霊通知解消/A-7 studio=1＆未更新フォロー/A-8 Stage13-14台本＆クラウド提出統合/A-9移行例文R2全量配信/A-11 15ステージ78課ロードマップ) 実Chrome E2E OK (FIX-272)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

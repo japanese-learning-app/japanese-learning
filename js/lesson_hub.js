@@ -2391,10 +2391,21 @@
     { label: 'Stage 11 - Lesson 2', url: '11_Stage11/Stage11-Lesson2.html' },
     { label: 'Stage 11 - Lesson 3', url: '11_Stage11/Stage11-Lesson3.html' },
     { label: 'Stage 11 - Lesson 4', url: '11_Stage11/Stage11-Lesson4.html' },
-    { label: 'Stage 12 - Lesson 1〜4（推量・伝聞・最高敬語）', url: '12_Stage12/Stage12-Lesson1.html' },
-    { label: 'Stage 12 - Lesson 2', url: '12_Stage12/Stage12-Lesson2.html' },
-    { label: 'Stage 12 - Lesson 3', url: '12_Stage12/Stage12-Lesson3.html' },
-    { label: 'Stage 12 - Lesson 4', url: '12_Stage12/Stage12-Lesson4.html' },
+    { label: 'Stage 12 - Lesson 1（標識と手順・命令/禁止）', url: '12_Stage12/Stage12-Lesson1.html' },
+    { label: 'Stage 12 - Lesson 2（〜ところだ・〜たばかり）', url: '12_Stage12/Stage12-Lesson2.html' },
+    { label: 'Stage 12 - Lesson 3（〜はずだ・〜のに）', url: '12_Stage12/Stage12-Lesson3.html' },
+    { label: 'Stage 12 - Lesson 4（伝聞〜そうだ・ようだ）', url: '12_Stage12/Stage12-Lesson4.html' },
+    { label: 'Stage 13 - Lesson 1（受身形① 直接受身）', url: '13_Stage13/Stage13-Lesson1.html' },
+    { label: 'Stage 13 - Lesson 2（受身形② 迷惑の受身）', url: '13_Stage13/Stage13-Lesson2.html' },
+    { label: 'Stage 13 - Lesson 3（使役形 〜させる）', url: '13_Stage13/Stage13-Lesson3.html' },
+    { label: 'Stage 13 - Lesson 4（使役受身・〜させていただけませんか）', url: '13_Stage13/Stage13-Lesson4.html' },
+    { label: 'Stage 14 - Lesson 1（敬語全体地図・授受の敬語）', url: '14_Stage14/Stage14-Lesson1.html' },
+    { label: 'Stage 14 - Lesson 2（尊敬語）', url: '14_Stage14/Stage14-Lesson2.html' },
+    { label: 'Stage 14 - Lesson 3（謙譲語・丁重語）', url: '14_Stage14/Stage14-Lesson3.html' },
+    { label: 'Stage 14 - Lesson 4（ビジネス敬語ロールプレイ）', url: '14_Stage14/Stage14-Lesson4.html' },
+    { label: 'Stage 14 - Lesson 5（N4総復習① 暮らし・仕事）', url: '14_Stage14/Stage14-Lesson5.html' },
+    { label: 'Stage 14 - Lesson 6（N4総復習② 動詞・形容詞）', url: '14_Stage14/Stage14-Lesson6.html' },
+    { label: 'Stage 14 - Lesson 7（N4完全卒業テスト）', url: '14_Stage14/Stage14-Lesson7.html' },
     { label: 'JLPT N5 文法マスターテキスト', url: 'jlpt_n5_grammar_textbook.html' },
     { label: 'JLPT N4 文法マスターテキスト', url: 'jlpt_n4_grammar_textbook.html' },
     { label: 'JLPT N3 文法マスターテキスト', url: 'jlpt_n3_grammar_textbook.html' },
@@ -2510,7 +2521,7 @@
     if (root) root.innerHTML = '';
   }
 
-  function buildDiaryRedPenDiffHtml(beforeStr, afterStr) {
+  function buildSingleChunkRedPenDiffHtml(beforeStr, afterStr) {
     const rawBefore = String(beforeStr || '');
     const rawAfter = String(afterStr || '');
     if (!rawBefore) return escapeHtml(rawAfter);
@@ -2521,7 +2532,22 @@
     const m = a.length;
     const n = b.length;
     if (m * n > 60000) {
-      return escapeHtml(rawAfter);
+      // Fallback: prefix/suffix trim + sentence/window diff so long text still highlights edits
+      let p = 0;
+      const minLen = Math.min(m, n);
+      while (p < minLen && a[p] === b[p]) p++;
+      let s = 0;
+      while (s < (minLen - p) && a[m - 1 - s] === b[n - 1 - s]) s++;
+      const preHtml = escapeHtml(a.slice(0, p).join(''));
+      const sufHtml = s > 0 ? escapeHtml(a.slice(m - s).join('')) : '';
+      const midA = a.slice(p, m - s);
+      const midB = b.slice(p, n - s);
+      if (midA.length * midB.length <= 60000) {
+        return preHtml + buildSingleChunkRedPenDiffHtml(midA.join(''), midB.join('')) + sufHtml;
+      }
+      const delH = midA.length ? `<span class="lhr-diff-del">${escapeHtml(midA.join(''))}</span>` : '';
+      const addH = midB.length ? `<span class="lhr-diff-add">${escapeHtml(midB.join(''))}</span>` : '';
+      return preHtml + delH + addH + sufHtml;
     }
     const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
     for (let i = m - 1; i >= 0; i--) {
@@ -2560,6 +2586,39 @@
     while (j < n) addBuf += b[j++];
     flush();
     return out;
+  }
+
+  function buildDiaryRedPenDiffHtml(beforeStr, afterStr) {
+    const rawBefore = String(beforeStr || '');
+    const rawAfter = String(afterStr || '');
+    if (!rawBefore) return escapeHtml(rawAfter);
+    if (!rawAfter) return escapeHtml(rawBefore);
+    if (rawBefore === rawAfter) return escapeHtml(rawAfter);
+    const aLen = Array.from(rawBefore).length;
+    const bLen = Array.from(rawAfter).length;
+    if (aLen * bLen <= 60000) {
+      return buildSingleChunkRedPenDiffHtml(rawBefore, rawAfter);
+    }
+    // Chunk long diaries by paragraphs/lines first, then by Japanese sentence punctuation (FIX-272)
+    const splitChunks = (txt) => {
+      const lines = txt.split(/(\r?\n)/);
+      if (lines.length > 1) return lines;
+      return txt.split(/(?<=[。！？!?])/).filter(Boolean);
+    };
+    const bChunks = splitChunks(rawBefore);
+    const aChunks = splitChunks(rawAfter);
+    if (bChunks.length === 1 && aChunks.length === 1) {
+      return buildSingleChunkRedPenDiffHtml(rawBefore, rawAfter);
+    }
+    const maxLen = Math.max(bChunks.length, aChunks.length);
+    let html = '';
+    for (let k = 0; k < maxLen; k++) {
+      const bc = bChunks[k] || '';
+      const ac = aChunks[k] || '';
+      if (bc === ac) html += escapeHtml(ac);
+      else html += buildSingleChunkRedPenDiffHtml(bc, ac);
+    }
+    return html;
   }
 
   function registerLightboxMedia(src, title, downloadName) {
@@ -3635,21 +3694,74 @@
     document.head.appendChild(st);
   }
 
+  function stripJsonTrailingCommasSafely(jsonText) {
+    // Strip trailing commas before } or ] ONLY outside quoted strings
+    const s = String(jsonText || '');
+    let out = '';
+    let inStr = false;
+    let esc = false;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (inStr) {
+        out += ch;
+        if (esc) { esc = false; }
+        else if (ch === '\\') { esc = true; }
+        else if (ch === '"') { inStr = false; }
+        continue;
+      }
+      if (ch === '"') {
+        inStr = true;
+        out += ch;
+        continue;
+      }
+      if (ch === ',') {
+        let j = i + 1;
+        while (j < s.length && /\s/.test(s[j])) j++;
+        if (j < s.length && (s[j] === '}' || s[j] === ']')) {
+          continue;
+        }
+      }
+      out += ch;
+    }
+    return out;
+  }
+
+  function convertParenRubySafely(text) {
+    const s = String(text || '');
+    if (!s || !/[（(]/.test(s)) return s;
+    // Handle Kanji+okurigana+Kanji(reading) like 飲み会（のみかい） AND Kanji+々 like 時々（ときどき） without grabbing unrelated particles like 日本の本（ほん）
+    return s.replace(/([\u4e00-\u9faf\u3400-\u4dbf\u3005]+(?:[\u3040-\u309f]{1,2}[\u4e00-\u9faf\u3400-\u4dbf\u3005]+)?)[（\(]([\u3040-\u309f\u30a0-\u30ffー]+)[）\)]/g, (full, base, rd) => {
+      const hiraRd = rd.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+      const midMatch = base.match(/^([\u4e00-\u9faf\u3400-\u4dbf\u3005]+)([\u3040-\u309f]{1,2})([\u4e00-\u9faf\u3400-\u4dbf\u3005]+)$/);
+      if (midMatch) {
+        const [, leftK, midHira, rightK] = midMatch;
+        const pos = hiraRd.indexOf(midHira);
+        // Only treat leftK+midHira+rightK as one ruby target if midHira occurs inside reading with room on both sides
+        if (pos > 0 && pos + midHira.length < hiraRd.length) {
+          return `<ruby>${base}<rt>${rd}</rt></ruby>`;
+        }
+        return `${leftK}${midHira}<ruby>${rightK}<rt>${rd}</rt></ruby>`;
+      }
+      return `<ruby>${base}<rt>${rd}</rt></ruby>`;
+    });
+  }
+
   function parseTeacherPayload(rawText) {
-    let txt = String(rawText || '').trim();
+    let txt = String(rawText || '').replace(/^\uFEFF/, '').trim();
     if (!txt) return { title: '', teacherComment: '', vocab: [], grammar: [], parseError: '' };
 
-    // Strip markdown code fences (e.g. ```json ... ```) if teacher copied them with the block
-    const fenceMatch = txt.match(/```(?:json|JSON|tsv|TSV)?\s*\n([\s\S]*?)```/);
+    // Strip markdown code fences (if multiple blocks exist, prefer the JSON block containing vocab/grammar/corrections)
+    const allFences = Array.from(txt.matchAll(/```(?:json|JSON|tsv|TSV)?\s*\n([\s\S]*?)```/g));
     const hadJsonFence = /```(?:json|JSON)\b/.test(txt);
-    if (fenceMatch && fenceMatch[1]) {
-      txt = fenceMatch[1].trim();
+    if (allFences.length > 0) {
+      const bestFence = allFences.find(m => /"(?:vocab|corrections|grammar)"\s*:/.test(m[1] || '')) || allFences[0];
+      if (bestFence && bestFence[1]) txt = bestFence[1].trim();
     }
 
     const looksLikeJson = hadJsonFence
       || txt.startsWith('{')
       || txt.startsWith('[')
-      || /"(?:vocab|corrections|grammar|title|teacherComment|examples|noteJa)"\s*:/.test(txt);
+      || /["“](?:vocab|corrections|grammar|title|teacherComment|examples|noteJa)["”]\s*:/.test(txt);
 
     if (looksLikeJson) {
       const tryParseJson = (s) => {
@@ -3669,9 +3781,14 @@
 
       let parsed = tryParseJson(candidate);
       if (!parsed) {
-        // Auto-repair harmless trailing commas before } or ]
-        const noTrailing = candidate.replace(/,\s*([}\]])/g, '$1');
+        // Safe trailing-comma repair (never modifies inside strings)
+        const noTrailing = stripJsonTrailingCommasSafely(candidate);
         parsed = tryParseJson(noTrailing);
+        if (!parsed && /[“”]/.test(noTrailing)) {
+          // Repair smart curly quotes copied from Notes/Docs
+          const repairedQuotes = stripJsonTrailingCommasSafely(noTrailing.replace(/[“”]/g, '"'));
+          parsed = tryParseJson(repairedQuotes);
+        }
       }
 
       if (!parsed || typeof parsed !== 'object') {
@@ -3688,9 +3805,23 @@
       if (obj && (Array.isArray(obj.vocab) || Array.isArray(obj.corrections) || Array.isArray(obj.grammar))) {
         const vocab = (obj.vocab || []).map(v => {
           if (!v || typeof v !== 'object') return null;
-          const exArr = Array.isArray(v.examples) ? v.examples : (v.exampleJa ? [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }] : []);
+          const rawExArr = Array.isArray(v.examples)
+            ? v.examples
+            : (v.exampleJa ? [{ jp: v.exampleJa, native: v.exampleTrans || '', en: '' }] : []);
+          const exArr = rawExArr.map(ex => {
+            if (!ex || typeof ex !== 'object') return null;
+            const jpStr = String(ex.jp || ex.ja || '').trim();
+            if (!jpStr) return null;
+            return {
+              jp: jpStr,
+              native: String(ex.native || ex.trans || '').trim(),
+              en: String(ex.en || '').trim()
+            };
+          }).filter(Boolean);
           const firstEx = exArr[0] || {};
-          const exTrans = firstEx.native ? (firstEx.en ? `${firstEx.native} (${firstEx.en})` : firstEx.native) : (firstEx.en || v.exampleTrans || '');
+          const exTrans = firstEx.native
+            ? (firstEx.en && firstEx.en !== firstEx.native ? `${firstEx.native} (${firstEx.en})` : firstEx.native)
+            : (firstEx.en || v.exampleTrans || '');
           return {
             word: String(v.word || '').trim(),
             reading: String(v.reading || v.word || '').trim(),
@@ -3712,8 +3843,8 @@
         const grammar = rawCorr.map(g => {
           if (!g || typeof g !== 'object') return null;
           return {
-            wrong: String(g.wrong || '').trim(),
-            correct: String(g.correct || '').trim(),
+            wrong: String(g.wrong || g.before || '').trim(),
+            correct: String(g.correct || g.after || '').trim(),
             whyJa: String(g.whyJa || '').trim(),
             whySub: String(g.whyNative || g.whySub || '').trim()
           };
@@ -3829,14 +3960,34 @@
 
   // ---- Parse TSV / Pipe Lines into Lesson Vocab Array ----
   function parseTeacherVocabInput(rawText) {
-    const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const lines = String(rawText || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     const results = [];
+    const splitNativeAndEn = (mCol) => {
+      const s = String(mCol || '').trim();
+      const pm = s.match(/^(.*?)[（\(]([a-zA-Z0-9\s,.'\/;:!?-]+)[）\)]$/);
+      if (pm && /[^\x00-\x7F]/.test(pm[1])) {
+        return { native: pm[1].trim(), en: pm[2].trim() };
+      }
+      return { native: s, en: s };
+    };
+    const isPureKanaReading = (s) => /^[\u3040-\u309F\u30A0-\u30FFー・\s〜~]+$/.test(String(s || '').trim());
+
     for (const line of lines) {
-      if (/^(単語|Word|#|\|?\s*[-:]+\s*\|)/i.test(line)) continue;
-      const cols = line.includes('\t')
-        ? line.split('\t').map(s => s.trim())
-        : (line.includes('|') ? line.split('|').map(s => s.trim()).filter(Boolean) : [line]);
+      // Skip markdown divider rows like | --- | --- |
+      if (/^\|?\s*[-:]+\s*(?:\|\s*[-:]+\s*)+\|?$/.test(line)) continue;
+      let cols;
+      if (line.includes('\t')) {
+        cols = line.split('\t').map(s => s.trim());
+      } else if (line.includes('|')) {
+        // Preserve empty inner pipe cells (only strip outer leading/trailing pipe)
+        const stripped = line.replace(/^\|/, '').replace(/\|$/, '');
+        cols = stripped.split('|').map(s => s.trim());
+      } else {
+        cols = [line];
+      }
       if (!cols[0]) continue;
+      // Safe header row skip: exact header tokens only (NEVER drops real words like 単語帳 or WordPress!)
+      if (/^(?:単語|語彙|表現|日本語|見出し語|word|term|vocabulary|japanese|#|no\.?)$/i.test(cols[0])) continue;
 
       // Support "髪がボサボサ（かみがぼさぼさ）" in col 0 OR separate reading column
       let word = cols[0];
@@ -3855,26 +4006,42 @@
 
       if (cols.length >= 5) {
         // Antigravity 5-col TSV: [0]日本語(読み) [1]母国語(英語) [2]日本語例文 [3]例文訳 [4]関連語・使い分け
-        const mCol = cols[1] || '';
-        const pm = mCol.match(/^(.*?)[（\(]([a-zA-Z0-9\s,.'\/-]+)[）\)]$/);
-        if (pm && /[^\x00-\x7F]/.test(pm[1])) {
-          native = pm[1].trim();
-          en = pm[2].trim();
-        } else {
-          native = mCol;
-          en = mCol;
-        }
-        exampleJa = (cols[2] || '').replace(/([\u4e00-\u9faf\u3400-\u4dbf]+)[（\(]([\u3040-\u309f]+)[）\)]/g, '<ruby>$1<rt>$2</rt></ruby>');
+        const splitM = splitNativeAndEn(cols[1]);
+        native = splitM.native;
+        en = splitM.en;
+        exampleJa = convertParenRubySafely(cols[2] || '');
         exampleTrans = cols[3] || '';
-        nuance = cols.slice(4).join(' ');
+        nuance = cols.slice(4).filter(Boolean).join(' ');
       } else if (cols.length === 4) {
-        // 4-col table: [0]単語 [1]読み [2]母国語訳 [3]英語訳
-        if (!reading) reading = cols[1];
-        native = cols[2] || '';
-        en = cols[3] || '';
+        if (!reading && isPureKanaReading(cols[1])) {
+          // 4-col table: [0]単語 [1]読み [2]母国語訳 [3]英語訳
+          reading = cols[1];
+          native = cols[2] || '';
+          en = cols[3] || '';
+        } else {
+          // 4-col TSV without nuance: [0]単語(読み) [1]訳語 [2]日本語例文 [3]例文訳
+          const splitM = splitNativeAndEn(cols[1]);
+          native = splitM.native;
+          en = splitM.en;
+          exampleJa = convertParenRubySafely(cols[2] || '');
+          exampleTrans = cols[3] || '';
+        }
+      } else if (cols.length === 3) {
+        if (!reading && isPureKanaReading(cols[1])) {
+          // 3-col Taiwan table: [0]単語 [1]読み [2]訳語
+          reading = cols[1];
+          const splitM = splitNativeAndEn(cols[2]);
+          native = splitM.native;
+          en = (splitM.en !== splitM.native) ? splitM.en : '';
+        } else {
+          // 3-col: [0]単語(読み) [1]母国語訳 [2]英語訳
+          native = cols[1] || '';
+          en = cols[2] || '';
+        }
       } else {
-        native = cols[1] || '';
-        en = cols[2] || '';
+        const splitM = splitNativeAndEn(cols[1] || '');
+        native = splitM.native;
+        en = splitM.en;
       }
 
       results.push({
@@ -4305,10 +4472,12 @@
       }
     }
 
-    if (!selectedReviewId || !filteredReviews.find(r => r.id === selectedReviewId)) {
+    if (selectedReviewId === '__none__') {
+      // Preserve explicit empty-date selection so teacher can reach "Create note for this date" CTA (FIX-272)
+    } else if (!selectedReviewId || !filteredReviews.find(r => r.id === selectedReviewId)) {
       selectedReviewId = filteredReviews[0] ? filteredReviews[0].id : null;
     }
-    const currentRev = filteredReviews.find(r => r.id === selectedReviewId) || null;
+    const currentRev = (selectedReviewId === '__none__') ? null : (filteredReviews.find(r => r.id === selectedReviewId) || null);
     const isReviewSectionVisible = container && container.style.display !== 'none';
     if (isReviewSectionVisible && currentRev && currentRev.id && studentId) {
       try {
@@ -4350,15 +4519,27 @@
 
     let mainRightHtml = '';
     if (!currentRev) {
+      const isEmptyCalendarPick = (selectedReviewId === '__none__' && !!calendarSelectedDate);
       mainRightHtml = `
         <div class="lh-empty-box">
-          <div style="font-size:1.02rem; font-weight:800; color:#283655; margin-bottom:6px;">${en ? `No lesson review notes for ${escapeHtml(profile.name)} yet` : `${escapeHtml(profile.name)} さん専用の授業復習ノートはまだありません`}</div>
-          <div style="font-size:0.85rem; color:#667085;">${en ? `Notes saved by your teacher for ${escapeHtml(profile.name)} after class will appear here.` : `他の生徒の単語やサンプルが混ざることはありません。先生画面から ${escapeHtml(profile.name)} さんを選んで保存すると、このページだけに表示されます。`}</div>
-          ${(isRealTeacher() && calendarSelectedDate) ? `
-            <button type="button" class="lh-primary-btn" style="margin-top:14px;" onclick="window.LessonHub.startNewNoteForDate('${escapeHtml(calendarSelectedDate)}')">
-              ＋ ${escapeHtml(calendarSelectedDate)} の復習ノートを作成する
-            </button>
-          ` : ''}
+          <div style="font-size:1.02rem; font-weight:800; color:#283655; margin-bottom:6px;">${isEmptyCalendarPick
+            ? (en ? `No review note for ${escapeHtml(calendarSelectedDate)}` : `${escapeHtml(calendarSelectedDate)} の復習ノートはまだありません`)
+            : (en ? `No lesson review notes for ${escapeHtml(profile.name)} yet` : `${escapeHtml(profile.name)} さん専用の授業復習ノートはまだありません`)}</div>
+          <div style="font-size:0.85rem; color:#667085;">${isEmptyCalendarPick
+            ? (en ? 'Pick another highlighted date on the calendar, or return to all notes.' : 'カレンダーの別の日付を選ぶか、この日の新しい復習ノートを作成できます。')
+            : (en ? `Notes saved by your teacher for ${escapeHtml(profile.name)} after class will appear here.` : `他の生徒の単語やサンプルが混ざることはありません。先生画面から ${escapeHtml(profile.name)} さんを選んで保存すると、このページだけに表示されます。`)}</div>
+          <div style="margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+            ${(isRealTeacher() && calendarSelectedDate) ? `
+              <button type="button" class="lh-primary-btn" onclick="window.LessonHub.startNewNoteForDate('${escapeHtml(calendarSelectedDate)}')">
+                ＋ ${escapeHtml(calendarSelectedDate)} の復習ノートを作成する
+              </button>
+            ` : ''}
+            ${isEmptyCalendarPick ? `
+              <button type="button" class="lhr-btn-outline" onclick="window.LessonHub.clearCalendarDateFilter()">
+                ${en ? 'Show all notes' : '全日程に戻る'}
+              </button>
+            ` : ''}
+          </div>
         </div>`;
     } else {
       const vList = currentRev.vocab || [];
@@ -4794,7 +4975,8 @@
     activeHomeworkSubTab = isTasks ? 'tasks' : 'diary';
 
     const badgeEl = document.getElementById('tab-homework-badge');
-    const totalPendingBadge = pendingCount + pendingDiaryCount;
+    // For students, submitted diaries awaiting teacher review are NOT incomplete homework tasks (FIX-272)
+    const totalPendingBadge = isTeacher ? (pendingCount + pendingDiaryCount) : pendingCount;
     if (badgeEl) {
       badgeEl.textContent = totalPendingBadge;
       badgeEl.style.display = (totalPendingBadge > 0 && isLessonHubAllowedForCurrentViewer()) ? 'inline-flex' : 'none';
@@ -4951,6 +5133,7 @@
                           <span>${isOpen ? (en ? 'Close quiz' : 'クイズを閉じる') : (en ? 'Start quiz' : 'クイズを開く')}</span>
                           ${isOpen ? LH_LINE_ICONS.chevDown : LH_LINE_ICONS.arrowRight}
                         </button>
+                        ${isTeacher ? `<button type="button" class="lhr-btn-ghost" style="color:#B42318;padding:6px 8px;" title="宿題を削除" onclick="window.LessonHub.deleteHomeworkItem('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.trash}</button>` : ''}
                       </div>
                     </div>
                     ${isOpen ? `
@@ -5011,6 +5194,7 @@
                         <button type="button" class="${hw.completed ? 'lhr-btn-ghost' : 'lhr-btn-primary'}" onclick="window.LessonHub.toggleHomeworkCompleted('${escapeHtml(hw.id)}')">
                           ${LH_LINE_ICONS.check}<span>${hw.completed ? (en ? 'Done' : '完了済み') : (en ? 'Mark done' : '完了にする')}</span>
                         </button>
+                        ${isTeacher ? `<button type="button" class="lhr-btn-ghost" style="color:#B42318;padding:6px 8px;" title="宿題を削除" onclick="window.LessonHub.deleteHomeworkItem('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.trash}</button>` : ''}
                       </div>
                     </div>
                   </div>
@@ -5033,6 +5217,7 @@
                       <button type="button" class="lhr-btn-outline" onclick="window.LessonHub.switchHomeworkSubTab('diary')">
                         ${LH_LINE_ICONS.edit}<span>${en ? 'Write Diary' : '日記を書く'}</span>${LH_LINE_ICONS.arrowRight}
                       </button>
+                      ${isTeacher ? `<button type="button" class="lhr-btn-ghost" style="color:#B42318;padding:6px 8px;" title="宿題を削除" onclick="window.LessonHub.deleteHomeworkItem('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.trash}</button>` : ''}
                     </div>
                   </div>
                 </div>
@@ -5343,11 +5528,18 @@
                     ` : ''}
 
                     ${isTeacher ? `
-                      <div style="padding-top:9px; border-top:1px solid #EEF2F7; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-                        ${d.photoDataUrl ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.openDiaryInWhiteboard('${didEsc}')">${LH_LINE_ICONS.edit}<span>${en ? 'Annotate on Whiteboard' : '黒板で赤ペン添削'}</span></button>` : ''}
-                        <button type="button" class="${isReviewed ? 'lhr-btn-ghost' : 'lhr-btn-primary'}" onclick="window.LessonHub.openInlineDiaryEditor('${didEsc}')">${isReviewed ? (en ? 'Edit Correction' : '添削・コメントを編集') : (en ? 'Correct & Reply' : '添削・コメントを入力')}</button>
+                      <div style="padding-top:9px; border-top:1px solid #EEF2F7; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="lhr-btn-ghost" style="color:#B42318; font-size:12px;" onclick="window.LessonHub.deleteDiaryEntry('${didEsc}')">${LH_LINE_ICONS.trash}<span>${en ? 'Delete' : '削除'}</span></button>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                          ${d.photoDataUrl ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.openDiaryInWhiteboard('${didEsc}')">${LH_LINE_ICONS.edit}<span>${en ? 'Annotate on Whiteboard' : '黒板で赤ペン添削'}</span></button>` : ''}
+                          <button type="button" class="${isReviewed ? 'lhr-btn-ghost' : 'lhr-btn-primary'}" onclick="window.LessonHub.openInlineDiaryEditor('${didEsc}')">${isReviewed ? (en ? 'Edit Correction' : '添削・コメントを編集') : (en ? 'Correct & Reply' : '添削・コメントを入力')}</button>
+                        </div>
                       </div>
-                    ` : ''}
+                    ` : (!isReviewed ? `
+                      <div style="padding-top:8px; border-top:1px solid #EEF2F7; display:flex; justify-content:flex-end;">
+                        <button type="button" class="lhr-btn-ghost" style="color:#B42318; font-size:12px;" onclick="window.LessonHub.deleteDiaryEntry('${didEsc}')">${LH_LINE_ICONS.trash}<span>${en ? 'Withdraw / Delete' : '取り消して削除'}</span></button>
+                      </div>
+                    ` : '')}
                   </div>
                 </article>
               `;
@@ -6401,7 +6593,7 @@
       setCls('wb-tool-tbox', 'active', tool === 'tbox');
       setCls('wb-tool-eraser', 'active', tool === 'eraser');
       setCls('wb-tool-pen-black', 'active', (tool === 'pen' || tool === 'text' || tool === 'tbox') && penCol === '#1e1f26');
-      setCls('wb-tool-pen-red', 'active', (tool === 'pen' || tool === 'text' || tool === 'tbox') && penCol === '#d64f72');
+      setCls('wb-tool-pen-red', 'active', (tool === 'pen' || tool === 'text' || tool === 'tbox') && (penCol === '#d64f72' || penCol === '#e11d48'));
       setCls('wb-tool-pen-blue', 'active', (tool === 'pen' || tool === 'text' || tool === 'tbox') && penCol === '#2e6f9e');
       const lbl = document.getElementById('wb-mode-label');
       if (lbl) {
@@ -6674,8 +6866,17 @@
       const gWhy = (document.getElementById('ts-gram-why')?.value || '').trim();
       const includeWb = !!document.getElementById('ts-include-wb')?.checked;
 
-      const parsedVocab = parseTeacherVocabInput(tsvVal);
-      const grammarList = (gWrong && gCorrect) ? [{ wrong: gWrong, correct: gCorrect, whyJa: gWhy || '自然な表現への言い換えポイントです。', whySub: '' }] : [];
+      // Support both JSON and 5-col/3-col TSV seamlessly via parseTeacherPayload (FIX-272)
+      const parsedPayload = parseTeacherPayload(tsvVal);
+      if (parsedPayload && parsedPayload.parseError) {
+        showHubToast('⚠️ ' + parsedPayload.parseError, 'error');
+        return;
+      }
+      const parsedVocab = (parsedPayload && Array.isArray(parsedPayload.vocab)) ? parsedPayload.vocab : [];
+      const grammarList = (parsedPayload && Array.isArray(parsedPayload.grammar)) ? parsedPayload.grammar.slice() : [];
+      if (gWrong && gCorrect) {
+        grammarList.push({ wrong: gWrong, correct: gCorrect, whyJa: gWhy || '自然な表現への言い換えポイントです。', whySub: '' });
+      }
       const boards = includeWb ? (await mainWhiteboard.exportAllNonEmptyPagesAsync()) : [];
 
       if (parsedVocab.length === 0 && grammarList.length === 0 && boards.length === 0) {
@@ -6683,11 +6884,13 @@
         return;
       }
 
-      const autoTitle = titleVal || (parsedVocab.slice(0, 3).map(v => v.word).join('・') || `${dateVal} のレッスン復習`);
+      const autoTitle = titleVal || normalizeDisplayTitle(parsedPayload && parsedPayload.title) || (parsedVocab.slice(0, 3).map(v => v.word).join('・') || `${dateVal} のレッスン復習`);
       const newRev = {
         id: 'rev_' + Date.now(),
         date: dateVal,
         title: autoTitle,
+        entryKind: (parsedVocab.length > 0 || grammarList.length > 0 || (parsedPayload && parsedPayload.teacherComment)) ? 'review' : 'board',
+        teacherComment: (parsedPayload && parsedPayload.teacherComment) ? String(parsedPayload.teacherComment).trim() : '',
         tags: parsedVocab.slice(0, 4).map(v => v.word),
         vocab: parsedVocab,
         grammar: grammarList,
@@ -6715,27 +6918,56 @@
           }).catch(() => {});
       }
 
-      // Hybrid Auto-Add check!
+      // Hybrid Auto-Add check with batched cloud sync (FIX-272: avoids N parallel Firestore PATCHes)
       let autoAddedMsg = '';
       if (isAutoAddClassMylistEnabled(stId) && parsedVocab.length > 0) {
         let count = 0;
-        parsedVocab.forEach(v => {
-          if (addWordToStudentClassMylist(stId, v, dateVal).added) count++;
-        });
+        const addedCardIds = [];
+        _batchDeferCardCloudSync = true;
+        try {
+          parsedVocab.forEach(v => {
+            const r = addWordToStudentClassMylist(stId, v, dateVal);
+            if (r && r.cardId) addedCardIds.push(r.cardId);
+            if (r && r.added) count++;
+          });
+        } finally {
+          _batchDeferCardCloudSync = false;
+        }
+        if (window.UserProgress && typeof window.UserProgress.syncToCloud === 'function') {
+          window.UserProgress.syncToCloud(stId, { forceDeltaCardIds: addedCardIds });
+        }
+        if (window.UserProgress && typeof window.UserProgress.broadcastMylistChange === 'function') {
+          try { window.UserProgress.broadcastMylistChange(stId, false); } catch (e) {}
+        }
         autoAddedMsg = `（自動追加ONのため ${count} 語を『授業で習った言葉』へ自動登録しました！）`;
       }
 
-      // Auto-generate a quick homework quiz if vocab >= 2
+      // Auto-generate a quick homework quiz if vocab >= 2 (randomized answer position! FIX-272)
       if (parsedVocab.length >= 2) {
         const hwList = getHomeworkList(stId);
-        const quizQuestions = parsedVocab.slice(0, 4).map((v, idx, arr) => {
-          const distractors = arr.filter((_, i) => i !== idx).map(x => x.word);
-          while (distractors.length < 3) distractors.push(['割り勘', '習い事', '待受', '同居'][distractors.length]);
+        const allPoolWords = parsedVocab.map(x => x.word).filter(Boolean);
+        const fallbackDistractors = ['割り勘', '習い事', '待受', '同居', '予定', '相談'];
+        const quizQuestions = parsedVocab.slice(0, 4).map((v, idx) => {
+          const others = allPoolWords.filter(w => w !== v.word);
+          const distractors = [];
+          others.forEach(w => { if (!distractors.includes(w) && distractors.length < 3) distractors.push(w); });
+          for (const fb of fallbackDistractors) {
+            if (distractors.length >= 3) break;
+            if (fb !== v.word && !distractors.includes(fb)) distractors.push(fb);
+          }
           const choices = [v.word, ...distractors.slice(0, 3)];
+          // Fisher-Yates shuffle so answer index is randomized across A/B/C/D (never hardcoded to 0)
+          for (let ci = choices.length - 1; ci > 0; ci--) {
+            const rj = Math.floor(Math.random() * (ci + 1));
+            const tmp = choices[ci];
+            choices[ci] = choices[rj];
+            choices[rj] = tmp;
+          }
+          const answerIdx = choices.indexOf(v.word);
           return {
             q: `次の意味を表す日本語はどれですか？「${v.native || v.en}」`,
             choices: choices,
-            answer: 0,
+            answer: answerIdx >= 0 ? answerIdx : 0,
             explain: `正解は「${v.word}（${v.reading}）」です。`
           };
         });
@@ -7041,7 +7273,7 @@
     submitStudentDiary() {
       const stId = getTargetStudentId();
       const nowIso = new Date().toISOString();
-      const dateStr = nowIso.slice(0, 10);
+      const dateStr = getLocalIsoDate();
       let entry = null;
 
       if (activeDiaryInputMode === 'photo') {
@@ -7145,8 +7377,9 @@
         mainWhiteboard.resetAllPagesForStudentSwitch();
       }
       mainWhiteboard.tool = 'pen';
-      mainWhiteboard.color = '#E11D48';
-      mainWhiteboard.penColor = '#E11D48';
+      mainWhiteboard.color = '#D64F72';
+      mainWhiteboard.penColor = '#D64F72';
+      if (typeof this.syncWbToolbarUi === 'function') this.syncWbToolbarUi();
       if (isPrivateR2Key(d.photoDataUrl) && window.TabitoPlatformV2 && typeof window.TabitoPlatformV2.resolveSignedMediaUrls === 'function') {
         window.TabitoPlatformV2.resolveSignedMediaUrls([d.photoDataUrl]).then((map) => {
           const signed = map && map[d.photoDataUrl];
@@ -7245,6 +7478,44 @@
       }
       renderAllHubViews();
       showHubToast('赤ペン添削画像とコメントを生徒の日記帳へ返却しました');
+    },
+
+    deleteHomeworkItem(hwId, skipConfirm) {
+      if (!isRealTeacher() && !isTeacherModeActive()) return { ok: false };
+      const stId = getTargetStudentId();
+      const hwList = getHomeworkList(stId);
+      const target = hwList.find(h => h && String(h.id) === String(hwId));
+      if (!target) return { ok: false };
+      if (!skipConfirm && typeof window.confirm === 'function') {
+        const label = stripLeadingDecorEmoji(target.title || 'この宿題');
+        if (!window.confirm(`宿題「${label}」を削除しますか？`)) return { ok: false };
+      }
+      const nextList = hwList.filter(h => !(h && String(h.id) === String(hwId)));
+      saveHomeworkList(stId, nextList);
+      renderAllHubViews();
+      showHubToast('宿題を削除しました');
+      return { ok: true };
+    },
+
+    deleteDiaryEntry(diaryId, skipConfirm) {
+      const stId = getTargetStudentId();
+      const diaries = getDiaries(stId);
+      const target = diaries.find(d => d && String(d.id) === String(diaryId));
+      if (!target) return { ok: false };
+      const isTeacher = isRealTeacher() || isTeacherModeActive();
+      if (!isTeacher && target.status === 'reviewed') {
+        showHubToast('⚠️ 添削済みの日記は削除できません', 'error');
+        return { ok: false };
+      }
+      if (!skipConfirm && typeof window.confirm === 'function') {
+        if (!window.confirm('この日記を削除しますか？')) return { ok: false };
+      }
+      delete inlineDiaryEditState[String(diaryId)];
+      const nextDiaries = diaries.filter(d => !(d && String(d.id) === String(diaryId)));
+      saveDiaries(stId, nextDiaries);
+      renderAllHubViews();
+      showHubToast('日記を削除しました');
+      return { ok: true };
     },
 
     openInlineDiaryEditor(diaryId) {
@@ -7862,8 +8133,11 @@
           }
           nextVocab = parsed.vocab || [];
           nextGrammar = parsed.grammar || [];
-          if (parsed.title !== undefined) nextTitle = normalizeDisplayTitle(parsed.title);
-          if (parsed.teacherComment !== undefined) nextComment = String(parsed.teacherComment || '').trim();
+          // Preserve Basic tab title/comment when pasted JSON omits them or leaves them empty (FIX-272)
+          const parsedCleanTitle = normalizeDisplayTitle(parsed.title);
+          if (parsedCleanTitle) nextTitle = parsedCleanTitle;
+          const parsedCleanComment = String(parsed.teacherComment || '').trim();
+          if (parsedCleanComment) nextComment = parsedCleanComment;
         }
 
         const allExisting = getStoredReviewsOnly(sid, false);
@@ -7885,6 +8159,25 @@
           delete updated._isStaticMigrated;
           allExisting[idx] = updated;
           const cloudPromise = saveReviews(sid, allExisting);
+          // Sync added/edited vocab into student's Class My List & Flashcards (FIX-272)
+          if (nextVocab.length > 0 && isAutoAddClassMylistEnabled(sid)) {
+            const addedCardIds = [];
+            _batchDeferCardCloudSync = true;
+            try {
+              nextVocab.forEach(v => {
+                const resC = addWordToStudentClassMylist(sid, v, nextDate);
+                if (resC && resC.cardId) addedCardIds.push(resC.cardId);
+              });
+            } finally {
+              _batchDeferCardCloudSync = false;
+            }
+            if (window.UserProgress && typeof window.UserProgress.syncToCloud === 'function') {
+              window.UserProgress.syncToCloud(sid, { forceDeltaCardIds: addedCardIds });
+            }
+            if (window.UserProgress && typeof window.UserProgress.broadcastMylistChange === 'function') {
+              try { window.UserProgress.broadcastMylistChange(sid, false); } catch (e) {}
+            }
+          }
           if (nextVocab.length > 0 && window.SmartDictionary && typeof window.SmartDictionary.harvestLessonVocabulary === 'function') {
             window.SmartDictionary.harvestLessonVocabulary(nextVocab, { source: 'teacher_inline_edit' });
           }
