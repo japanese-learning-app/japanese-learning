@@ -3673,7 +3673,8 @@ window.addEventListener('load', () => {
             def log_message(self, *a): pass
             def do_GET(self):
                 if self.path.split('?')[0] == '/jlpt_n1_vocab_quiz.html':
-                    _raw = read_text('jlpt_n1_vocab_quiz.html').replace('</body>', _g50_inject, 1).encode('utf-8')
+                    _tboot50 = '<script>try{localStorage.setItem("haku_teacher_session","true");localStorage.setItem("haku_teacher_preview_mode","teacher");localStorage.setItem("haku_teacher_student_view_mode","false");}catch(e){}</script>'
+                    _raw = read_text('jlpt_n1_vocab_quiz.html').replace('<head>', '<head>' + _tboot50, 1).replace('</body>', _g50_inject, 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
                 super().do_GET()
         _srv50 = socketserver.TCPServer(('127.0.0.1', 0), _G50Handler)
@@ -7023,7 +7024,11 @@ window.addEventListener('load', () => {
             def do_GET(self):
                 _pth = self.path.split('?')[0]
                 if _pth in _g132_scripts:
-                    _raw = read_text(_pth.lstrip('/')).replace('</body>', _g132_scripts[_pth], 1).encode('utf-8')
+                    _txt132 = read_text(_pth.lstrip('/'))
+                    if _pth in ('/business_keigo.html', '/jlpt_n2_reading.html'):
+                        _tboot132 = '<script>try{localStorage.setItem("haku_teacher_session","true");localStorage.setItem("haku_teacher_preview_mode","teacher");localStorage.setItem("haku_teacher_student_view_mode","false");localStorage.setItem("haku_teacher_ui_lang","en");}catch(e){}</script>'
+                        _txt132 = _txt132.replace('<head>', '<head>' + _tboot132, 1)
+                    _raw = _txt132.replace('</body>', _g132_scripts[_pth], 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
                 super().do_GET()
         _srv132 = socketserver.TCPServer(('127.0.0.1', 0), _G132Handler)
@@ -11430,7 +11435,7 @@ window.addEventListener('load', function(){
     )
 
     # -----------------------------------------------------------------
-    # [G162] 教材画面(textbooks.html) Basic Steps(78)・JLPT文法・ビジネス敬語を公開維持＆未完成3コース(日常会話・旅行・議論)を『準備中』押下不可へ統一＋実Chrome E2E (FIX-178→FIX-250更新)
+    # [G162] 教材画面(textbooks.html) Basic Steps(78)・JLPT文法を公開維持＆生徒向け未公開4コース(日常会話・旅行・議論・ビジネス敬語)を『準備中』押下不可へ統一＋実Chrome E2E (FIX-178→FIX-276更新)
     # -----------------------------------------------------------------
     g162_issues = []
     _tb162 = read_text('textbooks.html')
@@ -11440,15 +11445,13 @@ window.addEventListener('load', function(){
         "key: 'daily', cat: 'daily', comingSoon: true,",
         "key: 'travel', cat: 'travel', comingSoon: true,",
         "key: 'discussion', cat: 'discussion', comingSoon: true,",
-        "key: 'business', cat: 'daily',",
+        "key: 'business', cat: 'daily', teacherOnly: true,",
         '.catalog-card.is-coming-soon {',
         '.catalog-cs-badge {',
         'FIX-178',
     ):
         if _tok162 not in _tb162:
-            g162_issues.append(f"textbooks.html にFIX-178/FIX-250必須要素 '{_tok162}' が欠落しています")
-    if "key: 'business', cat: 'daily', comingSoon: true," in _tb162:
-        g162_issues.append("textbooks.html のビジネス・敬語(business)がまだ comingSoon: true のままです (FIX-250)")
+            g162_issues.append(f"textbooks.html にFIX-178/FIX-276必須要素 '{_tok162}' が欠落しています")
 
     def _e2e_run_G162(g162_issues=g162_issues):
         import http.server as _hs162, socketserver as _ss162, threading as _th162, html as _html162
@@ -11459,11 +11462,11 @@ window.addEventListener('load', function(){
           setTimeout(() => {
             const out = { errs: window.__g162Errs, ok: false, live: {}, soon: {} };
             try {
-              ['kana', 'basic-n5', 'basic-n4', 'jlpt', 'business'].forEach(k => {
+              ['kana', 'basic-n5', 'basic-n4', 'jlpt'].forEach(k => {
                 const el = document.querySelector(`[data-catalog-key="${k}"]`);
                 out.live[k] = !!(el && !el.disabled && !el.classList.contains('is-coming-soon') && getComputedStyle(el).pointerEvents !== 'none');
               });
-              ['daily', 'travel', 'discussion'].forEach(k => {
+              ['daily', 'travel', 'discussion', 'business'].forEach(k => {
                 const el = document.querySelector(`[data-catalog-key="${k}"]`);
                 const badge = el ? el.querySelector('.catalog-cs-badge') : null;
                 out.soon[k] = !!(
@@ -11474,8 +11477,9 @@ window.addEventListener('load', function(){
                   badge && /Coming Soon|準備中/.test((badge.textContent || '').trim())
                 );
               });
-              // Calling openCatalogCard on a comingSoon course must NOT enter detail view
+              // Calling openCatalogCard on a comingSoon / student-private course must NOT enter detail view
               openCatalogCard('daily');
+              openCatalogCard('business');
               out.stayedOnCatalog = !document.getElementById('catalog-home-view').classList.contains('is-hidden-view');
               // Check Stage footer buttons inside Basic Steps (78) list are disabled coming-soon
               const sel = document.getElementById('catalog-cat-select');
@@ -11517,8 +11521,8 @@ window.addEventListener('load', function(){
                 _m = re.search(r'<div id="__g162_res__">([\s\S]*?)</div>', _r.stdout)
                 _res162 = json.loads(_html162.unescape(_m.group(1))) if _m else None
                 if (not _res162 or not _res162.get('ok') or _res162.get('errs')
-                    or not all(_res162.get('live', {}).get(k) for k in ('kana', 'basic-n5', 'basic-n4', 'jlpt', 'business'))
-                    or not all(_res162.get('soon', {}).get(k) for k in ('daily', 'travel', 'discussion'))
+                    or not all(_res162.get('live', {}).get(k) for k in ('kana', 'basic-n5', 'basic-n4', 'jlpt'))
+                    or not all(_res162.get('soon', {}).get(k) for k in ('daily', 'travel', 'discussion', 'business'))
                     or not _res162.get('stayedOnCatalog')
                     or not _res162.get('allCcfComingSoon')
                     or _res162.get('overflow', 99) > 2):
@@ -11529,8 +11533,8 @@ window.addEventListener('load', function(){
         'G162', tags=('textbooks',), hints=(),
         issues=g162_issues, run_fn=_e2e_run_G162,
         only_if_static_ok=True,
-        fail_fn=lambda g162_issues=g162_issues: fail("G162: 教材画面 公開コース(Basic78/JLPT/ビジネス敬語)解放＆未完成3コース『準備中』押下不可統一＋実Chrome E2E (FIX-178/FIX-250)", "; ".join(g162_issues[:5])),
-        ok_fn=lambda: ok("G162: 教材画面(textbooks.html↔public同期) Basic Steps(78)3枚＋JLPT文法＋ビジネス敬語(business_keigo.html)を公開維持・日常会話/旅行と日本生活/ディスカッションの3カード＆Stageフッター＆プルダウンを『準備中』押下不可(is-coming-soon / disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-178/FIX-250)"),
+        fail_fn=lambda g162_issues=g162_issues: fail("G162: 教材画面 公開コース(Basic78/JLPT)解放＆生徒非公開4コース(日常会話/旅行/議論/ビジネス敬語)『準備中』押下不可統一＋実Chrome E2E (FIX-178/FIX-276)", "; ".join(g162_issues[:5])),
+        ok_fn=lambda: ok("G162: 教材画面(textbooks.html↔public同期) Basic Steps(78)3枚＋JLPT文法を公開維持・生徒向け非公開4コース(日常会話/旅行と日本生活/ディスカッション/ビジネス敬語)＆Stageフッター＆プルダウンを『準備中』押下不可(is-coming-soon / disabled / pointer-events:none / PC1280＆スマホ360pxはみ出し0px)へ統一＋実Chrome E2E OK (FIX-178/FIX-276)"),
     )
 
     # -----------------------------------------------------------------
@@ -13220,7 +13224,8 @@ window.addEventListener('load', async () => {
             def do_GET(self):
                 clean = self.path.split('?', 1)[0]
                 if clean == '/jlpt_n2_vocab_quiz.html':
-                    data = read_text('jlpt_n2_vocab_quiz.html').replace('</body>', _g174_vq_inj + '</body>', 1).encode('utf-8')
+                    _tboot174 = '<script>try{localStorage.setItem("haku_teacher_session","true");localStorage.setItem("haku_teacher_preview_mode","teacher");localStorage.setItem("haku_teacher_student_view_mode","false");}catch(e){}</script>'
+                    data = read_text('jlpt_n2_vocab_quiz.html').replace('<head>', '<head>' + _tboot174, 1).replace('</body>', _g174_vq_inj + '</body>', 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
                 if clean == '/jlpt_n2_grammar_textbook.html':
                     data = read_text('jlpt_n2_grammar_textbook.html').replace('</body>', _g174_tb_inj + '</body>', 1).encode('utf-8')
@@ -13420,7 +13425,11 @@ window.addEventListener('load', async () => {
                     data = read_text('index.html').replace('</body>', _g175_idx_inj + '</body>', 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
                 if clean in ('/jlpt_n5_vocab_cards.html', '/jlpt_n2_listening.html'):
-                    data = read_text(clean.lstrip('/')).replace('</body>', _g175_jlpt_inj + '</body>', 1).encode('utf-8')
+                    _txt175 = read_text(clean.lstrip('/'))
+                    if clean == '/jlpt_n2_listening.html':
+                        _tboot175 = '<script>try{localStorage.setItem("haku_teacher_session","true");localStorage.setItem("haku_teacher_preview_mode","teacher");localStorage.setItem("haku_teacher_student_view_mode","false");}catch(e){}</script>'
+                        _txt175 = _txt175.replace('<head>', '<head>' + _tboot175, 1)
+                    data = _txt175.replace('</body>', _g175_jlpt_inj + '</body>', 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
                 super().do_GET()
             def log_message(self, *args): pass
@@ -19311,6 +19320,9 @@ window.addEventListener('load', async () => {
                 if _path_only in _targets204:
                     _src_rel, _tid = _targets204[_path_only]
                     _raw = read_text(_src_rel)
+                    if _src_rel in ('jlpt_n2_reading.html', 'jlpt_n2_listening.html', 'jlpt_n2_vocab_quiz.html'):
+                        _tboot204 = '<script>try{localStorage.setItem("haku_teacher_session","true");localStorage.setItem("haku_teacher_preview_mode","teacher");localStorage.setItem("haku_teacher_student_view_mode","false");}catch(e){}</script>'
+                        _raw = _raw.replace('<head>', '<head>' + _tboot204, 1)
                     _inj = f'<script>window.__G204_TARGET_ID__ = "{_tid}";</script>' + _probe_js
                     _body = _raw.replace('</body>', _inj + '</body>', 1).encode('utf-8')
                     self.send_response(200)
@@ -24828,7 +24840,8 @@ window.addEventListener('load', () => {
                     _raw = read_text('01_Stage1/Stage1-Lesson1.html').replace('</body>', _inj_lesson + '</body>', 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
                 if _p == '/business_keigo.html':
-                    _raw = read_text('business_keigo.html').replace('</body>', _inj_keigo + '</body>', 1).encode('utf-8')
+                    _tboot234 = '<script>try{localStorage.setItem("haku_teacher_session","true");localStorage.setItem("haku_teacher_preview_mode","teacher");localStorage.setItem("haku_teacher_student_view_mode","false");localStorage.setItem("haku_current_student_id","0020");}catch(e){}</script>'
+                    _raw = read_text('business_keigo.html').replace('<head>', '<head>' + _tboot234, 1).replace('</body>', _inj_keigo + '</body>', 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
                 if _p == '/jlpt_vocab.html':
                     _raw = read_text('jlpt_vocab.html').replace('</body>', _inj_jv + '</body>', 1).encode('utf-8')
@@ -29794,6 +29807,255 @@ function loadFrame(src, w, h) {
         fail("G259: 自動テスト盲点根治（生徒実カウント・エリア判定4バグ・全13タグ到達・CI対応・平文パスワード除去・pre-commit拡張・JLPT模試カバー）(FIX-275)", "; ".join(g259_issues[:5]))
     else:
         ok(f"G259: 自動テスト盲点根治（生徒17名JSC実カウント＋移行JSON40本検証・_files_to_areas全{len(_all_reg_tags259)}タグ100%到達・00_Pre-Stage/fc_langs/keigo/migrated対応・平文パスワード0件・CI Chrome自動検出・pre-commit JSON検知・JLPT模試5頁ミラー保護）OK (FIX-275)")
+
+    # -----------------------------------------------------------------
+    # [G260] 生徒向け公開範囲制御（ビジネス敬語を生徒非公開・JLPTはフラッシュカードと文法テキストのみ公開・全26非公開ページZero-FOUCアクセスガード・先生限定解放）＋実Chrome E2E (FIX-276)
+    # -----------------------------------------------------------------
+    g260_issues = []
+    _i18n260 = read_text('js/student_ui_i18n.js')
+    if _i18n260 != read_text('public/js/student_ui_i18n.js'):
+        g260_issues.append("js/student_ui_i18n.js と public/js/student_ui_i18n.js が不一致")
+    for _tok260 in ('window.TabitoAccessGate', 'syncPrivateAccessGate', 'syncGrammarTextbookQuizCtas', 'tabito-private-gate-overlay'):
+        if _tok260 not in _i18n260:
+            g260_issues.append(f"js/student_ui_i18n.js に必須アクセスガード '{_tok260}' が欠落")
+
+    _priv260 = ['business_keigo.html'] + [
+        f'jlpt_{_lv}_{_k}.html'
+        for _lv in ('n1', 'n2', 'n3', 'n4', 'n5')
+        for _k in ('vocab_quiz', 'grammar_quiz', 'reading', 'listening', 'mock')
+    ]
+    for _pf260 in _priv260:
+        _pt260 = read_text(_pf260)
+        if 'id="tabito-private-gate-boot-css"' not in _pt260 or 'tabito-private-prehide' not in _pt260:
+            g260_issues.append(f"{_pf260} に Zero-FOUC 非公開ガードが欠落")
+        if _pt260 != read_text('public/' + _pf260):
+            g260_issues.append(f"{_pf260} と public/{_pf260} が不一致")
+
+    for _lv260 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _gtf260 = f'jlpt_{_lv260}_grammar_textbook.html'
+        _gtt260 = read_text(_gtf260)
+        if 'id="tabito-tb-quiz-cta-guard"' not in _gtt260:
+            g260_issues.append(f"{_gtf260} に生徒向け演習CTA非表示ガードが欠落")
+        if _gtt260 != read_text('public/' + _gtf260):
+            g260_issues.append(f"{_gtf260} と public/{_gtf260} が不一致")
+
+    _app260 = read_text('app.html')
+    for _atok260 in ('id="dp-card-keigo"', 'dpHandleKeigoCardClick', 'dpSyncPrivateStudentGates', 'dpIsJlptMethodLocked', 'teacherOnly: true'):
+        if _atok260 not in _app260:
+            g260_issues.append(f"app.html に生徒非公開ゲート '{_atok260}' が欠落")
+    if _app260 != read_text('public/app.html') or _app260 != read_text('📱_日本語学習アプリ.html'):
+        g260_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+
+    _jp260 = read_text('jlpt_practice.html')
+    for _jtok260 in ('id="jlpt-quiz-search-section"', 'id="jlpt-mylist-practice-card"', 'syncJlptAccessModeUI', 'isJlptMethodLocked', 'teacherOnly: true'):
+        if _jtok260 not in _jp260:
+            g260_issues.append(f"jlpt_practice.html に生徒非公開ゲート '{_jtok260}' が欠落")
+    if _jp260 != read_text('public/jlpt_practice.html'):
+        g260_issues.append("jlpt_practice.html と public/jlpt_practice.html が不一致")
+
+    _mp260 = read_text('mypage.html')
+    if 'id="mp-jlpt-weak-card-wrap"' not in _mp260 or _mp260 != read_text('public/mypage.html'):
+        g260_issues.append("mypage.html の生徒向けJLPT弱点非表示または public 同期が未完了")
+
+    def _e2e_run_G260(g260_issues=g260_issues):
+        import http.server as _hs260, threading as _th260, html as _html260
+        class _G260Handler(_hs260.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/__g260_e2e.html':
+                    body = r"""<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<div id="__g260_out__"></div>
+<script>
+function loadFrame(url, w, h) {
+  return new Promise((resolve, reject) => {
+    const f = document.createElement('iframe');
+    f.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;border:0;`;
+    f.src = url;
+    f.onload = () => setTimeout(() => resolve(f), 550);
+    f.onerror = reject;
+    document.body.appendChild(f);
+  });
+}
+(async () => {
+  const res = {};
+  try {
+    // ===== PART A: STUDENT MODE (logged in as student 0020) =====
+    localStorage.clear();
+    localStorage.setItem('haku_current_student_id', '0020');
+    localStorage.setItem('haku_ui_lang', 'en');
+
+    // A1: app.html PC & Mobile (Practice Keigo locked, JLPT only vocab_fc + grammar_tb open, direct ?method=vocab_quiz blocked)
+    const fAppS = await loadFrame('/app.html?tab=jlpt&method=vocab_quiz&__e2e_test=1', 390, 844);
+    const aSW = fAppS.contentWindow, aSD = fAppS.contentDocument;
+    const keigoS = aSD.getElementById('dp-card-keigo');
+    const keigoLockedS = !!(keigoS && keigoS.classList.contains('dp-coming-soon') && keigoS.getAttribute('aria-disabled') === 'true' && aSW.getComputedStyle(keigoS).pointerEvents === 'none');
+    // Direct ?method=vocab_quiz must NOT drill down into N1-N5 cards for student
+    const jlptNoDirectDrillS = aSD.querySelectorAll('#dp-jlpt-stage .dp-dxa-card').length === 0;
+    const jlptOpenIdsS = Array.from(aSD.querySelectorAll('#dp-jlpt-stage [data-jlpt-method]:not(.dp-coming-soon)')).map(el => el.getAttribute('data-jlpt-method')).sort();
+    const jlptLockedIdsS = Array.from(aSD.querySelectorAll('#dp-jlpt-stage [data-jlpt-method].dp-coming-soon')).map(el => el.getAttribute('data-jlpt-method')).sort();
+    // Level mode inside JLPT tab must also only unlock vocab_fc + grammar_tb
+    aSW.dpPickJlptLevel('n2');
+    const jlptLvOpenS = Array.from(aSD.querySelectorAll('#dp-jlpt-stage [data-jlpt-method]:not(.dp-coming-soon)')).map(el => el.getAttribute('data-jlpt-method')).sort();
+    const appMobOvS = Math.max(0, aSD.documentElement.scrollWidth - aSW.innerWidth);
+    res.studentApp = {
+      ok: keigoLockedS && jlptNoDirectDrillS
+        && JSON.stringify(jlptOpenIdsS) === JSON.stringify(['grammar_tb', 'vocab_fc'])
+        && JSON.stringify(jlptLockedIdsS) === JSON.stringify(['grammar_quiz', 'instant_speaking', 'listening', 'mock', 'reading', 'vocab_quiz'])
+        && JSON.stringify(jlptLvOpenS) === JSON.stringify(['grammar_tb', 'vocab_fc'])
+        && appMobOvS <= 2,
+      keigoLockedS, jlptNoDirectDrillS, jlptOpenIdsS, jlptLockedIdsS, jlptLvOpenS, appMobOvS
+    };
+    fAppS.remove();
+
+    // A2: textbooks.html (Business & Keigo locked for student)
+    const fTbS = await loadFrame('/textbooks.html?__e2e_test=1', 1280, 800);
+    const tbSD = fTbS.contentDocument, tbSW = fTbS.contentWindow;
+    const bizCardS = tbSD.querySelector('[data-catalog-key="business"]');
+    const bizLockedS = !!(bizCardS && bizCardS.disabled && bizCardS.classList.contains('is-coming-soon') && tbSW.getComputedStyle(bizCardS).pointerEvents === 'none');
+    res.studentTextbooks = { ok: bizLockedS, bizLockedS };
+    fTbS.remove();
+
+    // A3: jlpt_practice.html (only vocab_fc + grammar_tb open, quiz search & mylist quiz hidden, ?method=mock blocked)
+    const fJpS = await loadFrame('/jlpt_practice.html?method=mock&__e2e_test=1', 1280, 800);
+    const jpSD = fJpS.contentDocument, jpSW = fJpS.contentWindow;
+    const jpNoMockDrillS = jpSD.querySelectorAll('#jlpt-hub-stage .dxa-card').length === 0;
+    const jpOpenS = Array.from(jpSD.querySelectorAll('#jlpt-hub-stage [data-jlpt-method]:not(.is-coming-soon)')).map(el => el.getAttribute('data-jlpt-method')).sort();
+    const jpLockedS = Array.from(jpSD.querySelectorAll('#jlpt-hub-stage [data-jlpt-method].is-coming-soon')).map(el => el.getAttribute('data-jlpt-method')).sort();
+    const jpSearchHiddenS = jpSW.getComputedStyle(jpSD.getElementById('jlpt-quiz-search-section')).display === 'none';
+    const jpMylistHiddenS = jpSW.getComputedStyle(jpSD.getElementById('jlpt-mylist-practice-card')).display === 'none';
+    res.studentJlptPractice = {
+      ok: jpNoMockDrillS
+        && JSON.stringify(jpOpenS) === JSON.stringify(['grammar_tb', 'vocab_fc'])
+        && JSON.stringify(jpLockedS) === JSON.stringify(['grammar_quiz', 'instant_speaking', 'listening', 'mock', 'reading', 'vocab_quiz'])
+        && jpSearchHiddenS && jpMylistHiddenS,
+      jpNoMockDrillS, jpOpenS, jpLockedS, jpSearchHiddenS, jpMylistHiddenS
+    };
+    fJpS.remove();
+
+    // A4: Direct URL access to all 6 private page types MUST show gate overlay & hide body content
+    const privUrls = [
+      '/business_keigo.html?__e2e_test=1',
+      '/jlpt_n2_vocab_quiz.html?__e2e_test=1',
+      '/jlpt_n2_grammar_quiz.html?__e2e_test=1',
+      '/jlpt_n2_reading.html?__e2e_test=1',
+      '/jlpt_n2_listening.html?__e2e_test=1',
+      '/jlpt_n2_mock.html?__e2e_test=1'
+    ];
+    res.studentDirectLocks = {};
+    for (const u of privUrls) {
+      const f = await loadFrame(u, 390, 844);
+      const d = f.contentDocument, w = f.contentWindow;
+      const ov = d.getElementById('tabito-private-gate-overlay');
+      const lockedCls = d.documentElement.classList.contains('tabito-private-locked');
+      const hdr = d.querySelector('header, .site-header');
+      const hdrHidden = !hdr || w.getComputedStyle(hdr).display === 'none';
+      const ovPx = Math.max(0, d.documentElement.scrollWidth - w.innerWidth);
+      res.studentDirectLocks[u] = { ok: !!(ov && lockedCls && hdrHidden && ovPx <= 2), hasOv: !!ov, lockedCls, hdrHidden, ovPx };
+      f.remove();
+    }
+
+    // A5: Public JLPT Flashcards & Grammar Textbook MUST remain open for student, and Textbook Quiz CTA MUST be hidden
+    const fFcS = await loadFrame('/jlpt_n2_vocab_cards.html?__e2e_test=1', 1280, 800);
+    const fcOpenS = !fFcS.contentDocument.getElementById('tabito-private-gate-overlay') && !fFcS.contentDocument.documentElement.classList.contains('tabito-private-locked');
+    fFcS.remove();
+    const fGtS = await loadFrame('/jlpt_n2_grammar_textbook.html?__e2e_test=1', 1280, 800);
+    const gtSD = fGtS.contentDocument, gtSW = fGtS.contentWindow;
+    const gtOpenS = !gtSD.getElementById('tabito-private-gate-overlay') && !gtSD.documentElement.classList.contains('tabito-private-locked');
+    const ctaElS = gtSD.querySelector('a.dojo-cta-btn-clean[href*="_grammar_quiz.html"]');
+    const gtCtaHiddenS = !ctaElS || gtSW.getComputedStyle(ctaElS).display === 'none';
+    fGtS.remove();
+    res.studentPublicJlpt = { ok: fcOpenS && gtOpenS && gtCtaHiddenS, fcOpenS, gtOpenS, gtCtaHiddenS };
+
+    // ===== PART B: TEACHER MODE (teacher session active & teacher view) =====
+    localStorage.setItem('haku_teacher_session', 'true');
+    localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+    localStorage.setItem('haku_teacher_student_view_mode', 'false');
+
+    const fAppT = await loadFrame('/app.html?tab=jlpt&__e2e_test=1', 1280, 800);
+    const aTD = fAppT.contentDocument, aTW = fAppT.contentWindow;
+    const keigoT = aTD.getElementById('dp-card-keigo');
+    const keigoOpenT = !!(keigoT && !keigoT.classList.contains('dp-coming-soon') && keigoT.getAttribute('aria-disabled') === 'false');
+    const jlptOpenIdsT = Array.from(aTD.querySelectorAll('#dp-jlpt-stage [data-jlpt-method]:not(.dp-coming-soon)')).map(el => el.getAttribute('data-jlpt-method')).sort();
+    // Switch to general preview -> must immediately re-lock Keigo & JLPT non-FC/TB
+    aTW.dpSetTeacherPreviewMode('general');
+    const keigoRelockedInPreview = aTD.getElementById('dp-card-keigo').classList.contains('dp-coming-soon');
+    const jlptOpenInPreview = Array.from(aTD.querySelectorAll('#dp-jlpt-stage [data-jlpt-method]:not(.dp-coming-soon)')).map(el => el.getAttribute('data-jlpt-method')).sort();
+    // Restore teacher mode
+    aTW.dpSetTeacherPreviewMode('teacher');
+    res.teacherApp = {
+      ok: keigoOpenT
+        && JSON.stringify(jlptOpenIdsT) === JSON.stringify(['grammar_quiz', 'grammar_tb', 'listening', 'mock', 'reading', 'vocab_fc', 'vocab_quiz'])
+        && keigoRelockedInPreview
+        && JSON.stringify(jlptOpenInPreview) === JSON.stringify(['grammar_tb', 'vocab_fc']),
+      keigoOpenT, jlptOpenIdsT, keigoRelockedInPreview, jlptOpenInPreview
+    };
+    fAppT.remove();
+
+    const fTbT = await loadFrame('/textbooks.html?__e2e_test=1', 1280, 800);
+    const bizCardT = fTbT.contentDocument.querySelector('[data-catalog-key="business"]');
+    const bizOpenT = !!(bizCardT && !bizCardT.disabled && !bizCardT.classList.contains('is-coming-soon') && bizCardT.getAttribute('data-target-href') === 'business_keigo.html');
+    fTbT.remove();
+
+    const fKgT = await loadFrame('/business_keigo.html?__e2e_test=1', 1280, 800);
+    const kgOpenT = !fKgT.contentDocument.getElementById('tabito-private-gate-overlay') && !fKgT.contentDocument.documentElement.classList.contains('tabito-private-locked');
+    fKgT.remove();
+
+    const fMkT = await loadFrame('/jlpt_n2_mock.html?__e2e_test=1', 1280, 800);
+    const mkOpenT = !fMkT.contentDocument.getElementById('tabito-private-gate-overlay') && !fMkT.contentDocument.documentElement.classList.contains('tabito-private-locked');
+    fMkT.remove();
+
+    const fGtT = await loadFrame('/jlpt_n2_grammar_textbook.html?__e2e_test=1', 1280, 800);
+    const ctaElT = fGtT.contentDocument.querySelector('a.dojo-cta-btn-clean[href*="_grammar_quiz.html"]');
+    const gtCtaVisibleT = !!(ctaElT && fGtT.contentWindow.getComputedStyle(ctaElT).display !== 'none');
+    fGtT.remove();
+
+    res.teacherUnlock = { ok: bizOpenT && kgOpenT && mkOpenT && gtCtaVisibleT, bizOpenT, kgOpenT, mkOpenT, gtCtaVisibleT };
+
+    const allDirectOk = Object.values(res.studentDirectLocks).every(x => x.ok);
+    const ok = !!(res.studentApp.ok && res.studentTextbooks.ok && res.studentJlptPractice.ok && allDirectOk && res.studentPublicJlpt.ok && res.teacherApp.ok && res.teacherUnlock.ok);
+    document.getElementById('__g260_out__').textContent = JSON.stringify({ ok, res });
+  } catch (e) {
+    document.getElementById('__g260_out__').textContent = JSON.stringify({ ok: false, err: String(e && (e.stack || e.message || e)), res });
+  }
+})();
+</script></body></html>""".encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                super().do_GET()
+
+        _srv260 = _hs260.ThreadingHTTPServer(('127.0.0.1', 0), _G260Handler)
+        _port260 = _srv260.server_address[1]
+        _th260.Thread(target=_srv260.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g260_') as _pd260:
+                _r260 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--window-size=1360,900',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     f'--user-data-dir={_pd260}', '--virtual-time-budget=15000', '--dump-dom',
+                     f'http://127.0.0.1:{_port260}/__g260_e2e.html'],
+                    capture_output=True, text=True, timeout=60
+                )
+            _m260 = re.search(r'<div id="__g260_out__">([\s\S]*?)</div>', _r260.stdout)
+            _res260 = json.loads(_html260.unescape(_m260.group(1))) if _m260 else None
+            if not _res260 or not _res260.get('ok'):
+                g260_issues.append(f"実Chrome E2E G260 失敗: {_res260}")
+        finally:
+            _srv260.shutdown()
+
+    _register_g_e2e(
+        'G260', tags=('portal', 'textbooks', 'jlpt', 'keigo', 'mypage', 'auth'),
+        hints=('app.html', 'textbooks.html', 'jlpt_practice.html', 'mypage.html', 'business_keigo.html', 'js/student_ui_i18n.js'),
+        issues=g260_issues, run_fn=_e2e_run_G260,
+        only_if_static_ok=True,
+        fail_fn=lambda g260_issues=g260_issues: fail("G260: 生徒向け公開範囲制御（ビジネス敬語非公開・JLPTフラッシュカード＆文法テキスト限定公開・全26頁アクセスガード・先生限定解放）実Chrome E2E (FIX-276)", "; ".join(g260_issues[:5])),
+        ok_fn=lambda: ok("G260: 生徒向け公開範囲制御（ビジネス敬語生徒非公開・JLPTはフラッシュカード＆文法テキストのみ公開・他6項目＆問題検索/演習CTA遮断・全26非公開ページZero-FOUCロック・先生モード解放＆通常画面プレビュー即再ロック・PC1280/スマホ390横はみ出し0px）実Chrome E2E OK (FIX-276)"),
+    )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)

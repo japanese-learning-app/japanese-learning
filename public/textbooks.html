@@ -754,6 +754,22 @@
     letter-spacing: 0.02em;
     white-space: nowrap;
   }
+  .catalog-teacher-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
   .catalog-card-top {
     display: flex;
     flex-direction: column;
@@ -3802,7 +3818,7 @@ const CATALOG_COURSES = [
     minLv: 1, maxLv: 5, href: 'jlpt_practice.html?method=grammar_tb'
   },
   {
-    key: 'business', cat: 'daily',
+    key: 'business', cat: 'daily', teacherOnly: true,
     titleJa: 'ビジネス・敬語', titleEn: 'Business & Keigo',
     descJa: '職場で使える丁寧な敬語表現', descEn: 'Polite Japanese for work',
     minLv: 3, maxLv: 5, href: 'business_keigo.html'
@@ -3911,6 +3927,27 @@ function renderCatalogIcon(key) {
 
 const COMING_SOON_CATS = ['daily', 'travel', 'discussion'];
 const isBlockedComingSoonUrlCat = !!(urlCat && COMING_SOON_CATS.includes(urlCat));
+
+function isTextbookTeacherActive() {
+  try {
+    if (window.AppAuth && typeof window.AppAuth.isTeacher === 'function') {
+      return !!window.AppAuth.isTeacher();
+    }
+    const ts = localStorage.getItem('haku_teacher_session') === 'true';
+    const sv = localStorage.getItem('haku_teacher_student_view_mode') === 'true';
+    const pm = localStorage.getItem('haku_teacher_preview_mode') || '';
+    return ts && !sv && (!pm || pm === 'teacher');
+  } catch (e) {
+    return false;
+  }
+}
+
+function isCatalogCourseComingSoon(course) {
+  if (!course) return true;
+  if (course.comingSoon) return true;
+  if (course.teacherOnly && !isTextbookTeacherActive()) return true;
+  return false;
+}
 
 let state = {
   lang: (urlLang && UI[urlLang]) ? urlLang : (UI[savedLang] ? savedLang : 'en'),
@@ -4121,8 +4158,9 @@ function getLastOpenedMaterial() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || (!parsed.href && !parsed.catalogKey)) return null;
-    // 準備中コースの過去履歴は再開バーに出さない (FIX-178→FIX-250: business_keigo.htmlは公開済み)
+    // 準備中コースの過去履歴は再開バーに出さない (FIX-178→FIX-276: business_keigo.htmlは生徒には非公開・先生のみ解放)
     if (parsed.catalogKey && ['daily', 'travel', 'discussion'].includes(parsed.catalogKey)) return null;
+    if (!isTextbookTeacherActive() && (parsed.catalogKey === 'business' || String(parsed.href || '').includes('business_keigo.html'))) return null;
     return parsed;
   } catch (e) { return null; }
 }
@@ -4154,7 +4192,7 @@ function handleResumeHeroClick(ev) {
 
 function resolveCatalogHref(key) {
   const card = CATALOG_COURSES.find(c => c.key === key);
-  if (!card || card.comingSoon) return '';
+  if (!card || isCatalogCourseComingSoon(card)) return '';
   if (key === 'jlpt') {
     if (['n5', 'n4', 'n3', 'n2', 'n1'].includes(state.catalogLevel)) {
       return `jlpt_${state.catalogLevel}_grammar_textbook.html`;
@@ -4166,7 +4204,7 @@ function resolveCatalogHref(key) {
 
 function openCatalogCard(key) {
   const card = CATALOG_COURSES.find(c => c.key === key);
-  if (!card || card.comingSoon) return;
+  if (!card || isCatalogCourseComingSoon(card)) return;
   const directHref = resolveCatalogHref(key);
   if (directHref) {
     const isJlptLvl = (key === 'jlpt' && ['n5', 'n4', 'n3', 'n2', 'n1'].includes(state.catalogLevel));
@@ -4252,7 +4290,7 @@ function renderCatalogHome(isJa) {
       const csCard = CATALOG_COURSES.find(c => c.key === state.comingSoonNoticeCat);
       const csName = csCard ? (isJa ? csCard.titleJa : csCard.titleEn) : state.comingSoonNoticeCat;
       csNoticeEl.style.display = 'flex';
-      csNoticeEl.innerHTML = `<span>${isJa ? `「${escChw(csName)}」コースは現在準備中です。公開中の基礎ステップ（全78レッスン）・JLPT文法・ビジネス敬語をご利用ください。` : `"${escChw(csName)}" is Coming Soon. Explore the live Basic Steps (78 Lessons), JLPT Grammar, or Business & Keigo courses below.`}</span><button type="button" onclick="dismissComingSoonNotice()">${isJa ? '閉じる' : 'Dismiss'}</button>`;
+      csNoticeEl.innerHTML = `<span>${isJa ? `「${escChw(csName)}」コースは現在準備中です。公開中の基礎ステップ（全78レッスン）・JLPT文法をご利用ください。` : `"${escChw(csName)}" is Coming Soon. Explore the live Basic Steps (78 Lessons) or JLPT Grammar courses below.`}</span><button type="button" onclick="dismissComingSoonNotice()">${isJa ? '閉じる' : 'Dismiss'}</button>`;
     } else {
       csNoticeEl.style.display = 'none';
       csNoticeEl.innerHTML = '';
@@ -4331,11 +4369,13 @@ function renderCatalogHome(isJa) {
         ? `<span class="cat-lv-pill lv-${minKey}">${escChw(minInfo.short)}</span><span class="cat-lv-sub">${escChw(isJa ? minInfo.ja : minInfo.en)}</span>`
         : `<span class="cat-lv-pill lv-${minKey}">${escChw(minInfo.short)}</span><span class="cat-lv-sep">–</span><span class="cat-lv-pill lv-${maxKey}">${escChw(maxInfo.short)}</span>`;
       const targetHref = resolveCatalogHref(c.key);
-      const isSoon = !!c.comingSoon;
+      const isSoon = isCatalogCourseComingSoon(c);
+      const isTeacherOnlyLive = (!isSoon && !!c.teacherOnly);
       const soonLabel = isJa ? '準備中' : 'Coming Soon';
+      const teacherLabel = isJa ? '先生限定' : 'Teacher Only';
       return `
         <button type="button" class="catalog-card${isSoon ? ' is-coming-soon' : ''}" data-catalog-key="${escChw(c.key)}"${targetHref ? ` data-target-href="${escChw(targetHref)}"` : ''}${isSoon ? ' disabled aria-disabled="true"' : ` onclick="openCatalogCard('${escChw(c.key)}')"`}>
-          ${isSoon ? `<span class="catalog-cs-badge">${escChw(soonLabel)}</span>` : ''}
+          ${isSoon ? `<span class="catalog-cs-badge">${escChw(soonLabel)}</span>` : (isTeacherOnlyLive ? `<span class="catalog-teacher-badge">${escChw(teacherLabel)}</span>` : '')}
           <div class="catalog-card-top">
             <div class="catalog-icon-box">${renderCatalogIcon(c.key)}</div>
             <div class="catalog-card-title">${escChw(isJa ? c.titleJa : c.titleEn)}</div>
@@ -5021,7 +5061,10 @@ window.addEventListener('storage', (ev) => {
     ev.key.startsWith('jlpt_progress_') ||
     ev.key.startsWith('haku_textbook_favorites_') ||
     ev.key === 'haku_current_student_id' ||
-    ev.key === 'haku_auth_sync_ts'
+    ev.key === 'haku_auth_sync_ts' ||
+    ev.key === 'haku_teacher_session' ||
+    ev.key === 'haku_teacher_preview_mode' ||
+    ev.key === 'haku_teacher_student_view_mode'
   ) {
     if (window.UserProgress) window.UserProgress.init();
     render();

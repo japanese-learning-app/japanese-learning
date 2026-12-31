@@ -5354,6 +5354,19 @@ body.dp-general-mode {
   pointer-events: none !important;
   user-select: none !important;
 }
+.dp-teacher-only-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .dp-btn-navy {
   background: #283655;
   color: #FFFFFF;
@@ -9778,8 +9791,8 @@ body.dp-teacher-hub-fullbleed .dpth-main {
         </div>
       </div>
 
-      <!-- 4. ビジネス（ビジネス会話・敬語・職場マナー） -->
-      <a href="business_keigo.html" class="dp-cat-card">
+      <!-- 4. ビジネス（ビジネス会話・敬語・職場マナー：生徒には非公開・先生のみ閲覧可能 FIX-276） -->
+      <a id="dp-card-keigo" href="business_keigo.html" aria-disabled="true" tabindex="-1" onclick="return dpHandleKeigoCardClick(event)" class="dp-cat-card dp-coming-soon">
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div class="dp-cat-top">
             <div class="dp-cat-head-left">
@@ -9791,7 +9804,11 @@ body.dp-teacher-hub-fullbleed .dpth-main {
                 <div class="dp-cat-sub" data-dp-i18n="pKeigoSub">ビジネス会話・敬語・職場マナー</div>
               </div>
             </div>
-            <span class="dp-cat-arrow">→</span>
+            <div style="display:inline-flex; align-items:center; gap:6px; flex-shrink:0;">
+              <span class="dp-cs-badge" id="dp-card-keigo-badge" data-dp-i18n="comingSoon">準備中</span>
+              <span class="dp-teacher-only-pill" id="dp-card-keigo-teacher-pill" style="display:none;">先生限定</span>
+              <span class="dp-cat-arrow" id="dp-card-keigo-arrow" style="display:none;">→</span>
+            </div>
           </div>
           <div class="dp-cat-desc" data-dp-i18n="pKeigoDesc">職場で迷わない敬語の言い換え・メール実践。</div>
         </div>
@@ -11962,8 +11979,8 @@ body.dp-teacher-hub-fullbleed .dpth-main {
         <div style="font-size:0.82rem; color:#475569; margin-top:2px;" data-dp-i18n="notice1D">Pre〜Stage 14の全78レッスンと2,217語の音声つきフラッシュカード・マイリストをシームレスに学習できます。</div>
       </div>
       <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:12px 16px;">
-        <strong style="color:#334155;" data-dp-i18n="notice2T">✍️ JLPT N5〜N1 全対策＆毎日漢字書き取りテスト</strong>
-        <div style="font-size:0.82rem; color:#475569; margin-top:2px;" data-dp-i18n="notice2D">N5〜N1の単語・文法・読解・聴解・模試と、かな・漢字の書き取り練習＆印刷用PDFシートを完備しています。</div>
+        <strong style="color:#334155;" data-dp-i18n="notice2T">✍️ JLPT N5〜N1 フラッシュカード＆文法テキスト・毎日漢字書き取り</strong>
+        <div style="font-size:0.82rem; color:#475569; margin-top:2px;" data-dp-i18n="notice2D">N5〜N1のフラッシュカード・文法テキストと、かな・漢字の書き取り練習＆印刷用PDFシートを完備しています。</div>
       </div>
     </div>
   </div>
@@ -12287,7 +12304,9 @@ body.dp-teacher-hub-fullbleed .dpth-main {
   // Modals management (enhanced with error protection)
   function openModal(name) {
     if (name === 'keigo') {
-      window.location.href = 'business_keigo.html';
+      if (window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()) {
+        window.location.href = 'business_keigo.html';
+      }
       return;
     }
     const m = document.getElementById('modal-' + name);
@@ -25599,8 +25618,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       noticeTitle: '📢 お知らせ・更新情報',
       notice1T: '✨ ステップ式テキスト＆フラッシュカード連動',
       notice1D: 'Pre〜Stage 14の全78レッスンと2,217語の音声つきフラッシュカード・マイリストをシームレスに学習できます。',
-      notice2T: '✍️ JLPT N5〜N1 全対策＆毎日漢字書き取りテスト',
-      notice2D: 'N5〜N1の単語・文法・読解・聴解・模試と、かな・漢字の書き取り練習＆印刷用PDFシートを完備しています。',
+      notice2T: '✍️ JLPT N5〜N1 フラッシュカード＆文法テキスト・毎日漢字書き取り',
+      notice2D: 'N5〜N1のフラッシュカード・文法テキストと、かな・漢字の書き取り練習＆印刷用PDFシートを完備しています。',
       footerTagline: '体系的日本語カリキュラム · 健全な学習環境を提供しています'
     },
     en: {
@@ -25670,8 +25689,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       noticeTitle: '📢 Guide & Updates',
       notice1T: '✨ Textbooks & Flashcards Synced Together',
       notice1D: 'Study 78 structured lessons (Pre–Stage 14) with 2,217 audio flashcards and automatic My List sync.',
-      notice2T: '✍️ Full JLPT N5–N1 Prep & Kana/Kanji Writing',
-      notice2D: 'Practice JLPT N5–N1 vocabulary, grammar, reading, listening, and mock exams, plus interactive writing and printable PDF sheets.',
+      notice2T: '✍️ JLPT N5–N1 Flashcards & Grammar Textbooks + Writing',
+      notice2D: 'Study JLPT N5–N1 flashcards and grammar textbooks, plus interactive kana/kanji writing and printable PDF sheets.',
       footerTagline: 'Structured Japanese Curriculum · Safe & Supportive Learning Environment'
     }
   };
@@ -26242,6 +26261,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     });
     dpInitHomeCarousel();
     dpRenderJlptStage();
+    if (typeof dpSyncPrivateStudentGates === 'function') dpSyncPrivateStudentGates(dpIsTeacherActiveForGate());
     if (typeof dpRenderStudentLessonNotices === 'function') dpRenderStudentLessonNotices();
     if (typeof dpSyncDrawerInfo === 'function') dpSyncDrawerInfo();
     if (typeof window.refreshWritingLanguageUI === 'function') window.refreshWritingLanguageUI();
@@ -28664,6 +28684,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (typeof dpSyncDrawerInfo === 'function') dpSyncDrawerInfo();
 
     if (typeof dpSyncTeacherMypageView === 'function') dpSyncTeacherMypageView(isTeacherActive);
+    if (typeof dpSyncPrivateStudentGates === 'function') dpSyncPrivateStudentGates(isTeacherActive);
 
     // モードに応じた現在タブの安全なガード遷移
     if (!isTeacherActive && (dpCurrentHub === 'teacher_lessons' || dpCurrentHub === 'teacher_students')) {
@@ -29584,7 +29605,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   /* ---- Daily Picks Photo Carousel (Prelogin Unified + Live Content First / FIX-271) ---- */
   const DP_HOME_SLIDES = [
     { key: 'textbooks', img: 'images/prelogin/shoji_master_final.png', pos: '72% 24%', tag: '今すぐ学べる',   tagCls: 'is-navy', live: true,  href: 'textbooks.html',      title: '全78レッスン（Stage 1〜14）',          sub: '音声・ふりがな切替・なぞり辞書つきで初級から自然な会話まで。' },
-    { key: 'keigo',     img: 'images/prelogin/slide_business.jpg',     pos: '50% 42%', tag: 'ビジネス・敬語', tagCls: 'is-navy', live: true,  href: 'business_keigo.html', title: '職場で迷わない敬語の言い換え',        sub: '丁寧語・尊敬語・謙譲語をリアルなビジネス場面で比較。' },
+    { key: 'keigo',     img: 'images/prelogin/slide_business.jpg',     pos: '50% 42%', tag: 'ビジネス・敬語', tagCls: 'is-navy', live: false, href: '',                    title: '職場で迷わない敬語の言い換え',        sub: '丁寧語・尊敬語・謙譲語をリアルなビジネス場面で比較。' },
     { key: 'news',    tag: '毎日ニュース', isNew: true,  live: false, img: 'images/prelogin/slide_desk.jpg', pos: '50% 48%', tagCls: '', href: '', title: 'コンビニの新セルフレジが話題に', sub: '1分音声つき・3レベル切替のやさしい日本語ニュース。' },
     { key: 'blog',      img: 'images/prelogin/slide_noren.jpg',        pos: '50% 50%', tag: 'ブログ・コラム', tagCls: 'is-navy', live: false, href: '',                    title: '「了解しました」vs「承知しました」',  sub: '教科書では曖昧な敬語の距離感を一言でスッキリ比較。' },
     { key: 'youtube',   img: 'images/prelogin/slide_desk.jpg',         pos: '28% 60%', tag: 'YouTube 動画',  tagCls: '',        live: false, href: '',                    title: '自然な相づち 10選（1分動画）',        sub: '日英字幕つきでリアルなイントネーションを耳から習得。' },
@@ -29771,13 +29792,58 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   const DP_JLPT_METHODS = [
     { id: 'vocab_fc',         group: 'learn',    title: 'フラッシュカード',   titleEn: 'Flashcards',                  total: '全10,827語',  totalEn: '10,827 Words', icon: 'cards',   url: lv => `jlpt_${lv}_vocab_cards.html` },
     { id: 'grammar_tb',       group: 'learn',    title: '文法テキスト',       titleEn: 'Grammar Textbook',            total: '全612文法',   totalEn: '612 Grammar',  icon: 'book',    url: lv => `jlpt_${lv}_grammar_textbook.html` },
-    { id: 'vocab_quiz',       group: 'practice', title: '穴埋め問題（語彙）', titleEn: 'Vocabulary Fill-in-the-Blank', total: '全2,632問',  totalEn: '2,632 Qs',     icon: 'blank',   url: lv => `jlpt_${lv}_vocab_quiz.html` },
-    { id: 'grammar_quiz',     group: 'practice', title: '穴埋め問題（文法）', titleEn: 'Grammar Fill-in-the-Blank',    total: '全3,175問',  totalEn: '3,175 Qs',     icon: 'check',   url: lv => `jlpt_${lv}_grammar_quiz.html` },
-    { id: 'reading',          group: 'practice', title: '読解',               titleEn: 'Reading',                     total: '全123問',     totalEn: '123 Qs',       icon: 'reading', url: lv => `jlpt_${lv}_reading.html` },
-    { id: 'listening',        group: 'practice', title: '聴解',               titleEn: 'Listening',                   total: '全182問',     totalEn: '182 Qs',       icon: 'ear',     url: lv => `jlpt_${lv}_listening.html` },
+    { id: 'vocab_quiz',       group: 'practice', title: '穴埋め問題（語彙）', titleEn: 'Vocabulary Fill-in-the-Blank', total: '全2,632問',  totalEn: '2,632 Qs',     icon: 'blank',   teacherOnly: true, url: lv => `jlpt_${lv}_vocab_quiz.html` },
+    { id: 'grammar_quiz',     group: 'practice', title: '穴埋め問題（文法）', titleEn: 'Grammar Fill-in-the-Blank',    total: '全3,175問',  totalEn: '3,175 Qs',     icon: 'check',   teacherOnly: true, url: lv => `jlpt_${lv}_grammar_quiz.html` },
+    { id: 'reading',          group: 'practice', title: '読解',               titleEn: 'Reading',                     total: '全123問',     totalEn: '123 Qs',       icon: 'reading', teacherOnly: true, url: lv => `jlpt_${lv}_reading.html` },
+    { id: 'listening',        group: 'practice', title: '聴解',               titleEn: 'Listening',                   total: '全182問',     totalEn: '182 Qs',       icon: 'ear',     teacherOnly: true, url: lv => `jlpt_${lv}_listening.html` },
     { id: 'instant_speaking', group: 'practice', title: '瞬間スピーキング',   titleEn: 'Instant Speaking',            total: '準備中',      totalEn: 'Coming Soon',  icon: 'zap',     comingSoon: true, url: () => '#' },
-    { id: 'mock',             group: 'exam',     title: '模擬試験',           titleEn: 'Mock Exams',                  total: 'N1〜N5 全50回', totalEn: '50 Full Tests', icon: 'exam',  url: lv => `jlpt_${lv}_mock.html` }
+    { id: 'mock',             group: 'exam',     title: '模擬試験',           titleEn: 'Mock Exams',                  total: 'N1〜N5 全50回', totalEn: '50 Full Tests', icon: 'exam',  teacherOnly: true, url: lv => `jlpt_${lv}_mock.html` }
   ];
+  function dpIsTeacherActiveForGate() {
+    const auth = window.AppAuth;
+    if (auth && typeof auth.hasTeacherSession === 'function' && auth.hasTeacherSession()) {
+      return dpGetTeacherPreviewMode() === 'teacher';
+    }
+    return false;
+  }
+  function dpIsJlptMethodLocked(m) {
+    if (!m) return true;
+    if (m.comingSoon) return true;
+    if (m.teacherOnly && !dpIsTeacherActiveForGate()) return true;
+    return false;
+  }
+  window.dpHandleKeigoCardClick = function(ev) {
+    if (!dpIsTeacherActiveForGate()) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      return false;
+    }
+    return true;
+  };
+  function dpSyncPrivateStudentGates(isTeacherActive) {
+    const keigoCard = document.getElementById('dp-card-keigo');
+    if (keigoCard) {
+      const badge = document.getElementById('dp-card-keigo-badge');
+      const tPill = document.getElementById('dp-card-keigo-teacher-pill');
+      const arrow = document.getElementById('dp-card-keigo-arrow');
+      keigoCard.classList.toggle('dp-coming-soon', !isTeacherActive);
+      keigoCard.setAttribute('aria-disabled', isTeacherActive ? 'false' : 'true');
+      keigoCard.setAttribute('tabindex', isTeacherActive ? '0' : '-1');
+      if (badge) badge.style.display = isTeacherActive ? 'none' : 'inline-flex';
+      if (tPill) {
+        tPill.style.display = isTeacherActive ? 'inline-flex' : 'none';
+        tPill.textContent = (dpLang === 'en') ? 'Teacher Only' : '先生限定';
+      }
+      if (arrow) arrow.style.display = isTeacherActive ? 'inline-flex' : 'none';
+    }
+    if (dpJlptMethod) {
+      const curM = DP_JLPT_METHODS.find(x => x.id === dpJlptMethod);
+      if (dpIsJlptMethodLocked(curM)) {
+        dpJlptMethod = null;
+        try { history.replaceState(null, '', 'app.html?tab=jlpt'); } catch(e) {}
+      }
+    }
+    if (typeof dpRenderJlptStage === 'function') dpRenderJlptStage();
+  }
   function dpJlptIcon(name) {
     const s = 'width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"';
     const m = {
@@ -29810,6 +29876,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     dpRenderJlptStage();
   };
   window.dpPickJlptMethod = function(id) {
+    const m = DP_JLPT_METHODS.find(x => x.id === id);
+    if (dpIsJlptMethodLocked(m)) return;
     dpJlptMode = 'method'; dpJlptMethod = id; dpJlptLevel = null;
     try { history.replaceState(null, '', 'app.html?tab=jlpt&method=' + encodeURIComponent(id)); } catch(e) {}
     dpRenderJlptStage();
@@ -29873,20 +29941,24 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               <div class="dp-jlpt-group-lbl">${g.title}</div>
               <div class="${g.key === 'exam' ? '' : 'dp-grid-2'}" style="gap:12px;">
                 ${items.map(m => {
+                  const locked = dpIsJlptMethodLocked(m);
+                  const teacherBadge = (!locked && m.teacherOnly)
+                    ? `<span class="dp-teacher-only-pill">${isEn ? 'Teacher Only' : '先生限定'}</span>`
+                    : '';
                   const inner = `
                     <div class="dp-jlpt-1line-left">
                       <span class="dp-jlpt-1line-icon">${dpJlptIcon(m.icon)}</span>
                       <span style="font-size:0.95rem; font-weight:800; color:#1E1F26;">${isEn ? m.titleEn : m.title}</span>
                     </div>
-                    ${m.comingSoon ? `<span class="dp-cs-badge">${isEn ? 'Coming Soon' : '準備中'}</span>` : '<span style="color:#6E7B91; font-weight:700;">›</span>'}`;
-                  if (m.comingSoon) return `<div aria-disabled="true" class="dp-jlpt-1line-card dp-coming-soon">${inner}</div>`;
+                    ${locked ? `<span class="dp-cs-badge">${isEn ? 'Coming Soon' : '準備中'}</span>` : `<span style="display:inline-flex; align-items:center; gap:6px; flex-shrink:0;">${teacherBadge}<span style="color:#6E7B91; font-weight:700;">›</span></span>`}`;
+                  if (locked) return `<div aria-disabled="true" data-jlpt-method="${m.id}" class="dp-jlpt-1line-card dp-coming-soon">${inner}</div>`;
                   if (specificLv) {
                     const baseUrl = m.url(specificLv);
                     const sep = baseUrl.includes('?') ? '&' : '?';
                     const fullUrl = `${baseUrl}${sep}from=app&mode=level&level=${encodeURIComponent(specificLv)}`;
-                    return `<a href="${fullUrl}" onclick="try{localStorage.setItem('jlpt_last_level','${specificLv}');}catch(e){}" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</a>`;
+                    return `<a href="${fullUrl}" data-jlpt-method="${m.id}" onclick="try{localStorage.setItem('jlpt_last_level','${specificLv}');}catch(e){}" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</a>`;
                   }
-                  return `<button type="button" onclick="dpPickJlptMethod('${m.id}')" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</button>`;
+                  return `<button type="button" data-jlpt-method="${m.id}" onclick="dpPickJlptMethod('${m.id}')" class="dp-jlpt-1line-card ${g.key==='exam'?'is-exam':''}">${inner}</button>`;
                 }).join('')}
               </div>
             </div>`;
@@ -29991,9 +30063,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const qMethod = (sp.get('method') || '').toLowerCase();
       const qMode = (sp.get('mode') || '').toLowerCase();
       const qLevel = (sp.get('level') || '').toLowerCase();
-      if (qMethod && DP_JLPT_METHODS.some(m => m.id === qMethod && !m.comingSoon)) {
+      if (qMethod && DP_JLPT_METHODS.some(m => m.id === qMethod && !dpIsJlptMethodLocked(m))) {
         dpJlptMode = 'method';
         dpJlptMethod = qMethod;
+        dpJlptLevel = null;
+        dpOpenHub('jlpt');
+      } else if (qMethod && DP_JLPT_METHODS.some(m => m.id === qMethod)) {
+        dpJlptMode = 'method';
+        dpJlptMethod = null;
         dpJlptLevel = null;
         dpOpenHub('jlpt');
       } else if (qTab === 'jlpt' && qMode === 'level') {

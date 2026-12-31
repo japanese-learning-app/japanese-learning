@@ -516,6 +516,19 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
+  .jlpt-teacher-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+    font-size: 0.66rem;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 
   /* ---- 案3：色D（パステル5色）× 配置A（ミニマルタイル・エアリーサークル矢印） ---- */
   .dxa-stage-head {
@@ -2349,7 +2362,7 @@
         </div>
         <div class="brand-text">
           <h1>JLPT 対策センター</h1>
-          <p>日本語能力試験 N1〜N5（全5,807問・全10,827語）</p>
+          <p id="jlpt-header-subtitle">日本語能力試験 N1〜N5（フラッシュカード 10,827語・文法テキスト 612項目）</p>
         </div>
       </a>
     </div>
@@ -2364,8 +2377,8 @@
 
 <main>
 
-  <!-- Search Bar (design-preview1 Rounded Pill) -->
-  <div class="search-section">
+  <!-- Search Bar (design-preview1 Rounded Pill; Teacher-only while JLPT quizzes are private to students: FIX-276) -->
+  <div class="search-section" id="jlpt-quiz-search-section" style="display:none;">
     <div class="search-input-wrap">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="text" id="global-search-input" class="search-input" placeholder="全5,807問（N5〜N1 語彙・文法）から単語・漢字・文法表現をリアルタイム検索...（例：敬語、大切、〜わけにはいかない）" oninput="handleSearch(this.value)">
@@ -2420,7 +2433,7 @@
 
     <!-- その他の学習メニュー（マイリスト演習 & 五十音順単語帳） -->
     <div class="jlpt-other-strip">
-      <div class="jlpt-other-card">
+      <div class="jlpt-other-card" id="jlpt-mylist-practice-card" style="display:none;">
         <div class="jlpt-other-left">
           <div class="jlpt-other-icon">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -3097,6 +3110,7 @@
       total: '全2,632問',
       desc: '漢字読み・表記・文脈規定・言い換えを4択穴埋めで特訓',
       icon: 'blank',
+      teacherOnly: true,
       getCount: (info) => `${info.vocabQuizCount.toLocaleString()} 問`,
       getUrl: (info) => info.vocabQuizUrl
     },
@@ -3107,6 +3121,7 @@
       total: '全3,175問',
       desc: '全レベルの文法形式を10問〜全問まで4択演習',
       icon: 'check',
+      teacherOnly: true,
       getCount: (info) => `${info.grammarQuestions.toLocaleString()} 問`,
       getUrl: (info) => info.grammarQuizUrl
     },
@@ -3117,6 +3132,7 @@
       total: '全123問',
       desc: '短文・中文・長文・情報検索・根拠ハイライト＆4言語解説',
       icon: 'reading',
+      teacherOnly: true,
       getCount: (info) => `${info.readingQuestions || 21} 問`,
       getUrl: (info) => info.readingUrl
     },
@@ -3127,6 +3143,7 @@
       total: '全182問',
       desc: 'ネイティブ音声ファースト設計＆スクリプト事後開示',
       icon: 'ear',
+      teacherOnly: true,
       getCount: (info) => `${info.listeningQuestions || 31} 問`,
       getUrl: (info) => info.listeningUrl
     },
@@ -3148,10 +3165,59 @@
       total: 'N1〜N5 全50回',
       desc: '本番の試験時間＆問題構成・尺度得点＆合否自動判定',
       icon: 'exam',
+      teacherOnly: true,
       getCount: (info) => `全10回・各${info.mockQuestions || 106}問`,
       getUrl: (info) => info.mockUrl
     }
   ];
+
+  function isJlptTeacherActive() {
+    try {
+      if (window.AppAuth && typeof window.AppAuth.isTeacher === 'function') {
+        return !!window.AppAuth.isTeacher();
+      }
+      const ts = localStorage.getItem('haku_teacher_session') === 'true';
+      const sv = localStorage.getItem('haku_teacher_student_view_mode') === 'true';
+      const pm = localStorage.getItem('haku_teacher_preview_mode') || '';
+      return ts && !sv && (!pm || pm === 'teacher');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isJlptMethodLocked(m) {
+    if (!m) return true;
+    if (m.comingSoon) return true;
+    if (m.teacherOnly && !isJlptTeacherActive()) return true;
+    return false;
+  }
+
+  function syncJlptAccessModeUI() {
+    const teacher = isJlptTeacherActive();
+    const searchSec = document.getElementById('jlpt-quiz-search-section');
+    if (searchSec) searchSec.style.display = teacher ? 'flex' : 'none';
+    const mylistCard = document.getElementById('jlpt-mylist-practice-card');
+    if (mylistCard) mylistCard.style.display = teacher ? 'flex' : 'none';
+    const subEl = document.getElementById('jlpt-header-subtitle');
+    if (subEl) {
+      subEl.textContent = teacher
+        ? '日本語能力試験 N1〜N5（全5,807問・全10,827語）'
+        : '日本語能力試験 N1〜N5（フラッシュカード 10,827語・文法テキスト 612項目）';
+    }
+    if (!teacher) {
+      if (typeof clearSearch === 'function') clearSearch();
+      const qv = document.getElementById('quiz-view');
+      if (qv && qv.style.display === 'block' && typeof exitQuiz === 'function') exitQuiz();
+      if (jlptSelectedMethod) {
+        const curM = JLPT_METHODS_META.find(x => x.id === jlptSelectedMethod);
+        if (isJlptMethodLocked(curM)) {
+          jlptSelectedMethod = null;
+          try { history.replaceState(null, '', 'jlpt_practice.html'); } catch(e) {}
+        }
+      }
+    }
+    renderJlptHubStage();
+  }
 
   function jlptHubIcon(name, size = 19) {
     const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"`;
@@ -3230,6 +3296,8 @@
   }
 
   function openJlptMethod(methodId) {
+    const m = JLPT_METHODS_META.find(x => x.id === methodId);
+    if (isJlptMethodLocked(m)) return;
     jlptHubMode = 'method';
     jlptSelectedMethod = methodId;
     try { history.replaceState(null, '', 'jlpt_practice.html?method=' + encodeURIComponent(methodId)); } catch(e) {}
@@ -3303,24 +3371,27 @@
               </div>
               <div class="jlpt-method-grid ${g.key === 'exam' ? 'single-col' : ''}">
                 ${items.map(m => {
-                  const isCS = !!m.comingSoon;
+                  const isCS = isJlptMethodLocked(m);
+                  const teacherPill = (!isCS && m.teacherOnly)
+                    ? `<span class="jlpt-teacher-badge">先生限定</span>`
+                    : '';
                   const cardInner = `
                     <div class="jlpt-method-left">
                       <span class="jlpt-method-icon">${jlptHubIcon(m.icon, 19)}</span>
                       <span class="jlpt-method-name">${m.title}</span>
                     </div>
-                    ${isCS ? `<span class="jlpt-coming-badge">準備中</span>` : `<span class="jlpt-method-chevron">›</span>`}
+                    ${isCS ? `<span class="jlpt-coming-badge">準備中</span>` : `<span style="display:inline-flex; align-items:center; gap:6px; flex-shrink:0;">${teacherPill}<span class="jlpt-method-chevron">›</span></span>`}
                   `;
                   if (isCS) {
-                    return `<div aria-disabled="true" class="jlpt-method-card is-coming-soon">${cardInner}</div>`;
+                    return `<div aria-disabled="true" data-jlpt-method="${m.id}" class="jlpt-method-card is-coming-soon">${cardInner}</div>`;
                   }
                   if (info) {
                     const baseHref = m.getUrl(info);
                     const sep = baseHref.includes('?') ? '&' : '?';
                     const href = `${baseHref}${sep}from=jlpt_practice&mode=level&level=${encodeURIComponent(specificLevelKey)}`;
-                    return `<a href="${href}" onclick="recordLastJlptLevel('${specificLevelKey}')" class="jlpt-method-card ${g.key === 'exam' ? 'is-exam' : ''}">${cardInner}</a>`;
+                    return `<a href="${href}" data-jlpt-method="${m.id}" onclick="recordLastJlptLevel('${specificLevelKey}')" class="jlpt-method-card ${g.key === 'exam' ? 'is-exam' : ''}">${cardInner}</a>`;
                   }
-                  return `<button type="button" onclick="openJlptMethod('${m.id}')" class="jlpt-method-card ${g.key === 'exam' ? 'is-exam' : ''}">${cardInner}</button>`;
+                  return `<button type="button" data-jlpt-method="${m.id}" onclick="openJlptMethod('${m.id}')" class="jlpt-method-card ${g.key === 'exam' ? 'is-exam' : ''}">${cardInner}</button>`;
                 }).join('')}
               </div>
             </section>
@@ -3399,14 +3470,15 @@
       return;
     }
 
-    // モード2: レベルから選ぶ ➔ 案3（色D×配置A）N1〜N5 が先に出て、選ぶと7学習法が表示される
+    // モード2: レベルから選ぶ ➔ 案3（色D×配置A）N1〜N5 が先に出て、選ぶと学習メニューが表示される
     if (!jlptSelectedLevel) {
+      const teacher = isJlptTeacherActive();
       stage.innerHTML = `
         <div class="dp-panel">
           <div class="dxa-stage-head">
             <div>
               <h2 class="dxa-stage-title">挑戦するレベルを選ぶ（N1〜N5）</h2>
-              <p class="dxa-stage-sub">レベルをタップすると、そのレベルの全7教材・演習メニューが表示されます</p>
+              <p class="dxa-stage-sub">${teacher ? 'レベルをタップすると、そのレベルの全7教材・演習メニューが表示されます' : 'レベルをタップすると、そのレベルのフラッシュカード・文法テキストが表示されます'}</p>
             </div>
             <span class="dxa-stage-total">全レベル公開中</span>
           </div>
@@ -3588,6 +3660,7 @@
 
   // --- Modal Open/Close ---
   function openStartQuizModal(sectionKey) {
+    if (!isJlptTeacherActive()) return;
     startQuizSection = sectionKey;
     const modal = document.getElementById('start-quiz-modal');
     const titleEl = document.getElementById('start-modal-title');
@@ -3755,6 +3828,7 @@
   }
 
   function startQuiz(sectionKey, customQuestions = null, startIndex = 0) {
+    if (!isJlptTeacherActive()) return;
     currentSection = sectionKey;
     currentIndex = startIndex;
     scoreCorrect = 0;
@@ -3809,6 +3883,7 @@
   }
 
   function startMyListQuiz() {
+    if (!isJlptTeacherActive()) return;
     if (myList.size === 0) {
       alert('マイリストに保存された問題がありません。練習問題の★ボタンを押して問題を追加してください。');
       return;
@@ -4808,6 +4883,7 @@
   }
 
   function playSingleQuestion(qid) {
+    if (!isJlptTeacherActive()) return;
     const q = findQuestionById(qid);
     if (q) {
       clearSearch();
@@ -4894,9 +4970,16 @@
         recordLastJlptLevel(qLvl);
       }
       const qMethod = (params.get('method') || '').toLowerCase();
-      if (qMethod && JLPT_METHODS_META.some(m => m.id === qMethod)) {
+      const matchedM = JLPT_METHODS_META.find(m => m.id === qMethod);
+      if (qMethod && matchedM && !isJlptMethodLocked(matchedM)) {
         jlptHubMode = 'method';
         jlptSelectedMethod = qMethod;
+        document.getElementById('btn-mode-method')?.classList.add('active');
+        document.getElementById('btn-mode-level')?.classList.remove('active');
+      } else if (qMethod && matchedM) {
+        jlptHubMode = 'method';
+        jlptSelectedMethod = null;
+        try { history.replaceState(null, '', 'jlpt_practice.html'); } catch(e) {}
         document.getElementById('btn-mode-method')?.classList.add('active');
         document.getElementById('btn-mode-level')?.classList.remove('active');
       } else if (qMode === 'level') {
@@ -4907,7 +4990,7 @@
       }
     } catch(e) {}
     updateJlptCountdown();
-    renderJlptHubStage();
+    syncJlptAccessModeUI();
     document.documentElement.classList.remove('jlpt-pre-route');
   }
 
@@ -4918,17 +5001,25 @@
     if (window.AppAuth) {
       window.AppAuth.onAuthStateChanged(user => {
         updateAuthHeaderUI(user);
+        syncJlptAccessModeUI();
       });
     }
+    window.addEventListener('haku-auth-synced', syncJlptAccessModeUI);
+    window.addEventListener('storage', (ev) => {
+      if (ev && (ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_preview_mode' || ev.key === 'haku_teacher_student_view_mode')) {
+        syncJlptAccessModeUI();
+      }
+    });
     document.documentElement.classList.remove('jlpt-pre-route');
     updateBanner(); updateCardLinks();
     checkGrammarResumeButton();
     updateLanguagePillButtons();
     reloadUserMyList();
+    syncJlptAccessModeUI();
   });
 </script>
 
 
-<script src="js/student_ui_i18n.js?v=9880018506"></script>
+<script src="js/student_ui_i18n.js?v=7474813408"></script>
 </body>
 </html>

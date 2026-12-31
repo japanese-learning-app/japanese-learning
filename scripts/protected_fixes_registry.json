@@ -1,7 +1,7 @@
 {
   "version": "2027-01-01",
-  "min_protected_fixes": 275,
-  "min_regression_checks": 288,
+  "min_protected_fixes": 276,
+  "min_regression_checks": 289,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1654,6 +1654,12 @@
       "category": "Cランク自動テスト盲点根治（生徒17名JSC実カード数＆移行JSON40本検証・エリア判定4バグ修正・全13タグ100%到達・CI Chrome検出・平文パスコード除去・pre-commit言語JSON検知・JLPT模試カバー）",
       "requirement": "①scripts/verify_all_students_integrity.pyのプラシーボ検査(if bcount<=0)を廃止し、JSCで全17生徒の実マイリスト解決件数(getUnifiedMylist().length)と全解放(isAllUnlocked())を実測検証し、主要22ファイル+モバイルミラーのroot↔public一致・9主要HTMLのno-referrer・10主要JS構文・移行JSON40本(19カード+21復習)の妥当性と同期まで網羅すること。②scripts/verify_all_regressions.pyの_files_to_areas()の4バグ(存在しないvocab_langs→fc_langs/jlpt_langs、00_Pre-Stageハイフン漏れ、business_keigo/lesson_enhancer/student_ui_i18n/tabito_platform_v2/join/migrated_*/workers/firebaseの未紐付け、未到達タグkeigo/dict/lesson_hub/mylist/vocab)を完全修正して全登録タグ100%到達可能とし、DEFAULT_FAST_E2E_LIMITを8へ引上げ＋exact-hint優先実行・Linux/CI Chrome自動検出(_detect_chrome_bin)・平文先生パスコードリテラル0件化・JLPT模試5頁ミラー検査を追加すること。③scripts/pre-commit.hook(.git/hooks/pre-commitと完全同期)でfc_langs/jlpt_langs JSON変更時のキャッシュバスター発火およびjoin.html/jlpt_n*.html含む全更新HTMLの自動git addを徹底すること",
       "automated_check": "verify_all_regressions.py:G259 + verify_all_students_integrity.py (Self-tests _files_to_areas across all 13 G-E2E tags and previously orphaned files, confirms real JSC student count & migrated JSON checks in verify_all_students_integrity.py, verifies 0 plaintext teacher passcode literals, verifies cross-platform Chrome detection & DEFAULT_FAST_E2E_LIMIT>=8, verifies pre-commit.hook JSON trigger & HTML staging, and verifies jlpt_n1..n5_mock.html mirror parity)"
+    },
+    {
+      "id": "FIX-276",
+      "category": "生徒向け公開範囲制御（ビジネス敬語を生徒非公開・JLPTはフラッシュカードと文法テキストのみ公開・全26非公開ページZero-FOUCアクセスガード・先生限定プレビュー解放）",
+      "requirement": "①ビジネス敬語(business_keigo.html)を生徒・ゲスト・生徒プレビューから完全非公開とし、app.html実践タブ(#dp-card-keigo)およびtextbooks.htmlカタログ(business)では準備中(dp-coming-soon/is-coming-soon・disabled/aria-disabled=true・クリック不可・再開バー除外)表示とし、openModal('keigo')も非先生を遮断すること（先生モード時は先生限定バッジ付きで利用可能）。②JLPT(app.html JLPTタブ・jlpt_practice.html・mypage.html)は『フラッシュカード(vocab_fc)』と『文法テキスト(grammar_tb)』のみ生徒公開とし、語彙穴埋め(vocab_quiz)・文法穴埋め(grammar_quiz)・読解(reading)・聴解(listening)・瞬間スピーキング・模擬試験(mock)を生徒には準備中(押下不可)にし、URL直打ち(?method=vocab_quiz/mock等)・問題検索バー(#jlpt-quiz-search-section)・マイリスト問題演習(#jlpt-mylist-practice-card)・マイページ弱点JLPT問題(#mp-jlpt-weak-card-wrap)・文法テキスト末尾の演習道場CTA(.dojo-cta-btn-clean)を生徒から完全遮断・非表示にすること。③非公開26ページ(business_keigo.htmlおよびjlpt_n1..n5_vocab_quiz/grammar_quiz/reading/listening/mock.html)すべてにZero-FOUCブートガードとjs/student_ui_i18n.js(window.TabitoAccessGate)全画面ロックオーバーレイ(#tabito-private-gate-overlay)を搭載し、生徒の直URLアクセスを確実にブロックしつつ先生モードでは全ページ通常利用可能にすること",
+      "automated_check": "verify_all_regressions.py:G260 (Static/Mirror Audit across all 26 private pages, 5 grammar textbooks, app.html, textbooks.html, jlpt_practice.html, mypage.html, js/student_ui_i18n.js + PC 1280px & Mobile 390px Real Chrome E2E verifying student/guest/teacher-preview lock on Business Keigo & JLPT non-FC/TB menus, direct URL blocking on all 6 private page types, live access to JLPT flashcards & grammar textbooks with hidden quiz CTA, 0px overflow, and full teacher-mode unlock)"
     }
   ]
 }

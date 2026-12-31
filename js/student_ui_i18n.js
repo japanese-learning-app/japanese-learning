@@ -9,22 +9,165 @@
 (function () {
   'use strict';
 
+  function isTeacherActive() {
+    try {
+      if (window.AppAuth && typeof window.AppAuth.isTeacher === 'function') {
+        return !!window.AppAuth.isTeacher();
+      }
+      const isTeacherSession = localStorage.getItem('haku_teacher_session') === 'true';
+      const studentView = localStorage.getItem('haku_teacher_student_view_mode') === 'true';
+      const previewMode = localStorage.getItem('haku_teacher_preview_mode') || '';
+      return isTeacherSession && !studentView && (!previewMode || previewMode === 'teacher');
+    } catch (e) {
+      return false;
+    }
+  }
+
   function isEnglishUi() {
     try {
       if (window.AppAuth && typeof window.AppAuth.getUiLang === 'function') {
         return window.AppAuth.getUiLang() === 'en';
       }
-      const isTeacherSession = localStorage.getItem('haku_teacher_session') === 'true';
-      const studentView = localStorage.getItem('haku_teacher_student_view_mode') === 'true';
-      const previewMode = localStorage.getItem('haku_teacher_preview_mode') || '';
-      const isTeacher = isTeacherSession && !studentView && (!previewMode || previewMode === 'teacher');
-      if (isTeacher) {
+      if (isTeacherActive()) {
         return localStorage.getItem('haku_teacher_ui_lang') === 'en';
       }
       return localStorage.getItem('haku_ui_lang') !== 'ja';
     } catch (e) {
       return true;
     }
+  }
+
+  // Student-private page access gate (FIX-276):
+  // Business Keigo & JLPT non-flashcard/non-textbook practice pages are hidden from students
+  // and remain accessible to teachers in teacher mode.
+  function detectPrivatePageKind() {
+    try {
+      const path = (window.location && window.location.pathname) ? window.location.pathname : '';
+      const file = path.split('/').pop().toLowerCase();
+      if (file === 'business_keigo.html') {
+        return { kind: 'keigo', file };
+      }
+      const m = file.match(/^jlpt_(n[1-5])_(vocab_quiz|grammar_quiz|reading|listening|mock)\.html$/);
+      if (m) {
+        return { kind: 'jlpt_private', file, level: m[1], section: m[2] };
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function ensurePrivateGateStyles() {
+    if (document.getElementById('tabito-private-gate-style')) return;
+    const style = document.createElement('style');
+    style.id = 'tabito-private-gate-style';
+    style.textContent = [
+      'html.tabito-private-prehide body > *:not(#tabito-private-gate-overlay),',
+      'html.tabito-private-locked body > *:not(#tabito-private-gate-overlay) { display: none !important; }',
+      'html.tabito-private-locked, html.tabito-private-locked body { background: #F2F5FA !important; margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; }',
+      '#tabito-private-gate-overlay { position: fixed; inset: 0; z-index: 2147483600; background: #F2F5FA; color: #1E1F26; display: flex; align-items: center; justify-content: center; padding: 20px; font-family: "Inter", "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; overflow-y: auto; box-sizing: border-box; }',
+      '#tabito-private-gate-overlay * { box-sizing: border-box; }',
+      '.tpg-card { width: 100%; max-width: 520px; background: #FFFFFF; border: 1px solid #D9DFEA; border-radius: 14px; padding: 28px 24px; text-align: center; box-shadow: 0 10px 28px rgba(40, 54, 85, 0.08); }',
+      '.tpg-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #EEF2F8; border: 1px solid #D9DFEA; color: #4D648D; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }',
+      '.tpg-title { margin: 0 0 10px; font-size: 1.2rem; font-weight: 800; color: #283655; line-height: 1.45; }',
+      '.tpg-desc { margin: 0 0 22px; font-size: 0.88rem; color: #4D648D; line-height: 1.7; }',
+      '.tpg-actions { display: flex; flex-direction: column; gap: 10px; }',
+      '.tpg-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px 16px; border-radius: 10px; background: #2F4066; color: #FFFFFF; text-decoration: none; font-size: 0.9rem; font-weight: 800; border: 1px solid #2F4066; transition: background 0.15s; }',
+      '.tpg-btn-primary:hover { background: #1E2A44; }',
+      '.tpg-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }',
+      '.tpg-btn-sub { display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 10px 12px; border-radius: 10px; background: #F8FAFD; color: #283655; text-decoration: none; font-size: 0.82rem; font-weight: 700; border: 1px solid #CFD9E8; transition: background 0.15s, border-color 0.15s; }',
+      '.tpg-btn-sub:hover { background: #EEF2F8; border-color: #283655; }',
+      '@media (max-width: 480px) { .tpg-card { padding: 22px 18px; } .tpg-btn-row { grid-template-columns: 1fr; } }'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function syncPrivateAccessGate() {
+    const info = detectPrivatePageKind();
+    const locked = !!(info && !isTeacherActive());
+    const rootEl = document.documentElement;
+    if (!locked) {
+      rootEl.classList.remove('tabito-private-locked', 'tabito-private-prehide');
+      const existing = document.getElementById('tabito-private-gate-overlay');
+      if (existing) existing.remove();
+      return false;
+    }
+
+    ensurePrivateGateStyles();
+    rootEl.classList.add('tabito-private-locked');
+    rootEl.classList.remove('tabito-private-prehide');
+
+    if (!document.body) return true;
+    const en = isEnglishUi();
+    let overlay = document.getElementById('tabito-private-gate-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'tabito-private-gate-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('data-no-ui-i18n', '1');
+      document.body.appendChild(overlay);
+    }
+
+    if (info.kind === 'keigo') {
+      overlay.innerHTML = `
+        <div class="tpg-card">
+          <div class="tpg-badge">${en ? 'Coming Soon' : '準備中'}</div>
+          <h1 class="tpg-title">${en ? 'Business & Keigo is Coming Soon' : 'ビジネス敬語は現在準備中です'}</h1>
+          <p class="tpg-desc">${en
+            ? 'This section is currently being prepared for students and is not yet open. Please explore our live Textbooks and Flashcards in the meantime.'
+            : 'この教材は現在、生徒向けの公開準備中です。公開中の基礎テキストやフラッシュカードをご活用ください。'}</p>
+          <div class="tpg-actions">
+            <a href="app.html" class="tpg-btn-primary">${en ? '← Back to Home' : '← ホームに戻る'}</a>
+            <div class="tpg-btn-row">
+              <a href="textbooks.html" class="tpg-btn-sub">${en ? 'Textbooks' : '教材一覧を見る'}</a>
+              <a href="index.html" class="tpg-btn-sub">${en ? 'Flashcards' : 'フラッシュカード'}</a>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const lvU = info.level.toUpperCase();
+      const secLabels = {
+        vocab_quiz:   { ja: '語彙穴埋め演習', en: 'Vocabulary Practice' },
+        grammar_quiz: { ja: '文法穴埋め演習', en: 'Grammar Practice' },
+        reading:      { ja: '読解演習',       en: 'Reading Practice' },
+        listening:    { ja: '聴解演習',       en: 'Listening Practice' },
+        mock:         { ja: '模擬試験',       en: 'Mock Exams' }
+      };
+      const sl = secLabels[info.section] || { ja: '演習', en: 'Practice' };
+      overlay.innerHTML = `
+        <div class="tpg-card">
+          <div class="tpg-badge">${en ? 'Coming Soon' : '準備中'}</div>
+          <h1 class="tpg-title">${en ? `JLPT ${lvU} ${sl.en} is Coming Soon` : `JLPT ${lvU} ${sl.ja}は現在準備中です`}</h1>
+          <p class="tpg-desc">${en
+            ? `Currently, JLPT Flashcards and Grammar Textbooks are open for students. Jump straight into JLPT ${lvU} Flashcards or Grammar Textbook below!`
+            : `現在、JLPTは「フラッシュカード」と「文法テキスト」を公開しています。下のボタンから JLPT ${lvU} のフラッシュカード・文法テキストをご利用ください。`}</p>
+          <div class="tpg-actions">
+            <a href="app.html?tab=jlpt" class="tpg-btn-primary">${en ? '← Back to JLPT' : '← JLPTトップへ戻る'}</a>
+            <div class="tpg-btn-row">
+              <a href="jlpt_${info.level}_vocab_cards.html" class="tpg-btn-sub">${en ? `${lvU} Flashcards` : `${lvU} フラッシュカード`}</a>
+              <a href="jlpt_${info.level}_grammar_textbook.html" class="tpg-btn-sub">${en ? `${lvU} Grammar Textbook` : `${lvU} 文法テキスト`}</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return true;
+  }
+
+  function syncGrammarTextbookQuizCtas() {
+    try {
+      const teacher = isTeacherActive();
+      document.documentElement.classList.toggle('tabito-teacher-active', teacher);
+      document.querySelectorAll('a.dojo-cta-btn-clean[href*="_grammar_quiz.html"]').forEach((el) => {
+        if (teacher) {
+          el.style.removeProperty('display');
+          el.removeAttribute('aria-hidden');
+        } else {
+          el.style.setProperty('display', 'none', 'important');
+          el.setAttribute('aria-hidden', 'true');
+        }
+      });
+    } catch (e) {}
   }
 
   // Exact string dictionary (UI chrome ONLY — never matches Japanese study vocabulary/examples)
@@ -155,6 +298,19 @@
     // jlpt_practice.html & jlpt_vocab.html
     'JLPT 対策センター': 'JLPT Practice Center',
     '日本語能力試験 N1〜N5（全5,807問・全10,827語）': 'JLPT N1–N5 (5,807 Questions · 10,827 Words)',
+    '日本語能力試験 N1〜N5（フラッシュカード 10,827語・文法テキスト 612項目）': 'JLPT N1–N5 (10,827 Flashcards · 612 Grammar Points)',
+    '準備中': 'Coming Soon',
+    '先生限定': 'Teacher Only',
+    '覚える': 'Memorize',
+    '練習する': 'Practice',
+    '実力を試す': 'Test Yourself',
+    '文法テキスト': 'Grammar Textbook',
+    '穴埋め問題（語彙）': 'Vocabulary Fill-in-the-Blank',
+    '穴埋め問題（文法）': 'Grammar Fill-in-the-Blank',
+    '読解': 'Reading',
+    '聴解': 'Listening',
+    '瞬間スピーキング': 'Instant Speaking',
+    '模擬試験': 'Mock Exams',
     '全レベル対象': 'All Levels',
     'N1 のみ': 'N1 Only',
     'N2 のみ': 'N2 Only',
@@ -506,14 +662,22 @@
 
   function start() {
     if (!document.body) return;
+    syncPrivateAccessGate();
+    syncGrammarTextbookQuizCtas();
     applyTree(document.body);
     try {
       const obs = new MutationObserver(() => {
-        if (!_applying) scheduleApply();
+        if (!_applying) {
+          syncGrammarTextbookQuizCtas();
+          scheduleApply();
+        }
       });
       obs.observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
   }
+
+  // Enforce private access gate as early as possible
+  syncPrivateAccessGate();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
@@ -522,16 +686,39 @@
   }
 
   window.addEventListener('haku-ui-lang-changed', () => {
+    syncPrivateAccessGate();
+    syncGrammarTextbookQuizCtas();
+    if (document.body) applyTree(document.body);
+  });
+  window.addEventListener('haku-auth-synced', () => {
+    syncPrivateAccessGate();
+    syncGrammarTextbookQuizCtas();
     if (document.body) applyTree(document.body);
   });
   window.addEventListener('storage', (ev) => {
     if (ev && (ev.key === 'haku_ui_lang' || ev.key === 'haku_teacher_ui_lang' || ev.key === 'haku_teacher_preview_mode' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_teacher_session')) {
+      syncPrivateAccessGate();
+      syncGrammarTextbookQuizCtas();
       if (document.body) applyTree(document.body);
     }
   });
 
+  window.TabitoAccessGate = {
+    isTeacherActive,
+    detectPrivatePageKind,
+    sync: () => {
+      const locked = syncPrivateAccessGate();
+      syncGrammarTextbookQuizCtas();
+      return locked;
+    }
+  };
+
   window.StudentUiI18n = {
     isEnglishUi,
-    apply: () => document.body && applyTree(document.body)
+    apply: () => {
+      syncPrivateAccessGate();
+      syncGrammarTextbookQuizCtas();
+      return document.body && applyTree(document.body);
+    }
   };
 })();
