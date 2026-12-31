@@ -1,7 +1,7 @@
 {
   "version": "2027-01-01",
-  "min_protected_fixes": 277,
-  "min_regression_checks": 290,
+  "min_protected_fixes": 278,
+  "min_regression_checks": 291,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1666,6 +1666,12 @@
       "category": "体験モード（生徒招待の左・同色配置＆ペールセージ生徒名バー）＋フラッシュカード生徒別続き位置分離＆バニラクリーム「続きから」ボタン",
       "requirement": "①初めての生徒・一回きりのレッスンで他生徒の「続きから」や本番データを妨害しないよう、専用ローカルセッションID('trial'・クラウド書込/同期/プレゼンス完全遮断)による体験モードをauth.js・user_progress.js・app.html・js/app.jsへ実装すること。②体験モードボタン(#dp-tm-trial-mode-btn)はapp.html生徒管理ツールバーの「生徒招待・クラウド設定」(#dp-tm-cloud-invite-btn)の直左にのみ同色(.tm-btn-outline)で配置し、ON時は最上部の生徒名バー(#dp-students-login-bar.is-trial-mode)をペールセージ(#EFF7F3/#A8CBB9)へ切替え、左側は枠内「体験」のみ(「体験モード」文字なし)＋「（既存生徒のデータ・続き位置には影響しません）」、右側は言語切替・体験リセット・カードを開くを表示し、生徒管理再描画時も体験モードを自動上書きしないこと。③js/app.jsのフラッシュカード進捗マップを生徒ID別(haku_deck_progress_map_<studentId>)へ完全分離して直近学習デッキ(__lastDeck)を記録し、index.htmlのSelect Unitヘッダー横並び(PC:#btnShuffleAll直左 / スマホ:#btnShuffleAllMobile直左)に色③バニラクリーム(#FFFDF2/#E7DDA8/#7C6A2A)の「続きから」ボタン(#btnResumeLastDeck / #btnResumeLastDeckMobile)を配置し、既存生徒と体験モード間で続き位置・マイリストが一切混線せず1タップで前回カードへ復帰できること",
       "automated_check": "verify_all_regressions.py:G261 (Static/Mirror Audit of auth.js, user_progress.js, app.html/public/📱, index.html, js/app.js + PC 1280px & Mobile 390px Real Chrome E2E verifying trial button placement/color next to invite button, Pale Sage bar with tag-only 体験 + safety note without 体験モード text, trial reset leaving Colin 0020 untouched, per-student isolated haku_deck_progress_map_<sid>, Vanilla Cream Resume button placement & exact card restoration, and 0px mobile overflow)"
+    },
+    {
+      "id": "FIX-278",
+      "category": "Writingスタジオ全面刷新（構成1・ホーム真四角0px／中身③角丸×角しかくバランス版・textbooks.html配色＆選択中薄イエロー#FFFDF3/#EFE0A6/#8A7132統一・不要バッジ撤去）＋生徒別「前回の続きから」(WritingResume)完全実装",
+      "requirement": "①Writingホーム(#writing-home-screen)は構成1（最上部NEXT再開バー＋Kana主役2カード＆PDF補助バー＋Kanji主役2カード＆PDF/一覧補助2バー）のまま真四角(border-radius:0px)に統一し、textbooks.html準拠配色(#2F4066ヘッダー/#FFFFFF白地/#E5E8EE 1.5px枠/#435E87 CTA＋46pxジオメトリックSVGアイコン)を適用し、Pre・N5-N1・N4 Day 4・Day 3✓などの不要バッジを一切表示しないこと。②中の全画面(#writing-workspace)は③角丸×角しかくバランス版（カード/パネル4px・漢字マス2px・ボタン6px・ピル/Day丸番号/語チップ999px）へ統一し、ヘッダー直下に横切替サブタブバー(#writing-subtabs-bar)を常設し、全選択中状態(サブタブ/レベルピル/選択Day/選択語/かな選択マス/PDF左タブ)をスクショ一致の薄いバニライエロー(#FFFDF3/#EFE0A6/#8A7132)へ統一し、毎日テストの『途中』文字を表示しないこと。③js/kanji_engine.jsへ生徒ID別分離のwindow.WritingResume(tabito_writing_resume_v1_<studentId>)を実装し、漢字ドリル・毎日書き取りテスト・かな表/テスト・漢字一覧・PDFの前回位置(レベル/Day/語番号/文字)と完了マークを自動保存し、初回はNEXTバー非表示・2回目以降はホーム最上部NEXTバーから1クリックで前回の続きから正確に復元できること",
+      "automated_check": "verify_all_regressions.py:G262 (Static/Mirror Audit of css/kanji_style.css, app.html/public/📱, js/kanji_engine.js, js/kana_print_sheet_engine.js + PC 1280px & Mobile 390px Real Chrome E2E verifying 0px square Home without Pre/N5-N1/N4 Day 4/Day 3 badges, balanced inner corners 4px/2px/999px, exact soft yellow rgb(255,253,243)/rgb(138,113,50) active states without 途中 text, Kanji Drill/Daily Quiz/Kana resume save & exact restore after memory reset, strict per-student isolation 0020 vs 0002, and 0px mobile overflow)"
     }
   ]
 }

@@ -30300,6 +30300,244 @@ function loadFrame(url, w, h) {
         ok_fn=lambda: ok("G261: 体験モード（生徒招待直左・同色配置＆ペールセージ生徒名バー枠内『体験』のみ＋安心注意文・体験リセット完全分離）＋フラッシュカード生徒別続き位置完全分離＆バニラクリーム「続きから」ボタン(PC/スマホ直左・前回カード4枚目即復帰・横はみ出し0px) 実Chrome E2E OK (FIX-277)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G262] Writingスタジオ全面刷新（ホーム真四角0px／中身③角丸×角しかくバランス版・選択中薄イエロー#FFFDF3/#EFE0A6/#8A7132統一）＋生徒別「前回の続きから」(WritingResume)完全実装＋実Chrome E2E (FIX-278)
+    # -----------------------------------------------------------------
+    g262_issues = []
+    _kc262 = read_text('css/kanji_style.css')
+    _ap262 = read_text('app.html')
+    _ke262 = read_text('js/kanji_engine.js')
+    _kp262 = read_text('js/kana_print_sheet_engine.js')
+
+    if _ap262 != read_text('public/app.html') or _ap262 != read_text('📱_日本語学習アプリ.html'):
+        g262_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _ke262 != read_text('public/js/kanji_engine.js'):
+        g262_issues.append("js/kanji_engine.js と public/js/kanji_engine.js が不一致")
+    if _kp262 != read_text('public/js/kana_print_sheet_engine.js'):
+        g262_issues.append("js/kana_print_sheet_engine.js と public/js/kana_print_sheet_engine.js が不一致")
+
+    for _css_tok in (
+        '#modal-writing .kanji-main-modal-box.is-writing-home',
+        '.writing-resume-bar',
+        '.writing-home-util-btn',
+        '.writing-subtabs-bar',
+        '.writing-subtab-btn.active',
+        'background: #FFFDF3;',
+        'border-color: #EFE0A6;',
+        'color: #8A7132;',
+        '.mainichi-day-num-circle',
+    ):
+        if _css_tok not in _kc262 or _css_tok not in _ap262:
+            g262_issues.append(f"css/kanji_style.css または app.html に新Writingデザイン必須CSS '{_css_tok}' が欠落")
+
+    for _ap_tok in (
+        'id="writing-modal-box"',
+        'id="writing-resume-bar"',
+        'id="writing-resume-title"',
+        'id="writing-resume-open-btn"',
+        'id="writing-home-tips-link"',
+        'id="writing-subtabs-bar"',
+        'id="writing-subtabs-track"',
+        'function renderWritingSubTabs(',
+    ):
+        if _ap_tok not in _ap262:
+            g262_issues.append(f"app.html に新Writingホーム/サブタブ必須要素 '{_ap_tok}' が欠落")
+
+    for _ke_tok in (
+        'window.WritingResume = {',
+        'tabito_writing_resume_v1_',
+        'saveKanjiDrill(',
+        'saveDailyQuiz(',
+        'saveKana(',
+        'renderHomeBanner()',
+        'openLastActivity()',
+        'mainichi-day-num-circle',
+    ):
+        if _ke_tok not in _ke262:
+            g262_issues.append(f"js/kanji_engine.js にWritingResume/新UI必須要素 '{_ke_tok}' が欠落")
+
+    if '途中' in _ke262[_ke262.find('window.MainichiKanjiQuiz'):_ke262.find('window.KanjiListEngine')]:
+        g262_issues.append("js/kanji_engine.js の MainichiKanjiQuiz に禁止指定の『途中』テキストが残存しています")
+
+    def _e2e_run_G262(g262_issues=g262_issues):
+        import html as _html262, http.server as _hs262, threading as _th262
+        _g262_inject = r"""<script>
+window.__g262Errs = [];
+window.addEventListener('error', (e) => window.__g262Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g262Errs };
+    try {
+      window.playGoogleTTS = () => {};
+      if (window.KanjiEngine) {
+        window.KanjiEngine.fetchStrokes = async (ch) => ({
+          char: ch, size: 109, strokesCount: 2,
+          paths: ['M 20 30 L 80 30', 'M 50 20 L 50 85'],
+          nums: [[20, 26], [50, 16]]
+        });
+      }
+      localStorage.clear();
+      localStorage.setItem('haku_current_student_id', '0020');
+      if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+
+      // 1. Fresh Writing Home: 0px square, resume bar hidden, no Pre/N5-N1/N4 Day 4/Day 3 badges
+      openModal('writing');
+      await new Promise(r => setTimeout(r, 120));
+      const box = document.getElementById('writing-modal-box');
+      const resumeBar = document.getElementById('writing-resume-bar');
+      const kanaBtn = document.getElementById('writing-home-btn-kana');
+      const pdfBtn = document.getElementById('writing-home-btn-pdf');
+      const homeText = (document.getElementById('writing-home-screen') || {}).innerText || '';
+      out.homeFreshOk = !!(
+        box && box.classList.contains('is-writing-home') &&
+        getComputedStyle(box).borderRadius === '0px' &&
+        getComputedStyle(kanaBtn).borderRadius === '0px' &&
+        getComputedStyle(pdfBtn).borderRadius === '0px' &&
+        getComputedStyle(resumeBar).display === 'none' &&
+        !/\bPre\b/.test(homeText) && !/N5\s*[–-]\s*N1/.test(homeText) &&
+        !/N4 Day 4/.test(homeText) && !/Day 3/.test(homeText) &&
+        (document.documentElement.scrollWidth - window.innerWidth) <= 1
+      );
+
+      // 2. Kanji Drill: balanced corners + soft yellow active + save & restore
+      switchWritingTab('kanji_drill');
+      await new Promise(r => setTimeout(r, 200));
+      KanjiDrillEngine.setLevel('N4');
+      KanjiDrillEngine.setDay(4);
+      KanjiDrillEngine.setWord(3);
+      await new Promise(r => setTimeout(r, 120));
+      const activeSubTab = document.querySelector('#writing-subtabs-track .writing-subtab-btn.active');
+      const activeLv = document.querySelector('#kanji-drill-container .quiz-level-pill.active');
+      const kdrillCard = document.querySelector('#kdrill-shell > div:last-child');
+      const kdrillSq = document.querySelector('#kanji-drill-container .kdrill-sq');
+      const activeWordBtn = document.querySelectorAll('#kdrill-word-strip button')[3];
+      out.drillUiOk = !!(
+        box && !box.classList.contains('is-writing-home') &&
+        activeSubTab && getComputedStyle(activeSubTab).backgroundColor === 'rgb(255, 253, 243)' &&
+        getComputedStyle(activeSubTab).color === 'rgb(138, 113, 50)' &&
+        activeLv && getComputedStyle(activeLv).backgroundColor === 'rgb(255, 253, 243)' &&
+        kdrillCard && getComputedStyle(kdrillCard).borderRadius === '4px' &&
+        kdrillSq && getComputedStyle(kdrillSq).borderRadius === '2px' &&
+        activeWordBtn && getComputedStyle(activeWordBtn).borderRadius === '999px' &&
+        getComputedStyle(activeWordBtn).backgroundColor === 'rgb(255, 253, 243)' &&
+        (document.documentElement.scrollWidth - window.innerWidth) <= 1
+      );
+
+      showWritingHome();
+      await new Promise(r => setTimeout(r, 100));
+      const drillResumeTitle = (document.getElementById('writing-resume-title') || {}).textContent || '';
+      KanjiDrillEngine.currentLevel = 'N1';
+      KanjiDrillEngine.currentDay = 1;
+      KanjiDrillEngine.currentWordIndex = 0;
+      document.getElementById('writing-resume-open-btn').click();
+      await new Promise(r => setTimeout(r, 180));
+      out.drillResumeOk = !!(
+        drillResumeTitle.includes('N4 Day 4') &&
+        KanjiDrillEngine.currentLevel === 'N4' &&
+        KanjiDrillEngine.currentDay === 4 &&
+        KanjiDrillEngine.currentWordIndex === 3
+      );
+
+      // 3. Daily Writing Quiz: soft yellow Day row & circle, no 途中, resume restore
+      switchWritingTab('quiz');
+      await new Promise(r => setTimeout(r, 180));
+      MainichiKanjiQuiz.setLevel('N3');
+      MainichiKanjiQuiz.setDay(2);
+      MainichiKanjiQuiz.setQuestion(2);
+      await new Promise(r => setTimeout(r, 120));
+      const activeDay = document.querySelector('.mainichi-day-item.active');
+      const activeCirc = document.querySelector('.mainichi-day-item.active .mainichi-day-num-circle');
+      const sidebarTxt = (document.querySelector('.mainichi-day-index-sidebar') || {}).innerText || '';
+      out.quizUiOk = !!(
+        activeDay && getComputedStyle(activeDay).backgroundColor === 'rgb(255, 253, 243)' &&
+        getComputedStyle(activeDay).color === 'rgb(138, 113, 50)' &&
+        activeCirc && getComputedStyle(activeCirc).backgroundColor === 'rgb(255, 253, 243)' &&
+        getComputedStyle(activeCirc).borderRadius === '999px' &&
+        !sidebarTxt.includes('途中') &&
+        (document.documentElement.scrollWidth - window.innerWidth) <= 1
+      );
+      showWritingHome();
+      await new Promise(r => setTimeout(r, 100));
+      MainichiKanjiQuiz.currentLevel = 'N1';
+      MainichiKanjiQuiz.currentDay = 1;
+      MainichiKanjiQuiz.currentIndexInDay = 0;
+      document.getElementById('writing-resume-open-btn').click();
+      await new Promise(r => setTimeout(r, 150));
+      out.quizResumeOk = !!(
+        MainichiKanjiQuiz.currentLevel === 'N3' &&
+        MainichiKanjiQuiz.currentDay === 2 &&
+        MainichiKanjiQuiz.currentIndexInDay === 2
+      );
+
+      // 4. Kana resume & strict per-student isolation (0020 vs 0002)
+      switchWritingTab('kana');
+      await new Promise(r => setTimeout(r, 120));
+      selectKanaForTrace('さ', 'sa', false, { fromUser: true });
+      await new Promise(r => setTimeout(r, 100));
+      showWritingHome();
+      await new Promise(r => setTimeout(r, 80));
+      const kanaTitle = (document.getElementById('writing-resume-title') || {}).textContent || '';
+      localStorage.setItem('haku_current_student_id', '0002');
+      if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+      showWritingHome();
+      await new Promise(r => setTimeout(r, 80));
+      const isolatedHidden = getComputedStyle(resumeBar).display === 'none';
+      localStorage.setItem('haku_current_student_id', '0020');
+      if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+      showWritingHome();
+      await new Promise(r => setTimeout(r, 80));
+      const restoredVisible = getComputedStyle(resumeBar).display !== 'none';
+      out.kanaAndIsolationOk = !!(kanaTitle.includes('さ') && isolatedHidden && restoredVisible);
+
+      out.ok = !!(out.errs.length === 0 && out.homeFreshOk && out.drillUiOk && out.drillResumeOk && out.quizUiOk && out.quizResumeOk && out.kanaAndIsolationOk);
+    } catch (e) {
+      out.errs.push(String(e && e.stack ? e.stack : e));
+    }
+    const d = document.createElement('div');
+    d.id = '__g262_out__';
+    d.textContent = JSON.stringify(out);
+    document.body.appendChild(d);
+  }, 300);
+});
+</script></body>"""
+        class _G262Handler(_hs262.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/__g262_app__.html':
+                    _raw = read_text('app.html').replace('</body>', _g262_inject, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+        _srv262 = _hs262.ThreadingHTTPServer(('127.0.0.1', 0), _G262Handler)
+        _port262 = _srv262.server_address[1]
+        _th262.Thread(target=_srv262.serve_forever, daemon=True).start()
+        try:
+            for _lbl262, _win262 in (('PC1280', '1280,840'), ('Mob390', '390,844')):
+                with tempfile.TemporaryDirectory(prefix=f'chrome_g262_{_lbl262}_') as _pd262:
+                    _r262 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--window-size={_win262}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         f'--user-data-dir={_pd262}', '--virtual-time-budget=8000', '--dump-dom',
+                         f'http://127.0.0.1:{_port262}/__g262_app__.html?__e2e_test=1'],
+                        capture_output=True, text=True, timeout=45
+                    )
+                _m262 = re.search(r'<div id="__g262_out__">([\s\S]*?)</div>', _r262.stdout)
+                _res262 = json.loads(_html262.unescape(_m262.group(1))) if _m262 else None
+                if not _res262 or not _res262.get('ok'):
+                    g262_issues.append(f"実Chrome E2E G262({_lbl262}) 失敗: {_res262}")
+        finally:
+            _srv262.shutdown()
+
+    _register_g_e2e(
+        'G262', tags=('writing', 'portal'),
+        hints=('app.html', 'css/kanji_style.css', 'js/kanji_engine.js', 'js/kana_print_sheet_engine.js'),
+        issues=g262_issues, run_fn=_e2e_run_G262,
+        only_if_static_ok=True,
+        fail_fn=lambda g262_issues=g262_issues: fail("G262: Writingスタジオ全面刷新(ホーム真四角0px/中身③バランス/選択中薄イエロー)＋生徒別「前回の続きから」実Chrome E2E (FIX-278)", "; ".join(g262_issues[:5])),
+        ok_fn=lambda: ok("G262: Writingスタジオ全面刷新（構成1ホーム真四角0px・不要バッジ撤去／中身③角丸×角しかくバランス4px/2px/999px＆上部横サブタブ・選択中薄イエロー#FFFDF3/#EFE0A6/#8A7132統一・途中文字なし）＋生徒別「前回の続きから」(Kanji Drill/Daily Quiz/Kana自動保存＆復元・生徒間完全分離・PC1280/スマホ390横はみ出し0px) 実Chrome E2E OK (FIX-278)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
