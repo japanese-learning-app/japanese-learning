@@ -28463,6 +28463,237 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G250: 生徒授業画面スリム2段ヘッダー統一(トップバーは戻るボタンのみ・| Lessons＆右上⚙️/名前ボタン非表示・上段名前＋下段左寄せ4タブ)＆student_after仮サンプル/Sample Preview Modeバナー完全撤去(0034実データのみ表示) PC1280/スマホ390 実Chrome E2E OK (FIX-266)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G253] 宿題・日記テキスト添削UI刷新（案Aカード内インライン2カラム＋自動赤ペン差分＋改行保持）＆手書き写真黒板赤ペン返却prompt()完全廃止（複数行パネル・未添削フィルタ・先生フォーム自動折りたたみ）実Chrome E2E (FIX-269)
+    # -----------------------------------------------------------------
+    g253_issues = []
+    if read_text('js/lesson_hub.js') != read_text('public/js/lesson_hub.js'):
+        g253_issues.append("ミラー不一致: js/lesson_hub.js != public/js/lesson_hub.js")
+    _lh253 = read_text('js/lesson_hub.js')
+    for _tok253 in (
+        'function buildDiaryRedPenDiffHtml(',
+        'openInlineDiaryEditor(',
+        'saveInlineDiaryReply(',
+        'updateInlineDiaryField(',
+        'setHwDiaryFilter(',
+        'toggleTeacherDiarySubmit(',
+        'speakDiaryCorrection(',
+        'lh-wb-redpen-return-panel',
+        'wb-diary-return-comment',
+        'lhr-diary-edit-grid',
+        'lhr-diary-diff-box',
+        'lhr-diary-compare-details',
+        'lhr-teacher-diary-submit-bar',
+    ):
+        if _tok253 not in _lh253:
+            g253_issues.append(f"js/lesson_hub.js に案A宿題・日記添削トークン '{_tok253}' が欠落")
+    _m_qr253 = re.search(r'quickReplyDiary\s*\([^)]*\)\s*\{[\s\S]{0,400}\}', _lh253)
+    if _m_qr253 and 'prompt(' in _m_qr253.group(0):
+        g253_issues.append("quickReplyDiary に旧1行 prompt() が残存しています")
+    _m_wb253 = re.search(r'async saveAnnotatedDiaryFromWb\s*\([^)]*\)\s*\{[\s\S]{0,1800}\}', _lh253)
+    if _m_wb253 and 'prompt(' in _m_wb253.group(0):
+        g253_issues.append("saveAnnotatedDiaryFromWb に旧1行 prompt() が残存しています")
+
+    def _e2e_run_G253(g253_issues=g253_issues):
+        import html as _html253, http.server as _hs253, threading as _th253
+
+        _sample_svg_b64 = (
+            "data:image/svg+xml;base64,"
+            "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIj4"
+            "8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkZGREY5Ii8+"
+            "PHRleHQgeD0iMjAiIHk9IjUwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMjIzQTUxIj5ub3RlYm9vazwvdGV4dD48L3N2Zz4="
+        )
+        _g253_inj = f"""<script>
+        window.__g253_prompt_called = 0;
+        window.prompt = function() {{ window.__g253_prompt_called++; return null; }};
+        try {{
+          localStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_teacher_student_view_mode', 'false');
+          localStorage.removeItem('haku_teacher_preview_mode');
+          localStorage.setItem('haku_current_student_id', '0020');
+          localStorage.setItem('haku_ui_lang', 'ja');
+          localStorage.setItem('haku_lesson_hub_visible_0020', 'true');
+          localStorage.setItem('haku_student_diaries_0020', JSON.stringify([
+            {{
+              id: 'diary_g253_typed',
+              date: '2026-12-30',
+              mode: 'text',
+              studentText: '昨日は友達と渋谷へ買い物を行きました。\\nとても混んでいましたから、カフェで休みました。\\nケーキはおいしかったです。',
+              photoDataUrl: '',
+              status: 'pending',
+              teacherCorrectedText: '',
+              teacherComment: '',
+              teacherAnnotatedDataUrl: '',
+              stamp: ''
+            }},
+            {{
+              id: 'diary_g253_photo',
+              date: '2026-12-29',
+              mode: 'photo',
+              studentText: '助詞が合っているか見てください！',
+              photoDataUrl: '{_sample_svg_b64}',
+              status: 'pending',
+              teacherCorrectedText: '',
+              teacherComment: '',
+              teacherAnnotatedDataUrl: '',
+              stamp: ''
+            }}
+          ]));
+        }} catch(e) {{}}
+        window.__g253_err = [];
+        window.addEventListener('error', e => window.__g253_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {{
+          setTimeout(async () => {{
+            const out = {{ errs: window.__g253_err, ok: false }};
+            try {{
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+              if (window.switchMypageTab) window.switchMypageTab('homework');
+              if (window.LessonHub && window.LessonHub.switchHomeworkSubTab) window.LessonHub.switchHomeworkSubTab('diary');
+              await new Promise(r => setTimeout(r, 150));
+
+              // 1) Teacher initial state: collapsed submit bar & pending badge=2
+              out.collapsedBarVisible = !!document.getElementById('lhr-teacher-diary-submit-bar');
+              const heroTxt1 = (document.querySelector('#sec-homework .lhr-hw-hero-badge')?.textContent || '').trim();
+              out.heroPending2 = heroTxt1.includes('未添削 2');
+              out.sidebarPendingBadges = document.querySelectorAll('#sec-homework .lhr-date-pending-pill').length;
+
+              // 2) Open Plan A inline editor on typed diary (via quickReplyDiary backward-compat)
+              window.LessonHub.quickReplyDiary('diary_g253_typed');
+              await new Promise(r => setTimeout(r, 80));
+              const corrTa = document.getElementById('lhr-diary-corr-diary_g253_typed');
+              const commTa = document.getElementById('lhr-diary-comm-diary_g253_typed');
+              out.typedInlineOpened = !!(corrTa && corrTa.tagName === 'TEXTAREA' && commTa && commTa.tagName === 'TEXTAREA');
+              out.overflowEditTyped = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // Type multiline correction & verify live red-pen diff updates
+              const newCorr = '昨日は友達と渋谷へ買い物に行きました。\\nとても混んでいたので、カフェで少し休みました。\\nケーキがおいしくて最高でした。';
+              corrTa.value = newCorr;
+              window.LessonHub.updateInlineDiaryField('diary_g253_typed', 'correctedText', newCorr);
+              const liveDiff = document.getElementById('lhr-diary-diff-live-diary_g253_typed');
+              out.liveDiffHasDel = !!(liveDiff && liveDiff.querySelectorAll('.lhr-diff-del').length > 0);
+              out.liveDiffHasAdd = !!(liveDiff && liveDiff.querySelectorAll('.lhr-diff-add').length > 0);
+
+              // Append chip + multiline comment + pick stamp + save
+              window.LessonHub.appendInlineDiaryChip('diary_g253_typed', 'とてもよく書けています！');
+              const multiComm = commTa.value + '\\n1)「買い物に行く」の助詞は「に」です。\\n2)「〜ので」にすると自然です。';
+              commTa.value = multiComm;
+              window.LessonHub.updateInlineDiaryField('diary_g253_typed', 'comment', multiComm);
+              window.LessonHub.pickInlineDiaryStamp('diary_g253_typed', 'とても自然な日本語です');
+              window.LessonHub.saveInlineDiaryReply('diary_g253_typed');
+              await new Promise(r => setTimeout(r, 100));
+
+              const savedAfterTyped = JSON.parse(localStorage.getItem('haku_student_diaries_0020') || '[]');
+              const dTyped = savedAfterTyped.find(x => x && x.id === 'diary_g253_typed');
+              out.typedSavedMultiline = !!(dTyped && dTyped.status === 'reviewed' && dTyped.stamp === 'とても自然な日本語です' && dTyped.teacherCorrectedText.includes('\\n') && dTyped.teacherComment.includes('\\n'));
+              const typedCard = document.querySelector('.lhr-diary-entry[data-diary-id="diary_g253_typed"]');
+              out.typedCardDiffRendered = !!(typedCard && typedCard.querySelector('.lhr-diff-del') && typedCard.querySelector('.lhr-diff-add') && typedCard.querySelector('.lhr-diary-compare-details'));
+              const heroTxt2 = (document.querySelector('#sec-homework .lhr-hw-hero-badge')?.textContent || '').trim();
+              out.heroPending1 = heroTxt2.includes('未添削 1');
+
+              // 3) Pending filter shows only 1 unreviewed diary
+              window.LessonHub.setHwDiaryFilter('pending');
+              await new Promise(r => setTimeout(r, 60));
+              out.pendingFilterCount = document.querySelectorAll('#sec-homework .lhr-diary-entry').length;
+
+              // 4) Open handwritten photo inline editor & whiteboard multi-line return panel (zero prompt())
+              window.LessonHub.openInlineDiaryEditor('diary_g253_photo');
+              await new Promise(r => setTimeout(r, 60));
+              out.photoInlineOpened = !!document.getElementById('lhr-diary-comm-diary_g253_photo');
+              window.LessonHub.openDiaryInWhiteboard('diary_g253_photo');
+              await new Promise(r => setTimeout(r, 150));
+              const wbPanel = document.getElementById('lh-wb-redpen-return-panel');
+              const wbTa = document.getElementById('wb-diary-return-comment');
+              out.wbReturnPanelVisible = !!(wbPanel && wbTa && wbTa.tagName === 'TEXTAREA');
+              window.LessonHub.appendWbDiaryReturnChip('字がとてもきれいで読みやすいです！');
+              window.LessonHub.updateWbDiaryReturnComment(wbTa.value + '\\n赤ペンの「に」を確認してみてくださいね。');
+              window.LessonHub.pickWbDiaryReturnStamp('丁寧な手書きです');
+              await window.LessonHub.saveAnnotatedDiaryFromWb();
+              await new Promise(r => setTimeout(r, 120));
+
+              const savedAfterPhoto = JSON.parse(localStorage.getItem('haku_student_diaries_0020') || '[]');
+              const dPhoto = savedAfterPhoto.find(x => x && x.id === 'diary_g253_photo');
+              out.photoSavedNoPrompt = !!(dPhoto && dPhoto.status === 'reviewed' && dPhoto.stamp === '丁寧な手書きです' && dPhoto.teacherComment.includes('\\n') && dPhoto.teacherAnnotatedDataUrl);
+              out.wbStudioClosedAfterReturn = !document.getElementById('lh-wb-redpen-return-panel');
+              window.LessonHub.setHwDiaryFilter('all');
+              await new Promise(r => setTimeout(r, 80));
+              const heroTxt3 = (document.querySelector('#sec-homework .lhr-hw-hero-badge')?.textContent || '').trim();
+              out.heroAllReviewed = heroTxt3.includes('すべて添削済');
+              out.overflowTeacherDone = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+              // 5) Non-teacher student view: zero edit buttons, submit form expanded, diff & multiline comment visible
+              localStorage.removeItem('haku_teacher_session');
+              localStorage.removeItem('haku_teacher_preview_mode');
+              localStorage.setItem('haku_current_student_id', '0020');
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+              if (window.switchMypageTab) window.switchMypageTab('homework');
+              if (window.LessonHub && window.LessonHub.switchHomeworkSubTab) window.LessonHub.switchHomeworkSubTab('diary');
+              await new Promise(r => setTimeout(r, 120));
+              out.studentSubmitBoxOpen = !document.getElementById('lhr-teacher-diary-submit-bar') && !!document.querySelector('#sec-homework .lhr-diary-box');
+              const secHwTxt = document.getElementById('sec-homework')?.innerText || '';
+              out.studentNoTeacherBtns = !secHwTxt.includes('添削・コメントを編集') && !secHwTxt.includes('黒板で赤ペン添削');
+              out.studentSeesDiffAndComment = document.querySelectorAll('#sec-homework .lhr-diff-add').length > 0 && secHwTxt.includes('丁寧な手書きです');
+              out.overflowStudent = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.promptCalls = window.__g253_prompt_called;
+
+              out.ok = out.errs.length === 0 && out.promptCalls === 0
+                && out.collapsedBarVisible && out.heroPending2 && out.sidebarPendingBadges >= 2
+                && out.typedInlineOpened && out.liveDiffHasDel && out.liveDiffHasAdd
+                && out.typedSavedMultiline && out.typedCardDiffRendered && out.heroPending1
+                && out.pendingFilterCount === 1 && out.photoInlineOpened
+                && out.wbReturnPanelVisible && out.photoSavedNoPrompt && out.wbStudioClosedAfterReturn && out.heroAllReviewed
+                && out.studentSubmitBoxOpen && out.studentNoTeacherBtns && out.studentSeesDiffAndComment
+                && out.overflowEditTyped <= 2 && out.overflowTeacherDone <= 2 && out.overflowStudent <= 2;
+              localStorage.clear();
+            }} catch(e) {{ out.errs.push(String(e)); }}
+            const d = document.createElement('div'); d.id = '__g253_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }}, 450);
+        }});
+        </script>"""
+
+        class _G253Handler(_hs253.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/mypage_g253.html':
+                    data = read_text('mypage.html').replace('</body>', _g253_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv253 = _hs253.ThreadingHTTPServer(('127.0.0.1', 0), _G253Handler)
+        _port253 = _srv253.server_address[1]
+        _th253.Thread(target=_srv253.serve_forever, daemon=True).start()
+        _hrr253 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws253 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd253:
+                    _r253 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws253}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd253}', _hrr253, '--virtual-time-budget=9000', '--dump-dom',
+                         f'http://127.0.0.1:{_port253}/mypage_g253.html?mode=lesson&tab=homework&__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m253 = re.search(r'<div id="__g253_res__">([\s\S]*?)</div>', _r253.stdout)
+                _res253 = json.loads(_html253.unescape(_m253.group(1))) if _m253 else None
+                if not _res253 or not _res253.get('ok'):
+                    g253_issues.append(f"実Chrome E2E G253 ({_ws253}): {_res253}")
+        finally:
+            _srv253.shutdown()
+
+    _register_g_e2e(
+        'G253', tags=('mypage',),
+        hints=('js/lesson_hub.js', 'mypage.html'),
+        issues=g253_issues, run_fn=_e2e_run_G253,
+        only_if_static_ok=True,
+        fail_fn=lambda g253_issues=g253_issues: fail("G253: 宿題・日記テキスト添削UI刷新(案Aインライン2カラム＋自動赤ペン差分＋改行保持)＆手書き黒板赤ペン返却prompt()廃止 実Chrome E2E (FIX-269)", "; ".join(g253_issues[:5])),
+        ok_fn=lambda: ok("G253: 宿題・日記テキスト添削UI刷新(案Aカード内インライン2カラム＋リアルタイム自動赤ペン差分＋定型チップ＆スタンプ＋改行保持)＆手書き写真インライン添削・黒板赤ペン返却複数行パネル(prompt()ゼロ)＆先生折りたたみフォーム・未添削フィルタ＆生徒非表示分離 PC1280/スマホ390 実Chrome E2E OK (FIX-269)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

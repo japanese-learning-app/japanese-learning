@@ -2391,6 +2391,10 @@
   let hwSelectedDate = '';
   let hwSearchQuery = '';
   let hwTaskFilter = 'all'; // 'all' | 'pending'
+  let hwDiaryFilter = 'all'; // 'all' | 'pending'
+  let teacherDiarySubmitOpen = false;
+  let inlineDiaryEditState = {}; // diaryId -> { correctedText, comment, stamp }
+  let wbDiaryReturnDraft = { diaryId: '', comment: '', stamp: '先生の赤ペン添削済' };
   let hwCalendarInitializedKey = null;
   let expandedQuizIds = new Set();
   let wbSidebarViewMode = 'calendar'; // 'calendar' | 'list'
@@ -2460,8 +2464,65 @@
       draft: null,
       jsonError: ''
     };
+    inlineDiaryEditState = {};
+    hwDiaryFilter = 'all';
+    teacherDiarySubmitOpen = false;
+    activeAnnotatingDiaryId = null;
+    wbDiaryReturnDraft = { diaryId: '', comment: '', stamp: '先生の赤ペン添削済' };
     const root = document.getElementById('lh-edit-modal-root');
     if (root) root.innerHTML = '';
+  }
+
+  function buildDiaryRedPenDiffHtml(beforeStr, afterStr) {
+    const rawBefore = String(beforeStr || '');
+    const rawAfter = String(afterStr || '');
+    if (!rawBefore) return escapeHtml(rawAfter);
+    if (!rawAfter) return escapeHtml(rawBefore);
+    if (rawBefore === rawAfter) return escapeHtml(rawAfter);
+    const a = Array.from(rawBefore);
+    const b = Array.from(rawAfter);
+    const m = a.length;
+    const n = b.length;
+    if (m * n > 60000) {
+      return escapeHtml(rawAfter);
+    }
+    const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+    for (let i = m - 1; i >= 0; i--) {
+      for (let j = n - 1; j >= 0; j--) {
+        dp[i][j] = (a[i] === b[j]) ? (dp[i + 1][j + 1] + 1) : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    let i = 0;
+    let j = 0;
+    let out = '';
+    let delBuf = '';
+    let addBuf = '';
+    const flush = () => {
+      if (delBuf) {
+        out += `<span class="lhr-diff-del">${escapeHtml(delBuf)}</span>`;
+        delBuf = '';
+      }
+      if (addBuf) {
+        out += `<span class="lhr-diff-add">${escapeHtml(addBuf)}</span>`;
+        addBuf = '';
+      }
+    };
+    while (i < m && j < n) {
+      if (a[i] === b[j]) {
+        flush();
+        out += escapeHtml(a[i]);
+        i++;
+        j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        delBuf += a[i++];
+      } else {
+        addBuf += b[j++];
+      }
+    }
+    while (i < m) delBuf += a[i++];
+    while (j < n) addBuf += b[j++];
+    flush();
+    return out;
   }
 
   function registerLightboxMedia(src, title, downloadName) {
@@ -3017,13 +3078,33 @@
       }
       .lhr-diary-textarea {
         width: 100%; border: 1px solid #D0D7E2; border-radius: 2px; padding: 9px 12px;
-        font-size: 13px; color: #181D27; font-family: inherit; resize: vertical; background: #FFFFFF;
+        font-size: 13.5px; line-height: 1.72; color: #181D27; font-family: inherit;
+        resize: vertical; background: #FFFFFF; box-sizing: border-box;
+      }
+      .lhr-diary-textarea:focus {
+        outline: none; border-color: #1E5A99; box-shadow: 0 0 0 2px rgba(30, 90, 153, 0.12);
+      }
+      .lhr-diary-textarea.is-pink:focus {
+        border-color: #CC7D93; box-shadow: 0 0 0 2px rgba(204, 125, 147, 0.16);
+      }
+      .lhr-diary-textarea.is-comment {
+        background: #FFFDF7; border-color: #E8DEC0;
+      }
+      .lhr-diary-textarea.is-comment:focus {
+        border-color: #C7A348; box-shadow: 0 0 0 2px rgba(199, 163, 72, 0.16);
+      }
+      .lhr-diary-collapsed-bar {
+        border: 1px solid #DDE2EB; background: #FAFCFF; padding: 10px 14px;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       }
       .lhr-diary-entry {
         background: #FFFFFF; border: 1px solid #DDE2EB; border-radius: 0; overflow: hidden;
       }
       .lhr-diary-entry.is-typed {
         border-color: #F1CFD8; background: #FFFCFD;
+      }
+      .lhr-diary-entry.is-editing {
+        border: 2px solid #1F3B5C; background: #FFFFFF;
       }
       .lhr-diary-entry-head {
         padding: 10px 16px; border-bottom: 1px solid #EEF2F7; background: #FAFCFF;
@@ -3032,8 +3113,101 @@
       .lhr-diary-entry.is-typed .lhr-diary-entry-head {
         background: #FFFCFD; border-bottom-color: #F7E2E8;
       }
+      .lhr-diary-entry.is-editing .lhr-diary-entry-head {
+        background: #F2F8FF; border-bottom-color: #CEDEF2;
+      }
       .lhr-diary-entry-body {
-        padding: 14px 16px; display: flex; flex-direction: column; gap: 11px;
+        padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;
+      }
+      .lhr-diary-edit-grid {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch;
+      }
+      .lhr-diary-pane {
+        border: 1px solid #CEDEF2; background: #FAFCFF; display: flex; flex-direction: column; min-width: 0;
+      }
+      .lhr-diary-pane.is-after {
+        border-color: #F1CFD8; background: #FFFCFD;
+      }
+      .lhr-diary-pane-head {
+        padding: 8px 12px; border-bottom: 1px solid #E5EDF7; background: #F2F8FF;
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      }
+      .lhr-diary-pane.is-after .lhr-diary-pane-head {
+        border-bottom-color: #F7E2E8; background: #FDF4F7;
+      }
+      .lhr-diary-pane-body {
+        padding: 10px 12px; flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+      }
+      .lhr-diary-pre {
+        white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+        font-size: 14px; line-height: 1.78; color: #181D27;
+      }
+      .lhr-diary-diff-box {
+        border: 1px solid #F1CFD8; background: #FFFFFF; padding: 11px 13px;
+        display: flex; flex-direction: column; gap: 6px; min-width: 0;
+      }
+      .lhr-diary-diff-text {
+        white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+        font-size: 14px; line-height: 1.85; color: #181D27;
+      }
+      .lhr-diff-del {
+        background-color: #FEE2E2;
+        background-image: linear-gradient(transparent calc(50% - 0.75px), rgba(185, 28, 28, 0.72) calc(50% - 0.75px), rgba(185, 28, 28, 0.72) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+        color: #B91C1C;
+        padding: 0 3px; border-radius: 2px;
+      }
+      .lhr-diff-add {
+        background: #FBEBF0; color: #A34E67; font-weight: 800;
+        padding: 0 3px; border-bottom: 2px solid #CC7D93; border-radius: 2px;
+      }
+      .lhr-diary-compare-details {
+        border: 1px solid #E5EDF7; background: #FAFCFF;
+      }
+      .lhr-diary-compare-details summary {
+        padding: 8px 12px; font-size: 12px; font-weight: 700; color: #475467; cursor: pointer;
+        user-select: none; list-style: none; display: flex; align-items: center; gap: 6px;
+      }
+      .lhr-diary-compare-details summary::-webkit-details-marker { display: none; }
+      .lhr-diary-compare-details summary::before {
+        content: '▸'; font-size: 11px; color: #64748B; transition: transform 0.14s ease;
+      }
+      .lhr-diary-compare-details[open] summary::before { transform: rotate(90deg); }
+      .lhr-diary-compare-grid {
+        padding: 4px 12px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+      }
+      .lhr-diary-chip {
+        background: #FFFFFF; border: 1px solid #DDE2EB; color: #344054;
+        font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 2px;
+        cursor: pointer; font-family: inherit; transition: all 0.12s ease;
+      }
+      .lhr-diary-chip:hover { background: #F2F8FF; border-color: #B6D7F8; color: #1E5A99; }
+      .lhr-diary-stamp {
+        background: #FFFFFF; border: 1px solid #DDE2EB; color: #475467;
+        font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 2px;
+        cursor: pointer; font-family: inherit; transition: all 0.12s ease;
+      }
+      .lhr-diary-stamp:hover { background: #FFFDF7; border-color: #E5CB80; color: #6D5116; }
+      .lhr-diary-stamp.active { background: #FEF9E7; border-color: #D4B254; color: #6D5116; }
+      .lhr-btn-pink {
+        background: #A34E67; color: #FFFFFF; border: 1px solid #A34E67; border-radius: 2px;
+        padding: 6px 13px; font-size: 12px; font-weight: 700; text-decoration: none;
+        display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer;
+        font-family: inherit; transition: background-color 0.14s ease;
+      }
+      .lhr-btn-pink:hover { background: #8B3F56; }
+      .lhr-comment-body {
+        white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin-top: 4px;
+      }
+      .lh-wb-redpen-return-box {
+        border-top: 1px solid #E5EAF2; background: #FAFCFF; padding: 13px 16px;
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .lhr-date-pending-pill {
+        background: #FFFDF7; border: 1px solid #E8DEC0; color: #8A5A10;
+        font-size: 11px; font-weight: 800; padding: 0 5px; border-radius: 2px; line-height: 1.5;
+      }
+      .lhr-date-done-pill {
+        color: #1F6E52; font-size: 11px; font-weight: 700;
       }
       .lhr-photo-pair {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
@@ -3126,9 +3300,13 @@
         .lhr-v1-cell-word { border-right: none; padding: 11px 14px 4px; grid-column: 1; }
         .lhr-v1-cell-mean { padding: 0 14px 11px; grid-column: 1; }
         .lhr-v1-cell-audio { grid-column: 2; grid-row: 1 / span 2; padding: 10px 10px 10px 0; gap: 5px; }
-        .lhr-note-grid, .lhr-cmp-grid, .lhr-corr-why-grid, .lhr-quiz-q-list, .lhr-photo-pair { grid-template-columns: minmax(0, 1fr); }
+        .lhr-note-grid, .lhr-cmp-grid, .lhr-corr-why-grid, .lhr-quiz-q-list, .lhr-photo-pair,
+        .lhr-diary-edit-grid, .lhr-diary-compare-grid { grid-template-columns: minmax(0, 1fr); }
         .lhr-opt-group { width: 100%; justify-content: flex-end; }
         .lhr-wb-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 780px) {
+        .lhr-diary-edit-grid, .lhr-diary-compare-grid { grid-template-columns: minmax(0, 1fr); }
       }
       /* ===== 板書スタジオ Plan A × Color 2（チャコール無印 #2B303A・四角 0px・横罫直接入力 Klee One 400）(FIX-251) ===== */
       .lh-studio-v2 {
@@ -4573,14 +4751,16 @@
     const hwList = getHomeworkList(studentId);
     const diaries = getDiaries(studentId);
     const pendingCount = hwList.filter(h => h && !h.completed).length;
+    const pendingDiaryCount = diaries.filter(d => d && d.status !== 'reviewed').length;
     const isTeacher = isRealTeacher() || isTeacherModeActive();
     const isTasks = activeHomeworkSubTab !== 'diary';
     activeHomeworkSubTab = isTasks ? 'tasks' : 'diary';
 
     const badgeEl = document.getElementById('tab-homework-badge');
+    const totalPendingBadge = pendingCount + pendingDiaryCount;
     if (badgeEl) {
-      badgeEl.textContent = pendingCount;
-      badgeEl.style.display = (pendingCount > 0 && isLessonHubAllowedForCurrentViewer()) ? 'inline-flex' : 'none';
+      badgeEl.textContent = totalPendingBadge;
+      badgeEl.style.display = (totalPendingBadge > 0 && isLessonHubAllowedForCurrentViewer()) ? 'inline-flex' : 'none';
     }
 
     const activeSourceItems = isTasks ? hwList : diaries;
@@ -4630,11 +4810,17 @@
           const cntLabel = isTasks
             ? (en ? `${itemsForDay.length} ${itemsForDay.length === 1 ? 'item' : 'items'}` : `${itemsForDay.length}件`)
             : (en ? `${itemsForDay.length}` : `${itemsForDay.length}件`);
+          const dayHasPendingDiary = !isTasks && itemsForDay.some(x => x && x.status !== 'reviewed');
+          const rightBadgeHtml = isTasks
+            ? `<span class="lh-date-counts">${escapeHtml(cntLabel)}</span>`
+            : (dayHasPendingDiary
+                ? `<span class="lhr-date-pending-pill">${en ? 'Pending' : '未添削'}</span>`
+                : `<span class="lhr-date-done-pill">${en ? 'Done' : '済'}</span>`);
           return `
             <button type="button" onclick="window.LessonHub.selectHwCalendarDate('${escapeHtml(d)}')" class="lh-date-card ${isAct ? 'active' : ''}">
               <div class="lh-date-top">
                 <span class="lh-date-pill">${escapeHtml(d)}</span>
-                <span class="lh-date-counts">${escapeHtml(cntLabel)}</span>
+                ${rightBadgeHtml}
               </div>
               <div class="lh-date-title">${escapeHtml(rawTitle)}</div>
             </button>
@@ -4819,59 +5005,84 @@
         `;
       }
     } else {
-      const visibleDiaries = filterBySearchAndDate(diaries, true);
+      let visibleDiaries = filterBySearchAndDate(diaries, true);
+      if (hwDiaryFilter === 'pending') {
+        visibleDiaries = visibleDiaries.filter(d => d && d.status !== 'reviewed');
+      }
       const isPhotoMode = activeDiaryInputMode === 'photo';
-      const diarySubmitHtml = `
-        <div class="lhr-diary-box">
-          <div class="lhr-diary-box-head">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="lhr-pill-phrase">WRITING</span>
-              <span style="font-size:13.5px; font-weight:800; color:#283655;">${en ? 'Submit New Diary / Essay' : '新しい日記・作文を提出'}</span>
-            </div>
-            <div class="lhr-lang-seg">
-              <button type="button" class="lhr-lang-btn ${isPhotoMode ? 'active' : ''}" onclick="window.LessonHub.setDiaryMode('photo')" style="display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.camera}<span>${en ? 'Photo' : '手書き写真'}</span></button>
-              <button type="button" class="lhr-lang-btn ${!isPhotoMode ? 'active' : ''}" onclick="window.LessonHub.setDiaryMode('text')" style="display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.type}<span>${en ? 'Typing' : 'タイピング'}</span></button>
-            </div>
+      const diarySubmitHtml = (isTeacher && !teacherDiarySubmitOpen)
+        ? `
+          <div class="lhr-diary-collapsed-bar" id="lhr-teacher-diary-submit-bar">
+            <span style="font-size:12px; font-weight:700; color:#475467;">${en ? 'Submission form is collapsed so you can focus on reviewing diaries below.' : '先生画面のため提出フォームは折りたたんでいます（すぐ下の添削に集中できます）'}</span>
+            <button type="button" class="lhr-btn-ghost" onclick="window.LessonHub.toggleTeacherDiarySubmit(true)">+ ${en ? 'Submit on behalf of student' : '新しい日記を代理提出する'}</button>
           </div>
-          <div class="lhr-diary-box-body">
-            ${isPhotoMode ? `
-              <div class="lhr-photo-drop">
-                <div class="lhr-photo-drop-icon">${LH_LINE_ICONS.camera}</div>
-                <div style="font-size:13px; font-weight:700; color:#1F3B5C;">${en ? 'Choose a photo of your handwritten notebook' : '手書きノートの写真を選択してください'}</div>
-                <div style="font-size:11.5px; color:#667085;">${en ? 'Automatically compressed (~0.1MB) for fast upload.' : '自動で約0.1MBへ軽量化されて安全に送信されます。'}</div>
-                <input type="file" id="diary-photo-input" accept="image/*" onchange="window.LessonHub.handleDiaryPhotoSelect(this)" style="margin-top:4px; max-width:100%; font-size:12px;" />
-                <div id="diary-photo-preview-area" style="width:100%;">
-                  ${stagedStudentDiaryPhoto ? `
-                    <div style="margin-top:8px; display:flex; flex-direction:column; align-items:center; gap:6px;">
-                      <span class="lhr-status-mint">${en ? `Compressed (~${stagedStudentDiaryPhoto.approxKB} KB)` : `自動軽量化完了（約 ${stagedStudentDiaryPhoto.approxKB} KB）`}</span>
-                      <img src="${stagedStudentDiaryPhoto.dataUrl}" alt="${en ? 'Notebook preview' : '手書き日記プレビュー'}" style="max-height:220px; border:1px solid #CEDEF2; display:block;" />
-                    </div>
-                  ` : ''}
-                </div>
+        `
+        : `
+          <div class="lhr-diary-box">
+            <div class="lhr-diary-box-head">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="lhr-pill-phrase">WRITING</span>
+                <span style="font-size:13.5px; font-weight:800; color:#283655;">${en ? 'Submit New Diary / Essay' : '新しい日記・作文を提出'}</span>
               </div>
-              <textarea id="diary-text-optional" class="lhr-diary-textarea" rows="2" placeholder="${en ? '(Optional) Add a note or question for your teacher...' : '（任意）先生へのひとことメモや質問があれば入力...'}"></textarea>
-            ` : `
-              <textarea id="diary-text-main" class="lhr-diary-textarea" rows="4" placeholder="${en ? 'Write your Japanese diary or sentences here...' : '日本語で日記や作文を入力してください（例：今日は仕事の後、友達とカフェに行きました...）'}"></textarea>
-            `}
-            <div style="display:flex; justify-content:flex-end;">
-              <button type="button" class="lhr-btn-primary" onclick="window.LessonHub.submitStudentDiary()">${LH_LINE_ICONS.edit}<span>${en ? 'Submit to Teacher' : '先生に提出する'}</span></button>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div class="lhr-lang-seg">
+                  <button type="button" class="lhr-lang-btn ${isPhotoMode ? 'active' : ''}" onclick="window.LessonHub.setDiaryMode('photo')" style="display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.camera}<span>${en ? 'Photo' : '手書き写真'}</span></button>
+                  <button type="button" class="lhr-lang-btn ${!isPhotoMode ? 'active' : ''}" onclick="window.LessonHub.setDiaryMode('text')" style="display:inline-flex; align-items:center; gap:5px;">${LH_LINE_ICONS.type}<span>${en ? 'Typing' : 'タイピング'}</span></button>
+                </div>
+                ${isTeacher ? `<button type="button" class="lhr-btn-ghost" onclick="window.LessonHub.toggleTeacherDiarySubmit(false)">${en ? 'Hide' : '閉じる'}</button>` : ''}
+              </div>
+            </div>
+            <div class="lhr-diary-box-body">
+              ${isPhotoMode ? `
+                <div class="lhr-photo-drop">
+                  <div class="lhr-photo-drop-icon">${LH_LINE_ICONS.camera}</div>
+                  <div style="font-size:13px; font-weight:700; color:#1F3B5C;">${en ? 'Choose a photo of your handwritten notebook' : '手書きノートの写真を選択してください'}</div>
+                  <div style="font-size:11.5px; color:#667085;">${en ? 'Automatically compressed (~0.1MB) for fast upload.' : '自動で約0.1MBへ軽量化されて安全に送信されます。'}</div>
+                  <input type="file" id="diary-photo-input" accept="image/*" onchange="window.LessonHub.handleDiaryPhotoSelect(this)" style="margin-top:4px; max-width:100%; font-size:12px;" />
+                  <div id="diary-photo-preview-area" style="width:100%;">
+                    ${stagedStudentDiaryPhoto ? `
+                      <div style="margin-top:8px; display:flex; flex-direction:column; align-items:center; gap:6px;">
+                        <span class="lhr-status-mint">${en ? `Compressed (~${stagedStudentDiaryPhoto.approxKB} KB)` : `自動軽量化完了（約 ${stagedStudentDiaryPhoto.approxKB} KB）`}</span>
+                        <img src="${stagedStudentDiaryPhoto.dataUrl}" alt="${en ? 'Notebook preview' : '手書き日記プレビュー'}" style="max-height:220px; border:1px solid #CEDEF2; display:block;" />
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+                <textarea id="diary-text-optional" class="lhr-diary-textarea" rows="2" placeholder="${en ? '(Optional) Add a note or question for your teacher...' : '（任意）先生へのひとことメモや質問があれば入力...'}"></textarea>
+              ` : `
+                <textarea id="diary-text-main" class="lhr-diary-textarea" rows="4" placeholder="${en ? 'Write your Japanese diary or sentences here...' : '日本語で日記や作文を入力してください（例：今日は仕事の後、友達とカフェに行きました...）'}"></textarea>
+              `}
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="lhr-btn-primary" onclick="window.LessonHub.submitStudentDiary()">${LH_LINE_ICONS.edit}<span>${en ? 'Submit to Teacher' : '先生に提出する'}</span></button>
+              </div>
             </div>
           </div>
-        </div>
-      `;
+        `;
 
       const diaryHistoryHtml = visibleDiaries.length === 0
         ? `
           <div class="lhr-empty-clean">
             <div class="lhr-empty-icon">${LH_LINE_ICONS.edit}</div>
-            <div class="lhr-empty-title">${en ? 'No submitted diaries yet' : '提出された日記はまだありません'}</div>
-            <div class="lhr-empty-desc">${en
-              ? 'Submit a photo of your notebook or typed Japanese above to receive teacher corrections here.'
-              : '上のフォームから手書き写真またはタイピングで提出すると、先生の赤ペン添削と一緒にここにたまります。'}</div>
+            <div class="lhr-empty-title">${hwDiaryFilter === 'pending'
+              ? (en ? 'No unreviewed diaries left' : '未添削の日記はありません')
+              : (en ? 'No submitted diaries yet' : '提出された日記はまだありません')}</div>
+            <div class="lhr-empty-desc">${hwDiaryFilter === 'pending'
+              ? (en ? 'All submitted diaries have been reviewed.' : '提出された日記はすべて添削済みです。')
+              : (en
+                  ? 'Submit a photo of your notebook or typed Japanese above to receive teacher corrections here.'
+                  : '上のフォームから手書き写真またはタイピングで提出すると、先生の赤ペン添削と一緒にここにたまります。')}</div>
+            ${(hwDiaryFilter === 'pending' || hwSelectedDate) ? `
+              <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                ${hwSelectedDate ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.clearHwCalendarDate()">${en ? 'Show all dates' : '全日程を表示'}</button>` : ''}
+                ${hwDiaryFilter === 'pending' ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.setHwDiaryFilter('all')">${en ? 'Show all diaries' : 'すべての日記を表示'}</button>` : ''}
+              </div>
+            ` : ''}
           </div>`
         : `
           <div style="display:flex; flex-direction:column; gap:12px;">
             ${visibleDiaries.map(d => {
+              const did = String(d.id || '');
+              const didEsc = escapeHtml(did);
               const isPhoto = !!d.photoDataUrl;
               const isReviewed = d.status === 'reviewed';
               const statusTxt = isReviewed
@@ -4879,10 +5090,139 @@
                 : (en ? 'Awaiting review' : '先生の確認待ち');
               const origLbIdx = isPhoto ? registerLightboxMedia(d.photoDataUrl, `${d.date || ''} · ${en ? 'Submitted Notebook' : '提出したノート'}`, `diary_${String(d.date || '').replace(/[^0-9-]/g, '')}_orig.webp`) : -1;
               const annLbIdx = d.teacherAnnotatedDataUrl ? registerLightboxMedia(d.teacherAnnotatedDataUrl, `${d.date || ''} · ${en ? 'Teacher Red-Pen Correction' : '先生の赤ペン添削'}`, `diary_${String(d.date || '').replace(/[^0-9-]/g, '')}_redpen.webp`) : -1;
-              const speakCorr = String(d.teacherCorrectedText || '').replace(/'/g, "\\'");
+              const editDraft = (isTeacher && inlineDiaryEditState[did]) ? inlineDiaryEditState[did] : null;
+
+              if (editDraft) {
+                const stampChoices = isPhoto
+                  ? ['先生の赤ペン添削済', 'たいへんよくできました', '丁寧な手書きです']
+                  : ['たいへんよくできました', 'とても自然な日本語です', '赤ペン添削済'];
+                const activeStamp = editDraft.stamp || stampChoices[0];
+                const commentChips = isPhoto
+                  ? [
+                      { label: '+ 字がきれい', text: '字がとてもきれいで読みやすいです！' },
+                      { label: '+ 赤ペン確認', text: '赤ペンを入れた箇所だけもう一度確認してみてくださいね。' },
+                      { label: '+ 助詞', text: '助詞の使い方だけ確認してみてくださいね。' }
+                    ]
+                  : [
+                      { label: '+ よく書けています', text: 'とてもよく書けています！' },
+                      { label: '+ 助詞', text: '助詞の使い方だけ確認してみてくださいね。' },
+                      { label: '+ ので/から', text: '「〜から」より「〜ので」を使うとさらに自然です。' }
+                    ];
+                const charCount = Array.from(String(d.studentText || '')).length;
+                const diffLiveHtml = buildDiaryRedPenDiffHtml(d.studentText || '', editDraft.correctedText || '');
+
+                return `
+                  <article class="lhr-diary-entry is-editing" data-diary-id="${didEsc}" data-diary-editing="1">
+                    <div class="lhr-diary-entry-head">
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span class="lhr-date-badge">${escapeHtml(d.date || '')}</span>
+                        <span style="font-size:12.5px; font-weight:800; color:#1F3B5C;">${isPhoto ? '手書きノート添削中' : 'タイピング添削中'}</span>
+                      </div>
+                      <span class="lhr-status-amber">編集中</span>
+                    </div>
+                    <div class="lhr-diary-entry-body">
+                      ${isPhoto ? `
+                        <div class="lhr-diary-edit-grid">
+                          <div class="lhr-diary-pane">
+                            <div class="lhr-diary-pane-head">
+                              <span style="font-size:12px; font-weight:800; color:#1F3B5C;">提出ノート写真${d.teacherAnnotatedDataUrl ? '（赤ペン済）' : ''}</span>
+                              <button type="button" class="lhr-btn-outline" style="padding:3px 9px; font-size:11.5px;" onclick="window.LessonHub.openDiaryInWhiteboard('${didEsc}')">${LH_LINE_ICONS.edit}<span>${d.teacherAnnotatedDataUrl ? '黒板で赤ペンを修正' : '黒板で赤ペンを描く →'}</span></button>
+                            </div>
+                            <div class="lhr-diary-pane-body">
+                              <div class="lhr-photo-pair">
+                                <div class="lhr-photo-frame" onclick="window.LessonHub.openMediaLightbox(${origLbIdx})">
+                                  <img ${buildMediaImgAttrs(d.photoDataUrl)} alt="${en ? 'Submitted notebook' : '提出ノート'}" />
+                                </div>
+                                ${d.teacherAnnotatedDataUrl ? `
+                                  <div class="lhr-photo-frame is-redpen" onclick="window.LessonHub.openMediaLightbox(${annLbIdx})">
+                                    <img ${buildMediaImgAttrs(d.teacherAnnotatedDataUrl)} alt="${en ? 'Teacher red-pen correction' : '先生の赤ペン添削'}" />
+                                  </div>
+                                ` : ''}
+                              </div>
+                              ${d.studentText ? `<div style="font-size:12px; color:#475467; background:#FFFFFF; border:1px solid #DDE2EB; padding:7px 10px; white-space:pre-wrap; overflow-wrap:anywhere;"><strong>生徒メモ：</strong>${escapeHtml(d.studentText)}</div>` : ''}
+                            </div>
+                          </div>
+
+                          <div class="lhr-diary-pane is-after">
+                            <div class="lhr-diary-pane-head">
+                              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                                <span class="lhr-badge-after">After</span>
+                                <span style="font-size:12px; font-weight:800; color:#A34E67;">（任意）お手本テキスト（音声対応・改行OK）</span>
+                              </div>
+                            </div>
+                            <div class="lhr-diary-pane-body">
+                              <textarea id="lhr-diary-corr-${didEsc}" class="lhr-diary-textarea is-pink lhr-diary-inline-field" rows="6" placeholder="自然な日本語をテキストで入力すると、生徒画面で音声再生もできるようになります（空欄のまま返却もOK）" oninput="window.LessonHub.updateInlineDiaryField('${didEsc}', 'correctedText', this.value)" onkeydown="window.LessonHub.handleInlineDiaryKeydown('${didEsc}', event)">${escapeHtml(editDraft.correctedText || '')}</textarea>
+                            </div>
+                          </div>
+                        </div>
+                      ` : `
+                        <div class="lhr-diary-edit-grid">
+                          <div class="lhr-diary-pane">
+                            <div class="lhr-diary-pane-head">
+                              <div style="display:flex; align-items:center; gap:7px;">
+                                <span class="lhr-badge-before">Before</span>
+                                <span style="font-size:12px; font-weight:800; color:#1F3B5C;">生徒の原文（読み取り専用）</span>
+                              </div>
+                              <span style="font-size:11.5px; color:#667085;">${charCount}文字</span>
+                            </div>
+                            <div class="lhr-diary-pane-body">
+                              <div class="lhr-diary-pre" style="color:#344054;">${escapeHtml(d.studentText || '')}</div>
+                            </div>
+                          </div>
+
+                          <div class="lhr-diary-pane is-after">
+                            <div class="lhr-diary-pane-head">
+                              <div style="display:flex; align-items:center; gap:7px;">
+                                <span class="lhr-badge-after">After</span>
+                                <span style="font-size:12px; font-weight:800; color:#A34E67;">自然な日本語（複数行・改行OK）</span>
+                              </div>
+                              <button type="button" onclick="window.LessonHub.copyStudentTextToCorrection('${didEsc}')" style="background:none; border:none; color:#A34E67; font-size:11.5px; font-weight:700; text-decoration:underline; cursor:pointer; padding:0; font-family:inherit;">原文をコピー</button>
+                            </div>
+                            <div class="lhr-diary-pane-body">
+                              <textarea id="lhr-diary-corr-${didEsc}" class="lhr-diary-textarea is-pink lhr-diary-inline-field" rows="6" placeholder="自然な日本語に添削して入力（Enterで改行できます）" oninput="window.LessonHub.updateInlineDiaryField('${didEsc}', 'correctedText', this.value)" onkeydown="window.LessonHub.handleInlineDiaryKeydown('${didEsc}', event)">${escapeHtml(editDraft.correctedText || '')}</textarea>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="lhr-diary-diff-box">
+                          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                            <span style="font-size:12px; font-weight:800; color:#A34E67;">自動赤ペン差分プレビュー（生徒画面での見え方）</span>
+                            <span style="font-size:11.5px; color:#667085;">右の枠を編集するとリアルタイムで反映されます</span>
+                          </div>
+                          <div id="lhr-diary-diff-live-${didEsc}" class="lhr-diary-diff-text">${diffLiveHtml}</div>
+                        </div>
+                      `}
+
+                      <div style="display:flex; flex-direction:column; gap:7px;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                          <label for="lhr-diary-comm-${didEsc}" style="font-size:12px; font-weight:800; color:#5C4618;">先生からの文法解説・コメント（改行OK）</label>
+                          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                            ${commentChips.map(ch => `<button type="button" class="lhr-diary-chip" onclick="window.LessonHub.appendInlineDiaryChip('${didEsc}', '${escapeHtml(ch.text)}')">${escapeHtml(ch.label)}</button>`).join('')}
+                          </div>
+                        </div>
+                        <textarea id="lhr-diary-comm-${didEsc}" class="lhr-diary-textarea is-comment lhr-diary-inline-field" rows="3" placeholder="生徒へのメッセージや文法のコツを入力（Enterで改行できます）" oninput="window.LessonHub.updateInlineDiaryField('${didEsc}', 'comment', this.value)" onkeydown="window.LessonHub.handleInlineDiaryKeydown('${didEsc}', event)">${escapeHtml(editDraft.comment || '')}</textarea>
+                      </div>
+
+                      <div style="padding-top:10px; border-top:1px solid #EEF2F7; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                          <span style="font-size:11.5px; font-weight:700; color:#667085; margin-right:2px;">スタンプ：</span>
+                          ${stampChoices.map(st => `<button type="button" class="lhr-diary-stamp ${activeStamp === st ? 'active' : ''}" onclick="window.LessonHub.pickInlineDiaryStamp('${didEsc}', '${escapeHtml(st)}')">${escapeHtml(st)}</button>`).join('')}
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                          <button type="button" class="lhr-btn-ghost" onclick="window.LessonHub.cancelInlineDiaryEditor('${didEsc}')">キャンセル</button>
+                          <button type="button" class="lhr-btn-primary" onclick="window.LessonHub.saveInlineDiaryReply('${didEsc}')">${LH_LINE_ICONS.check}<span>添削を保存して返却</span></button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }
+
+              const showTypedDiff = !isPhoto && !!d.teacherCorrectedText;
+              const typedDiffHtml = showTypedDiff ? buildDiaryRedPenDiffHtml(d.studentText || '', d.teacherCorrectedText || '') : '';
 
               return `
-                <article class="lhr-diary-entry ${!isPhoto && d.teacherCorrectedText ? 'is-typed' : ''}">
+                <article class="lhr-diary-entry ${showTypedDiff ? 'is-typed' : ''}" data-diary-id="${didEsc}">
                   <div class="lhr-diary-entry-head">
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                       <span class="lhr-date-badge">${escapeHtml(d.date || '')}</span>
@@ -4913,37 +5253,62 @@
                       </div>
                     ` : ''}
 
-                    ${(d.studentText || d.teacherCorrectedText) ? `
-                      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
-                        <div class="lhr-pair-stack">
+                    ${showTypedDiff ? `
+                      <div style="display:flex; flex-direction:column; gap:9px;">
+                        <div class="lhr-diary-diff-box">
+                          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                            <span style="font-size:12px; font-weight:800; color:#A34E67;">${en ? "Teacher's Red-Pen Correction (Changes Highlighted)" : '赤ペン添削（変更箇所ハイライト）'}</span>
+                            <button type="button" class="lhr-audio-btn is-pink" onclick="window.LessonHub.speakDiaryCorrection('${didEsc}')" title="${en ? 'Play audio' : 'お手本音声'}">${LH_LINE_ICONS.volume}</button>
+                          </div>
+                          <div class="lhr-diary-diff-text">${typedDiffHtml}</div>
+                        </div>
+                        <details class="lhr-diary-compare-details">
+                          <summary>${en ? 'Compare Before / After side by side' : 'Before / After を並べて見る'}</summary>
+                          <div class="lhr-diary-compare-grid">
+                            <div style="min-width:0;">
+                              <div style="margin-bottom:5px;"><span class="lhr-badge-before">Before</span></div>
+                              <div class="lhr-diary-pre" style="color:#64748B;">${escapeHtml(d.studentText || '')}</div>
+                            </div>
+                            <div style="min-width:0;">
+                              <div style="margin-bottom:5px;"><span class="lhr-badge-after">After</span></div>
+                              <div class="lhr-diary-pre" style="font-weight:700; color:#181D27;">${escapeHtml(d.teacherCorrectedText || '')}</div>
+                            </div>
+                          </div>
+                        </details>
+                      </div>
+                    ` : `
+                      ${(d.studentText || d.teacherCorrectedText) ? `
+                        <div style="display:flex; flex-direction:column; gap:9px;">
                           ${d.studentText ? `
-                            <div class="lhr-pair-line">
-                              <span class="lhr-badge-before">${d.teacherCorrectedText ? 'Before' : (en ? 'Student' : '生徒の文')}</span>
-                              <span class="lhr-before-text" style="${d.teacherCorrectedText ? '' : 'color:#181D27;'}">${escapeHtml(d.studentText)}</span>
+                            <div style="display:flex; flex-direction:column; gap:4px;">
+                              <div><span class="lhr-badge-before">${isPhoto ? (en ? 'Note' : '生徒メモ') : (en ? 'Student' : '生徒の文')}</span></div>
+                              <div class="lhr-diary-pre">${escapeHtml(d.studentText)}</div>
                             </div>
                           ` : ''}
                           ${d.teacherCorrectedText ? `
-                            <div class="lhr-pair-line">
-                              <span class="lhr-badge-after">After</span>
-                              <span class="lhr-after-text">${escapeHtml(d.teacherCorrectedText)}</span>
+                            <div style="display:flex; flex-direction:column; gap:5px; padding-top:${d.studentText ? '6px' : '0'}; border-top:${d.studentText ? '1px solid #F3E6EC' : 'none'};">
+                              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                                <span class="lhr-badge-after">${isPhoto ? (en ? 'Model text' : 'お手本テキスト') : 'After'}</span>
+                                <button type="button" class="lhr-audio-btn is-pink" onclick="window.LessonHub.speakDiaryCorrection('${didEsc}')" title="${en ? 'Play audio' : 'お手本音声'}">${LH_LINE_ICONS.volume}</button>
+                              </div>
+                              <div class="lhr-diary-pre" style="font-weight:700;">${escapeHtml(d.teacherCorrectedText)}</div>
                             </div>
                           ` : ''}
                         </div>
-                        ${d.teacherCorrectedText ? `<button type="button" class="lhr-audio-btn is-pink" onclick="window.LessonHub.speak('${speakCorr}')" title="${en ? 'Play audio' : 'お手本音声'}">${LH_LINE_ICONS.volume}</button>` : ''}
-                      </div>
-                    ` : ''}
+                      ` : ''}
+                    `}
 
                     ${d.teacherComment ? `
                       <div class="lhr-comment-yellow" style="margin-bottom:0;">
-                        <span class="lhr-comment-badge">${en ? "Teacher's note" : '先生からのコメント'}</span>
-                        <span>${escapeHtml(d.teacherComment)}</span>
+                        <div><span class="lhr-comment-badge">${en ? "Teacher's note" : '先生からのコメント'}</span></div>
+                        <div class="lhr-comment-body">${escapeHtml(d.teacherComment)}</div>
                       </div>
                     ` : ''}
 
                     ${isTeacher ? `
-                      <div style="padding-top:8px; border-top:1px solid #EEF2F7; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-                        ${d.photoDataUrl ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.openDiaryInWhiteboard('${escapeHtml(d.id)}')">${LH_LINE_ICONS.edit}<span>${en ? 'Annotate on Whiteboard' : '黒板で赤ペン添削'}</span></button>` : ''}
-                        <button type="button" class="lhr-btn-ghost" onclick="window.LessonHub.quickReplyDiary('${escapeHtml(d.id)}')">${en ? 'Edit Reply' : '添削・コメント入力'}</button>
+                      <div style="padding-top:9px; border-top:1px solid #EEF2F7; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+                        ${d.photoDataUrl ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.openDiaryInWhiteboard('${didEsc}')">${LH_LINE_ICONS.edit}<span>${en ? 'Annotate on Whiteboard' : '黒板で赤ペン添削'}</span></button>` : ''}
+                        <button type="button" class="${isReviewed ? 'lhr-btn-ghost' : 'lhr-btn-primary'}" onclick="window.LessonHub.openInlineDiaryEditor('${didEsc}')">${isReviewed ? (en ? 'Edit Correction' : '添削・コメントを編集') : (en ? 'Correct & Reply' : '添削・コメントを入力')}</button>
                       </div>
                     ` : ''}
                   </div>
@@ -4969,9 +5334,9 @@
 
     const heroBadgeText = hwSelectedDate
       ? hwSelectedDate
-      : (pendingCount > 0
-          ? (en ? `${pendingCount} Pending` : `未完了 ${pendingCount}件`)
-          : (en ? 'All Done' : 'すべて完了'));
+      : (isTasks
+          ? (pendingCount > 0 ? (en ? `${pendingCount} Pending` : `未完了 ${pendingCount}件`) : (en ? 'All Done' : 'すべて完了'))
+          : (pendingDiaryCount > 0 ? (en ? `${pendingDiaryCount} Unreviewed` : `未添削 ${pendingDiaryCount}件`) : (en ? 'All Reviewed' : 'すべて添削済')));
 
     container.innerHTML = `
       ${buildStudentContextBarHtml(studentId)}
@@ -5017,7 +5382,14 @@
                   <button type="button" class="lhr-lang-btn ${hwTaskFilter === 'pending' ? 'active' : ''}" onclick="window.LessonHub.setHwTaskFilter('pending')">${en ? 'To do' : '未完了のみ'}</button>
                 </div>
               </div>
-            ` : ''}
+            ` : `
+              <div class="lhr-opt-group">
+                <div class="lhr-lang-seg">
+                  <button type="button" class="lhr-lang-btn ${hwDiaryFilter === 'all' ? 'active' : ''}" onclick="window.LessonHub.setHwDiaryFilter('all')">${en ? `All (${diaries.length})` : `すべて (${diaries.length})`}</button>
+                  <button type="button" class="lhr-lang-btn ${hwDiaryFilter === 'pending' ? 'active' : ''}" onclick="window.LessonHub.setHwDiaryFilter('pending')">${en ? `Unreviewed (${pendingDiaryCount})` : `未添削のみ (${pendingDiaryCount})`}</button>
+                </div>
+              </div>
+            `}
           </div>
 
           ${bodyHtml}
@@ -5241,6 +5613,10 @@
 
     if (!isTeacherModeActive()) {
       wrap.style.display = 'none';
+      if (!activeAnnotatingDiaryId) {
+        const rp = document.getElementById('lh-wb-redpen-return-panel');
+        if (rp) rp.remove();
+      }
       return;
     }
     ensureReviewV2Styles();
@@ -5383,13 +5759,43 @@
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span>モード：<strong id="wb-mode-label" style="color:#2B303A;">${modeTxt}</strong></span>
             <span id="wb-input-status" style="display:none;"></span>
-            ${activeAnnotatingDiaryId ? `<button type="button" class="lh-v2-save-btn" style="background:#B83B5E; border-color:#B83B5E; height:26px;" onclick="window.LessonHub.saveAnnotatedDiaryFromWb()">赤ペン添削画像を日記へ返却</button>` : ''}
+            ${activeAnnotatingDiaryId ? `<span style="background:#FBEBF0; color:#A34E67; border:1px solid #EBC2CE; font-size:11px; font-weight:800; padding:1px 7px; border-radius:2px;">赤ペン添削モード</span>` : ''}
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
             <span id="lh-wb-save-status" style="font-weight:700; color:#0F766E;"></span>
             <span>保存先：<strong style="color:#2B303A;">${escapeHtml(curProfile.name)} (${escapeHtml(curStId)})</strong></span>
           </div>
         </div>
+
+        ${activeAnnotatingDiaryId ? (() => {
+          const wbStamps = ['先生の赤ペン添削済', 'たいへんよくできました', '丁寧な手書きです'];
+          const wbStampAct = wbDiaryReturnDraft.stamp || wbStamps[0];
+          return `
+            <div id="lh-wb-redpen-return-panel" class="lh-wb-redpen-return-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="lhr-pill-phrase">RED-PEN RETURN</span>
+                  <label for="wb-diary-return-comment" style="font-size:12.5px; font-weight:800; color:#1F3B5C;">生徒へのコメント・解説（複数行・改行OK）</label>
+                </div>
+                <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                  <button type="button" class="lhr-diary-chip" onclick="window.LessonHub.appendWbDiaryReturnChip('字がとてもきれいで読みやすいです！')">+ 字がきれい</button>
+                  <button type="button" class="lhr-diary-chip" onclick="window.LessonHub.appendWbDiaryReturnChip('赤ペンを入れた箇所だけ確認してみてくださいね。')">+ 赤ペン確認</button>
+                </div>
+              </div>
+              <textarea id="wb-diary-return-comment" class="lhr-diary-textarea is-comment" rows="3" placeholder="例：手書きで丁寧に書けていますね！赤ペン部分だけ確認してみてください。" oninput="window.LessonHub.updateWbDiaryReturnComment(this.value)">${escapeHtml(wbDiaryReturnDraft.comment || '')}</textarea>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                  <span style="font-size:11.5px; font-weight:700; color:#667085;">スタンプ：</span>
+                  ${wbStamps.map(st => `<button type="button" class="lhr-diary-stamp ${wbStampAct === st ? 'active' : ''}" onclick="window.LessonHub.pickWbDiaryReturnStamp('${escapeHtml(st)}')">${escapeHtml(st)}</button>`).join('')}
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="lhr-btn-ghost" onclick="window.LessonHub.cancelDiaryWhiteboardAnnotation()">キャンセル</button>
+                  <button type="button" class="lhr-btn-pink" onclick="window.LessonHub.saveAnnotatedDiaryFromWb()">${LH_LINE_ICONS.check}<span>赤ペン画像＋コメントを日記へ返却</span></button>
+                </div>
+              </div>
+            </div>
+          `;
+        })() : ''}
 
         <!-- 復習メモ（単語・文法）折りたたみバー（普段は閉じてスッキリ） -->
         <div class="lh-v2-review-toggle-bar">
@@ -5531,6 +5937,9 @@
           if (!evSid || evSid === getTargetStudentId()) {
             const qmInp = document.getElementById('lhr-qm-title-input');
             if (quickMenuState.open && qmInp && document.activeElement === qmInp) return;
+            const actEl = document.activeElement;
+            if (actEl && (actEl.classList && actEl.classList.contains('lhr-diary-inline-field') || actEl.id === 'wb-diary-return-comment')) return;
+            if (Object.keys(inlineDiaryEditState).length > 0 || activeAnnotatingDiaryId) return;
             renderAllHubViews();
           }
         });
@@ -6379,6 +6788,24 @@
       renderHomeworkSection();
     },
 
+    setHwDiaryFilter(mode) {
+      hwDiaryFilter = (mode === 'pending') ? 'pending' : 'all';
+      renderHomeworkSection();
+    },
+
+    toggleTeacherDiarySubmit(open) {
+      teacherDiarySubmitOpen = (typeof open === 'boolean') ? open : !teacherDiarySubmitOpen;
+      renderHomeworkSection();
+    },
+
+    speakDiaryCorrection(diaryId) {
+      const stId = getTargetStudentId();
+      const diaries = getDiaries(stId);
+      const d = diaries.find(x => x && String(x.id) === String(diaryId));
+      if (!d || !d.teacherCorrectedText) return;
+      speakHubJapanese(String(d.teacherCorrectedText).replace(/\r?\n+/g, ' '));
+    },
+
     toggleQuizExpand(hwId) {
       const id = String(hwId || '');
       if (!id) return;
@@ -6649,11 +7076,22 @@
     },
 
     openDiaryInWhiteboard(diaryId) {
+      if (!isRealTeacher() && !isTeacherModeActive()) return;
       const stId = getTargetStudentId();
       const diaries = getDiaries(stId);
-      const d = diaries.find(x => x.id === diaryId);
+      const d = diaries.find(x => x && String(x.id) === String(diaryId));
       if (!d || !d.photoDataUrl) return;
-      activeAnnotatingDiaryId = diaryId;
+      const existingInline = inlineDiaryEditState[String(d.id)];
+      activeAnnotatingDiaryId = d.id;
+      wbDiaryReturnDraft = {
+        diaryId: String(d.id),
+        comment: (existingInline && typeof existingInline.comment === 'string')
+          ? existingInline.comment
+          : String(d.teacherComment || ''),
+        stamp: (existingInline && existingInline.stamp)
+          ? existingInline.stamp
+          : (d.stamp || '先生の赤ペン添削済')
+      };
       previewRoleOverride = 'teacher';
       renderAllHubViews();
       mainWhiteboard.tool = 'pen';
@@ -6669,24 +7107,70 @@
       document.getElementById('teacher-studio-panel')?.scrollIntoView({ behavior: 'smooth' });
     },
 
+    updateWbDiaryReturnComment(val) {
+      const str = String(val || '');
+      wbDiaryReturnDraft.comment = str;
+      const ta = document.getElementById('wb-diary-return-comment');
+      if (ta && ta.value !== str) ta.value = str;
+    },
+
+    appendWbDiaryReturnChip(text) {
+      const add = String(text || '').trim();
+      if (!add) return;
+      const cur = String(wbDiaryReturnDraft.comment || '');
+      const next = cur ? (cur.replace(/\s+$/, '') + '\n' + add) : add;
+      wbDiaryReturnDraft.comment = next;
+      const ta = document.getElementById('wb-diary-return-comment');
+      if (ta) {
+        ta.value = next;
+        ta.focus();
+      }
+    },
+
+    pickWbDiaryReturnStamp(stamp) {
+      wbDiaryReturnDraft.stamp = String(stamp || '先生の赤ペン添削済');
+      const panel = document.getElementById('lh-wb-redpen-return-panel');
+      if (panel) {
+        panel.querySelectorAll('.lhr-diary-stamp').forEach(btn => {
+          btn.classList.toggle('active', btn.textContent.trim() === wbDiaryReturnDraft.stamp);
+        });
+      }
+    },
+
+    cancelDiaryWhiteboardAnnotation() {
+      activeAnnotatingDiaryId = null;
+      wbDiaryReturnDraft = { diaryId: '', comment: '', stamp: '先生の赤ペン添削済' };
+      previewRoleOverride = null;
+      renderAllHubViews();
+    },
+
     async saveAnnotatedDiaryFromWb() {
       if (!activeAnnotatingDiaryId) return;
+      if (!isRealTeacher() && !isTeacherModeActive()) return;
       const stId = getTargetStudentId();
       const diaries = getDiaries(stId);
-      const d = diaries.find(x => x.id === activeAnnotatingDiaryId);
+      const d = diaries.find(x => x && String(x.id) === String(activeAnnotatingDiaryId));
       if (!d) return;
       mainWhiteboard.saveCurrentPageSnapshot();
       const rawRedpen = mainWhiteboard.layeredMode
         ? (await mainWhiteboard.renderCompositePageDataUrl(mainWhiteboard.currentPageIdx))
         : mainWhiteboard.pages[mainWhiteboard.currentPageIdx];
+      const taEl = document.getElementById('wb-diary-return-comment');
+      const comment = taEl ? String(taEl.value || '').trim() : String(wbDiaryReturnDraft.comment || '').trim();
+      const stamp = String(wbDiaryReturnDraft.stamp || d.stamp || '先生の赤ペン添削済').trim() || '先生の赤ペン添削済';
+      const nowIso = new Date().toISOString();
       d.teacherAnnotatedDataUrl = rawRedpen;
+      d.teacherComment = comment;
       d.status = 'reviewed';
-      const comment = prompt('生徒へのひとことコメント（任意）：', d.teacherComment || '手書きで丁寧に書けていますね。赤ペン部分だけ確認してみてください！');
-      if (comment !== null) d.teacherComment = comment;
-      d.stamp = '先生の赤ペン添削済';
+      d.stamp = stamp;
+      d.reviewedAt = nowIso;
+      d.updatedAt = nowIso;
       const savedDiaryId = d.id;
       const savedDate = d.date || getLocalIsoDate();
+      delete inlineDiaryEditState[String(savedDiaryId)];
       activeAnnotatingDiaryId = null;
+      wbDiaryReturnDraft = { diaryId: '', comment: '', stamp: '先生の赤ペン添削済' };
+      previewRoleOverride = null;
       saveDiaries(stId, diaries);
       if (rawRedpen && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
         upgradeMediaSrcToPrivateR2(rawRedpen, { studentId: stId, category: 'redpen', lessonDate: savedDate })
@@ -6703,25 +7187,143 @@
           }).catch(() => {});
       }
       renderAllHubViews();
-      showHubToast('赤ペン添削画像つきで生徒の日記帳へ返却しました');
+      showHubToast('赤ペン添削画像とコメントを生徒の日記帳へ返却しました');
     },
 
-    quickReplyDiary(diaryId) {
+    openInlineDiaryEditor(diaryId) {
+      if (!isRealTeacher() && !isTeacherModeActive()) return;
+      const sid = getTargetStudentId();
+      const diaries = getDiaries(sid);
+      const d = diaries.find(x => x && String(x.id) === String(diaryId));
+      if (!d) return;
+      const did = String(d.id);
+      const isPhoto = !!d.photoDataUrl;
+      inlineDiaryEditState[did] = {
+        correctedText: d.teacherCorrectedText
+          ? String(d.teacherCorrectedText)
+          : (isPhoto ? '' : String(d.studentText || '')),
+        comment: String(d.teacherComment || ''),
+        stamp: d.stamp
+          ? stripLeadingDecorEmoji(d.stamp)
+          : (isPhoto ? '先生の赤ペン添削済' : 'たいへんよくできました')
+      };
+      renderHomeworkSection();
+      setTimeout(() => {
+        const focusEl = document.getElementById(isPhoto ? ('lhr-diary-comm-' + did) : ('lhr-diary-corr-' + did));
+        if (focusEl) focusEl.focus();
+      }, 25);
+    },
+
+    cancelInlineDiaryEditor(diaryId) {
+      const did = String(diaryId || '');
+      if (!did) return;
+      delete inlineDiaryEditState[did];
+      renderHomeworkSection();
+    },
+
+    updateInlineDiaryField(diaryId, field, value) {
+      const did = String(diaryId || '');
+      if (!inlineDiaryEditState[did]) return;
+      const str = String(value || '');
+      inlineDiaryEditState[did][field] = str;
+      const domId = field === 'correctedText' ? ('lhr-diary-corr-' + did) : (field === 'comment' ? ('lhr-diary-comm-' + did) : '');
+      const domEl = domId ? document.getElementById(domId) : null;
+      if (domEl && domEl.value !== str) domEl.value = str;
+      if (field === 'correctedText') {
+        const diffEl = document.getElementById('lhr-diary-diff-live-' + did);
+        if (diffEl) {
+          const stId = getTargetStudentId();
+          const d = getDiaries(stId).find(x => x && String(x.id) === did);
+          if (d) {
+            diffEl.innerHTML = buildDiaryRedPenDiffHtml(d.studentText || '', inlineDiaryEditState[did].correctedText || '');
+          }
+        }
+      }
+    },
+
+    copyStudentTextToCorrection(diaryId) {
+      const did = String(diaryId || '');
+      if (!inlineDiaryEditState[did]) return;
+      const stId = getTargetStudentId();
+      const d = getDiaries(stId).find(x => x && String(x.id) === did);
+      if (!d) return;
+      const orig = String(d.studentText || '');
+      inlineDiaryEditState[did].correctedText = orig;
+      const ta = document.getElementById('lhr-diary-corr-' + did);
+      if (ta) {
+        ta.value = orig;
+        ta.focus();
+      }
+      const diffEl = document.getElementById('lhr-diary-diff-live-' + did);
+      if (diffEl) {
+        diffEl.innerHTML = buildDiaryRedPenDiffHtml(orig, orig);
+      }
+    },
+
+    appendInlineDiaryChip(diaryId, text) {
+      const did = String(diaryId || '');
+      if (!inlineDiaryEditState[did]) return;
+      const add = String(text || '').trim();
+      if (!add) return;
+      const cur = String(inlineDiaryEditState[did].comment || '');
+      const next = cur ? (cur.replace(/\s+$/, '') + '\n' + add) : add;
+      inlineDiaryEditState[did].comment = next;
+      const ta = document.getElementById('lhr-diary-comm-' + did);
+      if (ta) {
+        ta.value = next;
+        ta.focus();
+      }
+    },
+
+    pickInlineDiaryStamp(diaryId, stamp) {
+      const did = String(diaryId || '');
+      if (!inlineDiaryEditState[did]) return;
+      inlineDiaryEditState[did].stamp = String(stamp || '');
+      const card = document.querySelector(`.lhr-diary-entry[data-diary-id="${did.replace(/"/g, '\\"')}"]`);
+      if (card) {
+        card.querySelectorAll('.lhr-diary-stamp').forEach(btn => {
+          btn.classList.toggle('active', btn.textContent.trim() === inlineDiaryEditState[did].stamp);
+        });
+      }
+    },
+
+    handleInlineDiaryKeydown(diaryId, ev) {
+      if (ev && (ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') {
+        ev.preventDefault();
+        this.saveInlineDiaryReply(diaryId);
+      }
+    },
+
+    saveInlineDiaryReply(diaryId) {
+      if (!isRealTeacher() && !isTeacherModeActive()) return;
+      const did = String(diaryId || '');
+      const draft = inlineDiaryEditState[did];
+      if (!draft) return;
       const stId = getTargetStudentId();
       const diaries = getDiaries(stId);
-      const d = diaries.find(x => x.id === diaryId);
+      const d = diaries.find(x => x && String(x.id) === did);
       if (!d) return;
-      const corr = prompt('自然な日本語（添削後の文）を入力してください：', d.teacherCorrectedText || d.studentText || '');
-      if (corr === null) return;
-      const comm = prompt('先生からの文法解説・コメントを入力してください：', d.teacherComment || 'よく書けています！さらに自然な言い方を添えました');
-      if (comm === null) return;
-      d.teacherCorrectedText = corr;
-      d.teacherComment = comm;
+      const corrEl = document.getElementById('lhr-diary-corr-' + did);
+      const commEl = document.getElementById('lhr-diary-comm-' + did);
+      const correctedText = corrEl ? String(corrEl.value || '').trim() : String(draft.correctedText || '').trim();
+      const comment = commEl ? String(commEl.value || '').trim() : String(draft.comment || '').trim();
+      const isPhoto = !!d.photoDataUrl;
+      const stamp = String(draft.stamp || '').trim() || (isPhoto ? '先生の赤ペン添削済' : 'たいへんよくできました');
+      const nowIso = new Date().toISOString();
+      d.teacherCorrectedText = correctedText;
+      d.teacherComment = comment;
       d.status = 'reviewed';
-      d.stamp = 'たいへんよくできました';
+      d.stamp = stamp;
+      d.reviewedAt = nowIso;
+      d.updatedAt = nowIso;
+      delete inlineDiaryEditState[did];
       saveDiaries(stId, diaries);
       renderAllHubViews();
       showHubToast('添削とコメントを生徒の日記帳へ返却しました');
+    },
+
+    quickReplyDiary(diaryId) {
+      this.openInlineDiaryEditor(diaryId);
     },
 
     // ---- v2 Unified Review Controls & Teacher Panel Bridge ----

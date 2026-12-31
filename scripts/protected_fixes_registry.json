@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 268,
-  "min_regression_checks": 281,
+  "min_protected_fixes": 269,
+  "min_regression_checks": 282,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1612,6 +1612,12 @@
       "category": "生徒管理バー「宿題提出 N件」クリック→宿題直行化＆横ボタン「復習ノートを開く」改称＋全主要ページ(textbooks/dictionary/index/JLPT)先生専用未読通知ピル常時ポーリング＆同期",
       "requirement": "①app.html(+public/+📱_日本語学習アプリ.html)の生徒管理ログインバー内「宿題提出 N件」(#dp-students-bar-hw)を<a href='mypage.html?mode=lesson&tab=homework'>のクリック可能リンクへ変更し、高さ揃えとデザインを維持したまま1タップで宿題タブへ直行させること（生徒一覧の『宿題 N』・選択中ヘッダー『宿題提出 N件』も同様に宿題タブへ直行）。②その右隣の #portal-header-lesson-hub 文言を『授業復習・宿題を開く →』から『復習ノートを開く』へ変更すること。③auth.js(+public/)で全ページ共通の先生専用30秒バックグラウンドポーリング(_ensureGlobalTeacherSubmissionsPolling)およびタブ間storage同期・右上アバター/先生ボタン上の未読通知ピル(.haku-global-unread-dot: textbooks/dictionary/index/JLPT)を実装し、非先生生徒では完全に非表示とすること",
       "automated_check": "verify_all_regressions.py:G252 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html, textbooks.html, dictionary.html & index.html verifying #dp-students-bar-hw link to tab=homework, #portal-header-lesson-hub text '復習ノートを開く', clickable roster .tm-hw-pill, aligned heights, global teacher unread badge=2 across textbooks/dictionary/index, 0 dots for non-teacher students, and 0px overflow)"
+    },
+    {
+      "id": "FIX-269",
+      "category": "宿題・日記テキスト添削UI刷新（案Aカード内インライン2カラム＋リアルタイム自動赤ペン差分＋改行保持＋定型チップ＆スタンプ）＆手書き写真黒板赤ペン返却prompt()完全廃止（複数行パネル化・未添削フィルタ・先生提出フォーム自動折りたたみ）",
+      "requirement": "js/lesson_hub.js(+public/)の宿題・日記タブにおいて、①1行しか入力できなかったprompt()ベースのquickReplyDiaryおよびsaveAnnotatedDiaryFromWbを完全廃止すること。②タイピング提出カードでは「添削・コメントを入力/編集」クリックでカード内インライン2カラム(左:原文Before読み取り専用・右:複数行textarea After・原文コピー)＋リアルタイム自動赤ペン差分プレビュー(.lhr-diff-del/.lhr-diff-add)＋複数行先生コメント＆定型チップ＋スタンプ選択を展開し、改行保持(pre-wrap)のまま保存・返却できること（返却後は自動差分表示＋Before/After並列比較details＋音声再生）。③手書き写真提出カードでもカード内インライン添削（ノート写真＆黒板導線＋任意お手本テキスト＋複数行コメント＋スタンプ）および黒板赤ペン添削モード直下の複数行コメント＆スタンプ返却パネル(#lh-wb-redpen-return-panel)でprompt()ゼロ返却できること。④先生画面では新規提出フォームを折りたたみバー化し、未添削のみフィルタ・サイドバー未添削バッジを備え、非先生生徒画面では添削ボタン非表示＆提出フォーム常時表示・PC1280/スマホ390横はみ出し0pxを保証すること",
+      "automated_check": "verify_all_regressions.py:G253 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html verifying zero prompt() in diary/whiteboard correction, teacher collapsed submit bar & pending filter, Plan A inline 2-column multiline typing correction with live red-pen diff & chips & stamp save, handwritten photo inline editor & whiteboard #lh-wb-redpen-return-panel multiline return without prompt, non-teacher student view with zero edit controls & preserved multiline diff/comments, and 0px overflow)"
     }
   ]
 }
