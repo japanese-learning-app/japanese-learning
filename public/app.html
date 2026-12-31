@@ -6409,6 +6409,27 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
   display: inline-flex; align-items: center; gap: 6px; transition: all 0.14s;
 }
 .tm-btn-danger-outline:hover { color: #B91C1C; border-color: #FECACA; background: #FEF2F2; }
+.tm-rev-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; background: #F8FAFC; border: 1px solid #E5EAF2;
+  font-size: 12px; transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.tm-rev-row:hover { background: #F3F6FA; }
+.tm-rev-row.is-editing { background: #EBF5FF; border-color: #9CC5F0; }
+.tm-rev-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid transparent; border-radius: 999px;
+  font-family: inherit; font-size: 11.5px; font-weight: 700; line-height: 1;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.tm-rev-btn:active { transform: translateY(0.5px); }
+.tm-rev-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+.tm-rev-btn-edit { background: #EBF1F8; color: #283655; padding: 6px 12px; }
+.tm-rev-btn-edit:hover, .tm-rev-btn-edit.is-editing { background: #283655; color: #FFFFFF; }
+.tm-rev-btn-del { background: #F1F4F8; color: #64748B; padding: 6px 11px; }
+.tm-rev-btn-del:hover { background: #FEE2E2; color: #B91C1C; }
+@media (max-width: 520px) { .tm-rev-row { flex-wrap: wrap; } }
 .tm-hw-pill {
   background: #FFFDF7; border: 1px solid #E8DEC0; color: #6D5116;
   border-radius: 2px; padding: 2px 8px; font-size: 12px; font-weight: 700; white-space: nowrap;
@@ -27337,15 +27358,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                             ${savedRevs.slice(0, 60).map(rv => {
                               const isEd = dpEditingReviewId === rv.id && String(dpEditingReviewStudentId) === String(curId);
                               return `
-                              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:${isEd ? '#EBF5FF' : '#F8FAFC'};border:1px solid ${isEd ? '#9CC5F0' : '#E5EAF2'};font-size:12px;">
+                              <div class="tm-rev-row${isEd ? ' is-editing' : ''}">
                                 <div style="min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                                   <span style="background:#FFFFFF;border:1px solid #CFD8E6;color:#283655;font-size:11px;font-weight:800;padding:1px 6px;border-radius:2px;font-variant-numeric:tabular-nums;">${dpEscapeHtml(rv.date || '')}</span>
                                   ${rv.title ? `<span style="font-weight:700;color:#181D27;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;">${dpEscapeHtml(rv.title)}</span>` : `<span style="font-weight:500;color:#94A3B8;font-size:11.5px;">タイトルなし</span>`}
                                   <span style="color:#667085;font-size:11px;">${(rv.vocab || []).length}語</span>
                                 </div>
                                 <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                                  <button type="button" onclick="dpStartEditStudentReview('${dpEscapeHtml(curId)}', '${dpEscapeHtml(rv.id)}')" style="background:#FFFFFF;border:1px solid #B6D7F8;color:#1E5A99;padding:2px 8px;border-radius:2px;font-size:11px;font-weight:700;cursor:pointer;">編集</button>
-                                  <button type="button" onclick="dpDeleteStudentReviewFromPanel('${dpEscapeHtml(curId)}', '${dpEscapeHtml(rv.id)}', '${dpEscapeHtml(rv.title || '')}')" style="background:#FFFFFF;border:1px solid #FECACA;color:#DC2626;padding:2px 8px;border-radius:2px;font-size:11px;font-weight:700;cursor:pointer;">削除</button>
+                                  <button type="button" class="tm-rev-btn tm-rev-btn-edit${isEd ? ' is-editing' : ''}" onclick="dpStartEditStudentReview('${dpEscapeHtml(curId)}', '${dpEscapeHtml(rv.id)}')">${TM_ICONS.pencil}<span>${isEd ? '編集中' : '編集'}</span></button>
+                                  <button type="button" class="tm-rev-btn tm-rev-btn-del" onclick="dpDeleteStudentReviewFromPanel('${dpEscapeHtml(curId)}', '${dpEscapeHtml(rv.id)}', '${dpEscapeHtml(rv.title || '')}')">${TM_ICONS.trash}<span>削除</span></button>
                                 </div>
                               </div>`;
                             }).join('')}

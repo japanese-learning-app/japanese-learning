@@ -27419,6 +27419,169 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         ok_fn=lambda: ok("G247: 全21名Google Docs完全移行達成(0031 Tsai・0048 Poyu・0049 Ricky・0050 ウジェ追加)＆全21名非先生生徒目線フル監査(全回/全カード一致・先生UI非表示・PII 0・class_vocab/localStorage非肥大・Tsai 0031カード復習連動・Colin完全分離) PC1280/スマホ390 実Chrome E2E OK (FIX-263)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G248] 先生管理「登録済みの復習ノート」編集・削除ボタン案D刷新（ソフトトーン淡色ピル・アイコン付き・編集中ネイビー反転・削除ホバー赤強調）実Chrome E2E (FIX-264)
+    # -----------------------------------------------------------------
+    g248_issues = []
+    _ap248 = read_text('app.html')
+    if _ap248 != read_text('public/app.html') or _ap248 != read_text('📱_日本語学習アプリ.html'):
+        g248_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致です")
+    for _tok248 in (
+        '.tm-rev-row {',
+        '.tm-rev-btn {',
+        'border-radius: 999px;',
+        '.tm-rev-btn-edit { background: #EBF1F8; color: #283655; padding: 6px 12px; }',
+        '.tm-rev-btn-edit:hover, .tm-rev-btn-edit.is-editing { background: #283655; color: #FFFFFF; }',
+        '.tm-rev-btn-del { background: #F1F4F8; color: #64748B; padding: 6px 11px; }',
+        '.tm-rev-btn-del:hover { background: #FEE2E2; color: #B91C1C; }',
+        'class="tm-rev-btn tm-rev-btn-edit${isEd ? \' is-editing\' : \'\'}"',
+        'class="tm-rev-btn tm-rev-btn-del"',
+    ):
+        if _tok248 not in _ap248:
+            g248_issues.append(f"app.html に案D淡色フィルボタン必須記述 '{_tok248}' が欠落")
+    if 'border:1px solid #B6D7F8;color:#1E5A99;padding:2px 8px;' in _ap248 or 'border:1px solid #FECACA;color:#DC2626;padding:2px 8px;' in _ap248:
+        g248_issues.append("app.html に旧編集・削除ボタンのインラインスタイルが残存しています")
+
+    def _e2e_run_G248():
+        import html as _html248, http.server as _hs248, threading as _th248
+        _g248_inj = r"""<script>
+        window.__E2E_BLOCK_FIRESTORE__ = true;
+        window.__g248Errs = []; window.addEventListener('error', e => window.__g248Errs.push(String(e.message || e)));
+        (function() {
+          const origFetch = window.fetch ? window.fetch.bind(window) : null;
+          window.fetch = async function(url, opts) {
+            const u = String(url || '');
+            if (u.indexOf('identitytoolkit.googleapis.com') >= 0) {
+              return new Response(JSON.stringify({ idToken: 'mock_tok_248', expiresIn: '3600' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            if (u.indexOf('firestore.googleapis.com') >= 0) {
+              return new Response(JSON.stringify({ fields: {} }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            return origFetch ? origFetch(url, opts) : new Response('{}', { status: 200 });
+          };
+        })();
+        window.addEventListener('load', () => {
+          setTimeout(async () => {
+            const out = { ok: false, errs: window.__g248Errs.slice() };
+            try {
+              localStorage.clear();
+              await window.AppAuth.login('haku', 'ppooiillkk');
+              window.AppAuth.switchTeacherTargetStudent('0020');
+              localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([
+                {
+                  id: 'rev_g248_1',
+                  date: '2026-12-31',
+                  title: '仕事・ビジネス用語と日常のユニーク表現',
+                  vocab: [{ word: '推し', reading: 'おし', native: 'favorite', en: 'favorite' }],
+                  grammar: [],
+                  boards: []
+                },
+                {
+                  id: 'rev_g248_2',
+                  date: '2026-12-27',
+                  title: '配達・料理＆ニュース語彙',
+                  vocab: [{ word: '生地', reading: 'きじ', native: 'dough', en: 'dough' }],
+                  grammar: [],
+                  boards: []
+                }
+              ]));
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              if (window.dpOpenHub) window.dpOpenHub('teacher_students');
+              await new Promise(r => setTimeout(r, 80));
+
+              const rows0 = Array.from(document.querySelectorAll('#dp-panel-teacher_students .tm-rev-row'));
+              const edit0 = rows0[0] ? rows0[0].querySelector('.tm-rev-btn-edit') : null;
+              const del0 = rows0[0] ? rows0[0].querySelector('.tm-rev-btn-del') : null;
+              out.rowCount = rows0.length;
+              if (edit0 && del0) {
+                const csE = getComputedStyle(edit0);
+                const csD = getComputedStyle(del0);
+                out.editIdleOk = (
+                  csE.backgroundColor === 'rgb(235, 241, 248)' &&
+                  csE.color === 'rgb(40, 54, 85)' &&
+                  csE.borderTopLeftRadius === '999px' &&
+                  !!edit0.querySelector('svg') &&
+                  (edit0.textContent || '').trim() === '編集'
+                );
+                out.delIdleOk = (
+                  csD.backgroundColor === 'rgb(241, 244, 248)' &&
+                  csD.color === 'rgb(100, 116, 139)' &&
+                  csD.borderTopLeftRadius === '999px' &&
+                  !!del0.querySelector('svg') &&
+                  (del0.textContent || '').trim() === '削除'
+                );
+
+                // Click edit button on row 0 -> flips row 0 into active navy editing state while row 1 stays idle
+                edit0.click();
+                await new Promise(r => setTimeout(r, 60));
+                const rows1 = Array.from(document.querySelectorAll('#dp-panel-teacher_students .tm-rev-row'));
+                const editActive = rows1[0] ? rows1[0].querySelector('.tm-rev-btn-edit') : null;
+                const editOther = rows1[1] ? rows1[1].querySelector('.tm-rev-btn-edit') : null;
+                const csAct = editActive ? getComputedStyle(editActive) : null;
+                const csOth = editOther ? getComputedStyle(editOther) : null;
+                out.editActiveOk = !!(
+                  rows1[0] && rows1[0].classList.contains('is-editing') &&
+                  editActive && editActive.classList.contains('is-editing') &&
+                  csAct.backgroundColor === 'rgb(40, 54, 85)' &&
+                  csAct.color === 'rgb(255, 255, 255)' &&
+                  (editActive.textContent || '').trim() === '編集中'
+                );
+                out.otherRowUnchanged = !!(
+                  editOther && !editOther.classList.contains('is-editing') &&
+                  csOth.backgroundColor === 'rgb(235, 241, 248)' &&
+                  (editOther.textContent || '').trim() === '編集'
+                );
+              }
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              localStorage.clear();
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g248_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 700);
+        });
+        </script></body>"""
+        class _G248Handler(_hs248.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/app_g248.html':
+                    data = read_text('app.html').replace('</body>', _g248_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv248 = _hs248.ThreadingHTTPServer(('127.0.0.1', 0), _G248Handler)
+        _port248 = _srv248.server_address[1]
+        _th248.Thread(target=_srv248.serve_forever, daemon=True).start()
+        try:
+            for _ws248 in ('1280,800', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd248:
+                    _r248 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws248}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd248}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port248}/app_g248.html'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m248 = re.search(r'<div id="__g248_res__">([\s\S]*?)</div>', _r248.stdout)
+                _res248 = json.loads(_html248.unescape(_m248.group(1))) if _m248 else None
+                if (not _res248 or not _res248.get('ok') or _res248.get('errs')
+                    or _res248.get('rowCount') != 2 or not _res248.get('editIdleOk')
+                    or not _res248.get('delIdleOk') or not _res248.get('editActiveOk')
+                    or not _res248.get('otherRowUnchanged') or _res248.get('overflow', 99) > 2):
+                    g248_issues.append(f"実Chrome E2E G248 ({_ws248}): {_res248}")
+        finally:
+            _srv248.shutdown()
+
+    _register_g_e2e(
+        'G248', tags=('portal',),
+        hints=('app.html', 'public/app.html', '📱_日本語学習アプリ.html'),
+        issues=g248_issues, run_fn=_e2e_run_G248,
+        only_if_static_ok=True,
+        fail_fn=lambda g248_issues=g248_issues: fail("G248: 先生管理「登録済みの復習ノート」編集・削除ボタン案D（ソフトトーン淡色ピル）実Chrome E2E (FIX-264)", "; ".join(g248_issues[:5])),
+        ok_fn=lambda: ok("G248: 先生管理「登録済みの復習ノート」編集・削除ボタン案D（ソフトトーン淡色ピル #EBF1F8/#283655・編集中ネイビー反転・削除#F1F4F8→ホバー赤・アイコン付き・0px横はみ出し）PC1280/スマホ390 実Chrome E2E OK (FIX-264)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 263,
-  "min_regression_checks": 276,
+  "min_protected_fixes": 264,
+  "min_regression_checks": 277,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1582,6 +1582,12 @@
       "category": "最終4名(0031 Tsai・0048 Poyu・0049 Ricky・0050 ウジェ)移行完了＆全21名Google Docsコンプリート＋全21名非先生生徒目線フル監査(PC1280/スマホ390・先生UI非表示・PIIゼロ・1MB非圧迫・完全分離)",
       "requirement": "database/class_vocab_data.jsへ1バイトも追加せず、残り4名(①0031 Tsai[既存ID: 2回/25語/25枚・はづかしがりや修正]、②0048 Poyu[6回・11/30作文添削＆12/28最新回含む/35語/35枚・キャラ修正]、③0049 Ricky[9回・10/16広東語→台湾華語統一・不適切俗語除去・読み誤記4件修正/38語/38枚]、④0050 ウジェ[2回・メタ文除去/11語/11枚])をdatabase/migrated_reviews＆database/migrated_cards(+public/)へ移行して全21名コンプリートを達成すること。さらに全21名全員について非先生生徒セッションで実Chrome PC1280/スマホ390フル監査を実行し、全生徒で復習ノート表示・マイリスト一致・先生ペン/スタジオ非表示・PII 0件・class_vocab/localStorage/Firestore非肥大・他生徒＆Colin(0020)完全分離・横はみ出し0px・Tsai(0031)のindex.htmlカード復習連動を永久保証すること",
       "automated_check": "verify_all_regressions.py:G247 (All-21-Student Static/Mirror/PII Audit + PC 1280px & Mobile 390px Real Chrome E2E cycling through all 21 migrated students as non-teacher students verifying exact lesson counts, latest DOM dates, unified card counts, zero teacher pen/studio exposure, zero localStorage bloat, zero foreign leaks, Tsai 0031 2026-12-30 review deck launch, Colin 0020 isolation, and 0px overflow)"
+    },
+    {
+      "id": "FIX-264",
+      "category": "先生管理「登録済みの復習ノート」編集・削除ボタン案D刷新（ソフトトーン淡色ピル・アイコン付き・編集中ネイビー反転・削除ホバー時のみ赤強調）",
+      "requirement": "app.html（+public/app.html・📱_日本語学習アプリ.html）の先生管理「登録済みの復習ノート」一覧にある編集・削除ボタンを案D（ソフトトーン淡色フィル・ピル型999px・アイコン付き）へ統一すること。①編集ボタン(.tm-rev-btn-edit)は通常時#EBF1F8背景/#283655文字＋鉛筆アイコン、ホバーおよび編集中(.is-editing)は#283655背景/#FFFFFF文字（編集中ラベル）へ反転すること。②削除ボタン(.tm-rev-btn-del)は通常時#F1F4F8背景/#64748B文字＋ゴミ箱アイコンで赤い主張を抑え、ホバー時のみ#FEE2E2背景/#B91C1C文字へ変化すること。③旧水色枠・常時赤枠インラインスタイルを撤去し、PC1280/スマホ390とも横はみ出し0pxを維持すること",
+      "automated_check": "verify_all_regressions.py:G248 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E verifying Plan D pill computed styles, SVG icons, click-to-edit active navy state & '編集中' label on target row while sibling row stays idle, and 0px overflow)"
     }
   ]
 }
