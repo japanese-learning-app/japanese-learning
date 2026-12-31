@@ -28085,6 +28085,180 @@ window.addEventListener('load', () => {
     )
 
     # -----------------------------------------------------------------
+    # [G252] 生徒管理バー「宿題提出 N件」クリック→宿題直行化＆横ボタン「復習ノートを開く」改称＋全主要ページ(textbooks/dictionary/index/JLPT)先生専用未読通知ピル常時同期 実Chrome E2E (FIX-268)
+    # -----------------------------------------------------------------
+    g252_issues = []
+    _ap252 = read_text('app.html')
+    _au252 = read_text('auth.js')
+    if '<a href="mypage.html?mode=lesson&tab=homework" id="dp-students-bar-hw"' not in _ap252:
+        g252_issues.append("app.html の #dp-students-bar-hw が宿題直行リンク(<a href='mypage.html?mode=lesson&tab=homework'>)になっていません")
+    if 'id="portal-header-lesson-hub"' not in _ap252 or '>復習ノートを開く</a>' not in _ap252:
+        g252_issues.append("app.html の #portal-header-lesson-hub ラベルが「復習ノートを開く」になっていません")
+    if '授業復習・宿題を開く' in _ap252:
+        g252_issues.append("app.html に旧ラベル「授業復習・宿題を開く」が残存しています")
+    for _tok252 in ('_ensureGlobalTeacherSubmissionsPolling', 'renderGlobalTeacherUnreadBadges', 'haku-global-unread-dot'):
+        if _tok252 not in _au252:
+            g252_issues.append(f"auth.js に '{_tok252}' が欠落")
+    for _m252_a, _m252_b in (
+        ('auth.js', 'public/auth.js'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+    ):
+        if read_text(_m252_a) != read_text(_m252_b):
+            g252_issues.append(f"ミラー不一致: {_m252_a} != {_m252_b}")
+
+    def _e2e_run_G252():
+        import http.server as _hs252, threading as _th252, html as _html252
+        _g252_app_inj = r"""<script>
+window.__g252Errs = [];
+window.addEventListener('error', e => window.__g252Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: window.__g252Errs };
+    try {
+      localStorage.clear();
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_current_student_id', '0020');
+      localStorage.setItem('haku_student_homework_0020', JSON.stringify([
+        { id: 'hw_g252_1', title: '第4課 宿題', completed: true, teacherChecked: false, completedAt: new Date().toISOString() }
+      ]));
+      if (window.AppAuth) window.AppAuth.syncSessionFromStorage();
+      if (window.dpOpenHub) window.dpOpenHub('teacher_students');
+      const hwBar = document.getElementById('dp-students-bar-hw');
+      const revBtn = document.getElementById('portal-header-lesson-hub');
+      const rowPill = document.querySelector('[data-student-hw-alert="0020"]');
+      out.hwBarTag = hwBar ? hwBar.tagName : '';
+      out.hwBarHref = hwBar ? (hwBar.getAttribute('href') || '') : '';
+      out.hwBarText = hwBar ? (hwBar.textContent || '').trim() : '';
+      out.revBtnText = revBtn ? (revBtn.textContent || '').trim() : '';
+      out.revBtnHref = revBtn ? (revBtn.getAttribute('href') || '') : '';
+      out.rowPillTag = rowPill ? rowPill.tagName : '';
+      out.rowPillOnclick = rowPill ? (rowPill.getAttribute('onclick') || '') : '';
+      const hwR = hwBar ? hwBar.getBoundingClientRect() : null;
+      const revR = revBtn ? revBtn.getBoundingClientRect() : null;
+      out.heightAligned = !!(hwR && revR && Math.abs(hwR.height - revR.height) <= 2);
+      out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.ok = out.hwBarTag === 'A' && out.hwBarHref === 'mypage.html?mode=lesson&tab=homework'
+        && out.hwBarText === '宿題提出 1件'
+        && out.revBtnText === '復習ノートを開く' && out.revBtnHref === 'mypage.html?mode=lesson&tab=review'
+        && out.rowPillTag === 'BUTTON' && out.rowPillOnclick.includes("'homework'")
+        && out.heightAligned && out.overflow <= 2 && out.errs.length === 0;
+    } catch (e) { out.errs.push(String(e)); }
+    const d = document.createElement('div'); d.id = '__g252_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script>"""
+
+        _g252_global_inj = r"""<script>
+window.__g252GErrs = [];
+window.addEventListener('error', e => window.__g252GErrs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const out = { ok: false, errs: window.__g252GErrs };
+    try {
+      const nowIso = new Date().toISOString();
+      const nowMs = Date.now();
+      localStorage.clear();
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_current_student_id', 'haku');
+      localStorage.setItem('haku_student_submissions_cloud_v1', JSON.stringify({
+        '0020': {
+          totalUnseen: 2, unseenHwCount: 1, unreviewedDiaryCount: 1,
+          latestAt: nowMs, latestAtIso: nowIso, latestKind: 'diary', latestTitle: 'テスト日記', latestId: 'dy1',
+          items: [
+            { id: 'hw1', kind: 'hw', title: 'テスト宿題', ts: nowMs - 1000, tsIso: nowIso },
+            { id: 'dy1', kind: 'diary', mode: 'text', title: 'テスト日記', ts: nowMs, tsIso: nowIso }
+          ]
+        }
+      }));
+      if (window.AppAuth) {
+        window.AppAuth._cloudSubmissionsMap = window.AppAuth._loadCloudSubmissionsCache();
+        window.AppAuth.syncSessionFromStorage();
+        window.AppAuth.updateAllHeaderUI();
+      }
+      setTimeout(() => {
+        try {
+          const dot = document.querySelector('.haku-global-unread-dot');
+          out.teacherDotCount = dot ? String(dot.getAttribute('data-unread-count') || '') : '';
+          out.teacherDotText = dot ? (dot.textContent || '').trim() : '';
+          out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+          // Switch to real non-teacher student -> global dot MUST vanish!
+          localStorage.removeItem('haku_teacher_session');
+          localStorage.setItem('haku_current_student_id', '0020');
+          if (window.AppAuth) {
+            window.AppAuth.syncSessionFromStorage();
+            window.AppAuth.updateAllHeaderUI();
+          }
+          out.studentDotCount = document.querySelectorAll('.haku-global-unread-dot').length;
+          out.ok = out.teacherDotCount === '2' && out.teacherDotText === '2' && out.studentDotCount === 0 && out.overflow <= 2 && out.errs.length === 0;
+        } catch (e) { out.errs.push(String(e)); }
+        const d = document.createElement('div'); d.id = '__g252_g_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+      }, 80);
+    } catch (e) {
+      out.errs.push(String(e));
+      const d = document.createElement('div'); d.id = '__g252_g_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+    }
+  }, 400);
+});
+</script>"""
+
+        class _G252Handler(_hs252.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def do_GET(self):
+                _p = self.path.split('?', 1)[0]
+                if _p == '/app.html':
+                    _b = read_text('app.html').replace('</body>', _g252_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_b))); self.end_headers(); self.wfile.write(_b); return
+                if _p in ('/textbooks.html', '/dictionary.html', '/index.html'):
+                    _b = read_text(_p.lstrip('/')).replace('</body>', _g252_global_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_b))); self.end_headers(); self.wfile.write(_b); return
+                super().do_GET()
+            def log_message(self, *a): pass
+
+        _srv252 = _hs252.ThreadingHTTPServer(('127.0.0.1', 0), _G252Handler)
+        _port252 = _srv252.server_address[1]
+        _th252.Thread(target=_srv252.serve_forever, daemon=True).start()
+        try:
+            for _ws252 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd252a:
+                    _ra = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws252}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd252a}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=7000', '--dump-dom', f'http://127.0.0.1:{_port252}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _ma = re.search(r'<div id="__g252_res__">([\s\S]*?)</div>', _ra.stdout)
+                _resa = json.loads(_html252.unescape(_ma.group(1))) if _ma else None
+                if not _resa or not _resa.get('ok'):
+                    g252_issues.append(f"実Chrome E2E G252 app ({_ws252}): {_resa}")
+
+            for _pg252 in ('textbooks.html', 'dictionary.html', 'index.html'):
+                with tempfile.TemporaryDirectory() as _pd252g:
+                    _rg = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--window-size=1280,820', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd252g}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP unpkg.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=7000', '--dump-dom', f'http://127.0.0.1:{_port252}/{_pg252}?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=30
+                    )
+                _mg = re.search(r'<div id="__g252_g_res__">([\s\S]*?)</div>', _rg.stdout)
+                _resg = json.loads(_html252.unescape(_mg.group(1))) if _mg else None
+                if not _resg or not _resg.get('ok'):
+                    g252_issues.append(f"実Chrome E2E G252 {_pg252}: {_resg}")
+        finally:
+            _srv252.shutdown()
+
+    _register_g_e2e(
+        'G252', tags=('auth', 'portal', 'flashcards'),
+        hints=('auth.js', 'app.html', 'textbooks.html', 'dictionary.html', 'index.html'),
+        issues=g252_issues, run_fn=_e2e_run_G252,
+        only_if_static_ok=True,
+        fail_fn=lambda g252_issues=g252_issues: fail("G252: 生徒管理バー「宿題提出 N件」クリック→宿題直行＆「復習ノートを開く」改称＋全主要ページ先生専用未読通知ピル常時同期 実Chrome E2E (FIX-268)", "; ".join(g252_issues[:5])),
+        ok_fn=lambda: ok("G252: 生徒管理バー「宿題提出 N件」クリック→宿題タブ直行化(#dp-students-bar-hw/一覧/ヘッダー全クリック対応)＆横ボタン「復習ノートを開く」改称＋全主要ページ(textbooks/dictionary/index/JLPT)先生専用未読通知ピル(.haku-global-unread-dot)常時同期＆生徒画面非表示 PC1280/スマホ390 実Chrome E2E OK (FIX-268)"),
+    )
+
+    # -----------------------------------------------------------------
     # [G250] 生徒授業画面の先生側同一スリム2段ヘッダー統一（トップバー戻るのみ・| Lessons＆右上⚙️/名前非表示・上段名前＋下段左寄せ4タブ）＆ プレビュー仮サンプル完全撤去＋実Chrome E2E (FIX-266)
     # -----------------------------------------------------------------
     g250_issues = []

@@ -6433,11 +6433,20 @@ body.dp-is-teacher .dp-teacher-home-strip { display: flex; }
 .tm-hw-pill {
   background: #FFFDF7; border: 1px solid #E8DEC0; color: #6D5116;
   border-radius: 2px; padding: 2px 8px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  font-family: inherit; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.tm-hw-pill:hover {
+  background: #FDF5DC; border-color: #D2B86A;
 }
 .dp-n4-hw-pill {
   background: #FFFDF7; border: 1px solid #E8DEC0; color: #6D5116;
   border-radius: 2px; padding: 6px 11px; font-size: 0.75rem; font-weight: 700;
-  align-items: center; white-space: nowrap;
+  align-items: center; white-space: nowrap; text-decoration: none; cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.dp-n4-hw-pill:hover {
+  background: #FDF5DC; border-color: #D2B86A;
 }
 .tm-split {
   display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: 0; align-items: stretch;
@@ -9260,9 +9269,9 @@ body.dp-teacher-hub-fullbleed .dpth-main {
         <span id="dp-students-bar-hidden" class="tm-hidden-chip" style="display:none;">非表示</span>
       </div>
       <div class="dp-teacher-target-actions">
-        <span id="dp-students-bar-hw" class="dp-n4-hw-pill" style="display:none;"></span>
+        <a href="mypage.html?mode=lesson&tab=homework" id="dp-students-bar-hw" class="dp-n4-hw-pill" style="display:none;" title="この生徒の宿題を開く"></a>
         <!-- 先生専用復習リンク（生徒・未ログイン・一般プレビュー中は display:none 厳守） -->
-        <a href="mypage.html?mode=lesson&tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-n4-white teacher-only-lesson-hub teacher-strict-only" style="display:none;">授業復習・宿題を開く →</a>
+        <a href="mypage.html?mode=lesson&tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-n4-white teacher-only-lesson-hub teacher-strict-only" style="display:none;">復習ノートを開く</a>
         <button type="button" class="dp-btn-n4-white" onclick="dpOpenCurrentStudentCards()">カードを開く</button>
       </div>
     </div>
@@ -11322,7 +11331,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=5815312889"></script>
+<script src="auth.js?v=0534858441"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=3303664722"></script>
@@ -27088,7 +27097,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             ${lastUsedLabel ? `<div class="tm-roster-recent">${TM_ICONS.clock}<span>${dpEscapeHtml(lastUsedLabel)}</span></div>` : ''}
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            ${hasHw ? `<span class="tm-hw-pill" data-student-hw-alert="${dpEscapeHtml(sid)}">宿題 ${hwCount}</span>` : ''}
+            ${hasHw ? `<button type="button" class="tm-hw-pill" data-student-hw-alert="${dpEscapeHtml(sid)}" onclick="event.stopPropagation(); dpOpenStudentDetail('${dpEscapeHtml(sid)}', 'homework')" title="この生徒の宿題を開く">宿題 ${hwCount}</button>` : ''}
             <button type="button" class="tm-icon-btn" onclick="dpOpenEditStudentModal('${dpEscapeHtml(sid)}', event)" title="生徒情報の編集・非表示・削除">${TM_ICONS.pencil}</button>
           </div>
         </div>
@@ -27360,7 +27369,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                   <button type="button" class="tm-icon-btn" onclick="dpOpenEditStudentModal('${dpEscapeHtml(curId)}')" title="生徒情報の編集・非表示・削除">${TM_ICONS.pencil}</button>
                   <span class="tm-lang-chip" style="padding:2px 8px;font-size:12px;color:#283655;">${curLm.label}</span>
                   <span id="dp-tm-selected-online-badge" class="tm-online-header-tag" data-presence-header-sid="${dpEscapeHtml(curId)}" style="${curIsOnline ? '' : 'display:none;'}">${dpBuildPresenceDotHtml(curId, true)}<span>オンライン中</span></span>
-                  ${curHwCount > 0 ? `<span class="tm-hw-pill">宿題提出 ${curHwCount}件</span>` : ''}
+                  ${curHwCount > 0 ? `<button type="button" class="tm-hw-pill" onclick="dpOpenStudentDetail('${dpEscapeHtml(curId)}', 'homework')" title="この生徒の宿題を開く">宿題提出 ${curHwCount}件</button>` : ''}
                   ${curRecord.hidden ? `<span class="tm-hidden-chip">${TM_ICONS.eyeOff}非表示</span>` : ''}
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">

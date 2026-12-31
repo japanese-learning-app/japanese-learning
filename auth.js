@@ -400,34 +400,55 @@
         });
         window.addEventListener('pageshow', () => {
           this.syncSessionFromStorage();
-          if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
-          else if (this.currentStudent) {
+          if (this.hasTeacherSession()) {
+            this.syncTeacherRosterFromCloud().catch(() => {});
+            this.fetchStudentsSubmissionsFromCloud().catch(() => {});
+            this._ensureGlobalTeacherSubmissionsPolling();
+          } else if (this.currentStudent) {
             this.syncOwnProfileFromCloud().catch(() => {});
             this.startStudentPresenceHeartbeat({ immediate: true, minGapMs: 20000 });
           }
         });
         window.addEventListener('focus', () => {
           this.syncSessionFromStorage();
-          if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
-          else if (this.currentStudent) {
+          if (this.hasTeacherSession()) {
+            this.syncTeacherRosterFromCloud().catch(() => {});
+            this.fetchStudentsSubmissionsFromCloud().catch(() => {});
+          } else if (this.currentStudent) {
             this.syncOwnProfileFromCloud().catch(() => {});
             this.startStudentPresenceHeartbeat({ immediate: true, minGapMs: 20000 });
           }
         });
         window.addEventListener('online', () => {
-          if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud({ force: true }).catch(() => {});
-          else if (this.currentStudent) {
+          if (this.hasTeacherSession()) {
+            this.syncTeacherRosterFromCloud({ force: true }).catch(() => {});
+            this.fetchStudentsSubmissionsFromCloud({ force: true }).catch(() => {});
+          } else if (this.currentStudent) {
             this.syncOwnProfileFromCloud({ force: true }).catch(() => {});
             this.startStudentPresenceHeartbeat({ immediate: true, force: true });
           }
         });
+        window.addEventListener('storage', (ev) => {
+          if (ev && (ev.key === STORAGE_KEY_STUDENT_SUBMISSIONS_CACHE || ev.key === STORAGE_KEY_TEACHER_NOTIFICATIONS || ev.key === STORAGE_KEY_TEACHER_LOCAL_NOTIF_READ)) {
+            this._cloudSubmissionsMap = this._loadCloudSubmissionsCache();
+            this.updateAllHeaderUI();
+          }
+        });
+        const scheduleBadgeRefresh = () => { setTimeout(() => { try { this.renderGlobalTeacherUnreadBadges(); } catch (e) {} }, 0); };
+        window.addEventListener('haku-auth-synced', scheduleBadgeRefresh);
+        window.addEventListener('haku-notifications-synced', scheduleBadgeRefresh);
+        window.addEventListener('haku-submissions-synced', scheduleBadgeRefresh);
+        window.addEventListener('DOMContentLoaded', scheduleBadgeRefresh);
       }
       if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden) {
             this.syncSessionFromStorage();
-            if (this.hasTeacherSession()) this.syncTeacherRosterFromCloud().catch(() => {});
-            else if (this.currentStudent) {
+            if (this.hasTeacherSession()) {
+              this.syncTeacherRosterFromCloud().catch(() => {});
+              this.fetchStudentsSubmissionsFromCloud().catch(() => {});
+              this._ensureGlobalTeacherSubmissionsPolling();
+            } else if (this.currentStudent) {
               this.syncOwnProfileFromCloud().catch(() => {});
               this.startStudentPresenceHeartbeat({ immediate: true, minGapMs: 20000 });
             }
@@ -435,6 +456,9 @@
             this.stopStudentPresenceHeartbeat();
           }
         });
+      }
+      if (this.hasTeacherSession()) {
+        this._ensureGlobalTeacherSubmissionsPolling();
       }
 
       // DOM構築後に自動UI更新 ＆ クラウド名簿/プロフィール初回同期
@@ -4103,6 +4127,62 @@
       }
     }
 
+    _ensureGlobalTeacherSubmissionsPolling() {
+      if (typeof window === 'undefined' || typeof setInterval !== 'function') return;
+      if (isCloudSyncBlocked() || !this.hasTeacherSession()) {
+        if (this._globalTeacherSubPollTimer) {
+          clearInterval(this._globalTeacherSubPollTimer);
+          this._globalTeacherSubPollTimer = null;
+        }
+        return;
+      }
+      if (!this._globalTeacherSubPollTimer) {
+        this._globalTeacherSubPollTimer = setInterval(() => {
+          if (typeof document !== 'undefined' && document.hidden) return;
+          if (!this.hasTeacherSession() || isCloudSyncBlocked()) {
+            clearInterval(this._globalTeacherSubPollTimer);
+            this._globalTeacherSubPollTimer = null;
+            return;
+          }
+          this.fetchStudentsSubmissionsFromCloud().catch(() => {});
+        }, 30000);
+      }
+    }
+
+    // 全ページ共通の先生専用未読通知ピル（textbooks / dictionary / flashcards / JLPT各ページの右上アバター・先生ボタン上へ自動付与・生徒画面は非表示）
+    renderGlobalTeacherUnreadBadges() {
+      if (typeof document === 'undefined') return;
+      const isTeacher = this.isTeacher();
+      const uCnt = isTeacher ? this.getTotalUnreadTeacherNotificationCount() : 0;
+      const targets = [
+        document.getElementById('tb-header-avatar'),
+        document.getElementById('dict-header-avatar'),
+        (document.getElementById('viewFlashcards') ? document.getElementById('userBtn') : null),
+        document.getElementById('auth-user-avatar')
+      ].filter(Boolean);
+
+      targets.forEach((el) => {
+        let dot = el.querySelector('.haku-global-unread-dot');
+        if (!isTeacher || uCnt <= 0) {
+          if (dot && dot.parentNode) dot.parentNode.removeChild(dot);
+          return;
+        }
+        if (getComputedStyle(el).position === 'static') {
+          el.style.position = 'relative';
+        }
+        el.style.overflow = 'visible';
+        if (!dot) {
+          dot = document.createElement('span');
+          dot.className = 'haku-global-unread-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          dot.style.cssText = 'position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#FDF0BC;color:#7A5600;border:1px solid #E2C96E;font-size:10px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;box-sizing:border-box;z-index:20;box-shadow:0 1px 2px rgba(0,0,0,0.12);';
+          el.appendChild(dot);
+        }
+        dot.textContent = uCnt > 99 ? '99+' : String(uCnt);
+        dot.setAttribute('data-unread-count', String(uCnt));
+      });
+    }
+
     // 全画面上部の常設先生バーはUI簡素化のため廃止（FIX-050: 新UIでは先生のホーム画面に生徒切替を統合し、テキスト・フラッシュカード・設定へ自動反映する）
     renderGlobalTeacherBar() {
       if (typeof document === 'undefined') return;
@@ -4176,6 +4256,7 @@
           jlptLoggedOut.style.display = 'flex';
         }
       }
+      this.renderGlobalTeacherUnreadBadges();
 
       // 4. 動的マウントバッジ (.unified-student-badge)
       document.querySelectorAll('.unified-student-badge').forEach(el => {
