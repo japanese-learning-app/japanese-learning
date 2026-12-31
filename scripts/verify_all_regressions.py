@@ -28863,6 +28863,172 @@ import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
         ok_fn=lambda: ok("G254: Sランク総点検（Firestoreルール.get()安全化＆通知/日記制限・Workers haku乗っ取り/SVG XSS/CSP/CORS/JWKS/辞書検証・R2 tabitoUid/corrections/crossOrigin・78課B1辞書＆板書生徒切替分離・SmartDict Gate4/5先行・ゾンビログアウト＆XSS根治・プレゼンス増幅ガード・キャッシュ汚染＆robots.txt）実Chrome E2E OK (FIX-270)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G255] ホーム画面 神戸アイスブルー×シャープ全面刷新（上バー#2F4066固定・案B左右配置・英語タイトル①下線タブ言い換え・Daily Picks写真・週間投票バー・案A講師画像・1行宿題帯）実Chrome E2E (FIX-271)
+    # -----------------------------------------------------------------
+    g255_issues = []
+    _app255 = read_text('app.html')
+    _pub255 = read_text('public/app.html')
+    _mob255 = read_text('📱_日本語学習アプリ.html')
+    if _app255 != _pub255:
+        g255_issues.append("app.html と public/app.html が不一致")
+    if _app255 != _mob255:
+        g255_issues.append("app.html と 📱_日本語学習アプリ.html が不一致")
+    _img255_root = os.path.join(REPO_ROOT, 'images/home/live_tutor_lesson.jpg')
+    _img255_pub = os.path.join(REPO_ROOT, 'public/images/home/live_tutor_lesson.jpg')
+    if not os.path.exists(_img255_root) or not os.path.exists(_img255_pub):
+        g255_issues.append("案A講師画像 images/home/live_tutor_lesson.jpg (root/public) が欠落")
+    else:
+        with open(_img255_root, 'rb') as _f1, open(_img255_pub, 'rb') as _f2:
+            if _f1.read() != _f2.read():
+                g255_issues.append("images/home/live_tutor_lesson.jpg の root と public が不一致")
+    for _tok255 in (
+        'id="dp-home-converter-card"',
+        'id="dp-home-continue-card"',
+        'How do you say this in Japanese?',
+        'hkb-c1-tabs',
+        'window.dpSwitchHomeTone',
+        'window.dpQuickPresetPhrase',
+        'window.dpVoteHomePoll',
+        'images/home/live_tutor_lesson.jpg',
+        'images/prelogin/shoji_master_final.png',
+        '--kb-primary: #24527A;',
+        '--kb-r: 3px;',
+        'hkb-hw-left',
+    ):
+        if _tok255 not in _app255:
+            g255_issues.append(f"app.html に新ホーム画面要素 '{_tok255}' が欠落")
+    _idx_conv255 = _app255.find('id="dp-home-converter-card"')
+    _idx_cont255 = _app255.find('id="dp-home-continue-card"')
+    if _idx_conv255 < 0 or _idx_cont255 < 0 or _idx_conv255 >= _idx_cont255:
+        g255_issues.append("ホーム上段の順序が 左(先)=Phrase Converter / 右(後)=CONTINUE LEARNING になっていません")
+    _home_sec_m255 = re.search(r'<section id="dp-panel-home"[\s\S]*?</section>', _app255)
+    if not _home_sec_m255 or '3スタイル変換' in _home_sec_m255.group(0):
+        g255_issues.append("#dp-panel-home に削除指定の『3スタイル変換』テキストが残存しています")
+
+    def _e2e_run_G255(g255_issues=g255_issues):
+        import http.server as _hs255, threading as _th255, html as _html255
+        class _G255Handler(_hs255.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                if self.path.startswith('/__g255_e2e.html'):
+                    body = """<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="__g255_out__"></div><script>
+(async function(){
+  try {
+    const qs = new URLSearchParams(location.search);
+    const isMob = qs.get('mob') === '1';
+    const w = isMob ? 390 : 1280;
+    const ifr = document.createElement('iframe');
+    ifr.style.cssText = 'width:' + w + 'px;height:900px;border:none;';
+    document.body.appendChild(ifr);
+    await new Promise((res, rej) => { ifr.onload = res; ifr.onerror = rej; ifr.src = '/app.html'; });
+    const cw = ifr.contentWindow, cd = ifr.contentDocument;
+    await new Promise(r => setTimeout(r, 900));
+    cw.localStorage.setItem('haku_teacher_session_v1', JSON.stringify({ id: 'haku', name: 'ハク先生', role: 'teacher', ts: Date.now() }));
+    if (cw.AppAuth) {
+      cw.AppAuth.currentStudent = { id: '0020', name: 'Colin', lang: 'en' };
+      cw.AppAuth.hasTeacherSession = () => true;
+      cw.AppAuth.isTeacher = () => true;
+      cw.AppAuth.getTeacherPreviewMode = () => 'teacher';
+      cw.AppAuth.getCurrentHomeworkForStudent = () => ({
+        currentPending: { id: 'hw1', title: 'Stage 4 て形ショート日記（とても長いテスト用宿題タイトル確認）', prompt: '長い説明文テスト' },
+        pendingList: [{ id: 'hw1' }]
+      });
+    }
+    if (typeof cw.dpSetTeacherPreviewMode === 'function') cw.dpSetTeacherPreviewMode('teacher');
+    if (typeof cw.dpOpenHub === 'function') cw.dpOpenHub('home');
+    if (typeof cw.renderPortalCurrentHomeworkBanner === 'function') cw.renderPortalCurrentHomeworkBanner();
+    await new Promise(r => setTimeout(r, 700));
+    const rib = cd.querySelector('.dp-ribbon-wrap');
+    const ribBg = rib ? cw.getComputedStyle(rib).backgroundColor : '';
+    const conv = cd.getElementById('dp-home-converter-card');
+    const cont = cd.getElementById('dp-home-continue-card');
+    const convR = conv.getBoundingClientRect();
+    const contR = cont.getBoundingClientRect();
+    const convBorderTop = parseFloat(cw.getComputedStyle(conv).borderTopWidth || '0');
+    const contBorderTop = parseFloat(cw.getComputedStyle(cont).borderTopWidth || '0');
+    const convTitle = (conv.querySelector('.hkb-en-title') || {}).textContent || '';
+    const no3StyleTxt = !cd.getElementById('dp-panel-home').textContent.includes('3スタイル変換');
+    const beforeOut = (cd.querySelector('#quick-search-results .hkb-c1-out') || {}).textContent || '';
+    cw.dpSwitchHomeTone(2);
+    const afterToneOut = (cd.querySelector('#quick-search-results .hkb-c1-out') || {}).textContent || '';
+    cw.dpQuickPresetPhrase('What do you recommend?');
+    await new Promise(r => setTimeout(r, 150));
+    const afterPresetOut = (cd.querySelector('#quick-search-results .hkb-c1-out') || {}).textContent || '';
+    const pollBefore = (cd.getElementById('dp-home-poll-foot') || {}).textContent || '';
+    cw.dpVoteHomePoll(1);
+    const pollAfter = (cd.getElementById('dp-home-poll-foot') || {}).textContent || '';
+    const tutorImg = cd.querySelector('#dp-home-tutor-card img');
+    const tutorLoaded = !!(tutorImg && tutorImg.complete && tutorImg.naturalWidth > 0);
+    const pickImgs = Array.from(cd.querySelectorAll('#cc-track img'));
+    const pickLoaded = pickImgs.length >= 4 && pickImgs.every(im => im.complete && im.naturalWidth > 0);
+    const hwEl = cd.getElementById('portal-current-hw-banner');
+    const hwH = hwEl ? hwEl.getBoundingClientRect().height : 0;
+    const overflow = cd.documentElement.scrollWidth - cw.innerWidth;
+    const orderOk = isMob ? (convR.top < contR.top) : (convR.left < contR.left);
+    const ok = ribBg === 'rgb(47, 64, 102)'
+      && orderOk
+      && convBorderTop <= 1.5 && contBorderTop <= 1.5
+      && convTitle.trim() === 'How do you say this in Japanese?'
+      && no3StyleTxt
+      && beforeOut !== afterToneOut
+      && afterPresetOut.includes('おすすめ')
+      && pollBefore !== pollAfter
+      && tutorLoaded
+      && pickLoaded
+      && hwH > 0 && hwH <= 54
+      && overflow <= 2;
+    document.getElementById('__g255_out__').textContent = JSON.stringify({
+      ok, isMob, ribBg, orderOk, convBorderTop, contBorderTop, convTitle, no3StyleTxt,
+      toneChanged: beforeOut !== afterToneOut, presetOk: afterPresetOut.includes('おすすめ'),
+      pollChanged: pollBefore !== pollAfter, tutorLoaded, pickLoaded, hwH, overflow
+    });
+  } catch (e) {
+    document.getElementById('__g255_out__').textContent = JSON.stringify({ ok: false, err: String(e && (e.stack || e.message || e)) });
+  }
+})();
+</script></body></html>""".encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                super().do_GET()
+
+        _srv255 = _hs255.ThreadingHTTPServer(('127.0.0.1', 0), _G255Handler)
+        _port255 = _srv255.server_address[1]
+        _th255.Thread(target=_srv255.serve_forever, daemon=True).start()
+        try:
+            for _tag255, _q255, _w255 in [('pc', '0', '1360,960'), ('mob', '1', '420,960')]:
+                with tempfile.TemporaryDirectory(prefix=f'chrome_g255_{_tag255}_') as _pd255:
+                    _r255 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--window-size={_w255}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         f'--user-data-dir={_pd255}', '--virtual-time-budget=9000', '--dump-dom',
+                         f'http://127.0.0.1:{_port255}/__g255_e2e.html?mob={_q255}'],
+                        capture_output=True, text=True, timeout=45
+                    )
+                _m255 = re.search(r'<div id="__g255_out__">([\s\S]*?)</div>', _r255.stdout)
+                _res255 = json.loads(_html255.unescape(_m255.group(1))) if _m255 else None
+                if not _res255 or not _res255.get('ok'):
+                    g255_issues.append(f"実Chrome E2E G255 ({_tag255}): {_res255}")
+        finally:
+            _srv255.shutdown()
+
+    _register_g_e2e(
+        'G255', tags=('portal',),
+        hints=('app.html', 'public/app.html', '📱_日本語学習アプリ.html', 'images/home/live_tutor_lesson.jpg'),
+        issues=g255_issues, run_fn=_e2e_run_G255,
+        only_if_static_ok=True,
+        fail_fn=lambda g255_issues=g255_issues: fail("G255: ホーム画面 神戸アイスブルー×シャープ全面刷新＆案A講師画像 実Chrome E2E (FIX-271)", "; ".join(g255_issues[:5])),
+        ok_fn=lambda: ok("G255: ホーム画面 神戸アイスブルー×シャープ全面刷新（上バー#2F4066維持・左Phrase Converter英語タイトル①下線タブ/右CONTINUE LEARNING・濃い上線撤去・Daily Picks写真・週間投票バー・案A講師画像・1行宿題帯・PC/スマホ0pxはみ出し）実Chrome E2E OK (FIX-271)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

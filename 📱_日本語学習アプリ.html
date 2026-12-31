@@ -8471,6 +8471,614 @@ body.dp-teacher-hub-fullbleed .dpth-main {
   .dpth-dash-grid { grid-template-columns: 1fr; }
 }
 
+/* =====================================================================
+   FIX-271: Home Screen Redesign (Plan B Refined — Kobe Ice Blue x Sharp)
+   - Header / Top Ribbon / Mobile Bottom Bar (#2F4066) strictly UNCHANGED
+   - Zero heavy dark top/left borders; uniform 1px #D4E4EE sharp cards
+   - Left: Phrase Converter (Style 1 Underline Tabs, English title, no "3スタイル変換")
+   - Right: Continue Learning + Photo Daily Picks + Weekly Topic + Live Speaking (Plan A photo) + PR
+   ===================================================================== */
+#portal-current-hw-banner {
+  margin: 0 auto 14px !important;
+  background: #FFFDF5 !important;
+  border: 1px solid #EAE0BE !important;
+  border-radius: 3px !important;
+  padding: 8px 13px !important;
+  box-shadow: none !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.hkb-hw-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.hkb-hw-pill {
+  background: #FBF0C9;
+  color: #6A4D12;
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hkb-hw-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #463512;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.hkb-hw-btn {
+  background: #FFFFFF;
+  color: #6A4D12;
+  border: 1px solid #DFCE97;
+  border-radius: 2px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease;
+}
+.hkb-hw-btn:hover { background: #FBF0C9; }
+
+#dp-panel-home {
+  --kb-surface: #F3F8FB;
+  --kb-surface-2: #E7F1F7;
+  --kb-card: #FFFFFF;
+  --kb-border: #D4E4EE;
+  --kb-border-soft: #E8F1F6;
+  --kb-border-hover: #7BA6C3;
+  --kb-primary: #24527A;
+  --kb-primary-deep: #1B3F5E;
+  --kb-teal: #207A8E;
+  --kb-ink: #172431;
+  --kb-muted: #566B7F;
+  --kb-faint: #8296A8;
+  --kb-poll-bar: #E4F0F7;
+  --kb-poll-top: #FBF0C4;
+  --kb-r: 3px;
+  --kb-r-sm: 2px;
+  color: var(--kb-ink);
+}
+#dp-panel-home .hkb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+#dp-panel-home .dp-draft-home-notice {
+  border-radius: var(--kb-r);
+  background: #F3F8FB;
+  border: 1px solid var(--kb-border);
+  border-left: 1px solid var(--kb-border);
+  padding: 9px 14px;
+  font-size: 12px;
+  color: var(--kb-ink);
+}
+#dp-panel-home .hkb-stu-bar {
+  background: #FFFDF5;
+  border: 1px solid #EAE0BE;
+  border-radius: var(--kb-r);
+  padding: 8px 13px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+#dp-panel-home .dp-teacher-home-strip {
+  border-radius: var(--kb-r);
+  background: #F3F8FB;
+  border: 1px solid var(--kb-border);
+  color: var(--kb-ink);
+  padding: 9px 14px;
+  font-size: 12.5px;
+}
+#dp-panel-home .hkb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+#dp-panel-home .hkb-card {
+  background: var(--kb-card);
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-r);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#dp-panel-home .hkb-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Inter", "Avenir Next", "Helvetica Neue", -apple-system, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: var(--kb-primary);
+  text-transform: uppercase;
+}
+#dp-panel-home .hkb-kdot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+#dp-panel-home .hkb-en-title {
+  font-family: "Inter", "Avenir Next", "Helvetica Neue", -apple-system, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--kb-ink);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin: 5px 0 11px;
+}
+#dp-panel-home .hkb-input-bar {
+  display: flex;
+  align-items: stretch;
+  background: #FFFFFF;
+  border: 1px solid #BBD4E5;
+  border-radius: var(--kb-r-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#dp-panel-home .hkb-input-bar:focus-within {
+  border-color: var(--kb-primary);
+  box-shadow: 0 0 0 2px rgba(36, 82, 122, 0.12);
+}
+#dp-panel-home .hkb-input-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--kb-ink);
+}
+#dp-panel-home .hkb-input-bar input::placeholder { color: var(--kb-faint); }
+#dp-panel-home .hkb-input-submit {
+  border: none;
+  background: var(--kb-primary);
+  color: #FFFFFF;
+  padding: 0 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+#dp-panel-home .hkb-input-submit:hover { background: var(--kb-primary-deep); }
+#dp-panel-home .hkb-ex-links {
+  display: flex;
+  align-items: center;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--kb-faint);
+}
+#dp-panel-home .hkb-ex-btn {
+  border: none;
+  background: transparent;
+  padding: 1px 0;
+  color: var(--kb-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 1px dashed #B9D0E0;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+#dp-panel-home .hkb-ex-btn:hover,
+#dp-panel-home .hkb-ex-btn.is-active {
+  color: var(--kb-primary);
+  border-bottom: 1px solid var(--kb-primary);
+  font-weight: 700;
+}
+#dp-panel-home .hkb-c1-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--kb-border);
+  margin-top: 13px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#dp-panel-home .hkb-c1-tabs::-webkit-scrollbar { display: none; }
+#dp-panel-home .hkb-c1-tab {
+  border: none;
+  background: transparent;
+  padding: 0 2px 8px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--kb-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+#dp-panel-home .hkb-c1-tab:hover { color: var(--kb-ink); }
+#dp-panel-home .hkb-c1-tab.is-active {
+  color: var(--kb-primary);
+  font-weight: 800;
+  border-bottom-color: var(--kb-primary);
+}
+#dp-panel-home .hkb-c1-out {
+  margin-top: 12px;
+  padding: 13px 14px;
+  background: var(--kb-surface);
+  border: 1px solid var(--kb-border-soft);
+  border-radius: var(--kb-r-sm);
+}
+#dp-panel-home .hkb-ghost-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--kb-r-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kb-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: all 0.14s ease;
+}
+#dp-panel-home .hkb-ghost-ico:hover {
+  background: var(--kb-surface-2);
+  color: var(--kb-primary);
+  border-color: var(--kb-border);
+}
+#dp-panel-home .hkb-ghost-ico.is-saved { color: #C9860D; }
+#dp-panel-home .hkb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--kb-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--kb-primary);
+  border-radius: var(--kb-r-sm);
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+#dp-panel-home .hkb-btn-primary:hover { background: var(--kb-primary-deep); }
+#dp-panel-home .hkb-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #FFFFFF;
+  color: var(--kb-primary);
+  border: 1px solid var(--kb-border-hover);
+  border-radius: var(--kb-r-sm);
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+#dp-panel-home .hkb-btn-outline:hover { background: var(--kb-surface); border-color: var(--kb-primary); }
+
+/* Continue Learning Card */
+#dp-panel-home .hkb-prog-track {
+  height: 6px;
+  border-radius: 2px;
+  background: #DCECF5;
+  overflow: hidden;
+  margin-top: 10px;
+}
+#dp-panel-home .hkb-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--kb-primary);
+  transition: width 0.3s ease;
+}
+#dp-panel-home .hkb-stat-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+#dp-panel-home .hkb-stat-box {
+  background: var(--kb-surface);
+  border: 1px solid var(--kb-border-soft);
+  border-radius: var(--kb-r-sm);
+  padding: 9px 12px;
+}
+#dp-panel-home .hkb-quick-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kb-border-soft);
+}
+#dp-panel-home .hkb-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--kb-r-sm);
+  border: 1px solid var(--kb-border);
+  background: #FFFFFF;
+  color: var(--kb-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+#dp-panel-home .hkb-quick-btn:hover {
+  border-color: var(--kb-primary);
+  background: var(--kb-surface);
+  color: var(--kb-primary);
+}
+
+/* Daily Picks Photo Carousel (Prelogin Editorial Unified) */
+#dp-panel-home .hkb-picks-wrap {
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  overflow: hidden;
+}
+#dp-panel-home .hkb-picks-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+#dp-panel-home .hkb-picks-title {
+  font-family: "Inter", "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--kb-primary-deep);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+#dp-panel-home .hkb-round-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--kb-border-hover);
+  background: #FFFFFF;
+  color: var(--kb-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+#dp-panel-home .hkb-round-arrow:hover {
+  background: var(--kb-primary);
+  color: #FFFFFF;
+  border-color: var(--kb-primary);
+}
+#dp-panel-home .hkb-pick-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-r);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.25s ease, border-color 0.16s ease;
+}
+#dp-panel-home .cc-slide.is-side .hkb-pick-card { opacity: 0.76; }
+#dp-panel-home .cc-slide.is-active .hkb-pick-card { opacity: 1; }
+#dp-panel-home .cc-slide.is-active:hover .hkb-pick-card { border-color: var(--kb-border-hover); }
+#dp-panel-home .hkb-pick-media {
+  position: relative;
+  height: 184px;
+  overflow: hidden;
+  background: var(--kb-primary-deep);
+  flex-shrink: 0;
+}
+#dp-panel-home .hkb-pick-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#dp-panel-home .cc-slide.is-active:hover .hkb-pick-media img { transform: scale(1.04); }
+#dp-panel-home .hkb-pick-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 32, 48, 0.05) 22%, rgba(20, 32, 48, 0.85) 100%);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #FFFFFF;
+}
+#dp-panel-home .hkb-pick-tag {
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--kb-teal);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+#dp-panel-home .hkb-pick-tag.is-navy { background: var(--kb-primary); }
+#dp-panel-home .hkb-pick-cap {
+  padding: 11px 15px 13px;
+  font-size: 12px;
+  line-height: 1.58;
+  color: var(--kb-muted);
+  margin: 0;
+  flex: 1;
+}
+#dp-panel-home .cc-dot-core { background: var(--kb-border); }
+#dp-panel-home .cc-dot-core.is-active { background: var(--kb-primary); }
+
+/* Weekly Topic Interactive Poll */
+#dp-panel-home .hkb-poll-opt {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-r-sm);
+  background: #FFFFFF;
+  padding: 9px 12px;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: border-color 0.14s ease;
+}
+#dp-panel-home .hkb-poll-opt:hover { border-color: var(--kb-border-hover); }
+#dp-panel-home .hkb-poll-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--kb-poll-bar);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+#dp-panel-home .hkb-poll-opt.is-top .hkb-poll-bar { background: var(--kb-poll-top); }
+#dp-panel-home .hkb-poll-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--kb-ink);
+}
+
+/* Live Speaking Tutor Card (Plan A Photo) */
+#dp-panel-home .hkb-tutor-card {
+  background: var(--kb-surface);
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-r);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#dp-panel-home .hkb-tutor-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.5;
+  background: #DCEAF3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--kb-border);
+}
+#dp-panel-home .hkb-tutor-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  display: block;
+}
+#dp-panel-home .hkb-tutor-body {
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 12px;
+}
+
+/* PR Curated Tools 3-Col Sharp Cards */
+#dp-panel-home .hkb-pr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#dp-panel-home .hkb-pr-card {
+  background: #FFFFFF;
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-r);
+  padding: 15px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+#dp-panel-home .hkb-pr-card:hover {
+  border-color: var(--kb-border-hover);
+  background: var(--kb-surface);
+}
+#dp-panel-home .hkb-pr-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--kb-surface);
+  color: var(--kb-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  #portal-current-hw-banner { padding: 7px 10px !important; gap: 7px !important; }
+  .hkb-hw-text { font-size: 12px; }
+  .hkb-hw-btn { padding: 3px 10px; font-size: 11px; }
+  #dp-panel-home .hkb-stack { gap: 13px; }
+  #dp-panel-home .hkb-grid-2 { grid-template-columns: 1fr; gap: 12px; }
+  #dp-panel-home .dp-resume-card { order: 0 !important; }
+  #dp-panel-home .hkb-card { padding: 14px 14px; }
+  #dp-panel-home .hkb-en-title { font-size: 15.5px; margin: 4px 0 9px; }
+  #dp-panel-home .hkb-stat-pair { display: none; }
+  #dp-panel-home .hkb-quick-row { margin-top: 10px; padding-top: 9px; gap: 6px; }
+  #dp-panel-home .hkb-picks-head { margin-bottom: 8px; }
+  #dp-panel-home .hkb-picks-title { font-size: 18px; }
+  #dp-panel-home .hkb-picks-sub { display: none; }
+  #dp-panel-home .hkb-round-arrow { width: 32px; height: 32px; }
+  #dp-panel-home .hkb-pick-media { height: 146px; }
+  #dp-panel-home .hkb-pick-cap {
+    padding: 9px 12px 10px;
+    font-size: 11.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #dp-panel-home .hkb-tutor-body { padding: 13px 14px 15px; }
+  #dp-panel-home .hkb-pr-grid { grid-template-columns: 1fr; gap: 8px; }
+  #dp-panel-home .hkb-pr-card { padding: 11px 12px; align-items: center; }
+  #dp-panel-home .dp-draft-home-notice { padding: 8px 11px; gap: 6px; }
+  #dp-panel-home .dp-draft-home-notice-sub { display: none; }
+}
+
 </style>
 </head>
 <body class="dp-general-mode">
@@ -8813,132 +9421,201 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <main class="dp-stage">
 
   <!-- 1タップ宿題バナー（未提出宿題があるログイン生徒のみ自動表示・一般ユーザーには非表示） -->
-  <div id="portal-current-hw-banner" style="display:none; margin:0 auto 18px; background:linear-gradient(135deg,#FFFDF2 0%,#FFFFFF 100%); border:2px solid #283655; border-left:6px solid #D97706; padding:14px 20px; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; box-shadow:0 4px 14px rgba(40,54,85,0.08);"></div>
+  <div id="portal-current-hw-banner" style="display:none;"></div>
 
-  <!-- ================= TAB 1: ホーム（現在準備中・押下不可） ================= -->
+  <!-- ================= TAB 1: ホーム（現在準備中・押下不可 / FIX-271 神戸アイスブルー×シャープ全面刷新） ================= -->
   <section id="dp-panel-home" class="dp-tab-panel">
-    <div class="dp-stack">
+    <div class="hkb-stack">
 
       <!-- ハク先生限定：ホーム編集中ステータス（生徒・一般にはホームタブ自体が準備中＆押下不可） -->
       <div class="dp-draft-home-notice">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span style="background:#283655; color:#FFFFFF; padding:2px 8px; border-radius:9999px; font-size:0.68rem; font-weight:800;">先生だけ閲覧中</span>
-          <span><strong>ホーム画面（制作中）</strong> — 生徒・一般の方からは現在「準備中」で開けない状態になっています。</span>
+        <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1; flex-wrap:wrap;">
+          <span style="background:#24527A; color:#FFFFFF; padding:2px 8px; border-radius:2px; font-size:0.68rem; font-weight:800; white-space:nowrap;">先生だけ閲覧中</span>
+          <span><strong>ホーム画面（制作中）</strong><span class="dp-draft-home-notice-sub"> — 生徒・一般の方からは現在「準備中」で開けない状態になっています。</span></span>
         </div>
-        <button type="button" class="dp-btn-outline" style="padding:5px 11px; font-size:0.74rem;" onclick="dpSetTeacherPreviewMode('general')">通常画面で非表示を確認</button>
+        <button type="button" class="hkb-btn-outline" style="padding:4px 10px; font-size:0.72rem;" onclick="dpSetTeacherPreviewMode('general')">通常画面で確認</button>
       </div>
 
-      <!-- 生徒画面（ログイン後・制作中）プレビュー時のみ表示される生徒ウェルカムバー -->
-      <div class="dp-box dp-student-after-only" style="padding:14px 18px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-left:4px solid #283655;">
-        <div>
-          <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;">おかえりなさい、<span id="dp-student-draft-welcome-name">生徒</span>さん</div>
-          <div style="font-size:0.74rem; color:#4D648D; margin-top:2px;">今日の宿題や前回のレッスン復習をここからすぐ開けます（制作中レイアウト）</div>
+      <!-- 生徒画面（ログイン後・制作中）プレビュー時のみ表示されるコンパクト1行バー -->
+      <div class="hkb-stu-bar dp-student-after-only">
+        <div class="hkb-hw-left">
+          <span class="hkb-hw-pill">おかえりなさい</span>
+          <span class="hkb-hw-text"><span id="dp-student-draft-welcome-name">生徒</span>さん・宿題や前回の復習を開く</span>
         </div>
-        <button type="button" class="dp-btn-navy" style="padding:7px 14px; font-size:0.75rem;" onclick="dpOpenHub('student_lessons_draft')">授業・宿題を見る →</button>
+        <button type="button" class="hkb-hw-btn" onclick="dpOpenHub('student_lessons_draft')">授業へ →</button>
       </div>
 
       <!-- 先生ログイン中のみ表示：現在の対象生徒＆1タップ生徒管理ジャンプバー -->
       <div class="dp-teacher-home-strip">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span style="background:#FFF4C2; color:#1E1F26; padding:2px 9px; border-radius:9999px; font-size:0.68rem; font-weight:900;">先生モード</span>
-          <span id="dp-teacher-home-target-text" style="font-weight:800;">対象生徒：未選択</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0;">
+          <span style="background:#24527A; color:#FFFFFF; padding:2px 8px; border-radius:2px; font-size:0.68rem; font-weight:800; white-space:nowrap;">先生モード</span>
+          <span id="dp-teacher-home-target-text" style="font-weight:800; color:#172431;">対象生徒：未選択</span>
         </div>
-        <button type="button" onclick="dpOpenHub('teacher_students')" style="background:#FFFFFF; color:#283655; border:none; border-radius:8px; padding:6px 13px; font-size:0.76rem; font-weight:800; cursor:pointer; font-family:inherit;">生徒切り替え・生徒管理を開く →</button>
+        <button type="button" class="hkb-btn-outline" onclick="dpOpenHub('teacher_students')" style="padding:5px 12px; font-size:0.74rem;">生徒切替・管理 →</button>
       </div>
 
-      <!-- BLOCK 1: これ、日本語で何と言う？（design-preview1 1行スッキリ構成・ライブ稼働） -->
-      <div class="dp-box-strong dp-conv-box">
-        <div class="dp-conv-row">
-          <div class="dp-conv-title-wrap">
-            <span class="dp-conv-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"/></svg>
-            </span>
-            <span class="dp-conv-title" data-dp-i18n="home3Title">これ、日本語で何と言う？</span>
-          </div>
-          <div class="dp-conv-input-wrap">
-            <input type="text" id="quick-search-input" class="dp-conv-input" placeholder="例：I'll be 5 minutes late. / ちょっと遅れます" onkeydown="if(event.key==='Enter') executeQuickSearch()">
-            <button type="button" class="dp-btn-navy" onclick="executeQuickSearch()" data-dp-i18n="home3Btn">言い換える</button>
+      <!-- BLOCK 1 (TOP 2-COL): 左＝How do you say this in Japanese?（案①下線タブ） ／ 右＝CONTINUE LEARNING -->
+      <div class="hkb-grid-2">
+        <!-- LEFT (FIRST): Phrase Converter (Style 1 Underline Tabs · English title) -->
+        <div class="hkb-card" id="dp-home-converter-card">
+          <div>
+            <span class="hkb-kicker"><span class="hkb-kdot" style="background:var(--kb-teal);"></span>PHRASE CONVERTER</span>
+            <div class="hkb-en-title" data-dp-i18n="home3Title">How do you say this in Japanese?</div>
+
+            <div class="hkb-input-bar">
+              <input type="text" id="quick-search-input" value="I'll be a bit late" placeholder="e.g. I'll be a bit late / 少し遅れます" onkeydown="if(event.key==='Enter') executeQuickSearch()">
+              <button type="button" class="hkb-input-submit" onclick="executeQuickSearch()" data-dp-i18n="home3Btn">Convert →</button>
+            </div>
+
+            <div class="hkb-ex-links" id="dp-home-preset-links">
+              <span>Try:</span>
+              <button type="button" class="hkb-ex-btn is-active" data-preset="I'll be a bit late" onclick="dpQuickPresetPhrase(this.getAttribute('data-preset'))">I'll be a bit late</button>
+              <button type="button" class="hkb-ex-btn" data-preset="What do you recommend?" onclick="dpQuickPresetPhrase(this.getAttribute('data-preset'))">What do you recommend?</button>
+              <button type="button" class="hkb-ex-btn" data-preset="Thank you so much" onclick="dpQuickPresetPhrase(this.getAttribute('data-preset'))">Thank you so much</button>
+            </div>
+
+            <div id="quick-search-results" class="quick-search-results" style="display:block; margin-top:0;"></div>
           </div>
         </div>
-        <div id="quick-search-results" class="quick-search-results" style="display:none; margin-top:12px;"></div>
+
+        <!-- RIGHT (SECOND): CONTINUE LEARNING -->
+        <div class="hkb-card" id="dp-home-continue-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <span class="hkb-kicker"><span class="hkb-kdot" style="background:#E8BC44;"></span>CONTINUE LEARNING</span>
+              <span id="dp-home-continue-user" style="font-size:11.5px; color:var(--kb-muted); font-weight:600;">第1課から体験</span>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="min-width:0;">
+                <div id="dp-home-continue-title" style="font-size:15.5px; font-weight:800; color:var(--kb-ink); line-height:1.38;">テキスト Stage 1〜14</div>
+                <div id="dp-home-continue-sub" style="font-size:11.5px; color:var(--kb-muted); margin-top:3px;">0 / 78 レッスン完了 (0%)</div>
+              </div>
+              <a href="textbooks.html" id="dp-home-continue-link" class="dp-resume-card hkb-btn-primary">つづき ▶</a>
+            </div>
+
+            <div class="hkb-prog-track">
+              <div id="dp-home-progress-fill" class="hkb-prog-fill" style="width:0%;"></div>
+            </div>
+
+            <div class="hkb-stat-pair">
+              <div class="hkb-stat-box">
+                <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.08em; color:var(--kb-muted);">MY LIST</div>
+                <div style="font-size:15px; font-weight:800; color:var(--kb-ink); margin-top:2px;"><span id="dp-home-saved-vocab">0</span><span style="font-size:11px; font-weight:600; color:var(--kb-muted); margin-left:4px;">語 保存中</span></div>
+              </div>
+              <div class="hkb-stat-box">
+                <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.08em; color:var(--kb-muted);">LESSONS</div>
+                <div style="font-size:15px; font-weight:800; color:var(--kb-ink); margin-top:2px;"><span id="dp-home-completed-lessons">0 / 78</span><span style="font-size:11px; font-weight:600; color:var(--kb-muted); margin-left:4px;">完了</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hkb-quick-row">
+            <button type="button" class="hkb-quick-btn" onclick="openModal('mylist')">
+              <span style="color:#D69B1E;">★</span> マイリスト (<span id="dp-home-mylist-cnt">0</span>)
+            </button>
+            <button type="button" id="dp-home-quick-mid" class="hkb-quick-btn" onclick="dpOpenHub('jlpt')">JLPT 演習</button>
+            <a href="index.html" class="hkb-quick-btn">単語カード</a>
+          </div>
+        </div>
       </div>
 
-      <!-- BLOCK 2: 6バナー・センターピーク自動カルーセル（design-preview1最終確定6バナー） -->
-      <div class="dp-box dp-cc-section" onmouseenter="window._dpCcHover=true" onmouseleave="window._dpCcHover=false">
+      <!-- BLOCK 2: Daily Picks 写真ベース・エディトリアルカルーセル（ログイン前統一） -->
+      <div class="hkb-picks-wrap" onmouseenter="window._dpCcHover=true" onmouseleave="window._dpCcHover=false">
+        <div class="hkb-picks-head">
+          <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
+            <h2 class="hkb-picks-title">Daily Picks</h2>
+            <span class="hkb-picks-sub" style="font-size:12.5px; color:var(--kb-muted);">おすすめ教材と毎日1分の生きた日本語</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" id="cc-prev" onclick="dpMoveHomeSlide(-1)" aria-label="前へ" class="hkb-round-arrow">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg>
+            </button>
+            <button type="button" id="cc-next" onclick="dpMoveHomeSlide(1)" aria-label="次へ" class="hkb-round-arrow">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </button>
+          </div>
+        </div>
         <div id="cc-viewport" class="cc-viewport">
           <div id="cc-track" class="cc-track"></div>
-          <button type="button" id="cc-prev" onclick="dpMoveHomeSlide(-1)" aria-label="前へ" class="cc-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button type="button" id="cc-next" onclick="dpMoveHomeSlide(1)" aria-label="次へ" class="cc-arrow">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
         </div>
         <div id="cc-dots" class="cc-dots"></div>
       </div>
 
-      <!-- BLOCK 3: 今週のお題＆アンケート（準備中） ＋ 前回の続きから -->
-      <div class="dp-grid-2">
-        <div class="dp-box" style="padding:18px 20px; opacity:0.82;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
-            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-              <span class="dp-tag-pill">週1回</span>
-              <span style="font-size:0.88rem; font-weight:800; color:#1E1F26; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">今週のお題：行ってみたい場所は？</span>
+      <!-- BLOCK 3 (LOWER 2-COL): 左＝今週のお題（インタラクティブ投票バー） ／ 右＝先生と実際に話してみよう（案A写真） -->
+      <div class="hkb-grid-2">
+        <div class="hkb-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <span class="hkb-kicker"><span class="hkb-kdot" style="background:var(--kb-primary);"></span>WEEKLY TOPIC</span>
+              <span style="padding:2px 7px; border-radius:2px; border:1px solid var(--kb-border); color:var(--kb-muted); font-size:10.5px; font-weight:700;" data-dp-i18n="comingSoon">準備中</span>
             </div>
-            <span class="dp-cs-badge">準備中</span>
+            <div style="font-size:14.5px; font-weight:800; color:var(--kb-ink); margin-bottom:10px; line-height:1.4;">日本に行ったら、最初に食べたいものは？</div>
+            <div id="dp-home-poll-list" style="display:flex; flex-direction:column; gap:7px;"></div>
           </div>
-          <div style="display:flex; flex-direction:column; gap:7px; pointer-events:none; user-select:none;">
-            <div style="padding:8px 12px; border-radius:8px; background:#F5F7FA; border:1px solid #D9DFEA; font-size:0.78rem; font-weight:700; color:#4D648D; display:flex; justify-content:space-between;"><span>京都・大阪（歴史とグルメ）</span><span style="color:#6E7B91;">投票</span></div>
-            <div style="padding:8px 12px; border-radius:8px; background:#F5F7FA; border:1px solid #D9DFEA; font-size:0.78rem; font-weight:700; color:#4D648D; display:flex; justify-content:space-between;"><span>北海道（自然とラーメン）</span><span style="color:#6E7B91;">投票</span></div>
-            <div style="padding:8px 12px; border-radius:8px; background:#F5F7FA; border:1px solid #D9DFEA; font-size:0.78rem; font-weight:700; color:#4D648D; display:flex; justify-content:space-between;"><span>東京（カフェとショッピング）</span><span style="color:#6E7B91;">投票</span></div>
+          <div id="dp-home-poll-foot" style="margin-top:12px; padding-top:9px; border-top:1px solid var(--kb-border-soft); display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:var(--kb-muted); font-weight:600;">
+            <span>投票 128件</span>
+            <span style="color:var(--kb-ink); font-weight:700;">毎週月曜 発表</span>
           </div>
         </div>
 
-        <a href="textbooks.html" class="dp-box-strong dp-resume-card" style="padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; text-decoration:none; color:inherit;">
-          <div style="min-width:0;">
-            <span class="dp-tag-pill" style="margin-bottom:8px;">前回の続きから</span>
-            <div style="font-size:1rem; font-weight:700; color:#1E1F26;">テキスト Stage 1〜14</div>
-            <div style="font-size:0.75rem; color:#4D648D; margin-top:4px;">前回のレッスンからすぐ再開できます</div>
+        <div class="hkb-tutor-card" id="dp-home-tutor-card">
+          <div class="hkb-tutor-media">
+            <img src="images/home/live_tutor_lesson.jpg" alt="先生と実際に話してみよう" loading="lazy" decoding="async" />
           </div>
-          <span class="dp-accent-play">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          </span>
-        </a>
-      </div>
-
-      <!-- BLOCK 4: 先生と実際に話してみよう（一般ユーザー向け：先生モード中は非表示） -->
-      <div class="dp-box dp-general-only-block" style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
-        <div>
-          <div style="font-size:0.875rem; font-weight:700; color:#1E1F26;" data-dp-i18n="homeTutorTitle">先生と実際に話してみよう</div>
-          <div style="font-size:0.72rem; color:#4D648D; margin-top:2px;" data-dp-i18n="homeTutorSub">覚えた表現を、プロの日本語教師とマンツーマンレッスンで実践できます。</div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="https://tw.amazingtalker.com/" target="_blank" rel="noopener noreferrer" class="dp-btn-navy" style="border-radius:9999px;">AmazingTalker →</a>
-          <a href="https://preply.com/" target="_blank" rel="noopener noreferrer" class="dp-btn-outline" style="border-radius:9999px;">Preply →</a>
+          <div class="hkb-tutor-body">
+            <div>
+              <span class="hkb-kicker"><span class="hkb-kdot" style="background:var(--kb-teal);"></span>LIVE SPEAKING</span>
+              <div style="font-size:15.5px; font-weight:800; color:var(--kb-ink); margin-top:5px;" data-dp-i18n="homeTutorTitle">先生と実際に話してみよう</div>
+              <p style="font-size:12.5px; color:var(--kb-muted); margin:5px 0 0; line-height:1.6;" data-dp-i18n="homeTutorSub">覚えた表現を、プロの日本語教師とマンツーマンレッスンで実践できます。</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <a href="https://tw.amazingtalker.com/" target="_blank" rel="noopener noreferrer" class="hkb-btn-primary">AmazingTalker →</a>
+              <a href="https://preply.com/" target="_blank" rel="noopener noreferrer" class="hkb-btn-outline">Preply →</a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- BLOCK 5: おすすめ教材・日本旅行＆学習ツール（PR） -->
-      <div class="dp-box" style="padding:18px 20px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+      <!-- BLOCK 4: おすすめ教材・日本旅行＆学習ツール（PR・シャープ3列カード） -->
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
           <div style="display:flex; align-items:center; gap:8px;">
-            <span class="dp-tag-pill">PR</span>
-            <span style="font-size:0.88rem; font-weight:800; color:#1E1F26;">おすすめ教材・日本旅行＆学習ツール</span>
+            <span style="padding:2px 7px; border-radius:2px; border:1px solid var(--kb-border); background:var(--kb-surface); color:var(--kb-primary); font-size:10px; font-weight:800;">PR</span>
+            <span style="font-size:15px; font-weight:800; color:var(--kb-ink);">おすすめ教材・旅行＆学習ツール</span>
           </div>
-          <button type="button" onclick="dpOpenHub('media')" style="border:none; background:transparent; color:#4D648D; font-size:0.74rem; font-weight:800; cursor:pointer;">すべて見る →</button>
+          <button type="button" onclick="dpOpenHub('media')" style="border:none; background:transparent; color:var(--kb-primary); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">すべて →</button>
         </div>
-        <div class="dp-grid-3">
-          <div style="padding:14px; border-radius:10px; background:#F5F7FA; border:1px solid #D9DFEA;">
-            <div style="font-size:0.82rem; font-weight:800; color:#1E1F26;">JLPT・初級定番テキスト</div>
-            <div style="font-size:0.72rem; color:#4D648D; margin-top:4px; line-height:1.5;">GENKI・TRY!・新完全マスター（Amazon海外対応）</div>
+        <div class="hkb-pr-grid">
+          <div class="hkb-pr-card" onclick="dpOpenHub('media')">
+            <div class="hkb-pr-ico">
+              <svg width="22" height="22" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22h24a10 10 0 0 1 10 10v44a8 8 0 0 0-8-8H18V22z"/><path d="M78 22H54a10 10 0 0 0-10 10v44a8 8 0 0 1 8-8h26V22z"/></svg>
+            </div>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:13px; font-weight:800; color:var(--kb-ink); line-height:1.3;">JLPT・初級定番テキスト</div>
+              <div style="font-size:11.5px; color:var(--kb-muted); margin-top:2px; line-height:1.45;">GENKI・TRY!・新完全マスター</div>
+            </div>
+            <span style="font-size:12px; color:var(--kb-faint); font-weight:700; flex-shrink:0;">↗</span>
           </div>
-          <div style="padding:14px; border-radius:10px; background:#F5F7FA; border:1px solid #D9DFEA;">
-            <div style="font-size:0.82rem; font-weight:800; color:#1E1F26;">日本旅行 eSIM・交通ガイド</div>
-            <div style="font-size:0.72rem; color:#4D648D; margin-top:4px; line-height:1.5;">空港受取不要・スマホ1つで即日開通できる通信ガイド</div>
+          <div class="hkb-pr-card" onclick="dpOpenHub('media')">
+            <div class="hkb-pr-ico">
+              <svg width="22" height="22" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="28"/><line x1="20" y1="48" x2="76" y2="48"/><path d="M48 20a40 40 0 0 1 11 28 40 40 0 0 1-11 28 40 40 0 0 1-11-28 40 40 0 0 1 11-28z"/></svg>
+            </div>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:13px; font-weight:800; color:var(--kb-ink); line-height:1.3;">日本旅行 eSIM・交通</div>
+              <div style="font-size:11.5px; color:var(--kb-muted); margin-top:2px; line-height:1.45;">空港受取不要・スマホで即日開通</div>
+            </div>
+            <span style="font-size:12px; color:var(--kb-faint); font-weight:700; flex-shrink:0;">↗</span>
           </div>
-          <div style="padding:14px; border-radius:10px; background:#F5F7FA; border:1px solid #D9DFEA;">
-            <div style="font-size:0.82rem; font-weight:800; color:#1E1F26;">日本語学習おすすめグッズ</div>
-            <div style="font-size:0.72rem; color:#4D648D; margin-top:4px; line-height:1.5;">漢字ノート・電子辞書・シャドーイング用イヤホン</div>
+          <div class="hkb-pr-card" onclick="dpOpenHub('media')">
+            <div class="hkb-pr-ico">
+              <svg width="22" height="22" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="20" width="46" height="56" rx="4"/><line x1="28" y1="36" x2="54" y2="36"/><line x1="28" y1="48" x2="50" y2="48"/></svg>
+            </div>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:13px; font-weight:800; color:var(--kb-ink); line-height:1.3;">学習おすすめグッズ</div>
+              <div style="font-size:11.5px; color:var(--kb-muted); margin-top:2px; line-height:1.45;">漢字ノート・電子辞書・イヤホン</div>
+            </div>
+            <span style="font-size:12px; color:var(--kb-faint); font-weight:700; flex-shrink:0;">↗</span>
           </div>
         </div>
       </div>
@@ -11633,30 +12310,142 @@ body.dp-teacher-hub-fullbleed .dpth-main {
     }
   }
 
-  // ================= 1. 検索バー: これ日本語でなんという？ (フレーズ・単語AI変換) =================
+  // ================= 1. 検索バー: How do you say this in Japanese? (Style 1 Underline Tabs / FIX-271) =================
+  const HKB_PHRASE_PRESETS = {
+    "i'll be a bit late": [
+      { label: '丁寧（職場）', levelTag: '最高敬語', scene: '上司・ビジネス', kana: 'もうしわけございません、5ふんほど おくれてしまいそうです。', text: '申し訳ございません、5分ほど遅れてしまいそうです。' },
+      { label: 'ふつう',       levelTag: '丁寧語',   scene: '同僚・ていねい', kana: 'すみません、すこし おくれます！', text: 'すみません、少し遅れます！' },
+      { label: 'カジュアル',   levelTag: 'タメ口',   scene: '友達・家族',     kana: 'ごめん、ちょっと おくれる！', text: 'ごめん、ちょっと遅れる！' }
+    ],
+    "what do you recommend?": [
+      { label: '丁寧（お店）', levelTag: '最高敬語', scene: 'レストラン・目上', kana: 'よろしければ、おすすめを おしえていただけますか？', text: 'よろしければ、おすすめを教えていただけますか？' },
+      { label: 'ふつう',       levelTag: '丁寧語',   scene: 'カフェ・店員さん', kana: 'すみません、おすすめは どれですか？', text: 'すみません、おすすめはどれですか？' },
+      { label: 'カジュアル',   levelTag: 'タメ口',   scene: '友達',             kana: 'どれが いちばん おすすめ？', text: 'どれがいちばんおすすめ？' }
+    ],
+    "thank you so much": [
+      { label: '丁寧（職場）', levelTag: '最高敬語', scene: '取引先・上司', kana: 'おいそがしいところ、まことに ありがとうございます。', text: 'お忙しいところ、誠にありがとうございます。' },
+      { label: 'ふつう',       levelTag: '丁寧語',   scene: '同僚・知人',   kana: 'ありがとうございます、たすかりました！', text: 'ありがとうございます、助かりました！' },
+      { label: 'カジュアル',   levelTag: 'タメ口',   scene: '友達',         kana: 'ありがとう！めっちゃ たすかった！', text: 'ありがとう！めっちゃ助かった！' }
+    ]
+  };
+  let _hkbActiveToneIdx = 0;
+  let _hkbCurrentLevels = HKB_PHRASE_PRESETS["i'll be a bit late"];
+  let _hkbCurrentVocabMatches = [];
+
   function quickSearchTag(val) {
-    document.getElementById('quick-search-input').value = val;
+    dpQuickPresetPhrase(val);
+  }
+
+  window.dpQuickPresetPhrase = function(val) {
+    const inp = document.getElementById('quick-search-input');
+    if (inp) inp.value = val;
+    document.querySelectorAll('#dp-home-preset-links .hkb-ex-btn').forEach(btn => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-preset') === val);
+    });
     executeQuickSearch();
+  };
+
+  window.dpSwitchHomeTone = function(idx) {
+    _hkbActiveToneIdx = Number(idx) || 0;
+    renderHomeConverterOutput();
+  };
+
+  function renderHomeConverterOutput() {
+    const resBox = document.getElementById('quick-search-results');
+    if (!resBox) return;
+    const levels = Array.isArray(_hkbCurrentLevels) && _hkbCurrentLevels.length ? _hkbCurrentLevels : HKB_PHRASE_PRESETS["i'll be a bit late"];
+    const cur = levels[_hkbActiveToneIdx] || levels[0];
+    const isSaved = (typeof UserProgress !== 'undefined' && typeof UserProgress.isVocabSaved === 'function' && UserProgress.isVocabSaved(cur.text));
+    const audioSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    const starSvg = isSaved
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+    let html = `
+      <div class="hkb-c1-tabs" role="tablist">
+        ${levels.map((lv, idx) => `
+          <button type="button" role="tab" aria-selected="${idx === _hkbActiveToneIdx ? 'true' : 'false'}" class="hkb-c1-tab ${idx === _hkbActiveToneIdx ? 'is-active' : ''}" onclick="dpSwitchHomeTone(${idx})">${escapeHtml(lv.label)}</button>
+        `).join('')}
+      </div>
+      <div class="hkb-c1-out">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+          <div style="min-width:0;">
+            <div style="font-size:15px; font-weight:800; color:#172431; line-height:1.5;">${escapeHtml(cur.text)}</div>
+            ${cur.kana ? `<div style="font-size:11.5px; color:#566B7F; margin-top:4px;">${escapeHtml(cur.kana)}</div>` : ''}
+          </div>
+          <div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">
+            <button type="button" class="hkb-ghost-ico" title="発音を聴く" onclick="if(typeof playGoogleTTS==='function'){playGoogleTTS('${escapeJs(cur.text)}');}">${audioSvg}</button>
+            <button type="button" class="hkb-ghost-ico ${isSaved ? 'is-saved' : ''}" title="マイリストに保存" onclick="saveExpressionToMylist('${escapeJs(cur.text)}', '${escapeJs(cur.kana || '')}', '${escapeJs(cur.levelTag + ': ' + (cur.scene || ''))}', '${escapeJs(cur.levelTag || '会話')}'); setTimeout(renderHomeConverterOutput, 80);">${starSvg}</button>
+          </div>
+        </div>
+        <div style="margin-top:8px; padding-top:7px; border-top:1px solid #E8F1F6; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; color:#566B7F;">
+          <span>場面：${escapeHtml(cur.scene || '')}</span>
+          <span style="color:#207A8E; font-weight:700;">タブで丁寧さを比較</span>
+        </div>
+      </div>
+    `;
+
+    if (_hkbCurrentVocabMatches && _hkbCurrentVocabMatches.length > 0) {
+      html += `
+        <div style="margin-top:10px; padding-top:9px; border-top:1px solid #E8F1F6; display:flex; flex-direction:column; gap:5px;">
+          <div style="font-size:11px; font-weight:700; color:#566B7F;">関連する語彙</div>
+          ${_hkbCurrentVocabMatches.slice(0, 3).map(item => `
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 10px; background:#FFFFFF; border:1px solid #E8F1F6; border-radius:2px; gap:8px;">
+              <div style="min-width:0; font-size:12px; color:#172431; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                <strong>${escapeHtml(item.word)}</strong>
+                ${item.reading ? `<span style="color:#566B7F; margin-left:4px;">(${escapeHtml(item.reading)})</span>` : ''}
+                <span style="color:#566B7F; margin-left:6px;">${escapeHtml((item.meanings || []).slice(0, 2).join(', '))}</span>
+              </div>
+              <button type="button" class="hkb-quick-btn" style="padding:2px 8px; font-size:11px;" onclick="saveExpressionToMylist('${escapeJs(item.word)}', '${escapeJs(item.reading || '')}', '${escapeJs((item.meanings || []).join(' / '))}', '${escapeJs(item.level || 'JLPT')}')">☆ 保存</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    resBox.innerHTML = html;
+    resBox.style.display = 'block';
   }
 
   async function executeQuickSearch() {
-    const q = document.getElementById('quick-search-input').value.trim();
-    const resBox = document.getElementById('quick-search-results');
+    const inp = document.getElementById('quick-search-input');
+    const q = inp ? inp.value.trim() : '';
+    const lower = q.toLowerCase();
+
+    document.querySelectorAll('#dp-home-preset-links .hkb-ex-btn').forEach(btn => {
+      btn.classList.toggle('is-active', String(btn.getAttribute('data-preset') || '').toLowerCase() === lower);
+    });
+
     if (!q) {
-      resBox.style.display = 'none';
+      _hkbCurrentLevels = HKB_PHRASE_PRESETS["i'll be a bit late"];
+      _hkbCurrentVocabMatches = [];
+      renderHomeConverterOutput();
       return;
     }
 
-    // 1. 3段階レベル変換 (タメ口 / 丁寧語 / 最上級敬語)
-    let expressionData = null;
-    if (window.ExpressionTransformer) {
-      expressionData = await window.ExpressionTransformer.transform(q);
+    // 1. プリセット一致優先 → なければ ExpressionTransformer 3段階変換
+    if (HKB_PHRASE_PRESETS[lower]) {
+      _hkbCurrentLevels = HKB_PHRASE_PRESETS[lower];
+    } else {
+      let expressionData = null;
+      if (window.ExpressionTransformer) {
+        try { expressionData = await window.ExpressionTransformer.transform(q); } catch (e) {}
+      }
+      if (expressionData && expressionData.levels) {
+        const lv = expressionData.levels;
+        _hkbCurrentLevels = [
+          { label: '丁寧（職場）', levelTag: '最高敬語', scene: lv.honorific.scene || 'ビジネス・目上', kana: lv.honorific.kana || '', text: lv.honorific.text || q },
+          { label: 'ふつう',       levelTag: '丁寧語',   scene: lv.polite.scene || '同僚・ていねい',   kana: lv.polite.kana || '',    text: lv.polite.text || q },
+          { label: 'カジュアル',   levelTag: 'タメ口',   scene: lv.casual.scene || '友達・家族',       kana: lv.casual.kana || '',    text: lv.casual.text || q }
+        ];
+      } else {
+        _hkbCurrentLevels = HKB_PHRASE_PRESETS["i'll be a bit late"];
+      }
     }
 
-    // 2. 単語一致検索 (JLPT_VOCAB)
-    let vocabMatches = [];
-    const lower = q.toLowerCase();
-    if (typeof JLPT_VOCAB !== 'undefined') {
+    // 2. 単語一致検索 (JLPT_VOCAB: プリセット以外の直接入力時)
+    const vocabMatches = [];
+    if (!HKB_PHRASE_PRESETS[lower] && typeof JLPT_VOCAB !== 'undefined') {
       for (const level of ['N5', 'N4', 'N3', 'N2', 'N1']) {
         const words = JLPT_VOCAB[level] || [];
         for (const item of words) {
@@ -11665,102 +12454,16 @@ body.dp-teacher-hub-fullbleed .dpth-main {
           const matchMeaning = (item.meanings || []).some(m => m.toLowerCase().includes(lower));
           if (matchJp || matchReading || matchMeaning) {
             vocabMatches.push(item);
-            if (vocabMatches.length >= 6) break;
+            if (vocabMatches.length >= 4) break;
           }
         }
-        if (vocabMatches.length >= 6) break;
+        if (vocabMatches.length >= 4) break;
       }
     }
-
-    let html = '';
-
-    // 3段階敬語カード表示
-    if (expressionData && expressionData.levels) {
-      const lv = expressionData.levels;
-      html += `
-        <div>
-          <div class="levels-header-bar">
-            <div>
-              <span style="font-size:0.75rem; background:var(--kobe-blue-light); color:var(--kobe-blue); font-weight:700; padding:2px 8px; border-radius:8px;">AI表現レベル判定</span>
-              <strong style="font-size:1.05rem; color:var(--kobe-navy); margin-left:8px;">「${escapeHtml(q)}」のシチュエーション別言い換え</strong>
-              <div style="font-size:0.8rem; color:var(--text-sub); margin-top:2px;">${expressionData.meaning}</div>
-            </div>
-            <div style="font-size:0.78rem; color:var(--text-sub);">💡 相手や場面に応じて使い分けましょう</div>
-          </div>
-
-          <div class="levels-grid" style="margin-top:14px;">
-            <!-- 1. タメ口・カジュアル -->
-            <div class="level-card">
-              <div>
-                <span class="level-tag tag-casual">① タメ口・カジュアル</span>
-                <div class="level-phrase" style="margin-top:8px;">${escapeHtml(lv.casual.text)}</div>
-                <div class="level-kana">よみ: ${escapeHtml(lv.casual.kana)}</div>
-                <div class="level-scene" style="margin-top:8px;">📍 ${escapeHtml(lv.casual.scene)}</div>
-              </div>
-              <button class="btn-save-level" onclick="saveExpressionToMylist('${escapeJs(lv.casual.text)}', '${escapeJs(lv.casual.kana)}', 'タメ口: ${escapeJs(lv.casual.scene)}', 'タメ口')">
-                🔖 マイリストに保存
-              </button>
-            </div>
-
-            <!-- 2. 丁寧語 -->
-            <div class="level-card">
-              <div>
-                <span class="level-tag tag-polite">② 丁寧語 (です・ます)</span>
-                <div class="level-phrase" style="margin-top:8px;">${escapeHtml(lv.polite.text)}</div>
-                <div class="level-kana">よみ: ${escapeHtml(lv.polite.kana)}</div>
-                <div class="level-scene" style="margin-top:8px;">📍 ${escapeHtml(lv.polite.scene)}</div>
-              </div>
-              <button class="btn-save-level" onclick="saveExpressionToMylist('${escapeJs(lv.polite.text)}', '${escapeJs(lv.polite.kana)}', '丁寧語: ${escapeJs(lv.polite.scene)}', '丁寧語')">
-                🔖 マイリストに保存
-              </button>
-            </div>
-
-            <!-- 3. 最上級敬語 -->
-            <div class="level-card">
-              <div>
-                <span class="level-tag tag-honorific">③ 最上級敬語 (ビジネス・目上)</span>
-                <div class="level-phrase" style="margin-top:8px;">${escapeHtml(lv.honorific.text)}</div>
-                <div class="level-kana">よみ: ${escapeHtml(lv.honorific.kana)}</div>
-                <div class="level-scene" style="margin-top:8px;">📍 ${escapeHtml(lv.honorific.scene)}</div>
-              </div>
-              <button class="btn-save-level" onclick="saveExpressionToMylist('${escapeJs(lv.honorific.text)}', '${escapeJs(lv.honorific.kana)}', '最高敬語: ${escapeJs(lv.honorific.scene)}', '最高敬語')">
-                🔖 マイリストに保存
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // 単語一致リスト表示
-    if (vocabMatches.length > 0) {
-      html += `
-        <div style="border-top:1.5px solid var(--border-soft); padding-top:14px; margin-top:6px;">
-          <div style="font-size:0.88rem; font-weight:700; color:var(--text-sub); margin-bottom:10px;">
-            📚 関連する単語・語彙（JLPT公式データベース）
-          </div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            ${vocabMatches.map(item => `
-              <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 12px; background:white; border:1px solid var(--border-soft); border-radius:10px; gap:10px;">
-                <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
-                  <strong style="font-size:1rem; color:var(--kobe-navy);">${escapeHtml(item.word)}</strong>
-                  ${item.reading ? `<span style="font-size:0.82rem; color:var(--text-sub);">(${escapeHtml(item.reading)})</span>` : ''}
-                  <span style="font-size:0.7rem; background:var(--kobe-blue-light); color:var(--kobe-blue); font-weight:700; padding:2px 6px; border-radius:6px;">${item.level}</span>
-                  <span style="font-size:0.82rem; color:#334155;">${escapeHtml((item.meanings || []).slice(0, 3).join(', '))}</span>
-                </div>
-                <button onclick="saveExpressionToMylist('${escapeJs(item.word)}', '${escapeJs(item.reading || '')}', '${escapeJs((item.meanings || []).join(' / '))}', '${item.level}')" style="background:#F0FDF4; border:1px solid #86EFAC; color:#166534; font-size:0.74rem; font-weight:700; padding:4px 10px; border-radius:8px; cursor:pointer; white-space:nowrap;">
-                  🔖 保存
-                </button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    resBox.innerHTML = html;
-    resBox.style.display = 'flex';
+    _hkbCurrentVocabMatches = vocabMatches;
+    renderHomeConverterOutput();
   }
+  window.addEventListener('DOMContentLoaded', () => { renderHomeConverterOutput(); });
 
   function saveExpressionToMylist(word, reading, meaning, level) {
     if (typeof UserProgress !== 'undefined') {
@@ -15944,6 +16647,36 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (mainText) mainText.textContent = isEnUi
       ? `${completedCount} / ${totalLessonsCount} lessons completed (${pct}%)`
       : `${completedCount} / ${totalLessonsCount} レッスン完了 (${pct}%)`;
+
+    // Sync Home CONTINUE LEARNING card (FIX-271)
+    const homeDoneEl = document.getElementById('dp-home-completed-lessons');
+    if (homeDoneEl) homeDoneEl.textContent = `${completedCount} / ${totalLessonsCount}`;
+    const homeVocabEl = document.getElementById('dp-home-saved-vocab');
+    if (homeVocabEl) homeVocabEl.textContent = savedVocab;
+    const homeMylistCntEl = document.getElementById('dp-home-mylist-cnt');
+    if (homeMylistCntEl) homeMylistCntEl.textContent = savedVocab;
+    const homeBarEl = document.getElementById('dp-home-progress-fill');
+    if (homeBarEl) homeBarEl.style.width = pct + '%';
+    const homeSubEl = document.getElementById('dp-home-continue-sub');
+    if (homeSubEl) homeSubEl.textContent = isEnUi
+      ? `${completedCount} / ${totalLessonsCount} lessons (${pct}%)`
+      : `${completedCount} / ${totalLessonsCount} レッスン完了 (${pct}%)`;
+    const homeUserEl = document.getElementById('dp-home-continue-user');
+    const homeMidBtn = document.getElementById('dp-home-quick-mid');
+    const authStu = (window.AppAuth && window.AppAuth.getCurrentStudent) ? window.AppAuth.getCurrentStudent() : null;
+    const hasStu = !!(authStu && authStu.id && authStu.id !== 'haku' && authStu.id !== 'admin');
+    if (homeUserEl) {
+      homeUserEl.textContent = hasStu ? `${authStu.name}さん` : (isEnUi ? 'Start from Lesson 1' : '第1課から体験');
+    }
+    if (homeMidBtn) {
+      if (hasStu) {
+        homeMidBtn.textContent = isEnUi ? 'Review Notes' : '復習ノート';
+        homeMidBtn.onclick = () => { window.location.href = 'mypage.html?mode=lesson&tab=review'; };
+      } else {
+        homeMidBtn.textContent = isEnUi ? 'JLPT Practice' : 'JLPT 演習';
+        homeMidBtn.onclick = () => { if (typeof dpOpenHub === 'function') dpOpenHub('jlpt'); };
+      }
+    }
 
     syncTopUserAvatarChip();
 
@@ -24756,18 +25489,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       return;
     }
     var url = hw.lessonUrl || 'mypage.html?tab=homework';
-    var extra = sum.pendingList.length > 1 ? '（ほか未提出 ' + (sum.pendingList.length - 1) + '件）' : '';
+    var cnt = sum.pendingList ? sum.pendingList.length : 1;
     el.style.display = 'flex';
     el.innerHTML =
-      '<div style="flex:1; min-width:220px;">' +
-        '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
-          '<span style="display:inline-flex; align-items:center; gap:4px; background:#FFF4C2; color:#7A5600; border:1px solid #DEC96F; border-radius:999px; padding:2px 10px; font-size:0.74rem; font-weight:800;">📌 今回の宿題 / Current Homework</span>' +
-          (extra ? '<span style="font-size:0.75rem; font-weight:800; color:#B45309;">' + esc(extra) + '</span>' : '') +
-        '</div>' +
-        '<div style="font-size:1rem; font-weight:800; color:#1E1F26;">' + esc(hw.title) + '</div>' +
-        (hw.prompt ? '<div style="font-size:0.8rem; color:#4A5568; margin-top:2px;">' + esc(hw.prompt) + '</div>' : '') +
+      '<div class="hkb-hw-left">' +
+        '<span class="hkb-hw-pill">宿題 ' + cnt + '</span>' +
+        '<span class="hkb-hw-text">' + esc(hw.title) + '</span>' +
       '</div>' +
-      '<a href="' + esc(url) + '" style="display:inline-flex; align-items:center; gap:6px; background:#283655; color:#FFFFFF; border-radius:999px; padding:10px 18px; font-size:0.84rem; font-weight:800; text-decoration:none; white-space:nowrap;">今すぐ宿題へ飛ぶ →</a>';
+      '<a href="' + esc(url) + '" class="hkb-hw-btn">開く →</a>';
   };
   window.addEventListener('load', function(){ window.renderPortalCurrentHomeworkBanner(); setTimeout(window.renderPortalCurrentHomeworkBanner, 450); });
   window.addEventListener('haku-auth-synced', window.renderPortalCurrentHomeworkBanner);
@@ -24785,9 +25514,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     ja: {
       appName: '日本語アプリ', btnSearch: '検索', langLabel: '日本語',
       tabHome: 'ホーム', tabBasics: '基礎', tabPractice: '実践', tabJlpt: 'JLPT', tabMedia: 'メディア', tabLessons: '授業', tabMypage: 'マイページ',
-      home3Title: 'これ、日本語で何と言う？', home3Btn: '言い換える',
-      homeTutorTitle: '日本語の先生と会話練習しませんか？',
-      homeTutorSub: 'アプリで学んだ表現を、マンツーマンのオンライン授業ですぐに実践できます。',
+      home3Title: 'How do you say this in Japanese?', home3Btn: 'Convert →',
+      homeTutorTitle: '先生と実際に話してみよう',
+      homeTutorSub: '覚えた表現を、プロの日本語教師とマンツーマンレッスンで実践できます。',
       searchPh: '単語検索（日本語・読み方・英語で検索）',
       comingSoon: '準備中',
       lHwTitle: '今回の宿題', lHwSub: '宿題・音読・作文の確認と提出',
@@ -24856,7 +25585,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     en: {
       appName: 'Japanese App', btnSearch: 'Search', langLabel: 'English',
       tabHome: 'Home', tabBasics: 'Basics', tabPractice: 'Practice', tabJlpt: 'JLPT', tabMedia: 'Media', tabLessons: 'Lessons', tabMypage: 'My Page',
-      home3Title: 'How do you say this in Japanese?', home3Btn: 'Rephrase',
+      home3Title: 'How do you say this in Japanese?', home3Btn: 'Convert →',
       homeTutorTitle: 'Practice Speaking with a Teacher',
       homeTutorSub: 'Try out what you learned in 1-on-1 lessons with a Japanese tutor.',
       searchPh: 'Search words (Japanese, reading, or English)',
@@ -28687,70 +29416,90 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     };
   })();
 
-  /* ---- 6-Banner Center-Mode Infinite Peek Carousel (design-preview1) ---- */
+  /* ---- Daily Picks Photo Carousel (Prelogin Unified + Live Content First / FIX-271) ---- */
   const DP_HOME_SLIDES = [
-    { key: 'news',    tag: '毎日ニュース', isNew: true,  live: false, title: 'ニュースで学ぶ日本語（レベル別・1分音声つき）', sub: 'やさしい日本語から本格ニュースまでシャドーイング対応', foot: 'やさしい日本語ニュース＆音声 ｜ 準備中' },
-    { key: 'blog',    tag: 'ブログ・コラム', isNew: true, live: false, title: '「了解しました」vs「承知しました」', sub: '何が違う？ニュアンス徹底比較', foot: '表現の使い分け ｜ 準備中' },
-    { key: 'youtube', tag: 'YouTube 動画', isNew: true,  live: false, title: 'ネイティブが毎日使う自然な相づち 10選', sub: '聞き流し・シャドーイング対応 ｜ 日英字幕つき', foot: 'リアル会話リスニング ｜ 準備中' },
-    { key: 'poll',    tag: '先週のアンケート結果発表', isNew: true, live: false, title: '1位 ラーメン 44% ／ 2位 寿司 31%', sub: '投票 128件 ｜ お題：一番好きな日本の食べ物は？', foot: '毎週月曜に結果発表＆新しいお題を公開 ｜ 準備中' },
-    { key: 'feature', tag: 'おすすめ機能', isNew: false, live: false, title: '待受ウィジェットで単語を毎日1回チェック', sub: 'スマホを開くたびに自動で1語インプット', foot: 'iPhone・Android対応 ｜ 準備中' },
-    { key: 'insta',   tag: 'Instagram',   isNew: true,  live: false, title: '公式Instagramで毎日30秒の日本語リール', sub: '1日30秒で生きた日本語をインプット', foot: '毎日更新中 ｜ 準備中' }
+    { key: 'textbooks', img: 'images/prelogin/shoji_master_final.png', pos: '72% 24%', tag: '今すぐ学べる',   tagCls: 'is-navy', live: true,  href: 'textbooks.html',      title: '全78レッスン（Stage 1〜14）',          sub: '音声・ふりがな切替・なぞり辞書つきで初級から自然な会話まで。' },
+    { key: 'keigo',     img: 'images/prelogin/slide_business.jpg',     pos: '50% 42%', tag: 'ビジネス・敬語', tagCls: 'is-navy', live: true,  href: 'business_keigo.html', title: '職場で迷わない敬語の言い換え',        sub: '丁寧語・尊敬語・謙譲語をリアルなビジネス場面で比較。' },
+    { key: 'news',    tag: '毎日ニュース', isNew: true,  live: false, img: 'images/prelogin/slide_desk.jpg', pos: '50% 48%', tagCls: '', href: '', title: 'コンビニの新セルフレジが話題に', sub: '1分音声つき・3レベル切替のやさしい日本語ニュース。' },
+    { key: 'blog',      img: 'images/prelogin/slide_noren.jpg',        pos: '50% 50%', tag: 'ブログ・コラム', tagCls: 'is-navy', live: false, href: '',                    title: '「了解しました」vs「承知しました」',  sub: '教科書では曖昧な敬語の距離感を一言でスッキリ比較。' },
+    { key: 'youtube',   img: 'images/prelogin/slide_desk.jpg',         pos: '28% 60%', tag: 'YouTube 動画',  tagCls: '',        live: false, href: '',                    title: '自然な相づち 10選（1分動画）',        sub: '日英字幕つきでリアルなイントネーションを耳から習得。' },
+    { key: 'poll',      img: 'images/prelogin/slide_noren.jpg',        pos: '32% 38%', tag: 'アンケート結果', tagCls: 'is-navy', live: false, href: '',                    title: '1位 ラーメン 44% ／ 2位 寿司 31%',    sub: 'お題「一番好きな日本食は？」（128票）毎週月曜に発表。' }
   ];
 
   const DP_HOME_SLIDES_EN = {
-    news:    { tag: 'Daily News', title: 'Learn Japanese with Easy News (1-min Audio)', sub: 'From easy Japanese to real news with shadowing audio', foot: 'Easy Japanese News & Audio · Coming Soon' },
-    blog:    { tag: 'Blog & Columns', title: '「了解しました」vs「承知しました」', sub: 'What is the difference? Nuance breakdown', foot: 'Nuance Comparison · Coming Soon' },
-    youtube: { tag: 'YouTube Videos', title: '10 Natural Native Reactions (Aizuchi)', sub: 'Listening & shadowing with JP/EN subtitles', foot: 'Real Conversation Listening · Coming Soon' },
-    poll:    { tag: 'Weekly Poll Results', title: '#1 Ramen 44% / #2 Sushi 31%', sub: '128 votes · Topic: Favorite Japanese food?', foot: 'New topic & results every Monday · Coming Soon' },
-    feature: { tag: 'Featured', title: 'Daily Word Lock Screen Widget', sub: 'Learn one new Japanese word every time you unlock', foot: 'iPhone & Android · Coming Soon' },
-    insta:   { tag: 'Instagram', title: 'Daily 30-sec Japanese Reels', sub: 'Absorb real spoken Japanese in 30 seconds a day', foot: 'Updated daily · Coming Soon' }
+    textbooks: { tag: 'Available Now', title: '78 Step-by-Step Lessons (Stages 1–14)', sub: 'Native audio, furigana toggle & instant tap dictionary from basics to real talk.' },
+    keigo:     { tag: 'Business Keigo', title: 'Practical Keigo & Workplace Rephrasing', sub: 'Compare polite, honorific & humble Japanese in real work scenarios.' },
+    news:      { tag: 'Daily News', title: 'Learn Japanese with Easy 1-Min News', sub: '3 reading levels with native shadowing audio & saved-word highlights.' },
+    blog:      { tag: 'Blog & Columns', title: '「了解しました」vs「承知しました」', sub: 'Clear nuance breakdown you can use at work right away.' },
+    youtube:   { tag: 'YouTube Videos', title: '10 Natural Native Reactions (Aizuchi)', sub: '1-minute shadowing & nuance clips with JP/EN subtitles.' },
+    poll:      { tag: 'Weekly Poll Results', title: '#1 Ramen 44% / #2 Sushi 31%', sub: '128 votes · Topic: Favorite Japanese food? New topic every Monday.' }
   };
 
   function dpRenderBannerSlide(s) {
     const isEn = (dpLang === 'en');
     const loc = (isEn && DP_HOME_SLIDES_EN[s.key]) ? Object.assign({}, s, DP_HOME_SLIDES_EN[s.key]) : s;
-    s = loc;
-    if (s.key === 'youtube') {
-      return `
-        <div class="cc-card" style="background:linear-gradient(135deg,#283655 0%,#1A2338 100%); color:#FFFFFF;">
-          <div style="flex:1; padding:22px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-            <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; font-size:0.7rem; font-weight:800; background:#E02B36; color:#FFFFFF;">${s.tag}</span>
-            <h2 style="font-size:1.18rem; font-weight:800; line-height:1.35; margin:10px 0 6px;">${s.title}</h2>
-            <div style="width:40px; height:2px; background:#E02B36; margin-bottom:8px;"></div>
-            <p style="font-size:0.76rem; color:#D0E1F9;">${s.sub}</p>
-          </div>
-          <div style="padding:8px 14px; background:#EEF3FA; color:#283655; font-size:0.72rem; font-weight:800; text-align:center;">${s.foot}</div>
-        </div>`;
-    }
-    if (s.key === 'insta') {
-      return `
-        <div class="cc-card" style="padding:1.5px; background:linear-gradient(135deg,#7A2E9E 0%,#CF366C 55%,#E66A43 100%); color:#FFFFFF;">
-          <div style="flex:1; padding:22px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-            <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; font-size:0.7rem; font-weight:800; background:#FFFFFF; color:#9E1F4E;">${s.tag}</span>
-            <p style="font-size:0.74rem; opacity:0.95; margin-top:8px;">${s.sub}</p>
-            <h2 style="font-size:1.18rem; font-weight:800; line-height:1.35; margin-top:5px;">${s.title}</h2>
-          </div>
-          <div style="padding:8px 14px; background:#FFFFFF; color:#9E1F4E; font-size:0.72rem; font-weight:800; text-align:center;">${s.foot}</div>
-        </div>`;
-    }
-    const pals = {
-      news:    { bgCls: 'cc-bg-spotlight', grad: 'linear-gradient(135deg,#169691 0%,#0E6D6B 100%)', bBg: '#FFFFFF', bInk: '#0E6D6B', bar: '#FF9F43', fBg: '#0F7471', fInk: '#F0FAFA' },
-      blog:    { bgCls: 'cc-bg-polygon',   grad: 'linear-gradient(135deg,#209ED1 0%,#14749E 100%)', bBg: '#FFE66D', bInk: '#12364A', bar: '#FFE66D', fBg: '#157BA6', fInk: '#FFFFFF' },
-      poll:    { bgCls: 'cc-bg-pinstripe', grad: 'linear-gradient(135deg,#EA733B 0%,#C95522 100%)', bBg: '#FFE66D', bInk: '#1E1F26', bar: '#FFE66D', fBg: '#C7531F', fInk: '#FFF8F0' },
-      feature: { bgCls: 'cc-bg-pinstripe', grad: 'linear-gradient(135deg,#1B4D6B 0%,#113247 100%)', bBg: '#4ECDC4', bInk: '#0D2A3B', bar: '#4ECDC4', fBg: '#E8F1F6', fInk: '#1B4D6B' }
-    };
-    const pal = pals[s.key] || pals.news;
+    const badgeHtml = loc.live
+      ? '<span style="padding:2px 7px; border-radius:2px; background:rgba(255,255,255,0.92); color:#172431; font-size:10px; font-weight:800;">OPEN</span>'
+      : `<span style="padding:2px 7px; border-radius:2px; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.42); color:#FFFFFF; font-size:10px; font-weight:700;">${isEn ? 'Soon' : '準備中'}</span>`;
     return `
-      <div class="cc-card ${pal.bgCls}" style="background:${pal.grad}; color:#FFFFFF;">
-        <div style="flex:1; padding:22px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; z-index:2;">
-          <span style="padding:4px 12px; font-size:0.7rem; font-weight:800; background:${pal.bBg}; color:${pal.bInk};">${s.tag}</span>
-          <h2 style="font-size:1.18rem; font-weight:800; line-height:1.35; margin:10px 0 6px;">${s.title}</h2>
-          <div style="width:40px; height:2px; background:${pal.bar}; margin-bottom:8px;"></div>
-          <p style="font-size:0.76rem; opacity:0.92;">${s.sub}</p>
+      <article class="hkb-pick-card">
+        <div class="hkb-pick-media">
+          <img src="${loc.img}" alt="${dpEscapeHtml(loc.title)}" style="object-position:${loc.pos || '50% 50%'};" loading="lazy" decoding="async" />
+          <div class="hkb-pick-overlay">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+              <span class="hkb-pick-tag ${loc.tagCls || ''}">${dpEscapeHtml(loc.tag)}</span>
+              ${badgeHtml}
+            </div>
+            <h3 style="margin:0; font-size:15px; font-weight:800; line-height:1.38;">${dpEscapeHtml(loc.title)}</h3>
+          </div>
         </div>
-        <div style="padding:8px 14px; background:${pal.fBg}; color:${pal.fInk}; font-size:0.72rem; font-weight:800; text-align:center; position:relative; z-index:2;">${s.foot}</div>
-      </div>`;
+        <p class="hkb-pick-cap">${dpEscapeHtml(loc.sub)}</p>
+      </article>`;
   }
+
+  /* ---- Weekly Topic Interactive Poll (Prelogin Point 05 Unified / FIX-271) ---- */
+  const DP_HOME_POLL_ITEMS = [
+    { label: '1. ラーメン', labelEn: '1. Ramen', count: 56 },
+    { label: '2. お寿司', labelEn: '2. Sushi', count: 40 },
+    { label: '3. お好み焼き・たこ焼き', labelEn: '3. Okonomiyaki / Takoyaki', count: 19 },
+    { label: '4. 抹茶スイーツ', labelEn: '4. Matcha Sweets', count: 13 }
+  ];
+  let dpHomePollVoted = null;
+
+  function dpRenderHomePoll() {
+    const listEl = document.getElementById('dp-home-poll-list');
+    const footEl = document.getElementById('dp-home-poll-foot');
+    if (!listEl) return;
+    const isEn = (dpLang === 'en');
+    const total = DP_HOME_POLL_ITEMS.reduce((a, b) => a + b.count, 0) || 1;
+    const maxVal = Math.max.apply(null, DP_HOME_POLL_ITEMS.map(x => x.count));
+    listEl.innerHTML = DP_HOME_POLL_ITEMS.map((it, idx) => {
+      const pct = Math.round((it.count / total) * 100);
+      const isTop = it.count === maxVal;
+      const lbl = isEn ? it.labelEn : it.label;
+      return `
+        <button type="button" class="hkb-poll-opt ${isTop ? 'is-top' : ''}" onclick="dpVoteHomePoll(${idx})">
+          <span class="hkb-poll-bar" style="width:${pct}%;"></span>
+          <span class="hkb-poll-inner">
+            <span>${dpEscapeHtml(lbl)}${dpHomePollVoted === idx ? ' ✓' : ''}</span>
+            <span style="font-variant-numeric:tabular-nums;">${pct}%</span>
+          </span>
+        </button>`;
+    }).join('');
+    if (footEl) {
+      footEl.innerHTML = isEn
+        ? `<span>${total} votes</span><span style="color:var(--kb-ink); font-weight:700;">Results every Monday</span>`
+        : `<span>投票 ${total}件</span><span style="color:var(--kb-ink); font-weight:700;">毎週月曜 発表</span>`;
+    }
+  }
+  window.dpVoteHomePoll = function(idx) {
+    if (dpHomePollVoted !== null && DP_HOME_POLL_ITEMS[dpHomePollVoted]) {
+      DP_HOME_POLL_ITEMS[dpHomePollVoted].count = Math.max(0, DP_HOME_POLL_ITEMS[dpHomePollVoted].count - 1);
+    }
+    dpHomePollVoted = idx;
+    if (DP_HOME_POLL_ITEMS[idx]) DP_HOME_POLL_ITEMS[idx].count += 1;
+    dpRenderHomePoll();
+  };
 
   const CC_CLONES = 2;
   let ccIdx = CC_CLONES, ccBusy = false, ccTimer = null;
@@ -28761,29 +29510,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const vp = document.getElementById('cc-viewport');
     const vw = vp ? vp.clientWidth : 960;
     const isSp = vw < 600;
-    const slideW = Math.round(vw * (isSp ? 0.80 : 0.64));
-    const gap = isSp ? 12 : 24;
+    const slideW = isSp ? Math.round(vw * 0.82) : Math.min(430, Math.round(vw * 0.46));
+    const gap = isSp ? 10 : 16;
     return { vw, slideW, gap, isSp };
   }
   function dpPositionCarousel(animate) {
     const track = document.getElementById('cc-track');
     if (!track) return;
     const n = DP_HOME_SLIDES.length;
-    const { vw, slideW, gap, isSp } = dpCcMetrics();
+    const { vw, slideW, gap } = dpCcMetrics();
     track.style.gap = gap + 'px';
     Array.from(track.children).forEach((el, i) => {
       el.style.width = slideW + 'px';
       el.classList.toggle('is-active', i === ccIdx);
       el.classList.toggle('is-side', i !== ccIdx);
     });
-    const leftEdge = (vw - slideW) / 2;
-    const arrowPos = Math.max(8, leftEdge - (isSp ? 22 : 52));
-    const prevBtn = document.getElementById('cc-prev');
-    const nextBtn = document.getElementById('cc-next');
-    if (prevBtn && nextBtn) {
-      prevBtn.style.left = arrowPos + 'px';
-      nextBtn.style.right = arrowPos + 'px';
-    }
     const offset = (vw - slideW) / 2 - ccIdx * (slideW + gap);
     track.classList.toggle('is-animating', animate);
     track.style.transform = `translate3d(${offset}px, 0, 0)`;
@@ -28804,9 +29545,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   window.dpClickHomeSlide = function(domIdx, key) {
     if (domIdx < ccIdx) { dpMoveHomeSlide(-1); return; }
     if (domIdx > ccIdx) { dpMoveHomeSlide(1); return; }
+    const hit = DP_HOME_SLIDES.find(s => s.key === key);
+    if (hit && hit.live && hit.href) {
+      window.location.href = hit.href;
+    }
   };
   function dpInitHomeCarousel() {
     dpStopHomeCarousel();
+    dpRenderHomePoll();
     const track = document.getElementById('cc-track');
     const dots = document.getElementById('cc-dots');
     const vp = document.getElementById('cc-viewport');

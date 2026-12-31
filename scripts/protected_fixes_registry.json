@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 270,
-  "min_regression_checks": 283,
+  "min_protected_fixes": 271,
+  "min_regression_checks": 284,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1624,6 +1624,12 @@
       "category": "Sランク総点検セキュリティ・R2画像・78課辞書・5重安全フィルター・同期コスト爆弾・キャッシュ汚染の一括根治",
       "requirement": "①firebase/firestore.rulesのactorRole()/isAssignedTeacher()/reviews/diaries/homeworkで未定義プロパティCEL例外を.get()で完全解消し、teachers/{uid}/notificationsルール・生徒日記updateのaffectedKeys制限・shared_dictionaryスキーマ検証・firestore.indexes.jsonのcreatedAtUtc複合インデックスを完備すること。②workers/tabito-api/src/index.jsとwrangler.tomlでhaku/admin乗っ取り403拒否・移行時SVG Stored XSS遮断(detectSafeRasterImageMime)＆GET /api/media/fileのsandbox CSP・ALLOW_PAGES_DEV_ORIGINS=false・JWKS鍵ローテ再取得・/api/dict/lookup非日本語遮断・/api/dict/publishサーバー側安全検証・invites/redeem席数上限検証・移行時tabitoUid書戻しを実施すること。③js/lesson_hub.jsとjs/lesson_enhancer.jsでR2板書/赤ペンのtabitoUid参照・category:'corrections'・diary studentId付与・crossOrigin='anonymous'によるTainted Canvas根治・スタジオ＆78課#wb-student-sel生徒切替時クリア・全78課B1辞書(lookupOrFetchAndAdd)修復＆入力欄内抑止を実施すること。④auth.jsでlogout()時のTabitoPlatformV2.signOut()連動(ゾンビセッション根治)・authAdapter.getIdToken修正・生徒名バッジ/mypage/app/lesson_hub/js/app.js XSSエスケープ＆renderUnifiedSearchResults修正・teacherRoster V2フィールド保持＆事前GET失敗時上書き中止・通知事前マージ・提出フルスキャン15分最適化を実施すること。⑤js/smart_dictionary.jsでGate 3/4/5のGate 2先行評価(Wiktionary/先生経由の差別語素通り封鎖)・/api/dict/blockのGoogleトークン優先・async dictionary_data.js後着時のスラング/自動辞書上書き防止を実装すること。⑥user_progress.jsとjs/tabito_idb_storage.jsで60秒プレゼンス更新時のonSnapshot全チャンク再読込スキップ・チャンク不完全時localResetRev置換防止・keepalive UTF-8バイト判定・IDB書込確認後ローカル削除＆起動時オフラインキューフラッシュを実装すること。⑦_headersの/database/* 1年immutableキャッシュ汚染解消・robots.txt新設・update_cache_busting.py/pre-commit.hookのJLPT/敬語/r2_tts_manifest対象漏れ解消を維持すること",
       "automated_check": "verify_all_regressions.py:G254 (Static/Mirror Audit across Firestore rules/indexes, Workers API, auth/user_progress/IDB, LessonHub, LessonEnhancer, SmartDictionary, _headers/robots.txt + Real Chrome E2E executing updated test_tabito_v2_worker.mjs, Stage1-Lesson1.html B1 SmartDictionary lookup & #wb-student-sel isolation, SmartDictionary Gate 4/5 pre-Gate2 enforcement, AppAuth.logout V2 signOut & XSS escaping, and LessonHub R2 corrections/tabitoUid/crossOrigin)"
+    },
+    {
+      "id": "FIX-271",
+      "category": "ホーム画面 神戸アイスブルー×シャープ全面刷新・①下線タブ英語言い換え・案A講師画像・1行宿題帯",
+      "requirement": "app.html（およびpublic/・📱ミラー）の上部ヘッダー＆濃紺リボン＆スマホ下バー(#2F4066)の色は現行のまま一切変更せず、ホーム画面(#dp-panel-home)本文を神戸アイスブルー(#F3F8FB/#D4E4EE/#24527A)×シャープ角(3px)×太い上線なし(均一1px枠)へ刷新すること。上段2列は左(先)=How do you say this in Japanese?（右上の『3スタイル変換』文字なし・①下線タブ切替・音声＆マイリスト保存連動）、右(後)=CONTINUE LEARNING（進捗・マイリスト数同期・クイック導線）とし、中段はログイン前準拠の写真ベースDaily Picksカルーセル（公開中教材先頭）、下段2列はインタラクティブ投票バーのWEEKLY TOPIC＋案Aオンライン授業写真(images/home/live_tutor_lesson.jpg)付きLIVE SPEAKINGカード、最下段は3列PRカードで構成すること。また#portal-current-hw-bannerをスマホでも折り返さない1行コンパクト宿題帯へ統一し、ホームタブの準備中ロック(先生プレビュー専用)を厳守すること",
+      "automated_check": "verify_all_regressions.py:G255 (Static/Mirror Audit of app.html/public/📱 & images/home/live_tutor_lesson.jpg + PC 1280px & Mobile 390px Real Chrome E2E verifying locked #2F4066 top ribbon, Left=Phrase Converter/Right=Continue Learning order, uniform <=1.5px top borders, English title without 3スタイル変換, live underline tab & preset switching, Weekly Topic live voting, Plan A tutor & Daily Picks image load, compact <=54px 1-line homework banner, and 0px mobile overflow)"
     }
   ]
 }
