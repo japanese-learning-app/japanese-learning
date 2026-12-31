@@ -23,13 +23,13 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
-STAGED_APP=$(git diff --cached --name-only | grep -E '\.(html|js|css)$' || true)
+STAGED_APP=$(git diff --cached --name-only | grep -E '\.(html|js|css)$|^database/(fc_langs|jlpt_langs)/.*\.json$' || true)
 if [ -n "$STAGED_APP" ]; then
   echo "🔄 [4/4] Updating cache busting query strings & data versions..."
   python3 scripts/update_cache_busting.py
-  git add index.html public/index.html app.html public/app.html *日本語学習*.html mypage.html public/mypage.html textbooks.html public/textbooks.html prelogin_draft.html public/prelogin_draft.html dictionary.html public/dictionary.html business_keigo.html public/business_keigo.html jlpt_practice.html public/jlpt_practice.html jlpt_vocab.html public/jlpt_vocab.html teacher_dashboard.html public/teacher_dashboard.html jlpt_n*.html public/jlpt_n*.html js/app.js public/js/app.js 2>/dev/null
+  git add index.html public/index.html app.html public/app.html *日本語学習*.html mypage.html public/mypage.html textbooks.html public/textbooks.html prelogin_draft.html public/prelogin_draft.html dictionary.html public/dictionary.html join.html public/join.html business_keigo.html public/business_keigo.html jlpt_practice.html public/jlpt_practice.html jlpt_vocab.html public/jlpt_vocab.html teacher_dashboard.html public/teacher_dashboard.html jlpt_n*.html public/jlpt_n*.html js/app.js public/js/app.js 2>/dev/null || true
 else
-  echo "⏭️  [4/4] No app HTML/JS/CSS staged — skipping cache buster touch."
+  echo "⏭️  [4/4] No app HTML/JS/CSS/lang-pack staged — skipping cache buster touch."
 fi
 
 exit 0

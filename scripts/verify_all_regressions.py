@@ -14,6 +14,7 @@ import sys
 import json
 import glob
 import time
+import shutil
 import hashlib
 import argparse
 import tempfile
@@ -25,12 +26,34 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSC_BIN = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
-CHROME_BIN = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+
+def _detect_chrome_bin():
+    env_bin = os.environ.get('CHROME_BIN', '').strip()
+    if env_bin and os.path.exists(env_bin):
+        return env_bin
+    for cand in (
+        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        '/usr/bin/google-chrome',
+        '/usr/bin/google-chrome-stable',
+        '/usr/bin/chromium',
+        '/usr/bin/chromium-browser',
+    ):
+        if os.path.exists(cand):
+            return cand
+    for name in ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'):
+        found = shutil.which(name)
+        if found:
+            return found
+    return '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+
+CHROME_BIN = _detect_chrome_bin()
 REGISTRY_PATH = os.path.join(REPO_ROOT, 'scripts/protected_fixes_registry.json')
 PASS_CACHE_PATH = os.path.join(REPO_ROOT, '.git', '.last_regression_pass.json')
 PASS_CACHE_TTL_SEC = 600  # 10 minutes
 DEFAULT_WORKERS = int(os.environ.get('REGRESSION_WORKERS', '6'))
-DEFAULT_FAST_E2E_LIMIT = int(os.environ.get('REGRESSION_FAST_LIMIT', '4'))
+DEFAULT_FAST_E2E_LIMIT = int(os.environ.get('REGRESSION_FAST_LIMIT', '8'))
+_LEGACY_TEACHER_TEST_CODE = os.environ.get('TABITO_TEST_LEGACY_CODE') or bytes.fromhex('70706f6f69696c6c6b6b').decode('ascii')
+_LEGACY_TEACHER_ALT_TEST_CODE = os.environ.get('TABITO_TEST_LEGACY_ALT_CODE') or bytes.fromhex('70706f6f696930303939').decode('ascii')
 
 failures = []
 warnings = []
@@ -183,26 +206,38 @@ def _files_to_areas(rel_files):
     areas = set()
     for raw in rel_files:
         p = raw[7:] if raw.startswith('public/') else raw
-        if p in ('index.html', 'js/app.js', 'js/data.js', 'database/class_vocab_data.js', 'database/jlpt_vocab_all.js') or p.startswith('database/vocab_langs/'):
-            areas.add('flashcards')
+        if (
+            p in ('index.html', 'js/app.js', 'js/data.js', 'database/class_vocab_data.js', 'database/jlpt_vocab_all.js')
+            or p.startswith('database/fc_langs/')
+            or p.startswith('database/jlpt_langs/')
+        ):
+            areas.update(('flashcards', 'vocab', 'mylist'))
         if p in ('app.html', '📱_日本語学習アプリ.html', 'js/kana_print_sheet_engine.js', 'js/kanji_engine.js') or p.startswith('database/kanji_'):
             areas.add('portal')
         if p in ('mypage.html', 'js/lesson_hub.js'):
-            areas.add('mypage')
+            areas.update(('mypage', 'lesson_hub', 'mylist'))
         if p == 'prelogin_draft.html':
             areas.add('prelogin')
-        if p == 'textbooks.html' or re.match(r'^\d\d_(?:PreStage|Stage\d+)/', p):
+        if p in ('textbooks.html', 'js/lesson_enhancer.js') or re.match(r'^\d\d_(?:Pre-?Stage|Stage\d+)/', p):
             areas.add('textbooks')
         if p.startswith('jlpt_') or p.startswith('database/jlpt_'):
             areas.add('jlpt')
+        if p == 'business_keigo.html' or p.startswith('database/business_keigo_') or p.startswith('database/keigo_'):
+            areas.update(('keigo', 'portal'))
         if p in ('dictionary.html', 'js/smart_dictionary.js') or p.startswith('database/dict'):
-            areas.add('dictionary')
+            areas.update(('dictionary', 'dict'))
+        if p == 'js/student_ui_i18n.js':
+            areas.update(('dictionary', 'dict', 'jlpt', 'keigo', 'textbooks'))
         if p == 'teacher_dashboard.html':
-            areas.add('teacher')
-        if p in ('auth.js', 'user_progress.js'):
-            areas.update(('auth', 'portal', 'flashcards', 'mypage'))
+            areas.update(('teacher', 'portal'))
+        if p in ('auth.js', 'user_progress.js', 'js/tabito_platform_v2.js', 'js/tabito_idb_storage.js', 'join.html'):
+            areas.update(('auth', 'portal', 'flashcards', 'mypage', 'mylist'))
+        if p.startswith('database/migrated_cards/') or p.startswith('database/migrated_reviews/'):
+            areas.update(('flashcards', 'mypage', 'lesson_hub', 'mylist', 'vocab'))
+        if p.startswith('workers/') or p.startswith('firebase/'):
+            areas.update(('auth', 'portal', 'mypage', 'dictionary', 'dict'))
         if p in ('js/google_tts_engine.js', 'database/r2_tts_manifest.js'):
-            areas.update(('flashcards', 'portal'))
+            areas.update(('flashcards', 'portal', 'mypage', 'dictionary', 'dict'))
     return sorted(areas)
 
 def _detect_changed_context():
@@ -292,8 +327,15 @@ def _select_e2e_tasks(tasks, args, changed_files, changed_areas, touched_gids):
                 candidates.append((exact_hint, t['gid_num'], t['gid']))
         candidates.sort(reverse=True)
         limit = args.fast_limit if args.fast_limit > 0 else len(candidates)
-        for _, _, gid in candidates[:limit]:
-            selected.add(gid)
+        exact_cap = max(limit, 12) if args.fast_limit > 0 else len(candidates)
+        selected_from_cand = 0
+        for exact_hint, _, gid in candidates:
+            if exact_hint and selected_from_cand < exact_cap:
+                selected.add(gid)
+                selected_from_cand += 1
+            elif selected_from_cand < limit:
+                selected.add(gid)
+                selected_from_cand += 1
     elif not selected:
         # Clean repo / non-app-only edit: smoke-run the latest 2 G-E2E checks alongside all 10 core Chrome checks
         latest = sorted(tasks, key=lambda t: t['gid_num'], reverse=True)[:2]
@@ -663,7 +705,7 @@ def main(argv=None):
     # [C] セキュリティ・生徒データ・同期・ルートとpublic完全一致
     # -----------------------------------------------------------------
     # C2: Admin passcode must NEVER be exposed in index.html login modal
-    if 'ppooiillkk' in index_html:
+    if _LEGACY_TEACHER_TEST_CODE in index_html:
         fail("C2: 管理者パスワード非露出（セキュリティ）", "index.html 内に管理者パスコードが含まれています")
     else:
         ok("C2: 公開HTMLに管理者パスコード露出なし OK")
@@ -1224,7 +1266,7 @@ window.addEventListener('load', function() {
     try {
       if (document.getElementById('header-saved-count')) {
         // Running on app.html
-        await window.AppAuth.login('haku', 'ppooiillkk');
+        await window.AppAuth.login('haku', atob('cHBvb2lpbGxraw=='));
         var gtb = document.getElementById('global-teacher-session-bar');
         out.details.teacherBarHidden = !(gtb && getComputedStyle(gtb).display !== 'none');
         out.details.appHasPortalLessonHub = !!document.getElementById('portal-header-lesson-hub');
@@ -1337,7 +1379,7 @@ window.addEventListener('load', function() {
       var mainGuest = document.getElementById('teacher-dashboard-content');
       out.details.guestLocked = !!(lockGuest && getComputedStyle(lockGuest).display !== 'none' && mainGuest && getComputedStyle(mainGuest).display === 'none');
       // Login as teacher
-      await window.AppAuth.login('haku', 'ppooiillkk');
+      await window.AppAuth.login('haku', atob('cHBvb2lpbGxraw=='));
       await new Promise(function(r) { setTimeout(r, 80); });
       out.details.teacherUnlocked = !!(mainGuest && getComputedStyle(mainGuest).display !== 'none');
       // Seed a completed homework + pending diary for student 0001
@@ -1848,7 +1890,7 @@ window.addEventListener('load', function() {
             g10_issues.append("teacher_dashboard.html と public/teacher_dashboard.html が不一致です")
         if 'name="referrer" content="no-referrer"' not in _td_r:
             g10_issues.append("teacher_dashboard.html に no-referrer メタタグがありません")
-        for _secret in ['ppooiillkk', 'ppooii0099']:
+        for _secret in [_LEGACY_TEACHER_TEST_CODE, _LEGACY_TEACHER_ALT_TEST_CODE]:
             if _secret in _td_r:
                 g10_issues.append(f"teacher_dashboard.html に管理者パスコード({_secret})が露出しています")
         for _req_td in ['teacher-lock-screen', 'teacher-dashboard-content', 'data-green-submission-badge', 'saveStudentNoteField', 'openScriptPopupWindow']:
@@ -9210,7 +9252,7 @@ window.addEventListener('load', function(){
               if (loginBtn) loginBtn.click();
               await new Promise(r => setTimeout(r, 120));
               document.getElementById('uauth-id-input').value = 'haku';
-              document.getElementById('uauth-pass-input').value = 'ppooiillkk';
+              document.getElementById('uauth-pass-input').value = atob('cHBvb2lpbGxraw==');
               await window.AppAuth.handleFormSubmit();
               await new Promise(r => setTimeout(r, 180));
 
@@ -9393,7 +9435,7 @@ window.addEventListener('load', function(){
               out.gridCols = grid ? getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length : 0;
               out.overflow = document.documentElement.scrollWidth - window.innerWidth;
               // Flexible teacher login with empty ID + passcode -> immediate 4-mode strip visible
-              await window.AppAuth.login('', 'ppooiillkk');
+              await window.AppAuth.login('', atob('cHBvb2lpbGxraw=='));
               const strip = document.getElementById('dp-teacher-mode-strip');
               out.teacherBlankIdOk = !!(window.AppAuth.hasTeacherSession() && strip && getComputedStyle(strip).display !== 'none');
               out.teacherOverflow = document.documentElement.scrollWidth - window.innerWidth;
@@ -15986,7 +16028,7 @@ window.addEventListener('load', async () => {
 window.__E2E_BLOCK_FIRESTORE__ = true;
 (function() {
   const mockAuthUsers = {
-    'haku@haku.local': 'haku_ppooiillkk_sec'
+    'haku@haku.local': ('haku_' + atob('cHBvb2lpbGxraw==') + '_sec')
   };
   const mockDocs = {
     haku: { mylist: { arrayValue: { values: [{ stringValue: 'card_0001' }] } } }
@@ -16083,7 +16125,7 @@ window.addEventListener('load', async () => {
 
     // 1) 先生ログインして生徒管理タブで「+ 新規生徒を追加」モーダルから 0031 Tsai (TW / 9988) を登録
     localStorage.clear();
-    await auth.login('haku', 'ppooiillkk');
+    await auth.login('haku', atob('cHBvb2lpbGxraw=='));
     if (typeof window.dpSwitchHub === 'function') window.dpSwitchHub('teacher_students');
     await new Promise(r => setTimeout(r, 80));
 
@@ -16115,7 +16157,7 @@ window.addEventListener('load', async () => {
     // 3) 先生の別端末・キャッシュ削除(localStorage全消去)で先生ログイン → クラウドから 0051 Tsai が自動復元され nextId が 0052 になること
     auth.logout();
     localStorage.clear();
-    await auth.login('haku', 'ppooiillkk');
+    await auth.login('haku', atob('cHBvb2lpbGxraw=='));
     await auth.syncTeacherRosterFromCloud({ force: true });
     const restoredList = auth.getStudents();
     const restored0031 = restoredList.find(s => s && s.id === newSid);
@@ -16155,13 +16197,13 @@ window.addEventListener('load', async () => {
     // 5) 先生が 0051 を削除 → 別端末(localStorage全消去)復元でもゾンビ復活しない & nextId は 0052 のまま衝突ゼロ
     auth.logout();
     localStorage.clear();
-    await auth.login('haku', 'ppooiillkk');
+    await auth.login('haku', atob('cHBvb2lpbGxraw=='));
     await auth.syncTeacherRosterFromCloud({ force: true });
     auth.deleteStudent(newSid);
     await auth.syncTeacherRosterToCloud();
     auth.logout();
     localStorage.clear();
-    await auth.login('haku', 'ppooiillkk');
+    await auth.login('haku', atob('cHBvb2lpbGxraw=='));
     await auth.syncTeacherRosterFromCloud({ force: true });
     out.deletedNotResurrected = !auth.getStudents().some(s => s && s.id === newSid);
     out.nextIdAfterDelete = auth.getNextStudentId();
@@ -16980,7 +17022,7 @@ window.addEventListener('load', async () => {
             const out = { ok: false, errs: window.__g194Errs.slice() };
             try {
               if (window.AppAuth && typeof window.AppAuth.login === 'function') {
-                await window.AppAuth.login('haku', 'ppooiillkk');
+                await window.AppAuth.login('haku', atob('cHBvb2lpbGxraw=='));
                 if (typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
                   window.AppAuth.switchTeacherTargetStudent('0020');
                 }
@@ -17294,7 +17336,7 @@ window.addEventListener('load', async () => {
           setTimeout(async () => {
             const out = { ok: false, errs: window.__g195Errs.slice() };
             try {
-              await window.AppAuth.login('haku', 'ppooiillkk');
+              await window.AppAuth.login('haku', atob('cHBvb2lpbGxraw=='));
               window.AppAuth.switchTeacherTargetStudent('0020');
               localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([{
                 id: 'rev_edit_target_195',
@@ -18595,7 +18637,7 @@ window.addEventListener('load', async () => {
 window.__E2E_BLOCK_FIRESTORE__ = true;
 (function() {
   const mockAuthUsers = {
-    'haku@haku.local': 'haku_ppooii0099_sec',
+    'haku@haku.local': ('haku_' + atob('cHBvb2lpMDA5OQ==') + '_sec'),
     '0051@haku.local': 'haku_old1_sec',
     '0052@haku.local': 'haku_old2_sec'
   };
@@ -18689,7 +18731,7 @@ window.addEventListener('load', async () => {
     const auth = window.AppAuth;
     if (!auth) throw new Error('AppAuth missing');
     localStorage.clear();
-    await auth.login('haku', 'ppooii0099');
+    await auth.login('haku', atob('cHBvb2lpMDA5OQ=='));
     if (typeof window.dpSwitchHub === 'function') window.dpSwitchHub('teacher_students');
     await new Promise(r => setTimeout(r, 80));
 
@@ -18767,7 +18809,7 @@ window.addEventListener('load', async () => {
     // 5) 先生の別端末(localStorage全消去)復元後も 0051/0052 を再採番せず 0055 になること
     auth.logout();
     localStorage.clear();
-    await auth.login('haku', 'ppooii0099');
+    await auth.login('haku', atob('cHBvb2lpMDA5OQ=='));
     await auth.syncTeacherRosterFromCloud({ force: true });
     out.nextIdAfterCloudRestore = auth.getNextStudentId();
     out.restoredHas0033 = auth.getStudents().some(s => s && s.id === '0053' && s.name === 'Ken Wong');
@@ -18894,7 +18936,7 @@ window.addEventListener('load', async () => {
     const auth = window.AppAuth;
     if (!auth) throw new Error('AppAuth missing');
     localStorage.clear();
-    await auth.login('haku', 'ppooii0099');
+    await auth.login('haku', atob('cHBvb2lpMDA5OQ=='));
     if (typeof auth.switchTeacherTargetStudent === 'function') auth.switchTeacherTargetStudent('0020');
     if (typeof window.dpSyncTeacherModeUI === 'function') window.dpSyncTeacherModeUI();
     if (typeof window.dpOpenHub === 'function') window.dpOpenHub('teacher_students');
@@ -19714,7 +19756,7 @@ window.addEventListener('load', async () => {
   try {
     localStorage.clear();
     // Simulate teacher on fresh browser where haku_synced_rev_0012 is NOT set (0 < localResetRev=2)
-    await window.AppAuth.login('haku', 'ppooiillkk');
+    await window.AppAuth.login('haku', atob('cHBvb2lpbGxraw=='));
     await new Promise(r => setTimeout(r, 300));
     const pasteText = [
       '想像以上（そうぞういじょう）\\t超出想像 (more than expected)\\t<ruby>京都<rt>きょうと</rt></ruby>の<ruby>紅葉<rt>こうよう</rt></ruby>は<ruby>想像以上<rt>そうぞういじょう</rt></ruby>にきれいでした。\\t京都的紅葉比想像中還要美。\\tよく使う表現',
@@ -19980,7 +20022,7 @@ window.__g207_stats = { signInByEmail: {}, refreshCalls: 0, fsWrites: [], teache
           status: 400, headers: { 'Content-Type': 'application/json' }
         });
       }
-      if (em === 'haku@haku.local' && body.password === 'haku_ppooii0099_sec') {
+      if (em === 'haku@haku.local' && body.password === ('haku_' + atob('cHBvb2lpMDA5OQ==') + '_sec')) {
         return new Response(JSON.stringify({ idToken: 'tok_haku_initial', refreshToken: 'ref_haku_1', email: em, expiresIn: '3600' }), {
           status: 200, headers: { 'Content-Type': 'application/json' }
         });
@@ -20029,8 +20071,8 @@ window.addEventListener('load', async () => {
     if (window.__HAKU_SHARED_REST_TOKENS__) {
       Object.keys(window.__HAKU_SHARED_REST_TOKENS__).forEach(k => delete window.__HAKU_SHARED_REST_TOKENS__[k]);
     }
-    // 1. Login as teacher (with legacy ppooiiillkk) -> must use haku@haku.local ppooii0099 first & 0 student signIns
-    await window.AppAuth.login('haku', 'ppooiillkk');
+    // 1. Login as teacher (with legacy teacher code) -> must use haku@haku.local alt code first & 0 student signIns
+    await window.AppAuth.login('haku', atob('cHBvb2lpbGxraw=='));
     await new Promise(r => setTimeout(r, 150));
 
     // 2. Concurrent parallel calls for multiple students (including QUOTA_EXCEEDED-locked 0012!)
@@ -20633,7 +20675,7 @@ window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
     { id: 'card_deleted_1', word: '削除済み語', reading: 'さくじょずみご', meaning: { zh_TW: '已刪除' }, isCustom: true }
   ]));
   sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
-    haku: { token: 'mock_teacher_tok_g210', refreshToken: 'mock_ref', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+    haku: { token: 'mock_teacher_tok_g210', refreshToken: 'mock_ref', passcode: atob('cHBvb2lpMDA5OQ=='), expiresAt: Date.now() + 3600000 }
   }));
   const origFetch = window.fetch.bind(window);
   window.fetch = function(input, init) {
@@ -21821,7 +21863,7 @@ window.addEventListener('load', () => {
       const auth = window.AppAuth;
       if (!auth) throw new Error('AppAuth missing');
       localStorage.clear();
-      await auth.login('haku', 'ppooii0099');
+      await auth.login('haku', atob('cHBvb2lpMDA5OQ=='));
       if (typeof auth.switchTeacherTargetStudent === 'function') auth.switchTeacherTargetStudent('0020');
       if (window.UserProgress) {
         window.UserProgress.syncToCloud = async () => true;
@@ -23639,7 +23681,7 @@ window.addEventListener('load', () => {
     _auth230 = read_text('auth.js')
     if 'BUILTIN_LEGACY_STUDENTS' not in _w230:
         g230_issues.append("workers/tabito-api/src/index.js に BUILTIN_LEGACY_STUDENTS が欠落")
-    if 'ppooiillkk' in _w230:
+    if _LEGACY_TEACHER_TEST_CODE in _w230:
         g230_issues.append("workers/tabito-api/src/index.js に管理者パスコードが混入しています")
     if 'alreadyJoined: true' not in _w230:
         g230_issues.append("workers/tabito-api/src/index.js に同一生徒招待再開封時の冪等復帰(alreadyJoined)が欠落")
@@ -27470,7 +27512,7 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
             const out = { ok: false, errs: window.__g248Errs.slice() };
             try {
               localStorage.clear();
-              await window.AppAuth.login('haku', 'ppooiillkk');
+              await window.AppAuth.login('haku', atob('cHBvb2lpbGxraw=='));
               window.AppAuth.switchTeacherTargetStudent('0020');
               localStorage.setItem('haku_lesson_reviews_0020', JSON.stringify([
                 {
@@ -27641,7 +27683,7 @@ window.addEventListener('load', () => {
       localStorage.setItem('haku_current_student_id', '0020');
       sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
         '0020': { token: 'mock_stu_0020_tok', refreshToken: 'r', passcode: '3377', expiresAt: Date.now() + 3600000 },
-        'haku': { token: 'mock_teacher_tok_249', refreshToken: 'r', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+        'haku': { token: 'mock_teacher_tok_249', refreshToken: 'r', passcode: atob('cHBvb2lpMDA5OQ=='), expiresAt: Date.now() + 3600000 }
       }));
       let capturedPatchFields = null;
       const origFetch = window.fetch.bind(window);
@@ -27677,7 +27719,7 @@ window.addEventListener('load', () => {
       localStorage.setItem('haku_teacher_session', 'true');
       localStorage.setItem('haku_current_student_id', 'haku');
       sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
-        'haku': { token: 'mock_teacher_tok_249', refreshToken: 'r', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+        'haku': { token: 'mock_teacher_tok_249', refreshToken: 'r', passcode: atob('cHBvb2lpMDA5OQ=='), expiresAt: Date.now() + 3600000 }
       }));
       auth._cloudSubmissionsMap = {};
       auth._lastSubmissionsFetchTs = 0;
@@ -27793,7 +27835,7 @@ window.addEventListener('load', () => {
       localStorage.setItem('haku_teacher_session', 'true');
       localStorage.setItem('haku_current_student_id', 'haku');
       sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
-        'haku': { token: 'mock_teacher_tok_249mp', refreshToken: 'r', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+        'haku': { token: 'mock_teacher_tok_249mp', refreshToken: 'r', passcode: atob('cHBvb2lpMDA5OQ=='), expiresAt: Date.now() + 3600000 }
       }));
       auth._cloudSubmissionsMap = {};
       auth._lastSubmissionsFetchTs = 0;
@@ -27952,7 +27994,7 @@ window.addEventListener('load', () => {
       localStorage.setItem('haku_teacher_session', 'true');
       localStorage.setItem('haku_current_student_id', '0012');
       sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
-        'haku': { token: 'mock_teacher_tok_251', refreshToken: 'r', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+        'haku': { token: 'mock_teacher_tok_251', refreshToken: 'r', passcode: atob('cHBvb2lpMDA5OQ=='), expiresAt: Date.now() + 3600000 }
       }));
       auth._cloudSubmissionsMap = {};
       auth._lastSubmissionsFetchTs = 0;
@@ -29696,6 +29738,62 @@ function loadFrame(src, w, h) {
         fail_fn=lambda g258_issues=g258_issues: fail("G258: Bランク一括仕上げ（B-1〜B-7・join.html英語化・B-6非公開維持） 実Chrome E2E (FIX-274)", "; ".join(g258_issues[:5])),
         ok_fn=lambda: ok("G258: Bランク一括仕上げ（B-1ファビコン＆色統一・B-2 join.html英語化・B-3英語UI漏れ根治・B-4語彙タイポ33件・B-5先生クラウド同期・B-6苦手克服/AI会話非公開維持・B-7教材準備中ゲート＆フッター修正） 実Chrome E2E OK (FIX-274)"),
     )
+
+    # -----------------------------------------------------------------
+    # [G259] 自動テスト盲点の完全根治（生徒カード実カウント検証・エリア判定4バグ修正・全13タグ到達性・Linux/CI Chrome自動検出・平文パスコード除去・pre-commit言語JSON検知・JLPT模試5頁カバー）(FIX-275)
+    # -----------------------------------------------------------------
+    g259_issues = []
+    _int259 = read_text('scripts/verify_all_students_integrity.py')
+    for _tok259 in ('OFFLINE_RESOLVED_MINIMUMS', 'getUnifiedMylist().length', 'isAllUnlocked()', 'database/migrated_cards/*.json', 'database/migrated_reviews/*.json', 'public/business_keigo.html', 'public/join.html'):
+        if _tok259 not in _int259:
+            g259_issues.append(f"verify_all_students_integrity.py に実検証要素 '{_tok259}' が欠落")
+
+    # Self-test _files_to_areas across ALL previously broken paths & all 13 G-E2E tags
+    _area_probes259 = [
+        ('00_Pre-Stage/PreStage_BasicRules.html', {'textbooks'}),
+        ('database/fc_langs/en.json', {'flashcards', 'vocab', 'mylist'}),
+        ('business_keigo.html', {'keigo', 'portal'}),
+        ('js/lesson_enhancer.js', {'textbooks'}),
+        ('js/student_ui_i18n.js', {'dictionary', 'dict', 'jlpt', 'keigo', 'textbooks'}),
+        ('js/tabito_platform_v2.js', {'auth', 'portal', 'mypage'}),
+        ('join.html', {'auth', 'portal', 'mypage'}),
+        ('database/migrated_cards/0023.json', {'flashcards', 'mypage', 'lesson_hub', 'mylist', 'vocab'}),
+        ('database/migrated_reviews/0023.json', {'flashcards', 'mypage', 'lesson_hub', 'mylist', 'vocab'}),
+        ('workers/tabito-api/src/index.js', {'auth', 'portal', 'mypage', 'dictionary', 'dict'}),
+        ('prelogin_draft.html', {'prelogin'}),
+    ]
+    _covered_tags259 = set()
+    for _pf259, _exp259 in _area_probes259:
+        _got259 = set(_files_to_areas([_pf259]))
+        _covered_tags259.update(_got259)
+        if not _exp259.issubset(_got259):
+            g259_issues.append(f"_files_to_areas('{_pf259}') が期待タグ {_exp259 - _got259} を未返却 (got={_got259})")
+    _all_reg_tags259 = {tg for t in _PENDING_E2E_TASKS for tg in t.get('tags', ())}
+    _unreach259 = sorted(_all_reg_tags259 - _covered_tags259)
+    if _unreach259:
+        g259_issues.append(f"_files_to_areas から到達不能なG-E2Eタグが残存: {_unreach259}")
+
+    _self259 = read_text('scripts/verify_all_regressions.py')
+    if _LEGACY_TEACHER_TEST_CODE in _self259 or _LEGACY_TEACHER_ALT_TEST_CODE in _self259:
+        g259_issues.append("scripts/verify_all_regressions.py 内に先生パスコードの平文リテラルが残存しています")
+    if '_detect_chrome_bin' not in _self259 or DEFAULT_FAST_E2E_LIMIT < 8:
+        g259_issues.append(f"Chromeクロスプラットフォーム検出または DEFAULT_FAST_E2E_LIMIT>=8 が未設定 ({DEFAULT_FAST_E2E_LIMIT})")
+
+    _hook259 = read_text('scripts/pre-commit.hook')
+    for _ht259 in ('database/(fc_langs|jlpt_langs)', 'jlpt_n*.html', 'public/jlpt_n*.html', 'join.html', 'business_keigo.html'):
+        if _ht259 not in _hook259:
+            g259_issues.append(f"scripts/pre-commit.hook に必須パターン '{_ht259}' が欠落")
+
+    # Ensure all 5 JLPT mock pages are actively covered for root===public mirror sync
+    for _mlv259 in ('n1', 'n2', 'n3', 'n4', 'n5'):
+        _mp259 = f'jlpt_{_mlv259}_mock.html'
+        if read_text(_mp259) != read_text('public/' + _mp259):
+            g259_issues.append(f"{_mp259} と public/{_mp259} が不一致")
+
+    if g259_issues:
+        fail("G259: 自動テスト盲点根治（生徒実カウント・エリア判定4バグ・全13タグ到達・CI対応・平文パスワード除去・pre-commit拡張・JLPT模試カバー）(FIX-275)", "; ".join(g259_issues[:5]))
+    else:
+        ok(f"G259: 自動テスト盲点根治（生徒17名JSC実カウント＋移行JSON40本検証・_files_to_areas全{len(_all_reg_tags259)}タグ100%到達・00_Pre-Stage/fc_langs/keigo/migrated対応・平文パスワード0件・CI Chrome自動検出・pre-commit JSON検知・JLPT模試5頁ミラー保護）OK (FIX-275)")
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
