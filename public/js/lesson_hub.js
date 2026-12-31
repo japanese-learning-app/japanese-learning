@@ -406,8 +406,14 @@
   }
 
   function purgeAccidentalSampleFromRealStudents() {
-    // Ensure Eason (0002) and all real students (except test account 0022) never keep sample demo entries in localStorage
-    const realIds = ['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008', '0009', '0010', '0011', '0012', '0013', '0014', '0015', '0016', '0017', '0018', '0019', '0020', '0021', '0023', '0024', '0025', '0026', '0027', '0028'];
+    // Ensure all real students (except E2E demo account 0022) never keep sample demo entries in localStorage
+    const idSet = new Set(['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008', '0009', '0010', '0011', '0012', '0013', '0014', '0015', '0016', '0017', '0018', '0019', '0020', '0021', '0023', '0024', '0025', '0026', '0027', '0028', '0029', '0030', '0031', '0032', '0033', '0034']);
+    try {
+      getAllSelectableStudents().forEach(s => {
+        if (s && s.id && s.id !== TEST_DEMO_STUDENT_ID) idSet.add(String(s.id));
+      });
+    } catch (e) {}
+    const realIds = Array.from(idSet);
     for (const sid of realIds) {
       try {
         const revRaw = safeHubGet(STORAGE_REVIEWS_PREFIX + sid);
@@ -632,12 +638,9 @@
       if (merged.length > 0) return sortReviewsLatestFirst(merged);
     }
     if (stored.length > 0) return sortReviewsLatestFirst(stored);
-    // In production, every student starts with 0 review notes until lessons are imported/saved.
-    // Demo sample is limited to E2E test harness on TEST_DEMO_STUDENT_ID (0022) OR teacher's read-only student_after draft preview.
+    // In production and teacher student_after preview, always show real data only (FIX-266).
+    // Demo sample is strictly limited to automated E2E test harness on TEST_DEMO_STUDENT_ID (0022).
     if (studentId === TEST_DEMO_STUDENT_ID && isE2ETestMode() && !hasRaw && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
-      return sortReviewsLatestFirst(getDefaultSampleReviews());
-    }
-    if (allowDraftSample && isStudentAfterDraftPreview()) {
       return sortReviewsLatestFirst(getDefaultSampleReviews());
     }
     return [];
@@ -673,9 +676,6 @@
     if (studentId === TEST_DEMO_STUDENT_ID && isE2ETestMode() && !hasRaw && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
       return sortReviewsLatestFirst(getDefaultSampleHomework());
     }
-    if (allowDraftSample && isStudentAfterDraftPreview()) {
-      return sortReviewsLatestFirst(getDefaultSampleHomework());
-    }
     return [];
   }
 
@@ -705,9 +705,6 @@
     }
     if (stored.length > 0) return sortReviewsLatestFirst(stored);
     if (studentId === TEST_DEMO_STUDENT_ID && isE2ETestMode() && !hasRaw && localStorage.getItem('haku_dismiss_sample_0022') !== 'true') {
-      return sortReviewsLatestFirst(getDefaultSampleDiaries());
-    }
-    if (allowDraftSample && isStudentAfterDraftPreview()) {
       return sortReviewsLatestFirst(getDefaultSampleDiaries());
     }
     return [];
@@ -7557,10 +7554,7 @@
           boards.push({ date: r.date || '', title: bTitle, img, idx: idx + 1 });
         });
       });
-      const isSamplePreview = isStudentAfterDraftPreview() && (
-        reviews.some(r => r && (r.isSample || isSampleEntryId(r.id))) ||
-        hwList.some(h => h && isSampleEntryId(h.id))
-      );
+      const isSamplePreview = false;
       return { sid, reviews, hwList, pendingHw, unreadReviews, boards, isSamplePreview };
     },
 

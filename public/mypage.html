@@ -1584,14 +1584,14 @@
     padding: 0 !important;
     margin-bottom: 16px !important;
   }
-  /* 先生ビュー：2行統合カード（上段：生徒名・言語・ID・公開状態・生徒切替 / 下段：4タブ） */
-  body.mp-mode-lesson.mp-is-teacher .mp-slim-top-row {
+  /* 授業モード共通（先生・生徒）：2行統合カード（上段：名前［先生時は言語・ID・板書作成ボタン付］ / 下段：左寄せ4タブ）（FIX-212 / FIX-266） */
+  body.mp-mode-lesson .mp-slim-top-row {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding-bottom: 0;
   }
-  body.mp-mode-lesson.mp-is-teacher .mp-lesson-head-bar {
+  body.mp-mode-lesson .mp-lesson-head-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1601,17 +1601,18 @@
     border-bottom: 1px solid #EEF2F6;
     min-width: 0;
   }
-  body.mp-mode-lesson.mp-is-teacher .profile-user-info {
+  body.mp-mode-lesson .profile-user-info {
     gap: 0;
     min-width: 0;
   }
-  body.mp-mode-lesson.mp-is-teacher .prof-name-row {
+  body.mp-mode-lesson .prof-name-row {
     flex-wrap: wrap;
     gap: 8px;
   }
-  body.mp-mode-lesson.mp-is-teacher .mypage-tabs {
+  body.mp-mode-lesson .mypage-tabs {
     padding: 0 18px !important;
     width: 100%;
+    justify-content: flex-start;
   }
   .mp-teacher-lesson-meta {
     display: none;
@@ -1672,10 +1673,10 @@
   .mp-lesson-pub-pill.is-closed:hover {
     background: #FEE2E2;
   }
-  /* 先生ビュー：トップバー右側の旧ボタン（板書・復習を作成 / ハク先生）および「生徒詳細」文字・縦線を非表示（FIX-251 / FIX-252） */
-  body.mp-mode-lesson.mp-is-teacher header .header-nav,
-  body.mp-mode-lesson.mp-is-teacher header .header-divider,
-  body.mp-mode-lesson.mp-is-teacher header .brand-text {
+  /* 授業モード共通（先生・生徒）：トップバー右側（⚙️・アカウント名・旧ボタン）および縦線・タイトル文字（Lessons/授業/生徒詳細）を非表示にし戻るボタンのみ表示（FIX-251 / FIX-252 / FIX-266） */
+  body.mp-mode-lesson header .header-nav,
+  body.mp-mode-lesson header .header-divider,
+  body.mp-mode-lesson header .brand-text {
     display: none !important;
   }
   /* 先生ビュー：生徒詳細カードの公開中ピル・生徒切替ドロップダウンを撤去し、右上に四角の「板書を作成」ボタンを配置（FIX-251） */
@@ -1753,26 +1754,14 @@
     border-color: #283655;
     outline: none;
   }
-  /* 生徒ビュー：ロゴなしのクリーン1行スリムバー */
-  body.mp-mode-lesson:not(.mp-is-teacher) .mp-slim-top-row {
-    padding: 4px 18px 0;
-    gap: 12px;
-  }
-  body.mp-mode-lesson:not(.mp-is-teacher) .mp-lesson-head-bar {
-    display: flex;
-    align-items: center;
-    padding: 6px 0 8px;
-  }
-  body.mp-mode-lesson:not(.mp-is-teacher) .profile-user-info {
-    gap: 0;
-  }
+  /* 生徒ビュー：先生ビューと同じ2段構成（上段：名前、下段：左寄せ4タブ）（FIX-266） */
   body.mp-mode-lesson:not(.mp-is-teacher) #prof-name {
-    font-size: 0.98rem !important;
+    font-size: 1.08rem !important;
     font-weight: 800;
-    color: #181D27;
+    color: #1E1F26;
   }
   @media (max-width: 640px) {
-    body.mp-mode-lesson.mp-is-teacher .mp-lesson-head-bar {
+    body.mp-mode-lesson .mp-lesson-head-bar {
       padding: 10px 12px;
       gap: 8px;
     }
@@ -1784,15 +1773,10 @@
       max-width: 100%;
       min-width: 0;
     }
-    body.mp-mode-lesson.mp-is-teacher .mypage-tabs {
+    body.mp-mode-lesson .mypage-tabs {
       padding: 0 12px !important;
-    }
-    body.mp-mode-lesson:not(.mp-is-teacher) .mp-slim-top-row {
-      padding: 8px 12px 0;
-      gap: 2px;
-    }
-    body.mp-mode-lesson:not(.mp-is-teacher) .mp-lesson-head-bar {
-      padding: 2px 0 4px;
+      justify-content: flex-start;
+      gap: 10px !important;
     }
   }
 
@@ -1810,6 +1794,9 @@
   }
   html.mp-boot-lesson #prof-avatar,
   html.mp-boot-lesson #btn-open-student-settings,
+  html.mp-boot-lesson header .header-nav,
+  html.mp-boot-lesson header .header-divider,
+  html.mp-boot-lesson header .brand-text,
   html.mp-boot-lesson #sec-progress,
   html.mp-boot-lesson #sec-vocab,
   html.mp-boot-lesson #tab-btn-vocab,
@@ -2693,12 +2680,10 @@
     const sid = (user && user.id && user.id !== 'haku' && user.id !== 'admin') ? String(user.id) : '';
     let pendingHw = [];
     let unreadRevs = [];
-    let isSamplePreview = false;
     if (window.LessonHub && typeof window.LessonHub.getEffectiveLessonSummary === 'function') {
       const sum = window.LessonHub.getEffectiveLessonSummary(sid || undefined);
       pendingHw = sum.pendingHw || [];
       unreadRevs = sum.unreadReviews || [];
-      isSamplePreview = !!sum.isSamplePreview;
     } else if (sid) {
       try {
         const hwList = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
@@ -2712,16 +2697,8 @@
     }
     const icoCheck = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
     const icoBook = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
-    const icoEye = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
     const en = isMpEn();
     const bars = [];
-    if (isSamplePreview) {
-      bars.push(`
-        <div class="mp-ln-bar" style="background:#EEF2F8; border:1px solid #C0CCE0; color:#283655; padding:8px 14px; font-size:12px;">
-          <div class="mp-ln-left">${icoEye}<span>${en ? '<strong>Sample Preview Mode</strong> (Not visible to real students · No student data modified)' : '<strong>サンプルデータでプレビュー中</strong>（本物の生徒からはまだ非公開です・生徒データへは保存されません）'}</span></div>
-        </div>
-      `);
-    }
     if (pendingHw.length > 0 && mpCurrentActiveTab !== 'homework') {
       const t = String(pendingHw[0].title || (en ? 'Homework' : '宿題')).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\s*/u, '');
       bars.push(`
@@ -2834,7 +2811,7 @@
 
     const headerGear = document.getElementById('btn-header-lesson-settings');
     if (headerGear) {
-      headerGear.style.display = (isLesson && !isTeacherNow) ? 'inline-flex' : 'none';
+      headerGear.style.display = 'none';
       headerGear.title = en ? 'Settings' : '設定';
       headerGear.setAttribute('aria-label', en ? 'Settings' : '設定');
     }
@@ -4724,7 +4701,7 @@
   };
 })();
 </script>
-<script src="js/lesson_hub.js?v=8049826063"></script>
+<script src="js/lesson_hub.js?v=2280173318"></script>
 
 <!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
 <div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">

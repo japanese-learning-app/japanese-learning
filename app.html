@@ -11326,7 +11326,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=3303664722"></script>
-<script src="js/lesson_hub.js?v=8049826063"></script>
+<script src="js/lesson_hub.js?v=2280173318"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -27554,16 +27554,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const auth = window.AppAuth;
     const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
     const sid = (cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin') ? String(cur.id) : '';
-    const isStudentAfter = !!(auth && typeof auth.isStudentAfterDraftPreview === 'function' && auth.isStudentAfterDraftPreview());
     let pendingHw = [];
     let unreadReviews = [];
-    let hasStoredHw = false;
-    let hasStoredRevs = false;
     if (sid) {
       try {
         const hwList = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
         if (Array.isArray(hwList) && hwList.length > 0) {
-          hasStoredHw = true;
           pendingHw = hwList.filter(h => h && !h.completed);
         }
       } catch (e) {}
@@ -27571,27 +27567,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         const revs = JSON.parse(localStorage.getItem('haku_lesson_reviews_' + sid) || '[]');
         const seen = new Set(JSON.parse(localStorage.getItem('haku_seen_reviews_' + sid) || '[]'));
         if (Array.isArray(revs) && revs.length > 0) {
-          hasStoredRevs = true;
           unreadReviews = revs.filter(r => r && r.id && !seen.has(r.id));
         }
       } catch (e) {}
-    }
-    if (isStudentAfter) {
-      if (!hasStoredHw) {
-        pendingHw = [
-          { id: 'hw_sample_quiz_1129', title: isEn ? '11/29 3-Min Review Mini Quiz (Vocab & Grammar)' : '11/29 授業の3分復習ミニクイズ（単語＆なぜダメ文法）' },
-          { id: 'hw_sample_diary_prompt', title: isEn ? 'Weekly Diary: Something you are looking forward to (or free topic)' : '今週の日記宿題：「最近楽しみにしていること」または自由テーマ' }
-        ];
-      }
-      if (!hasStoredRevs) {
-        let previewSeen = new Set();
-        try { previewSeen = new Set(JSON.parse(sessionStorage.getItem('haku_draft_preview_seen_reviews') || '[]')); } catch (e) {}
-        if (!previewSeen.has('rev_sample_20261129')) {
-          unreadReviews = [
-            { id: 'rev_sample_20261129', date: '2026-11-29', title: isEn ? 'Daily Life Expressions & Natural Connectors' : '日常・住まいの表現 ＆ 職業・接続詞の自然な言い方' }
-          ];
-        }
-      }
     }
 
     const icoCheckSq = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';

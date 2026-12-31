@@ -6400,12 +6400,12 @@ window.addEventListener('load', () => {
     for _tok in ('getEffectiveLessonSummary', '← 授業に戻る', '← マイページに戻る', 'onLessonTabActivated'):
         if _tok not in _mp120:
             g124_issues.append(f"mypage.html の授業/マイページ戻り導線・サンプル連動 '{_tok}' が欠落")
-    if 'hw_sample_quiz_1129' not in _app120 or 'mypage.html?mode=lesson&tab=board&studio=1' not in _app120:
-        g124_issues.append("app.html の student_after 通知サンプルまたは授業リンク明示が欠落")
+    if 'mypage.html?mode=lesson&tab=board&studio=1' not in _app120:
+        g124_issues.append("app.html の授業リンク明示が欠落")
     if g124_issues:
-        fail("G124: student_after 授業(宿題/復習/板書)遷移＆無汚染サンプルプレビュー (FIX-140)", "; ".join(g124_issues[:5]))
+        fail("G124: student_after 授業(宿題/復習/板書)遷移＆生徒データ無汚染 (FIX-140 / FIX-266)", "; ".join(g124_issues[:5]))
     else:
-        ok("G124: 生徒ログイン後プレビュー(student_after)で宿題/復習/板書がマイリストに弾かれず表示＆生徒データ無汚染サンプルプレビュー＆戻り導線整備＆public同期 OK (FIX-140)")
+        ok("G124: 生徒ログイン後プレビュー(student_after)で宿題/復習/板書がマイリストに弾かれず表示＆生徒データ無汚染＆戻り導線整備＆public同期 OK (FIX-140 / FIX-266)")
 
     # -----------------------------------------------------------------
     # [G125] 自己進化型辞書の自動ハーベスト(復習ノート/フラッシュカードの単語・似た言葉・関連語・例文語を自動チェック＆追加)＋英語TSV括弧誤認＆仏語優先順＆watchout対応 (FIX-141)
@@ -17608,13 +17608,16 @@ window.addEventListener('load', async () => {
               out.teacherMetaHidden = getComputedStyle(document.getElementById('mp-teacher-lesson-meta')).display === 'none';
               out.teacherSwitchHidden = getComputedStyle(document.getElementById('mp-teacher-student-switch')).display === 'none';
               out.cardGearHidden = getComputedStyle(document.getElementById('btn-open-student-settings')).display === 'none';
-              out.headerGearVisible = getComputedStyle(document.getElementById('btn-header-lesson-settings')).display !== 'none';
+              out.headerGearHidden = getComputedStyle(document.getElementById('btn-header-lesson-settings')).display === 'none';
+              out.headerNavHidden = getComputedStyle(document.querySelector('header .header-nav')).display === 'none';
+              out.headerDividerHidden = getComputedStyle(document.querySelector('header .header-divider')).display === 'none';
+              out.headerBrandHidden = getComputedStyle(document.querySelector('header .brand-text')).display === 'none';
               out.profNameJa = (document.getElementById('prof-name')?.textContent || '').trim();
               out.headerBadgeText = (document.querySelector('header .unified-student-badge')?.textContent || '').trim();
               if (window.AppAuth && window.AppAuth.setUiLang) window.AppAuth.setUiLang('en');
               out.profNameEn = (document.getElementById('prof-name')?.textContent || '').trim();
               if (window.AppAuth && window.AppAuth.setUiLang) window.AppAuth.setUiLang('ja');
-              document.getElementById('btn-header-lesson-settings')?.click();
+              if (window.openStudentSettingsModal) window.openStudentSettingsModal();
               out.settingsModalOpened = !!document.getElementById('mp-settings-overlay')?.classList.contains('open');
               if (window.closeStudentSettingsModal) window.closeStudentSettingsModal();
               out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
@@ -17709,7 +17712,8 @@ window.addEventListener('load', async () => {
                 if (not _res196c or not _res196c.get('ok') or _res196c.get('errs')
                     or not _res196c.get('avatarHidden') or not _res196c.get('teacherMetaHidden')
                     or not _res196c.get('teacherSwitchHidden') or not _res196c.get('cardGearHidden')
-                    or not _res196c.get('headerGearVisible')
+                    or not _res196c.get('headerGearHidden') or not _res196c.get('headerNavHidden')
+                    or not _res196c.get('headerDividerHidden') or not _res196c.get('headerBrandHidden')
                     or _res196c.get('profNameJa') != 'Arun さんの授業'
                     or _res196c.get('profNameEn') != "Arun's Lessons"
                     or _res196c.get('headerBadgeText') != 'Arun'
@@ -24839,9 +24843,10 @@ window.addEventListener('load', () => {
             g235_issues.append(f"ミラー不一致: {_p235_a} != {_p235_b}")
 
     _mp235 = read_text('mypage.html')
+    if 'body.mp-mode-lesson header .header-nav' not in _mp235 and 'body.mp-mode-lesson.mp-is-teacher header .header-nav' not in _mp235:
+        g235_issues.append("mypage.html に FIX-251 必須要素 'body.mp-mode-lesson header .header-nav' が欠落")
     for _tok235_mp in (
         'Klee+One:wght@400;600',
-        'body.mp-mode-lesson.mp-is-teacher header .header-nav',
         'body.mp-mode-lesson.mp-is-teacher #mp-teacher-pub-pill',
         '.mp-create-board-btn',
         'border-radius: 0px !important;',
@@ -25105,8 +25110,8 @@ window.addEventListener('load', () => {
             g236_issues.append(f"ミラー不一致: {_p236_a} != {_p236_b}")
 
     _mp236 = read_text('mypage.html')
-    if 'body.mp-mode-lesson.mp-is-teacher header .brand-text' not in _mp236:
-        g236_issues.append("mypage.html にトップバー「生徒詳細」文字非表示ルールが欠落")
+    if 'body.mp-mode-lesson header .brand-text' not in _mp236 and 'body.mp-mode-lesson.mp-is-teacher header .brand-text' not in _mp236:
+        g236_issues.append("mypage.html にトップバー「生徒詳細/Lessons」文字非表示ルールが欠落")
     _lh236 = read_text('js/lesson_hub.js')
     for _tok236 in ('id="wb-tool-tbox"', '<span>枠</span>', 'drawTextBoxesToCtx(', 'lh-v2-tbox-close'):
         if _tok236 not in _lh236:
@@ -27905,6 +27910,211 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g249_issues=g249_issues: fail("G249: 宿題・日記クラウド提出リアルタイム検知＆先生画面即時新着バッジ／通知バナー（生徒を開く前から自動表示）実Chrome E2E (FIX-265)", "; ".join(g249_issues[:5])),
         ok_fn=lambda: ok("G249: 宿題・日記クラウド提出リアルタイム検知(hwSubmissionMeta自動保存＋軽量runQuery/listDocuments自動ポーリング)＆先生画面即時反映(生徒を開く前から上部未読ピル・生徒管理新着バナー・宿題提出件数バッジ・宿題あり絞込・マイページ通知に重複ゼロ即時表示・既読/確認消去・生徒画面非表示) PC1280/スマホ390 実Chrome E2E OK (FIX-265)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G250] 生徒授業画面の先生側同一スリム2段ヘッダー統一（トップバー戻るのみ・| Lessons＆右上⚙️/名前非表示・上段名前＋下段左寄せ4タブ）＆ プレビュー仮サンプル完全撤去＋実Chrome E2E (FIX-266)
+    # -----------------------------------------------------------------
+    g250_issues = []
+    for _p250a, _p250b in (
+        ('mypage.html', 'public/mypage.html'),
+        ('js/lesson_hub.js', 'public/js/lesson_hub.js'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+    ):
+        if read_text(_p250a) != read_text(_p250b):
+            g250_issues.append(f"ミラー不一致: {_p250a} != {_p250b}")
+
+    _mp250 = read_text('mypage.html')
+    _lh250 = read_text('js/lesson_hub.js')
+    _app250 = read_text('app.html')
+    for _tok250 in (
+        'body.mp-mode-lesson header .header-nav,',
+        'body.mp-mode-lesson header .header-divider,',
+        'body.mp-mode-lesson header .brand-text {',
+        'body.mp-mode-lesson .mp-slim-top-row {',
+        'body.mp-mode-lesson .mp-lesson-head-bar {',
+        'body.mp-mode-lesson .mypage-tabs {',
+        'html.mp-boot-lesson header .header-nav,',
+    ):
+        if _tok250 not in _mp250:
+            g250_issues.append(f"mypage.html に生徒/先生共通授業ヘッダートークン '{_tok250}' が欠落")
+    if 'Sample Preview Mode' in _mp250 or 'サンプルデータでプレビュー中' in _mp250:
+        g250_issues.append("mypage.html に撤去対象の Sample Preview Mode バナーが残存")
+    if 'hw_sample_quiz_1129' in _app250 or 'rev_sample_20261129' in _app250:
+        g250_issues.append("app.html に撤去対象の student_after 仮サンプル差し込みが残存")
+    if 'if (allowDraftSample && isStudentAfterDraftPreview())' in _lh250:
+        g250_issues.append("js/lesson_hub.js に撤去対象の student_after 仮サンプル差し込み分岐が残存")
+    if 'const isSamplePreview = false;' not in _lh250:
+        g250_issues.append("js/lesson_hub.js の getEffectiveLessonSummary で isSamplePreview = false になっていません")
+
+    def _e2e_run_G250(g250_issues=g250_issues):
+        import html as _html250, http.server as _hs250, threading as _th250
+
+        def _make_mp250_inj(mode_kind):
+            setup_ls = (
+                "localStorage.setItem('haku_teacher_session', 'true');"
+                "localStorage.setItem('haku_teacher_preview_mode', 'student_after');"
+                "localStorage.setItem('haku_teacher_student_view_mode', 'false');"
+                "localStorage.setItem('haku_current_student_id', '0034');"
+                "localStorage.setItem('haku_ui_lang', 'en');"
+                if mode_kind == 'preview' else
+                "localStorage.removeItem('haku_teacher_session');"
+                "localStorage.removeItem('haku_teacher_preview_mode');"
+                "localStorage.setItem('haku_current_student_id', '0034');"
+                "localStorage.setItem('haku_ui_lang', 'en');"
+            )
+            return f"""<script>
+            try {{ localStorage.clear(); {setup_ls} }} catch(e) {{}}
+            window.__g250_err = [];
+            window.addEventListener('error', e => window.__g250_err.push(String(e.message || e)));
+            window.addEventListener('load', () => {{
+              setTimeout(async () => {{
+                const out = {{ errs: window.__g250_err, mode: '{mode_kind}', ok: false }};
+                try {{
+                  if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+                  if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+                  if (window.LessonHub && window.LessonHub.ensureMigratedReviewsLoaded) {{
+                    await window.LessonHub.ensureMigratedReviewsLoaded('0034');
+                  }}
+                  if (window.switchMypageTab) window.switchMypageTab('review');
+                  await new Promise(r => setTimeout(r, 150));
+
+                  const backEl = document.getElementById('mypage-back-link');
+                  const divEl = document.querySelector('header .header-divider');
+                  const brandEl = document.querySelector('header .brand-text');
+                  const navEl = document.querySelector('header .header-nav');
+                  const gearEl = document.getElementById('btn-header-lesson-settings');
+                  const badgeEl = document.querySelector('header .unified-student-badge');
+                  out.backVisible = !!(backEl && getComputedStyle(backEl).display !== 'none');
+                  out.backText = (backEl?.textContent || '').trim();
+                  out.dividerHidden = !!(divEl && getComputedStyle(divEl).display === 'none');
+                  out.brandHidden = !!(brandEl && getComputedStyle(brandEl).display === 'none');
+                  out.navHidden = !!(navEl && getComputedStyle(navEl).display === 'none');
+                  out.gearHidden = !!(gearEl && (getComputedStyle(gearEl).display === 'none' || gearEl.getBoundingClientRect().width === 0));
+                  out.topNameHidden = !!(badgeEl && badgeEl.getBoundingClientRect().width === 0);
+
+                  const headBar = document.querySelector('.profile-banner .mp-lesson-head-bar');
+                  const tabsEl = document.querySelector('.profile-banner .mypage-tabs');
+                  const revBtn = document.getElementById('tab-btn-review');
+                  const qBtn = document.getElementById('tab-btn-question');
+                  const profNameEl = document.getElementById('prof-name');
+                  const hr = headBar ? headBar.getBoundingClientRect() : null;
+                  const tr = tabsEl ? tabsEl.getBoundingClientRect() : null;
+                  const rr = revBtn ? revBtn.getBoundingClientRect() : null;
+                  const qr = qBtn ? qBtn.getBoundingClientRect() : null;
+                  out.profName = (profNameEl?.textContent || '').trim();
+                  out.twoRowStacked = !!(hr && tr && tr.top >= hr.bottom - 2 && hr.height >= 36);
+                  out.hasDividerLine = !!(headBar && parseFloat(getComputedStyle(headBar).borderBottomWidth) >= 0.5);
+                  out.tabsLeftAligned = !!(hr && rr && (rr.left - hr.left) <= 32);
+                  out.tabsFitWithoutClip = !!(tr && qr && qr.right <= tr.right + 2);
+
+                  const bodyTxtRev = document.body.innerText || '';
+                  out.noSampleBanner = !bodyTxtRev.includes('Sample Preview Mode') && !bodyTxtRev.includes('サンプルデータでプレビュー中');
+                  out.noSampleHwNotice = !bodyTxtRev.includes('11/29') && !bodyTxtRev.includes('3分復習ミニクイズ');
+                  out.hasRealReview = bodyTxtRev.includes('2026-11-03');
+                  const hwBadge = document.getElementById('tab-homework-badge');
+                  out.hwBadgeHidden = !hwBadge || getComputedStyle(hwBadge).display === 'none';
+
+                  if (window.switchMypageTab) window.switchMypageTab('homework');
+                  await new Promise(r => setTimeout(r, 120));
+                  const hwTxt = (document.getElementById('sec-homework')?.innerText || '');
+                  out.hwTabNoSample = !hwTxt.includes('11/29') && !hwTxt.includes('3分復習ミニクイズ') && !hwTxt.includes('最近楽しみにしていること') && !hwTxt.includes('筆記試験');
+                  out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                  out.ok = out.errs.length === 0 && out.backVisible && out.backText.includes('Back to Lessons')
+                    && out.dividerHidden && out.brandHidden && out.navHidden && out.gearHidden && out.topNameHidden
+                    && out.profName.endsWith("'s Lessons") && out.twoRowStacked && out.hasDividerLine && out.tabsLeftAligned && out.tabsFitWithoutClip
+                    && out.noSampleBanner && out.noSampleHwNotice && out.hasRealReview && out.hwBadgeHidden && out.hwTabNoSample
+                    && out.overflow <= 2;
+                  localStorage.clear();
+                }} catch(e) {{ out.errs.push(String(e)); }}
+                const d = document.createElement('div'); d.id = '__g250_mp_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+              }}, 450);
+            }});
+            </script>"""
+
+        _app250_inj = """<script>
+        try {
+          localStorage.clear();
+          localStorage.setItem('haku_teacher_session', 'true');
+          localStorage.setItem('haku_teacher_preview_mode', 'student_after');
+          localStorage.setItem('haku_teacher_student_view_mode', 'false');
+          localStorage.setItem('haku_current_student_id', '0034');
+          localStorage.setItem('haku_ui_lang', 'en');
+        } catch(e) {}
+        window.__g250a_err = [];
+        window.addEventListener('error', e => window.__g250a_err.push(String(e.message || e)));
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            const out = { errs: window.__g250a_err, ok: false };
+            try {
+              if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+              if (window.dpSyncTeacherModeUI) window.dpSyncTeacherModeUI();
+              if (window.dpOpenHub) window.dpOpenHub('student_lessons_draft');
+              const box = document.getElementById('dp-student-lesson-notices');
+              const txt = box ? (box.innerText || '') : '';
+              out.noticeText = txt.trim();
+              out.noSampleNotice = !txt.includes('11/29') && !txt.includes('Mini Quiz') && !txt.includes('Daily Life Expressions');
+              out.emptyRealNotice = txt.includes('No pending homework') || txt.includes('ありません');
+              out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = out.errs.length === 0 && out.noSampleNotice && out.emptyRealNotice && out.overflow <= 2;
+              localStorage.clear();
+            } catch(e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g250_app_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 500);
+        });
+        </script>"""
+
+        class _G250Handler(_hs250.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                p = self.path.split('?', 1)[0]
+                if p == '/mypage_g250_preview.html':
+                    data = read_text('mypage.html').replace('</body>', _make_mp250_inj('preview') + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/mypage_g250_student.html':
+                    data = read_text('mypage.html').replace('</body>', _make_mp250_inj('student') + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                if p == '/app_g250_preview.html':
+                    data = read_text('app.html').replace('</body>', _app250_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+
+        _srv250 = _hs250.ThreadingHTTPServer(('127.0.0.1', 0), _G250Handler)
+        _port250 = _srv250.server_address[1]
+        _th250.Thread(target=_srv250.serve_forever, daemon=True).start()
+        _hrr250 = '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1'
+        try:
+            for _ws250 in ('1280,800', '390,844'):
+                for _path250, _rid250 in (
+                    ('/mypage_g250_preview.html?mode=lesson&tab=review&__e2e_test=1', '__g250_mp_res__'),
+                    ('/mypage_g250_student.html?mode=lesson&tab=review&__e2e_test=1', '__g250_mp_res__'),
+                    ('/app_g250_preview.html?__e2e_test=1', '__g250_app_res__'),
+                ):
+                    with tempfile.TemporaryDirectory() as _pd250:
+                        _r250 = subprocess.run(
+                            [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws250}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                             f'--user-data-dir={_pd250}', _hrr250, '--virtual-time-budget=8000', '--dump-dom',
+                             f'http://127.0.0.1:{_port250}{_path250}'],
+                            capture_output=True, text=True, errors='replace', timeout=30
+                        )
+                    _m250 = re.search(rf'<div id="{_rid250}">([\s\S]*?)</div>', _r250.stdout)
+                    _res250 = json.loads(_html250.unescape(_m250.group(1))) if _m250 else None
+                    if not _res250 or not _res250.get('ok'):
+                        g250_issues.append(f"実Chrome E2E G250 ({_path250} {_ws250}): {_res250}")
+        finally:
+            _srv250.shutdown()
+
+    _register_g_e2e(
+        'G250', tags=('mypage', 'portal'),
+        hints=('mypage.html', 'js/lesson_hub.js', 'app.html'),
+        issues=g250_issues, run_fn=_e2e_run_G250,
+        only_if_static_ok=True,
+        fail_fn=lambda g250_issues=g250_issues: fail("G250: 生徒授業画面スリム2段ヘッダー統一（戻るのみ・右上⚙️/名前＆| Lessons非表示・上段名前＋下段左寄せ4タブ）＆仮サンプル撤去 実Chrome E2E (FIX-266)", "; ".join(g250_issues[:5])),
+        ok_fn=lambda: ok("G250: 生徒授業画面スリム2段ヘッダー統一(トップバーは戻るボタンのみ・| Lessons＆右上⚙️/名前ボタン非表示・上段名前＋下段左寄せ4タブ)＆student_after仮サンプル/Sample Preview Modeバナー完全撤去(0034実データのみ表示) PC1280/スマホ390 実Chrome E2E OK (FIX-266)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
