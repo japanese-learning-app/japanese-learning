@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>マイページ — 学習進捗 ＆ マイ単語帳 ＆ アンロック管理</title>
+<link rel="icon" type="image/svg+xml" href="images/tabito_favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
@@ -2568,14 +2569,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 <script src="database/r2_tts_manifest.js?v=0246809427"></script>
 <script src="js/google_tts_engine.js?v=8122844666"></script>
-<script src="database/class_vocab_data.js?v=2324537265"></script>
+<script src="database/class_vocab_data.js?v=1717565572"></script>
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1580585047"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=6082683026"></script>
-<script src="js/tabito_platform_v2.js?v=2195090765"></script>
+<script src="auth.js?v=2201527026"></script>
+<script src="js/tabito_platform_v2.js?v=6908764525"></script>
 <script src="js/tabito_idb_storage.js?v=3236708028"></script>
 <script src="user_progress.js?v=4964088950"></script>
 
@@ -4060,6 +4061,7 @@
 
   function savePinnedShortcuts(list) {
     try { localStorage.setItem(SC_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+    try { if (window.AppAuth && typeof window.AppAuth.scheduleTeacherPrefsCloudSync === 'function') window.AppAuth.scheduleTeacherPrefsCloudSync(); } catch (_) {}
   }
 
   function getTodayLessons() {
@@ -4078,6 +4080,7 @@
 
   function saveTodayLessons(list) {
     try { localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify(list.slice(0, 30))); } catch (_) {}
+    try { if (window.AppAuth && typeof window.AppAuth.scheduleTeacherPrefsCloudSync === 'function') window.AppAuth.scheduleTeacherPrefsCloudSync(); } catch (_) {}
   }
 
   function isTeacherHubEligible() {
@@ -4739,6 +4742,8 @@
       renderHub();
     }
   });
+  window.addEventListener('haku-teacher-prefs-synced', () => { renderHub(); });
+  window.addEventListener('haku-invites-updated', () => { renderHub(); });
 
   window.TeacherMypageHub = {
     init(opts) {
@@ -4916,6 +4921,37 @@
   const tb = document.getElementById('mypage-selection-toolbar');
   if (!tb) return;
   let _selWord = '';
+  function isSelUiJa() {
+    try {
+      if (window.AppAuth && typeof window.AppAuth.getUiLang === 'function') {
+        return window.AppAuth.getUiLang() === 'ja';
+      }
+      if (localStorage.getItem('haku_teacher_session') === 'true' && localStorage.getItem('haku_teacher_student_view_mode') !== 'true') {
+        return localStorage.getItem('haku_teacher_ui_lang') !== 'en';
+      }
+      return localStorage.getItem('haku_ui_lang') === 'ja';
+    } catch (_) { return false; }
+  }
+  function syncSelToolbarLabels() {
+    const ja = isSelUiJa();
+    const map = [
+      ['mp-sel-dict', ja ? '辞書で調べる' : 'Look up in Dictionary', ja ? '辞書で調べる' : 'Dictionary', ja ? '辞書' : 'Dict'],
+      ['mp-sel-trans', ja ? 'Google翻訳で開く' : 'Open in Google Translate', ja ? '翻訳する' : 'Translate', ja ? '翻訳' : 'Trans'],
+      ['mp-sel-save', ja ? 'マイリストに保存' : 'Save to My List', ja ? 'マイリスト保存' : 'Save to My List', ja ? '保存' : 'Save']
+    ];
+    map.forEach(([id, ttl, full, sh]) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.title = ttl;
+      const f = btn.querySelector('.haku-lbl-full');
+      const s = btn.querySelector('.haku-lbl-short');
+      if (f) f.textContent = full;
+      if (s) s.textContent = sh;
+    });
+  }
+  syncSelToolbarLabels();
+  window.addEventListener('haku-ui-lang-changed', syncSelToolbarLabels);
+  window.addEventListener('haku-auth-synced', syncSelToolbarLabels);
   function cleanSelected() {
     const sel = window.getSelection ? window.getSelection() : null;
     if (!sel || sel.isCollapsed || !sel.rangeCount) return '';
@@ -4941,6 +4977,7 @@
     if (!sel || !sel.rangeCount) { tb.style.display = 'none'; return; }
     const rect = sel.getRangeAt(0).getBoundingClientRect();
     if (!rect || (rect.width === 0 && rect.height === 0)) { tb.style.display = 'none'; return; }
+    syncSelToolbarLabels();
     _selWord = w;
     tb.style.display = 'flex';
     if (window.SmartDictionary && typeof window.SmartDictionary.positionSelectionToolbar === 'function') {
@@ -4960,12 +4997,13 @@
   document.getElementById('mp-sel-dict').addEventListener('click', async () => {
     if (!_selWord) return;
     const w = _selWord;
+    const ja = isSelUiJa();
     tb.style.display = 'none';
     const modal = document.getElementById('mp-sel-dict-modal');
     const title = document.getElementById('mp-sel-dict-title');
     const body = document.getElementById('mp-sel-dict-body');
     if (title) title.textContent = w;
-    if (body) body.innerHTML = '<div style="color:#64748B;">辞書を検索中...</div>';
+    if (body) body.innerHTML = '<div style="color:#64748B;">' + (ja ? '辞書を検索中...' : 'Searching dictionary...') + '</div>';
     if (modal) modal.style.display = 'flex';
     let entry = null;
     try {
@@ -4982,17 +5020,17 @@
       ? window.SmartDictionary.formatEntryMeaningForStudent(entry)
       : ((entry && (entry.m || entry.meaning || entry.en)) || '');
     body.innerHTML = (reading ? '<div style="color:#158094;font-weight:700;margin-bottom:4px;">' + esc(reading) + '</div>' : '')
-      + (meaning ? '<div style="font-size:14px;font-weight:700;line-height:1.6;margin-bottom:14px;">' + esc(meaning) + '</div>' : '<div style="color:#64748B;margin-bottom:14px;">内蔵辞書に詳細が見つかりませんでした。多言語辞書ページから確認できます。</div>')
+      + (meaning ? '<div style="font-size:14px;font-weight:700;line-height:1.6;margin-bottom:14px;">' + esc(meaning) + '</div>' : '<div style="color:#64748B;margin-bottom:14px;">' + (ja ? '内蔵辞書に詳細が見つかりませんでした。多言語辞書ページから確認できます。' : 'No details found in the built-in dictionary. Open the full dictionary to check.') + '</div>')
       + '<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">'
-      + '<button type="button" id="mp-sel-modal-save" style="background:#FBF0F3;color:#AE4D63;border:1px solid #F0CFD8;border-radius:999px;padding:6px 14px;font-weight:700;font-size:12px;cursor:pointer;">マイリスト保存</button>'
-      + '<a href="dictionary.html?q=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#283655;">多言語辞書で詳しく見る →</a></div>';
+      + '<button type="button" id="mp-sel-modal-save" style="background:#FBF0F3;color:#AE4D63;border:1px solid #F0CFD8;border-radius:999px;padding:6px 14px;font-weight:700;font-size:12px;cursor:pointer;">' + (ja ? 'マイリスト保存' : 'Save to My List') + '</button>'
+      + '<a href="dictionary.html?q=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#283655;">' + (ja ? '多言語辞書で詳しく見る →' : 'View in Full Dictionary →') + '</a></div>';
     const sb = document.getElementById('mp-sel-modal-save');
     if (sb) {
       sb.addEventListener('click', () => {
         if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
-          window.UserProgress.addSavedVocab({ word: w, reading: reading || w, meaning: meaning || '', level: 'マイページ', source: 'mypage' });
+          window.UserProgress.addSavedVocab({ word: w, reading: reading || w, meaning: meaning || '', level: ja ? 'マイページ' : 'My Page', source: 'mypage' });
         }
-        sb.textContent = '✓ 保存しました';
+        sb.textContent = ja ? '✓ 保存しました' : '✓ Saved';
         sb.disabled = true;
       });
     }

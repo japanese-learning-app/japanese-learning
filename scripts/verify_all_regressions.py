@@ -29445,6 +29445,258 @@ import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
         ok_fn=lambda: ok("G257: Workers初回自動Neural2生成＆R2永久保存(/api/tts・/api/tts/file・Origin403・月間80万字＆IP日次429ストッパー)＋R2独自ドメイン(audio.tabitojapanese.com)優先＆pub-95ddゼロダウンタイム互換(index/app/mypage/dictionary全統一) 実Chrome E2E OK (FIX-273)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G258] Bランク一括仕上げ（B-1ファビコン＆色統一・B-2 join.html英語化・B-3英語UI漏れ根治・B-4語彙タイポ33件・B-5先生クラウド同期・B-6非公開維持・B-7教材準備中ゲート＆フッター修正）実Chrome E2E (FIX-274)
+    # -----------------------------------------------------------------
+    g258_issues = []
+    for _p258a, _p258b in (
+        ('join.html', 'public/join.html'),
+        ('auth.js', 'public/auth.js'),
+        ('database/class_vocab_data.js', 'public/database/class_vocab_data.js'),
+        ('js/app.js', 'public/js/app.js'),
+        ('js/lesson_enhancer.js', 'public/js/lesson_enhancer.js'),
+        ('js/student_ui_i18n.js', 'public/js/student_ui_i18n.js'),
+        ('js/tabito_platform_v2.js', 'public/js/tabito_platform_v2.js'),
+        ('index.html', 'public/index.html'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('mypage.html', 'public/mypage.html'),
+        ('textbooks.html', 'public/textbooks.html'),
+        ('dictionary.html', 'public/dictionary.html'),
+        ('teacher_dashboard.html', 'public/teacher_dashboard.html'),
+    ):
+        if read_text(_p258a) != read_text(_p258b):
+            g258_issues.append(f"ミラー不一致: {_p258a} != {_p258b}")
+
+    # B-1: Unified favicon across core pages + teacher_dashboard navy
+    for _fav_pg258 in ('index.html', 'app.html', 'mypage.html', 'textbooks.html', 'dictionary.html', 'teacher_dashboard.html', 'join.html'):
+        if 'images/tabito_favicon.svg' not in read_text(_fav_pg258):
+            g258_issues.append(f"B-1: {_fav_pg258} に tabito_favicon.svg が欠落")
+    if '--navy: #283655;' not in read_text('teacher_dashboard.html'):
+        g258_issues.append("B-1: teacher_dashboard.html の --navy が #283655 に統一されていません")
+
+    # B-2: English join.html
+    _jn258 = read_text('join.html')
+    for _t258 in ('<html lang="en">', 'Opening your invite link', 'Continue to Sign In', 'window.location.hash', 'no-referrer', '#283655', '/app'):
+        if _t258 not in _jn258:
+            g258_issues.append(f"B-2: join.html に必須要素 '{_t258}' が欠落")
+
+    # B-3: English mode UI leaks fixed across textbooks / lesson_enhancer / mypage / dictionary / student_ui_i18n
+    _tb258 = read_text('textbooks.html')
+    for _t258 in ('Open Cards →', '★ Bookmarked', 'AppAuth.setUiLang', 'haku-ui-lang-changed'):
+        if _t258 not in _tb258:
+            g258_issues.append(f"B-3: textbooks.html に必須要素 '{_t258}' が欠落")
+    _le258 = read_text('js/lesson_enhancer.js')
+    for _t258 in ('syncLeToolbarLabels', "'Save to My List'", "'Dictionary'", "'Translate'"):
+        if _t258 not in _le258:
+            g258_issues.append(f"B-3: js/lesson_enhancer.js に必須要素 '{_t258}' が欠落")
+    _mp258 = read_text('mypage.html')
+    for _t258 in ('syncSelToolbarLabels', "'Save to My List'", "'Dictionary'"):
+        if _t258 not in _mp258:
+            g258_issues.append(f"B-3: mypage.html に必須要素 '{_t258}' が欠落")
+    _si258 = read_text('js/student_ui_i18n.js')
+    for _t258 in ("'発音を聴く Listen': 'Listen'", "'☆ マイリストに保存': '☆ Save to My List'", "'★ マイリストから解除': '★ Saved in My List'"):
+        if _t258 not in _si258:
+            g258_issues.append(f"B-3: js/student_ui_i18n.js に必須要素 '{_t258}' が欠落")
+
+    # B-4: class_vocab_data.js & js/app.js translation typos eliminated
+    _cv258 = read_text('database/class_vocab_data.js')
+    if '乙：' in _cv258:
+        g258_issues.append("B-4: database/class_vocab_data.js に '乙：' が残存")
+    if '"fr": "R :' in _cv258 or '"fr": "R\u00a0:' in _cv258:
+        g258_issues.append("B-4: database/class_vocab_data.js に仏訳 'R :' タイポが残存")
+    if '피아노를 잡는 것이' in _cv258:
+        g258_issues.append("B-4: database/class_vocab_data.js に韓国語誤訳が残存")
+    _ja258 = read_text('js/app.js')
+    if '매우重要합니다' in _ja258 or '매우 중요합니다' not in _ja258:
+        g258_issues.append("B-4: js/app.js の '매우重要합니다' が修正されていません")
+
+    # B-5: Teacher prefs cloud sync in auth.js + UI hooks
+    _au258 = read_text('auth.js')
+    for _t258 in ('buildLocalTeacherPrefsSnapshot', 'mergeTeacherPrefs', 'applyMergedTeacherPrefsToLocal', 'scheduleTeacherPrefsCloudSync', 'syncTeacherPrefsToCloud', 'haku-teacher-prefs-synced'):
+        if _t258 not in _au258:
+            g258_issues.append(f"B-5: auth.js に必須メソッド '{_t258}' が欠落")
+    for _hook_f258 in ('app.html', 'mypage.html', 'js/tabito_platform_v2.js'):
+        if 'scheduleTeacherPrefsCloudSync' not in read_text(_hook_f258):
+            g258_issues.append(f"B-5: {_hook_f258} に scheduleTeacherPrefsCloudSync 呼び出しが欠落")
+
+    # B-6: Weakness & AI Conversation remain strictly Coming Soon / private
+    _ap258 = read_text('app.html')
+    if 'id="dp-card-weakness" aria-disabled="true" class="dp-cat-card dp-coming-soon"' not in _ap258:
+        g258_issues.append("B-6: app.html の苦手克服カード(#dp-card-weakness)の非公開/Coming Soonガードが崩れています")
+    if 'id="dp-card-ai-conversation" aria-disabled="true" class="dp-cat-card dp-coming-soon"' not in _ap258:
+        g258_issues.append("B-6: app.html のAI会話カード(#dp-card-ai-conversation)の非公開/Coming Soonガードが崩れています")
+
+    # B-7: textbooks.html Coming Soon URL/search gate + lesson_enhancer honest footer links
+    for _t258 in ('COMING_SOON_CATS', 'isBlockedComingSoonUrlCat', 'catalog-coming-soon-notice', 'detail-mini-search'):
+        if _t258 not in _tb258:
+            g258_issues.append(f"B-7: textbooks.html に必須ガード '{_t258}' が欠落")
+    if 'textbooks.html?cat=daily' in _le258 or 'textbooks.html?cat=travel' in _le258:
+        g258_issues.append("B-7: js/lesson_enhancer.js に準備中URL(?cat=daily/?cat=travel)への直リンクが残存")
+
+    def _e2e_run_G258(g258_issues=g258_issues):
+        import http.server as _hs258, threading as _th258, html as _html258
+        class _G258Handler(_hs258.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/__g258_e2e.html':
+                    body = """<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"></head><body>
+<div id="__g258_out__"></div>
+<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+function loadFrame(src, w, h) {
+  return new Promise((resolve, reject) => {
+    const f = document.createElement('iframe');
+    f.style.cssText = 'position:fixed;left:0;top:0;width:' + (w || 1280) + 'px;height:' + (h || 800) + 'px;border:0;';
+    f.src = src;
+    f.onload = () => setTimeout(() => resolve(f), 450);
+    f.onerror = (e) => reject(e);
+    document.body.appendChild(f);
+  });
+}
+(async () => {
+  const results = {};
+  try {
+    // 1) B-2: English join.html mobile 390px + hash preservation
+    const fJoin = await loadFrame('/join.html?invite=abc123&__no_redirect=1#welcome', 390, 720);
+    const jDoc = fJoin.contentDocument;
+    const jLink = jDoc.getElementById('join-continue-link');
+    const jHref = jLink ? jLink.getAttribute('href') : '';
+    const jH1 = (jDoc.querySelector('h1') || {}).textContent || '';
+    const jOverflow = Math.max(0, jDoc.documentElement.scrollWidth - fJoin.contentWindow.innerWidth);
+    results.join = {
+      ok: jDoc.documentElement.lang === 'en' && /Opening your invite link/i.test(jH1) && jHref === '/app?invite=abc123&__no_redirect=1#welcome' && jOverflow <= 2,
+      lang: jDoc.documentElement.lang, jH1, jHref, jOverflow
+    };
+    fJoin.remove();
+
+    // Setup English student mode for B-3 & B-7 checks
+    localStorage.clear();
+    localStorage.setItem('haku_ui_lang', 'en');
+    localStorage.setItem('jp_preview_lang', 'en');
+
+    // 2) B-7 & B-3: textbooks.html?cat=daily blocked to catalog + Coming Soon notice + openCatalogSearchInDetail falls back to basic + English Open Cards & setLang sync
+    const fTb = await loadFrame('/textbooks.html?cat=daily&stage=Stage%201', 1280, 800);
+    const tbW = fTb.contentWindow;
+    const tbD = fTb.contentDocument;
+    const catalogVisible = !tbD.getElementById('catalog-home-view').classList.contains('is-hidden-view');
+    const detailHidden = tbD.getElementById('detail-list-view').classList.contains('is-hidden-view');
+    const noticeTxt = (tbD.getElementById('catalog-coming-soon-notice') || {}).textContent || '';
+    tbW.openFcModal('Stage 1');
+    const fcHtml = (tbD.getElementById('fc-modal-body') || {}).innerHTML || '';
+    tbW.closeFcModal();
+    tbW.setCatalogCategory('daily');
+    tbW.openCatalogSearchInDetail();
+    const afterSearchBasic = !tbD.getElementById('detail-list-view').classList.contains('is-hidden-view') && !!tbD.getElementById('detail-mini-search');
+    const detailCtx = (tbD.getElementById('detail-back-ctx') || {}).textContent || '';
+    tbW.setLang('ja');
+    const syncedLang = tbW.AppAuth && typeof tbW.AppAuth.getUiLang === 'function' ? tbW.AppAuth.getUiLang() : localStorage.getItem('haku_ui_lang');
+    results.textbooks = {
+      ok: catalogVisible && detailHidden && /Coming Soon/i.test(noticeTxt) && fcHtml.includes('Open Cards →') && !fcHtml.includes('カードを開く') && afterSearchBasic && /Basic Steps/i.test(detailCtx) && syncedLang === 'ja',
+      catalogVisible, detailHidden, noticeTxt: noticeTxt.slice(0, 60), hasOpenCards: fcHtml.includes('Open Cards →'), afterSearchBasic, detailCtx, syncedLang
+    };
+    fTb.remove();
+
+    // Reset to English student mode for mypage, lesson_enhancer, dictionary
+    localStorage.setItem('haku_ui_lang', 'en');
+    localStorage.setItem('jp_preview_lang', 'en');
+
+    // 3) B-3: mypage.html English selection toolbar
+    const fMp = await loadFrame('/mypage.html', 1280, 800);
+    const mpD = fMp.contentDocument;
+    const mpDictLbl = (mpD.querySelector('#mp-sel-dict .haku-lbl-full') || {}).textContent || '';
+    const mpSaveLbl = (mpD.querySelector('#mp-sel-save .haku-lbl-full') || {}).textContent || '';
+    results.mypage = { ok: mpDictLbl === 'Dictionary' && mpSaveLbl === 'Save to My List', mpDictLbl, mpSaveLbl };
+    fMp.remove();
+
+    // 4) B-3 & B-7: lesson_enhancer.js English selection toolbar + zero ?cat=daily/?cat=travel links
+    const fLes = await loadFrame('/00_Pre-Stage/PreStage_BasicRules.html', 1280, 800);
+    const lesD = fLes.contentDocument;
+    const leDictLbl = (lesD.querySelector('#le-btn-dict .haku-lbl-full') || {}).textContent || '';
+    const leSaveLbl = (lesD.querySelector('#le-btn-save .haku-lbl-full') || {}).textContent || '';
+    const naHrefs = Array.from(lesD.querySelectorAll('#le-next-actions a')).map(a => a.getAttribute('href') || '');
+    const badFooter = naHrefs.some(h => h.includes('cat=daily') || h.includes('cat=travel'));
+    results.lesson = { ok: leDictLbl === 'Dictionary' && leSaveLbl === 'Save to My List' && naHrefs.length >= 4 && !badFooter, leDictLbl, leSaveLbl, naHrefs };
+    fLes.remove();
+
+    // 5) B-3: dictionary.html English labels
+    const fDict = await loadFrame('/dictionary.html', 1280, 800);
+    const dD = fDict.contentDocument;
+    const ttsTxt = ((dD.getElementById('modal-tts-btn') || {}).textContent || '').trim();
+    const saveTxt = ((dD.getElementById('modal-save-mylist-btn') || {}).textContent || '').trim();
+    results.dict = { ok: ttsTxt === 'Listen' && saveTxt === '☆ Save to My List', ttsTxt, saveTxt };
+    fDict.remove();
+
+    // 6) B-5 & B-6: app.html teacher prefs cloud merge + B-6 Coming Soon locked
+    localStorage.setItem('haku_teacher_session', 'true');
+    const fApp = await loadFrame('/app.html', 1280, 800);
+    const aW = fApp.contentWindow;
+    const aD = fApp.contentDocument;
+    localStorage.setItem('haku_teacher_student_notes', JSON.stringify({ '0001': 'Local note' }));
+    localStorage.setItem('haku_teacher_mypage_shortcuts_v1', JSON.stringify(['dict']));
+    const merged = aW.AppAuth.mergeTeacherPrefs(
+      aW.AppAuth.buildLocalTeacherPrefsSnapshot(),
+      { studentNotes: { '0002': 'Cloud note' }, todayLessons: [{ id: 'ls_cloud', date: '2027-01-01', time: '10:00', student: 'Alice', note: 'N5' }], shortcuts: ['vocab'], issuedInvites: [{ token: 't1', label: 'Bob', createdAtUtc: '2027-01-01T00:00:00Z' }] }
+    );
+    aW.AppAuth.applyMergedTeacherPrefsToLocal(merged);
+    const mergedNotes = JSON.parse(localStorage.getItem('haku_teacher_student_notes') || '{}');
+    const mergedLessons = JSON.parse(localStorage.getItem('haku_teacher_today_lessons_v1') || '[]');
+    const mergedSc = JSON.parse(localStorage.getItem('haku_teacher_mypage_shortcuts_v1') || '[]');
+    const weakCard = aD.getElementById('dp-card-weakness');
+    const aiCard = aD.getElementById('dp-card-ai-conversation');
+    const b6Locked = !!(weakCard && weakCard.classList.contains('dp-coming-soon') && weakCard.getAttribute('aria-disabled') === 'true' && aiCard && aiCard.classList.contains('dp-coming-soon') && aiCard.getAttribute('aria-disabled') === 'true');
+    results.app = {
+      ok: mergedNotes['0001'] === 'Local note' && mergedNotes['0002'] === 'Cloud note' && mergedLessons.some(x => x.id === 'ls_cloud') && mergedSc.includes('dict') && mergedSc.includes('vocab') && b6Locked,
+      mergedNotes, mergedLessonsCount: mergedLessons.length, mergedSc, b6Locked
+    };
+    fApp.remove();
+
+    const ok = !!(results.join.ok && results.textbooks.ok && results.mypage.ok && results.lesson.ok && results.dict.ok && results.app.ok);
+    document.getElementById('__g258_out__').textContent = JSON.stringify({ ok, results });
+  } catch (e) {
+    document.getElementById('__g258_out__').textContent = JSON.stringify({ ok: false, err: String(e && (e.stack || e.message || e)), results });
+  }
+})();
+</script></body></html>""".encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                super().do_GET()
+
+        _srv258 = _hs258.ThreadingHTTPServer(('127.0.0.1', 0), _G258Handler)
+        _port258 = _srv258.server_address[1]
+        _th258.Thread(target=_srv258.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g258_') as _pd258:
+                _r258 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--window-size=1360,900',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     f'--user-data-dir={_pd258}', '--virtual-time-budget=12000', '--dump-dom',
+                     f'http://127.0.0.1:{_port258}/__g258_e2e.html'],
+                    capture_output=True, text=True, timeout=60
+                )
+            _m258 = re.search(r'<div id="__g258_out__">([\s\S]*?)</div>', _r258.stdout)
+            _res258 = json.loads(_html258.unescape(_m258.group(1))) if _m258 else None
+            if not _res258 or not _res258.get('ok'):
+                g258_issues.append(f"実Chrome E2E G258 失敗: {_res258}")
+        finally:
+            _srv258.shutdown()
+
+    _register_g_e2e(
+        'G258', tags=('flashcards', 'mypage', 'portal', 'dict', 'textbooks'),
+        hints=('join.html', 'auth.js', 'database/class_vocab_data.js', 'js/app.js', 'js/lesson_enhancer.js', 'js/student_ui_i18n.js', 'js/tabito_platform_v2.js', 'index.html', 'app.html', 'mypage.html', 'textbooks.html', 'dictionary.html', 'teacher_dashboard.html'),
+        issues=g258_issues, run_fn=_e2e_run_G258,
+        only_if_static_ok=True,
+        fail_fn=lambda g258_issues=g258_issues: fail("G258: Bランク一括仕上げ（B-1〜B-7・join.html英語化・B-6非公開維持） 実Chrome E2E (FIX-274)", "; ".join(g258_issues[:5])),
+        ok_fn=lambda: ok("G258: Bランク一括仕上げ（B-1ファビコン＆色統一・B-2 join.html英語化・B-3英語UI漏れ根治・B-4語彙タイポ33件・B-5先生クラウド同期・B-6苦手克服/AI会話非公開維持・B-7教材準備中ゲート＆フッター修正） 実Chrome E2E OK (FIX-274)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

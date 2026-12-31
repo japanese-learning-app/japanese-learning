@@ -1648,6 +1648,9 @@
               if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
                 window.dispatchEvent(new CustomEvent('haku-invites-updated', { detail: { invites: nextH } }));
               }
+              if (typeof window !== 'undefined' && window.AppAuth && typeof window.AppAuth.scheduleTeacherPrefsCloudSync === 'function') {
+                window.AppAuth.scheduleTeacherPrefsCloudSync();
+              }
             }
           } catch (_) {}
           backdrop.querySelector('#tv2-inv-url-out').value = res.inviteUrl;

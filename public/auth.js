@@ -1404,6 +1404,13 @@
           if (doc && Array.isArray(doc.teacherNotifications)) {
             this.applyTeacherNotificationsFromCloud(doc.teacherNotifications);
           }
+          if (doc && doc.teacherPrefs && typeof doc.teacherPrefs === 'object') {
+            try {
+              const localPrefs = this.buildLocalTeacherPrefsSnapshot();
+              const mergedPrefs = this.mergeTeacherPrefs(localPrefs, doc.teacherPrefs);
+              this.applyMergedTeacherPrefsToLocal(mergedPrefs);
+            } catch (_) {}
+          }
           const localRoster = this.buildLocalTeacherRosterMap();
           const mergedRoster = this.mergeTeacherRosterMaps(localRoster, cloudRoster);
           const changed = this.applyMergedRosterToLocal(mergedRoster);
@@ -4169,9 +4176,190 @@
         all[String(studentId)] = next;
         localStorage.setItem('haku_teacher_student_notes', JSON.stringify(all));
         this.broadcastAuthSync();
+        this.scheduleTeacherPrefsCloudSync();
         return next;
       } catch (e) {
         return null;
+      }
+    }
+
+    // ---- B-5: 先生メモ・今日の授業予定・ショートカット・発行履歴のクラウド自動同期 (students/haku.teacherPrefs FIX-274) ----
+    buildLocalTeacherPrefsSnapshot() {
+      const readJson = (k, fallback) => {
+        try {
+          const raw = localStorage.getItem(k);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) { return fallback; }
+      };
+      const studentNotes = readJson('haku_teacher_student_notes', {});
+      const todayLessons = readJson('haku_teacher_today_lessons_v1', []);
+      const shortcuts = readJson('haku_teacher_mypage_shortcuts_v1', []);
+      const issuedInvites = readJson('haku_teacher_issued_invites_v1', []);
+      const personalNotes = localStorage.getItem('haku_teacher_mypage_notes_v1') || '';
+      const updatedAt = Number(localStorage.getItem('haku_teacher_prefs_updated_at') || 0);
+      return {
+        studentNotes: (studentNotes && typeof studentNotes === 'object' && !Array.isArray(studentNotes)) ? studentNotes : {},
+        todayLessons: Array.isArray(todayLessons) ? todayLessons.slice(0, 30) : [],
+        shortcuts: Array.isArray(shortcuts) ? shortcuts.slice(0, 20) : [],
+        issuedInvites: Array.isArray(issuedInvites) ? issuedInvites.slice(0, 40) : [],
+        personalNotes: String(personalNotes || '').slice(0, 8000),
+        updatedAt
+      };
+    }
+
+    mergeTeacherPrefs(localP, cloudP) {
+      const lp = (localP && typeof localP === 'object') ? localP : {};
+      const cp = (cloudP && typeof cloudP === 'object') ? cloudP : {};
+      const lTs = Number(lp.updatedAt || 0);
+      const cTs = Number(cp.updatedAt || 0);
+
+      // 1. Per-student notes: keep newer updatedAt per studentId
+      const mergedNotes = {};
+      const lNotes = (lp.studentNotes && typeof lp.studentNotes === 'object') ? lp.studentNotes : {};
+      const cNotes = (cp.studentNotes && typeof cp.studentNotes === 'object') ? cp.studentNotes : {};
+      const allSids = new Set([...Object.keys(cNotes), ...Object.keys(lNotes)]);
+      allSids.forEach((sid) => {
+        const ln = lNotes[sid];
+        const cn = cNotes[sid];
+        if (ln && !cn) mergedNotes[sid] = ln;
+        else if (cn && !ln) mergedNotes[sid] = cn;
+        else if (ln && cn) {
+          const lt = Date.parse(ln.updatedAt || '') || 0;
+          const ct = Date.parse(cn.updatedAt || '') || 0;
+          mergedNotes[sid] = lt >= ct ? ln : cn;
+        }
+      });
+
+      // 2. Shortcuts, todayLessons, issuedInvites, personalNotes:
+      //    When one side has a newer explicit edit timestamp, honor it (so intentional deletions sync);
+      //    when both sides are uninitialized (lTs === 0 && cTs === 0), union-merge safely to prevent first-sync data loss.
+      const preferLocal = (lTs > cTs) || (lTs === cTs && lTs > 0);
+      const mergeLessonsUnion = (la, ca, maxLen) => {
+        const byKey = new Map();
+        [...la, ...ca].forEach((it) => {
+          if (!it || typeof it !== 'object') return;
+          const k = String(it.id || `${it.date || ''}_${it.time || ''}_${it.student || ''}`);
+          if (!byKey.has(k)) byKey.set(k, it);
+        });
+        return Array.from(byKey.values()).slice(0, maxLen);
+      };
+      const pickLessons = (lArr, cArr, maxLen) => {
+        const la = Array.isArray(lArr) ? lArr : [];
+        const ca = Array.isArray(cArr) ? cArr : [];
+        if (lTs === 0 && cTs === 0) return mergeLessonsUnion(la, ca, maxLen);
+        if (lTs === 0 && cTs > 0) return ca.length ? ca.slice(0, maxLen) : la.slice(0, maxLen);
+        if (cTs === 0 && lTs > 0) return la.length ? la.slice(0, maxLen) : ca.slice(0, maxLen);
+        return (preferLocal ? la : ca).slice(0, maxLen);
+      };
+      const pickShortcuts = (lArr, cArr, maxLen) => {
+        const la = Array.isArray(lArr) ? lArr : [];
+        const ca = Array.isArray(cArr) ? cArr : [];
+        if (lTs === 0 && cTs === 0) return Array.from(new Set([...la, ...ca])).slice(0, maxLen);
+        if (lTs === 0 && cTs > 0) return ca.slice(0, maxLen);
+        if (cTs === 0 && lTs > 0) return la.slice(0, maxLen);
+        return (preferLocal ? la : ca).slice(0, maxLen);
+      };
+      const mergedInvites = (() => {
+        const byKey = new Map();
+        const addAll = (arr) => (Array.isArray(arr) ? arr : []).forEach((it) => {
+          if (!it || typeof it !== 'object') return;
+          const k = String(it.code || it.token || it.url || it.id || JSON.stringify(it));
+          if (!byKey.has(k)) byKey.set(k, it);
+        });
+        if (preferLocal) { addAll(lp.issuedInvites); addAll(cp.issuedInvites); }
+        else { addAll(cp.issuedInvites); addAll(lp.issuedInvites); }
+        return Array.from(byKey.values()).slice(0, 40);
+      })();
+
+      return {
+        studentNotes: mergedNotes,
+        todayLessons: pickLessons(lp.todayLessons, cp.todayLessons, 30),
+        shortcuts: pickShortcuts(lp.shortcuts, cp.shortcuts, 20),
+        issuedInvites: mergedInvites,
+        personalNotes: (lTs === 0 && cTs > 0) ? String(cp.personalNotes || '') : (preferLocal ? String(lp.personalNotes || '') : String(cp.personalNotes || lp.personalNotes || '')),
+        updatedAt: Math.max(lTs, cTs)
+      };
+    }
+
+    applyMergedTeacherPrefsToLocal(merged) {
+      if (!merged || typeof merged !== 'object') return false;
+      try {
+        localStorage.setItem('haku_teacher_student_notes', JSON.stringify(merged.studentNotes || {}));
+        localStorage.setItem('haku_teacher_today_lessons_v1', JSON.stringify(Array.isArray(merged.todayLessons) ? merged.todayLessons : []));
+        localStorage.setItem('haku_teacher_mypage_shortcuts_v1', JSON.stringify(Array.isArray(merged.shortcuts) ? merged.shortcuts : []));
+        localStorage.setItem('haku_teacher_issued_invites_v1', JSON.stringify(Array.isArray(merged.issuedInvites) ? merged.issuedInvites : []));
+        if (typeof merged.personalNotes === 'string' && merged.personalNotes) {
+          localStorage.setItem('haku_teacher_mypage_notes_v1', merged.personalNotes);
+        }
+        if (merged.updatedAt) {
+          localStorage.setItem('haku_teacher_prefs_updated_at', String(merged.updatedAt));
+        }
+        if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+          try { window.dispatchEvent(new CustomEvent('haku-teacher-prefs-synced', { detail: merged })); } catch (_) {}
+        }
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    scheduleTeacherPrefsCloudSync() {
+      try { localStorage.setItem('haku_teacher_prefs_updated_at', String(Date.now())); } catch (_) {}
+      if (isCloudSyncBlocked() || !this.hasTeacherSession()) return;
+      if (this._teacherPrefsSyncTimer) clearTimeout(this._teacherPrefsSyncTimer);
+      this._teacherPrefsSyncTimer = setTimeout(() => {
+        this._teacherPrefsSyncTimer = null;
+        this.syncTeacherPrefsToCloud().catch(() => {});
+      }, 900);
+    }
+
+    async syncTeacherPrefsToCloud() {
+      if (isCloudSyncBlocked() || !this.hasTeacherSession()) {
+        return { ok: true, skipped: true };
+      }
+      const token = await this.getTeacherRestIdToken();
+      if (!token) return { ok: false, reason: 'NO_TEACHER_TOKEN' };
+      const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/haku`;
+      let cloudPrefs = {};
+      let preReadOk = false;
+      try {
+        const getResp = await authFetch(baseUrl, {
+          method: 'GET',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (getResp && getResp.ok) {
+          preReadOk = true;
+          const doc = fromFsDoc(await getResp.json());
+          if (doc && doc.teacherPrefs && typeof doc.teacherPrefs === 'object') {
+            cloudPrefs = doc.teacherPrefs;
+          }
+        } else if (getResp && getResp.status === 404) {
+          preReadOk = true;
+        }
+      } catch (_) {}
+      if (!preReadOk) return { ok: false, reason: 'PRE_MERGE_READ_FAILED' };
+
+      const localPrefs = this.buildLocalTeacherPrefsSnapshot();
+      const merged = this.mergeTeacherPrefs(localPrefs, cloudPrefs);
+      merged.updatedAt = Math.max(Number(merged.updatedAt || 0), Date.now());
+      this.applyMergedTeacherPrefsToLocal(merged);
+
+      try {
+        const patchResp = await authFetch(`${baseUrl}?updateMask.fieldPaths=teacherPrefs`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            fields: {
+              teacherPrefs: toFsValue(merged)
+            }
+          })
+        });
+        return (patchResp && patchResp.ok) ? { ok: true } : { ok: false, reason: `HTTP_${patchResp ? patchResp.status : 'ERR'}` };
+      } catch (err) {
+        return { ok: false, reason: (err && err.message) || 'PREFS_PATCH_ERROR' };
       }
     }
 

@@ -6112,7 +6112,7 @@
     if (Array.isArray(activeDeck)) activeDeck.forEach(applyOne);
   }
 
-  const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_4414598321';
+  const CURRENT_DATA_VERSION = 'v67_permanent_future_word_protection_v71_romaji_loop_6582815006';
 
   function loadFlashcardLangPack(lang) {
     if (!lang || lang === 'ja') return Promise.resolve(null);
@@ -7239,7 +7239,7 @@
         en: 'A: Obeying the law as a social rule is very important.<br/>B: Yes, we should always act in accordance with the law.',
         zh_TW: 'A: 遵守法律作為社會規則是非常重要的。<br/>B: 是的，無論在任何情況下都應當依據法律行事。',
         zh_CN: 'A: 遵守法律作为社会规则是非常重要的。<br/>B: 是的，无论在任何情况下都应当依据法律行事。',
-        ko: 'A: 사회 규칙으로서 법률을 지키는 것은 매우重要합니다.<br/>B: 네, 어떤 경우라도 법률에 근거해 행동해야 하죠.',
+        ko: 'A: 사회 규칙으로서 법률을 지키는 것은 매우 중요합니다.<br/>B: 네, 어떤 경우라도 법률에 근거해 행동해야 하죠.',
         zh_HK: 'A: 遵守法律作為社會規則係非常重要嘅。<br/>B: 係呀，無論任何情況下都應該根據法律行事。',
         fr: 'A: Il est essentiel de respecter la loi comme règle sociale.<br/>B: Oui, nous devons toujours agir conformément à la loi.'
       },

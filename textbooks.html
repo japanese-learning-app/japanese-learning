@@ -5,6 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>教材 | 日本語学習アプリ</title>
+<link rel="icon" type="image/svg+xml" href="images/tabito_favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
@@ -860,6 +861,47 @@
     cursor: pointer;
   }
   .catalog-search-jump button:hover { background: #283655; color: #FFFFFF; }
+  .catalog-cs-notice {
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 14px;
+    background: #F4F7FC;
+    border: 1px solid #C8D6EA;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: #283655;
+    font-weight: 700;
+  }
+  .catalog-cs-notice button {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid #C8D6EA;
+    background: #FFFFFF;
+    color: #4D648D;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .detail-mini-search {
+    height: 32px;
+    min-width: 140px;
+    max-width: 220px;
+    width: 100%;
+    padding: 0 10px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 0.78rem;
+    outline: none;
+  }
+  .detail-mini-search:focus { border-color: var(--primary); }
 
   /* 基礎ステップ(78) 選択時の基礎テキスト一覧（Pre-Stage〜Stage 14 全78レッスン・JLPT非混入 FIX-174） */
   .catalog-basic-list {
@@ -1057,6 +1099,7 @@
       </div>
     </div>
 
+    <div id="catalog-coming-soon-notice" class="catalog-cs-notice" style="display:none;"></div>
     <div id="catalog-grid" class="catalog-grid"></div>
     <div id="catalog-basic-list" class="catalog-basic-list is-hidden-view"></div>
     <div id="catalog-search-jump" class="catalog-search-jump" style="display:none;"></div>
@@ -1067,6 +1110,7 @@
     <div class="detail-back-bar">
       <button type="button" id="btn-back-to-catalog" class="btn-back-catalog" onclick="backToCatalog()">← 教材トップへ戻る</button>
       <div class="detail-mini-tools">
+        <input id="detail-mini-search" class="detail-mini-search" type="search" oninput="onDetailMiniSearchInput(this.value)" placeholder="Search lessons..." aria-label="Search lessons">
         <button type="button" id="btn-detail-fav-only" class="detail-mini-fav" style="display:none;" onclick="toggleFavOnly()">★ お気に入りのみ</button>
         <span id="detail-back-ctx" class="detail-back-ctx"></span>
       </div>
@@ -1116,7 +1160,7 @@
   <div class="app-modal" role="dialog" aria-modal="true" aria-labelledby="fc-modal-title">
     <div class="sm-head">
       <h3 id="fc-modal-title">連動フラッシュカード一覧</h3>
-      <button class="drawer-close" onclick="closeFcModal()">閉じる ✕</button>
+      <button id="fc-modal-close-btn" class="drawer-close" onclick="closeFcModal()">閉じる ✕</button>
     </div>
     <div class="sm-body" id="fc-modal-body"></div>
   </div>
@@ -1127,7 +1171,7 @@
   <div class="app-modal" role="dialog" aria-modal="true" aria-labelledby="topic-modal-title">
     <div class="sm-head">
       <h3 id="topic-modal-title">トークテーマ</h3>
-      <button class="drawer-close" onclick="closeTopicModal()">閉じる ✕</button>
+      <button id="topic-modal-close-btn" class="drawer-close" onclick="closeTopicModal()">閉じる ✕</button>
     </div>
     <div class="sm-body" id="topic-modal-body"></div>
   </div>
@@ -1186,7 +1230,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
-<script src="auth.js?v=6082683026"></script>
+<script src="auth.js?v=2201527026"></script>
 <script src="user_progress.js?v=4964088950"></script>
 
 <script>
@@ -3865,15 +3909,19 @@ function renderCatalogIcon(key) {
   `);
 }
 
+const COMING_SOON_CATS = ['daily', 'travel', 'discussion'];
+const isBlockedComingSoonUrlCat = !!(urlCat && COMING_SOON_CATS.includes(urlCat));
+
 let state = {
   lang: (urlLang && UI[urlLang]) ? urlLang : (UI[savedLang] ? savedLang : 'en'),
-  viewMode: (urlCat || urlStage || urlLv) ? 'detail' : 'catalog',
+  viewMode: (!isBlockedComingSoonUrlCat && (urlCat || urlStage || urlLv)) ? 'detail' : 'catalog',
   catalogLevel: 'all',
   catalogCat: 'all',
+  comingSoonNoticeCat: isBlockedComingSoonUrlCat ? urlCat : '',
   jlptOnly: false,
-  cat: (urlCat && ['basic','daily','travel','discussion'].includes(urlCat)) ? urlCat : 'basic',
+  cat: (!isBlockedComingSoonUrlCat && urlCat && ['basic','daily','travel','discussion'].includes(urlCat)) ? urlCat : 'basic',
   level: (urlLv && ['all','pre','n5','n4','n3','n2','n1'].includes(urlLv)) ? urlLv : 'all',
-  stageFilter: urlStage || '',
+  stageFilter: isBlockedComingSoonUrlCat ? '' : (urlStage || ''),
   favOnly: false,
   persona: VALID_PERSONAS.includes(urlPersona) ? urlPersona : (VALID_PERSONAS.includes(savedPersona) ? savedPersona : 'student'),
   expandedStages: {}
@@ -4005,6 +4053,23 @@ function onCatalogSearchInput() {
   renderCatalogHome(state.lang === 'ja');
 }
 
+function onDetailMiniSearchInput(val) {
+  const dInp = document.getElementById('search-input');
+  if (dInp) dInp.value = val || '';
+  render();
+}
+
+function dismissComingSoonNotice() {
+  state.comingSoonNoticeCat = '';
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.delete('cat');
+    u.searchParams.delete('stage');
+    history.replaceState(null, '', u.toString());
+  } catch (e) {}
+  render();
+}
+
 function openCatalogSearchInDetail() {
   if (state.catalogCat === 'basic') {
     renderCatalogHome(state.lang === 'ja');
@@ -4012,11 +4077,14 @@ function openCatalogSearchInDetail() {
   }
   const cInp = document.getElementById('catalog-search-input');
   const dInp = document.getElementById('search-input');
+  const mInp = document.getElementById('detail-mini-search');
   const val = cInp ? cInp.value : '';
   if (dInp) dInp.value = val;
+  if (mInp) mInp.value = val;
   state.viewMode = 'detail';
   state.jlptOnly = false;
-  state.cat = (state.catalogCat && state.catalogCat !== 'all') ? state.catalogCat : 'basic';
+  // 準備中カテゴリ(daily/travel/discussion)選択中の検索でも、公開中の基礎ステップ(78課)を安全に検索する (FIX-274)
+  state.cat = (state.catalogCat && state.catalogCat !== 'all' && !COMING_SOON_CATS.includes(state.catalogCat)) ? state.catalogCat : 'basic';
   state.level = state.catalogLevel || 'all';
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4178,6 +4246,18 @@ function renderCatalogHome(isJa) {
   }
 
   const q = ((cInp && cInp.value) || '').trim().toLowerCase();
+  const csNoticeEl = document.getElementById('catalog-coming-soon-notice');
+  if (csNoticeEl) {
+    if (state.comingSoonNoticeCat) {
+      const csCard = CATALOG_COURSES.find(c => c.key === state.comingSoonNoticeCat);
+      const csName = csCard ? (isJa ? csCard.titleJa : csCard.titleEn) : state.comingSoonNoticeCat;
+      csNoticeEl.style.display = 'flex';
+      csNoticeEl.innerHTML = `<span>${isJa ? `「${escChw(csName)}」コースは現在準備中です。公開中の基礎ステップ（全78レッスン）・JLPT文法・ビジネス敬語をご利用ください。` : `"${escChw(csName)}" is Coming Soon. Explore the live Basic Steps (78 Lessons), JLPT Grammar, or Business & Keigo courses below.`}</span><button type="button" onclick="dismissComingSoonNotice()">${isJa ? '閉じる' : 'Dismiss'}</button>`;
+    } else {
+      csNoticeEl.style.display = 'none';
+      csNoticeEl.innerHTML = '';
+    }
+  }
   const grid = document.getElementById('catalog-grid');
   const basicListEl = document.getElementById('catalog-basic-list');
   const jumpEl = document.getElementById('catalog-search-jump');
@@ -4342,6 +4422,13 @@ function setPersona(p) {
 function setLang(l) {
   state.lang = UI[l] ? l : 'en';
   try { localStorage.setItem('jp_preview_lang', state.lang); } catch(e) {}
+  try {
+    if (window.AppAuth && typeof window.AppAuth.setUiLang === 'function') {
+      window.AppAuth.setUiLang(state.lang);
+    } else {
+      localStorage.setItem('haku_ui_lang', state.lang);
+    }
+  } catch(e) {}
   renderSettingsModal();
   render();
 }
@@ -4356,8 +4443,9 @@ function renderFcLinksHtml(fcText) {
   }
   if (!nums.length) return escChw(raw);
   const firstSec = parseInt(nums[0], 10);
+  const isJa = state.lang === 'ja';
   const pills = nums.map(n => { const n1 = parseInt(n, 10); return `<a class="fc-jump-link fc-num-pill" href="index.html?section=${n1}" onclick="event.stopPropagation()">#${escChw(n)}</a>`; }).join(' ');
-  return `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">${pills}<a class="fc-go-btn" href="index.html?section=${firstSec}" onclick="event.stopPropagation()">カードを開く →</a></span>`;
+  return `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">${pills}<a class="fc-go-btn" href="index.html?section=${firstSec}" onclick="event.stopPropagation()">${isJa ? 'カードを開く →' : 'Open Cards →'}</a></span>`;
 }
 
 function openFcModal(stageId) {
@@ -4367,6 +4455,8 @@ function openFcModal(stageId) {
   document.getElementById('fc-modal-title').textContent = isJa
     ? `${st.code} 連動フラッシュカード一覧`
     : `${st.code} Linked Flashcards`;
+  const fcClose = document.getElementById('fc-modal-close-btn');
+  if (fcClose) fcClose.textContent = isJa ? '閉じる ✕' : 'Close ✕';
   const rows = st.lessons.map(l => `
     <div class="fc-modal-row">
       <div class="fc-modal-left">
@@ -4392,11 +4482,14 @@ function openTopicModal(id, title, hint, groupTitle, cat) {
   const isJa = state.lang === 'ja';
   const fav = isFavTopic(id);
   document.getElementById('topic-modal-title').textContent = title;
+  const tClose = document.getElementById('topic-modal-close-btn');
+  if (tClose) tClose.textContent = isJa ? '閉じる ✕' : 'Close ✕';
+  const fallbackHint = isJa ? 'このテーマについて、自分の経験や意見を日本語で話してみましょう。' : 'Share your own experience or opinion on this topic in Japanese.';
   document.getElementById('topic-modal-body').innerHTML = `
     <div style="font-size:0.76rem;font-weight:800;color:var(--text-sub);margin-bottom:10px;">${escChw(groupTitle)}</div>
     <div style="background:#F5F9FF;border:1px solid #D3E2F7;border-radius:0px;padding:13px 15px;margin-bottom:14px;">
       <div style="font-size:0.74rem;font-weight:800;color:var(--primary);margin-bottom:4px;">${isJa ? '使えるフレーズ・会話のヒント' : 'Key Phrase / Speaking Prompt'}</div>
-      <div style="font-family:'Klee One','Noto Sans JP',sans-serif;font-size:0.96rem;font-weight:600;color:var(--text-dark);">${escChw(hint || 'このテーマについて、自分の経験や意見を日本語で話してみましょう。')}</div>
+      <div style="font-family:'Klee One','Noto Sans JP',sans-serif;font-size:0.96rem;font-weight:600;color:var(--text-dark);">${escChw(hint || fallbackHint)}</div>
     </div>
     <div style="background:#FFFDF2;border:1px solid #E7DDA8;border-radius:0px;padding:11px 14px;font-size:0.8rem;color:#5F5019;margin-bottom:16px;">
       <strong>${isJa ? '3ステップ会話ガイド' : '3-Step Live Speaking Flow'}</strong><br>
@@ -4406,7 +4499,7 @@ function openTopicModal(id, title, hint, groupTitle, cat) {
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
       <button type="button" class="fav-filter-btn ${fav ? 'active' : ''}" onclick="toggleFavTopic('${escChw(id)}','${escChw(title)}','${escChw(cat)}','${escChw(groupTitle)}',''); openTopicModal('${escChw(id)}','${escChw(title)}','${escChw(hint)}','${escChw(groupTitle)}','${escChw(cat)}');">
-        ${fav ? '★ お気に入り登録済み' : '☆ お気に入りに追加'}
+        ${fav ? (isJa ? '★ お気に入り登録済み' : '★ Bookmarked') : (isJa ? '☆ お気に入りに追加' : '☆ Bookmark')}
       </button>
       <button type="button" class="btn-open-lesson" onclick="closeTopicModal()">${isJa ? '閉じる' : 'Done'}</button>
     </div>
@@ -4553,6 +4646,14 @@ function render() {
   }
   const backBtnEl = document.getElementById('btn-back-to-catalog');
   if (backBtnEl) backBtnEl.textContent = isJa ? '← 教材トップへ戻る' : '← Back to Materials';
+  const detailMiniSearch = document.getElementById('detail-mini-search');
+  const rawSearchEl = document.getElementById('search-input');
+  if (detailMiniSearch) {
+    detailMiniSearch.placeholder = isJa ? 'レッスンを検索...' : 'Search lessons...';
+    if (rawSearchEl && detailMiniSearch.value !== rawSearchEl.value) {
+      detailMiniSearch.value = rawSearchEl.value;
+    }
+  }
   const detailFavBtn = document.getElementById('btn-detail-fav-only');
   if (detailFavBtn) {
     detailFavBtn.style.display = (state.cat !== 'basic') ? 'inline-flex' : 'none';
@@ -4904,6 +5005,14 @@ window.addEventListener('haku-auth-synced', () => {
     window.UserProgress.syncFromCloud();
   }
   render();
+});
+window.addEventListener('haku-ui-lang-changed', (ev) => {
+  const nl = ev && ev.detail && ev.detail.lang;
+  if (nl && UI[nl] && nl !== state.lang) {
+    state.lang = nl;
+    try { localStorage.setItem('jp_preview_lang', state.lang); } catch(e) {}
+    render();
+  }
 });
 window.addEventListener('storage', (ev) => {
   if (!ev || !ev.key) return;

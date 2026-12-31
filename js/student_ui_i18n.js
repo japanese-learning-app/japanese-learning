@@ -109,6 +109,10 @@
     'Googleで検索': 'Search on Google',
     'さらに読み込む Load more ↓': 'Load more ↓',
     '母国語訳': 'Native Meaning',
+    '発音を聴く Listen': 'Listen',
+    '☆ マイリストに保存': '☆ Save to My List',
+    '★ マイリストから解除': '★ Saved in My List',
+    '見つかった場合は、自動的にこのアプリの辞書へ追加します。': 'If found, it will be automatically added to the built-in dictionary.',
 
     // business_keigo.html
     'ビジネス敬語 実践トレーニング': 'Business Keigo Training',
@@ -351,7 +355,10 @@
     [/^③\s*聴解\s*\(問(\d+)〜問(\d+)\)$/, '3. Listening (Q$1–Q$2)'],
     [/^全(\d+)文章・全(\d+)問\s*総合実戦模試.*$/, '$1 Passages · $2 Questions Full Reading Practice'],
     [/^場面イラスト・音声連動出題.*$/, 'Illustrated Audio Listening Drills (All 5 Exam Sections)'],
-    [/^JLPT\s+(N[1-5])\s+読解実戦道場\s*—.*$/, 'JLPT $1 Reading Practice — Original Pedagogical Passages & Multilingual Explanations']
+    [/^JLPT\s+(N[1-5])\s+読解実戦道場\s*—.*$/, 'JLPT $1 Reading Practice — Original Pedagogical Passages & Multilingual Explanations'],
+    [/^Googleで「(.+)」を検索$/, 'Search "$1" on Google'],
+    [/^🔍\s*「(.+)」をオンライン辞書で検索中…$/, '🔍 Searching online dictionary for "$1"…'],
+    [/^表示:\s*(.+)$/, 'Display: $1']
   ];
 
   const PLACEHOLDER_MAP = {

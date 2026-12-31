@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Japanese Dictionary | 日本語多言語辞書</title>
+<link rel="icon" type="image/svg+xml" href="images/tabito_favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -993,7 +994,7 @@
 </div>
 
 <!-- Load dictionary data -->
-<script src="auth.js?v=6082683026"></script>
+<script src="auth.js?v=2201527026"></script>
 <script src="user_progress.js?v=4964088950"></script>
 <script src="database/dictionary_data.js?v=5868232065"></script>
 <script src="js/smart_dictionary.js?v=1580585047"></script>
@@ -1288,16 +1289,17 @@
       const emptyText = document.getElementById('empty-google-text');
       const emptyTitle = document.querySelector('#empty-state .empty-title');
       const emptySub = document.querySelector('#empty-state .empty-sub');
+      const isEnUi = !!(window.StudentUiI18n && typeof window.StudentUiI18n.isEnglishUi === 'function' && window.StudentUiI18n.isEnglishUi());
       if (emptyBtn && emptyText) {
-        emptyBtn.href = `https://www.google.com/search?q=${encodeURIComponent(currentQuery + ' 意味')}`;
-        emptyText.textContent = `Googleで「${currentQuery}」を検索`;
+        emptyBtn.href = `https://www.google.com/search?q=${encodeURIComponent(currentQuery + (isEnUi ? ' Japanese meaning' : ' 意味'))}`;
+        emptyText.textContent = isEnUi ? `Search "${currentQuery}" on Google` : `Googleで「${currentQuery}」を検索`;
       }
 
       // 自己進化型辞書：未登録の日本語をオンライン辞書から自動取得してアプリ辞書へ自動追加！
       if (window.SmartDictionary && window.SmartDictionary.isSafeJapaneseTerm(rawQ)) {
         const searchToken = ++window._smartDictFetchToken || (window._smartDictFetchToken = 1);
-        if (emptyTitle) emptyTitle.textContent = `🔍 「${rawQ}」をオンライン辞書で検索中…`;
-        if (emptySub) emptySub.textContent = '見つかった場合は、自動的にこのアプリの辞書へ追加します。';
+        if (emptyTitle) emptyTitle.textContent = isEnUi ? `🔍 Searching online dictionary for "${rawQ}"…` : `🔍 「${rawQ}」をオンライン辞書で検索中…`;
+        if (emptySub) emptySub.textContent = isEnUi ? 'If found, it will be automatically added to the built-in dictionary.' : '見つかった場合は、自動的にこのアプリの辞書へ追加します。';
         document.getElementById('empty-state').style.display = 'block';
         window.SmartDictionary.lookupOrFetchAndAdd(rawQ).then(res => {
           if (window._smartDictFetchToken !== searchToken) return;
@@ -1308,24 +1310,24 @@
             document.getElementById('empty-state').style.display = 'none';
             document.getElementById('results-header-row').style.display = 'flex';
             document.getElementById('matched-count').textContent = '1';
-            document.getElementById('query-label').textContent = ` for "${rawQ}" — ✨ アプリの辞書に自動追加しました！`;
+            document.getElementById('query-label').textContent = isEnUi ? ` for "${rawQ}" — ✨ Added to built-in dictionary!` : ` for "${rawQ}" — ✨ アプリの辞書に自動追加しました！`;
             updateResultsLangNote();
             document.getElementById('dict-grid').innerHTML = '';
             loadMore();
           } else {
-            if (emptyTitle) emptyTitle.textContent = '見つかりませんでした (No results found)';
-            if (emptySub) emptySub.textContent = 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
+            if (emptyTitle) emptyTitle.textContent = isEnUi ? 'No results found' : '見つかりませんでした (No results found)';
+            if (emptySub) emptySub.textContent = isEnUi ? 'Check the spelling or try searching in Japanese, English, Romaji, or another language.' : 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
           }
         }).catch(() => {
           if (window._smartDictFetchToken !== searchToken) return;
-          if (emptyTitle) emptyTitle.textContent = '見つかりませんでした (No results found)';
-          if (emptySub) emptySub.textContent = 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
+          if (emptyTitle) emptyTitle.textContent = isEnUi ? 'No results found' : '見つかりませんでした (No results found)';
+          if (emptySub) emptySub.textContent = isEnUi ? 'Check the spelling or try searching in Japanese, English, Romaji, or another language.' : 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
         });
         return;
       }
 
-      if (emptyTitle) emptyTitle.textContent = '見つかりませんでした (No results found)';
-      if (emptySub) emptySub.textContent = 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
+      if (emptyTitle) emptyTitle.textContent = isEnUi ? 'No results found' : '見つかりませんでした (No results found)';
+      if (emptySub) emptySub.textContent = isEnUi ? 'Check the spelling or try searching in Japanese, English, Romaji, or another language.' : 'スペルを確認するか、別の言語（日本語・英語・中国語・かな）で検索してください。';
       document.getElementById('empty-state').style.display = 'block';
       return;
     }
@@ -1341,10 +1343,11 @@
   function updateResultsLangNote() {
     const noteEl = document.getElementById('results-lang-note');
     if (!noteEl) return;
+    const isEnUi = !!(window.StudentUiI18n && typeof window.StudentUiI18n.isEnglishUi === 'function' && window.StudentUiI18n.isEnglishUi());
     const meta = (window.SmartDictionary && window.SmartDictionary.SUPPORTED_LANGS && window.SmartDictionary.SUPPORTED_LANGS[currentDisplayLang])
       ? window.SmartDictionary.SUPPORTED_LANGS[currentDisplayLang]
       : { label: 'English' };
-    noteEl.textContent = `表示: ${meta.label}`;
+    noteEl.textContent = isEnUi ? `Display: ${meta.label}` : `表示: ${meta.label}`;
   }
 
   function loadMore() {
@@ -1551,17 +1554,18 @@
   function updateModalDictMylistBtn() {
     const btn = document.getElementById('modal-save-mylist-btn');
     if (!btn || !currentModalEntry || !window.UserProgress) return;
+    const isEnUi = !!(window.StudentUiI18n && typeof window.StudentUiI18n.isEnglishUi === 'function' && window.StudentUiI18n.isEnglishUi());
     const saved = window.UserProgress.isVocabSaved(currentModalEntry.w);
     if (saved) {
       btn.style.background = '#FFFBEB';
       btn.style.borderColor = '#F59E0B';
       btn.style.color = '#B45309';
-      btn.textContent = '★ マイリストから解除';
+      btn.textContent = isEnUi ? '★ Saved in My List' : '★ マイリストから解除';
     } else {
       btn.style.background = '#FFFFFF';
       btn.style.borderColor = '#C5CEDD';
       btn.style.color = '#2F4066';
-      btn.textContent = '☆ マイリストに保存';
+      btn.textContent = isEnUi ? '☆ Save to My List' : '☆ マイリストに保存';
     }
   }
 
@@ -1738,6 +1742,6 @@
   window.addEventListener('DOMContentLoaded', syncDictHeaderAvatar);
   window.addEventListener('haku-auth-synced', syncDictHeaderAvatar);
 </script>
-<script src="js/student_ui_i18n.js?v=5617598952"></script>
+<script src="js/student_ui_i18n.js?v=9880018506"></script>
 </body>
 </html>

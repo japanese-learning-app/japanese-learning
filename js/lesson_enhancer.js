@@ -335,8 +335,8 @@
       '    <div class="le-na-grid">',
       '      <a class="le-na-link primary" href="' + escHtml(nextHref) + '">' + (ja ? '次のレッスンへ進む →' : 'Next Lesson →') + '</a>',
       '      <a class="le-na-link" href="' + escHtml(fcHref) + '">' + (ja ? '連動フラッシュカードで5分復習 →' : '5-Min Linked Flashcards →') + '</a>',
-      '      <a class="le-na-link" href="../textbooks.html?cat=daily&stage=' + encodeURIComponent(stageCode) + '">' + (ja ? '挑戦してみよう！日常会話 →' : 'Try Daily Conversation →') + '</a>',
-      '      <a class="le-na-link" href="../textbooks.html?cat=travel&stage=' + encodeURIComponent(stageCode) + '">' + (ja ? '挑戦してみよう！旅行と日本生活 →' : 'Try Travel & Japan Life →') + '</a>',
+      '      <a class="le-na-link" href="../textbooks.html">' + (ja ? '全78レッスン一覧を見る →' : 'View All 78 Lessons →') + '</a>',
+      '      <a class="le-na-link" href="../mypage.html?mode=lesson&tab=review">' + (ja ? '授業の復習ノートを見る →' : 'Open Lesson Review Notes →') + '</a>',
       '    </div>',
       '    <div id="le-teacher-guide-mini" class="le-teacher-guide-mini" style="display:none;"></div>',
       '  </div>',
@@ -421,6 +421,14 @@
 
   function initSelectionToolbar() {
     if (document.getElementById('le-sel-toolbar')) return;
+    function isSelUiJa() {
+      try {
+        if (window.AppAuth && typeof window.AppAuth.getUiLang === 'function') {
+          return window.AppAuth.getUiLang() === 'ja';
+        }
+        return isUiJa();
+      } catch (e) { return false; }
+    }
     var bar = document.createElement('div');
     bar.id = 'le-sel-toolbar';
     bar.className = 'haku-sel-toolbar le-no-print';
@@ -433,10 +441,30 @@
     ].join('');
     document.body.appendChild(bar);
 
+    function syncLeToolbarLabels() {
+      var ja = isSelUiJa();
+      var defs = [
+        ['le-btn-dict', ja ? '辞書で調べる' : 'Dictionary', ja ? '辞書' : 'Dict'],
+        ['le-btn-trans', ja ? '翻訳する' : 'Translate', ja ? '翻訳' : 'Trans'],
+        ['le-btn-save', ja ? 'マイリスト保存' : 'Save to My List', ja ? '保存' : 'Save']
+      ];
+      defs.forEach(function (d) {
+        var b = document.getElementById(d[0]);
+        if (!b || b.classList.contains('is-saved')) return;
+        var f = b.querySelector('.haku-lbl-full');
+        var s = b.querySelector('.haku-lbl-short');
+        if (f) f.textContent = d[1];
+        if (s) s.textContent = d[2];
+      });
+    }
+    syncLeToolbarLabels();
+    window.addEventListener('haku-ui-lang-changed', syncLeToolbarLabels);
+    window.addEventListener('haku-auth-synced', syncLeToolbarLabels);
+
     var modal = document.createElement('div');
     modal.id = 'le-dict-modal';
     modal.className = 'le-no-print';
-    modal.innerHTML = '<div class="le-dict-box"><div class="le-dict-head"><strong id="le-dict-word">辞書検索</strong><button type="button" id="le-dict-close" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#FFF;border-radius:999px;padding:3px 10px;cursor:pointer;font-weight:700;">✕</button></div><div class="le-dict-body" id="le-dict-body"></div></div>';
+    modal.innerHTML = '<div class="le-dict-box"><div class="le-dict-head"><strong id="le-dict-word">' + (isSelUiJa() ? '辞書検索' : 'Dictionary') + '</strong><button type="button" id="le-dict-close" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#FFF;border-radius:999px;padding:3px 10px;cursor:pointer;font-weight:700;">✕</button></div><div class="le-dict-body" id="le-dict-body"></div></div>';
     document.body.appendChild(modal);
     modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('show'); });
     document.getElementById('le-dict-close').addEventListener('click', function () { modal.classList.remove('show'); });
@@ -463,6 +491,7 @@
         if (!sel || !sel.rangeCount) { hideBar(); return; }
         var rect = sel.getRangeAt(0).getBoundingClientRect();
         if (rect.width === 0 && rect.height === 0) { hideBar(); return; }
+        syncLeToolbarLabels();
         bar.classList.add('show');
         var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
         var tbW = bar.offsetWidth || (vw <= 640 ? 196 : 330);
@@ -532,18 +561,20 @@
         ensureSmartDictLoaded(doSave);
       }
       var btn = document.getElementById('le-btn-save');
+      var ja = isSelUiJa();
       var prev = btn.innerHTML;
       btn.classList.add('is-saved');
-      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="haku-lbl-full">保存しました</span><span class="haku-lbl-short">保存済</span>';
-      setTimeout(function () { btn.classList.remove('is-saved'); btn.innerHTML = prev; hideBar(); }, 900);
+      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="haku-lbl-full">' + (ja ? '保存しました' : 'Saved') + '</span><span class="haku-lbl-short">' + (ja ? '保存済' : 'Saved') + '</span>';
+      setTimeout(function () { btn.classList.remove('is-saved'); btn.innerHTML = prev; syncLeToolbarLabels(); hideBar(); }, 900);
     });
 
     document.getElementById('le-btn-dict').addEventListener('click', function () {
       if (!currentWord) return;
       var w = currentWord;
+      var ja = isSelUiJa();
       hideBar();
       document.getElementById('le-dict-word').textContent = w;
-      document.getElementById('le-dict-body').innerHTML = '<div style="color:#4D648D;">辞書を検索中...</div>';
+      document.getElementById('le-dict-body').innerHTML = '<div style="color:#4D648D;">' + (ja ? '辞書を検索中...' : 'Searching dictionary...') + '</div>';
       modal.classList.add('show');
       ensureSmartDictLoaded(function () {
         var sd = window.SmartDictionary;
@@ -573,12 +604,12 @@
           }
           var lid = getLessonIdFromPath() || 'Textbook';
           var html = '';
-          if (reading) html += '<div style="font-size:0.8rem;color:#007396;font-weight:700;margin-bottom:4px;">読み：' + escHtml(reading) + '</div>';
+          if (reading) html += '<div style="font-size:0.8rem;color:#007396;font-weight:700;margin-bottom:4px;">' + (ja ? '読み：' : 'Reading: ') + escHtml(reading) + '</div>';
           if (meaning) html += '<div style="font-size:0.94rem;font-weight:700;margin-bottom:12px;line-height:1.55;">' + escHtml(meaning) + '</div>';
-          else html += '<div style="font-size:0.84rem;color:#4D648D;margin-bottom:12px;">内蔵辞書に詳細が見つかりませんでした。下のリンクから検索・保存できます。</div>';
+          else html += '<div style="font-size:0.84rem;color:#4D648D;margin-bottom:12px;">' + (ja ? '内蔵辞書に詳細が見つかりませんでした。下のリンクから検索・保存できます。' : 'No details found in the built-in dictionary. Open the full dictionary below to check.') + '</div>';
           html += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;">'
-            + '<button type="button" id="le-dict-save-btn" style="background:#FDF2F5;color:#B8596E;border:1px solid #F0CDD6;border-radius:8px;padding:7px 14px;font-weight:800;cursor:pointer;">★ マイリストに保存</button>'
-            + '<a href="../dictionary.html?q=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" style="font-size:0.78rem;font-weight:800;color:#283655;">多言語辞書で詳しく見る →</a>'
+            + '<button type="button" id="le-dict-save-btn" style="background:#FDF2F5;color:#B8596E;border:1px solid #F0CDD6;border-radius:8px;padding:7px 14px;font-weight:800;cursor:pointer;">' + (ja ? '★ マイリストに保存' : '★ Save to My List') + '</button>'
+            + '<a href="../dictionary.html?q=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" style="font-size:0.78rem;font-weight:800;color:#283655;">' + (ja ? '多言語辞書で詳しく見る →' : 'View in Full Dictionary →') + '</a>'
             + '</div>';
           document.getElementById('le-dict-body').innerHTML = html;
           var sb = document.getElementById('le-dict-save-btn');
@@ -587,12 +618,12 @@
               if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
                 window.UserProgress.addSavedVocab({ word: w, reading: reading || w, meaning: meaning || '', level: 'Lesson ' + lid, source: 'textbook' });
               }
-              sb.textContent = '✓ マイリストに保存しました';
+              sb.textContent = ja ? '✓ マイリストに保存しました' : '✓ Saved to My List';
               sb.disabled = true;
             });
           }
         }).catch(function () {
-          document.getElementById('le-dict-body').innerHTML = '<a href="../dictionary.html?q=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" style="font-weight:800;color:#283655;">多言語辞書で「' + escHtml(w) + '」を開く →</a>';
+          document.getElementById('le-dict-body').innerHTML = '<a href="../dictionary.html?q=' + encodeURIComponent(w) + '" target="_blank" rel="noopener" style="font-weight:800;color:#283655;">' + (ja ? '多言語辞書で「' + escHtml(w) + '」を開く →' : 'Open "' + escHtml(w) + '" in Full Dictionary →') + '</a>';
         });
       });
     });

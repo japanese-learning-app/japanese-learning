@@ -15,11 +15,11 @@ window.CLASS_VOCAB_DATA = [
     "example": {
       "ja": "A: ピアノをひくのがとてもお<ruby>上手<rt>じょうず</rt></ruby>ですね！<br/>B: ありがとうございます。<ruby>子供<rt>こども</rt></ruby>の<ruby>頃<rt>ころ</rt></ruby>から<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>しています。",
       "en": "A: You are very good at playing the piano!<br/>B: Thank you. I've been practicing every day since I was a child.",
-      "zh_TW": "A：你鋼琴彈得很好！<br/>乙：謝謝。我從小就每天練習。",
-      "zh_CN": "A：你钢琴弹得很好！<br/>乙：谢谢。我从小就每天练习。",
-      "ko": "A: 피아노를 잡는 것이 매우 좋네요!<br/>B: 감사합니다. 어린 시절부터 매일 연습하고 있습니다.",
-      "zh_HK": "A：你鋼琴彈得很好！<br/>乙：謝謝。我從小就每天練習。",
-      "fr": "R : Vous jouez très bien du piano !<br/>B : Merci. Je pratique tous les jours depuis que je suis enfant."
+      "zh_TW": "A：你鋼琴彈得很好！<br/>B：謝謝。我從小就每天練習。",
+      "zh_CN": "A：你钢琴弹得很好！<br/>B：谢谢。我从小就每天练习。",
+      "ko": "A: 피아노를 정말 잘 치시네요!<br/>B: 감사합니다. 어린 시절부터 매일 연습하고 있습니다.",
+      "zh_HK": "A：你鋼琴彈得很好！<br/>B：謝謝。我從小就每天練習。",
+      "fr": "A : Vous jouez très bien du piano !<br/>B : Merci. Je pratique tous les jours depuis que je suis enfant."
     },
     "related": "ピアノをひく（授業の重要表現）",
     "studentId": "0012"
@@ -148,7 +148,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：狗坐得很乖。<br/>B：是的，她是个聪明的女孩，很认真地听别人说的话。",
       "ko": "A : 강아지, 매우 이점에 앉아 있네요.<br/>B: 그래, 말씀하신 것을 확실히 들어주는 이점인 아이입니다.",
       "zh_HK": "A：狗坐得很乖。<br/>B：是的，她是個聰明的女孩，很認真地聽別人說的話。",
-      "fr": "R : Le chien est assis très intelligemment.<br/>B : Oui, c'est une fille intelligente qui écoute attentivement ce qu'on lui dit."
+      "fr": "A : Le chien est assis très intelligemment.<br/>B : Oui, c'est une fille intelligente qui écoute attentivement ce qu'on lui dit."
     },
     "related": "お利口（授業の重要表現）",
     "studentId": "0012"
@@ -198,7 +198,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：每天早上乘坐拥挤的火车真的很困难。<br/>B：是的，呼吸困难，每天都让我很累。",
       "ko": "A: 매일 아침의 만원 열차를 타는 것은 정말 힘들군요.<br/>B: 그래, 답답하고 매일 그냥 피곤해.",
       "zh_HK": "A：每天早上搭乘擁擠的火車真的很困難。<br/>B：是的，呼吸困難，每天都讓我很累。",
-      "fr": "R : C'est vraiment difficile de prendre un train bondé chaque matin.<br/>B : Oui, c'est difficile de respirer et ça me fatigue tous les jours."
+      "fr": "A : C'est vraiment difficile de prendre un train bondé chaque matin.<br/>B : Oui, c'est difficile de respirer et ça me fatigue tous les jours."
     },
     "related": "まんいんでんしゃ（授業の重要表現）",
     "studentId": "0012"
@@ -244,11 +244,11 @@ window.CLASS_VOCAB_DATA = [
     "example": {
       "ja": "A: お<ruby>料理<rt>りょうり</rt></ruby>は<ruby>味<rt>あじ</rt></ruby>はもちろん、<ruby>見た目<rt>みため</rt></ruby>もとても<ruby>大切<rt>たいせつ</rt></ruby>ですね。<br/>B: そうですね！<ruby>見た目<rt>みため</rt></ruby>が<ruby>華<rt>はな</rt></ruby>やかだと<ruby>食欲<rt>しょくよく</rt></ruby>も<ruby>湧<rt>わ</rt></ruby>きますよね。",
       "en": "A: When it comes to food, not only the taste but also the appearance is very important.<br/>B: Yes! If it looks gorgeous, it will increase your appetite.",
-      "zh_TW": "A：對於食物來說，不僅味道很重要，外觀也很重要。<br/>乙：是的！如果它看起來很華麗，它會增加你的食慾。",
-      "zh_CN": "A：对于食物来说，不仅味道很重要，外观也很重要。<br/>乙：是的！如果它看起来很华丽，它会增加你的食欲。",
+      "zh_TW": "A：對於食物來說，不僅味道很重要，外觀也很重要。<br/>B：是的！如果它看起來很華麗，它會增加你的食慾。",
+      "zh_CN": "A：对于食物来说，不仅味道很重要，外观也很重要。<br/>B：是的！如果它看起来很华丽，它会增加你的食欲。",
       "ko": "A: 요리는 맛은 물론, 외형도 매우 중요하네요.<br/>B: 맞아요! 외형이 화려하다면 식욕도 솟아요.",
-      "zh_HK": "A：對於食物來說，不僅味道很重要，外觀也很重要。<br/>乙：是的！如果它看起來很華麗，它會增加你的食慾。",
-      "fr": "R : Lorsqu’il s’agit de nourriture, non seulement le goût mais aussi l’apparence sont très importants.<br/>B : Oui ! Si c’est magnifique, cela augmentera votre appétit."
+      "zh_HK": "A：對於食物來說，不僅味道很重要，外觀也很重要。<br/>B：是的！如果它看起來很華麗，它會增加你的食慾。",
+      "fr": "A : Lorsqu’il s’agit de nourriture, non seulement le goût mais aussi l’apparence sont très importants.<br/>B : Oui ! Si c’est magnifique, cela augmentera votre appétit."
     },
     "related": "みため（授業の重要表現）",
     "studentId": "0012"
@@ -835,7 +835,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：我想要一间日式旅馆的安静的日式房间。<br/>B：是的，我们在充满榻榻米香味的日式房间里舒展一下腿，放松一下吧。",
       "ko": "A: 여관의 방은 차분한 일본식 방이 좋네요.<br/>B: 그래, 다다미의 향기가 나는 일본식 방에서 다리를 펴고 편히 쉬자.",
       "zh_HK": "A：我想要一間日式旅館的安靜的日式房間。<br/>B：是的，我們在充滿榻榻米香味的日式房間裡舒展一下腿，放鬆一下吧。",
-      "fr": "R : Je voudrais une chambre calme de style japonais dans un ryokan.<br/>B : Oui, dégourdons-nous les jambes et détendons-nous dans la salle de style japonais au parfum de tatami."
+      "fr": "A : Je voudrais une chambre calme de style japonais dans un ryokan.<br/>B : Oui, dégourdons-nous les jambes et détendons-nous dans la salle de style japonais au parfum de tatami."
     },
     "related": "わしつ（授業の重要表現）",
     "studentId": "0012"
@@ -1161,7 +1161,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：这部动漫的主题曲是一首非常流行的歌曲！<br/>B：是的，我每天上学的时候都会听这首主题曲。",
       "ko": "A: 이 애니메이션의 주제가, 매우 인기가 있어 좋은 곡이군요!<br/>B: 예, 매일 등교할 때 이 주제가를 듣고 있습니다.",
       "zh_HK": "A：這部動漫的主題曲是一首非常流行的歌曲！<br/>B：是的，我每天上學的時候都會聽這首主題曲。",
-      "fr": "R : La chanson thème de cet anime est une chanson très populaire et géniale !<br/>B : Oui, j'écoute cette chanson thème tous les jours quand je vais à l'école."
+      "fr": "A : La chanson thème de cet anime est une chanson très populaire et géniale !<br/>B : Oui, j'écoute cette chanson thème tous les jours quand je vais à l'école."
     },
     "related": "しゅだいか（授業の重要表現）",
     "studentId": "0012"
@@ -1211,7 +1211,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：已经是深夜了。你很快就要睡觉了吗？<br/>B：是的，明天一早，我就去睡觉了。晚安。",
       "ko": "A: 벌써 밤 늦네요. 곧 자러 갈까요?<br/>B: 그래, 내일은 아침이 빠르기 때문에 이미 자러 갈거야. 잘자.",
       "zh_HK": "A：已經是深夜了。你很快就要睡覺了嗎？<br/>B：是的，明天一早，我就去睡了。晚安。",
-      "fr": "R : Il est déjà tard dans la nuit. Tu vas bientôt te coucher ?<br/>B : Oui, il est tôt demain matin, donc je vais déjà me coucher. bonne nuit."
+      "fr": "A : Il est déjà tard dans la nuit. Tu vas bientôt te coucher ?<br/>B : Oui, il est tôt demain matin, donc je vais déjà me coucher. bonne nuit."
     },
     "related": "ねます（授業の重要表現）",
     "studentId": "0012"
@@ -1236,7 +1236,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：从这里到机场需要多长时间？<br/>B：坐火车大约需要一个半小时。",
       "ko": "A: 여기에서 공항까지 얼마나 걸립니까?<br/>B: 기차로 대략 1시간 반 정도 시간이 걸릴거에요.",
       "zh_HK": "A：從這裡到機場要多久？<br/>B：搭火車大約需要一個半小時​​。",
-      "fr": "R : Combien de temps faut-il pour aller d'ici à l'aéroport ?<br/>B : Cela prend environ une heure et demie en train."
+      "fr": "A : Combien de temps faut-il pour aller d'ici à l'aéroport ?<br/>B : Cela prend environ une heure et demie en train."
     },
     "related": "かかる—時間が（授業の重要表現）",
     "studentId": "0012"
@@ -1815,7 +1815,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：秋天来了，我想吃红薯，又甜又好吃。<br/>B：是啊，刚出炉的红薯又松又好吃。",
       "ko": "A: 가을이 되면 달고 맛있는 고구마를 먹고 싶어지네요.<br/>B: 그래, 갓 구운 고구마는 허크 훅하고 최고군요.",
       "zh_HK": "A：秋天來了，我想吃地瓜，又甜又好吃。<br/>B：是啊，剛出爐的蕃薯又鬆又好吃。",
-      "fr": "R : Quand l'automne arrive, je veux manger des patates douces, qui sont sucrées et délicieuses.<br/>B : Oui, les patates douces fraîchement cuites sont si moelleuses et délicieuses."
+      "fr": "A : Quand l'automne arrive, je veux manger des patates douces, qui sont sucrées et délicieuses.<br/>B : Oui, les patates douces fraîchement cuites sont si moelleuses et délicieuses."
     },
     "related": "サツマイモ（授業の重要表現）",
     "studentId": "0012"
@@ -2141,10 +2141,10 @@ window.CLASS_VOCAB_DATA = [
     "example": {
       "ja": "A: <ruby>夕飯<rt>ゆうはん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>として、<ruby>先<rt>さき</rt></ruby>にご<ruby>飯<rt>はん</rt></ruby>を<ruby>炊<rt>た</rt></ruby>いておいてくれますか？<br/>B: わかった！お<ruby>米<rt>こめ</rt></ruby>を<ruby>研<rt>と</rt></ruby>いで3<ruby>合<rt>ごう</rt></ruby>のご<ruby>飯<rt>はん</rt></ruby>を<ruby>炊<rt>た</rt></ruby>いておくね。",
       "en": "A: Can you cook the rice first to prepare for dinner?<br/>B: Got it! Wash the rice and cook 3 cups of rice.",
-      "zh_TW": "A: 你能先煮飯準備晚餐嗎？<br/>乙：明白了！將米洗淨，煮3杯米。",
-      "zh_CN": "A: 你能先煮米饭准备晚饭吗？<br/>乙：明白了！将米洗净，煮3杯米。",
+      "zh_TW": "A: 你能先煮飯準備晚餐嗎？<br/>B：明白了！將米洗淨，煮3杯米。",
+      "zh_CN": "A: 你能先煮米饭准备晚饭吗？<br/>B：明白了！将米洗净，煮3杯米。",
       "ko": "A : 저녁을 준비하기 위해 먼저 밥을 끓여 둘 수 있습니까?<br/>B: 알았어! 쌀을 갈아서 3합의 밥을 끓여 둔다.",
-      "zh_HK": "A: 你能先煮飯準備晚餐嗎？<br/>乙：明白了！將米洗淨，煮3杯米。",
+      "zh_HK": "A: 你能先煮飯準備晚餐嗎？<br/>B：明白了！將米洗淨，煮3杯米。",
       "fr": "A : Pouvez-vous d’abord faire cuire le riz pour le préparer pour le dîner ?<br/>B : Compris ! Lavez le riz et faites cuire 3 tasses de riz."
     },
     "related": "ごはんをたく（授業の重要表現）",
@@ -2170,7 +2170,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：我运动出汗了，我先去洗个澡。<br/>B：好的，洗个热水澡，梳洗一下。",
       "ko": "A: 운동해서 땀을 흘렸으니 먼저 샤워를 하고 있어요.<br/>B: 네, 따뜻한 샤워를 하고 깔끔하게 두세요.",
       "zh_HK": "A：我運動出汗了，我先去洗澡。<br/>B：好的，洗個熱水澡，梳洗一下。",
-      "fr": "R : Je transpire à cause de l’exercice, alors je vais d’abord prendre une douche.<br/>B : D’accord, prends une douche chaude et rafraîchis-toi."
+      "fr": "A : Je transpire à cause de l’exercice, alors je vais d’abord prendre une douche.<br/>B : D’accord, prends une douche chaude et rafraîchis-toi."
     },
     "related": "シャワーをあびる（授業の重要表現）",
     "studentId": "0012"
@@ -2191,11 +2191,11 @@ window.CLASS_VOCAB_DATA = [
     "example": {
       "ja": "A: <ruby>白<rt>しろ</rt></ruby>いご<ruby>飯<rt>はん</rt></ruby>にこのふりかけをかけると<ruby>何<rt>なん</rt></ruby><ruby>杯<rt>はい</rt></ruby>でも<ruby>食<rt>た</rt></ruby>べられますね。<br/>B: <ruby>本当<rt>ほんとう</rt></ruby>ですね！<ruby>鮭<rt>さけ</rt></ruby>と<ruby>海苔<rt>のり</rt></ruby>のふりかけが<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きです。",
       "en": "A: If you sprinkle this furikake on white rice, you can eat as many bowls as you like.<br/>B: That's true! I like the salmon and seaweed furikake best.",
-      "zh_TW": "A：如果把這個香松撒在白飯上，就可以吃很多碗。<br/>乙： 確實如此！我最喜歡鮭魚和海藻香松。",
-      "zh_CN": "A：如果把这个香松撒在白米饭上，就可以吃很多碗。<br/>乙： 确实如此！我最喜欢鲑鱼和海藻香松。",
+      "zh_TW": "A：如果把這個香松撒在白飯上，就可以吃很多碗。<br/>B： 確實如此！我最喜歡鮭魚和海藻香松。",
+      "zh_CN": "A：如果把这个香松撒在白米饭上，就可以吃很多碗。<br/>B： 确实如此！我最喜欢鲑鱼和海藻香松。",
       "ko": "A: 하얀 밥에 이 뿌려 뿌리면 몇 잔이라도 먹을 수 있네요.<br/>B: 사실입니다! 연어와 김의 뿌리를 가장 좋아합니다.",
-      "zh_HK": "A：如果把這個香松撒在白飯上，就可以吃很多碗。<br/>乙： 確實如此！我最喜歡鮭魚和海藻香松。",
-      "fr": "R : Si vous saupoudrez ce furikake sur du riz blanc, vous pouvez manger autant de bols que vous le souhaitez.<br/>B : C'est vrai ! Je préfère le furikake au saumon et aux algues."
+      "zh_HK": "A：如果把這個香松撒在白飯上，就可以吃很多碗。<br/>B： 確實如此！我最喜歡鮭魚和海藻香松。",
+      "fr": "A : Si vous saupoudrez ce furikake sur du riz blanc, vous pouvez manger autant de bols que vous le souhaitez.<br/>B : C'est vrai ! Je préfère le furikake au saumon et aux algues."
     },
     "related": "ふりかけ（授業の重要表現）",
     "studentId": "0012"
@@ -2220,7 +2220,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：孩子们在公园里开心地玩捉迷藏。<br/>B：很怀旧。我小时候也经常玩捉迷藏。",
       "ko": "A: 공원에서 아이들이 즐겁게 숨을 쉬고 놀고 있네요.<br/>B: 그리워요. 나도 어렸을 때 잘 숨을 쉬었다.",
       "zh_HK": "A：孩子們在公園裡開心地玩捉迷藏。<br/>B：很懷舊。我小時候也常玩捉迷藏。",
-      "fr": "R : Les enfants jouent joyeusement à cache-cache dans le parc.<br/>B : C'est nostalgique. Je jouais aussi souvent à cache-cache quand j'étais enfant."
+      "fr": "A : Les enfants jouent joyeusement à cache-cache dans le parc.<br/>B : C'est nostalgique. Je jouais aussi souvent à cache-cache quand j'étais enfant."
     },
     "related": "かくれんぼ（授業の重要表現）",
     "studentId": "0012"
@@ -4370,7 +4370,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：已经是深夜了。你很快就要睡着了吗？<br/>B：是的，明天还早，所以我要睡个好觉。晚安。",
       "ko": "A: 벌써 밤 늦네요. 곧 폭수할까?<br/>B: 그래, 내일은 아침이 빠르기 때문에 벌써 폭수하겠지. 잘자.",
       "zh_HK": "A：已經是深夜了。你很快就要睡著了嗎？<br/>B：是的，明天還早，所以我要睡個好覺。晚安。",
-      "fr": "R : Il est déjà tard dans la nuit. Vas-tu bientôt t'endormir ?<br/>B : Ouais, il sera tôt demain, donc je vais passer une bonne nuit de sommeil. bonne nuit."
+      "fr": "A : Il est déjà tard dans la nuit. Vas-tu bientôt t'endormir ?<br/>B : Ouais, il sera tôt demain, donc je vais passer une bonne nuit de sommeil. bonne nuit."
     },
     "related": "ばくすいする（授業の重要表現）",
     "studentId": "0012"
@@ -6363,7 +6363,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：已经是深夜了。你有睡眠困难吗？<br/>B：是啊，明天还早，我睡不好。晚安。",
       "ko": "A: 벌써 밤 늦네요. 슬슬 침상이 나쁜가?<br/>B: 그래, 내일은 아침이 빨라서 이미 침상이 나쁘네요. 잘자.",
       "zh_HK": "A：已經是深夜了。你有睡眠困難嗎？<br/>B：是啊，明天還早，我睡不好。晚安。",
-      "fr": "R : Il est déjà tard dans la nuit. Avez-vous du mal à dormir ?<br/>B : Ouais, il sera tôt demain, donc je ne pourrai pas bien dormir. bonne nuit."
+      "fr": "A : Il est déjà tard dans la nuit. Avez-vous du mal à dormir ?<br/>B : Ouais, il sera tôt demain, donc je ne pourrai pas bien dormir. bonne nuit."
     },
     "related": "ねぞうがわるい（授業の重要表現）",
     "studentId": "0012"
@@ -7192,7 +7192,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "A：已经是深夜了。很快你又要睡觉了吗？<br/>B：嗯，明天还早，我就回去睡觉了。晚安。",
       "ko": "A: 벌써 밤 늦네요. 곧 두번 자러 갈까?<br/>B: 그래, 내일은 아침이 빨라서 다시 자러 갈게. 잘자.",
       "zh_HK": "A：已經是深夜了。很快你又要睡了嗎？<br/>B：嗯，明天還早，我就回去睡了。晚安。",
-      "fr": "R : Il est déjà tard dans la nuit. Vas-tu bientôt te rendormir ?<br/>B : Ouais, il sera tôt demain, donc je vais me rendormir. bonne nuit."
+      "fr": "A : Il est déjà tard dans la nuit. Vas-tu bientôt te rendormir ?<br/>B : Ouais, il sera tôt demain, donc je vais me rendormir. bonne nuit."
     },
     "related": "にどねする（授業の重要表現）",
     "studentId": "0012"
@@ -8835,11 +8835,11 @@ window.CLASS_VOCAB_DATA = [
     "example": {
       "ja": "A: <ruby>今回<rt>こんかい</rt></ruby>のコンテストで<ruby>第<rt>だい</rt></ruby>1<ruby>位<rt>い</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ばれたそうですね！<br/>B: ありがとうございます！まさか1<ruby>位<rt>い</rt></ruby>になれるとは<ruby>思<rt>おも</rt></ruby>いませんでした。",
       "en": "A: I heard that you were selected as first place in this contest!<br/>B: Thank you! I never thought I would be able to come in first place.",
-      "zh_TW": "A：聽說你在這次比賽中獲得第一名了！<br/>乙：謝謝！我從來沒有想過我能夠獲得第一名。",
-      "zh_CN": "A：听说你在这次比赛中获得了第一名！<br/>乙：谢谢！我从来没有想过我能够获得第一名。",
+      "zh_TW": "A：聽說你在這次比賽中獲得第一名了！<br/>B：謝謝！我從來沒有想過我能夠獲得第一名。",
+      "zh_CN": "A：听说你在这次比赛中获得了第一名！<br/>B：谢谢！我从来没有想过我能够获得第一名。",
       "ko": "A: 이번 콘테스트에서 1위에 선정됐다고 하네요!<br/>B: 감사합니다! 설마 1위가 될 수 있다고는 생각하지 않았습니다.",
-      "zh_HK": "A：聽說你在這次比賽中獲得第一名了！<br/>乙：謝謝！我從來沒有想過我能夠獲得第一名。",
-      "fr": "R : J'ai entendu dire que vous aviez été sélectionné en première position dans ce concours !<br/>B : Merci ! Je n'aurais jamais pensé que je pourrais arriver à la première place."
+      "zh_HK": "A：聽說你在這次比賽中獲得第一名了！<br/>B：謝謝！我從來沒有想過我能夠獲得第一名。",
+      "fr": "A : J'ai entendu dire que vous aviez été sélectionné en première position dans ce concours !<br/>B : Merci ! Je n'aurais jamais pensé que je pourrais arriver à la première place."
     },
     "related": "〜い（授業の重要表現）",
     "studentId": "0011"
@@ -10689,7 +10689,7 @@ window.CLASS_VOCAB_DATA = [
       "zh_CN": "答：早上第一件事就是微笑着说“对不起”，感觉很好。<br/>B：是的，我们都可以轻松地开始新的一天。",
       "ko": "A: 아침 제일에 웃는 얼굴로 「실례」라고 말을 걸면 기분이 좋네요.<br/>B: 그래, 서로 기분 좋게 하루를 시작할 수 있네요.",
       "zh_HK": "答：早上第一件事就是微笑著說“對不起”，感覺很好。<br/>B：是的，我們都可以輕鬆地開始新的一天。",
-      "fr": "R : Ça fait du bien de sourire et de dire « excusez-moi » dès le matin.<br/>B : Oui, nous pouvons tous les deux commencer la journée confortablement."
+      "fr": "A : Ça fait du bien de sourire et de dire « excusez-moi » dès le matin.<br/>B : Oui, nous pouvons tous les deux commencer la journée confortablement."
     },
     "related": "しつれい（授業の重要表現）",
     "studentId": "0011"

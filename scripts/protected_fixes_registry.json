@@ -1,7 +1,7 @@
 {
   "version": "2027-01-01",
-  "min_protected_fixes": 273,
-  "min_regression_checks": 286,
+  "min_protected_fixes": 274,
+  "min_regression_checks": 287,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1642,6 +1642,12 @@
       "category": "Cloudflare Workers初回自動Neural2生成＆R2永久保存(/api/tts)＋R2独自ドメイン(audio.tabitojapanese.com)ゼロダウンタイム切替＋辞書・復習・カード・ポータル全統一",
       "requirement": "①workers/tabito-api/src/index.jsおよびwrangler.tomlへPUBLIC_AUDIO(japanse-audio)バケット・AUDIO_PUBLIC_BASE_URL(https://audio.tabitojapanese.com)・POST /api/tts・GET /api/tts/file/:hash.mp3・/api/healthのttsAutoReady確認フラグを実装すること。②/api/ttsはOrigin厳格制限(403)・日本語/200字/NG語検証(400)・R2既存ヒット即返却(Google API 0回)・月間80万字ハードキャップ(429)＆IP/講師日次上限(429)・初回のみ公式Google Cloud Neural2(ja-JP-Neural2-B)合成＆R2 immutable保存を実装し、クライアントと完全一致の64bit FNV-1aハッシュで重複生成ゼロを保証すること。③database/r2_tts_manifest.js(＋public/)のR2_AUDIO_BASE_URLをhttps://audio.tabitojapanese.com・R2_AUDIO_FALLBACK_BASE_URLをhttps://pub-95dd142a51f242c2916c8214162da494.r2.devとし、js/google_tts_engine.js・js/app.js・app.html・mypage.html・dictionary.html(＋public/・📱)で独自ドメイン優先＋pub-95ddゼロダウンタイム自動フォールバック＋iOS Safari音声ロック解除＋初回Workers自動生成＆ローカル動的ハッシュ記憶(2回目以降Workers消費0回)を実現すること",
       "automated_check": "verify_all_regressions.py:G257 (Static/Mirror Audit across workers/tabito-api, publish_tts_to_r2.py, r2_tts_manifest.js, google_tts_engine.js, js/app.js, index/app/mypage/dictionary.html + Real Chrome E2E executing updated test_tabito_v2_worker.mjs [13 scenarios incl. /api/tts MISS->HIT, /api/tts/file/, Origin 403, daily & monthly 429 caps] + live Chrome check across dictionary/mypage/index/app for audio.tabitojapanese.com priority, zero-downtime fallback, and dynamic Workers auto-TTS caching)"
+    },
+    {
+      "id": "FIX-274",
+      "category": "Bランク一括仕上げ（B-1ファビコン＆ブランド色統一・B-2招待画面join.html英語化・B-3英語UI日本語漏れ根治・B-4語彙タイポ33件修正・B-5先生メモ/予定/ショートカット/招待履歴クラウド同期・B-6苦手克服＆AI会話非公開維持・B-7教材準備中URL/検索バイパス＆フッター誘導修正）",
+      "requirement": "①(B-1)index.html/app.html/mypage.html/textbooks.html/dictionary.html/teacher_dashboard.html/join.htmlへ共通ファビコン(images/tabito_favicon.svg)を配置し、teacher_dashboard.htmlの旧ネイビー(#0F2942)をTabito Indigo Navy(#283655)へ統一すること（app.htmlのタイトル・#2F4066リボンは現行厳守）。②(B-2)join.html(+public/)を英語UI(lang=en, Opening your invite link…, Continue to Sign In →)へ刷新し、クエリとハッシュを保持して本番/テストは/app・file:/GitHub Pagesはapp.htmlへ安全転送すること。③(B-3)textbooks.htmlのOpen Cards →/★ Bookmarked/AppAuth.setUiLang連動、mypage.htmlとjs/lesson_enhancer.jsの文字選択ツールバー＆辞書モーダルの英語UI自動切替、dictionary.htmlとjs/student_ui_i18n.jsの音声/マイリスト/検索中ラベル英語化を徹底すること。④(B-4)database/class_vocab_data.jsの乙：15件→B：・仏訳R :17件→A :・韓訳피아노를 잡는 것이→피아노를 정말 잘 치시네요!、およびjs/app.jsの매우重要합니다→매우 중요합니다を修正すること。⑤(B-5)auth.jsのstudents/hakuへteacherPrefs(生徒メモ・今日の授業予定・ピン留めショートカット・発行済み招待履歴・先生メモ)の事前GETマージ付きクラウド同期を追加し、app.html/mypage.html/js/tabito_platform_v2.jsから自動同期＆haku-teacher-prefs-synced再描画を連動すること。⑥(B-6)苦手克服(#dp-card-weakness)およびAI会話(#dp-card-ai-conversation)は引き続き非公開(dp-coming-soon & aria-disabled=true)を厳守すること。⑦(B-7)textbooks.htmlの?cat=daily|travel|discussion直アクセス時は準備中通知付きでカタログ画面を維持し、openCatalogSearchInDetail()も公開中の基礎ステップ(basic)へフォールバック＋詳細画面ミニ検索バーを配置し、js/lesson_enhancer.jsフッターの?cat=daily/?cat=travel誘導を実在ページ(../textbooks.html・../mypage.html?mode=lesson&tab=review)へ置換すること",
+      "automated_check": "verify_all_regressions.py:G258 (Static/Mirror Audit across join.html, auth.js, class_vocab_data.js, js/app.js, js/lesson_enhancer.js, js/student_ui_i18n.js, js/tabito_platform_v2.js, index/app/mypage/textbooks/dictionary/teacher_dashboard.html + Real Chrome E2E verifying English join.html redirect & 0px mobile overflow, textbooks.html Coming Soon URL/search gate + English Open Cards & AppAuth.setUiLang sync, English selection toolbars on mypage & lesson + honest lesson footer links, English dictionary modal labels, AppAuth.mergeTeacherPrefs cloud sync, and B-6 Coming Soon lock)"
     }
   ]
 }
