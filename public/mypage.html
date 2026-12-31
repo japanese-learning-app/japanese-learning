@@ -2567,17 +2567,17 @@
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
 <script src="database/r2_tts_manifest.js?v=5909846595"></script>
-<script src="js/google_tts_engine.js?v=2433468987"></script>
+<script src="js/google_tts_engine.js?v=5379090245"></script>
 <script src="database/class_vocab_data.js?v=2324537265"></script>
 <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low"></script>
 <script src="database/modern_slang_data.js?v=3164144553"></script>
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
-<script src="js/smart_dictionary.js?v=1755181988"></script>
+<script src="js/smart_dictionary.js?v=9257623753"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=0534858441"></script>
+<script src="auth.js?v=6082683026"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
-<script src="js/tabito_idb_storage.js?v=1832262684"></script>
-<script src="user_progress.js?v=3303664722"></script>
+<script src="js/tabito_idb_storage.js?v=3236708028"></script>
+<script src="user_progress.js?v=4964088950"></script>
 
 <script>
   // STAGES METADATA
@@ -3363,6 +3363,19 @@
       const wrongBadge = v.isWrong
         ? `<span style="background:#FFF7F9; border:1px solid #F2CED9; color:#A54B6A; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px;">${en ? 'Missed' : '不正解'}</span>`
         : '';
+      const escMpHtml = (str) => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const sanitizeMpRuby = (raw) => {
+        const s = String(raw || '');
+        if (!s) return '';
+        const toks = [];
+        const marked = s.replace(/<\/?(?:ruby|rt|rp)\s*>|<br\s*\/?>/gi, (m) => {
+          const iTok = toks.length;
+          const norm = m.toLowerCase().replace(/\s+/g, '');
+          toks.push(norm === '<br/>' ? '<br>' : norm);
+          return `\u0000MPRB_${iTok}\u0000`;
+        });
+        return escMpHtml(marked).replace(/\u0000MPRB_(\d+)\u0000/g, (_, idx) => toks[Number(idx)] || '');
+      };
       const safeNative = v.exampleNative ? String(v.exampleNative).replace(/<br\s*\/?>/gi, '\n') : '';
       const cleanWord = (v.word || '').replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '').trim();
 
@@ -3372,27 +3385,27 @@
             <div class="vocab-card-head" style="align-items:flex-start; gap:8px;">
               <div style="min-width:0;">
                 <div class="vocab-word-main" style="display:flex; align-items:center; gap:8px;">
-                  <span>${v.word}</span>
+                  <span>${sanitizeMpRuby(v.word)}</span>
                   <button type="button" onclick="playMypageAudio('${escapeJs(cleanWord)}')" style="background:#F1F5F9; border:1px solid #E2E8F0; color:#475569; width:28px; height:28px; border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;" title="${en ? 'Play audio' : '音声を再生'}">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                   </button>
                 </div>
-                <div class="vocab-reading-sub" style="margin-top:2px;">${v.reading ? `(${v.reading}) · ` : ''}${v.subTag || (en ? 'Flashcards' : 'フラッシュカード')}${v.folderName ? ` · ${formatMpFolderName(v.folderName, en)}` : ''}</div>
+                <div class="vocab-reading-sub" style="margin-top:2px;">${v.reading ? `(${escMpHtml(v.reading)}) · ` : ''}${escMpHtml(v.subTag || (en ? 'Flashcards' : 'フラッシュカード'))}${v.folderName ? ` · ${escMpHtml(formatMpFolderName(v.folderName, en))}` : ''}</div>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:4px; justify-content:flex-end; flex-shrink:0;">
                 ${wrongBadge}${askBadge}${statusBadge}
               </div>
             </div>
-            <div class="vocab-meaning-text" style="margin-top:6px; font-weight:600; color:#1E293B;">${v.meaning || ''}</div>
+            <div class="vocab-meaning-text" style="margin-top:6px; font-weight:600; color:#1E293B;">${escMpHtml(v.meaning || '')}</div>
             ${v.askTeacher && v.askMemo ? `
               <div style="background:#F2FAF2; border:1px solid #B9DFBD; color:#3A7342; padding:6px 10px; margin-top:8px; border-radius:8px; font-size:0.78rem; font-weight:600;">
-                ${en ? 'Question note: ' : '質問メモ：'}${String(v.askMemo).replace(/</g, '&lt;')}
+                ${en ? 'Question note: ' : '質問メモ：'}${escMpHtml(v.askMemo)}
               </div>
             ` : ''}
             ${v.exampleJa ? `
               <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:8px 10px; margin-top:8px; border-radius:8px; font-size:0.85rem; line-height:1.5;">
-                <div style="color:#0F172A;">${v.exampleJa}</div>
-                ${safeNative ? `<div style="font-size:0.75rem; color:#64748B; margin-top:3px; white-space:pre-line;">${safeNative.replace(/</g, '&lt;')}</div>` : ''}
+                <div style="color:#0F172A;">${sanitizeMpRuby(v.exampleJa)}</div>
+                ${safeNative ? `<div style="font-size:0.75rem; color:#64748B; margin-top:3px; white-space:pre-line;">${escMpHtml(safeNative)}</div>` : ''}
               </div>
             ` : ''}
           </div>
@@ -3612,11 +3625,12 @@
         if (found) {
           const item = document.createElement('div');
           item.style.cssText = 'background:white; border:1.5px solid var(--border-soft); border-radius:14px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px;';
+          const escQ = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
           const qPlain = (found.sentence_jp || found.question || '').replace(/<[^>]+>/g, '');
           item.innerHTML = `
             <div>
-              <div style="font-size:0.75rem; font-weight:800; color:var(--kobe-blue); margin-bottom:4px;">${foundLevel} · ${foundCat}</div>
-              <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">${qPlain}</div>
+              <div style="font-size:0.75rem; font-weight:800; color:var(--kobe-blue); margin-bottom:4px;">${escQ(foundLevel)} · ${escQ(foundCat)}</div>
+              <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">${escQ(qPlain)}</div>
             </div>
             <div style="display:flex; gap:8px; flex-shrink:0;">
               <a href="jlpt_practice.html" style="background:var(--kobe-blue); color:white; padding:6px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; text-decoration:none;">${en ? 'Practice' : '解く'}</a>
@@ -4701,7 +4715,7 @@
   };
 })();
 </script>
-<script src="js/lesson_hub.js?v=1359110155"></script>
+<script src="js/lesson_hub.js?v=0532553563"></script>
 
 <!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
 <div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">

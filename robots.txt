@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /database/migrated_reviews/
+Disallow: /database/migrated_cards/
+Disallow: /05_Stage5/Stage5_Teacher_Scripts.html
+Disallow: /prelogin_draft.html
+Disallow: /teacher_dashboard.html
+Disallow: /lessons/
+Disallow: /samples/
+Disallow: /scripts/
+Disallow: /workers/
+Disallow: /firebase/

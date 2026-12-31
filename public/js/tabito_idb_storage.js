@@ -133,6 +133,9 @@
       if (typeof fn === 'function') {
         this._flushHandler = fn;
         this._bindOnlineFlush();
+        if (this._ready && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+          this.flushOfflineQueue(this._flushHandler).catch(() => {});
+        }
       }
     }
 
@@ -166,21 +169,31 @@
       const removedKeys = [];
       if (typeof localStorage === 'undefined') return { freedBytes, removedKeys };
 
-      // 1) Evict known redundant multi-copy keys first (always backed up in IndexedDB)
+      // 1) Evict known redundant multi-copy keys first ONLY after IndexedDB write succeeds (or key is strictly disposable cache)
       for (const k of REDUNDANT_TRIM_PRIORITY) {
         try {
           const val = localStorage.getItem(k);
           if (val !== null) {
             this._memCache.set(k, val);
-            this._idbPut(k, val);
-            freedBytes += estimateUtf16Bytes(k) + estimateUtf16Bytes(val);
-            localStorage.removeItem(k);
-            removedKeys.push(k);
+            const isDisposable = (k === 'haku_vocab_data');
+            if (isDisposable) {
+              freedBytes += estimateUtf16Bytes(k) + estimateUtf16Bytes(val);
+              localStorage.removeItem(k);
+              removedKeys.push(k);
+            } else {
+              freedBytes += estimateUtf16Bytes(k) + estimateUtf16Bytes(val);
+              removedKeys.push(k);
+              this._idbPut(k, val).then((ok) => {
+                if (ok) {
+                  try { localStorage.removeItem(k); } catch (_) {}
+                }
+              }).catch(() => {});
+            }
           }
         } catch (e) {}
       }
 
-      // 2) Evict non-active students' heavy caches on teacher's browser (still kept safely in IndexedDB)
+      // 2) Evict non-active students' heavy caches on teacher's browser ONLY after IndexedDB persistence confirms
       const activeSid = String(activeStudentId || '');
       const heavyPrefixes = ['haku_custom_cards_', 'haku_lesson_reviews_', 'haku_student_diaries_', 'haku_student_homework_'];
       try {
@@ -194,10 +207,13 @@
           const val = localStorage.getItem(k);
           if (val !== null) {
             this._memCache.set(k, val);
-            this._idbPut(k, val);
             freedBytes += estimateUtf16Bytes(k) + estimateUtf16Bytes(val);
-            localStorage.removeItem(k);
             removedKeys.push(k);
+            this._idbPut(k, val).then((ok) => {
+              if (ok) {
+                try { localStorage.removeItem(k); } catch (_) {}
+              }
+            }).catch(() => {});
           }
         }
       } catch (e) {}

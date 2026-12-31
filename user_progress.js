@@ -1177,28 +1177,33 @@
 
       // IndexedDB 永続キャッシュを非同期復元＆オンライン自動リトライキューを接続
       if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.init === 'function') {
+        const flushOfflineJob = async (job) => {
+          if (!job || !job.studentId) return true;
+          if (job.type === 'mylist_sync') {
+            const ok = await this.syncToCloud(job.studentId, {
+              forceDeltaCardIds: (job.payload && Array.isArray(job.payload.forceDeltaCardIds)) ? job.payload.forceDeltaCardIds : []
+            });
+            return ok === true;
+          }
+          if (job.type === 'lesson_hub_sync') {
+            const r = await this.syncLessonHubForStudent(job.studentId);
+            return !!(r && r.ok);
+          }
+          return true;
+        };
+        if (typeof window.TabitoStorage.registerOnlineFlushHandler === 'function') {
+          window.TabitoStorage.registerOnlineFlushHandler(flushOfflineJob);
+        }
         window.TabitoStorage.init().then((res) => {
           if (res && res.count > 0) {
             this.init();
             this.notify();
           }
+          // Flush any pending offline queue on startup if browser is already online
+          if ((typeof navigator === 'undefined' || navigator.onLine !== false) && typeof window.TabitoStorage.flushOfflineQueue === 'function') {
+            window.TabitoStorage.flushOfflineQueue(flushOfflineJob).catch(() => {});
+          }
         }).catch(() => {});
-        if (typeof window.TabitoStorage.registerOnlineFlushHandler === 'function') {
-          window.TabitoStorage.registerOnlineFlushHandler(async (job) => {
-            if (!job || !job.studentId) return true;
-            if (job.type === 'mylist_sync') {
-              const ok = await this.syncToCloud(job.studentId, {
-                forceDeltaCardIds: (job.payload && Array.isArray(job.payload.forceDeltaCardIds)) ? job.payload.forceDeltaCardIds : []
-              });
-              return ok === true;
-            }
-            if (job.type === 'lesson_hub_sync') {
-              const r = await this.syncLessonHubForStudent(job.studentId);
-              return !!(r && r.ok);
-            }
-            return true;
-          });
-        }
       }
 
       initFirebase();
@@ -1787,7 +1792,7 @@
       const revKey = `haku_synced_rev_${studentId}`;
       const cloudRev = Number(cloudData.localResetRev || 0);
       const localRev = Number(localStorage.getItem(revKey) || 0);
-      if (cloudRev > 0 && localRev < cloudRev) {
+      if (cloudRev > 0 && localRev < cloudRev && !cloudData._customCardsIncomplete) {
         const cleanRemoved = Array.isArray(cloudData.removedIds) ? cloudData.removedIds.filter(Boolean) : [];
         const remSet = new Set(cleanRemoved);
         const cleanMylist = Array.from(new Set(
@@ -2224,9 +2229,13 @@
                 const restAuthFetch = (u, o) => fetchWithTimeout(u, { ...(o || {}), headers: { ...((o && o.headers) || {}), 'Authorization': `Bearer ${token}` } });
                 const hydrated = await this.hydrateCloudDocChunksViaRest(studentId, cloudData, restAuthFetch);
                 const lhHydrated = await this.hydrateLessonHubChunksViaRest(studentId, hydrated.data || cloudData, restAuthFetch);
-                const resolvedCloud = lhHydrated.data || hydrated.data || cloudData;
+                const resolvedCloud = Object.assign({}, lhHydrated.data || hydrated.data || cloudData);
+                if (!hydrated.ok) resolvedCloud._customCardsIncomplete = true;
+                if (!lhHydrated.ok) resolvedCloud._lessonHubIncomplete = true;
                 this.applyCloudStudentData(studentId, resolvedCloud);
-                this.maybeAutoHealUnsyncedLocal(studentId, resolvedCloud, localSnapBeforePull);
+                if (hydrated.ok) {
+                  this.maybeAutoHealUnsyncedLocal(studentId, resolvedCloud, localSnapBeforePull);
+                }
               }
               if (this.hasPendingLessonSync(studentId)) {
                 this.syncCompletedLessonsToCloud(studentId);
@@ -2252,7 +2261,9 @@
               const rawSdk = snap.data() || {};
               const hydrated = await withTimeoutPromise(this.hydrateCloudDocChunksViaSdk(docRef, rawSdk), getEffectiveSdkTimeoutMs(), 'sdk_pull_chunks_timeout');
               const lhHydrated = await withTimeoutPromise(this.hydrateLessonHubChunksViaSdk(docRef, hydrated.data || rawSdk), getEffectiveSdkTimeoutMs(), 'sdk_pull_lh_chunks_timeout');
-              const resolvedCloud = lhHydrated.data || hydrated.data || rawSdk;
+              const resolvedCloud = Object.assign({}, lhHydrated.data || hydrated.data || rawSdk);
+              if (!hydrated.ok) resolvedCloud._customCardsIncomplete = true;
+              if (!lhHydrated.ok) resolvedCloud._lessonHubIncomplete = true;
               this.applyCloudStudentData(studentId, resolvedCloud);
               this.maybeAutoHealUnsyncedLocal(studentId, resolvedCloud, localSnapBeforePull);
             }
@@ -2350,14 +2361,14 @@
         if (token) {
           const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/${encodeURIComponent(studentId)}`;
           const fetchWithTokenRefresh = async (url, opts) => {
-            let res = await fetch(url, {
+            let res = await fetchWithTimeout(url, {
               ...opts,
               headers: { ...(opts.headers || {}), 'Authorization': `Bearer ${token}` }
             });
             if (res.status === 401 || res.status === 403) {
               token = await this.refreshRestTokenAfterHttpError(studentId, res.status);
               if (!token) return res;
-              res = await fetch(url, {
+              res = await fetchWithTimeout(url, {
                 ...opts,
                 headers: { ...(opts.headers || {}), 'Authorization': `Bearer ${token}` }
               });
@@ -2401,15 +2412,29 @@
             }
           });
           const mask = 'updateMask.fieldPaths=completedLessons&updateMask.fieldPaths=completedLessonsMeta';
+          const useKeepalive = utf8ByteLength(bodyStr) < 58000;
           const patchOpts = {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: bodyStr
           };
-          if (bodyStr.length < 60000) {
+          if (useKeepalive) {
             patchOpts.keepalive = true;
           }
-          const patchResp = await fetchWithTokenRefresh(`${baseUrl}?${mask}`, patchOpts);
+          let patchResp;
+          try {
+            patchResp = await fetchWithTokenRefresh(`${baseUrl}?${mask}`, patchOpts);
+          } catch (patchErr) {
+            const isAbort = Boolean(patchErr && (patchErr.name === 'AbortError' || patchErr.code === 'timeout' || String(patchErr.message || '').toLowerCase().includes('abort')));
+            if (useKeepalive && !isAbort) {
+              patchResp = await fetchWithTokenRefresh(`${baseUrl}?${mask}`, {
+                ...patchOpts,
+                keepalive: false
+              });
+            } else {
+              throw patchErr;
+            }
+          }
           if (patchResp && patchResp.ok) {
             // 送信中に新規クリックが無ければpending解除
             const afterLocal = readLocalProg();
@@ -2506,19 +2531,36 @@
         if (this.getCurrentStudentId() !== studentId) return;
         const docRef = fbDb.collection('students').doc(studentId);
         this.currentSubscribedStudentId = studentId;
+        this._lastSnapshotNonPresenceSig = null;
         this.unsubscribeRealtime = docRef.onSnapshot((snap) => {
           if (!snap || !snap.exists) return;
           if (this.currentSubscribedStudentId !== studentId) return;
           const snapData = snap.data() || {};
+          // Prevent presence-only 60s heartbeat updates from re-fetching all mylist_chunks & lesson_hub_chunks (Read Amplification Fix)
+          const nonPresenceObj = {};
+          Object.keys(snapData).sort().forEach((k) => {
+            if (k === 'presenceOnline' || k === 'presenceLastSeenAt' || k === 'presenceUpdatedAt') return;
+            nonPresenceObj[k] = snapData[k];
+          });
+          let nonPresenceSig = '';
+          try { nonPresenceSig = JSON.stringify(nonPresenceObj); } catch (_) { nonPresenceSig = String(Date.now()); }
+          if (this._lastSnapshotNonPresenceSig !== null && this._lastSnapshotNonPresenceSig === nonPresenceSig) {
+            return;
+          }
+          this._lastSnapshotNonPresenceSig = nonPresenceSig;
           if (Number(snapData.customCardsChunkCount || 0) > 0 || hasLessonHubChunks(snapData)) {
             this.hydrateCloudDocChunksViaSdk(docRef, snapData)
-              .then((hydrated) => this.hydrateLessonHubChunksViaSdk(docRef, hydrated.data || snapData))
-              .then((lhHydrated) => {
+              .then((hydrated) => this.hydrateLessonHubChunksViaSdk(docRef, hydrated.data || snapData).then((lhHydrated) => ({ hydrated, lhHydrated })))
+              .then(({ hydrated, lhHydrated }) => {
                 if (this.currentSubscribedStudentId !== studentId) return;
-                this.applyCloudStudentData(studentId, lhHydrated.data || snapData);
+                const resolved = Object.assign({}, (lhHydrated && lhHydrated.data) || (hydrated && hydrated.data) || snapData);
+                if (hydrated && !hydrated.ok) resolved._customCardsIncomplete = true;
+                if (lhHydrated && !lhHydrated.ok) resolved._lessonHubIncomplete = true;
+                this.applyCloudStudentData(studentId, resolved);
               }).catch(() => {
                 if (this.currentSubscribedStudentId !== studentId) return;
-                this.applyCloudStudentData(studentId, snapData);
+                const partial = Object.assign({}, snapData, { _customCardsIncomplete: true, _lessonHubIncomplete: true });
+                this.applyCloudStudentData(studentId, partial);
               });
           } else {
             this.applyCloudStudentData(studentId, snapData);
@@ -3118,7 +3160,7 @@
           Object.keys(plan.mainPayload).forEach(k => { fields[k] = toFirestoreValue(plan.mainPayload[k]); });
           const mask = Object.keys(plan.mainPayload).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
           const bodyStr = JSON.stringify({ fields });
-          const useKeepalive = bodyStr.length < 58000;
+          const useKeepalive = utf8ByteLength(bodyStr) < 58000;
           let patchResp;
           try {
             patchResp = await fetchRest(`${baseUrl}?${mask}`, {

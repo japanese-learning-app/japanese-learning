@@ -19,9 +19,15 @@ const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const FIRESTORE_SCOPE = 'https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/identitytoolkit';
 
 const ALLOWED_MEDIA_CATEGORIES = new Set(['boards', 'diaries', 'corrections', 'migrated']);
+const SAFE_MEDIA_RESPONSE_MIMES = new Set(['image/webp', 'image/png', 'image/jpeg', 'image/gif']);
+const BLOCKED_LEGACY_IDS = new Set(['haku', 'admin', 'teacher', 'owner', 'system', 'guest']);
 const SAFE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SAFE_UID_RE = /^[A-Za-z0-9_-]{3,128}$/;
 const SAFE_LEGACY_ID_RE = /^[A-Za-z0-9_-]{1,32}$/;
+const HAS_JAPANESE_CHAR_RE = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々]/;
+const UNSAFE_HTML_CHARS_RE = /[<>"'`\r\n]/;
+const SERVER_BLOCKED_JA_RE = /(死ね|殺す|ころす|キチガイ|きちがい|気違い|ガイジ|がいじ|池沼|ちしょう|チョン|シナ人|支那|土人|穢多|非人|部落民|めくら|つんぼ|びっこ|かたわ|ちんこ|まんこ|おまんこ|ちんぽ|セックス|せっくす|レイプ|れいぷ|強姦|覚せい剤|覚醒剤|大麻|コカイン|ヘロイン|自殺しろ|くたばれ|クソ野郎|糞野郎|バカ野郎|馬鹿野郎|売春|援交)/i;
+const SERVER_BLOCKED_EN_RE = /\b(ethnic slur|racial slur|homophobic slur|derogatory|pejorative|vulgar|profanity|obscene|pornograph\w*|expletive|swear word|hate speech|nigger|faggot|retard|cunt|fuck\w*|whore|slut|bitch|nazi|antisemit\w*)\b/i;
 
 // Built-in legacy student slots (0001..0030, strictly student slots only — never teacher accounts).
 // Used ONLY as fallback when students/haku.teacherRoster does not override or delete the slot
@@ -89,6 +95,46 @@ export function isWebpMagicBytes(bytes) {
     bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
     bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
   );
+}
+
+export function detectSafeRasterImageMime(bytes) {
+  if (!bytes || bytes.length < 12) return null;
+  if (isWebpMagicBytes(bytes)) return 'image/webp';
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+    bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a
+  ) return 'image/png';
+  // JPEG: FF D8 FF
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+  return null;
+}
+
+function kataToHiraServer(str) {
+  return String(str || '').replace(/[\u30a1-\u30f6]/g, (m) => String.fromCharCode(m.charCodeAt(0) - 0x60));
+}
+
+export function isServerSafeDictEntry(entry) {
+  if (!entry || typeof entry.w !== 'string') return { ok: false, reason: 'invalid_word' };
+  const w = entry.w.trim();
+  if (!w || w.length > 32 || !HAS_JAPANESE_CHAR_RE.test(w) || UNSAFE_HTML_CHARS_RE.test(w)) {
+    return { ok: false, reason: 'invalid_word_chars' };
+  }
+  const wNorm = kataToHiraServer(w);
+  if (SERVER_BLOCKED_JA_RE.test(w) || SERVER_BLOCKED_JA_RE.test(wNorm)) {
+    return { ok: false, reason: 'blocked_term' };
+  }
+  if (!Array.isArray(entry.m) || entry.m.length === 0) {
+    return { ok: false, reason: 'missing_meanings' };
+  }
+  const mJoined = entry.m.map((x) => String(x || '').trim()).filter(Boolean).join(' ');
+  if (!mJoined || UNSAFE_HTML_CHARS_RE.test(mJoined)) {
+    return { ok: false, reason: 'invalid_meaning_chars' };
+  }
+  if (SERVER_BLOCKED_EN_RE.test(mJoined) || SERVER_BLOCKED_JA_RE.test(mJoined)) {
+    return { ok: false, reason: 'blocked_definition' };
+  }
+  return { ok: true };
 }
 
 export function isValidPrivateMediaKey(key) {
@@ -248,10 +294,13 @@ function randomTokenHex(byteLen = 24) {
 // ============================================================================
 
 export async function signMediaAccess({ key, actorUid, expSec, secret }) {
+  if (!secret || typeof secret !== 'string' || secret.trim().length < 16) {
+    throw new Error('MEDIA_SIGNING_SECRET is not configured');
+  }
   const enc = new TextEncoder();
   const cryptoKey = await crypto.subtle.importKey(
     'raw',
-    enc.encode(String(secret)),
+    enc.encode(secret),
     { name: 'HMAC', hash: 'SHA-256' },
     false,
     ['sign']
@@ -273,9 +322,9 @@ export async function verifyMediaSignature({ key, actorUid, expSec, sig, secret,
 // Firebase Auth ID Token Verification (RS256 via official Google JWKS)
 // ============================================================================
 
-async function fetchFirebaseJwks(fetcher = fetch) {
+async function fetchFirebaseJwks(fetcher = fetch, forceRefresh = false) {
   const now = Date.now();
-  if (cachedJwks.keys && cachedJwks.expiresAt > now) {
+  if (!forceRefresh && cachedJwks.keys && cachedJwks.expiresAt > now) {
     return cachedJwks.keys;
   }
   const resp = await fetcher(FIREBASE_JWK_URL);
@@ -304,8 +353,13 @@ export async function verifyFirebaseIdToken(idToken, projectId, fetcher = fetch)
   if (typeof payload.exp !== 'number' || payload.exp <= nowSec) throw new Error('Expired JWT');
   if (typeof payload.iat !== 'number' || payload.iat > nowSec + 300) throw new Error('Future JWT iat');
 
-  const jwks = await fetchFirebaseJwks(fetcher);
-  const jwk = jwks.find((k) => k.kid === header.kid);
+  let jwks = await fetchFirebaseJwks(fetcher, false);
+  let jwk = jwks.find((k) => k.kid === header.kid);
+  if (!jwk) {
+    // Handle Google signing key rotation cleanly without waiting up to 6h for cache expiry
+    jwks = await fetchFirebaseJwks(fetcher, true);
+    jwk = jwks.find((k) => k.kid === header.kid);
+  }
   if (!jwk) throw new Error('Signing key not found');
 
   const cryptoKey = await crypto.subtle.importKey(
@@ -667,8 +721,12 @@ export function createWorkerHandler(deps = {}) {
       if (path === '/api/dict/lookup' && request.method === 'GET') {
         try {
           const q = String(url.searchParams.get('q') || '').trim();
-          if (!q || q.length > 24) {
+          if (!q || q.length > 24 || !HAS_JAPANESE_CHAR_RE.test(q) || UNSAFE_HTML_CHARS_RE.test(q) || /[\s\u3000]/.test(q)) {
             return jsonResponse({ ok: false, error: 'invalid_query' }, 400, cors);
+          }
+          const qNorm = kataToHiraServer(q);
+          if (SERVER_BLOCKED_JA_RE.test(q) || SERVER_BLOCKED_JA_RE.test(qNorm)) {
+            return jsonResponse({ ok: false, error: 'blocked_query' }, 403, cors);
           }
           const hashBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(q));
           const qHash = bytesToHex(hashBuf).slice(0, 32);
@@ -699,8 +757,10 @@ export function createWorkerHandler(deps = {}) {
             return jsonResponse({ ok: false, error: 'upstream_dict_error', status: upResp.status }, 502, cors);
           }
           const upJson = await upResp.json();
-          const outPayload = JSON.stringify({ ok: true, query: q, cachedAtUtc: nowIso, words: Array.isArray(upJson && upJson.words) ? upJson.words.slice(0, 12) : [] });
-          if (r2) {
+          const wordsList = Array.isArray(upJson && upJson.words) ? upJson.words.slice(0, 12) : [];
+          const outPayload = JSON.stringify({ ok: true, query: q, cachedAtUtc: nowIso, words: wordsList });
+          // Only cache real upstream hits to prevent junk-query R2 write flooding
+          if (r2 && wordsList.length > 0) {
             await r2.put(cacheKey, new TextEncoder().encode(outPayload), {
               httpMetadata: { contentType: 'application/json; charset=utf-8' }
             });
@@ -709,7 +769,7 @@ export function createWorkerHandler(deps = {}) {
             status: 200,
             headers: {
               'Content-Type': 'application/json; charset=utf-8',
-              'Cache-Control': 'public, max-age=86400',
+              'Cache-Control': wordsList.length > 0 ? 'public, max-age=86400' : 'public, max-age=300',
               'X-Tabito-Dict-Cache': 'MISS',
               ...cors
             }
@@ -763,10 +823,14 @@ export function createWorkerHandler(deps = {}) {
           if (!obj) {
             return jsonResponse({ ok: false, error: 'not_found' }, 404, cors);
           }
+          const storedMime = String((obj.httpMetadata && obj.httpMetadata.contentType) || 'image/webp').toLowerCase().split(';')[0].trim();
+          const safeContentType = SAFE_MEDIA_RESPONSE_MIMES.has(storedMime) ? storedMime : 'application/octet-stream';
           return new Response(obj.body, {
             status: 200,
             headers: {
-              'Content-Type': (obj.httpMetadata && obj.httpMetadata.contentType) || 'image/webp',
+              'Content-Type': safeContentType,
+              'Content-Security-Policy': "default-src 'none'; sandbox",
+              'Content-Disposition': 'inline',
               'Cache-Control': 'private, max-age=300',
               ...cors
             }
@@ -1086,6 +1150,22 @@ export function createWorkerHandler(deps = {}) {
             ? actorDoc.entitlements
             : {};
           if (invite.billingMode === 'teacher_seat') {
+            const teacherDoc = (await db.getDoc(`users/${teacherId}`)) || {};
+            const isTeacherEnvOwner = Boolean(env.OWNER_TEACHER_UID && teacherId === String(env.OWNER_TEACHER_UID).trim());
+            const seatLimit = (isTeacherEnvOwner || teacherDoc.role === 'owner')
+              ? Number((teacherDoc.teacherBilling && teacherDoc.teacherBilling.seatLimit) || 999)
+              : Number((teacherDoc.teacherBilling && teacherDoc.teacherBilling.seatLimit) || 0);
+            const activeSeats = await db.listDocs(`teachers/${teacherId}/seats`);
+            const alreadySeated = activeSeats.some((s) => s && s.active === true && (s.studentUid === actor.uid || s._docId === actor.uid));
+            const usedSeats = activeSeats.filter((s) => s && s.active === true).length;
+            if (!alreadySeated && usedSeats >= seatLimit) {
+              return jsonResponse({
+                ok: false,
+                error: 'teacher_seat_limit_reached',
+                usedSeats,
+                seatLimit
+              }, 402, cors);
+            }
             nextEntitlements = applyTeacherSeatMutation(nextEntitlements, {
               action: 'grant',
               teacherId,
@@ -1327,6 +1407,9 @@ export function createWorkerHandler(deps = {}) {
           if (!SAFE_LEGACY_ID_RE.test(legacyId) || !passcode) {
             return jsonResponse({ ok: false, error: 'invalid_credentials_input' }, 400, cors);
           }
+          if (BLOCKED_LEGACY_IDS.has(legacyId.toLowerCase())) {
+            return jsonResponse({ ok: false, error: 'forbidden_legacy_id' }, 403, cors);
+          }
 
           const existingClaim = await db.getDoc(`legacy_claims/${legacyId}`);
           if (existingClaim && existingClaim.claimedByUid && existingClaim.claimedByUid !== actor.uid) {
@@ -1370,17 +1453,28 @@ export function createWorkerHandler(deps = {}) {
           }
 
           const legacyDoc = (await db.getDoc(`students/${legacyId}`)) || {};
-          const ownerTeacherUid = env.OWNER_TEACHER_UID || 'owner_teacher';
+          if (legacyDoc.tabitoUid && String(legacyDoc.tabitoUid) !== actor.uid) {
+            return jsonResponse({ ok: false, error: 'legacy_id_already_claimed' }, 409, cors);
+          }
+          const ownerTeacherUid = String(env.OWNER_TEACHER_UID || '').trim();
+          if (!ownerTeacherUid || ownerTeacherUid === 'owner_pending') {
+            return jsonResponse({ ok: false, error: 'owner_teacher_not_configured' }, 503, cors);
+          }
           const migratedCounts = { reviews: 0, diaries: 0, homework: 0, mediaMovedToR2: 0 };
+          const maxMigImageBytes = Math.max(Number(env.MAX_IMAGE_BYTES || 512000), 512000);
 
           const maybeMoveDataUrlToR2 = async (val, category, lessonDate) => {
             if (typeof val !== 'string' || !val.startsWith('data:image/') || !r2) return val;
             const decoded = decodeBase64DataUrl(val);
             if (!decoded || decoded.bytes.byteLength === 0) return '';
+            if (decoded.bytes.byteLength > maxMigImageBytes) return '';
+            // Strict magic-byte raster check: permanently blocks data:image/svg+xml Stored XSS on api.tabitojapanese.com
+            const safeMime = detectSafeRasterImageMime(decoded.bytes);
+            if (!safeMime) return '';
             const safeDate = SAFE_DATE_RE.test(lessonDate) ? lessonDate : todayUtc;
             const key = `private/users/${actor.uid}/${category}/${safeDate}_${randomTokenHex(8)}.webp`;
             await r2.put(key, decoded.bytes, {
-              httpMetadata: { contentType: decoded.mime || 'image/webp' },
+              httpMetadata: { contentType: safeMime },
               customMetadata: { ownerUid: actor.uid, migratedFrom: legacyId, createdAtUtc: nowIso }
             });
             migratedCounts.mediaMovedToR2 += 1;
@@ -1619,7 +1713,12 @@ export function createWorkerHandler(deps = {}) {
             grantedAtUtc: nowIso
           });
 
-          // Record migration notification for owner teacher if students/haku exists
+          // Link tabitoUid back onto students/{legacyId} and teacherRoster so teacher R2 whiteboard uploads resolve this student's UID
+          try {
+            await db.setDoc(`students/${legacyId}`, { tabitoUid: actor.uid }, ['tabitoUid']);
+          } catch (_) {}
+
+          // Record migration notification & tabitoUid linkage for owner teacher if students/haku exists
           try {
             const hDoc = hakuDocForMig || (await db.getDoc('students/haku'));
             if (hDoc) {
@@ -1634,9 +1733,22 @@ export function createWorkerHandler(deps = {}) {
                 createdAtUtc: nowIso,
                 read: false
               };
+              const nextRoster = (hDoc.teacherRoster && typeof hDoc.teacherRoster === 'object') ? { ...hDoc.teacherRoster } : {};
+              const prevEntry = nextRoster[legacyId] || (BUILTIN_LEGACY_STUDENTS[legacyId] ? { ...BUILTIN_LEGACY_STUDENTS[legacyId] } : { id: legacyId });
+              nextRoster[legacyId] = {
+                ...prevEntry,
+                id: legacyId,
+                name: prevEntry.name || userProfile.displayName,
+                lang: prevEntry.lang || userProfile.lang,
+                email: userProfile.email || prevEntry.email || '',
+                tabitoUid: actor.uid,
+                deleted: false,
+                updatedAt: nowMs
+              };
               await db.setDoc('students/haku', {
+                teacherRoster: nextRoster,
                 teacherNotifications: [migNotif, ...prevNotifs].slice(0, 50)
-              }, ['teacherNotifications']);
+              }, ['teacherRoster', 'teacherNotifications']);
             }
           } catch (_) {}
 
@@ -1776,6 +1888,10 @@ export function createWorkerHandler(deps = {}) {
           const entry = body && body.entry;
           if (!entry || typeof entry.w !== 'string' || !entry.w.trim() || !Array.isArray(entry.m) || entry.m.length === 0) {
             return jsonResponse({ ok: false, error: 'invalid_dict_entry' }, 400, cors);
+          }
+          const safetyCheck = isServerSafeDictEntry(entry);
+          if (!safetyCheck.ok) {
+            return jsonResponse({ ok: false, error: 'dict_entry_rejected', reason: safetyCheck.reason }, 403, cors);
           }
           const clean = {
             w: entry.w.trim().slice(0, 32),

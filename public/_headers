@@ -4,9 +4,10 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /database/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 
 /js/lucide.min.js
   Cache-Control: public, max-age=31536000, immutable

@@ -18,10 +18,10 @@ service cloud.firestore {
     }
 
     function actorRole() {
-      return request.auth.token.role != null
-        ? request.auth.token.role
+      return request.auth.token.get('role', null) != null
+        ? request.auth.token.get('role', 'student')
         : (exists(/databases/$(database)/documents/users/$(request.auth.uid))
-            ? actorDoc().role
+            ? actorDoc().get('role', 'student')
             : 'student');
     }
 
@@ -41,8 +41,8 @@ service cloud.firestore {
     function isAssignedTeacher(uid) {
       return isTeacher()
         && exists(/databases/$(database)/documents/users/$(uid))
-        && targetUserDoc(uid).teacherIds is list
-        && request.auth.uid in targetUserDoc(uid).teacherIds;
+        && targetUserDoc(uid).get('teacherIds', []) is list
+        && request.auth.uid in targetUserDoc(uid).get('teacherIds', []);
     }
 
     function canReadStudent(uid) {
@@ -87,15 +87,15 @@ service cloud.firestore {
       match /reviews/{reviewId} {
         allow read: if isSelf(uid)
           || isOwner()
-          || (isAssignedTeacher(uid) && resource.data.teacherId == request.auth.uid);
+          || (isAssignedTeacher(uid) && resource.data.get('teacherId', '') == request.auth.uid);
 
         allow create: if isOwner()
-          || (isAssignedTeacher(uid) && request.resource.data.teacherId == request.auth.uid);
+          || (isAssignedTeacher(uid) && request.resource.data.get('teacherId', '') == request.auth.uid);
 
         allow update, delete: if isOwner()
           || (isAssignedTeacher(uid)
-              && resource.data.teacherId == request.auth.uid
-              && (!('teacherId' in request.resource.data) || request.resource.data.teacherId == request.auth.uid));
+              && resource.data.get('teacherId', '') == request.auth.uid
+              && (!('teacherId' in request.resource.data) || request.resource.data.get('teacherId', '') == request.auth.uid));
       }
 
       // 1-2. Student Diaries & Red-Pen Corrections (1 entry = 1 doc; images stored as private R2 keys)
@@ -103,14 +103,16 @@ service cloud.firestore {
         allow read: if isSelf(uid)
           || isOwner()
           || (isAssignedTeacher(uid)
-              && (!('teacherId' in resource.data) || resource.data.teacherId == '' || resource.data.teacherId == request.auth.uid));
+              && (resource.data.get('teacherId', '') == '' || resource.data.get('teacherId', '') == request.auth.uid));
 
         allow create: if isSelf(uid) || isOwner() || isAssignedTeacher(uid);
 
-        allow update: if isSelf(uid)
-          || isOwner()
+        allow update: if isOwner()
           || (isAssignedTeacher(uid)
-              && (!('teacherId' in resource.data) || resource.data.teacherId == '' || resource.data.teacherId == request.auth.uid));
+              && (resource.data.get('teacherId', '') == '' || resource.data.get('teacherId', '') == request.auth.uid))
+          || (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                'text', 'title', 'date', 'lessonDate', 'photoDataUrl', 'photoMediaKey', 'unitIds', 'tags', 'updatedAt', 'updatedAtUtc'
+             ]));
 
         allow delete: if isSelf(uid) || isOwner();
       }
@@ -119,19 +121,19 @@ service cloud.firestore {
       match /homework/{hwId} {
         allow read: if isSelf(uid)
           || isOwner()
-          || (isAssignedTeacher(uid) && resource.data.teacherId == request.auth.uid);
+          || (isAssignedTeacher(uid) && resource.data.get('teacherId', '') == request.auth.uid);
 
         allow create: if isOwner()
-          || (isAssignedTeacher(uid) && request.resource.data.teacherId == request.auth.uid);
+          || (isAssignedTeacher(uid) && request.resource.data.get('teacherId', '') == request.auth.uid);
 
         allow update: if isOwner()
-          || (isAssignedTeacher(uid) && resource.data.teacherId == request.auth.uid)
+          || (isAssignedTeacher(uid) && resource.data.get('teacherId', '') == request.auth.uid)
           || (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
                 'completed', 'completedAtUtc', 'score', 'studentAnswer', 'updatedAtUtc'
              ]));
 
         allow delete: if isOwner()
-          || (isAssignedTeacher(uid) && resource.data.teacherId == request.auth.uid);
+          || (isAssignedTeacher(uid) && resource.data.get('teacherId', '') == request.auth.uid);
       }
 
       // 1-4. My List Chunks (scales past 1MB limit cleanly)
@@ -147,11 +149,18 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 2. Teacher Seat Quota Ledger (browser read own seats, server write-only)
+    // 2. Teacher Seat Quota Ledger & Notifications
     // =========================================================================
     match /teachers/{teacherUid}/seats/{studentUid} {
       allow read: if isSelf(teacherUid) || isOwner();
       allow write: if false;
+    }
+
+    match /teachers/{teacherUid}/notifications/{notifId} {
+      allow read: if isSelf(teacherUid) || isOwner();
+      allow update: if (isSelf(teacherUid) || isOwner())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'readAtUtc']);
+      allow create, delete: if false;
     }
 
     // =========================================================================
@@ -180,7 +189,13 @@ service cloud.firestore {
 
     match /shared_dictionary/{wordId} {
       allow read: if true;
-      allow create, update: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.resource.data.get('w', '') is string
+        && request.resource.data.get('w', '').size() >= 1
+        && request.resource.data.get('w', '').size() <= 40
+        && request.resource.data.get('m', []) is list
+        && request.resource.data.get('m', []).size() >= 1
+        && request.resource.data.get('m', []).size() <= 8;
       allow delete: if isSignedIn()
         && (request.auth.token.email in ['haku@haku.local', 'admin@haku.local'] || isTeacher());
     }

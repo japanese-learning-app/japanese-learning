@@ -25,7 +25,14 @@
         }
       }
       const s = document.createElement('script');
-      s.src = prefix + 'database/r2_tts_manifest.js';
+      const vMatch = (() => {
+        for (let i = 0; i < scripts.length; i++) {
+          const m = (scripts[i].getAttribute('src') || '').match(/[?&]v=([0-9_]+)/);
+          if (m) return m[1];
+        }
+        return '20261231';
+      })();
+      s.src = prefix + 'database/r2_tts_manifest.js?v=' + vMatch;
       s.async = true;
       document.head.appendChild(s);
     } catch (e) {}

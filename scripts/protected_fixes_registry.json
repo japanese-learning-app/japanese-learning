@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 269,
-  "min_regression_checks": 282,
+  "min_protected_fixes": 270,
+  "min_regression_checks": 283,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1618,6 +1618,12 @@
       "category": "宿題・日記テキスト添削UI刷新（案Aカード内インライン2カラム＋リアルタイム自動赤ペン差分＋改行保持＋定型チップ＆スタンプ）＆手書き写真黒板赤ペン返却prompt()完全廃止（複数行パネル化・未添削フィルタ・先生提出フォーム自動折りたたみ）",
       "requirement": "js/lesson_hub.js(+public/)の宿題・日記タブにおいて、①1行しか入力できなかったprompt()ベースのquickReplyDiaryおよびsaveAnnotatedDiaryFromWbを完全廃止すること。②タイピング提出カードでは「添削・コメントを入力/編集」クリックでカード内インライン2カラム(左:原文Before読み取り専用・右:複数行textarea After・原文コピー)＋リアルタイム自動赤ペン差分プレビュー(.lhr-diff-del/.lhr-diff-add)＋複数行先生コメント＆定型チップ＋スタンプ選択を展開し、改行保持(pre-wrap)のまま保存・返却できること（返却後は自動差分表示＋Before/After並列比較details＋音声再生）。③手書き写真提出カードでもカード内インライン添削（ノート写真＆黒板導線＋任意お手本テキスト＋複数行コメント＋スタンプ）および黒板赤ペン添削モード直下の複数行コメント＆スタンプ返却パネル(#lh-wb-redpen-return-panel)でprompt()ゼロ返却できること。④先生画面では新規提出フォームを折りたたみバー化し、未添削のみフィルタ・サイドバー未添削バッジを備え、非先生生徒画面では添削ボタン非表示＆提出フォーム常時表示・PC1280/スマホ390横はみ出し0pxを保証すること",
       "automated_check": "verify_all_regressions.py:G253 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html verifying zero prompt() in diary/whiteboard correction, teacher collapsed submit bar & pending filter, Plan A inline 2-column multiline typing correction with live red-pen diff & chips & stamp save, handwritten photo inline editor & whiteboard #lh-wb-redpen-return-panel multiline return without prompt, non-teacher student view with zero edit controls & preserved multiline diff/comments, and 0px overflow)"
+    },
+    {
+      "id": "FIX-270",
+      "category": "Sランク総点検セキュリティ・R2画像・78課辞書・5重安全フィルター・同期コスト爆弾・キャッシュ汚染の一括根治",
+      "requirement": "①firebase/firestore.rulesのactorRole()/isAssignedTeacher()/reviews/diaries/homeworkで未定義プロパティCEL例外を.get()で完全解消し、teachers/{uid}/notificationsルール・生徒日記updateのaffectedKeys制限・shared_dictionaryスキーマ検証・firestore.indexes.jsonのcreatedAtUtc複合インデックスを完備すること。②workers/tabito-api/src/index.jsとwrangler.tomlでhaku/admin乗っ取り403拒否・移行時SVG Stored XSS遮断(detectSafeRasterImageMime)＆GET /api/media/fileのsandbox CSP・ALLOW_PAGES_DEV_ORIGINS=false・JWKS鍵ローテ再取得・/api/dict/lookup非日本語遮断・/api/dict/publishサーバー側安全検証・invites/redeem席数上限検証・移行時tabitoUid書戻しを実施すること。③js/lesson_hub.jsとjs/lesson_enhancer.jsでR2板書/赤ペンのtabitoUid参照・category:'corrections'・diary studentId付与・crossOrigin='anonymous'によるTainted Canvas根治・スタジオ＆78課#wb-student-sel生徒切替時クリア・全78課B1辞書(lookupOrFetchAndAdd)修復＆入力欄内抑止を実施すること。④auth.jsでlogout()時のTabitoPlatformV2.signOut()連動(ゾンビセッション根治)・authAdapter.getIdToken修正・生徒名バッジ/mypage/app/lesson_hub/js/app.js XSSエスケープ＆renderUnifiedSearchResults修正・teacherRoster V2フィールド保持＆事前GET失敗時上書き中止・通知事前マージ・提出フルスキャン15分最適化を実施すること。⑤js/smart_dictionary.jsでGate 3/4/5のGate 2先行評価(Wiktionary/先生経由の差別語素通り封鎖)・/api/dict/blockのGoogleトークン優先・async dictionary_data.js後着時のスラング/自動辞書上書き防止を実装すること。⑥user_progress.jsとjs/tabito_idb_storage.jsで60秒プレゼンス更新時のonSnapshot全チャンク再読込スキップ・チャンク不完全時localResetRev置換防止・keepalive UTF-8バイト判定・IDB書込確認後ローカル削除＆起動時オフラインキューフラッシュを実装すること。⑦_headersの/database/* 1年immutableキャッシュ汚染解消・robots.txt新設・update_cache_busting.py/pre-commit.hookのJLPT/敬語/r2_tts_manifest対象漏れ解消を維持すること",
+      "automated_check": "verify_all_regressions.py:G254 (Static/Mirror Audit across Firestore rules/indexes, Workers API, auth/user_progress/IDB, LessonHub, LessonEnhancer, SmartDictionary, _headers/robots.txt + Real Chrome E2E executing updated test_tabito_v2_worker.mjs, Stage1-Lesson1.html B1 SmartDictionary lookup & #wb-student-sel isolation, SmartDictionary Gate 4/5 pre-Gate2 enforcement, AppAuth.logout V2 signOut & XSS escaping, and LessonHub R2 corrections/tabitoUid/crossOrigin)"
     }
   ]
 }

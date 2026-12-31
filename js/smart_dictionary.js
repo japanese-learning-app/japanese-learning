@@ -45,7 +45,7 @@
   // --- 5重厳格フィルター用ルール（差別語・卑語・罵倒・暴力・薬物・性的・センシティブ・個人情報） ---
   const BLOCKED_JMDICT_TAGS = /\b(vulg|vulgar|derog|derogatory|sens|sensitive|rude|x-rated|obsc|offensive|slur|profan)\b/i;
   const BLOCKED_EN_DEF_RE = /\b(ethnic slur|racial slur|homophobic slur|derogatory|pejorative|vulgar|profanity|obscene|pornograph\w*|expletive|swear word|hate speech|nigger|faggot|retard|cunt|fuck\w*|whore|slut|bitch|nazi|antisemit\w*)\b/i;
-  const BLOCKED_JA_TERM_RE = /(死ね|殺す|ころす|キチガイ|きちがい|気違い|ガイジ|がいじ|池沼|ちしょう|チョン|シナ人|支那|土人|穢多|非人|部落民|めくら|つんぼ|おし|びっこ|かたわ|ちんこ|まんこ|おまんこ|ちんぽ|セックス|レイプ|強姦|覚せい剤|覚醒剤|大麻|コカイン|ヘロイン|自殺しろ|くたばれ|クソ野郎|糞野郎|バカ野郎|馬鹿野郎|アホ|ボケナス|売春|援交)/i;
+  const BLOCKED_JA_TERM_RE = /(死ね|殺す|ころす|キチガイ|きちがい|気違い|ガイジ|がいじ|池沼|ちしょう|チョン|シナ人|支那|土人|穢多|非人|部落民|めくら|つんぼ|おし|びっこ|かたわ|ちんこ|まんこ|おまんこ|ちんぽ|セックス|せっくす|レイプ|れいぷ|強姦|覚せい剤|覚醒剤|大麻|コカイン|ヘロイン|自殺しろ|くたばれ|クソ野郎|糞野郎|バカ野郎|馬鹿野郎|アホ|ボケナス|売春|援交)/i;
   const PERSONAL_INFO_RE = /(https?:\/\/|www\.|@|＠|\d{4,}|[\r\n]|〒|\d{2,3}-\d{3,4}|様$|さん$|くん$|ちゃん$|先生$|様へ|都道府県|市区町村|[0-9０-９]{2,}丁目)/;
 
   let _indexedBaseLen = -1;
@@ -194,15 +194,17 @@
   function isSafeJapaneseTerm(term) {
     if (!term || typeof term !== 'string') return false;
     const t = term.trim();
-    // Gate 1: Length 1..15 (for shared auto-add 2..15), Japanese chars only (no spaces/URLs/emails/phones/emojis/personal info)
+    // Gate 1: Length 1..15 (for shared auto-add 2..15), Japanese chars only (no spaces/HTML/URLs/emails/phones/emojis/personal info)
     if (t.length < 1 || t.length > 15) return false;
+    if (/[<>"'`]/.test(t)) return false;
     if (!/[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々]/.test(t)) return false;
     if (/[\s\u3000]/.test(t)) return false;
     if (PERSONAL_INFO_RE.test(t)) return false;
     // Reject emoji / pictographs
     if (/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(t)) return false;
-    // Gate 4 (term side): Blocked Japanese slurs / offensive / illegal / sensitive words
-    if (BLOCKED_JA_TERM_RE.test(t)) return false;
+    // Gate 4 (term side): Blocked Japanese slurs / offensive / illegal / sensitive words (both raw and hiragana-normalized)
+    const tHira = katakanaToHiragana(t);
+    if (BLOCKED_JA_TERM_RE.test(t) || BLOCKED_JA_TERM_RE.test(tHira)) return false;
     // Gate 5: Teacher blocklist
     if (isBlocklisted(t)) return false;
     return true;
@@ -214,23 +216,26 @@
     if (!w || w.length < 2 || w.length > 15 || !isSafeJapaneseTerm(w)) {
       return { ok: false, reason: 'gate1_input_filter' };
     }
-    // Gate 2: Must be verified in official dictionary (Jotoba/JMdict) — never allow invented/user-typed gibberish
-    if (!fetchedObj || fetchedObj.addedSource !== 'jotoba') {
+    if (!fetchedObj || typeof fetchedObj !== 'object') {
       return { ok: false, reason: 'gate2_official_dict_required' };
     }
-    // Gate 3: JMdict official sensitive/derogatory/vulgar/X tags
+    // Evaluate Gate 5 (teacher blocklist), Gate 3 (JMdict tags), and Gate 4 (NG term/definition) BEFORE Gate 2
+    // so non-Jotoba sources (Wiktionary / teacher harvest) can NEVER bypass offensive-content & blocklist gates!
+    if (isBlocklisted(w) || isBlocklisted(fetchedObj.w || '')) {
+      return { ok: false, reason: 'gate5_teacher_blocklist' };
+    }
     const tagsStr = Array.isArray(rawMiscTags) ? rawMiscTags.join(' ') : String(rawMiscTags || '');
     if (tagsStr && BLOCKED_JMDICT_TAGS.test(tagsStr)) {
       return { ok: false, reason: 'gate3_jmdict_sensitive_tag' };
     }
-    // Gate 4: Japanese & English definition check for slurs/vulgarity/hate/obscenity
     const mStr = Array.isArray(fetchedObj.m) ? fetchedObj.m.join(' ') : String(fetchedObj.m || '');
-    if (BLOCKED_JA_TERM_RE.test(fetchedObj.w || '') || BLOCKED_EN_DEF_RE.test(mStr)) {
+    const fw = String(fetchedObj.w || '');
+    if (BLOCKED_JA_TERM_RE.test(fw) || BLOCKED_JA_TERM_RE.test(katakanaToHiragana(fw)) || BLOCKED_EN_DEF_RE.test(mStr)) {
       return { ok: false, reason: 'gate4_ng_word_or_def' };
     }
-    // Gate 5: Teacher blocklist
-    if (isBlocklisted(w) || isBlocklisted(fetchedObj.w || '')) {
-      return { ok: false, reason: 'gate5_teacher_blocklist' };
+    // Gate 2: Must be verified in official dictionary (Jotoba/JMdict) for automatic shared community publish
+    if (fetchedObj.addedSource !== 'jotoba') {
+      return { ok: false, reason: 'gate2_official_dict_required' };
     }
     return { ok: true, reason: 'passed_all_5_gates' };
   }
@@ -493,14 +498,40 @@
     }
 
     if (Array.isArray(window.MODERN_SLANG_DATA)) {
-      for (let i = 0; i < window.MODERN_SLANG_DATA.length; i++) {
+      for (let i = window.MODERN_SLANG_DATA.length - 1; i >= 0; i--) {
         const s = window.MODERN_SLANG_DATA[i];
-        if (s && s.w && !_byWord.has(s.w)) _byWord.set(s.w, s);
+        if (!s || !s.w) continue;
+        if (Array.isArray(window.DICT_DATA) && !baseSet.has(s.w)) {
+          window.DICT_DATA.unshift(s);
+          baseSet.add(s.w);
+        }
+        if (!_byWord.has(s.w)) _byWord.set(s.w, s);
       }
     }
 
     _indexedBaseLen = Array.isArray(window.DICT_DATA) ? window.DICT_DATA.length : 0;
   }
+
+  // Re-merge auto-added entries & MODERN_SLANG_DATA when async database/dictionary_data.js finishes loading
+  try {
+    if (typeof document !== 'undefined') {
+      const bindDictScriptLoad = () => {
+        const scripts = document.querySelectorAll('script[src*="dictionary_data.js"]');
+        scripts.forEach((sc) => {
+          if (sc.__smartDictLoadBound) return;
+          sc.__smartDictLoadBound = true;
+          sc.addEventListener('load', () => {
+            _indexedBaseLen = -1;
+            ensureIndex();
+          });
+        });
+      };
+      bindDictScriptLoad();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindDictScriptLoad, { once: true });
+      }
+    }
+  } catch (e) {}
 
   // ---- Deinflection & Candidate Generation ----
   function generateCandidates(word) {
@@ -1059,9 +1090,23 @@
         body: JSON.stringify({ fields: { w: toFsVal(w), blockedAt: toFsVal(new Date().toISOString()) } })
       });
       try {
+        // Workers /api/dict/block requires Google/Email Owner/Teacher token (TabitoPlatformV2), not V1 @haku.local token
+        let workerToken = token;
+        try {
+          const v2 = (typeof window !== 'undefined') ? window.TabitoPlatformV2 : null;
+          if (v2 && typeof v2.isRealGoogleOrEmailUser === 'function' && v2.isRealGoogleOrEmailUser()) {
+            const getV2Tok = typeof v2.getIdToken === 'function'
+              ? (f) => v2.getIdToken(f)
+              : (v2.authAdapter && typeof v2.authAdapter.getIdToken === 'function' ? (f) => v2.authAdapter.getIdToken(f) : null);
+            if (getV2Tok) {
+              const v2Tok = await getV2Tok(true);
+              if (v2Tok) workerToken = v2Tok;
+            }
+          }
+        } catch (_) {}
         await fetch(`${TABITO_API_BASE}/api/dict/block`, {
           method: 'POST',
-          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          headers: { Authorization: `Bearer ${workerToken}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ word: w })
         });
       } catch (e) {}

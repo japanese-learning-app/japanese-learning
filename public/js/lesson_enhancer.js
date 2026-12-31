@@ -446,7 +446,14 @@
 
     function showSelectionBar(e) {
       if (e && (bar.contains(e.target) || modal.contains(e.target))) return;
+      if (e && e.target && e.target.closest && e.target.closest('input, textarea, [contenteditable="true"], #wb-direct-text, .le-wb-tbox-body')) {
+        hideBar(); return;
+      }
       setTimeout(function () {
+        var activeEl = document.activeElement;
+        if (activeEl && activeEl.matches && activeEl.matches('input, textarea, [contenteditable="true"]')) {
+          hideBar(); return;
+        }
         var txt = getCleanSelectedJapanese();
         if (!txt || txt.length > 40 || !/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/.test(txt)) {
           hideBar(); return;
@@ -493,15 +500,36 @@
 
     document.getElementById('le-btn-save').addEventListener('click', function () {
       if (!currentWord) return;
+      var wSave = currentWord;
       var lid = getLessonIdFromPath() || 'Textbook';
-      if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
-        window.UserProgress.addSavedVocab({
-          word: currentWord,
-          reading: currentWord,
-          meaning: '',
-          level: 'Lesson ' + lid,
-          source: 'textbook'
-        });
+      var doSave = function () {
+        var reading = wSave;
+        var meaning = '';
+        if (window.SmartDictionary && typeof window.SmartDictionary.lookupLocal === 'function') {
+          var hit = window.SmartDictionary.lookupLocal(wSave);
+          if (hit) {
+            if (hit.r) reading = hit.r;
+            if (typeof window.SmartDictionary.formatEntryMeaningForStudent === 'function') {
+              meaning = window.SmartDictionary.formatEntryMeaningForStudent(hit) || '';
+            } else if (Array.isArray(hit.m)) {
+              meaning = hit.m.slice(0, 4).join(', ');
+            }
+          }
+        }
+        if (window.UserProgress && typeof window.UserProgress.addSavedVocab === 'function') {
+          window.UserProgress.addSavedVocab({
+            word: wSave,
+            reading: reading || wSave,
+            meaning: meaning || '',
+            level: 'Lesson ' + lid,
+            source: 'textbook'
+          });
+        }
+      };
+      if (window.SmartDictionary) {
+        doSave();
+      } else {
+        ensureSmartDictLoaded(doSave);
       }
       var btn = document.getElementById('le-btn-save');
       var prev = btn.innerHTML;
@@ -518,12 +546,31 @@
       document.getElementById('le-dict-body').innerHTML = '<div style="color:#4D648D;">辞書を検索中...</div>';
       modal.classList.add('show');
       ensureSmartDictLoaded(function () {
-        var lookupPromise = (window.SmartDictionary && typeof window.SmartDictionary.lookup === 'function')
-          ? Promise.resolve(window.SmartDictionary.lookup(w))
-          : Promise.resolve(null);
+        var sd = window.SmartDictionary;
+        var lookupPromise;
+        if (sd && typeof sd.lookupOrFetchAndAdd === 'function') {
+          lookupPromise = Promise.resolve(sd.lookupOrFetchAndAdd(w)).then(function (res) {
+            return (res && res.entry) ? res.entry : (typeof sd.lookupLocal === 'function' ? sd.lookupLocal(w) : null);
+          }).catch(function () {
+            return (typeof sd.lookupLocal === 'function') ? sd.lookupLocal(w) : null;
+          });
+        } else if (sd && typeof sd.lookupLocal === 'function') {
+          lookupPromise = Promise.resolve(sd.lookupLocal(w));
+        } else {
+          lookupPromise = Promise.resolve(null);
+        }
         lookupPromise.then(function (entry) {
-          var reading = (entry && entry.reading) ? entry.reading : '';
-          var meaning = (entry && (entry.meaning || entry.en || entry.ja)) ? (entry.meaning || entry.en || entry.ja) : '';
+          var reading = (entry && (entry.r || entry.reading)) ? (entry.r || entry.reading) : '';
+          var meaning = '';
+          if (entry) {
+            if (sd && typeof sd.formatEntryMeaningForStudent === 'function') {
+              meaning = sd.formatEntryMeaningForStudent(entry) || '';
+            }
+            if (!meaning) {
+              if (Array.isArray(entry.m) && entry.m.length) meaning = entry.m.slice(0, 4).join(', ');
+              else meaning = entry.meaning || entry.en || entry.ja || '';
+            }
+          }
           var lid = getLessonIdFromPath() || 'Textbook';
           var html = '';
           if (reading) html += '<div style="font-size:0.8rem;color:#007396;font-weight:700;margin-bottom:4px;">読み：' + escHtml(reading) + '</div>';
@@ -1354,8 +1401,9 @@
         if (!isT) return String(realUser.uid);
         if (studentId && auth && typeof auth.getStudents === 'function') {
           var st = auth.getStudents().find(function (s) { return s && String(s.id) === String(studentId); });
-          if (st && st.firebaseUid && String(st.firebaseUid).trim()) {
-            return String(st.firebaseUid).trim();
+          var linkedUid = st && (st.tabitoUid || st.firebaseUid);
+          if (linkedUid && String(linkedUid).trim()) {
+            return String(linkedUid).trim();
           }
         }
       } catch (_) {}
@@ -1545,6 +1593,42 @@
     window.__HAKU_SAVE_SPLIT_WB__ = performSplitWhiteboardSave;
     window.saveWbPreview = performSplitWhiteboardSave;
     enforceSplitWbStudentIsolation();
+    // Privacy guard: switching target student on #wb-student-sel must immediately isolate/clear board strokes & text
+    var wbStuSelEl = document.getElementById('wb-student-sel');
+    if (wbStuSelEl && !wbStuSelEl.__leBoundChange) {
+      wbStuSelEl.__leBoundChange = true;
+      wbStuSelEl.addEventListener('change', function () {
+        var newSid = String(wbStuSelEl.value || '').trim();
+        if (typeof window.syncWbStudentIsolation === 'function') {
+          try { window.syncWbStudentIsolation(); } catch (_) {}
+        }
+        // Explicitly isolate text/boxes/canvas by selected dropdown student when switching targets directly
+        var nextScope = 'sel_' + (newSid || 'none');
+        if (lastTextScopeKey && lastTextScopeKey !== nextScope) {
+          syncEditorToPageText();
+          pageTextsByScope[lastTextScopeKey] = pageTexts.map(function (p) { return { text: p.text, color: p.color }; });
+          pageBoxesByScope[lastTextScopeKey] = pageBoxes.map(function (arr) { return (arr || []).map(function (b) { return { id: b.id, x: b.x, y: b.y, color: b.color, text: b.text }; }); });
+          if (pageTextsByScope[nextScope]) {
+            pageTexts = pageTextsByScope[nextScope].map(function (p) { return { text: p.text, color: p.color }; });
+          } else {
+            pageTexts = [{ text: '', color: activePenColor }];
+          }
+          if (pageBoxesByScope[nextScope]) {
+            pageBoxes = pageBoxesByScope[nextScope].map(function (arr) { return (arr || []).map(function (b) { return { id: b.id, x: b.x, y: b.y, color: b.color, text: b.text }; }); });
+          } else {
+            pageBoxes = [[]];
+          }
+          selectedBoxId = null;
+          if (canvas && canvas.getContext) {
+            try { canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height); } catch (_) {}
+          }
+          restoreEditorFromPageText(0);
+          renderSplitTextBoxes();
+          renderCompactPages();
+        }
+        lastTextScopeKey = nextScope;
+      });
+    }
     if (window.AppAuth && typeof window.AppAuth.onAuthStateChanged === 'function') {
       window.AppAuth.onAuthStateChanged(enforceSplitWbStudentIsolation);
     }

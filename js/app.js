@@ -7447,15 +7447,26 @@
       }
     }
 
-    // 現代若者言葉・推し活・SNSネットスラング辞書の統合（最優先ヒット）
-    if (window.MODERN_SLANG_DATA && Array.isArray(window.MODERN_SLANG_DATA)) {
-      if (window.DICT_DATA && Array.isArray(window.DICT_DATA)) {
-        const slangKeys = new Set(window.MODERN_SLANG_DATA.map(s => s.w));
-        window.DICT_DATA = [...window.MODERN_SLANG_DATA, ...window.DICT_DATA.filter(d => !slangKeys.has(d.w))];
-      } else {
-        window.DICT_DATA = [...window.MODERN_SLANG_DATA];
+    // 現代若者言葉・推し活・SNSネットスラング辞書の統合（最優先ヒット・async dictionary_data.js 後着時の上書き保護付き）
+    const mergeModernSlangIntoDict = () => {
+      if (window.MODERN_SLANG_DATA && Array.isArray(window.MODERN_SLANG_DATA)) {
+        if (window.DICT_DATA && Array.isArray(window.DICT_DATA)) {
+          const slangKeys = new Set(window.MODERN_SLANG_DATA.map(s => s.w));
+          window.DICT_DATA = [...window.MODERN_SLANG_DATA, ...window.DICT_DATA.filter(d => !slangKeys.has(d.w))];
+        } else {
+          window.DICT_DATA = [...window.MODERN_SLANG_DATA];
+        }
       }
-    }
+    };
+    mergeModernSlangIntoDict();
+    try {
+      document.querySelectorAll('script[src*="dictionary_data.js"]').forEach((sc) => {
+        if (!sc.__fcSlangMergeBound) {
+          sc.__fcSlangMergeBound = true;
+          sc.addEventListener('load', mergeModernSlangIntoDict);
+        }
+      });
+    } catch (_) {}
 
     loadMylistForCurrentStudent();
     applyUiLanguage(currentLang);
@@ -8307,7 +8318,7 @@
         const qTrim = (sidebarSearchQuery || '').trim();
         if (window.SmartDictionary && window.SmartDictionary.isSafeJapaneseTerm(qTrim) && window._fcAutoDictTried !== qTrim) {
           emptyDiv.innerHTML = `
-            <p class="font-bold text-sky-600 mb-1">🔍 「${qTrim}」をオンライン辞書から検索中…</p>
+            <p class="font-bold text-sky-600 mb-1">🔍 「${escapeHtml(qTrim)}」をオンライン辞書から検索中…</p>
             <p class="text-xs text-slate-400">見つかった場合、自動的にこのアプリの辞書へ追加します</p>
           `;
           targetDom.appendChild(emptyDiv);
@@ -8317,7 +8328,7 @@
               window._fcAutoDictTried = qTrim;
               window._fcAutoDictFetching = null;
               if (res && res.entry && (sidebarSearchQuery || '').trim() === qTrim) {
-                renderSearchResults();
+                renderUnifiedSearchResults(qTrim);
               } else if ((sidebarSearchQuery || '').trim() === qTrim) {
                 emptyDiv.innerHTML = `
                   <i data-lucide="search-x" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>

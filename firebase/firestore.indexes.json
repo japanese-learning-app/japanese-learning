@@ -22,7 +22,8 @@
       "queryScope": "COLLECTION",
       "fields": [
         { "fieldPath": "unitIds", "arrayConfig": "CONTAINS" },
-        { "fieldPath": "lessonDate", "order": "DESCENDING" }
+        { "fieldPath": "lessonDate", "order": "DESCENDING" },
+        { "fieldPath": "createdAtUtc", "order": "DESCENDING" }
       ]
     },
     {
@@ -38,7 +39,8 @@
       "queryScope": "COLLECTION",
       "fields": [
         { "fieldPath": "teacherId", "order": "ASCENDING" },
-        { "fieldPath": "lessonDate", "order": "DESCENDING" }
+        { "fieldPath": "lessonDate", "order": "DESCENDING" },
+        { "fieldPath": "createdAtUtc", "order": "DESCENDING" }
       ]
     },
     {
@@ -46,7 +48,8 @@
       "queryScope": "COLLECTION",
       "fields": [
         { "fieldPath": "completed", "order": "ASCENDING" },
-        { "fieldPath": "lessonDate", "order": "DESCENDING" }
+        { "fieldPath": "lessonDate", "order": "DESCENDING" },
+        { "fieldPath": "createdAtUtc", "order": "DESCENDING" }
       ]
     },
     {
@@ -54,7 +57,8 @@
       "queryScope": "COLLECTION",
       "fields": [
         { "fieldPath": "teacherId", "order": "ASCENDING" },
-        { "fieldPath": "lessonDate", "order": "DESCENDING" }
+        { "fieldPath": "lessonDate", "order": "DESCENDING" },
+        { "fieldPath": "createdAtUtc", "order": "DESCENDING" }
       ]
     },
     {

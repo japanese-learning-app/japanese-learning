@@ -386,6 +386,33 @@ export async function runTabitoV2WorkerTests() {
   ok(migRev.boards[0].startsWith('private/users/google_colin/boards/'), 'board converted to R2 key');
   deepEq(migRev.unitIds, [], 'unitIds initialized');
   eq(migRev.teacherId, 'owner_uid', 'teacherId assigned');
+  const legacyAfterMig = fsStore.get('students/0020');
+  eq(legacyAfterMig && legacyAfterMig.tabitoUid, 'google_colin', 'tabitoUid linked back to students/{legacyId}');
+
+  // S-rank security checks: block haku/admin legacy takeover & block SVG XSS migration
+  const hakuTakeover = await callWorker(handler, env, '/api/migration/claim-legacy-student', {
+    method: 'POST', token: 'tok-student2', contentType: 'application/json',
+    body: JSON.stringify({ legacyStudentId: 'haku', passcode: 'ppooii0099' })
+  });
+  eq(hakuTakeover.status, 403, 'teacher legacyId haku takeover blocked 403');
+
+  const svgBytes = new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
+  const svgB64 = bytesToBase64(svgBytes);
+  fsStore.set('students/0022', {
+    name: 'Test22',
+    lang: 'en',
+    lessonReviews: [{ id: 'rev_svg', date: '2026-12-31', boards: [`data:image/svg+xml;base64,${svgB64}`] }]
+  });
+  const svgMig = await callWorker(handler, env, '/api/migration/claim-legacy-student', {
+    method: 'POST', token: 'tok-student2', contentType: 'application/json',
+    body: JSON.stringify({ legacyStudentId: '0022', passcode: '5599' })
+  });
+  eq(svgMig.status, 200, 'svg test migration 200');
+  eq((await svgMig.json()).migratedCounts.mediaMovedToR2, 0, 'svg data url NOT uploaded to R2');
+
+  const imgCsp = await callWorker(handler, env, signedPath);
+  eq(imgCsp.status, 200, 'signed GET 200 with CSP');
+  eq(imgCsp.headers.get('Content-Security-Policy'), "default-src 'none'; sandbox", 'media response enforces sandbox CSP');
 
   const dupMig = await callWorker(handler, env, '/api/migration/claim-legacy-student', {
     method: 'POST', token: 'tok-student2', contentType: 'application/json',
@@ -456,6 +483,15 @@ export async function runTabitoV2WorkerTests() {
     body: JSON.stringify({ entry: { w: 'タイパ', r: 'たいぱ', m: ['time performance'] } })
   });
   eq(pubBlocked.status, 403, 're-publishing blocked word rejected');
+
+  const pubNg = await callWorker(handler, env, '/api/dict/publish', {
+    method: 'POST', token: 'tok-student1', contentType: 'application/json',
+    body: JSON.stringify({ entry: { w: 'せっくす', r: 'せっくす', m: ['explicit'] } })
+  });
+  eq(pubNg.status, 403, 'server-side safety filter rejects offensive dict publish 403');
+
+  const lkJunk = await callWorker(handler, env, '/api/dict/lookup?q=random_english_spam');
+  eq(lkJunk.status, 400, 'non-Japanese junk query rejected 400 before R2/Jotoba');
 
   // 11. Jotoba Workers R2 Permanent Cache Relay (1 upstream call for 10,000 students!) (#14)
   const lk1 = await callWorker(handler, env, '/api/dict/lookup?q=' + encodeURIComponent('推し'));

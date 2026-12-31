@@ -327,18 +327,29 @@
     return typeof val === 'string' && val.startsWith('private/users/');
   }
 
+  function sanitizeSafeMediaUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    if (/^data:image\/(?:webp|png|jpeg|jpg|gif);base64,/i.test(s)) return s;
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^(?:\.?\.?\/)?[A-Za-z0-9_.\-\/]+(?:\?[A-Za-z0-9_=&%.\-]+)?$/.test(s)) return s;
+    return '';
+  }
+
   function buildMediaImgAttrs(src) {
     if (isPrivateR2Key(src)) {
       return `src="${R2_TRANSPARENT_PIXEL}" data-r2-media-key="${escapeHtml(src)}" style="opacity:0.45;transition:opacity 0.18s ease;"`;
     }
-    return `src="${src}"`;
+    const safe = sanitizeSafeMediaUrl(src);
+    return `src="${escapeHtml(safe || R2_TRANSPARENT_PIXEL)}"`;
   }
 
   function buildMediaHrefAttrs(src) {
     if (isPrivateR2Key(src)) {
       return `href="#" data-r2-media-key="${escapeHtml(src)}"`;
     }
-    return `href="${src}"`;
+    const safe = sanitizeSafeMediaUrl(src);
+    return `href="${escapeHtml(safe || '#')}"`;
   }
 
   function hydrateRenderedPrivateMedia(containerEl) {
@@ -364,12 +375,13 @@
       if (!realUser || !realUser.uid) return '';
       // 生徒本人がGoogle/Emailログインしている場合のみ自分自身のUIDへ保存可能
       if (!isRealTeacher()) return String(realUser.uid);
-      // 先生ログイン中は、対象生徒レコードに明示的な firebaseUid が紐付いている場合のみその生徒のUIDへ保存
+      // 先生ログイン中は、対象生徒レコードに明示的な tabitoUid（または互換 firebaseUid）が紐付いている場合のみその生徒のUIDへ保存
       // （未紐付けの従来4桁ID生徒に対して先生自身のUID配下へ誤保存し、将来生徒から読めなくなる事故を防止）
       if (studentId && window.AppAuth && typeof window.AppAuth.getStudents === 'function') {
         const st = window.AppAuth.getStudents().find(s => s && String(s.id) === String(studentId));
-        if (st && st.firebaseUid && String(st.firebaseUid).trim()) {
-          return String(st.firebaseUid).trim();
+        const linkedUid = st && (st.tabitoUid || st.firebaseUid);
+        if (linkedUid && String(linkedUid).trim()) {
+          return String(linkedUid).trim();
         }
       }
     } catch (e) {}
@@ -1118,7 +1130,8 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   // Only allow safe <ruby>, <rt>, <rp>, <br> tags in example sentences — escape all other HTML/scripts/broken '<'
@@ -2158,6 +2171,7 @@
       }
       this.pushUndoSnapshot();
       const img = new Image();
+      if (/^https?:/i.test(String(dataUrl))) img.crossOrigin = 'anonymous';
       img.onload = () => {
         this.ctx.fillStyle = '#FFFFFF';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
@@ -2170,6 +2184,27 @@
         this.saveCurrentPageSnapshot();
       };
       img.src = dataUrl;
+    }
+
+    resetAllPagesForStudentSwitch() {
+      this.pages = [null];
+      this.pageTexts = [{ text: '', color: this.penColor || '#1E1F26' }];
+      this.pageBoxes = [[]];
+      this.pageHasStroke = [false];
+      this.pageBgImages = [null];
+      this.currentPageIdx = 0;
+      this.selectedBoxId = null;
+      this.undoStack = [];
+      this.redoStack = [];
+      if (this.layeredMode && this.directTextId) {
+        const ed = document.getElementById(this.directTextId);
+        if (ed) ed.innerText = '';
+      }
+      if (this.canvas && this.ctx) {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.drawBackgroundTemplate();
+        if (this.layeredMode) this.renderTextBoxesDom();
+      }
     }
 
     addPage() {
@@ -2218,6 +2253,8 @@
       const loadImg = (src) => new Promise((resolve) => {
         if (!src) { resolve(null); return; }
         const im = new Image();
+        // Required so cross-origin signed R2 diary photos do not taint the offscreen canvas on toDataURL()
+        if (/^https?:/i.test(String(src))) im.crossOrigin = 'anonymous';
         im.onload = () => resolve(im);
         im.onerror = () => resolve(null);
         im.src = src;
@@ -6018,6 +6055,11 @@
       wbSlideIdx = 0;
       wbCalendarInitializedForStudent = null;
       wbCalendarInitializedHasBoards = false;
+      activeAnnotatingDiaryId = null;
+      wbDiaryReturnDraft = { diaryId: '', comment: '', stamp: '先生の赤ペン添削済' };
+      if (mainWhiteboard && typeof mainWhiteboard.resetAllPagesForStudentSwitch === 'function') {
+        mainWhiteboard.resetAllPagesForStudentSwitch();
+      }
       resetInlineEditUiState();
       renderAllHubViews();
     },
@@ -6049,6 +6091,11 @@
       wbSlideIdx = 0;
       wbCalendarInitializedForStudent = null;
       wbCalendarInitializedHasBoards = false;
+      activeAnnotatingDiaryId = null;
+      wbDiaryReturnDraft = { diaryId: '', comment: '', stamp: '先生の赤ペン添削済' };
+      if (mainWhiteboard && typeof mainWhiteboard.resetAllPagesForStudentSwitch === 'function') {
+        mainWhiteboard.resetAllPagesForStudentSwitch();
+      }
       resetInlineEditUiState();
       if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function' && window.AppAuth.hasTeacherSession()) {
         _isSwitchingHubStudent = true;
@@ -7049,10 +7096,10 @@
       diaries.unshift(entry);
       saveDiaries(stId, diaries);
 
-      // Tabito v2 Google/Email認証時は手書き写真を非公開R2へ自動退避してFirestore肥大を防止
+      // Tabito v2 Google/Email認証時は手書き写真を非公開R2へ自動退避してFirestore肥大を防止（studentId明示で先生代理提出時の誤UID保存防止）
       if (entry.photoDataUrl && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
         const entryId = entry.id;
-        upgradeMediaSrcToPrivateR2(entry.photoDataUrl, { category: 'diaries', lessonDate: dateStr })
+        upgradeMediaSrcToPrivateR2(entry.photoDataUrl, { studentId: stId, category: 'diaries', lessonDate: dateStr })
           .then((up) => {
             if (up && up.upgraded && up.value) {
               const latest = getDiaries(stId, false);
@@ -7094,8 +7141,12 @@
       };
       previewRoleOverride = 'teacher';
       renderAllHubViews();
+      if (mainWhiteboard && typeof mainWhiteboard.resetAllPagesForStudentSwitch === 'function') {
+        mainWhiteboard.resetAllPagesForStudentSwitch();
+      }
       mainWhiteboard.tool = 'pen';
       mainWhiteboard.color = '#E11D48';
+      mainWhiteboard.penColor = '#E11D48';
       if (isPrivateR2Key(d.photoDataUrl) && window.TabitoPlatformV2 && typeof window.TabitoPlatformV2.resolveSignedMediaUrls === 'function') {
         window.TabitoPlatformV2.resolveSignedMediaUrls([d.photoDataUrl]).then((map) => {
           const signed = map && map[d.photoDataUrl];
@@ -7141,6 +7192,9 @@
       activeAnnotatingDiaryId = null;
       wbDiaryReturnDraft = { diaryId: '', comment: '', stamp: '先生の赤ペン添削済' };
       previewRoleOverride = null;
+      if (mainWhiteboard && typeof mainWhiteboard.resetAllPagesForStudentSwitch === 'function') {
+        mainWhiteboard.resetAllPagesForStudentSwitch();
+      }
       renderAllHubViews();
     },
 
@@ -7171,9 +7225,12 @@
       activeAnnotatingDiaryId = null;
       wbDiaryReturnDraft = { diaryId: '', comment: '', stamp: '先生の赤ペン添削済' };
       previewRoleOverride = null;
+      if (mainWhiteboard && typeof mainWhiteboard.resetAllPagesForStudentSwitch === 'function') {
+        mainWhiteboard.resetAllPagesForStudentSwitch();
+      }
       saveDiaries(stId, diaries);
       if (rawRedpen && window.TabitoPlatformV2 && (window.TabitoPlatformV2.isRealGoogleOrEmailUser() || window.__TABITO_FORCE_R2_MEDIA__)) {
-        upgradeMediaSrcToPrivateR2(rawRedpen, { studentId: stId, category: 'redpen', lessonDate: savedDate })
+        upgradeMediaSrcToPrivateR2(rawRedpen, { studentId: stId, category: 'corrections', lessonDate: savedDate })
           .then((up) => {
             if (up && up.upgraded && up.value) {
               const latest = getDiaries(stId, false);

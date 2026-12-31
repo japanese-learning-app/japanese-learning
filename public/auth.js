@@ -847,8 +847,12 @@
         }
         // Fallback: if Google Owner is signed in via TabitoPlatformV2, Firestore rules allow isOwner() to read students/*
         try {
-          if (typeof window !== 'undefined' && window.TabitoPlatformV2 && typeof window.TabitoPlatformV2.getIdToken === 'function' && typeof window.TabitoPlatformV2.isRealGoogleOrEmailUser === 'function' && window.TabitoPlatformV2.isRealGoogleOrEmailUser()) {
-            const ownerTok = await window.TabitoPlatformV2.getIdToken(false);
+          const v2 = (typeof window !== 'undefined') ? window.TabitoPlatformV2 : null;
+          const getV2Tok = v2 && (typeof v2.getIdToken === 'function'
+            ? (f) => v2.getIdToken(f)
+            : (v2.authAdapter && typeof v2.authAdapter.getIdToken === 'function' ? (f) => v2.authAdapter.getIdToken(f) : null));
+          if (v2 && getV2Tok && typeof v2.isRealGoogleOrEmailUser === 'function' && v2.isRealGoogleOrEmailUser()) {
+            const ownerTok = await getV2Tok(false);
             if (ownerTok) return ownerTok;
           }
         } catch (e) {}
@@ -1153,6 +1157,10 @@
             lang: String(s.lang || 'en'),
             passcode: normalizePasscodeInput(s.passcode || ''),
             profileNote: String(s.profileNote || ''),
+            ...(s.email ? { email: String(s.email) } : {}),
+            ...(s.tabitoUid ? { tabitoUid: String(s.tabitoUid) } : {}),
+            ...(s.inviteBillingMode ? { inviteBillingMode: String(s.inviteBillingMode) } : {}),
+            ...(s.joinedViaInviteAt ? { joinedViaInviteAt: String(s.joinedViaInviteAt) } : {}),
             hidden: !!s.hidden,
             deleted: false,
             updatedAt: Number(s.updatedAt || s.profileUpdatedAt || 1)
@@ -1307,18 +1315,25 @@
       }
       const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/haku`;
       let cloudRoster = {};
+      let preReadOk = false;
       try {
         const getResp = await authFetch(baseUrl, {
           method: 'GET',
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (getResp && getResp.ok) {
+          preReadOk = true;
           const doc = fromFsDoc(await getResp.json());
           if (doc && doc.teacherRoster && typeof doc.teacherRoster === 'object') {
             cloudRoster = doc.teacherRoster;
           }
+        } else if (getResp && getResp.status === 404) {
+          preReadOk = true;
         }
       } catch (e) {}
+      if (!preReadOk) {
+        return { ok: false, reason: 'PRE_MERGE_READ_FAILED' };
+      }
 
       const localRoster = this.buildLocalTeacherRosterMap();
       const mergedRoster = this.mergeTeacherRosterMaps(localRoster, cloudRoster);
@@ -1578,6 +1593,35 @@
           const token = await this.getTeacherRestIdToken();
           if (token) {
             const baseUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students/haku`;
+            // Pre-merge with latest cloud notifications so newly arrived Worker invite/migration notifications are never overwritten
+            let mergedNotifs = next;
+            try {
+              const getResp = await authFetch(`${baseUrl}?mask.fieldPaths=teacherNotifications`, {
+                method: 'GET',
+                headers: { 'Authorization': `Bearer ${token}` }
+              });
+              if (getResp && getResp.ok) {
+                const doc = fromFsDoc(await getResp.json());
+                const cloudList = (doc && Array.isArray(doc.teacherNotifications)) ? doc.teacherNotifications : [];
+                const readIdSet = new Set(next.filter(n => n && n.read).map(n => String(n.id)));
+                const byId = new Map();
+                cloudList.forEach(cn => {
+                  if (!cn || !cn.id) return;
+                  const cid = String(cn.id);
+                  const shouldMarkRead = !targetNotifId || readIdSet.has(cid) || String(targetNotifId) === cid;
+                  byId.set(cid, { ...cn, read: Boolean(cn.read || shouldMarkRead) });
+                });
+                next.forEach(ln => {
+                  if (!ln || !ln.id) return;
+                  const lid = String(ln.id);
+                  if (!byId.has(lid)) byId.set(lid, { ...ln });
+                });
+                mergedNotifs = Array.from(byId.values())
+                  .sort((a, b) => Date.parse(b.createdAtUtc || 0) - Date.parse(a.createdAtUtc || 0))
+                  .slice(0, 50);
+                try { localStorage.setItem(STORAGE_KEY_TEACHER_NOTIFICATIONS, JSON.stringify(mergedNotifs)); } catch (_) {}
+              }
+            } catch (_) {}
             await authFetch(`${baseUrl}?updateMask.fieldPaths=teacherNotifications`, {
               method: 'PATCH',
               headers: {
@@ -1586,7 +1630,7 @@
               },
               body: JSON.stringify({
                 fields: {
-                  teacherNotifications: toFsValue(next)
+                  teacherNotifications: toFsValue(mergedNotifs)
                 }
               })
             }).catch(() => {});
@@ -3390,9 +3434,9 @@
             } catch (e) {}
           }
 
-          // ② 初回・強制・2分間隔、またはrunQuery失敗時：documents.list（hwSubmissionMeta＋lessonHomework＋lessonDiariesのみ取得）
-          //    ➔ 旧キャッシュ版テキストページからの提出やFIX-265以前の提出も100%漏れなく自動検知！(FIX-266)
-          const FULL_SCAN_GAP_MS = 120 * 1000;
+          // ② 初回・強制・15分間隔、またはrunQuery失敗時のみ：documents.list（旧キャッシュ版テキスト提出フォールバック）
+          //    ※通常ポーリング(30秒)は軽量runQuery(hwSubmissionMetaのみ)で完結させ、毎2分のBase64写真フルスキャン課金・帯域浪費を防止
+          const FULL_SCAN_GAP_MS = 15 * 60 * 1000;
           const needFullScan = (queryMap === null) || !!options.forceFullScan || ((Date.now() - (this._lastSubmissionsFullScanTs || 0)) >= FULL_SCAN_GAP_MS);
           if (needFullScan) {
             const parsed = {};
@@ -3527,6 +3571,10 @@
       if (this.fbAuth && this.fbAuth.currentUser) {
         this.fbAuth.signOut().catch(() => {});
       }
+      // Also sign out isolated TabitoPlatformV2 Google/Email session so shared devices never auto-relogin the previous student
+      if (typeof window !== 'undefined' && window.TabitoPlatformV2 && typeof window.TabitoPlatformV2.signOut === 'function') {
+        try { window.TabitoPlatformV2.signOut().catch(() => {}); } catch (e) {}
+      }
       this.broadcastAuthSync();
       this.notify();
       this.updateAllHeaderUI();
@@ -3604,7 +3652,7 @@
           <div style="background:#F6F8FC; border:1px solid #D9DFEA; border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:8px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
               <div style="font-size:0.76rem; font-weight:700; color:#065F46; word-break:break-all;">
-                ${isEn ? 'Google / Tabito Account: ' : 'Google / Tabito 連携済み: '}${String(realUser.email || realUser.displayName || '').replace(/</g, '&lt;')}
+                ${isEn ? 'Google / Tabito Account: ' : 'Google / Tabito 連携済み: '}${String(realUser.email || realUser.displayName || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')}
               </div>
               <button type="button" id="uauth-tabito-v2-signout-btn" onclick="window.TabitoPlatformV2.signOut().then(() => window.AppAuth.refreshTabitoV2ModalSection()).catch(() => {});" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#475467; font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:6px; cursor:pointer;">
                 ${isEn ? 'Switch / Sign out' : 'Google切替'}
@@ -4259,14 +4307,15 @@
       this.renderGlobalTeacherUnreadBadges();
 
       // 4. 動的マウントバッジ (.unified-student-badge)
+      const escBadge = (str) => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       document.querySelectorAll('.unified-student-badge').forEach(el => {
         if (s) {
           const badgeTitle = isTeacher
             ? (isTargetStudent ? `ハク先生 ➔ ${s.name}` : 'ハク先生')
             : s.name;
           el.innerHTML = `
-            <span style="font-weight:700;">${badgeTitle}</span>
-            <span style="font-size:10px; background:rgba(0,0,0,0.08); padding:2px 6px; border-radius:6px; margin-left:2px;">ID: ${s.id}</span>
+            <span style="font-weight:700;">${escBadge(badgeTitle)}</span>
+            <span style="font-size:10px; background:rgba(0,0,0,0.08); padding:2px 6px; border-radius:6px; margin-left:2px;">ID: ${escBadge(s.id)}</span>
           `;
           el.title = isEnUi ? 'Account settings & Log out' : 'クリックしてアカウント確認・ログアウト';
           el.onclick = () => this.openUserMenu();

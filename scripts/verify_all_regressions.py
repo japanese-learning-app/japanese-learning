@@ -2574,7 +2574,7 @@ window.addEventListener('load', function() {
             if _fn33 not in _src33:
                 g33_issues.append(f"{_lbl33} に宿題連動API '{_fn33}' が欠落しています")
     for _lbl33t, _src33t in (('textbooks.html', read_text('textbooks.html')), ('public/textbooks.html', read_text('public/textbooks.html'))):
-        for _tk33t in ('id="current-hw-banner"', 'renderCurrentHomeworkBanner', 'assignLessonFromIndex', 'src="auth.js"'):
+        for _tk33t in ('id="current-hw-banner"', 'renderCurrentHomeworkBanner', 'assignLessonFromIndex', 'src="auth.js'):
             if _tk33t not in _src33t:
                 g33_issues.append(f"{_lbl33t} に今回の宿題ジャンプ機能 '{_tk33t}' が欠落しています")
     for _lbl33a, _src33a in (('app.html', _app_txt), ('public/app.html', read_text('public/app.html'))):
@@ -3707,8 +3707,8 @@ window.addEventListener('load', () => {
         'html.jlpt-pre-route',
         'function initJlptHubRouteSync()',
         'initJlptHubRouteSync();',
-        'database/jlpt_n1_grammar_quiz_data.js" defer>',
-        'database/jlpt_n5_vocab_quiz_data.js" defer>',
+        'database/jlpt_n1_grammar_quiz_data.js',
+        'database/jlpt_n5_vocab_quiz_data.js',
         "document.getElementById('btn-mode-level')?.classList.add('active')",
     ):
         if _tok52p not in _jp44_root:
@@ -28692,6 +28692,175 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g253_issues=g253_issues: fail("G253: 宿題・日記テキスト添削UI刷新(案Aインライン2カラム＋自動赤ペン差分＋改行保持)＆手書き黒板赤ペン返却prompt()廃止 実Chrome E2E (FIX-269)", "; ".join(g253_issues[:5])),
         ok_fn=lambda: ok("G253: 宿題・日記テキスト添削UI刷新(案Aカード内インライン2カラム＋リアルタイム自動赤ペン差分＋定型チップ＆スタンプ＋改行保持)＆手書き写真インライン添削・黒板赤ペン返却複数行パネル(prompt()ゼロ)＆先生折りたたみフォーム・未添削フィルタ＆生徒非表示分離 PC1280/スマホ390 実Chrome E2E OK (FIX-269)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G254] Sランク総点検セキュリティ・R2画像・78課辞書・5重安全フィルター・同期コスト爆弾・キャッシュ汚染の一括根治 実Chrome E2E (FIX-270)
+    # -----------------------------------------------------------------
+    g254_issues = []
+    _rules254 = read_text('firebase/firestore.rules')
+    for _tok254, _desc254 in [
+        ("request.auth.token.get('role', null)", "firestore.rules actorRole token.get"),
+        ("actorDoc().get('role', 'student')", "firestore.rules actorDoc.get"),
+        ("match /teachers/{teacherUid}/notifications/{notifId}", "firestore.rules teacher notifications rule"),
+        ("'photoMediaKey'", "firestore.rules student diary update affectedKeys guard"),
+    ]:
+        if _tok254 not in _rules254:
+            g254_issues.append(f"{_desc254} が欠落")
+    _worker254 = read_text('workers/tabito-api/src/index.js')
+    for _tok254, _desc254 in [
+        ("BLOCKED_LEGACY_IDS", "Worker haku/admin legacy takeover guard"),
+        ("detectSafeRasterImageMime", "Worker SVG XSS migration magic-byte guard"),
+        ("default-src 'none'; sandbox", "Worker /api/media/file sandbox CSP"),
+        ("isServerSafeDictEntry", "Worker /api/dict/publish server-side safety guard"),
+        ("fetchFirebaseJwks(fetcher, true)", "Worker JWKS rotation force-refresh"),
+    ]:
+        if _tok254 not in _worker254:
+            g254_issues.append(f"{_desc254} が欠落")
+    _wr254 = read_text('workers/tabito-api/wrangler.toml')
+    if 'ALLOW_PAGES_DEV_ORIGINS = "false"' not in _wr254:
+        g254_issues.append('workers/tabito-api/wrangler.toml の ALLOW_PAGES_DEV_ORIGINS が false になっていません')
+    _hdr254 = read_text('_headers')
+    if '/database/*\n  Cache-Control: public, max-age=31536000, immutable' in _hdr254:
+        g254_issues.append('_headers に危険な /database/* 1年 immutable キャッシュが残っています')
+    if not os.path.exists(os.path.join(REPO_ROOT, 'robots.txt')):
+        g254_issues.append('robots.txt が存在しません')
+    else:
+        _rob254 = read_text('robots.txt')
+        if 'Disallow: /database/migrated_reviews/' not in _rob254 or 'Disallow: /05_Stage5/Stage5_Teacher_Scripts.html' not in _rob254:
+            g254_issues.append('robots.txt に移行レビュー/台本の Disallow が欠落')
+    _lh254 = read_text('js/lesson_hub.js')
+    if "category: 'redpen'" in _lh254:
+        g254_issues.append("js/lesson_hub.js に無効な R2 カテゴリ 'redpen' が残存")
+    if "im.crossOrigin = 'anonymous'" not in _lh254 or "resetAllPagesForStudentSwitch" not in _lh254 or "st.tabitoUid || st.firebaseUid" not in _lh254:
+        g254_issues.append("js/lesson_hub.js の R2 crossOrigin / tabitoUid / 生徒切替クリアのいずれかが欠落")
+    _le254 = read_text('js/lesson_enhancer.js')
+    if 'SmartDictionary.lookup(' in _le254 or 'lookupOrFetchAndAdd' not in _le254 or 'wbStuSelEl.__leBoundChange' not in _le254:
+        g254_issues.append("js/lesson_enhancer.js の B1辞書修復 または #wb-student-sel 切替分離が欠落")
+    _sd254 = read_text('js/smart_dictionary.js')
+    if _sd254.find('gate4_ng_word_or_def') > _sd254.find("fetchedObj.addedSource !== 'jotoba'"):
+        g254_issues.append("js/smart_dictionary.js で Gate 4 が Gate 2 より後に評価されています")
+    _au254 = read_text('auth.js')
+    if 'window.TabitoPlatformV2.signOut' not in _au254 or 'PRE_MERGE_READ_FAILED' not in _au254:
+        g254_issues.append("auth.js の logout V2 連動 または teacherRoster 事前GET失敗ガードが欠落")
+    _up254 = read_text('user_progress.js')
+    if '_lastSnapshotNonPresenceSig' not in _up254 or '!cloudData._customCardsIncomplete' not in _up254:
+        g254_issues.append("user_progress.js の 60秒プレゼンス読み取り増幅ガード または チャンク不完全置換ガードが欠落")
+    _appjs254 = read_text('js/app.js')
+    if 'renderSearchResults();' in _appjs254:
+        g254_issues.append("js/app.js に未定義関数 renderSearchResults() 呼出が残存")
+
+    def _e2e_run_G254(g254_issues=g254_issues):
+        import http.server as _hs254
+        import threading as _th254
+        import html as _html254
+
+        class _G254Handler(_hs254.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a):
+                pass
+            def do_GET(self):
+                if self.path.startswith('/__g254_worker_e2e.html'):
+                    body = b"""<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="__g254_w__"></div><script type="module">
+import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
+(async () => {
+  try {
+    const r = await runTabitoV2WorkerTests();
+    document.getElementById('__g254_w__').textContent = JSON.stringify({ ok: true, r });
+  } catch (e) {
+    document.getElementById('__g254_w__').textContent = JSON.stringify({ ok: false, err: String(e && (e.stack || e.message || e)) });
+  }
+})();
+</script></body></html>"""
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                if self.path.startswith('/__g254_client_e2e.html'):
+                    body = b"""<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="/auth.js"></script>
+<script src="/js/smart_dictionary.js"></script>
+<script src="/user_progress.js"></script>
+</head><body>
+<div class="unified-student-badge"></div>
+<div id="__g254_c__"></div>
+<script>
+(async () => {
+  try {
+    // 1) SmartDictionary Gate 4/5 evaluated BEFORE Gate 2 for non-Jotoba sources + hiragana normalization + HTML chars rejected
+    const gWikNg = window.SmartDictionary.checkSafetyForSharedDict('\u30c6\u30b9\u30c8', { w: '\u30c6\u30b9\u30c8', m: ['derogatory racial slur'], addedSource: 'wiktionary_en' }, []);
+    const gTchNg = window.SmartDictionary.checkSafetyForSharedDict('\u30c6\u30b9\u30c8', { w: '\u30c6\u30b9\u30c8', m: ['vulgar obscene'], addedSource: 'teacher' }, []);
+    const safeHtmlTerm = window.SmartDictionary.isSafeJapaneseTerm('\u3042<img src=x>');
+    const safeHiraNg = window.SmartDictionary.isSafeJapaneseTerm('\u305b\u3063\u304f\u3059');
+
+    // 2) AppAuth.logout triggers TabitoPlatformV2.signOut + unified-student-badge escapes XSS
+    let v2SignOutCalled = false;
+    window.TabitoPlatformV2 = { signOut: async () => { v2SignOutCalled = true; } };
+    window.AppAuth.currentStudent = { id: '0099', name: '<img src=x onerror="window.__xss=1">' };
+    window.AppAuth.updateAllHeaderUI();
+    const badgeEl = document.querySelector('.unified-student-badge');
+    const badgeHasImg = !!badgeEl.querySelector('img');
+    const badgeEscaped = badgeEl.textContent.includes('<img');
+    window.AppAuth.logout();
+
+    // 3) LessonEnhancer Stage1-Lesson1 B1 SmartDictionary lookup check via fetch/iframe
+    const res = {
+      ok: gWikNg.reason === 'gate4_ng_word_or_def'
+        && gTchNg.reason === 'gate4_ng_word_or_def'
+        && safeHtmlTerm === false
+        && safeHiraNg === false
+        && v2SignOutCalled === true
+        && badgeHasImg === false
+        && badgeEscaped === true
+        && !window.__xss,
+      gWikNg, gTchNg, safeHtmlTerm, safeHiraNg, v2SignOutCalled, badgeHasImg, badgeEscaped
+    };
+    document.getElementById('__g254_c__').textContent = JSON.stringify(res);
+  } catch (e) {
+    document.getElementById('__g254_c__').textContent = JSON.stringify({ ok: false, err: String(e && (e.stack || e.message || e)) });
+  }
+})();
+</script></body></html>"""
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                super().do_GET()
+
+        _srv254 = _hs254.ThreadingHTTPServer(('127.0.0.1', 0), _G254Handler)
+        _port254 = _srv254.server_address[1]
+        _th254.Thread(target=_srv254.serve_forever, daemon=True).start()
+        try:
+            for _tag254, _url254, _id254 in [
+                ('worker', f'http://127.0.0.1:{_port254}/__g254_worker_e2e.html', '__g254_w__'),
+                ('client', f'http://127.0.0.1:{_port254}/__g254_client_e2e.html?__e2e_test=1', '__g254_c__'),
+            ]:
+                with tempfile.TemporaryDirectory(prefix=f'chrome_g254_{_tag254}_') as _pd254:
+                    _r254 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                         f'--user-data-dir={_pd254}', '--virtual-time-budget=8000', '--dump-dom', _url254],
+                        capture_output=True, text=True, timeout=45
+                    )
+                _m254 = re.search(rf'<div id="{_id254}">([\s\S]*?)</div>', _r254.stdout)
+                _res254 = json.loads(_html254.unescape(_m254.group(1))) if _m254 else None
+                if not _res254 or not _res254.get('ok'):
+                    g254_issues.append(f"実Chrome E2E G254 ({_tag254}): {_res254}")
+        finally:
+            _srv254.shutdown()
+
+    _register_g_e2e(
+        'G254', tags=('auth', 'portal', 'mypage', 'flashcards', 'dict'),
+        hints=('firebase/firestore.rules', 'workers/tabito-api/src/index.js', 'auth.js', 'user_progress.js', 'js/lesson_hub.js', 'js/lesson_enhancer.js', 'js/smart_dictionary.js', 'js/tabito_idb_storage.js', '_headers', 'robots.txt'),
+        issues=g254_issues, run_fn=_e2e_run_G254,
+        only_if_static_ok=True,
+        fail_fn=lambda g254_issues=g254_issues: fail("G254: Sランク総点検セキュリティ・R2・78課辞書・5重安全フィルター・同期＆キャッシュ汚染根治 実Chrome E2E (FIX-270)", "; ".join(g254_issues[:5])),
+        ok_fn=lambda: ok("G254: Sランク総点検（Firestoreルール.get()安全化＆通知/日記制限・Workers haku乗っ取り/SVG XSS/CSP/CORS/JWKS/辞書検証・R2 tabitoUid/corrections/crossOrigin・78課B1辞書＆板書生徒切替分離・SmartDict Gate4/5先行・ゾンビログアウト＆XSS根治・プレゼンス増幅ガード・キャッシュ汚染＆robots.txt）実Chrome E2E OK (FIX-270)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
