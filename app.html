@@ -11322,11 +11322,11 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=5071385095"></script>
+<script src="auth.js?v=4984445247"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
-<script src="user_progress.js?v=5524447699"></script>
-<script src="js/lesson_hub.js?v=2407911890"></script>
+<script src="user_progress.js?v=3303664722"></script>
+<script src="js/lesson_hub.js?v=8049826063"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -25913,11 +25913,44 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
 
+  let dpTeacherSubmissionsPollTimer = null;
+
+  function dpStopTeacherSubmissionsPolling() {
+    if (dpTeacherSubmissionsPollTimer) {
+      clearInterval(dpTeacherSubmissionsPollTimer);
+      dpTeacherSubmissionsPollTimer = null;
+    }
+  }
+
+  function dpEnsureTeacherSubmissionsPolling(forceImmediate) {
+    if (!window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) {
+      dpStopTeacherSubmissionsPolling();
+      return;
+    }
+    const wasRunning = !!dpTeacherSubmissionsPollTimer;
+    if (typeof window.AppAuth.fetchStudentsSubmissionsFromCloud === 'function' && (forceImmediate || !wasRunning)) {
+      window.AppAuth.fetchStudentsSubmissionsFromCloud({ force: !!forceImmediate }).catch(() => {});
+    }
+    if (!dpTeacherSubmissionsPollTimer) {
+      dpTeacherSubmissionsPollTimer = setInterval(() => {
+        if (!window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) {
+          dpStopTeacherSubmissionsPolling();
+          return;
+        }
+        if (document.hidden) return;
+        if (typeof window.AppAuth.fetchStudentsSubmissionsFromCloud === 'function') {
+          window.AppAuth.fetchStudentsSubmissionsFromCloud().catch(() => {});
+        }
+      }, 30000);
+    }
+  }
+
   function dpStartTeacherPresencePolling(forceImmediate) {
     if (!window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) {
       dpStopTeacherPresencePolling();
       return;
     }
+    dpEnsureTeacherSubmissionsPolling(!!forceImmediate);
     const wasRunning = !!dpTeacherPresencePollTimer;
     if (typeof window.AppAuth.fetchStudentsPresenceFromCloud === 'function' && (forceImmediate || !wasRunning)) {
       window.AppAuth.fetchStudentsPresenceFromCloud({ force: !!forceImmediate }).catch(() => {});
@@ -25991,6 +26024,30 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       dpSwitchStudentFromPanel(studentId);
     } else if (typeof dpRenderTeacherStudentsPanel === 'function') {
       dpRenderTeacherStudentsPanel();
+    }
+  };
+
+  window.dpDismissHomeworkNotifications = function() {
+    if (window.AppAuth && typeof window.AppAuth.getUnreadSubmissionNotifications === 'function' && typeof window.AppAuth.markLocalTeacherNotifsRead === 'function') {
+      const items = window.AppAuth.getUnreadSubmissionNotifications().map(n => ({ id: n.notifId, rawTs: Number(n.rawTs || 0) }));
+      if (items.length) window.AppAuth.markLocalTeacherNotifsRead(items);
+    }
+    if (typeof dpSyncTeacherModeUI === 'function') dpSyncTeacherModeUI();
+    if (typeof dpRenderTeacherStudentsPanel === 'function') dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpOpenHomeworkFromNotification = function(studentId, notifId, rawTs) {
+    if (notifId && window.AppAuth && typeof window.AppAuth.markLocalTeacherNotifsRead === 'function') {
+      window.AppAuth.markLocalTeacherNotifsRead({ id: notifId, rawTs: Number(rawTs || 0) });
+    }
+    if (studentId && window.AppAuth && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+      window.AppAuth.switchTeacherTargetStudent(studentId);
+    }
+    if (typeof dpSyncTeacherModeUI === 'function') dpSyncTeacherModeUI();
+    if (studentId && typeof dpOpenStudentDetail === 'function') {
+      dpOpenStudentDetail(studentId, 'homework');
+    } else if (studentId) {
+      window.location.href = 'mypage.html?mode=lesson&tab=homework';
     }
   };
 
@@ -26073,9 +26130,18 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   };
 
   function dpGetStudentSubmittedItems(studentId) {
-    const items = [];
     const sid = String(studentId || '');
-    if (!sid) return items;
+    if (!sid) return [];
+    if (window.AppAuth && typeof window.AppAuth.getUnifiedStudentSubmissionItems === 'function') {
+      return window.AppAuth.getUnifiedStudentSubmissionItems(sid).map(it => ({
+        kind: it.kind === 'diary' ? 'diary' : 'homework',
+        id: it.id || '',
+        title: it.kind === 'diary'
+          ? (it.mode === 'photo' ? '写真日記の提出' : (it.title || '日記の提出'))
+          : (it.title || '宿題提出')
+      }));
+    }
+    const items = [];
     try {
       const hwList = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
       if (Array.isArray(hwList)) {
@@ -27191,6 +27257,33 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           `;
         })()}
 
+        ${(() => {
+          const unreadSubs = (window.AppAuth && typeof window.AppAuth.getUnreadSubmissionNotifications === 'function')
+            ? window.AppAuth.getUnreadSubmissionNotifications()
+            : [];
+          if (!unreadSubs.length) return '';
+          const top = unreadSubs[0];
+          const isDiary = top.kind === 'diary';
+          const kindLabel = isDiary ? '日記' : '宿題';
+          const snippet = top.title ? `「${String(top.title).slice(0, 26)}」` : '';
+          const labelTxt = `${top.studentName || top.studentId || '生徒'}さんが${kindLabel}${snippet}を提出しました`;
+          const extraTxt = unreadSubs.length > 1 ? `（ほか ${unreadSubs.length - 1}件）` : '';
+          return `
+            <div id="dp-tm-hw-notif-banner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#EFF7F3;border:1.5px solid #A8CBB9;border-radius:2px;padding:10px 14px;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+                <span style="width:24px;height:24px;border-radius:2px;background:#4A7B68;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span style="font-size:13px;font-weight:700;color:#204538;line-height:1.45;word-break:break-word;">新着提出：${dpEscapeHtml(labelTxt)}${dpEscapeHtml(extraTxt)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                <button type="button" style="min-height:32px;padding:5px 13px;font-size:12px;font-weight:700;background:#4A7B68;color:#FFFFFF;border:1px solid #4A7B68;border-radius:2px;cursor:pointer;font-family:inherit;" onclick="dpOpenHomeworkFromNotification('${dpEscapeHtml(top.studentId)}', '${dpEscapeHtml(top.notifId)}', ${Number(top.rawTs || 0)})">宿題を確認</button>
+                <button type="button" style="min-height:32px;padding:5px 11px;font-size:12px;font-weight:700;background:#FFFFFF;color:#295546;border:1px solid #A8CBB9;border-radius:2px;cursor:pointer;font-family:inherit;" onclick="dpDismissHomeworkNotifications()">すべて既読</button>
+              </div>
+            </div>
+          `;
+        })()}
+
         ${dpTeacherLayoutMode === 'C' ? `
           <div class="tm-card-strong">
             <div class="tm-subband" style="background:#FAFBFD; border-bottom:1px solid #DDE2EB;">
@@ -27963,48 +28056,29 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         const sid = String(stu.id);
         const sName = String(stu.name || sid);
         try {
-          const hwArr = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
-          if (Array.isArray(hwArr)) {
-            hwArr.forEach((h) => {
-              if (h && h.completed && !h.teacherChecked) {
-                pendingHw += 1;
-                const nid = `hw_${sid}_${h.id || h.date || ''}`;
-                const rawTs = Date.parse(h.completedAt || h.date || '') || 0;
-                notifs.push({
-                  id: nid,
-                  source: 'local', kind: 'hw', unread: isLocalUnread(nid, rawTs),
-                  rawTs,
-                  ts: rawTs || (nowMs - 3600000),
-                  time: relTime(h.completedAt || h.date),
-                  studentId: sid, studentName: sName, badge: '宿題提出',
-                  text: `${String(h.title || '宿題')} を完了しました${h.score ? '（' + h.score + '）' : ''}`,
-                  cta: '確認', actionType: 'lesson_hw'
-                });
-              }
+          const unifiedSubs = (auth && typeof auth.getUnifiedStudentSubmissionItems === 'function')
+            ? auth.getUnifiedStudentSubmissionItems(sid)
+            : [];
+          unifiedSubs.forEach((it) => {
+            if (!it || !it.notifId) return;
+            pendingHw += 1;
+            const isDiary = it.kind === 'diary';
+            const rawTs = Number(it.rawTs || 0) || 0;
+            notifs.push({
+              id: it.notifId,
+              source: 'local', kind: 'hw', unread: isLocalUnread(it.notifId, rawTs),
+              rawTs,
+              ts: rawTs || (nowMs - 3600000),
+              time: relTime(it.tsIso || rawTs),
+              studentId: sid, studentName: sName,
+              badge: isDiary ? '日記提出' : '宿題提出',
+              text: isDiary
+                ? `「${String(it.title || '写真付き日記').trim().slice(0, 34)}」を提出しました`
+                : `${String(it.title || '宿題')} を完了しました${it.score ? '（' + it.score + '）' : ''}`,
+              cta: isDiary ? '添削' : '確認',
+              actionType: 'lesson_hw'
             });
-          }
-        } catch (_) {}
-        try {
-          const dyArr = JSON.parse(localStorage.getItem('haku_student_diaries_' + sid) || '[]');
-          if (Array.isArray(dyArr)) {
-            dyArr.forEach((d) => {
-              if (d && d.status !== 'corrected' && d.status !== 'reviewed' && (d.studentText || d.photoDataUrl || d.photoMediaKey)) {
-                pendingHw += 1;
-                const nid = `dy_${sid}_${d.id || d.date || ''}`;
-                const rawTs = Date.parse(d.updatedAt || d.createdAt || d.date || '') || 0;
-                notifs.push({
-                  id: nid,
-                  source: 'local', kind: 'hw', unread: isLocalUnread(nid, rawTs),
-                  rawTs,
-                  ts: rawTs || (nowMs - 3600000),
-                  time: relTime(d.updatedAt || d.createdAt || d.date),
-                  studentId: sid, studentName: sName, badge: '日記提出',
-                  text: `「${String(d.studentText || '写真付き日記').trim().slice(0, 34)}」を提出しました`,
-                  cta: '添削', actionType: 'lesson_hw'
-                });
-              }
-            });
-          }
+          });
         } catch (_) {}
         try {
           const metaRaw = localStorage.getItem('haku_mylist_meta_' + sid);
@@ -29080,6 +29154,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         window.DpTeacherMypageHub.render();
       }
     });
+    window.addEventListener('haku-submissions-synced', () => {
+      dpSyncTeacherModeUI();
+      if (dpCurrentHub === 'teacher_students' && typeof dpRenderTeacherStudentsPanel === 'function') {
+        dpRenderTeacherStudentsPanel();
+      }
+      if (dpCurrentHub === 'mypage' && window.DpTeacherMypageHub) {
+        window.DpTeacherMypageHub.render();
+      }
+    });
     window.addEventListener('haku-invites-updated', () => {
       if (dpCurrentHub === 'mypage' && window.DpTeacherMypageHub) {
         window.DpTeacherMypageHub.render();
@@ -29093,19 +29176,23 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (typeof dpSyncTeacherPresenceDom === 'function') dpSyncTeacherPresenceDom();
     });
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && dpCurrentHub === 'teacher_students' && window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()) {
-        if (typeof window.AppAuth.fetchStudentsPresenceFromCloud === 'function') {
+      if (!document.hidden && window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher()) {
+        if (typeof window.AppAuth.fetchStudentsSubmissionsFromCloud === 'function') {
+          window.AppAuth.fetchStudentsSubmissionsFromCloud().catch(() => {});
+        }
+        if (dpCurrentHub === 'teacher_students' && typeof window.AppAuth.fetchStudentsPresenceFromCloud === 'function') {
           window.AppAuth.fetchStudentsPresenceFromCloud().catch(() => {});
         }
       }
     });
-    window.addEventListener('pageshow', dpSyncTeacherModeUI);
-    window.addEventListener('load', dpSyncTeacherModeUI);
+    window.addEventListener('pageshow', () => { dpSyncTeacherModeUI(); dpEnsureTeacherSubmissionsPolling(false); });
+    window.addEventListener('load', () => { dpSyncTeacherModeUI(); dpEnsureTeacherSubmissionsPolling(true); });
     window.addEventListener('storage', (ev) => {
-      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_teacher_preview_mode' || ev.key === 'haku_auth_sync_ts' || ev.key === 'haku_teacher_student_notes' || ev.key === 'haku_ui_lang' || ev.key === 'haku_teacher_ui_lang' || (ev.key && (ev.key.startsWith('haku_student_homework_') || ev.key.startsWith('haku_student_diaries_'))))) {
+      if (ev && (ev.key === 'haku_current_student_id' || ev.key === 'haku_teacher_session' || ev.key === 'haku_teacher_student_view_mode' || ev.key === 'haku_teacher_preview_mode' || ev.key === 'haku_auth_sync_ts' || ev.key === 'haku_teacher_student_notes' || ev.key === 'haku_ui_lang' || ev.key === 'haku_teacher_ui_lang' || ev.key === 'haku_student_submissions_cloud_v1' || (ev.key && (ev.key.startsWith('haku_student_homework_') || ev.key.startsWith('haku_student_diaries_'))))) {
         dpSyncTeacherModeUI();
       }
     });
+    dpEnsureTeacherSubmissionsPolling(false);
     // 先生専用ログイン前LP iframeとの安全postMessage通信（file:// ＆ https:// 両対応・生徒アクセス時は完全拒否）
     window.addEventListener('message', (ev) => {
       const preFrame = document.getElementById('dp-prelogin-lp-frame');

@@ -670,6 +670,57 @@
     return chunks;
   }
 
+  function buildHwSubmissionMeta(homework, diaries) {
+    const items = [];
+    let unseenHwCount = 0;
+    let unreviewedDiaryCount = 0;
+    (Array.isArray(homework) ? homework : []).forEach((h) => {
+      if (!h || !h.completed || h.teacherChecked) return;
+      unseenHwCount += 1;
+      const tsStr = String(h.completedAt || h.updatedAt || h.date || '');
+      const ts = Date.parse(tsStr) || 0;
+      items.push({
+        id: String(h.id || h.date || ''),
+        kind: 'hw',
+        title: String(h.title || '宿題').slice(0, 60),
+        score: String(h.score || '').slice(0, 30),
+        ts,
+        tsIso: tsStr
+      });
+    });
+    (Array.isArray(diaries) ? diaries : []).forEach((d) => {
+      if (!d || d.status === 'reviewed' || d.status === 'corrected') return;
+      if (!(d.studentText || d.photoDataUrl || d.photoMediaKey)) return;
+      unreviewedDiaryCount += 1;
+      const tsStr = String(d.submittedAt || d.updatedAt || d.createdAt || d.date || '');
+      const ts = Date.parse(tsStr) || 0;
+      const isPhoto = d.mode === 'photo' || !!(d.photoDataUrl || d.photoMediaKey);
+      const snip = String(d.studentText || (isPhoto ? '写真付き日記' : '日記')).trim().slice(0, 40);
+      items.push({
+        id: String(d.id || d.date || ''),
+        kind: 'diary',
+        mode: isPhoto ? 'photo' : 'text',
+        title: snip,
+        ts,
+        tsIso: tsStr
+      });
+    });
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    const latest = items[0] || null;
+    const totalUnseen = unseenHwCount + unreviewedDiaryCount;
+    return {
+      totalUnseen,
+      unseenHwCount,
+      unreviewedDiaryCount,
+      latestAt: latest ? (latest.ts || Date.now()) : 0,
+      latestAtIso: latest ? (latest.tsIso || '') : '',
+      latestKind: latest ? latest.kind : '',
+      latestTitle: latest ? latest.title : '',
+      latestId: latest ? latest.id : '',
+      items: items.slice(0, 6)
+    };
+  }
+
   function buildLessonHubCloudPlan(opts) {
     const o = (opts && typeof opts === 'object') ? opts : {};
     const reviews = Array.isArray(o.reviews) ? o.reviews : [];
@@ -680,6 +731,7 @@
     const autoClassMylist = !!o.autoClassMylist;
     const existingOtherBytes = Math.max(0, Number(o.existingOtherBytes || 0));
     const forceAllToChunks = !!o.forceAllToChunks;
+    const hwSubmissionMeta = buildHwSubmissionMeta(homework, diaries);
 
     const inlinePayload = {
       lessonHomework: homework,
@@ -692,7 +744,8 @@
       deletedReviewIds: deletedReviewIds,
       lessonHubVisibleToStudent: !isHiddenV2,
       lessonHubHiddenV2: isHiddenV2,
-      autoClassMylist: autoClassMylist
+      autoClassMylist: autoClassMylist,
+      hwSubmissionMeta: hwSubmissionMeta
     };
     const lhBytes = estimateFirestoreBytes(inlinePayload);
     const totalEst = existingOtherBytes + lhBytes;
@@ -775,7 +828,8 @@
       deletedReviewIds: deletedReviewIds,
       lessonHubVisibleToStudent: !isHiddenV2,
       lessonHubHiddenV2: isHiddenV2,
-      autoClassMylist: autoClassMylist
+      autoClassMylist: autoClassMylist,
+      hwSubmissionMeta: hwSubmissionMeta
     };
     const chunkedEst = existingOtherBytes + estimateFirestoreBytes(chunkedMainPayload);
     return {
@@ -3418,6 +3472,9 @@
       }
 
       if (hubChanged && typeof window !== 'undefined') {
+        if (window.AppAuth && typeof window.AppAuth.syncLocalSubmissionMetaForStudent === 'function') {
+          window.AppAuth.syncLocalSubmissionMetaForStudent(sid, { silent: true });
+        }
         if (window.AppAuth && typeof window.AppAuth.updateAllHeaderUI === 'function') {
           window.AppAuth.updateAllHeaderUI();
         }
@@ -3777,6 +3834,7 @@
           'lessonReviewsChunkCount', 'lessonDiariesChunkCount', 'lessonHomeworkChunkCount',
           'lessonHubBoardChunkCount', 'lessonHubChunkVer',
           'lessonHubVisibleToStudent', 'lessonHubHiddenV2', 'autoClassMylist',
+          'hwSubmissionMeta',
           '_customCardsIncomplete', '_lessonHubIncomplete'
         ]);
 
@@ -3850,13 +3908,30 @@
             return { ok: false, status: 400, text: 'exceeds maximum size', bytes: approxBytes, chunked: false };
           }
           const mask = Object.keys(plan.mainPayload).map(k => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');
-          const patchResp = await fetchRest(`${baseUrl}?${mask}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            keepalive: approxBytes < 58000,
-            body: bodyStr
-          });
+          const useKeepalive = approxBytes < 58000;
+          let patchResp;
+          try {
+            patchResp = await fetchRest(`${baseUrl}?${mask}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              keepalive: useKeepalive,
+              body: bodyStr
+            });
+          } catch (patchErr) {
+            const isAbort = Boolean(patchErr && (patchErr.name === 'AbortError' || patchErr.code === 'timeout' || String(patchErr.message || '').toLowerCase().includes('abort')));
+            if (useKeepalive && !isAbort) {
+              patchResp = await fetchRest(`${baseUrl}?${mask}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: false,
+                body: bodyStr
+              });
+            } else {
+              throw patchErr;
+            }
+          }
           if (patchResp && patchResp.ok) {
+            try { await patchResp.text(); } catch (e) {}
             const newCounts = {
               rv: plan.reviewChunks.length,
               dy: plan.diaryChunks.length,

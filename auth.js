@@ -132,9 +132,11 @@
   const STORAGE_KEY_TEACHER_LOCAL_NOTIF_READ = 'haku_teacher_local_notif_read_v1';
   const STORAGE_KEY_STUDENT_PRESENCE_CACHE = 'haku_student_presence_cache_v1';
   const STORAGE_KEY_PRESENCE_LAST_PING_PREFIX = 'haku_student_presence_ping_v1_';
+  const STORAGE_KEY_STUDENT_SUBMISSIONS_CACHE = 'haku_student_submissions_cloud_v1';
   const PRESENCE_ONLINE_TTL_MS = 150 * 1000;
   const PRESENCE_HEARTBEAT_INTERVAL_MS = 60 * 1000;
   const PRESENCE_FETCH_MIN_GAP_MS = 10 * 1000;
+  const SUBMISSIONS_FETCH_MIN_GAP_MS = 18 * 1000;
 
   const REST_TOKEN_CACHE = (typeof window !== 'undefined')
     ? (window.__HAKU_SHARED_REST_TOKENS__ = window.__HAKU_SHARED_REST_TOKENS__ || {})
@@ -363,6 +365,11 @@
       this._presencePingInFlight = null;
       this._presenceOpSeq = 0;
       this._lastPresenceOfflinePromise = null;
+      this._cloudSubmissionsMap = this._loadCloudSubmissionsCache();
+      this._submissionsFetchInFlight = null;
+      this._lastSubmissionsFetchTs = 0;
+      this._submissionsRunQueryDisabled = false;
+      this._localSubmissionOverrideTs = {};
       this.initFirebase();
       this.refreshCurrentStudent();
       this._lastSnapshotKey = this.computeSessionSnapshotKey();
@@ -1354,6 +1361,9 @@
           const mergedRoster = this.mergeTeacherRosterMaps(localRoster, cloudRoster);
           const changed = this.applyMergedRosterToLocal(mergedRoster);
           this._lastRosterSyncTs = Date.now();
+          if (typeof this.fetchStudentsSubmissionsFromCloud === 'function') {
+            this.fetchStudentsSubmissionsFromCloud().catch(() => {});
+          }
 
           // ローカルにのみ存在する追加・編集があればクラウドへも押し上げる
           const needsPush = Object.keys(mergedRoster).some(k => {
@@ -1484,28 +1494,11 @@
         allStudents.forEach((stu) => {
           const sid = String(stu.id);
           try {
-            const hwArr = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
-            if (Array.isArray(hwArr)) {
-              hwArr.forEach((h) => {
-                if (h && h.completed && !h.teacherChecked) {
-                  const id = `hw_${sid}_${h.id || h.date || ''}`;
-                  const rawTs = Date.parse(h.completedAt || h.date || '') || 0;
-                  if (this.isLocalTeacherNotifUnread(id, rawTs)) total += 1;
-                }
-              });
-            }
-          } catch (_) {}
-          try {
-            const dyArr = JSON.parse(localStorage.getItem('haku_student_diaries_' + sid) || '[]');
-            if (Array.isArray(dyArr)) {
-              dyArr.forEach((d) => {
-                if (d && d.status !== 'corrected' && d.status !== 'reviewed' && (d.studentText || d.photoDataUrl || d.photoMediaKey)) {
-                  const id = `dy_${sid}_${d.id || d.date || ''}`;
-                  const rawTs = Date.parse(d.updatedAt || d.createdAt || d.date || '') || 0;
-                  if (this.isLocalTeacherNotifUnread(id, rawTs)) total += 1;
-                }
-              });
-            }
+            const subItems = this.getUnifiedStudentSubmissionItems(sid);
+            subItems.forEach((it) => {
+              if (!it || !it.notifId) return;
+              if (this.isLocalTeacherNotifUnread(it.notifId, it.rawTs || 0)) total += 1;
+            });
           } catch (_) {}
           try {
             const metaRaw = localStorage.getItem('haku_mylist_meta_' + sid);
@@ -2881,6 +2874,464 @@
       return this._presenceFetchInFlight;
     }
 
+    // =========================================================================
+    // 宿題・日記のクラウド提出リアルタイム検知（FIX-265）
+    // ・生徒が宿題完了/日記提出すると students/{sid}.hwSubmissionMeta へ軽量メタが自動保存
+    // ・先生画面は runQuery（totalUnseen > 0 のみ＝未提出時は0件読取）＋ listDocuments フォールバックで自動取得
+    // ・生徒を開く前から「宿題提出 ○件」バッジ・新着バナー・先生マイページ通知へ即座に反映（重複ゼロ）
+    // =========================================================================
+    _loadCloudSubmissionsCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STUDENT_SUBMISSIONS_CACHE);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+        const out = {};
+        Object.keys(parsed).forEach((k) => {
+          const sid = normalizeStudentIdInput(k);
+          const norm = this._normalizeCloudSubMeta(parsed[k]);
+          if (sid && norm && norm.totalUnseen > 0) out[sid] = norm;
+        });
+        return out;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    _saveCloudSubmissionsCache(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY_STUDENT_SUBMISSIONS_CACHE, JSON.stringify(map || {}));
+      } catch (e) {}
+    }
+
+    _normalizeCloudSubMeta(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const itemsRaw = Array.isArray(raw.items) ? raw.items : [];
+      const items = itemsRaw
+        .filter((it) => it && typeof it === 'object' && (it.id || it.title))
+        .slice(0, 6)
+        .map((it) => ({
+          id: String(it.id || ''),
+          kind: it.kind === 'diary' ? 'diary' : 'hw',
+          mode: String(it.mode || ''),
+          title: String(it.title || (it.kind === 'diary' ? '日記の提出' : '宿題')).slice(0, 60),
+          score: String(it.score || '').slice(0, 30),
+          ts: Number(it.ts || 0) || (Date.parse(String(it.tsIso || '')) || 0),
+          tsIso: String(it.tsIso || '')
+        }));
+      const unseenHwCount = Math.max(0, Number(raw.unseenHwCount || 0) || 0);
+      const unreviewedDiaryCount = Math.max(0, Number(raw.unreviewedDiaryCount || 0) || 0);
+      const totalUnseen = Math.max(
+        Number(raw.totalUnseen || 0) || 0,
+        unseenHwCount + unreviewedDiaryCount,
+        items.length
+      );
+      if (totalUnseen <= 0) return null;
+      return {
+        totalUnseen,
+        unseenHwCount,
+        unreviewedDiaryCount,
+        latestAt: Number(raw.latestAt || 0) || (items[0] ? items[0].ts : 0),
+        latestAtIso: String(raw.latestAtIso || (items[0] ? items[0].tsIso : '') || ''),
+        latestKind: String(raw.latestKind || (items[0] ? items[0].kind : '') || ''),
+        latestTitle: String(raw.latestTitle || (items[0] ? items[0].title : '') || ''),
+        latestId: String(raw.latestId || (items[0] ? items[0].id : '') || ''),
+        items
+      };
+    }
+
+    getCloudSubmissionsMap() {
+      try {
+        const cached = this._loadCloudSubmissionsCache();
+        if (cached && Object.keys(cached).length > 0 && (!this._cloudSubmissionsMap || Object.keys(this._cloudSubmissionsMap).length === 0)) {
+          this._cloudSubmissionsMap = cached;
+        }
+      } catch (e) {}
+      return { ...(this._cloudSubmissionsMap || {}) };
+    }
+
+    getCloudStudentSubmissionMeta(studentId) {
+      const sid = normalizeStudentIdInput(studentId);
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return null;
+      const map = this.getCloudSubmissionsMap();
+      return map[sid] || null;
+    }
+
+    syncLocalSubmissionMetaForStudent(studentId, opts = {}) {
+      const sid = normalizeStudentIdInput(studentId);
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return null;
+      let hwList = [];
+      let diaries = [];
+      try { hwList = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]') || []; } catch (e) {}
+      try { diaries = JSON.parse(localStorage.getItem('haku_student_diaries_' + sid) || '[]') || []; } catch (e) {}
+      const items = [];
+      let unseenHwCount = 0;
+      let unreviewedDiaryCount = 0;
+      (Array.isArray(hwList) ? hwList : []).forEach((h) => {
+        if (!h || !h.completed || h.teacherChecked) return;
+        unseenHwCount += 1;
+        const tsIso = String(h.completedAt || h.updatedAt || h.date || '');
+        items.push({
+          id: String(h.id || h.date || ''),
+          kind: 'hw',
+          mode: '',
+          title: String(h.title || '宿題').slice(0, 60),
+          score: String(h.score || '').slice(0, 30),
+          ts: Date.parse(tsIso) || 0,
+          tsIso
+        });
+      });
+      (Array.isArray(diaries) ? diaries : []).forEach((d) => {
+        if (!d || d.status === 'reviewed' || d.status === 'corrected') return;
+        if (!(d.studentText || d.photoDataUrl || d.photoMediaKey)) return;
+        unreviewedDiaryCount += 1;
+        const tsIso = String(d.submittedAt || d.updatedAt || d.createdAt || d.date || '');
+        const isPhoto = d.mode === 'photo' || !!(d.photoDataUrl || d.photoMediaKey);
+        items.push({
+          id: String(d.id || d.date || ''),
+          kind: 'diary',
+          mode: isPhoto ? 'photo' : 'text',
+          title: String(d.studentText || (isPhoto ? '写真付き日記' : '日記')).trim().slice(0, 40),
+          score: '',
+          ts: Date.parse(tsIso) || 0,
+          tsIso
+        });
+      });
+      items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const totalUnseen = unseenHwCount + unreviewedDiaryCount;
+      const nextMap = { ...(this._cloudSubmissionsMap || {}) };
+      if (totalUnseen > 0) {
+        const latest = items[0] || null;
+        nextMap[sid] = {
+          totalUnseen,
+          unseenHwCount,
+          unreviewedDiaryCount,
+          latestAt: latest ? (latest.ts || Date.now()) : 0,
+          latestAtIso: latest ? (latest.tsIso || '') : '',
+          latestKind: latest ? latest.kind : '',
+          latestTitle: latest ? latest.title : '',
+          latestId: latest ? latest.id : '',
+          items: items.slice(0, 6)
+        };
+      } else {
+        delete nextMap[sid];
+      }
+      this._cloudSubmissionsMap = nextMap;
+      if (!this._localSubmissionOverrideTs) this._localSubmissionOverrideTs = {};
+      this._localSubmissionOverrideTs[sid] = Date.now();
+      this._saveCloudSubmissionsCache(nextMap);
+      if (!opts || !opts.silent) {
+        if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+          try {
+            window.dispatchEvent(new CustomEvent('haku-submissions-synced', { detail: { studentId: sid, map: nextMap } }));
+            window.dispatchEvent(new CustomEvent('haku-notifications-synced', { detail: { source: 'submissions', studentId: sid } }));
+          } catch (e) {}
+        }
+      }
+      return nextMap[sid] || null;
+    }
+
+    getUnifiedStudentSubmissionItems(studentId) {
+      const sid = normalizeStudentIdInput(studentId);
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return [];
+      const items = [];
+      const localHwById = {};
+      const localDyById = {};
+      const seenNotifIds = new Set();
+
+      let rawHw = null;
+      let rawDy = null;
+      try { rawHw = localStorage.getItem('haku_student_homework_' + sid); } catch (e) {}
+      try { rawDy = localStorage.getItem('haku_student_diaries_' + sid); } catch (e) {}
+
+      let hwList = [];
+      let diaries = [];
+      try { if (rawHw) hwList = JSON.parse(rawHw) || []; } catch (e) {}
+      try { if (rawDy) diaries = JSON.parse(rawDy) || []; } catch (e) {}
+
+      if (Array.isArray(hwList)) {
+        hwList.forEach((h) => {
+          if (!h) return;
+          const hid = String(h.id || h.date || '');
+          if (hid) localHwById[hid] = h;
+          if (h.completed && !h.teacherChecked) {
+            const nid = `hw_${sid}_${hid}`;
+            seenNotifIds.add(nid);
+            const tsIso = String(h.completedAt || h.updatedAt || h.date || '');
+            items.push({
+              id: hid,
+              notifId: nid,
+              studentId: sid,
+              kind: 'hw',
+              source: 'local',
+              title: String(h.title || '宿題'),
+              score: String(h.score || ''),
+              tsIso,
+              rawTs: Date.parse(tsIso) || 0
+            });
+          }
+        });
+      }
+
+      if (Array.isArray(diaries)) {
+        diaries.forEach((d) => {
+          if (!d) return;
+          const did = String(d.id || d.date || '');
+          if (did) localDyById[did] = d;
+          if (d.status !== 'corrected' && d.status !== 'reviewed' && (d.studentText || d.photoDataUrl || d.photoMediaKey)) {
+            const nid = `dy_${sid}_${did}`;
+            seenNotifIds.add(nid);
+            const tsIso = String(d.submittedAt || d.updatedAt || d.createdAt || d.date || '');
+            const isPhoto = d.mode === 'photo' || !!(d.photoDataUrl || d.photoMediaKey);
+            items.push({
+              id: did,
+              notifId: nid,
+              studentId: sid,
+              kind: 'diary',
+              mode: isPhoto ? 'photo' : 'text',
+              source: 'local',
+              title: String(d.studentText || (isPhoto ? '写真付き日記' : '日記')).trim().slice(0, 40),
+              score: '',
+              tsIso,
+              rawTs: Date.parse(tsIso) || 0
+            });
+          }
+        });
+      }
+
+      // まだこのブラウザで開いていない生徒・または前回確認後にスマホから新しく提出された分をクラウドメタから補完（重複・既確認は厳格除外）
+      const cloudMeta = this.getCloudStudentSubmissionMeta(sid);
+      if (cloudMeta && cloudMeta.totalUnseen > 0) {
+        if (Array.isArray(cloudMeta.items) && cloudMeta.items.length > 0) {
+          cloudMeta.items.forEach((ci) => {
+            if (!ci) return;
+            const cid = String(ci.id || '');
+            const isDiary = ci.kind === 'diary';
+            const nid = isDiary ? `dy_${sid}_${cid}` : `hw_${sid}_${cid}`;
+            if (seenNotifIds.has(nid)) return;
+            if (!isDiary && cid && localHwById[cid] && localHwById[cid].teacherChecked) return;
+            if (isDiary && cid && localDyById[cid] && (localDyById[cid].status === 'reviewed' || localDyById[cid].status === 'corrected')) return;
+            seenNotifIds.add(nid);
+            const tsIso = String(ci.tsIso || (ci.ts ? new Date(ci.ts).toISOString() : ''));
+            items.push({
+              id: cid,
+              notifId: nid,
+              studentId: sid,
+              kind: isDiary ? 'diary' : 'hw',
+              mode: String(ci.mode || ''),
+              source: 'cloud_meta',
+              title: String(ci.title || (isDiary ? '日記の提出' : '宿題')),
+              score: String(ci.score || ''),
+              tsIso,
+              rawTs: Number(ci.ts || 0) || (Date.parse(tsIso) || 0)
+            });
+          });
+        } else if (rawHw === null && rawDy === null) {
+          const isDiary = cloudMeta.latestKind === 'diary' || (cloudMeta.unreviewedDiaryCount > 0 && cloudMeta.unseenHwCount === 0);
+          const cid = String(cloudMeta.latestId || cloudMeta.latestAt || 'latest');
+          const nid = isDiary ? `dy_${sid}_${cid}` : `hw_${sid}_${cid}`;
+          if (!seenNotifIds.has(nid)) {
+            seenNotifIds.add(nid);
+            const tsIso = String(cloudMeta.latestAtIso || (cloudMeta.latestAt ? new Date(cloudMeta.latestAt).toISOString() : ''));
+            items.push({
+              id: cid,
+              notifId: nid,
+              studentId: sid,
+              kind: isDiary ? 'diary' : 'hw',
+              mode: '',
+              source: 'cloud_meta',
+              title: String(cloudMeta.latestTitle || (isDiary ? '日記の提出' : '宿題提出')),
+              score: '',
+              tsIso,
+              rawTs: Number(cloudMeta.latestAt || 0) || (Date.parse(tsIso) || 0)
+            });
+          }
+        }
+      }
+
+      items.sort((a, b) => (b.rawTs || 0) - (a.rawTs || 0));
+      return items;
+    }
+
+    getUnreadSubmissionNotifications() {
+      const students = this.getStudents().filter((s) => s && s.id && s.id !== 'haku' && s.id !== 'admin');
+      const out = [];
+      students.forEach((stu) => {
+        const sid = String(stu.id);
+        const sName = String(stu.name || sid);
+        const items = this.getUnifiedStudentSubmissionItems(sid);
+        items.forEach((it) => {
+          if (!it || !it.notifId) return;
+          if (!this.isLocalTeacherNotifUnread(it.notifId, it.rawTs || 0)) return;
+          out.push({
+            ...it,
+            studentId: sid,
+            studentName: sName
+          });
+        });
+      });
+      out.sort((a, b) => (b.rawTs || 0) - (a.rawTs || 0));
+      return out;
+    }
+
+    async fetchStudentsSubmissionsFromCloud(options = {}) {
+      if (isCloudSyncBlocked() || !this.hasTeacherSession()) {
+        return { ok: false, skipped: true };
+      }
+      const now = Date.now();
+      if (!options.force && (now - (this._lastSubmissionsFetchTs || 0)) < SUBMISSIONS_FETCH_MIN_GAP_MS) {
+        return { ok: true, throttled: true, map: this.getCloudSubmissionsMap() };
+      }
+      if (this._submissionsFetchInFlight) return this._submissionsFetchInFlight;
+
+      this._submissionsFetchInFlight = (async () => {
+        try {
+          let token = await this.getTeacherRestIdToken();
+          if (!token) return { ok: false, reason: 'NO_TEACHER_TOKEN' };
+
+          let nextMap = null;
+
+          // ① 軽量 runQuery（hwSubmissionMeta.totalUnseen > 0 の生徒だけ取得＝未提出時は0件読取）
+          if (!this._submissionsRunQueryDisabled) {
+            const queryUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents:runQuery`;
+            const queryPayload = JSON.stringify({
+              structuredQuery: {
+                from: [{ collectionId: 'students' }],
+                select: {
+                  fields: [{ fieldPath: 'hwSubmissionMeta' }]
+                },
+                where: {
+                  fieldFilter: {
+                    field: { fieldPath: 'hwSubmissionMeta.totalUnseen' },
+                    op: 'GREATER_THAN',
+                    value: { integerValue: '0' }
+                  }
+                }
+              }
+            });
+            const doQuery = (tok) => authFetch(queryUrl, {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${tok}`,
+                'Content-Type': 'application/json'
+              },
+              body: queryPayload
+            });
+            try {
+              let qResp = await doQuery(token);
+              if (qResp && (qResp.status === 401 || qResp.status === 403)) {
+                clearSharedRestTokenEntry('haku');
+                const freshTok = await this.getTeacherRestIdToken({ force: true });
+                if (freshTok) {
+                  token = freshTok;
+                  qResp = await doQuery(token);
+                }
+              }
+              if (qResp && qResp.ok) {
+                const rows = await qResp.json();
+                if (Array.isArray(rows)) {
+                  const parsed = {};
+                  rows.forEach((item) => {
+                    const doc = item && item.document;
+                    if (!doc || !doc.name) return;
+                    const rawSid = String(doc.name).split('/').pop() || '';
+                    const sid = normalizeStudentIdInput(rawSid);
+                    if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return;
+                    const fields = fromFsDoc(doc) || {};
+                    const norm = this._normalizeCloudSubMeta(fields.hwSubmissionMeta);
+                    if (norm && norm.totalUnseen > 0) {
+                      parsed[sid] = norm;
+                    }
+                  });
+                  nextMap = parsed;
+                }
+              } else if (qResp && qResp.status === 400) {
+                this._submissionsRunQueryDisabled = true;
+              }
+            } catch (e) {}
+          }
+
+          // ② フォールバック：documents.list（mask.fieldPaths=hwSubmissionMeta のみ超軽量取得・インデックス不要）
+          if (nextMap === null) {
+            const parsed = {};
+            let pageToken = '';
+            let listOk = false;
+            for (let page = 0; page < 5; page++) {
+              const listUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students?mask.fieldPaths=hwSubmissionMeta&pageSize=100${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
+              const doList = (tok) => authFetch(listUrl, {
+                method: 'GET',
+                headers: { 'Authorization': `Bearer ${tok}` }
+              });
+              let lResp = await doList(token);
+              if (lResp && (lResp.status === 401 || lResp.status === 403)) {
+                clearSharedRestTokenEntry('haku');
+                const freshTok = await this.getTeacherRestIdToken({ force: true });
+                if (freshTok) {
+                  token = freshTok;
+                  lResp = await doList(token);
+                }
+              }
+              if (!lResp || !lResp.ok) break;
+              listOk = true;
+              const json = await lResp.json();
+              const docs = Array.isArray(json && json.documents) ? json.documents : [];
+              docs.forEach((doc) => {
+                if (!doc || !doc.name) return;
+                const rawSid = String(doc.name).split('/').pop() || '';
+                const sid = normalizeStudentIdInput(rawSid);
+                if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return;
+                const fields = fromFsDoc(doc) || {};
+                const norm = this._normalizeCloudSubMeta(fields.hwSubmissionMeta);
+                if (norm && norm.totalUnseen > 0) {
+                  parsed[sid] = norm;
+                }
+              });
+              pageToken = (json && json.nextPageToken) ? String(json.nextPageToken) : '';
+              if (!pageToken) break;
+            }
+            if (listOk) nextMap = parsed;
+          }
+
+          if (nextMap === null) {
+            return { ok: false, reason: 'SUBMISSIONS_FETCH_FAILED' };
+          }
+
+          // 直近15秒以内にこのブラウザで先生が確認/添削した生徒は古いポーリング結果で上書きしない
+          const curNow = Date.now();
+          const prevMap = this._cloudSubmissionsMap || {};
+          const ovMap = this._localSubmissionOverrideTs || {};
+          Object.keys(ovMap).forEach((sid) => {
+            if ((curNow - Number(ovMap[sid] || 0)) < 15000) {
+              if (prevMap[sid]) nextMap[sid] = prevMap[sid];
+              else delete nextMap[sid];
+            }
+          });
+
+          const prevJson = JSON.stringify(prevMap);
+          const nextJson = JSON.stringify(nextMap);
+          this._cloudSubmissionsMap = nextMap;
+          this._saveCloudSubmissionsCache(nextMap);
+          this._lastSubmissionsFetchTs = Date.now();
+
+          if (prevJson !== nextJson || options.force) {
+            this.updateAllHeaderUI();
+            if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+              try {
+                window.dispatchEvent(new CustomEvent('haku-submissions-synced', { detail: { map: this.getCloudSubmissionsMap() } }));
+                window.dispatchEvent(new CustomEvent('haku-notifications-synced', { detail: { source: 'cloud_submissions' } }));
+              } catch (e) {}
+            }
+          }
+          return { ok: true, map: this.getCloudSubmissionsMap(), changed: prevJson !== nextJson };
+        } catch (err) {
+          return { ok: false, reason: (err && err.message) || 'SUBMISSIONS_FETCH_ERROR' };
+        } finally {
+          this._submissionsFetchInFlight = null;
+        }
+      })();
+      return this._submissionsFetchInFlight;
+    }
+
     logout() {
       const wasTeacher = this.hasTeacherSession();
       const prevStu = (!wasTeacher && this.currentStudent && this.currentStudent.id && this.currentStudent.id !== 'haku' && this.currentStudent.id !== 'admin' && this.currentStudent.id !== 'guest')
@@ -3230,15 +3681,30 @@
           });
         }
 
-        const greenCount = unseenHomework + unreviewedDiaries;
+        const unifiedItems = this.getUnifiedStudentSubmissionItems(sid);
+        let unifiedHw = 0;
+        let unifiedDy = 0;
+        unifiedItems.forEach((it) => {
+          if (!it) return;
+          if (it.kind === 'diary') unifiedDy += 1;
+          else unifiedHw += 1;
+          if (it.tsIso && it.tsIso > latestAt) latestAt = it.tsIso;
+        });
+
+        const finalUnseenHw = Math.max(unseenHomework, unifiedHw);
+        const finalUnreviewedDy = Math.max(unreviewedDiaries, unifiedDy);
+        const cloudMeta = this.getCloudStudentSubmissionMeta(sid);
+        const greenCount = (unifiedItems.length > 0)
+          ? (finalUnseenHw + finalUnreviewedDy)
+          : (cloudMeta && !Array.isArray(hwList) && !Array.isArray(diaries) ? cloudMeta.totalUnseen : (finalUnseenHw + finalUnreviewedDy));
         return {
           studentId: sid,
-          unseenHomework,
-          completedHomework,
+          unseenHomework: finalUnseenHw,
+          completedHomework: Math.max(completedHomework, finalUnseenHw),
           pendingHomework,
-          totalHomework: Array.isArray(hwList) ? hwList.length : 0,
-          unreviewedDiaries,
-          totalDiaries: Array.isArray(diaries) ? diaries.length : 0,
+          totalHomework: Math.max(Array.isArray(hwList) ? hwList.length : 0, finalUnseenHw),
+          unreviewedDiaries: finalUnreviewedDy,
+          totalDiaries: Math.max(Array.isArray(diaries) ? diaries.length : 0, finalUnreviewedDy),
           reviewNotesCount: Array.isArray(reviews) ? reviews.length : 0,
           hasGreenSubmission: greenCount > 0,
           greenCount,
@@ -3298,6 +3764,7 @@
         });
         if (changed) {
           localStorage.setItem(key, JSON.stringify(list));
+          this.syncLocalSubmissionMetaForStudent(String(studentId));
           if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
             window.UserProgress.syncLessonHubForStudent(String(studentId));
           }
@@ -3423,6 +3890,7 @@
       if (idx >= 0) list[idx] = nextObj;
       else list.unshift(nextObj);
       try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+      this.syncLocalSubmissionMetaForStudent(sid);
       if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
         window.UserProgress.syncLessonHubForStudent(sid);
       }
@@ -3448,6 +3916,7 @@
         updatedAt: nowIso
       };
       try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+      this.syncLocalSubmissionMetaForStudent(sid);
       if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.syncLessonHubForStudent === 'function') {
         window.UserProgress.syncLessonHubForStudent(sid);
       }

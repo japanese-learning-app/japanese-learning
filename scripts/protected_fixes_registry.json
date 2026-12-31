@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 264,
-  "min_regression_checks": 277,
+  "min_protected_fixes": 265,
+  "min_regression_checks": 278,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1588,6 +1588,12 @@
       "category": "先生管理「登録済みの復習ノート」編集・削除ボタン案D刷新（ソフトトーン淡色ピル・アイコン付き・編集中ネイビー反転・削除ホバー時のみ赤強調）",
       "requirement": "app.html（+public/app.html・📱_日本語学習アプリ.html）の先生管理「登録済みの復習ノート」一覧にある編集・削除ボタンを案D（ソフトトーン淡色フィル・ピル型999px・アイコン付き）へ統一すること。①編集ボタン(.tm-rev-btn-edit)は通常時#EBF1F8背景/#283655文字＋鉛筆アイコン、ホバーおよび編集中(.is-editing)は#283655背景/#FFFFFF文字（編集中ラベル）へ反転すること。②削除ボタン(.tm-rev-btn-del)は通常時#F1F4F8背景/#64748B文字＋ゴミ箱アイコンで赤い主張を抑え、ホバー時のみ#FEE2E2背景/#B91C1C文字へ変化すること。③旧水色枠・常時赤枠インラインスタイルを撤去し、PC1280/スマホ390とも横はみ出し0pxを維持すること",
       "automated_check": "verify_all_regressions.py:G248 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E verifying Plan D pill computed styles, SVG icons, click-to-edit active navy state & '編集中' label on target row while sibling row stays idle, and 0px overflow)"
+    },
+    {
+      "id": "FIX-265",
+      "category": "宿題・日記クラウド提出リアルタイム検知＆先生画面即時新着バッジ／通知バナー（生徒を開く前から自動表示・重複ゼロ・生徒側完全非表示）",
+      "requirement": "生徒が宿題完了（テキストSTEP6・4択クイズ・手動完了）や日記・写真日記提出を行った際、user_progress.js(syncLessonHubForStudent)で超軽量サマリーhwSubmissionMeta(totalUnseen/unseenHwCount/unreviewedDiaryCount/items最大6件)をstudents/{sid}へ同時保存すること。先生側ではauth.js(fetchStudentsSubmissionsFromCloud)が軽量runQuery(totalUnseen>0のみ取得＝未提出時は0件読取)＋listDocuments(mask=hwSubmissionMeta)フォールバックで起動時・タブ復帰時・30秒ごとに自動取得し、生徒をクリックして開く前から①上部ナビのマイページ未読ピル(#dp-rib-mypage-dot)、②生徒管理の上部新着提出バナー(#dp-tm-hw-notif-banner：『宿題を確認』1クリック遷移＆『すべて既読』)、③生徒一覧の『宿題提出 ○件』バッジ＆『宿題提出あり』フィルタ、④app.html/mypage.html両方の先生マイページ通知一覧へ重複ゼロで即時反映すること。先生が確認・添削・既読化したら即座に消去され、非先生生徒からは一切実行・表示されないことを保証すること",
+      "automated_check": "verify_all_regressions.py:G249 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on app.html & mypage.html verifying student PATCH emits compact hwSubmissionMeta, brand-new teacher browser with empty student cache receives real-time nav unread pill=2, #dp-tm-hw-notif-banner, Colin row '宿題提出 2件', hw filter, Teacher MyPage notifications with 0 duplicates, dismiss/check clear-to-0, non-teacher skip guard, and 0px overflow)"
     }
   ]
 }

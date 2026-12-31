@@ -2587,10 +2587,10 @@
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=5071385095"></script>
+<script src="auth.js?v=4984445247"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
-<script src="user_progress.js?v=5524447699"></script>
+<script src="user_progress.js?v=3303664722"></script>
 
 <script>
   // STAGES METADATA
@@ -3747,6 +3747,23 @@
         window.TeacherMypageHub.syncAndRender();
       }
     });
+    window.addEventListener('haku-submissions-synced', () => {
+      if (window.TeacherMypageHub && typeof window.TeacherMypageHub.syncAndRender === 'function') {
+        window.TeacherMypageHub.syncAndRender();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher() && typeof window.AppAuth.fetchStudentsSubmissionsFromCloud === 'function') {
+        window.AppAuth.fetchStudentsSubmissionsFromCloud().catch(() => {});
+      }
+    });
+    if (window.AppAuth && typeof window.AppAuth.isTeacher === 'function' && window.AppAuth.isTeacher() && typeof window.AppAuth.fetchStudentsSubmissionsFromCloud === 'function') {
+      window.AppAuth.fetchStudentsSubmissionsFromCloud({ force: true }).catch(() => {});
+      setInterval(() => {
+        if (document.hidden || !window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) return;
+        window.AppAuth.fetchStudentsSubmissionsFromCloud().catch(() => {});
+      }, 30000);
+    }
     window.addEventListener('haku-roster-synced', () => {
       if (window.TeacherMypageHub && typeof window.TeacherMypageHub.syncAndRender === 'function') {
         window.TeacherMypageHub.syncAndRender();
@@ -3968,60 +3985,32 @@
       const sName = String(stu.name || sid);
 
       try {
-        const hwArr = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]');
-        if (Array.isArray(hwArr)) {
-          hwArr.forEach((h) => {
-            if (h && h.completed && !h.teacherChecked) {
-              pendingHwDiaryCount += 1;
-              const nid = `hw_${sid}_${h.id || h.date || ''}`;
-              const rawTs = Date.parse(h.completedAt || h.date || '') || 0;
-              unifiedNotifs.push({
-                id: nid,
-                source: 'local',
-                kind: 'hw',
-                unread: isLocalUnread(nid, rawTs),
-                rawTs,
-                ts: rawTs || (nowMs - 3600000),
-                time: formatRelTime(h.completedAt || h.date),
-                studentId: sid,
-                studentName: sName,
-                badge: '宿題提出',
-                text: `${String(h.title || '宿題')} を完了しました${h.score ? '（' + h.score + '）' : ''}`,
-                cta: '確認',
-                actionType: 'lesson_hw'
-              });
-            }
+        const unifiedSubs = (auth && typeof auth.getUnifiedStudentSubmissionItems === 'function')
+          ? auth.getUnifiedStudentSubmissionItems(sid)
+          : [];
+        unifiedSubs.forEach((it) => {
+          if (!it || !it.notifId) return;
+          pendingHwDiaryCount += 1;
+          const isDiary = it.kind === 'diary';
+          const rawTs = Number(it.rawTs || 0) || 0;
+          unifiedNotifs.push({
+            id: it.notifId,
+            source: 'local',
+            kind: 'hw',
+            unread: isLocalUnread(it.notifId, rawTs),
+            rawTs,
+            ts: rawTs || (nowMs - 3600000),
+            time: formatRelTime(it.tsIso || rawTs),
+            studentId: sid,
+            studentName: sName,
+            badge: isDiary ? '日記提出' : '宿題提出',
+            text: isDiary
+              ? `「${String(it.title || '写真付き日記').trim().slice(0, 34)}」を提出しました`
+              : `${String(it.title || '宿題')} を完了しました${it.score ? '（' + it.score + '）' : ''}`,
+            cta: isDiary ? '添削' : '確認',
+            actionType: 'lesson_hw'
           });
-        }
-      } catch (_) {}
-
-      try {
-        const dyArr = JSON.parse(localStorage.getItem('haku_student_diaries_' + sid) || '[]');
-        if (Array.isArray(dyArr)) {
-          dyArr.forEach((d) => {
-            if (d && d.status !== 'corrected' && d.status !== 'reviewed' && (d.studentText || d.photoDataUrl || d.photoMediaKey)) {
-              pendingHwDiaryCount += 1;
-              const snip = String(d.studentText || '写真付き日記').trim().slice(0, 34);
-              const nid = `dy_${sid}_${d.id || d.date || ''}`;
-              const rawTs = Date.parse(d.updatedAt || d.createdAt || d.date || '') || 0;
-              unifiedNotifs.push({
-                id: nid,
-                source: 'local',
-                kind: 'hw',
-                unread: isLocalUnread(nid, rawTs),
-                rawTs,
-                ts: rawTs || (nowMs - 3600000),
-                time: formatRelTime(d.updatedAt || d.createdAt || d.date),
-                studentId: sid,
-                studentName: sName,
-                badge: '日記提出',
-                text: `「${snip}」を提出しました`,
-                cta: '添削',
-                actionType: 'lesson_hw'
-              });
-            }
-          });
-        }
+        });
       } catch (_) {}
 
       try {
@@ -4735,7 +4724,7 @@
   };
 })();
 </script>
-<script src="js/lesson_hub.js?v=2407911890"></script>
+<script src="js/lesson_hub.js?v=8049826063"></script>
 
 <!-- 案D統一デザイン: マイページ文字選択ツールバー（ミニマル白ピル・選択語なし・PCフル/スマホ短縮） -->
 <div id="mypage-selection-toolbar" class="haku-sel-toolbar" style="display:none;" onmousedown="event.preventDefault(); event.stopPropagation();" ontouchstart="event.stopPropagation();">

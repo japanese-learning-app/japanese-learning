@@ -27582,6 +27582,331 @@ import { createWorkerHandler } from '/workers/tabito-api/src/index.js';
         ok_fn=lambda: ok("G248: 先生管理「登録済みの復習ノート」編集・削除ボタン案D（ソフトトーン淡色ピル #EBF1F8/#283655・編集中ネイビー反転・削除#F1F4F8→ホバー赤・アイコン付き・0px横はみ出し）PC1280/スマホ390 実Chrome E2E OK (FIX-264)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G249] 宿題・日記クラウド提出リアルタイム検知＆先生画面即時新着バッジ／通知バナー（生徒を開く前から自動表示・重複ゼロ）実Chrome E2E (FIX-265)
+    # -----------------------------------------------------------------
+    g249_issues = []
+    _up249 = read_text('user_progress.js')
+    _au249 = read_text('auth.js')
+    _lh249 = read_text('js/lesson_hub.js')
+    _ap249 = read_text('app.html')
+    _mp249 = read_text('mypage.html')
+    for _tok249, _src249, _lbl249 in (
+        ('buildHwSubmissionMeta', _up249, 'user_progress.js'),
+        ('hwSubmissionMeta', _up249, 'user_progress.js'),
+        ('fetchStudentsSubmissionsFromCloud', _au249, 'auth.js'),
+        ('getUnifiedStudentSubmissionItems', _au249, 'auth.js'),
+        ('getUnreadSubmissionNotifications', _au249, 'auth.js'),
+        ('syncLocalSubmissionMetaForStudent', _au249, 'auth.js'),
+        ('syncLocalSubmissionMetaForStudent', _lh249, 'js/lesson_hub.js'),
+        ('dp-tm-hw-notif-banner', _ap249, 'app.html'),
+        ('dpEnsureTeacherSubmissionsPolling', _ap249, 'app.html'),
+        ('haku-submissions-synced', _mp249, 'mypage.html'),
+    ):
+        if _tok249 not in _src249:
+            g249_issues.append(f"{_lbl249} に '{_tok249}' が欠落")
+    for _m249_a, _m249_b in (
+        ('auth.js', 'public/auth.js'),
+        ('user_progress.js', 'public/user_progress.js'),
+        ('js/lesson_hub.js', 'public/js/lesson_hub.js'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('mypage.html', 'public/mypage.html'),
+    ):
+        if read_text(_m249_a) != read_text(_m249_b):
+            g249_issues.append(f"ミラー不一致: {_m249_a} != {_m249_b}")
+
+    def _e2e_run_G249():
+        import http.server as _hs249, threading as _th249, html as _html249
+        _g249_app_inj = r"""<script>
+window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__ = true;
+window.__g249Errs = [];
+window.addEventListener('error', e => window.__g249Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g249Errs };
+    try {
+      const auth = window.AppAuth;
+      const up = window.UserProgress;
+      if (!auth || !up) throw new Error('AppAuth or UserProgress missing');
+
+      // Step A: Simulate Colin (0020) submitting 1 textbook homework + 1 diary -> capture outgoing Firestore PATCH hwSubmissionMeta
+      localStorage.clear();
+      sessionStorage.clear();
+      localStorage.setItem('haku_current_student_id', '0020');
+      sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
+        '0020': { token: 'mock_stu_0020_tok', refreshToken: 'r', passcode: '3377', expiresAt: Date.now() + 3600000 },
+        'haku': { token: 'mock_teacher_tok_249', refreshToken: 'r', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+      }));
+      let capturedPatchFields = null;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = async (input, init) => {
+        const u = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+        if (u.includes('firestore.googleapis.com/v1/') && u.includes('/students/0020')) {
+          if (init && String(init.method || 'GET').toUpperCase() === 'PATCH') {
+            const parsed = JSON.parse(String(init.body || '{}'));
+            capturedPatchFields = parsed.fields || null;
+            return new Response(JSON.stringify({ fields: capturedPatchFields || {} }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+          }
+          return new Response(JSON.stringify({ fields: {} }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return origFetch(input, init);
+      };
+
+      const nowIso = new Date().toISOString();
+      auth.submitTextbookHomework('0020', { id: 'hw_g249_1', title: '第5課 宿題', studentAnswer: 'きのう映画を見ました', score: '5/5' });
+      localStorage.setItem('haku_student_diaries_0020', JSON.stringify([
+        { id: 'diary_g249_1', date: nowIso.slice(0, 10), submittedAt: nowIso, updatedAt: nowIso, mode: 'text', studentText: '今日はカフェで勉強しました', status: 'pending' }
+      ]));
+      const syncRes = await up.syncLessonHubForStudent('0020');
+      const metaField = capturedPatchFields && capturedPatchFields.hwSubmissionMeta && capturedPatchFields.hwSubmissionMeta.mapValue && capturedPatchFields.hwSubmissionMeta.mapValue.fields;
+      out.syncOk = !!(syncRes && syncRes.ok);
+      out.patchTotalUnseen = Number(metaField && metaField.totalUnseen && metaField.totalUnseen.integerValue || 0);
+      out.patchUnseenHw = Number(metaField && metaField.unseenHwCount && metaField.unseenHwCount.integerValue || 0);
+      out.patchUnseenDy = Number(metaField && metaField.unreviewedDiaryCount && metaField.unreviewedDiaryCount.integerValue || 0);
+      out.patchItemsLen = (metaField && metaField.items && metaField.items.arrayValue && Array.isArray(metaField.items.arrayValue.values)) ? metaField.items.arrayValue.values.length : 0;
+
+      // Step B: Brand-new Teacher browser (localStorage wiped -> NEVER opened Colin 0020!)
+      localStorage.clear();
+      sessionStorage.clear();
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_current_student_id', 'haku');
+      sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
+        'haku': { token: 'mock_teacher_tok_249', refreshToken: 'r', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+      }));
+      auth._cloudSubmissionsMap = {};
+      auth._lastSubmissionsFetchTs = 0;
+      auth._localSubmissionOverrideTs = {};
+      auth.syncSessionFromStorage();
+
+      let runQueryCalled = false;
+      window.__HAKU_AUTH_TEST_FETCH__ = async (url, opts) => {
+        const u = String(url || '');
+        if (u.includes(':runQuery') && opts && String(opts.body || '').includes('hwSubmissionMeta')) {
+          runQueryCalled = true;
+          return new Response(JSON.stringify([
+            {
+              document: {
+                name: 'projects/japanese-learning-e8a53/databases/(default)/documents/students/0020',
+                fields: { hwSubmissionMeta: capturedPatchFields.hwSubmissionMeta }
+              }
+            }
+          ]), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return new Response(JSON.stringify({}), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      };
+
+      const fetchRes = await auth.fetchStudentsSubmissionsFromCloud({ force: true });
+      out.runQueryCalled = runQueryCalled;
+      out.fetchOk = !!(fetchRes && fetchRes.ok);
+      out.colinLocalEmpty = (localStorage.getItem('haku_student_homework_0020') === null && localStorage.getItem('haku_student_diaries_0020') === null);
+      out.totalUnreadBeforeOpen = auth.getTotalUnreadTeacherNotificationCount();
+      const colinSum = auth.getStudentSubmissionSummary('0020');
+      out.colinGreenCount = colinSum.greenCount;
+      out.colinUnseenHw = colinSum.unseenHomework;
+      out.colinUnseenDy = colinSum.unreviewedDiaries;
+
+      if (typeof dpSyncTeacherModeUI === 'function') dpSyncTeacherModeUI();
+      const mpDot = document.getElementById('dp-rib-mypage-dot');
+      out.navPillCount = mpDot ? String(mpDot.getAttribute('data-unread-count') || '') : '';
+      out.navPillText = mpDot ? String(mpDot.textContent || '').trim() : '';
+
+      // Open 生徒管理 tab (without clicking Colin!) -> verify banner + Colin row badge + hw filter
+      if (typeof window.dpOpenHub === 'function') window.dpOpenHub('teacher_students');
+      await new Promise(r => setTimeout(r, 80));
+      const hwBanner = document.getElementById('dp-tm-hw-notif-banner');
+      const hwBannerTxt = hwBanner ? (hwBanner.textContent || '') : '';
+      out.hwBannerVisible = !!(hwBanner && hwBannerTxt.includes('Colin') && hwBannerTxt.includes('宿題を確認'));
+      const colinPillEl = document.querySelector('[data-student-hw-alert="0020"]');
+      out.rosterHasHwBadge2 = !!(colinPillEl && (colinPillEl.textContent || '').includes('宿題 2'));
+      out.overflowStudents = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      // Filter by 'hw' (宿題提出あり) -> Colin must appear!
+      if (typeof window.dpSetStudentFilterMode === 'function') window.dpSetStudentFilterMode('hw');
+      await new Promise(r => setTimeout(r, 40));
+      const hwFilteredTxt = (document.getElementById('dp-teacher-students-stage')?.textContent || '');
+      out.hwFilterIncludesColin = hwFilteredTxt.includes('Colin');
+
+      // Open Teacher MyPage in app.html -> verify both submissions listed with zero duplicates (PC & Mobile notifs tab)
+      if (typeof window.dpOpenHub === 'function') window.dpOpenHub('mypage');
+      if (window.DpTeacherMypageHub) {
+        if (typeof window.DpTeacherMypageHub.setPcNav === 'function') window.DpTeacherMypageHub.setPcNav('notifs');
+        if (typeof window.DpTeacherMypageHub.setMobTab === 'function') window.DpTeacherMypageHub.setMobTab('inbox');
+      }
+      await new Promise(r => setTimeout(r, 80));
+      const mpHubTxt = (document.getElementById('dp-teacher-mypage-view')?.textContent || '');
+      out.appMypageHasHwAndDiary = mpHubTxt.includes('第5課 宿題') && mpHubTxt.includes('今日はカフェで勉強しました');
+      out.overflowMypage = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      // Step C: Dismiss homework notifications -> banner disappears & unread count drops to 0
+      if (typeof window.dpOpenHub === 'function') window.dpOpenHub('teacher_students');
+      await new Promise(r => setTimeout(r, 40));
+      if (typeof window.dpDismissHomeworkNotifications === 'function') window.dpDismissHomeworkNotifications();
+      await new Promise(r => setTimeout(r, 40));
+      out.bannerGoneAfterDismiss = !document.getElementById('dp-tm-hw-notif-banner');
+      out.unreadAfterDismiss = auth.getTotalUnreadTeacherNotificationCount();
+
+      // Verify marking homework checked locally drops unseenHomework to 0 immediately (never resurrected by cloud cache)
+      localStorage.setItem('haku_student_homework_0020', JSON.stringify([{ id: 'hw_g249_1', title: '第5課 宿題', completed: true, teacherChecked: false, completedAt: nowIso }]));
+      auth.markStudentHomeworkChecked('0020', 'hw_g249_1');
+      const afterCheckSum = auth.getStudentSubmissionSummary('0020');
+      out.unseenHwAfterCheck = afterCheckSum.unseenHomework;
+
+      // Step D: Real non-teacher student cannot poll submissions or see teacher banner
+      localStorage.removeItem('haku_teacher_session');
+      localStorage.setItem('haku_current_student_id', '0020');
+      auth.syncSessionFromStorage();
+      const stuPoll = await auth.fetchStudentsSubmissionsFromCloud({ force: true });
+      out.studentPollSkipped = !!(stuPoll && stuPoll.skipped);
+
+      out.ok = out.syncOk && out.patchTotalUnseen === 2 && out.patchUnseenHw === 1 && out.patchUnseenDy === 1 && out.patchItemsLen === 2
+        && out.runQueryCalled && out.fetchOk && out.colinLocalEmpty
+        && out.totalUnreadBeforeOpen === 2 && out.colinGreenCount === 2 && out.colinUnseenHw === 1 && out.colinUnseenDy === 1
+        && out.navPillCount === '2' && out.navPillText === '2'
+        && out.hwBannerVisible && out.rosterHasHwBadge2 && out.hwFilterIncludesColin && out.appMypageHasHwAndDiary
+        && out.bannerGoneAfterDismiss && out.unreadAfterDismiss === 0 && out.unseenHwAfterCheck === 0
+        && out.studentPollSkipped && out.overflowStudents <= 2 && out.overflowMypage <= 2 && out.errs.length === 0;
+    } catch (e) {
+      out.errs.push(String((e && e.stack) || e));
+    }
+    const d = document.createElement('div'); d.id = '__g249_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script>"""
+
+        _g249_mp_inj = r"""<script>
+window.__g249MpErrs = [];
+window.addEventListener('error', e => window.__g249MpErrs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g249MpErrs };
+    try {
+      const auth = window.AppAuth;
+      if (!auth) throw new Error('AppAuth missing');
+      localStorage.clear();
+      sessionStorage.clear();
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_current_student_id', 'haku');
+      sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
+        'haku': { token: 'mock_teacher_tok_249mp', refreshToken: 'r', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+      }));
+      auth._cloudSubmissionsMap = {};
+      auth._lastSubmissionsFetchTs = 0;
+      auth.syncSessionFromStorage();
+      const nowIso = new Date().toISOString();
+      const nowMs = Date.now();
+      window.__HAKU_AUTH_TEST_FETCH__ = async (url, opts) => {
+        if (String(url || '').includes(':runQuery') && opts && String(opts.body || '').includes('hwSubmissionMeta')) {
+          return new Response(JSON.stringify([{
+            document: {
+              name: 'projects/japanese-learning-e8a53/databases/(default)/documents/students/0020',
+              fields: {
+                hwSubmissionMeta: {
+                  mapValue: {
+                    fields: {
+                      totalUnseen: { integerValue: '2' },
+                      unseenHwCount: { integerValue: '1' },
+                      unreviewedDiaryCount: { integerValue: '1' },
+                      latestAt: { integerValue: String(nowMs) },
+                      latestAtIso: { stringValue: nowIso },
+                      latestKind: { stringValue: 'diary' },
+                      latestTitle: { stringValue: '今日は図書館へ行きました' },
+                      latestId: { stringValue: 'diary_mp249' },
+                      items: {
+                        arrayValue: {
+                          values: [
+                            { mapValue: { fields: { id: { stringValue: 'diary_mp249' }, kind: { stringValue: 'diary' }, mode: { stringValue: 'text' }, title: { stringValue: '今日は図書館へ行きました' }, ts: { integerValue: String(nowMs) }, tsIso: { stringValue: nowIso } } } },
+                            { mapValue: { fields: { id: { stringValue: 'hw_mp249' }, kind: { stringValue: 'hw' }, title: { stringValue: '第7課 クイズ宿題' }, score: { stringValue: '4/4' }, ts: { integerValue: String(nowMs - 1000) }, tsIso: { stringValue: nowIso } } } }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }]), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return new Response(JSON.stringify({}), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      };
+      await auth.fetchStudentsSubmissionsFromCloud({ force: true });
+      if (window.TeacherMypageHub) {
+        if (typeof window.TeacherMypageHub.init === 'function') window.TeacherMypageHub.init();
+        if (typeof window.TeacherMypageHub.setPcNav === 'function') window.TeacherMypageHub.setPcNav('notifs');
+        if (typeof window.TeacherMypageHub.setMobTab === 'function') window.TeacherMypageHub.setMobTab('notifs');
+        if (typeof window.TeacherMypageHub.syncAndRender === 'function') window.TeacherMypageHub.syncAndRender();
+      }
+      await new Promise(r => setTimeout(r, 80));
+      const hubRoot = document.getElementById('teacher-mypage-hub') || document.body;
+      const bodyTxt = hubRoot ? (hubRoot.textContent || '') : '';
+      out.hasDiaryNotif = bodyTxt.includes('今日は図書館へ行きました');
+      out.hasHwNotif = bodyTxt.includes('第7課 クイズ宿題');
+      out.unreadTotal = auth.getTotalUnreadTeacherNotificationCount();
+      out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      out.ok = out.hasDiaryNotif && out.hasHwNotif && out.unreadTotal === 2 && out.overflow <= 2 && out.errs.length === 0;
+    } catch (e) {
+      out.errs.push(String((e && e.stack) || e));
+    }
+    const d = document.createElement('div'); d.id = '__g249_mp_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script>"""
+
+        class _G249Handler(_hs249.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def do_GET(self):
+                _p = self.path.split('?', 1)[0]
+                if _p == '/app.html':
+                    _b = read_text('app.html').replace('</body>', _g249_app_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_b))); self.end_headers(); self.wfile.write(_b); return
+                if _p == '/mypage.html':
+                    _b = read_text('mypage.html').replace('</body>', _g249_mp_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_b))); self.end_headers(); self.wfile.write(_b); return
+                super().do_GET()
+            def log_message(self, *a): pass
+
+        _srv249 = _hs249.ThreadingHTTPServer(('127.0.0.1', 0), _G249Handler)
+        _port249 = _srv249.server_address[1]
+        _th249.Thread(target=_srv249.serve_forever, daemon=True).start()
+        try:
+            for _ws249 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd249a:
+                    _ra = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws249}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd249a}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port249}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _ma = re.search(r'<div id="__g249_res__">([\s\S]*?)</div>', _ra.stdout)
+                _resa = json.loads(_html249.unescape(_ma.group(1))) if _ma else None
+                if not _resa or not _resa.get('ok'):
+                    g249_issues.append(f"実Chrome E2E G249 app ({_ws249}): {_resa}")
+
+                with tempfile.TemporaryDirectory() as _pd249m:
+                    _rm = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws249}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd249m}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port249}/mypage.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _mm = re.search(r'<div id="__g249_mp_res__">([\s\S]*?)</div>', _rm.stdout)
+                _resm = json.loads(_html249.unescape(_mm.group(1))) if _mm else None
+                if not _resm or not _resm.get('ok'):
+                    g249_issues.append(f"実Chrome E2E G249 mypage ({_ws249}): {_resm}")
+        finally:
+            _srv249.shutdown()
+
+    _register_g_e2e(
+        'G249', tags=('auth', 'portal', 'mypage'),
+        hints=('auth.js', 'user_progress.js', 'js/lesson_hub.js', 'app.html', 'mypage.html'),
+        issues=g249_issues, run_fn=_e2e_run_G249,
+        only_if_static_ok=True,
+        fail_fn=lambda g249_issues=g249_issues: fail("G249: 宿題・日記クラウド提出リアルタイム検知＆先生画面即時新着バッジ／通知バナー（生徒を開く前から自動表示）実Chrome E2E (FIX-265)", "; ".join(g249_issues[:5])),
+        ok_fn=lambda: ok("G249: 宿題・日記クラウド提出リアルタイム検知(hwSubmissionMeta自動保存＋軽量runQuery/listDocuments自動ポーリング)＆先生画面即時反映(生徒を開く前から上部未読ピル・生徒管理新着バナー・宿題提出件数バッジ・宿題あり絞込・マイページ通知に重複ゼロ即時表示・既読/確認消去・生徒画面非表示) PC1280/スマホ390 実Chrome E2E OK (FIX-265)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

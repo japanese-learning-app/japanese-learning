@@ -686,6 +686,9 @@
     }
     cleanList = sortReviewsLatestFirst(cleanList);
     safeHubSet(STORAGE_HOMEWORK_PREFIX + studentId, JSON.stringify(cleanList), studentId);
+    if (window.AppAuth && typeof window.AppAuth.syncLocalSubmissionMetaForStudent === 'function') {
+      window.AppAuth.syncLocalSubmissionMetaForStudent(studentId);
+    }
     pushLessonHubCloud(studentId);
   }
 
@@ -717,6 +720,9 @@
     }
     cleanList = sortReviewsLatestFirst(cleanList);
     safeHubSet(STORAGE_DIARIES_PREFIX + studentId, JSON.stringify(cleanList), studentId);
+    if (window.AppAuth && typeof window.AppAuth.syncLocalSubmissionMetaForStudent === 'function') {
+      window.AppAuth.syncLocalSubmissionMetaForStudent(studentId);
+    }
     pushLessonHubCloud(studentId);
   }
 
@@ -6553,7 +6559,8 @@
 
     submitStudentDiary() {
       const stId = getTargetStudentId();
-      const dateStr = new Date().toISOString().slice(0, 10);
+      const nowIso = new Date().toISOString();
+      const dateStr = nowIso.slice(0, 10);
       let entry = null;
 
       if (activeDiaryInputMode === 'photo') {
@@ -6565,6 +6572,9 @@
         entry = {
           id: 'diary_' + Date.now(),
           date: dateStr,
+          submittedAt: nowIso,
+          createdAt: nowIso,
+          updatedAt: nowIso,
           mode: 'photo',
           studentText: memo,
           photoDataUrl: stagedStudentDiaryPhoto.dataUrl,
@@ -6584,6 +6594,9 @@
         entry = {
           id: 'diary_' + Date.now(),
           date: dateStr,
+          submittedAt: nowIso,
+          createdAt: nowIso,
+          updatedAt: nowIso,
           mode: 'text',
           studentText: txt,
           photoDataUrl: '',
