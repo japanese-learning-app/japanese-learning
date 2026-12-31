@@ -743,16 +743,26 @@
       }
       if (!window.firebase || !firebase.apps || !firebase.apps.length) return Promise.resolve({ ok: false, reason: 'no_firebase' });
       const db = firebase.firestore();
-      return db.collection('students').doc(studentId).set({
+      const hwArrNow = getHomeworkList(studentId, false);
+      const dyArrNow = getDiaries(studentId, false);
+      const sdkSubMeta = (window.AppAuth && typeof window.AppAuth._buildSubMetaFromRawArrays === 'function')
+        ? (window.AppAuth._buildSubMetaFromRawArrays(hwArrNow, dyArrNow) || { totalUnseen: 0, unseenHwCount: 0, unreviewedDiaryCount: 0, latestAt: 0, latestAtIso: '', latestKind: '', latestTitle: '', latestId: '', items: [] })
+        : null;
+      const sdkPayload = {
         lessonReviews: getStoredReviewsOnly(studentId, false).filter(r => !r._isStaticMigrated),
-        lessonHomework: getHomeworkList(studentId, false),
-        lessonDiaries: getDiaries(studentId, false),
+        lessonHomework: hwArrNow,
+        lessonDiaries: dyArrNow,
         deletedReviewIds: Array.from(getDeletedReviewIdSet(studentId)),
         autoClassMylist: isAutoAddClassMylistEnabled(studentId),
         lessonHubVisibleToStudent: isStudentHubVisible(studentId),
         lessonHubHiddenV2: !isStudentHubVisible(studentId),
         lessonHubUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true }).then(() => ({ ok: true })).catch(err => ({ ok: false, reason: 'sdk_error', message: String((err && err.message) || err) }));
+      };
+      if (sdkSubMeta) {
+        delete sdkSubMeta.fromLegacyRaw;
+        sdkPayload.hwSubmissionMeta = sdkSubMeta;
+      }
+      return db.collection('students').doc(studentId).set(sdkPayload, { merge: true }).then(() => ({ ok: true })).catch(err => ({ ok: false, reason: 'sdk_error', message: String((err && err.message) || err) }));
     } catch (e) {
       return Promise.resolve({ ok: false, reason: 'exception', message: String((e && e.message) || e) });
     }

@@ -11322,11 +11322,11 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1755181988"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=4984445247"></script>
+<script src="auth.js?v=5815312889"></script>
 <script src="js/tabito_platform_v2.js?v=2195090765"></script>
 <script src="js/tabito_idb_storage.js?v=1832262684"></script>
 <script src="user_progress.js?v=3303664722"></script>
-<script src="js/lesson_hub.js?v=2280173318"></script>
+<script src="js/lesson_hub.js?v=2465295155"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -25618,6 +25618,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       if (typeof dpStartTeacherPresencePolling === 'function') dpStartTeacherPresencePolling(true);
     } else {
       if (typeof dpStopTeacherPresencePolling === 'function') dpStopTeacherPresencePolling();
+      if (hub === 'mypage' && typeof dpEnsureTeacherSubmissionsPolling === 'function') {
+        dpEnsureTeacherSubmissionsPolling(true);
+      }
       if (hub === 'student_lessons_draft') {
         dpRenderStudentLessonNotices();
       }
@@ -25694,6 +25697,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   if (typeof window !== 'undefined' && !window.__dpLessonHubSyncListenerBound) {
     window.__dpLessonHubSyncListenerBound = true;
     window.addEventListener('haku-lesson-hub-synced', (ev) => {
+      if (typeof dpSyncTeacherModeUI === 'function') dpSyncTeacherModeUI();
+      if (dpCurrentHub === 'mypage' && window.DpTeacherMypageHub) {
+        window.DpTeacherMypageHub.render();
+      }
       if (dpCurrentHub !== 'teacher_students') return;
       const ae = document.activeElement;
       const panel = document.getElementById('dp-panel-teacher_students');
@@ -26178,7 +26185,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const hwCount = Math.max(sub ? sub.greenCount : 0, hwItems.length);
       const note = window.AppAuth.getTeacherStudentNote ? window.AppAuth.getTeacherStudentNote(sid) : { memo: '' };
       const joinedTs = s.joinedViaInviteAt ? (Date.parse(String(s.joinedViaInviteAt)) || 0) : 0;
-      const lastUsedTs = Math.max(Number(recentMap[sid] || 0), joinedTs);
+      const submittedTs = (hasHw && sub && sub.latestSubmittedAt) ? (Date.parse(String(sub.latestSubmittedAt)) || 0) : 0;
+      const lastUsedTs = Math.max(Number(recentMap[sid] || 0), joinedTs, submittedTs);
       const isOnline = dpIsStudentOnlineNow(sid);
       return { s, hasHw, hwCount, isOnline, memo: (note && note.memo) || '', lastUsedTs, lastUsedLabel: dpFormatRecentUsedLabel(lastUsedTs) };
     }).filter(r => {

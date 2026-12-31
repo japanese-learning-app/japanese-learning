@@ -1,7 +1,7 @@
 {
   "version": "2026-12-31",
-  "min_protected_fixes": 266,
-  "min_regression_checks": 279,
+  "min_protected_fixes": 267,
+  "min_regression_checks": 280,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1600,6 +1600,12 @@
       "category": "生徒授業画面(mypage.html?mode=lesson)の先生画面同一スリム2段ヘッダー統一（トップバー戻るのみ・| Lessons＆右上⚙️/名前ボタン非表示・上段名前＋下段左寄せ4タブ）＆ プレビュー仮サンプル宿題/復習/日記・Sample Preview Modeバナー完全廃止",
       "requirement": "①mypage.html(+public/)の授業モード(body.mp-mode-lesson)において、先生ビューのみだったトップバー簡素化(header .header-nav / .header-divider / .brand-text非表示)および2段統合カード(上段.mp-lesson-head-barに名前＋下線、下段.mypage-tabsに左寄せ4タブ)を生徒ビューにも完全統一し、トップバーは『← Back to Lessons / ← 授業に戻る』のみ、白カードは先生側と同じ2段構成(上段：名前、下段：左寄せ4タブ)とすること（Zero-FOUCブートCSS含む）。②js/lesson_hub.js・mypage.html・app.html(+public/+📱_日本語学習アプリ.html)から、student_afterプレビュー時に0件生徒へ自動差し込みされていた仮サンプル(11/29ミニクイズ・今週の日記宿題・サンプル復習/日記)およびSample Preview Modeバナーを完全撤去し、プレビュー時・本番時ともに常に実データのみ表示すること（PC1280/スマホ390横はみ出し0px）",
       "automated_check": "verify_all_regressions.py:G250 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E on mypage.html & app.html verifying student & student_after preview views show only '← Back to Lessons' on top bar with hidden divider/brand/header-nav[gear+name], 2-row card with name top and left-aligned 4 tabs below, zero 'Sample Preview Mode' banner, zero 11/29 sample homework/diary injection for 0034 Sin Lin while preserving 13 real migrated review notes, and 0px overflow)"
+    },
+    {
+      "id": "FIX-267",
+      "category": "宿題クラウド提出検知のFirestore runQuery射影400根治＋旧キャッシュ/事前提出(lessonHomework/lessonDiaries直接読取)完全補完＋別生徒閲覧中の自動通知・1行目浮上",
+      "requirement": "①auth.jsのfetchStudentsSubmissionsFromCloud()内runQueryからFirestore REST APIでHTTP 400(Invalid projection)を引き起こす親マップselect指定(hwSubmissionMeta)を撤去し、where hwSubmissionMeta.totalUnseen > 0単一フィールド自動インデックスで確実に動作させること。②初回および2分間隔でdocuments.list(mask=hwSubmissionMeta,lessonHomework,lessonDiaries)を実行し、FIX-265以前や旧キャッシュ版テキストページ(78課)から提出されてhwSubmissionMeta未付与の生徒も100%漏れなく検知・合体し、30秒ごとのrunQuery間も維持すること。③js/lesson_hub.jsのSDKフォールバックにもhwSubmissionMetaを書き込み、auth.jsのgetTeacherRestIdToken()へGoogle Ownerトークンフォールバックを追加すること。④app.htmlで別生徒を閲覧中でも提出生徒(例:0036あや)のバナー・未読ピル・一覧1行目自動浮上＆『宿題 1』バッジが即座に表示されることを保証すること",
+      "automated_check": "verify_all_regressions.py:G251 (Static/Mirror Audit + PC 1280px & Mobile 390px Real Chrome E2E simulating teacher viewing student 0012 while student 0036 submitted legacy lessonHomework without hwSubmissionMeta, verifying no runQuery select, listDocuments legacy masks, nav pill=1, #dp-tm-hw-notif-banner showing 0036, 0036 bubbled to row 1 with '宿題 1', persistence across subsequent runQuery polls, and 0px overflow)"
     }
   ]
 }

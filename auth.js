@@ -368,6 +368,7 @@
       this._cloudSubmissionsMap = this._loadCloudSubmissionsCache();
       this._submissionsFetchInFlight = null;
       this._lastSubmissionsFetchTs = 0;
+      this._lastSubmissionsFullScanTs = 0;
       this._submissionsRunQueryDisabled = false;
       this._localSubmissionOverrideTs = {};
       this.initFirebase();
@@ -820,6 +821,13 @@
             }
           } catch (e) {}
         }
+        // Fallback: if Google Owner is signed in via TabitoPlatformV2, Firestore rules allow isOwner() to read students/*
+        try {
+          if (typeof window !== 'undefined' && window.TabitoPlatformV2 && typeof window.TabitoPlatformV2.getIdToken === 'function' && typeof window.TabitoPlatformV2.isRealGoogleOrEmailUser === 'function' && window.TabitoPlatformV2.isRealGoogleOrEmailUser()) {
+            const ownerTok = await window.TabitoPlatformV2.getIdToken(false);
+            if (ownerTok) return ownerTok;
+          }
+        } catch (e) {}
         return null;
       };
       const p = runFetch().finally(() => {
@@ -3174,6 +3182,114 @@
       return out;
     }
 
+    _buildSubMetaFromRawArrays(hwList, diaries) {
+      const items = [];
+      let unseenHwCount = 0;
+      let unreviewedDiaryCount = 0;
+      (Array.isArray(hwList) ? hwList : []).forEach((h) => {
+        if (!h || !h.completed || h.teacherChecked) return;
+        unseenHwCount += 1;
+        const tsIso = String(h.completedAt || h.updatedAt || h.date || '');
+        items.push({
+          id: String(h.id || h.date || ''),
+          kind: 'hw',
+          mode: '',
+          title: String(h.title || '宿題').slice(0, 60),
+          score: String(h.score || '').slice(0, 30),
+          ts: Date.parse(tsIso) || 0,
+          tsIso
+        });
+      });
+      (Array.isArray(diaries) ? diaries : []).forEach((d) => {
+        if (!d || d.status === 'reviewed' || d.status === 'corrected') return;
+        if (!(d.studentText || d.photoDataUrl || d.photoMediaKey)) return;
+        unreviewedDiaryCount += 1;
+        const tsIso = String(d.submittedAt || d.updatedAt || d.createdAt || d.date || '');
+        const isPhoto = d.mode === 'photo' || !!(d.photoDataUrl || d.photoMediaKey);
+        items.push({
+          id: String(d.id || d.date || ''),
+          kind: 'diary',
+          mode: isPhoto ? 'photo' : 'text',
+          title: String(d.studentText || (isPhoto ? '写真付き日記' : '日記')).trim().slice(0, 40),
+          score: '',
+          ts: Date.parse(tsIso) || 0,
+          tsIso
+        });
+      });
+      items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const totalUnseen = unseenHwCount + unreviewedDiaryCount;
+      if (totalUnseen <= 0) return null;
+      const latest = items[0] || null;
+      return {
+        totalUnseen,
+        unseenHwCount,
+        unreviewedDiaryCount,
+        latestAt: latest ? (latest.ts || Date.now()) : 0,
+        latestAtIso: latest ? (latest.tsIso || '') : '',
+        latestKind: latest ? latest.kind : '',
+        latestTitle: latest ? latest.title : '',
+        latestId: latest ? latest.id : '',
+        items: items.slice(0, 6),
+        fromLegacyRaw: true
+      };
+    }
+
+    _extractSubmissionMetaFromDocFields(fields) {
+      if (!fields || typeof fields !== 'object') return null;
+      const hasInlineHw = Array.isArray(fields.lessonHomework) && fields.lessonHomework.length > 0;
+      const hasInlineDy = Array.isArray(fields.lessonDiaries) && fields.lessonDiaries.length > 0;
+      const rawMeta = (hasInlineHw || hasInlineDy)
+        ? this._buildSubMetaFromRawArrays(fields.lessonHomework, fields.lessonDiaries)
+        : null;
+      const savedMeta = this._normalizeCloudSubMeta(fields.hwSubmissionMeta);
+
+      // インライン配列が存在する場合は最新実態（既確認・キャッシュ版旧ブラウザ提出含む）を優先しつつ、チャンク退避分があれば合体
+      if (hasInlineHw || hasInlineDy) {
+        if (!rawMeta && !savedMeta) return null;
+        if (rawMeta && !savedMeta) return rawMeta;
+        if (!rawMeta && savedMeta) {
+          // インライン配列側で全件確認済みになっている場合は古いsavedMetaを復活させない
+          const checkedHwIds = new Set((Array.isArray(fields.lessonHomework) ? fields.lessonHomework : []).filter(h => h && h.teacherChecked).map(h => String(h.id || h.date || '')));
+          const reviewedDyIds = new Set((Array.isArray(fields.lessonDiaries) ? fields.lessonDiaries : []).filter(d => d && (d.status === 'reviewed' || d.status === 'corrected')).map(d => String(d.id || d.date || '')));
+          const filtered = (savedMeta.items || []).filter(it => {
+            if (!it) return false;
+            return it.kind === 'diary' ? !reviewedDyIds.has(String(it.id || '')) : !checkedHwIds.has(String(it.id || ''));
+          });
+          if (filtered.length === 0) return null;
+          return this._normalizeCloudSubMeta({ ...savedMeta, items: filtered, totalUnseen: filtered.length });
+        }
+        // 両方ある場合はID重複なしで合体
+        const seen = new Set();
+        const mergedItems = [];
+        const pushIt = (it) => {
+          if (!it) return;
+          const k = `${it.kind}:${it.id || it.title}`;
+          if (seen.has(k)) return;
+          seen.add(k);
+          mergedItems.push(it);
+        };
+        (rawMeta.items || []).forEach(pushIt);
+        (savedMeta.items || []).forEach(pushIt);
+        mergedItems.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        let hwCnt = 0;
+        let dyCnt = 0;
+        mergedItems.forEach((it) => { if (it.kind === 'diary') dyCnt++; else hwCnt++; });
+        const latest = mergedItems[0] || null;
+        return {
+          totalUnseen: Math.max(rawMeta.totalUnseen, hwCnt + dyCnt),
+          unseenHwCount: Math.max(rawMeta.unseenHwCount, hwCnt),
+          unreviewedDiaryCount: Math.max(rawMeta.unreviewedDiaryCount, dyCnt),
+          latestAt: latest ? (latest.ts || Date.now()) : 0,
+          latestAtIso: latest ? (latest.tsIso || '') : '',
+          latestKind: latest ? latest.kind : '',
+          latestTitle: latest ? latest.title : '',
+          latestId: latest ? latest.id : '',
+          items: mergedItems.slice(0, 6)
+        };
+      }
+      return savedMeta;
+    }
+
     async fetchStudentsSubmissionsFromCloud(options = {}) {
       if (isCloudSyncBlocked() || !this.hasTeacherSession()) {
         return { ok: false, skipped: true };
@@ -3189,17 +3305,16 @@
           let token = await this.getTeacherRestIdToken();
           if (!token) return { ok: false, reason: 'NO_TEACHER_TOKEN' };
 
-          let nextMap = null;
+          let queryMap = null;
+          let listMap = null;
 
           // ① 軽量 runQuery（hwSubmissionMeta.totalUnseen > 0 の生徒だけ取得＝未提出時は0件読取）
+          // ※ Firestore REST APIでは親マップフィールド(hwSubmissionMeta)のselect射影が400エラーになるためselectは指定しない(FIX-266)
           if (!this._submissionsRunQueryDisabled) {
             const queryUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents:runQuery`;
             const queryPayload = JSON.stringify({
               structuredQuery: {
                 from: [{ collectionId: 'students' }],
-                select: {
-                  fields: [{ fieldPath: 'hwSubmissionMeta' }]
-                },
                 where: {
                   fieldFilter: {
                     field: { fieldPath: 'hwSubmissionMeta.totalUnseen' },
@@ -3238,12 +3353,12 @@
                     const sid = normalizeStudentIdInput(rawSid);
                     if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return;
                     const fields = fromFsDoc(doc) || {};
-                    const norm = this._normalizeCloudSubMeta(fields.hwSubmissionMeta);
+                    const norm = this._extractSubmissionMetaFromDocFields(fields);
                     if (norm && norm.totalUnseen > 0) {
                       parsed[sid] = norm;
                     }
                   });
-                  nextMap = parsed;
+                  queryMap = parsed;
                 }
               } else if (qResp && qResp.status === 400) {
                 this._submissionsRunQueryDisabled = true;
@@ -3251,13 +3366,17 @@
             } catch (e) {}
           }
 
-          // ② フォールバック：documents.list（mask.fieldPaths=hwSubmissionMeta のみ超軽量取得・インデックス不要）
-          if (nextMap === null) {
+          // ② 初回・強制・2分間隔、またはrunQuery失敗時：documents.list（hwSubmissionMeta＋lessonHomework＋lessonDiariesのみ取得）
+          //    ➔ 旧キャッシュ版テキストページからの提出やFIX-265以前の提出も100%漏れなく自動検知！(FIX-266)
+          const FULL_SCAN_GAP_MS = 120 * 1000;
+          const needFullScan = (queryMap === null) || !!options.forceFullScan || ((Date.now() - (this._lastSubmissionsFullScanTs || 0)) >= FULL_SCAN_GAP_MS);
+          if (needFullScan) {
             const parsed = {};
             let pageToken = '';
             let listOk = false;
+            let sawAnyDoc = false;
             for (let page = 0; page < 5; page++) {
-              const listUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students?mask.fieldPaths=hwSubmissionMeta&pageSize=100${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
+              const listUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/students?mask.fieldPaths=hwSubmissionMeta&mask.fieldPaths=lessonHomework&mask.fieldPaths=lessonDiaries&pageSize=100${pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''}`;
               const doList = (tok) => authFetch(listUrl, {
                 method: 'GET',
                 headers: { 'Authorization': `Bearer ${tok}` }
@@ -3272,24 +3391,49 @@
                 }
               }
               if (!lResp || !lResp.ok) break;
-              listOk = true;
               const json = await lResp.json();
-              const docs = Array.isArray(json && json.documents) ? json.documents : [];
-              docs.forEach((doc) => {
-                if (!doc || !doc.name) return;
-                const rawSid = String(doc.name).split('/').pop() || '';
-                const sid = normalizeStudentIdInput(rawSid);
-                if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return;
-                const fields = fromFsDoc(doc) || {};
-                const norm = this._normalizeCloudSubMeta(fields.hwSubmissionMeta);
-                if (norm && norm.totalUnseen > 0) {
-                  parsed[sid] = norm;
-                }
-              });
+              if (json && Array.isArray(json.documents)) {
+                listOk = true;
+                sawAnyDoc = true;
+                json.documents.forEach((doc) => {
+                  if (!doc || !doc.name) return;
+                  const rawSid = String(doc.name).split('/').pop() || '';
+                  const sid = normalizeStudentIdInput(rawSid);
+                  if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return;
+                  const fields = fromFsDoc(doc) || {};
+                  const norm = this._extractSubmissionMetaFromDocFields(fields);
+                  if (norm && norm.totalUnseen > 0) {
+                    parsed[sid] = norm;
+                  }
+                });
+              } else if (queryMap === null && json && typeof json === 'object') {
+                listOk = true;
+              }
               pageToken = (json && json.nextPageToken) ? String(json.nextPageToken) : '';
               if (!pageToken) break;
             }
-            if (listOk) nextMap = parsed;
+            if (listOk) {
+              listMap = parsed;
+              if (sawAnyDoc) this._lastSubmissionsFullScanTs = Date.now();
+            }
+          }
+
+          let nextMap = null;
+          if (listMap !== null && queryMap !== null) {
+            nextMap = { ...listMap, ...queryMap };
+          } else if (listMap !== null) {
+            nextMap = listMap;
+          } else if (queryMap !== null) {
+            // 30秒ごとのrunQueryのみ実行時：直近2分以内にフルスキャンで見つかった旧形式(hwSubmissionMeta未付与)提出は消さない
+            nextMap = { ...queryMap };
+            const prev = this._cloudSubmissionsMap || {};
+            if ((Date.now() - (this._lastSubmissionsFullScanTs || 0)) < FULL_SCAN_GAP_MS) {
+              Object.keys(prev).forEach((sid) => {
+                if (!nextMap[sid] && prev[sid] && prev[sid].fromLegacyRaw) {
+                  nextMap[sid] = prev[sid];
+                }
+              });
+            }
           }
 
           if (nextMap === null) {

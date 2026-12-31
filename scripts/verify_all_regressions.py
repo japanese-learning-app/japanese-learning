@@ -27913,6 +27913,178 @@ window.addEventListener('load', () => {
     )
 
     # -----------------------------------------------------------------
+    # [G251] 宿題クラウド提出検知のFirestore runQuery射影400根治＋旧キャッシュ提出(lessonHomework/lessonDiaries直接読取)完全補完＆別生徒閲覧時の自動上位表示・通知即時反映 実Chrome E2E (FIX-267)
+    # -----------------------------------------------------------------
+    g251_issues = []
+    _au251 = read_text('auth.js')
+    _lh251 = read_text('js/lesson_hub.js')
+    _ap251 = read_text('app.html')
+    if '_extractSubmissionMetaFromDocFields' not in _au251 or '_buildSubMetaFromRawArrays' not in _au251:
+        g251_issues.append("auth.js に _extractSubmissionMetaFromDocFields / _buildSubMetaFromRawArrays が欠落")
+    if 'mask.fieldPaths=hwSubmissionMeta&mask.fieldPaths=lessonHomework&mask.fieldPaths=lessonDiaries' not in _au251:
+        g251_issues.append("auth.js の listDocuments が lessonHomework/lessonDiaries フォールバックマスクを持っていません")
+    if "fields: [{ fieldPath: 'hwSubmissionMeta' }]" in _au251:
+        g251_issues.append("auth.js の runQuery に Firestore 400エラー原因の親マップ select 射影が残っています")
+    if 'sdkPayload.hwSubmissionMeta' not in _lh251:
+        g251_issues.append("js/lesson_hub.js の Firebase SDK フォールバックに hwSubmissionMeta が欠落")
+    for _m251_a, _m251_b in (
+        ('auth.js', 'public/auth.js'),
+        ('js/lesson_hub.js', 'public/js/lesson_hub.js'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+    ):
+        if read_text(_m251_a) != read_text(_m251_b):
+            g251_issues.append(f"ミラー不一致: {_m251_a} != {_m251_b}")
+
+    def _e2e_run_G251():
+        import http.server as _hs251, threading as _th251, html as _html251
+        _g251_inj = r"""<script>
+window.__g251Errs = [];
+window.addEventListener('error', e => window.__g251Errs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g251Errs };
+    try {
+      const auth = window.AppAuth;
+      if (!auth) throw new Error('AppAuth missing');
+      localStorage.clear();
+      sessionStorage.clear();
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_current_student_id', '0012');
+      sessionStorage.setItem('haku_shared_rest_tokens_v1', JSON.stringify({
+        'haku': { token: 'mock_teacher_tok_251', refreshToken: 'r', passcode: 'ppooii0099', expiresAt: Date.now() + 3600000 }
+      }));
+      auth._cloudSubmissionsMap = {};
+      auth._lastSubmissionsFetchTs = 0;
+      auth._lastSubmissionsFullScanTs = 0;
+      auth._localSubmissionOverrideTs = {};
+      auth.syncSessionFromStorage();
+
+      const nowIso = new Date().toISOString();
+      let queryHadSelect = false;
+      let listHadLegacyMasks = false;
+      window.__HAKU_AUTH_TEST_FETCH__ = async (url, opts) => {
+        const u = String(url || '');
+        if (u.includes(':runQuery') && opts && String(opts.body || '').includes('hwSubmissionMeta.totalUnseen')) {
+          const parsed = JSON.parse(String(opts.body || '{}'));
+          if (parsed && parsed.structuredQuery && parsed.structuredQuery.select) queryHadSelect = true;
+          // 0036(あや)が旧キャッシュ版テキストから提出した想定：hwSubmissionMeta未付与なのでrunQueryは0件返却
+          return new Response(JSON.stringify([{ readTime: nowIso }]), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        if (u.includes('/documents/students?') && u.includes('mask.fieldPaths=hwSubmissionMeta')) {
+          if (u.includes('mask.fieldPaths=lessonHomework') && u.includes('mask.fieldPaths=lessonDiaries')) {
+            listHadLegacyMasks = true;
+          }
+          return new Response(JSON.stringify({
+            documents: [
+              {
+                name: 'projects/japanese-learning-e8a53/databases/(default)/documents/students/0012',
+                fields: { lessonHomework: { arrayValue: { values: [] } } }
+              },
+              {
+                name: 'projects/japanese-learning-e8a53/databases/(default)/documents/students/0036',
+                fields: {
+                  // hwSubmissionMeta が無く、旧形式 lessonHomework のみ存在するドキュメント！
+                  lessonHomework: {
+                    arrayValue: {
+                      values: [{
+                        mapValue: {
+                          fields: {
+                            id: { stringValue: 'hw_legacy_0036_1' },
+                            title: { stringValue: '第3課 宿題' },
+                            completed: { booleanValue: true },
+                            teacherChecked: { booleanValue: false },
+                            completedAt: { stringValue: nowIso },
+                            score: { stringValue: '4/4' }
+                          }
+                        }
+                      }]
+                    }
+                  }
+                }
+              }
+            ]
+          }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return new Response(JSON.stringify({}), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      };
+
+      // 先生は「別生徒 0012 みどり」を開いたまま（0036 あやは一度も開かない！）
+      if (typeof window.dpOpenHub === 'function') window.dpOpenHub('teacher_students');
+      if (typeof window.dpSwitchStudentFromPanel === 'function') window.dpSwitchStudentFromPanel('0012');
+      await auth.fetchStudentsSubmissionsFromCloud({ force: true });
+      await new Promise(r => setTimeout(r, 90));
+
+      out.queryHadNoSelect = !queryHadSelect;
+      out.listHadLegacyMasks = listHadLegacyMasks;
+      out.viewingOtherStudent0012 = (auth.getCurrentStudent() && auth.getCurrentStudent().id === '0012');
+      out.ayaLocalEmpty = (localStorage.getItem('haku_student_homework_0036') === null);
+      const mpDot = document.getElementById('dp-rib-mypage-dot');
+      out.navPillCount = mpDot ? String(mpDot.getAttribute('data-unread-count') || '') : '';
+      const banner = document.getElementById('dp-tm-hw-notif-banner');
+      const bannerTxt = banner ? (banner.textContent || '') : '';
+      out.bannerHasAya = !!(banner && bannerTxt.includes('あや') && bannerTxt.includes('第3課 宿題'));
+      const topRows = Array.from(document.querySelectorAll('#dp-tm-roster-list .tm-roster-row')).slice(0, 2).map(el => el.getAttribute('data-student-card'));
+      out.ayaBubbledToTop = topRows.includes('0036');
+      const ayaPill = document.querySelector('[data-student-hw-alert="0036"]');
+      out.ayaPillOk = !!(ayaPill && (ayaPill.textContent || '').includes('宿題 1'));
+      out.overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      // 30秒後のrunQueryのみ再実行でも、2分以内は旧形式提出(0036)が消えないこと！
+      auth._lastSubmissionsFetchTs = 0;
+      await auth.fetchStudentsSubmissionsFromCloud({ force: true });
+      out.persistsAcrossRunQueryPoll = (auth.getTotalUnreadTeacherNotificationCount() === 1);
+
+      out.ok = out.queryHadNoSelect && out.listHadLegacyMasks && out.viewingOtherStudent0012 && out.ayaLocalEmpty
+        && out.navPillCount === '1' && out.bannerHasAya && out.ayaBubbledToTop && out.ayaPillOk
+        && out.persistsAcrossRunQueryPoll && out.overflow <= 2 && out.errs.length === 0;
+    } catch (e) {
+      out.errs.push(String((e && e.stack) || e));
+    }
+    const d = document.createElement('div'); d.id = '__g251_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+  }, 450);
+});
+</script>"""
+
+        class _G251Handler(_hs251.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def do_GET(self):
+                if self.path.split('?', 1)[0] == '/app.html':
+                    _b = read_text('app.html').replace('</body>', _g251_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_b))); self.end_headers(); self.wfile.write(_b); return
+                super().do_GET()
+            def log_message(self, *a): pass
+
+        _srv251 = _hs251.ThreadingHTTPServer(('127.0.0.1', 0), _G251Handler)
+        _port251 = _srv251.server_address[1]
+        _th251.Thread(target=_srv251.serve_forever, daemon=True).start()
+        try:
+            for _ws251 in ('1280,820', '390,844'):
+                with tempfile.TemporaryDirectory() as _pd251:
+                    _r251 = subprocess.run(
+                        [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws251}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                         f'--user-data-dir={_pd251}',
+                         '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                         '--virtual-time-budget=9000', '--dump-dom', f'http://127.0.0.1:{_port251}/app.html?__e2e_test=1'],
+                        capture_output=True, text=True, errors='replace', timeout=35
+                    )
+                _m251 = re.search(r'<div id="__g251_res__">([\s\S]*?)</div>', _r251.stdout)
+                _res251 = json.loads(_html251.unescape(_m251.group(1))) if _m251 else None
+                if not _res251 or not _res251.get('ok'):
+                    g251_issues.append(f"実Chrome E2E G251 ({_ws251}): {_res251}")
+        finally:
+            _srv251.shutdown()
+
+    _register_g_e2e(
+        'G251', tags=('auth', 'portal'),
+        hints=('auth.js', 'js/lesson_hub.js', 'app.html'),
+        issues=g251_issues, run_fn=_e2e_run_G251,
+        only_if_static_ok=True,
+        fail_fn=lambda g251_issues=g251_issues: fail("G251: 宿題クラウド提出検知のFirestore runQuery射影400根治＋旧キャッシュ提出(lessonHomework/lessonDiaries直接読取)完全補完＆別生徒閲覧時の自動上位浮上・通知反映 実Chrome E2E (FIX-267)", "; ".join(g251_issues[:5])),
+        ok_fn=lambda: ok("G251: 宿題クラウド提出検知のFirestore runQuery親マップselect撤去(400根治)＋初回/2分間隔listDocuments(hwSubmissionMeta/lessonHomework/lessonDiaries)旧キャッシュ提出完全補完＋Google Ownerトークンフォールバック＋提出生徒の生徒管理1行目自動浮上＆別生徒(0012)閲覧中の即時通知表示 PC1280/スマホ390 実Chrome E2E OK (FIX-267)"),
+    )
+
+    # -----------------------------------------------------------------
     # [G250] 生徒授業画面の先生側同一スリム2段ヘッダー統一（トップバー戻るのみ・| Lessons＆右上⚙️/名前非表示・上段名前＋下段左寄せ4タブ）＆ プレビュー仮サンプル完全撤去＋実Chrome E2E (FIX-266)
     # -----------------------------------------------------------------
     g250_issues = []
