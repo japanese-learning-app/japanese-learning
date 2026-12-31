@@ -1,14 +1,69 @@
 /**
- * Official Cloudflare R2 (Google Cloud Neural2 MP3) + Google TTS Standard Engine
+ * Official Cloudflare R2 (Google Cloud Neural2 MP3) + Workers Auto-Cache TTS Engine (FIX-273)
  * Priority order:
- *  1. Official pre-generated Google Cloud TTS (ja-JP-Neural2) MP3 hosted on Cloudflare R2 (0ms API wait, $0 egress)
- *  2. Online Google TTS chunked playback (for newly typed/dynamic text not yet published to R2)
- *  3. Safe Web Speech API fallback (excluding macOS novelty voices) when offline
+ *  1. Official pre-generated / cached Google Cloud Neural2 MP3 directly from Cloudflare R2
+ *     (Primary custom domain: https://audio.tabitojapanese.com -> Zero-downtime fallback: https://pub-95dd142a51f242c2916c8214162da494.r2.dev)
+ *  2. Cloudflare Workers (/api/tts): 1-time Official Neural2 synthesis + permanent R2 auto-save
+ *     (2nd play hits R2 directly with 0 Workers calls & $0 Google Cloud billing forever!)
+ *  3. Online Google TTS chunked playback (only when offline / Workers unreachable / quota cap reached)
+ *  4. Safe Web Speech API fallback (excluding macOS novelty voices) when offline
  */
 (function(global) {
   'use strict';
 
-  const R2_DEFAULT_BASE_URL = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
+  const R2_CUSTOM_BASE_URL = 'https://audio.tabitojapanese.com';
+  const R2_FALLBACK_BASE_URL = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
+  const DEFAULT_WORKERS_TTS_ENDPOINT = 'https://api.tabitojapanese.com/api/tts';
+  const DYNAMIC_HASH_STORAGE_KEY = 'haku_r2_dynamic_tts_hashes_v1';
+  const MAX_DYNAMIC_HASHES = 2000;
+  const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+  let customDomainDownUntil = 0;
+  const dynamicHashList = [];
+  const dynamicHashSet = new Set();
+  const inFlightWorkersRequests = new Map();
+  let playbackSessionSeq = 0;
+
+  // Load previously auto-generated R2 hashes from localStorage so 2nd play never calls Workers again
+  (function loadDynamicHashes() {
+    try {
+      const raw = global.localStorage && global.localStorage.getItem(DYNAMIC_HASH_STORAGE_KEY);
+      if (!raw) return;
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        for (let i = 0; i < arr.length; i++) {
+          const h = String(arr[i] || '').trim();
+          if (h && !dynamicHashSet.has(h)) {
+            dynamicHashSet.add(h);
+            dynamicHashList.push(h);
+          }
+        }
+      }
+    } catch (_) {}
+  })();
+
+  function rememberGeneratedHash(hash) {
+    const h = String(hash || '').trim();
+    if (!h) return;
+    try {
+      if (global.R2_TTS_SET && typeof global.R2_TTS_SET.add === 'function') {
+        global.R2_TTS_SET.add(h);
+      }
+    } catch (_) {}
+    if (!dynamicHashSet.has(h)) {
+      dynamicHashSet.add(h);
+      dynamicHashList.push(h);
+      while (dynamicHashList.length > MAX_DYNAMIC_HASHES) {
+        const evicted = dynamicHashList.shift();
+        dynamicHashSet.delete(evicted);
+      }
+      try {
+        if (global.localStorage) {
+          global.localStorage.setItem(DYNAMIC_HASH_STORAGE_KEY, JSON.stringify(dynamicHashList));
+        }
+      } catch (_) {}
+    }
+  }
 
   // Auto-load R2 TTS manifest on pages that don't explicitly include <script src="database/r2_tts_manifest.js">
   (function ensureR2ManifestLoaded() {
@@ -56,14 +111,147 @@
     }
   }
 
-  function getR2OfficialTtsUrl(text) {
-    if (!global.R2_TTS_SET || !global.R2_TTS_SET.size) return null;
+  function isKnownR2Hash(h) {
+    if (!h) return false;
+    if (dynamicHashSet.has(h)) return true;
+    return !!(global.R2_TTS_SET && global.R2_TTS_SET.has(h));
+  }
+
+  function getPrimaryR2Base() {
+    const configured = String(global.R2_AUDIO_BASE_URL || R2_CUSTOM_BASE_URL).replace(/\/+$/, '');
+    if (configured === R2_CUSTOM_BASE_URL && Date.now() < customDomainDownUntil) {
+      return String(global.R2_AUDIO_FALLBACK_BASE_URL || R2_FALLBACK_BASE_URL).replace(/\/+$/, '');
+    }
+    return configured;
+  }
+
+  function getR2AudioUrlsForHash(h) {
+    if (!h) return [];
+    const primary = String(global.R2_AUDIO_BASE_URL || R2_CUSTOM_BASE_URL).replace(/\/+$/, '');
+    const fallback = String(global.R2_AUDIO_FALLBACK_BASE_URL || R2_FALLBACK_BASE_URL).replace(/\/+$/, '');
+    const urls = [];
+    if (Date.now() >= customDomainDownUntil) {
+      urls.push(`${primary}/tts/${h}.mp3`);
+      if (fallback && fallback !== primary) urls.push(`${fallback}/tts/${h}.mp3`);
+    } else {
+      if (fallback) urls.push(`${fallback}/tts/${h}.mp3`);
+      if (primary && primary !== fallback) urls.push(`${primary}/tts/${h}.mp3`);
+    }
+    return urls;
+  }
+
+  function getR2AudioUrls(text) {
     const h = computeR2TtsHash(text);
-    if (h && global.R2_TTS_SET.has(h)) {
-      const base = String(global.R2_AUDIO_BASE_URL || R2_DEFAULT_BASE_URL).replace(/\/+$/, '');
+    if (!h || !isKnownR2Hash(h)) return [];
+    return getR2AudioUrlsForHash(h);
+  }
+
+  function getR2OfficialTtsUrl(text) {
+    const h = computeR2TtsHash(text);
+    if (h && isKnownR2Hash(h)) {
+      const base = getPrimaryR2Base();
       return `${base}/tts/${h}.mp3`;
     }
     return null;
+  }
+
+  function markCustomDomainFailed() {
+    customDomainDownUntil = Date.now() + 60000;
+  }
+
+  function resetCustomDomainState() {
+    customDomainDownUntil = 0;
+  }
+
+  function getWorkersTtsEndpoint() {
+    if (typeof global.__TABITO_TTS_API_URL__ === 'string' && global.__TABITO_TTS_API_URL__.trim()) {
+      return global.__TABITO_TTS_API_URL__.trim();
+    }
+    return DEFAULT_WORKERS_TTS_ENDPOINT;
+  }
+
+  function canCallWorkersTts() {
+    try {
+      if (typeof global.__TABITO_TTS_API_URL__ === 'string' && global.__TABITO_TTS_API_URL__.trim()) {
+        return true;
+      }
+      if (global.location && global.location.hostname) {
+        const host = String(global.location.hostname).toLowerCase();
+        if (host === 'tabitojapanese.com' || host === 'www.tabitojapanese.com' || host.endsWith('.pages.dev')) {
+          return true;
+        }
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  async function requestWorkersOfficialTts(cleanText) {
+    const text = String(cleanText || '').trim();
+    if (!text || text.length > 200 || !canCallWorkersTts() || typeof global.fetch !== 'function') {
+      return null;
+    }
+    const h = computeR2TtsHash(text);
+    if (h && isKnownR2Hash(h)) {
+      const urls = getR2AudioUrlsForHash(h);
+      return { ok: true, hash: h, cached: true, urls, audioUrl: urls[0], fallbackUrl: urls[1] || urls[0], proxyUrl: '' };
+    }
+    if (inFlightWorkersRequests.has(text)) {
+      return inFlightWorkersRequests.get(text);
+    }
+
+    const reqPromise = (async () => {
+      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 8000) : null;
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        try {
+          if (global.TabitoPlatformV2 && global.TabitoPlatformV2.authAdapter && typeof global.TabitoPlatformV2.authAdapter.getIdToken === 'function') {
+            const tok = await global.TabitoPlatformV2.authAdapter.getIdToken(false).catch(() => null);
+            if (tok) headers['Authorization'] = `Bearer ${tok}`;
+          }
+        } catch (_) {}
+
+        const resp = await global.fetch(getWorkersTtsEndpoint(), {
+          method: 'POST',
+          mode: 'cors',
+          headers,
+          body: JSON.stringify({ text }),
+          ...(ctrl ? { signal: ctrl.signal } : {})
+        });
+        if (!resp || !resp.ok) return null;
+        const data = await resp.json().catch(() => null);
+        if (!data || !data.ok || !data.audioUrl) return null;
+        if (data.hash) rememberGeneratedHash(data.hash);
+
+        const urls = [];
+        const pushU = (u) => { if (u && typeof u === 'string' && !urls.includes(u)) urls.push(u); };
+        if (Date.now() < customDomainDownUntil && data.fallbackUrl) {
+          pushU(data.fallbackUrl);
+          pushU(data.audioUrl);
+        } else {
+          pushU(data.audioUrl);
+          pushU(data.fallbackUrl);
+        }
+        pushU(data.proxyUrl);
+        return {
+          ok: true,
+          hash: data.hash || h,
+          cached: !!data.cached,
+          audioUrl: data.audioUrl,
+          fallbackUrl: data.fallbackUrl || '',
+          proxyUrl: data.proxyUrl || '',
+          urls
+        };
+      } catch (_) {
+        return null;
+      } finally {
+        if (timer) clearTimeout(timer);
+        inFlightWorkersRequests.delete(text);
+      }
+    })();
+
+    inFlightWorkersRequests.set(text, reqPromise);
+    return reqPromise;
   }
 
   let globalAudioInstance = null;
@@ -71,10 +259,15 @@
   let isPlayingQueue = false;
 
   function stopAllSpeech() {
+    playbackSessionSeq++;
     audioQueue = [];
     isPlayingQueue = false;
     if (globalAudioInstance) {
       try {
+        globalAudioInstance.onended = null;
+        globalAudioInstance.onerror = null;
+        globalAudioInstance.onplaying = null;
+        globalAudioInstance.oncanplay = null;
         globalAudioInstance.pause();
         globalAudioInstance.currentTime = 0;
       } catch (e) {}
@@ -122,11 +315,66 @@
     return s.replace(/\s+/g, ' ').trim();
   }
 
+  function playCandidateUrls(urls, sessionId, sharedAudioEl, onDone, onAllFailed) {
+    const queue = (urls || []).filter(Boolean).slice();
+    function tryNext() {
+      if (sessionId !== playbackSessionSeq) return;
+      if (queue.length === 0) {
+        onAllFailed();
+        return;
+      }
+      const nextUrl = queue.shift();
+      const audio = sharedAudioEl || new Audio();
+      globalAudioInstance = audio;
+
+      let settled = false;
+      let loadTimer = null;
+      const clearTimer = () => {
+        if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+      };
+      const failThis = () => {
+        if (settled || sessionId !== playbackSessionSeq) return;
+        settled = true;
+        clearTimer();
+        if (nextUrl.indexOf(R2_CUSTOM_BASE_URL) === 0) {
+          markCustomDomainFailed();
+        }
+        try { audio.pause(); } catch (_) {}
+        tryNext();
+      };
+
+      loadTimer = setTimeout(failThis, 4500);
+      audio.onplaying = clearTimer;
+      audio.oncanplay = clearTimer;
+      audio.onended = () => {
+        if (settled || sessionId !== playbackSessionSeq) return;
+        settled = true;
+        clearTimer();
+        onDone();
+      };
+      audio.onerror = failThis;
+
+      try {
+        audio.src = nextUrl;
+        const p = audio.play();
+        if (p !== undefined) {
+          p.catch(failThis);
+        }
+      } catch (_) {
+        failThis();
+      }
+    }
+    tryNext();
+  }
+
   function playGoogleTTS(textOrTarget, onEnd = null) {
     stopAllSpeech();
+    const mySession = playbackSessionSeq;
 
     let rawText = '';
-    if (textOrTarget && typeof textOrTarget === 'object') {
+    if (textOrTarget && typeof textOrTarget === 'object' && textOrTarget.nodeType === 1) {
+      rawText = textOrTarget.innerHTML || textOrTarget.textContent || '';
+    } else if (textOrTarget && typeof textOrTarget === 'object') {
       let r = (textOrTarget.reading || '').trim().replace(/^[（\(\[【](.*?)[）\)\]】]$/, '$1');
       r = r.split(/[/／・]/)[0].trim();
       rawText = r || textOrTarget.word || '';
@@ -140,10 +388,10 @@
       return;
     }
 
-    // 1. 全文が公式Cloud TTS (R2) に存在する場合はチャンク分割なしでシームレス即再生
-    const directR2Url = getR2OfficialTtsUrl(clean);
+    // 1. 全文が公式Cloud TTS (R2事前生成または自動保存済み) に存在する場合はチャンク分割なしでシームレス即再生
+    const directR2Urls = getR2AudioUrls(clean);
     let chunks = [];
-    if (directR2Url) {
+    if (directR2Urls.length > 0) {
       chunks = [clean];
     } else {
       // 170文字以下のチャンクに分割
@@ -170,10 +418,31 @@
       if (chunks.length === 0) chunks.push(clean.slice(0, 170));
     }
 
+    // iOS Safari async gesture unlock: unlock reusable Audio synchronously before any async Workers fetch
+    let unlockedAudio = null;
+    if (directR2Urls.length === 0 && canCallWorkersTts()) {
+      try {
+        unlockedAudio = new Audio(SILENT_WAV_DATA_URI);
+        const up = unlockedAudio.play();
+        if (up && typeof up.catch === 'function') up.catch(() => {});
+      } catch (_) {
+        unlockedAudio = null;
+      }
+    }
+
     audioQueue = chunks;
     isPlayingQueue = true;
 
+    function fallbackRemaining(chunk) {
+      if (mySession !== playbackSessionSeq) return;
+      const remaining = chunk + (audioQueue.length ? ' ' + audioQueue.join(' ') : '');
+      audioQueue = [];
+      isPlayingQueue = false;
+      fallbackSpeech(remaining, onEnd);
+    }
+
     function playNext() {
+      if (mySession !== playbackSessionSeq) return;
       if (!isPlayingQueue || audioQueue.length === 0) {
         isPlayingQueue = false;
         globalAudioInstance = null;
@@ -182,35 +451,53 @@
       }
 
       const chunk = audioQueue.shift();
-      const r2ChunkUrl = getR2OfficialTtsUrl(chunk);
-      const url = r2ChunkUrl || `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(chunk)}`;
-      const audio = new Audio(url);
-      globalAudioInstance = audio;
+      const knownR2Urls = getR2AudioUrls(chunk);
+      const translateFallbackUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(chunk)}`;
 
-      let didFallback = false;
-      const triggerFallback = (reason, err) => {
-        if (didFallback) return;
-        didFallback = true;
-        console.warn(reason, err);
-        const remaining = chunk + (audioQueue.length ? ' ' + audioQueue.join(' ') : '');
-        audioQueue = [];
-        isPlayingQueue = false;
-        fallbackSpeech(remaining, onEnd);
-      };
-
-      audio.onended = () => {
-        playNext();
-      };
-      audio.onerror = (err) => {
-        triggerFallback('TTS audio playback failed, falling back to Web Speech API:', err);
-      };
-
-      const p = audio.play();
-      if (p !== undefined) {
-        p.catch(err => {
-          triggerFallback('TTS audio play catch, falling back:', err);
-        });
+      if (knownR2Urls.length > 0) {
+        playCandidateUrls(
+          [...knownR2Urls, translateFallbackUrl],
+          mySession,
+          unlockedAudio,
+          playNext,
+          () => fallbackRemaining(chunk)
+        );
+        return;
       }
+
+      if (canCallWorkersTts()) {
+        requestWorkersOfficialTts(chunk).then((res) => {
+          if (mySession !== playbackSessionSeq) return;
+          const urls = (res && Array.isArray(res.urls) && res.urls.length > 0)
+            ? [...res.urls, translateFallbackUrl]
+            : [translateFallbackUrl];
+          playCandidateUrls(
+            urls,
+            mySession,
+            unlockedAudio,
+            playNext,
+            () => fallbackRemaining(chunk)
+          );
+        }).catch(() => {
+          if (mySession !== playbackSessionSeq) return;
+          playCandidateUrls(
+            [translateFallbackUrl],
+            mySession,
+            unlockedAudio,
+            playNext,
+            () => fallbackRemaining(chunk)
+          );
+        });
+        return;
+      }
+
+      playCandidateUrls(
+        [translateFallbackUrl],
+        mySession,
+        unlockedAudio,
+        playNext,
+        () => fallbackRemaining(chunk)
+      );
     }
 
     playNext();
@@ -228,49 +515,39 @@
       u.rate = 0.92;
       const voices = global.speechSynthesis.getVoices();
       const badVoiceRe = /Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Good News|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
-      const jaVoice = voices.find(v => (v.lang === 'ja-JP' || v.lang === 'ja_JP') && v.name.includes('Google') && !badVoiceRe.test(v.name)) ||
-                      voices.find(v => (v.lang === 'ja-JP' || v.lang === 'ja_JP') && /Kyoko|O-Ren|Otoya|Siri|Nanami|Keita|Haruka|Ayumi|Ichiro|Sayaka|Hattori/i.test(v.name)) ||
-                      voices.find(v => (v.lang === 'ja-JP' || v.lang === 'ja_JP') && !badVoiceRe.test(v.name));
-      if (jaVoice) u.voice = jaVoice;
+      const jpVoice = voices.find(v => /^ja/i.test(v.lang) && /Google/i.test(v.name) && !badVoiceRe.test(v.name)) ||
+                      voices.find(v => /^ja/i.test(v.lang) && /Kyoko|O-Ren|Otoya|Siri|Nanami|Keita|Haruka|Ayumi|Ichiro|Sayaka|Hattori/i.test(v.name)) ||
+                      voices.find(v => /^ja/i.test(v.lang) && !badVoiceRe.test(v.name));
+      if (jpVoice) u.voice = jpVoice;
       u.onend = () => { if (onEnd) onEnd(); };
       u.onerror = () => { if (onEnd) onEnd(); };
+      if (global.speechSynthesis.paused) {
+        global.speechSynthesis.resume();
+      }
       global.speechSynthesis.speak(u);
     } catch (e) {
       if (onEnd) onEnd();
     }
   }
 
-  // 連続再生（単語を発音後、例文を続けて再生）
-  function playGoogleTTSSequence(firstTarget, secondTarget) {
-    if (!firstTarget && !secondTarget) return;
-    if (!secondTarget) {
-      playGoogleTTS(firstTarget);
-      return;
-    }
-    if (!firstTarget) {
-      playGoogleTTS(secondTarget);
-      return;
-    }
-
-    playGoogleTTS(firstTarget, () => {
-      setTimeout(() => {
-        playGoogleTTS(secondTarget);
-      }, 380);
-    });
-  }
-
-  // Export to global scope
-  global.R2_DEFAULT_BASE_URL = R2_DEFAULT_BASE_URL;
-  global.computeR2TtsHash = computeR2TtsHash;
-  global.getR2OfficialTtsUrl = getR2OfficialTtsUrl;
   global.playGoogleTTS = playGoogleTTS;
-  global.playGoogleTTSSequence = playGoogleTTSSequence;
-  global.speakJapanese = playGoogleTTS;
-  global.speakJapaneseSequence = playGoogleTTSSequence;
-  global.speakJapaneseText = playGoogleTTS;
-  global.speakText = playGoogleTTS;
-  global.stopJapaneseSpeech = stopAllSpeech;
+  global.__tabitoEnginePlayGoogleTTS = playGoogleTTS;
   global.stopGoogleTTS = stopAllSpeech;
   global.cleanJapaneseForTTS = cleanJapaneseForTTS;
-
-})(typeof window !== 'undefined' ? window : this);
+  global.computeR2TtsHash = computeR2TtsHash;
+  global.getR2OfficialTtsUrl = getR2OfficialTtsUrl;
+  global.TabitoAutoTts = {
+    AUDIO_CUSTOM_BASE_URL: R2_CUSTOM_BASE_URL,
+    AUDIO_FALLBACK_BASE_URL: R2_FALLBACK_BASE_URL,
+    computeR2TtsHash: computeR2TtsHash,
+    cleanJapaneseForTTS: cleanJapaneseForTTS,
+    isKnownR2Hash: isKnownR2Hash,
+    rememberGeneratedHash: rememberGeneratedHash,
+    getR2AudioUrls: getR2AudioUrls,
+    getR2AudioUrlsForHash: getR2AudioUrlsForHash,
+    markCustomDomainFailed: markCustomDomainFailed,
+    resetCustomDomainState: resetCustomDomainState,
+    canCallWorkersTts: canCallWorkersTts,
+    requestWorkersOfficialTts: requestWorkersOfficialTts
+  };
+})(window);

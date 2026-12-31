@@ -5729,6 +5729,7 @@
   }
   ensureNoReferrerMeta();
 
+  const R2_CUSTOM_BASE_URL = 'https://audio.tabitojapanese.com';
   const R2_DEFAULT_BASE_URL = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
   function computeR2TtsHash(str) {
     try {
@@ -5748,10 +5749,14 @@
     }
   }
   function getR2OfficialTtsUrl(text) {
+    if (window.TabitoAutoTts && typeof window.TabitoAutoTts.getR2AudioUrls === 'function') {
+      const urls = window.TabitoAutoTts.getR2AudioUrls(text);
+      if (urls && urls.length > 0) return urls[0];
+    }
     if (!window.R2_TTS_SET || !window.R2_TTS_SET.size) return null;
     const h = computeR2TtsHash(text);
     if (h && window.R2_TTS_SET.has(h)) {
-      const base = String(window.R2_AUDIO_BASE_URL || R2_DEFAULT_BASE_URL).replace(/\/+$/, '');
+      const base = String(window.R2_AUDIO_BASE_URL || R2_CUSTOM_BASE_URL || R2_DEFAULT_BASE_URL).replace(/\/+$/, '');
       return `${base}/tts/${h}.mp3`;
     }
     return null;
@@ -5759,14 +5764,16 @@
   window.computeR2TtsHash = computeR2TtsHash;
   window.getR2OfficialTtsUrl = getR2OfficialTtsUrl;
 
+  let fcTtsSessionSeq = 0;
   function playGoogleTTSCore(cleanText, onEnd = null) {
     if (!cleanText) {
       if (onEnd) onEnd();
       return;
     }
     ensureNoReferrerMeta();
+    const mySession = ++fcTtsSessionSeq;
 
-    // 1. 公式Cloud TTS (R2事前生成MP3) に全文がある場合はチャンク分割せず即再生
+    // 1. 公式Cloud TTS (R2事前生成 or Workers自動保存済みMP3) に全文がある場合はチャンク分割せず即再生
     const fullR2Url = getR2OfficialTtsUrl(cleanText);
     const chunks = [];
     if (fullR2Url) {
@@ -5796,11 +5803,101 @@
       if (chunks.length === 0) chunks.push(cleanText.slice(0, 170));
     }
 
+    // iOS Safari async gesture unlock for Workers auto-TTS
+    let unlockedAudio = null;
+    if (!fullR2Url && window.TabitoAutoTts && typeof window.TabitoAutoTts.canCallWorkersTts === 'function' && window.TabitoAutoTts.canCallWorkersTts()) {
+      try {
+        unlockedAudio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+        const up = unlockedAudio.play();
+        if (up && typeof up.catch === 'function') up.catch(() => {});
+      } catch (_) {
+        unlockedAudio = null;
+      }
+    }
+
     googleAudioQueue = chunks;
     isGoogleTtsPlaying = true;
     isSpeaking = true;
 
+    function playUrlsForChunk(chunk, candidateUrls) {
+      const urlQueue = (candidateUrls || []).filter(Boolean).slice();
+      let didFallback = false;
+      const triggerWebSpeechFallback = (reason, err) => {
+        if (didFallback || mySession !== fcTtsSessionSeq) return;
+        didFallback = true;
+        console.warn(reason, err);
+        const remaining = chunk + (googleAudioQueue.length ? ' ' + googleAudioQueue.join(' ') : '');
+        googleAudioQueue = [];
+        isGoogleTtsPlaying = false;
+        fallbackSpeechSynthesis(remaining, onEnd);
+      };
+
+      function tryNextUrl() {
+        if (mySession !== fcTtsSessionSeq) return;
+        if (urlQueue.length === 0) {
+          triggerWebSpeechFallback('All TTS audio sources failed, falling back to Web Speech API');
+          return;
+        }
+        const url = urlQueue.shift();
+        const audio = unlockedAudio || new Audio();
+        globalGoogleAudioInstance = audio;
+
+        let settled = false;
+        let loadTimer = null;
+        const clearLoadTimer = () => {
+          if (loadTimer) {
+            clearTimeout(loadTimer);
+            loadTimer = null;
+          }
+        };
+        const failCurrentUrl = (reason, err) => {
+          if (settled || mySession !== fcTtsSessionSeq) return;
+          settled = true;
+          clearLoadTimer();
+          if (url.indexOf(R2_CUSTOM_BASE_URL) === 0 && window.TabitoAutoTts && typeof window.TabitoAutoTts.markCustomDomainFailed === 'function') {
+            window.TabitoAutoTts.markCustomDomainFailed();
+          }
+          try { audio.pause(); } catch (e) {}
+          if (urlQueue.length > 0) {
+            tryNextUrl();
+          } else {
+            triggerWebSpeechFallback(reason, err);
+          }
+        };
+
+        loadTimer = setTimeout(() => {
+          failCurrentUrl('Google TTS audio load timeout (3.5s), falling back to Web Speech API');
+        }, 3500);
+
+        audio.onplaying = clearLoadTimer;
+        audio.oncanplay = clearLoadTimer;
+        audio.onended = () => {
+          if (settled || mySession !== fcTtsSessionSeq) return;
+          settled = true;
+          clearLoadTimer();
+          playNext();
+        };
+        audio.onerror = (err) => {
+          failCurrentUrl('Google TTS audio playback failed, falling back to Web Speech API:', err);
+        };
+
+        try {
+          audio.src = url;
+          const p = audio.play();
+          if (p !== undefined) {
+            p.catch(err => {
+              failCurrentUrl('Google TTS audio play catch, falling back:', err);
+            });
+          }
+        } catch (err) {
+          failCurrentUrl('Google TTS audio exception, falling back:', err);
+        }
+      }
+      tryNextUrl();
+    }
+
     function playNext() {
+      if (mySession !== fcTtsSessionSeq) return;
       if (!isGoogleTtsPlaying || googleAudioQueue.length === 0) {
         isGoogleTtsPlaying = false;
         isSpeaking = false;
@@ -5810,51 +5907,32 @@
       }
 
       const chunk = googleAudioQueue.shift();
-      const r2ChunkUrl = getR2OfficialTtsUrl(chunk);
-      const url = r2ChunkUrl || `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(chunk)}`;
-      const audio = new Audio(url);
-      globalGoogleAudioInstance = audio;
+      const translateUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+      const knownUrls = (window.TabitoAutoTts && typeof window.TabitoAutoTts.getR2AudioUrls === 'function')
+        ? window.TabitoAutoTts.getR2AudioUrls(chunk)
+        : (getR2OfficialTtsUrl(chunk) ? [getR2OfficialTtsUrl(chunk)] : []);
 
-      let didFallback = false;
-      let loadTimer = null;
-      const clearLoadTimer = () => {
-        if (loadTimer) {
-          clearTimeout(loadTimer);
-          loadTimer = null;
-        }
-      };
-      const triggerFallback = (reason, err) => {
-        if (didFallback) return;
-        didFallback = true;
-        clearLoadTimer();
-        try { audio.pause(); } catch (e) {}
-        console.warn(reason, err);
-        const remaining = chunk + (googleAudioQueue.length ? ' ' + googleAudioQueue.join(' ') : '');
-        googleAudioQueue = [];
-        isGoogleTtsPlaying = false;
-        fallbackSpeechSynthesis(remaining, onEnd);
-      };
-
-      loadTimer = setTimeout(() => {
-        triggerFallback('Google TTS audio load timeout (3.5s), falling back to Web Speech API');
-      }, 3500);
-
-      audio.onplaying = clearLoadTimer;
-      audio.oncanplay = clearLoadTimer;
-      audio.onended = () => {
-        clearLoadTimer();
-        playNext();
-      };
-      audio.onerror = (err) => {
-        triggerFallback('Google TTS audio playback failed, falling back to Web Speech API:', err);
-      };
-
-      const p = audio.play();
-      if (p !== undefined) {
-        p.catch(err => {
-          triggerFallback('Google TTS audio play catch, falling back:', err);
-        });
+      if (knownUrls.length > 0) {
+        playUrlsForChunk(chunk, [...knownUrls, translateUrl]);
+        return;
       }
+
+      // Workers 1-time Official Neural2 synthesis + permanent R2 auto-save (FIX-273)
+      if (window.TabitoAutoTts && typeof window.TabitoAutoTts.canCallWorkersTts === 'function' && window.TabitoAutoTts.canCallWorkersTts()) {
+        window.TabitoAutoTts.requestWorkersOfficialTts(chunk).then(res => {
+          if (mySession !== fcTtsSessionSeq) return;
+          const urls = (res && Array.isArray(res.urls) && res.urls.length > 0)
+            ? [...res.urls, translateUrl]
+            : [translateUrl];
+          playUrlsForChunk(chunk, urls);
+        }).catch(() => {
+          if (mySession !== fcTtsSessionSeq) return;
+          playUrlsForChunk(chunk, [translateUrl]);
+        });
+        return;
+      }
+
+      playUrlsForChunk(chunk, [translateUrl]);
     }
 
     playNext();

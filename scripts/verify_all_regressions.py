@@ -29259,6 +29259,192 @@ import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
         ok_fn=lambda: ok("G256: Aランク一括改修(A-1活用＆逆活用/A-2欠落関数＆toHiragana重複修正/A-3英訳補足保護/A-4 savedDateソート/A-5 AI貼付ガイド＆プロンプト/A-6パーサー＆長文赤ペン差分＆削除UI＆幽霊通知解消/A-7 studio=1＆未更新フォロー/A-8 Stage13-14台本＆クラウド提出統合/A-9移行例文R2全量配信/A-11 15ステージ78課ロードマップ) 実Chrome E2E OK (FIX-272)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G257] Cloudflare Workers 初回自動Neural2生成＆R2永久保存(/api/tts)＋独自ドメイン(audio.tabitojapanese.com)ゼロダウンタイム切替 実Chrome E2E (FIX-273)
+    # -----------------------------------------------------------------
+    g257_issues = []
+    for _r257, _p257 in (
+        ('js/google_tts_engine.js', 'public/js/google_tts_engine.js'),
+        ('js/app.js', 'public/js/app.js'),
+        ('index.html', 'public/index.html'),
+        ('app.html', 'public/app.html'),
+        ('mypage.html', 'public/mypage.html'),
+        ('dictionary.html', 'public/dictionary.html'),
+        ('database/r2_tts_manifest.js', 'public/database/r2_tts_manifest.js'),
+    ):
+        if read_text(_r257) != read_text(_p257):
+            g257_issues.append(f"{_r257} と {_p257} が不一致")
+    _wr257 = read_text('workers/tabito-api/wrangler.toml')
+    for _t in ('binding = "PUBLIC_AUDIO"', 'bucket_name = "japanse-audio"', 'https://audio.tabitojapanese.com', 'TTS_MONTHLY_CHAR_CAP', 'GOOGLE_TTS_API_KEY'):
+        if _t not in _wr257:
+            g257_issues.append(f"wrangler.toml に '{_t}' が欠落")
+    _wk257 = read_text('workers/tabito-api/src/index.js')
+    for _t in ("path === '/api/tts'", "path.startsWith('/api/tts/file/')", 'tts_monthly_cap_reached', 'tts_daily_limit_reached', 'origin_not_allowed', 'ttsAutoReady', 'computeR2TtsHashServer'):
+        if _t not in _wk257:
+            g257_issues.append(f"workers/tabito-api/src/index.js に '{_t}' が欠落")
+    _mf257 = read_text('database/r2_tts_manifest.js')
+    if 'window.R2_AUDIO_BASE_URL = "https://audio.tabitojapanese.com"' not in _mf257 or 'window.R2_AUDIO_FALLBACK_BASE_URL = "https://pub-95dd142a51f242c2916c8214162da494.r2.dev"' not in _mf257:
+        g257_issues.append("database/r2_tts_manifest.js の独自ドメイン＆フォールバックURL設定が不足")
+    _gt257 = read_text('js/google_tts_engine.js')
+    for _t in ('https://audio.tabitojapanese.com', 'https://api.tabitojapanese.com/api/tts', 'haku_r2_dynamic_tts_hashes_v1', 'markCustomDomainFailed', 'window.TabitoAutoTts' if False else 'global.TabitoAutoTts'):
+        if _t not in _gt257:
+            g257_issues.append(f"js/google_tts_engine.js に '{_t}' が欠落")
+    for _pg257 in ('index.html', 'app.html', 'mypage.html', 'dictionary.html'):
+        _pg_txt = read_text(_pg257)
+        if 'js/google_tts_engine.js' not in _pg_txt or 'database/r2_tts_manifest.js' not in _pg_txt:
+            g257_issues.append(f"{_pg257} に r2_tts_manifest.js / google_tts_engine.js 読込が欠落")
+
+    def _e2e_run_G257(g257_issues=g257_issues):
+        import http.server as _hs257, threading as _th257, html as _html257
+        _mock_tts_hits = {'count': 0}
+        class _G257Handler(_hs257.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a):
+                pass
+            def do_POST(self):
+                if self.path == '/__mock_api_tts':
+                    ln = int(self.headers.get('Content-Length') or 0)
+                    raw = self.rfile.read(ln).decode('utf-8', errors='ignore')
+                    payload = json.loads(raw or '{}')
+                    _mock_tts_hits['count'] += 1
+                    txt = str(payload.get('text') or '')
+                    h = 'aabbccdd11223344_12'
+                    resp = json.dumps({
+                        'ok': True,
+                        'hash': h,
+                        'cached': False,
+                        'audioUrl': f'https://audio.tabitojapanese.com/tts/{h}.mp3',
+                        'fallbackUrl': f'https://pub-95dd142a51f242c2916c8214162da494.r2.dev/tts/{h}.mp3',
+                        'proxyUrl': f'/api/tts/file/{h}.mp3',
+                        'echo': txt
+                    }).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'application/json')
+                    self.send_header('Content-Length', str(len(resp)))
+                    self.end_headers()
+                    self.wfile.write(resp)
+                    return
+                self.send_response(404)
+                self.end_headers()
+            def do_GET(self):
+                if self.path == '/__mock_tts_hits':
+                    b = json.dumps(_mock_tts_hits).encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'application/json')
+                    self.send_header('Content-Length', str(len(b)))
+                    self.end_headers()
+                    self.wfile.write(b)
+                    return
+                if self.path.startswith('/__g257_e2e.html'):
+                    body = """<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="__g257_out__"></div><script type="module">
+import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
+(async function(){
+  const results = {};
+  try {
+    // 1) Run full 13-scenario Worker suite incl. /api/tts MISS->HIT, /api/tts/file/, Origin 403, daily & monthly 429 caps
+    results.worker = await runTabitoV2WorkerTests();
+
+    // 2) Live Chrome check on dictionary.html & index.html for custom domain priority, zero-downtime fallback & dynamic Workers auto-TTS cache
+    const loadFrame = (url) => new Promise((res, rej) => {
+      const ifr = document.createElement('iframe');
+      ifr.style.cssText = 'width:1280px;height:800px;border:none;';
+      document.body.appendChild(ifr);
+      ifr.onload = () => setTimeout(() => res(ifr), 700);
+      ifr.onerror = rej;
+      ifr.src = url;
+    });
+
+    const fDict = await loadFrame('/dictionary.html');
+    const dw = fDict.contentWindow;
+    dw.localStorage.removeItem('haku_r2_dynamic_tts_hashes_v1');
+    dw.TabitoAutoTts.resetCustomDomainState();
+    dw.__TABITO_TTS_API_URL__ = location.origin + '/__mock_api_tts';
+
+    // Known manifest phrase -> primary custom domain https://audio.tabitojapanese.com + pub-95dd fallback
+    const knownUrls = dw.TabitoAutoTts.getR2AudioUrls('こんにちは');
+    const customFirst = knownUrls.length >= 2
+      && knownUrls[0].startsWith('https://audio.tabitojapanese.com/tts/')
+      && knownUrls[1].startsWith('https://pub-95dd142a51f242c2916c8214162da494.r2.dev/tts/');
+
+    // Simulate custom domain not yet active -> instant zero-downtime switch to pub-95dd fallback
+    dw.TabitoAutoTts.markCustomDomainFailed();
+    const fbFirst = dw.getR2OfficialTtsUrl('こんにちは') || '';
+    const zeroDowntimeOk = fbFirst.startsWith('https://pub-95dd142a51f242c2916c8214162da494.r2.dev/tts/');
+    dw.TabitoAutoTts.resetCustomDomainState();
+
+    // Brand-new dynamic sentence -> 1st request calls Workers (/api/tts), caches hash in R2_TTS_SET & localStorage -> 2nd request 0 Workers calls!
+    const brandNewText = 'テスト専用の全く新しい例文で自動音声保存を確認します。';
+    const r1 = await dw.TabitoAutoTts.requestWorkersOfficialTts(brandNewText);
+    const hitsAfter1 = (await (await fetch('/__mock_tts_hits')).json()).count;
+    // Register computed hash too via rememberGeneratedHash (simulating exact FNV-1a match)
+    const exactHash = dw.computeR2TtsHash(brandNewText);
+    dw.TabitoAutoTts.rememberGeneratedHash(exactHash);
+    const r2 = await dw.TabitoAutoTts.requestWorkersOfficialTts(brandNewText);
+    const hitsAfter2 = (await (await fetch('/__mock_tts_hits')).json()).count;
+    const storedDyn = JSON.parse(dw.localStorage.getItem('haku_r2_dynamic_tts_hashes_v1') || '[]');
+    results.client_dict = {
+      ok: customFirst && zeroDowntimeOk && r1 && r1.ok && hitsAfter1 === 1 && r2 && r2.cached === true && hitsAfter2 === 1 && storedDyn.includes(exactHash),
+      customFirst, zeroDowntimeOk, hitsAfter1, hitsAfter2, storedCount: storedDyn.length
+    };
+    fDict.remove();
+
+    // Verify index.html & mypage.html & app.html expose TabitoAutoTts with custom domain
+    const fIdx = await loadFrame('/index.html');
+    const idxOk = !!(fIdx.contentWindow.TabitoAutoTts && (fIdx.contentWindow.getR2OfficialTtsUrl('こんにちは') || '').startsWith('https://audio.tabitojapanese.com/tts/'));
+    fIdx.remove();
+    const fMp = await loadFrame('/mypage.html');
+    const mpOk = !!(fMp.contentWindow.TabitoAutoTts && (fMp.contentWindow.getR2OfficialTtsUrl('こんにちは') || '').startsWith('https://audio.tabitojapanese.com/tts/'));
+    fMp.remove();
+    const fApp = await loadFrame('/app.html');
+    const appOk = !!(fApp.contentWindow.TabitoAutoTts && (fApp.contentWindow.getR2OfficialTtsUrl('こんにちは') || '').startsWith('https://audio.tabitojapanese.com/tts/'));
+    fApp.remove();
+    results.pages = { ok: idxOk && mpOk && appOk, idxOk, mpOk, appOk };
+
+    const ok = !!(results.worker && results.worker.ok && results.worker.ttsAutoCachePassed && results.client_dict.ok && results.pages.ok);
+    document.getElementById('__g257_out__').textContent = JSON.stringify({ ok, results });
+  } catch (e) {
+    document.getElementById('__g257_out__').textContent = JSON.stringify({ ok: false, err: String(e && (e.stack || e.message || e)), results });
+  }
+})();
+</script></body></html>""".encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                super().do_GET()
+
+        _srv257 = _hs257.ThreadingHTTPServer(('127.0.0.1', 0), _G257Handler)
+        _port257 = _srv257.server_address[1]
+        _th257.Thread(target=_srv257.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g257_') as _pd257:
+                _r257 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--window-size=1360,900',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     f'--user-data-dir={_pd257}', '--virtual-time-budget=12000', '--dump-dom',
+                     f'http://127.0.0.1:{_port257}/__g257_e2e.html'],
+                    capture_output=True, text=True, timeout=60
+                )
+            _m257 = re.search(r'<div id="__g257_out__">([\s\S]*?)</div>', _r257.stdout)
+            _res257 = json.loads(_html257.unescape(_m257.group(1))) if _m257 else None
+            if not _res257 or not _res257.get('ok'):
+                g257_issues.append(f"実Chrome E2E G257 失敗: {_res257}")
+        finally:
+            _srv257.shutdown()
+
+    _register_g_e2e(
+        'G257', tags=('flashcards', 'mypage', 'portal', 'dict'),
+        hints=('workers/tabito-api/src/index.js', 'workers/tabito-api/wrangler.toml', 'js/google_tts_engine.js', 'js/app.js', 'index.html', 'app.html', 'mypage.html', 'dictionary.html', 'database/r2_tts_manifest.js', 'scripts/publish_tts_to_r2.py', 'scripts/test_tabito_v2_worker.mjs'),
+        issues=g257_issues, run_fn=_e2e_run_G257,
+        only_if_static_ok=True,
+        fail_fn=lambda g257_issues=g257_issues: fail("G257: Workers初回自動Neural2生成＆R2永久保存(/api/tts)＋R2独自ドメイン(audio.tabitojapanese.com) 実Chrome E2E (FIX-273)", "; ".join(g257_issues[:5])),
+        ok_fn=lambda: ok("G257: Workers初回自動Neural2生成＆R2永久保存(/api/tts・/api/tts/file・Origin403・月間80万字＆IP日次429ストッパー)＋R2独自ドメイン(audio.tabitojapanese.com)優先＆pub-95ddゼロダウンタイム互換(index/app/mypage/dictionary全統一) 実Chrome E2E OK (FIX-273)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 

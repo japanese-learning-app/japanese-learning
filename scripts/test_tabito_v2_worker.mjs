@@ -8,7 +8,9 @@ import {
   isWebpMagicBytes,
   isValidPrivateMediaKey,
   evaluateProEntitlements,
-  applyTeacherSeatMutation
+  applyTeacherSeatMutation,
+  cleanJapaneseForTtsServer,
+  computeR2TtsHashServer
 } from '../workers/tabito-api/src/index.js';
 
 function eq(actual, expected, msg) {
@@ -44,35 +46,43 @@ function bytesToBase64(bytes) {
 
 function createMockEnvAndDeps() {
   const r2Store = new Map();
+  const publicAudioStore = new Map();
   const fsStore = new Map();
   const deletedAuthUids = [];
   let nowMs = Date.parse('2026-12-28T03:00:00.000Z');
   let firestoreListCalls = 0;
   let jotobaFetchCalls = 0;
+  let googleTtsFetchCalls = 0;
 
-  const r2 = {
+  const makeMockR2 = (store) => ({
     async put(key, value, meta) {
-      r2Store.set(key, {
+      store.set(key, {
         body: new Uint8Array(value),
         async text() { return new TextDecoder().decode(this.body); },
         httpMetadata: (meta && meta.httpMetadata) || { contentType: 'image/webp' },
         customMetadata: (meta && meta.customMetadata) || {}
       });
     },
+    async head(key) {
+      const obj = store.get(key);
+      return obj ? { key, httpMetadata: obj.httpMetadata, customMetadata: obj.customMetadata } : null;
+    },
     async get(key) {
-      return r2Store.get(key) || null;
+      return store.get(key) || null;
     },
     async delete(key) {
-      r2Store.delete(key);
+      store.delete(key);
     },
     async list({ prefix = '' } = {}) {
       const objects = [];
-      for (const k of r2Store.keys()) {
+      for (const k of store.keys()) {
         if (k.startsWith(prefix)) objects.push({ key: k });
       }
       return { objects, truncated: false };
     }
-  };
+  });
+  const r2 = makeMockR2(r2Store);
+  const publicAudioR2 = makeMockR2(publicAudioStore);
 
   const db = {
     async getDoc(path) {
@@ -131,7 +141,17 @@ function createMockEnvAndDeps() {
     SIGNED_URL_TTL_SECONDS: '900',
     MEDIA_SIGNING_SECRET: 'test-super-secret-key-32bytes-hex-0123456789',
     OWNER_TEACHER_UID: 'owner_uid',
-    PRIVATE_MEDIA: r2
+    AUDIO_PUBLIC_BASE_URL: 'https://audio.tabitojapanese.com',
+    AUDIO_FALLBACK_BASE_URL: 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev',
+    TTS_VOICE_NAME: 'ja-JP-Neural2-B',
+    TTS_SPEAKING_RATE: '0.95',
+    TTS_MAX_TEXT_CHARS: '200',
+    TTS_DAILY_GEN_LIMIT_IP: '5',
+    TTS_DAILY_GEN_LIMIT_TEACHER: '50',
+    TTS_MONTHLY_CHAR_CAP: '800000',
+    GOOGLE_TTS_API_KEY: 'test-tts-key-mock',
+    PRIVATE_MEDIA: r2,
+    PUBLIC_AUDIO: publicAudioR2
   };
 
   const handler = createWorkerHandler({
@@ -144,6 +164,15 @@ function createMockEnvAndDeps() {
           words: [{ reading: { kanji: '推し', kana: 'おし' }, senses: [{ glosses: ['favorite', 'bias'], pos: ['Noun'] }] }]
         }), { status: 200, headers: { 'Content-Type': 'application/json' } });
       }
+      if (String(url).includes('texttospeech.googleapis.com/v1/text:synthesize')) {
+        googleTtsFetchCalls += 1;
+        const fakeMp3 = new Uint8Array(64);
+        fakeMp3[0] = 0x49; fakeMp3[1] = 0x44; fakeMp3[2] = 0x33; // "ID3"
+        return new Response(JSON.stringify({ audioContent: bytesToBase64(fakeMp3) }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
       return new Response('{}', { status: 404 });
     },
     verifyFirebaseIdToken: async (tok) => {
@@ -154,18 +183,19 @@ function createMockEnvAndDeps() {
   });
 
   return {
-    handler, env, r2Store, fsStore, deletedAuthUids,
-    getCounts: () => ({ firestoreListCalls, jotobaFetchCalls }),
+    handler, env, r2Store, publicAudioStore, fsStore, deletedAuthUids,
+    getCounts: () => ({ firestoreListCalls, jotobaFetchCalls, googleTtsFetchCalls }),
     advanceTimeMs: (delta) => { nowMs += delta; }
   };
 }
 
-async function callWorker(handler, env, path, { method = 'GET', token = '', body = null, origin = 'https://tabitojapanese.com', contentType = '' } = {}) {
+async function callWorker(handler, env, path, { method = 'GET', token = '', body = null, origin = 'https://tabitojapanese.com', contentType = '', cfIp = '203.0.113.10' } = {}) {
   // Use a Fetch-compatible request wrapper so browsers do not strip the forbidden "Origin" header during in-browser E2E testing.
   const hdrs = new Map();
   if (origin) hdrs.set('origin', origin);
   if (token) hdrs.set('authorization', `Bearer ${token}`);
   if (contentType) hdrs.set('content-type', contentType);
+  if (cfIp) hdrs.set('cf-connecting-ip', cfIp);
   const req = {
     url: `https://api.tabitojapanese.com${path}`,
     method,
@@ -204,7 +234,7 @@ export async function runTabitoV2WorkerTests() {
   eq(entAfterRevoke.selfPaid.active, true, 'selfPaid preserved');
   deepEq(evaluateProEntitlements(entAfterRevoke).activeReasons, ['selfPaid'], 'pro stays active via selfPaid');
 
-  const { handler, env, r2Store, fsStore, deletedAuthUids, getCounts, advanceTimeMs } = createMockEnvAndDeps();
+  const { handler, env, r2Store, publicAudioStore, fsStore, deletedAuthUids, getCounts, advanceTimeMs } = createMockEnvAndDeps();
 
   // Seed teacher A (seatLimit = 1), unrelated teacher B, students, shared_dictionary, and legacy 0020 (with FIX-222 mylist_chunks!)
   fsStore.set('users/teacher_a', { uid: 'teacher_a', role: 'teacher', displayName: 'Teacher A', teacherBilling: { seatLimit: 1 } });
@@ -514,7 +544,114 @@ export async function runTabitoV2WorkerTests() {
   const ownerDocAfter = fsStore.get('users/owner_uid');
   eq(ownerDocAfter && ownerDocAfter.role, 'owner', 'owner doc persisted to Firestore with role=owner');
 
-  return { ok: true, scenariosPassed: 12, totalScenariosPassed: 15, ownerAutoBootstrapPassed: true };
+  // 13. Official Google Cloud Neural2 Auto-Cache (/api/tts & /api/tts/file/:hash.mp3) + Wallet Safety Stoppers (FIX-273)
+  const healthResp = await callWorker(handler, env, '/api/health');
+  eq(healthResp.status, 200, 'health 200');
+  const healthJson = await healthResp.json();
+  eq(healthJson.ttsAutoReady, true, 'health reports ttsAutoReady=true');
+  eq(healthJson.audioBaseUrl, 'https://audio.tabitojapanese.com', 'health reports custom audio domain');
+
+  // Foreign / missing origin rejected before any R2 or Google TTS call
+  const ttsEvilOrigin = await callWorker(handler, env, '/api/tts', {
+    method: 'POST', origin: 'https://evil.example.com', contentType: 'application/json',
+    body: JSON.stringify({ text: 'こんにちは' })
+  });
+  eq(ttsEvilOrigin.status, 403, 'foreign origin rejected 403');
+  const ttsNoOrigin = await callWorker(handler, env, '/api/tts', {
+    method: 'POST', origin: '', contentType: 'application/json',
+    body: JSON.stringify({ text: 'こんにちは' })
+  });
+  eq(ttsNoOrigin.status, 403, 'missing origin rejected 403');
+
+  // Non-Japanese / overlength / blocked word rejected 400
+  const ttsSpam = await callWorker(handler, env, '/api/tts', {
+    method: 'POST', contentType: 'application/json',
+    body: JSON.stringify({ text: 'Hello world spam' })
+  });
+  eq(ttsSpam.status, 400, 'non-Japanese rejected 400');
+  const ttsTooLong = await callWorker(handler, env, '/api/tts', {
+    method: 'POST', contentType: 'application/json',
+    body: JSON.stringify({ text: 'あ'.repeat(210) })
+  });
+  eq(ttsTooLong.status, 400, 'over 200 chars rejected 400');
+  eq(getCounts().googleTtsFetchCalls, 0, '0 Google TTS calls after rejected requests');
+
+  // 1st play (MISS): synthesizes once via Official Neural2 & permanently caches MP3 in PUBLIC_AUDIO R2
+  const sampleSentence = '今日は<ruby>新<rt>あたら</rt></ruby>しい復習ノートです。';
+  const expectedClean = cleanJapaneseForTtsServer(sampleSentence);
+  eq(expectedClean, '今日は新しい復習ノートです。', 'server ruby strip clean matches');
+  const expectedHash = computeR2TtsHashServer(expectedClean);
+  ok(/^[0-9a-f]{16}_[0-9a-f]+$/.test(expectedHash), 'valid FNV-1a hash format');
+
+  const tts1 = await callWorker(handler, env, '/api/tts', {
+    method: 'POST', contentType: 'application/json',
+    body: JSON.stringify({ text: sampleSentence })
+  });
+  eq(tts1.status, 200, 'first tts synthesis 200');
+  eq(tts1.headers.get('X-Tabito-TTS-Cache'), 'MISS', 'first synthesis MISS');
+  const tts1Json = await tts1.json();
+  eq(tts1Json.ok, true, 'tts1 ok');
+  eq(tts1Json.cached, false, 'tts1 cached=false');
+  eq(tts1Json.hash, expectedHash, 'tts1 hash exact match');
+  eq(tts1Json.audioUrl, `https://audio.tabitojapanese.com/tts/${expectedHash}.mp3`, 'tts1 custom domain audioUrl');
+  eq(tts1Json.fallbackUrl, `https://pub-95dd142a51f242c2916c8214162da494.r2.dev/tts/${expectedHash}.mp3`, 'tts1 fallbackUrl');
+  eq(getCounts().googleTtsFetchCalls, 1, '1 Google Cloud Neural2 call');
+  ok(publicAudioStore.has(`tts/${expectedHash}.mp3`), 'MP3 saved in PUBLIC_AUDIO R2 bucket');
+
+  // 2nd play (HIT): returns instantly from R2 with 0 Google TTS API calls ($0 forever!)
+  const tts2 = await callWorker(handler, env, '/api/tts', {
+    method: 'POST', contentType: 'application/json',
+    body: JSON.stringify({ text: '今日は新しい復習ノートです。' })
+  });
+  eq(tts2.status, 200, 'second tts HIT 200');
+  eq(tts2.headers.get('X-Tabito-TTS-Cache'), 'HIT', 'second play HIT');
+  const tts2Json = await tts2.json();
+  eq(tts2Json.cached, true, 'tts2 cached=true');
+  eq(getCounts().googleTtsFetchCalls, 1, 'still only 1 Google Cloud TTS call on 2nd play');
+
+  // Read-only /api/tts/file/:hash.mp3 fallback endpoint
+  const mp3FileResp = await callWorker(handler, env, `/api/tts/file/${expectedHash}.mp3`);
+  eq(mp3FileResp.status, 200, 'tts proxy file 200');
+  eq(mp3FileResp.headers.get('Content-Type'), 'audio/mpeg', 'audio/mpeg content type');
+  ok((mp3FileResp.headers.get('Cache-Control') || '').includes('immutable'), 'immutable cache control');
+  const badMp3File = await callWorker(handler, env, '/api/tts/file/..%2Fsecret.mp3');
+  eq(badMp3File.status, 400, 'path traversal blocked 400');
+
+  // Daily per-IP cap stopper (TTS_DAILY_GEN_LIMIT_IP=5 in test env; 1 already used -> 4 more succeed, 6th returns 429)
+  for (let i = 2; i <= 5; i++) {
+    const r = await callWorker(handler, env, '/api/tts', {
+      method: 'POST', contentType: 'application/json',
+      body: JSON.stringify({ text: `テスト文その${i}です。` })
+    });
+    eq(r.status, 200, `daily quota slot ${i} succeeds`);
+  }
+  const ttsDailyCap = await callWorker(handler, env, '/api/tts', {
+    method: 'POST', contentType: 'application/json',
+    body: JSON.stringify({ text: '上限超過の新しい文です。' })
+  });
+  eq(ttsDailyCap.status, 429, 'per-IP daily cap returns 429');
+  eq((await ttsDailyCap.json()).error, 'tts_daily_limit_reached', 'daily cap error code');
+  eq(getCounts().googleTtsFetchCalls, 5, '0 Google calls after daily cap');
+
+  // Already-cached sentence STILL returns 200 HIT even after daily cap reached!
+  const ttsCachedAfterCap = await callWorker(handler, env, '/api/tts', {
+    method: 'POST', contentType: 'application/json',
+    body: JSON.stringify({ text: '今日は新しい復習ノートです。' })
+  });
+  eq(ttsCachedAfterCap.status, 200, 'cached sentence still 200 HIT after daily cap');
+
+  // Global monthly hard character cap stopper (800,000 char cap -> guaranteed $0 bill)
+  const capEnv = { ...env, TTS_MONTHLY_CHAR_CAP: '10000' };
+  await env.PRIVATE_MEDIA.put('_system/tts_quota/month_2026-12.json', new TextEncoder().encode(JSON.stringify({ month: '2026-12', chars: 9998, count: 400 })));
+  const ttsMonthlyCap = await callWorker(handler, capEnv, '/api/tts', {
+    method: 'POST', cfIp: '198.51.100.77', contentType: 'application/json',
+    body: JSON.stringify({ text: '月間上限テストの文です。' })
+  });
+  eq(ttsMonthlyCap.status, 429, 'monthly char cap returns 429');
+  eq((await ttsMonthlyCap.json()).error, 'tts_monthly_cap_reached', 'monthly cap error code');
+  eq(getCounts().googleTtsFetchCalls, 5, '0 Google calls after monthly hard cap');
+
+  return { ok: true, scenariosPassed: 13, totalScenariosPassed: 16, ownerAutoBootstrapPassed: true, ttsAutoCachePassed: true };
 }
 
 if (typeof process !== 'undefined' && process.versions && process.versions.node) {

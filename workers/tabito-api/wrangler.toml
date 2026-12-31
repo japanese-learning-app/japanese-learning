@@ -12,12 +12,25 @@ DAILY_UPLOAD_LIMIT_STUDENT = "30"
 DAILY_UPLOAD_LIMIT_TEACHER = "300"
 INVITE_TTL_DAYS = "7"
 SIGNED_URL_TTL_SECONDS = "900"
+AUDIO_PUBLIC_BASE_URL = "https://audio.tabitojapanese.com"
+AUDIO_FALLBACK_BASE_URL = "https://pub-95dd142a51f242c2916c8214162da494.r2.dev"
+TTS_VOICE_NAME = "ja-JP-Neural2-B"
+TTS_SPEAKING_RATE = "0.95"
+TTS_MAX_TEXT_CHARS = "200"
+TTS_DAILY_GEN_LIMIT_IP = "120"
+TTS_DAILY_GEN_LIMIT_TEACHER = "500"
+TTS_MONTHLY_CHAR_CAP = "800000"
 
 # Non-public R2 bucket for student private media (whiteboards, handwritten diaries, red-pen corrections)
 # Create in Cloudflare Dashboard -> R2 -> Create bucket -> "tabito-private-media" (Keep Public Access OFF!)
 [[r2_buckets]]
 binding = "PRIVATE_MEDIA"
 bucket_name = "tabito-private-media"
+
+# Public R2 bucket for Official Google Cloud Neural2 TTS MP3 audio (Custom Domain: audio.tabitojapanese.com)
+[[r2_buckets]]
+binding = "PUBLIC_AUDIO"
+bucket_name = "japanse-audio"
 
 # Custom domain route (uncomment after tabitojapanese.com is active on Cloudflare DNS)
 # [[routes]]
@@ -30,3 +43,4 @@ bucket_name = "tabito-private-media"
 #   FIREBASE_PRIVATE_KEY       : Firebase Service Account PEM private key
 #   MEDIA_SIGNING_SECRET       : Random 32+ byte hex secret for HMAC-SHA256 short-lived media URLs
 #   OWNER_TEACHER_UID          : Owner teacher's Firebase Auth UID (auto-linked when migrating legacy students)
+#   GOOGLE_TTS_API_KEY         : Google Cloud Text-to-Speech API Key (Neural2 auto-cache into PUBLIC_AUDIO R2)

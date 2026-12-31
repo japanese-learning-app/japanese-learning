@@ -997,6 +997,8 @@
 <script src="user_progress.js?v=4964088950"></script>
 <script src="database/dictionary_data.js?v=5868232065"></script>
 <script src="js/smart_dictionary.js?v=1580585047"></script>
+<script src="database/r2_tts_manifest.js?v=0246809427" defer></script>
+<script src="js/google_tts_engine.js?v=8122844666" defer></script>
 <script>
   // Romaji to Hiragana converter map
   const ROMAJI_MAP = {
@@ -1641,6 +1643,12 @@
       .replace(/\s+/g, ' ')
       .trim();
     if (!clean) return;
+
+    // Official Neural2 R2 (audio.tabitojapanese.com) + Workers 1-time auto-cache (FIX-273)
+    if (window.TabitoAutoTts && typeof window.playGoogleTTS === 'function') {
+      window.playGoogleTTS(clean);
+      return;
+    }
 
     // 160文字以内のチャンクに分割して100% Google TTSで連続再生（長文でも機械音声へ落とさない）
     const _chunks = [];

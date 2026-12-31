@@ -114,6 +114,76 @@ function kataToHiraServer(str) {
   return String(str || '').replace(/[\u30a1-\u30f6]/g, (m) => String.fromCharCode(m.charCodeAt(0) - 0x60));
 }
 
+export function cleanJapaneseForTtsServer(text) {
+  if (!text) return '';
+  let s = String(text).trim();
+  s = s.replace(/^[（\(\[【](.*?)[）\)\]】]$/, '$1').trim();
+  s = s.replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '');
+  s = s.replace(/<rp[^>]*>[\s\S]*?<\/rp>/gi, '');
+  s = s.replace(/<br\s*\/?>/gi, '。');
+  s = s.replace(/<[^>]+>/g, '');
+  s = s.replace(/（\s*）|\(　*\)|（　*）/g, '、');
+  s = s.replace(/[💬🎯💡⚠️❌⭕✅🔊⭐📥🌐📄📽️]/g, '');
+  s = s.replace(/^[ABａｂＡＢ][:：]\s*/g, '');
+  s = s.replace(/[。、!?！？]\s*[ABａｂＡＢ][:：]\s*/g, '。');
+  const stripped = s.replace(/[（\(][\u3040-\u309F\u30A0-\u30FF・ー\s、。]+[）\)]/g, '');
+  if (stripped.trim().length > 0) {
+    s = stripped;
+  } else {
+    s = s.replace(/[（\(\)）]/g, '');
+  }
+  s = s.replace(/([。！？])\s*([a-zA-Z\u00C0-\u024F\uAC00-\uD7A3][\s\S]*)$/, (m, punc, rest) => /[\u3040-\u30FF]/.test(rest) ? m : punc);
+  s = s.replace(/([。！？])\s*([\u4e00-\u9fff]{3,}[\s\S]*)$/, (m, punc, rest) => /[\u3040-\u30FF]/.test(rest) ? m : punc);
+  s = s.replace(/[。]+/g, '。');
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+export function computeR2TtsHashServer(cleanText) {
+  try {
+    const norm = String(cleanText || '').replace(/[「」『』"'（）\(\)【】［］\[\]\s]+/g, '').trim();
+    if (!norm) return '';
+    const bytes = new TextEncoder().encode(norm);
+    let h = 0xcbf29ce484222325n;
+    const prime = 0x100000001b3n;
+    const mask = 0xffffffffffffffffn;
+    for (let i = 0; i < bytes.length; i++) {
+      h ^= BigInt(bytes[i]);
+      h = (h * prime) & mask;
+    }
+    return h.toString(16).padStart(16, '0') + '_' + bytes.length.toString(16);
+  } catch (_) {
+    return '';
+  }
+}
+
+export function isAllowedTtsOrigin(request, env) {
+  const origin = request.headers.get('Origin') || '';
+  if (!origin) return false;
+  const allowedList = String((env && env.ALLOWED_ORIGINS) || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (allowedList.includes(origin)) return true;
+  const allowPages = String((env && env.ALLOW_PAGES_DEV_ORIGINS) || 'false') === 'true';
+  if (allowPages && /^https:\/\/[a-z0-9-]+\.pages\.dev$/i.test(origin)) return true;
+  return false;
+}
+
+const SAFE_TTS_FILE_RE = /^[0-9a-f]{16}_[0-9a-f]{1,4}\.mp3$/;
+
+function decodeBase64Raw(b64) {
+  const bin = atob(String(b64 || ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function hashClientIpShort(ip) {
+  const bytes = new TextEncoder().encode(`tabito_tts_ip:${String(ip || 'unknown')}`);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest)).slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export function isServerSafeDictEntry(entry) {
   if (!entry || typeof entry.w !== 'string') return { ok: false, reason: 'invalid_word' };
   const w = entry.w.trim();
@@ -648,8 +718,257 @@ export function createWorkerHandler(deps = {}) {
           ok: true,
           service: 'tabito-api',
           domain: env.APP_DOMAIN || 'tabitojapanese.com',
+          audioBaseUrl: String(env.AUDIO_PUBLIC_BASE_URL || 'https://audio.tabitojapanese.com').replace(/\/+$/, ''),
+          ttsBucketBound: Boolean(env.PUBLIC_AUDIO),
+          ttsApiKeySet: Boolean(env.GOOGLE_TTS_API_KEY),
+          ttsAutoReady: Boolean(env.PUBLIC_AUDIO && env.GOOGLE_TTS_API_KEY),
           utc: nowIso
         }, 200, cors);
+      }
+
+      // ------------------------------------------------------------------
+      // Public Official Neural2 TTS Auto-Cache Endpoints (FIX-273)
+      // 1) GET /api/tts/file/:hash.mp3  — Read-only R2 MP3 fallback from own domain
+      // 2) POST /api/tts                — R2 cache hit ($0) OR 1-time Google Cloud Neural2 -> R2 save
+      // ------------------------------------------------------------------
+      if (path.startsWith('/api/tts/file/') && request.method === 'GET') {
+        const filename = path.slice('/api/tts/file/'.length);
+        if (!SAFE_TTS_FILE_RE.test(filename)) {
+          return jsonResponse({ ok: false, error: 'invalid_tts_filename' }, 400, cors);
+        }
+        const pubAudio = env.PUBLIC_AUDIO;
+        if (!pubAudio) {
+          return jsonResponse({ ok: false, error: 'public_audio_r2_not_bound' }, 503, cors);
+        }
+        const obj = await pubAudio.get(`tts/${filename}`);
+        if (!obj) {
+          return jsonResponse({ ok: false, error: 'tts_not_found' }, 404, cors);
+        }
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'audio/mpeg',
+            'Cache-Control': 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options': 'nosniff',
+            'Access-Control-Allow-Origin': '*'
+          }
+        });
+      }
+
+      if (path === '/api/tts' && request.method === 'POST') {
+        try {
+          if (!isAllowedTtsOrigin(request, env)) {
+            return jsonResponse({ ok: false, error: 'origin_not_allowed' }, 403, cors);
+          }
+          const body = await request.json().catch(() => null);
+          const rawText = String((body && body.text) || '').trim();
+          const clean = cleanJapaneseForTtsServer(rawText);
+          const maxChars = Math.max(20, Math.min(400, Number(env.TTS_MAX_TEXT_CHARS || 200)));
+          if (
+            !clean ||
+            clean.length > maxChars ||
+            !HAS_JAPANESE_CHAR_RE.test(clean) ||
+            UNSAFE_HTML_CHARS_RE.test(clean) ||
+            SERVER_BLOCKED_JA_RE.test(clean) ||
+            SERVER_BLOCKED_JA_RE.test(kataToHiraServer(clean))
+          ) {
+            return jsonResponse({ ok: false, error: 'invalid_tts_text', maxChars }, 400, cors);
+          }
+
+          const hash = computeR2TtsHashServer(clean);
+          if (!hash) {
+            return jsonResponse({ ok: false, error: 'invalid_tts_hash' }, 400, cors);
+          }
+          const pubAudio = env.PUBLIC_AUDIO;
+          if (!pubAudio) {
+            return jsonResponse({ ok: false, error: 'public_audio_r2_not_bound' }, 503, cors);
+          }
+
+          const r2Key = `tts/${hash}.mp3`;
+          const audioBase = String(env.AUDIO_PUBLIC_BASE_URL || 'https://audio.tabitojapanese.com').replace(/\/+$/, '');
+          const fallbackBase = String(env.AUDIO_FALLBACK_BASE_URL || 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev').replace(/\/+$/, '');
+          const audioUrl = `${audioBase}/tts/${hash}.mp3`;
+          const fallbackUrl = `${fallbackBase}/tts/${hash}.mp3`;
+          const proxyUrl = `${url.origin}/api/tts/file/${hash}.mp3`;
+
+          // 1. R2 Cache Hit Check — 0 Google TTS API calls ($0), 0 quota consumed!
+          const existing = typeof pubAudio.head === 'function'
+            ? await pubAudio.head(r2Key)
+            : await pubAudio.get(r2Key);
+          if (existing) {
+            return jsonResponse({
+              ok: true,
+              hash,
+              cached: true,
+              audioUrl,
+              fallbackUrl,
+              proxyUrl
+            }, 200, {
+              ...cors,
+              'X-Tabito-TTS-Cache': 'HIT',
+              'Cache-Control': 'public, max-age=86400'
+            });
+          }
+
+          // 2. Cache Miss — Verify API key & enforce wallet safety caps before calling Google Cloud Neural2
+          const ttsApiKey = String(env.GOOGLE_TTS_API_KEY || '').trim();
+          if (!ttsApiKey) {
+            return jsonResponse({ ok: false, error: 'tts_api_key_not_configured' }, 503, cors);
+          }
+
+          // Optional authenticated teacher/owner upgrade for higher daily quota
+          let isElevatedActor = false;
+          let actorBucketKey = '';
+          const authHeader = request.headers.get('Authorization') || '';
+          if (authHeader.startsWith('Bearer ')) {
+            try {
+              const tok = authHeader.slice(7).trim();
+              if (tok) {
+                const actor = await verifyToken(tok);
+                if (actor && actor.uid) {
+                  actorBucketKey = `u_${actor.uid.slice(0, 32)}`;
+                  if (actor.uid === env.OWNER_TEACHER_UID || actor.role === 'owner' || actor.role === 'teacher') {
+                    isElevatedActor = true;
+                  } else {
+                    const aDoc = await db.getDoc(`users/${actor.uid}`).catch(() => null);
+                    if (aDoc && (aDoc.role === 'owner' || aDoc.role === 'teacher')) isElevatedActor = true;
+                  }
+                }
+              }
+            } catch (_) {}
+          }
+          if (!actorBucketKey) {
+            const clientIp = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
+            actorBucketKey = `ip_${await hashClientIpShort(clientIp)}`;
+          }
+
+          const quotaR2 = env.PRIVATE_MEDIA || pubAudio;
+          const monthKey = todayUtc.slice(0, 7);
+          const monthQuotaKey = `_system/tts_quota/month_${monthKey}.json`;
+          const dayQuotaKey = `_system/tts_quota/day_${todayUtc}_${actorBucketKey}.json`;
+          const monthlyCharCap = Math.max(10000, Number(env.TTS_MONTHLY_CHAR_CAP || 800000));
+          const dailyLimit = isElevatedActor
+            ? Math.max(10, Number(env.TTS_DAILY_GEN_LIMIT_TEACHER || 500))
+            : Math.max(5, Number(env.TTS_DAILY_GEN_LIMIT_IP || 120));
+
+          const readQuotaJson = async (k) => {
+            try {
+              const obj = await quotaR2.get(k);
+              if (!obj) return null;
+              const txt = obj.text ? await obj.text() : new TextDecoder().decode(obj.body);
+              return JSON.parse(txt);
+            } catch (_) {
+              return null;
+            }
+          };
+
+          const [monthData, dayData] = await Promise.all([
+            readQuotaJson(monthQuotaKey),
+            readQuotaJson(dayQuotaKey)
+          ]);
+          const curMonthChars = Number((monthData && monthData.chars) || 0);
+          const curMonthCount = Number((monthData && monthData.count) || 0);
+          const curDayCount = Number((dayData && dayData.count) || 0);
+
+          if (curMonthChars + clean.length > monthlyCharCap) {
+            return jsonResponse({
+              ok: false,
+              error: 'tts_monthly_cap_reached',
+              charsUsed: curMonthChars,
+              monthlyCharCap
+            }, 429, cors);
+          }
+          if (curDayCount >= dailyLimit) {
+            return jsonResponse({
+              ok: false,
+              error: 'tts_daily_limit_reached',
+              count: curDayCount,
+              dailyLimit
+            }, 429, cors);
+          }
+
+          // 3. Call Official Google Cloud Text-to-Speech (ja-JP-Neural2-B)
+          const voiceName = String(env.TTS_VOICE_NAME || 'ja-JP-Neural2-B');
+          const speakingRate = Number(env.TTS_SPEAKING_RATE || 0.95);
+          const ttsResp = await fetcher(
+            `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(ttsApiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                input: { text: clean },
+                voice: { languageCode: 'ja-JP', name: voiceName },
+                audioConfig: { audioEncoding: 'MP3', speakingRate }
+              })
+            }
+          );
+          if (!ttsResp.ok) {
+            return jsonResponse({ ok: false, error: 'tts_upstream_error', status: ttsResp.status }, 502, cors);
+          }
+          const ttsJson = await ttsResp.json();
+          const b64Audio = ttsJson && ttsJson.audioContent;
+          if (!b64Audio || typeof b64Audio !== 'string') {
+            return jsonResponse({ ok: false, error: 'tts_empty_audio' }, 502, cors);
+          }
+          const mp3Bytes = decodeBase64Raw(b64Audio);
+          if (mp3Bytes.length < 16) {
+            return jsonResponse({ ok: false, error: 'tts_invalid_audio' }, 502, cors);
+          }
+
+          // 4. Permanently save MP3 into public R2 bucket (japanse-audio) -> future plays $0 forever!
+          await pubAudio.put(r2Key, mp3Bytes, {
+            httpMetadata: {
+              contentType: 'audio/mpeg',
+              cacheControl: 'public, max-age=31536000, immutable'
+            },
+            customMetadata: {
+              source: 'worker-neural2',
+              createdAtUtc: nowIso,
+              charLen: String(clean.length)
+            }
+          });
+
+          // 5. Persist quota counters (best-effort; never breaks playback response)
+          await Promise.all([
+            quotaR2.put(
+              monthQuotaKey,
+              new TextEncoder().encode(JSON.stringify({
+                month: monthKey,
+                chars: curMonthChars + clean.length,
+                count: curMonthCount + 1,
+                updatedAtUtc: nowIso
+              })),
+              { httpMetadata: { contentType: 'application/json; charset=utf-8' } }
+            ).catch(() => {}),
+            quotaR2.put(
+              dayQuotaKey,
+              new TextEncoder().encode(JSON.stringify({
+                date: todayUtc,
+                count: curDayCount + 1,
+                chars: Number((dayData && dayData.chars) || 0) + clean.length,
+                updatedAtUtc: nowIso
+              })),
+              { httpMetadata: { contentType: 'application/json; charset=utf-8' } }
+            ).catch(() => {})
+          ]);
+
+          return jsonResponse({
+            ok: true,
+            hash,
+            cached: false,
+            audioUrl,
+            fallbackUrl,
+            proxyUrl,
+            charsUsed: clean.length,
+            monthlyCharsTotal: curMonthChars + clean.length
+          }, 200, {
+            ...cors,
+            'X-Tabito-TTS-Cache': 'MISS',
+            'Cache-Control': 'no-store'
+          });
+        } catch (err) {
+          return jsonResponse({ ok: false, error: 'tts_failed', message: String(err.message || err) }, 500, cors);
+        }
       }
 
       // ------------------------------------------------------------------
