@@ -1105,16 +1105,28 @@
               <span id="folderOverviewTitle" class="text-base font-extrabold text-[#181C24]">Select Unit</span>
               <span id="fcDirectorySubtitle" class="text-[11px] font-medium text-[#667085]">学習する単元を選んでください</span>
             </div>
-            <button id="btnShuffleAll" type="button" class="px-3 py-1.5 text-xs font-extrabold rounded-md bg-[#E6EEF8] border border-[#CED8E6] text-[#283655] hover:bg-[#283655] hover:border-[#283655] hover:text-white flex items-center gap-1.5 transition cursor-pointer shrink-0">
-              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
-              <span id="btnShuffleAllLabel">Shuffle All</span>
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnResumeLastDeck" type="button" class="hidden px-2.5 py-1.5 text-xs font-extrabold rounded-md bg-[#FFFDF2] hover:bg-[#FBF4D4] border border-[#E7DDA8] text-[#7C6A2A] items-center gap-1.5 transition cursor-pointer shrink-0 active:scale-95" title="前回の続きから再開">
+                <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span id="btnResumeLastDeckLabel">続きから</span>
+                <span id="btnResumeLastDeckChip" class="px-1.5 py-0.5 rounded bg-white border border-[#EFE6BE] text-[#7C6A2A] text-[11px] font-bold tabular-nums leading-none"></span>
+              </button>
+              <button id="btnShuffleAll" type="button" class="px-3 py-1.5 text-xs font-extrabold rounded-md bg-[#E6EEF8] border border-[#CED8E6] text-[#283655] hover:bg-[#283655] hover:border-[#283655] hover:text-white flex items-center gap-1.5 transition cursor-pointer shrink-0">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                <span id="btnShuffleAllLabel">Shuffle All</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Top Strip: Custom Deck + Mobile Shuffle All in 1 Ultra-Compact Row -->
+          <!-- Top Strip: Custom Deck + Mobile Resume + Mobile Shuffle All in 1 Ultra-Compact Row -->
           <div id="fcDirTopStrip" class="flex items-center gap-1.5 md:block">
             <div id="fcCustomDeckSlot" class="flex-1 min-w-0 empty:hidden"></div>
             <div id="fcMobileTitleFallback" class="md:hidden flex-1 min-w-0 text-xs font-extrabold text-[#181C24] px-1 truncate">Select Unit</div>
+            <button id="btnResumeLastDeckMobile" type="button" class="hidden md:hidden h-[36px] px-2 rounded-md bg-[#FFFDF2] hover:bg-[#FBF4D4] border border-[#E7DDA8] text-[#7C6A2A] text-[11px] font-extrabold items-center gap-1 shrink-0 cursor-pointer transition active:scale-95" title="前回の続きから再開">
+              <svg class="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span id="btnResumeLastDeckMobileLabel">続き</span>
+              <span id="btnResumeLastDeckMobileChip" class="px-1 py-0.5 rounded bg-white border border-[#EFE6BE] text-[#7C6A2A] text-[10px] font-bold tabular-nums leading-none"></span>
+            </button>
             <button id="btnShuffleAllMobile" type="button" class="md:hidden h-[36px] px-2.5 rounded-md bg-[#E6EEF8] border border-[#CED8E6] text-[#283655] hover:bg-[#283655] hover:text-white text-[11px] font-extrabold flex items-center gap-1 shrink-0 cursor-pointer transition">
               <i data-lucide="shuffle" class="w-3 h-3"></i>
               <span>All</span>
@@ -2402,12 +2414,12 @@
   <script src="database/modern_slang_data.js?v=3164144553" defer fetchpriority="high"></script>
   <script src="database/class_vocab_data.js?v=1717565572" defer fetchpriority="high"></script>
   <script src="js/data.js?v=5831841920" defer fetchpriority="high"></script>
-  <script src="auth.js?v=2201527026" defer fetchpriority="high"></script>
+  <script src="auth.js?v=3065631602" defer fetchpriority="high"></script>
   <script src="js/tabito_platform_v2.js?v=6908764525" defer fetchpriority="high"></script>
   <script src="js/tabito_idb_storage.js?v=3236708028" defer fetchpriority="high"></script>
-  <script src="user_progress.js?v=4964088950" defer fetchpriority="high"></script>
+  <script src="user_progress.js?v=5723179293" defer fetchpriority="high"></script>
   <script src="js/smart_dictionary.js?v=1580585047" defer fetchpriority="high"></script>
-  <script src="js/app.js?v=6408007756" defer fetchpriority="high"></script>
+  <script src="js/app.js?v=6369186020" defer fetchpriority="high"></script>
 
   <!-- Heavy Auxiliary Databases (~25.7MB total: loaded asynchronously at low priority in background so flashcards open immediately without blocking) -->
   <script src="database/jlpt_vocab_all.js?v=7731316630" async fetchpriority="low" onload="if(typeof window.__onJlptVocabLoaded==='function')window.__onJlptVocabLoaded();"></script>

@@ -17,6 +17,10 @@
   const CLASS_FOLDER_ID = 'folder_class_words';
   const CLASS_FOLDER_NAME = '授業で習った言葉';
 
+  function isLocalOnlyStudentId(sid) {
+    return !sid || sid === 'guest' || sid === 'trial';
+  }
+
   // js/app.js と100%同一の生徒別初期授業単語レンジ
   const STUDENT_DOC_RANGES = {
     '0012': [1, 289],      // みどりさん
@@ -1252,7 +1256,7 @@
         });
         window.addEventListener('online', () => {
           const sid = this.getCurrentStudentId();
-          if (sid && sid !== 'guest' && this.hasPendingLessonSync(sid)) {
+          if (!isLocalOnlyStudentId(sid) && this.hasPendingLessonSync(sid)) {
             this.syncCompletedLessonsToCloud(sid);
           }
           if (window.TabitoStorage && typeof window.TabitoStorage.flushOfflineQueue === 'function') {
@@ -1309,7 +1313,7 @@
     }
 
     getStudentPasscode(studentId) {
-      if (!studentId || studentId === 'guest') return '';
+      if (isLocalOnlyStudentId(studentId)) return '';
       if (window.AppAuth && typeof window.AppAuth.getPasscodeForStudent === 'function') {
         const p = window.AppAuth.getPasscodeForStudent(studentId);
         if (p) return p;
@@ -1322,7 +1326,7 @@
     }
 
     async ensureAuthenticatedForStudent(studentId) {
-      if (!studentId || studentId === 'guest') return false;
+      if (isLocalOnlyStudentId(studentId)) return false;
       initFirebase();
       const curEmail = (fbAuth && fbAuth.currentUser && fbAuth.currentUser.email) ? fbAuth.currentUser.email.toLowerCase() : '';
       if (isTeacherSessionActiveNow() && (curEmail === 'haku@haku.local' || curEmail === 'admin@haku.local')) {
@@ -1461,7 +1465,7 @@
     }
 
     async getRestIdToken(studentId) {
-      if (!studentId || studentId === 'guest') return null;
+      if (isLocalOnlyStudentId(studentId)) return null;
       const opts = (arguments.length > 1 && arguments[1] && typeof arguments[1] === 'object') ? arguments[1] : {};
       lastAuthQuotaError = false;
 
@@ -1599,7 +1603,7 @@
 
     // js/app.js の loadMylistForCurrentStudent() と100%同じ生徒別初期授業単語保証ロジック
     ensureStudentBaselineMylist(studentId) {
-      if (!studentId || studentId === 'guest') return;
+      if (isLocalOnlyStudentId(studentId)) return;
       const fcKey = `haku_mylist_${studentId}`;
       const mapKey = `haku_mylist_card_map_${studentId}`;
       const foldersKey = `haku_mylist_folders_${studentId}`;
@@ -1745,13 +1749,13 @@
 
     hasPendingLessonSync(studentId) {
       const sid = String(studentId || this.getCurrentStudentId() || '');
-      if (!sid || sid === 'guest') return false;
+      if (isLocalOnlyStudentId(sid)) return false;
       try { return localStorage.getItem(`haku_pending_lesson_sync_${sid}`) === '1'; } catch (e) { return false; }
     }
 
     setPendingLessonSync(studentId, pending) {
       const sid = String(studentId || '');
-      if (!sid || sid === 'guest') return;
+      if (isLocalOnlyStudentId(sid)) return;
       try {
         if (pending) localStorage.setItem(`haku_pending_lesson_sync_${sid}`, '1');
         else localStorage.removeItem(`haku_pending_lesson_sync_${sid}`);
@@ -1773,7 +1777,7 @@
     }
 
     applyCloudStudentData(studentId, cloudData) {
-      if (!studentId || studentId === 'guest' || !cloudData) return false;
+      if (isLocalOnlyStudentId(studentId) || !cloudData) return false;
       const isActiveStudent = (studentId === this.getCurrentStudentId());
       const targetProgKey = `jlpt_progress_${studentId}`;
       let targetProg = null;
@@ -2080,7 +2084,7 @@
     // ローカルにクラウド未反映のユーザー／先生追加単語が残っているか安全に検知する（削除済み・他生徒ID・初期ベースラインIDは除外）
     captureLocalMylistSnapshotForAutoHeal(studentId) {
       const sid = String(studentId || '').trim();
-      if (!sid || sid === 'guest') return null;
+      if (isLocalOnlyStudentId(sid)) return null;
       let mylist = [];
       let customCards = [];
       let removedIds = [];
@@ -2104,7 +2108,7 @@
 
     detectUnsyncedLocalMylistDelta(studentId, cloudData, localSnap) {
       const sid = String(studentId || '').trim();
-      if (!sid || sid === 'guest' || !cloudData || typeof cloudData !== 'object' || !localSnap) return [];
+      if (isLocalOnlyStudentId(sid) || !cloudData || typeof cloudData !== 'object' || !localSnap) return [];
       if (cloudData._customCardsIncomplete) return [];
       // サーバー側 localResetRev によるクリーンアップが走った場合は絶対に逆流させない
       const cloudRev = Number(cloudData.localResetRev || 0);
@@ -2162,7 +2166,7 @@
 
     maybeAutoHealUnsyncedLocal(studentId, cloudData, localSnap) {
       const sid = String(studentId || '').trim();
-      if (!sid || sid === 'guest') return null;
+      if (isLocalOnlyStudentId(sid)) return null;
       if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) return null;
       const missingIds = this.detectUnsyncedLocalMylistDelta(sid, cloudData, localSnap);
       if (!missingIds.length) return null;
@@ -2199,7 +2203,7 @@
     async syncFromCloud() {
       if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PULL__)) return;
       const studentId = this.getCurrentStudentId();
-      if (!studentId || studentId === 'guest') return;
+      if (isLocalOnlyStudentId(studentId)) return;
       if (this._syncFromCloudInFlight[studentId]) return this._syncFromCloudInFlight[studentId];
 
       const runPull = async () => {
@@ -2298,7 +2302,7 @@
         return Promise.resolve(false);
       }
       const studentId = String(explicitStudentId || this.getCurrentStudentId() || '');
-      if (!studentId || studentId === 'guest') return Promise.resolve(false);
+      if (isLocalOnlyStudentId(studentId)) return Promise.resolve(false);
 
       this.setPendingLessonSync(studentId, true);
 
@@ -2508,7 +2512,7 @@
       initFirebase();
       if (!isFirebaseReady || !fbDb) return;
       const studentId = this.getCurrentStudentId();
-      if (!studentId || studentId === 'guest') {
+      if (isLocalOnlyStudentId(studentId)) {
         if (this.unsubscribeRealtime) {
           this.unsubscribeRealtime();
           this.unsubscribeRealtime = null;
@@ -2805,7 +2809,7 @@
       const syncOpts = (arguments.length > 1 && arguments[1] && typeof arguments[1] === 'object') ? arguments[1] : {};
       const activeId = this.getCurrentStudentId();
       const studentId = explicitStudentId || activeId;
-      if (!studentId || studentId === 'guest') return false;
+      if (isLocalOnlyStudentId(studentId)) return false;
 
       // 同一生徒への並列書き込みを直列化・合流（連続クリックや自動復旧との競合による遅延・上書きを完全防止）
       if (this._syncToCloudInFlight[studentId]) {
@@ -3438,7 +3442,7 @@
     }
 
     applyLessonHubCloudFields(studentId, cloudData) {
-      if (!studentId || studentId === 'guest' || studentId === 'haku' || studentId === 'admin' || !cloudData) return false;
+      if (isLocalOnlyStudentId(studentId) || studentId === 'haku' || studentId === 'admin' || !cloudData) return false;
       const sid = String(studentId);
       let hubChanged = false;
 
@@ -3756,7 +3760,7 @@
     async pullLessonHubForStudent(targetStudentId, opts) {
       if (isE2ESandbox() && !(typeof window !== 'undefined' && window.__HAKU_ALLOW_MOCK_CLOUD_PUSH__)) return false;
       const sid = String(targetStudentId || this.getCurrentStudentId() || '');
-      if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') return false;
+      if (isLocalOnlyStudentId(sid) || sid === 'haku' || sid === 'admin') return false;
       this._lastLessonHubPullAt = this._lastLessonHubPullAt || {};
       const force = !!(opts && opts.force);
       const now = Date.now();
@@ -3810,7 +3814,7 @@
         return { ok: true, skippedSandbox: true };
       }
       const sid = String(targetStudentId || this.getCurrentStudentId() || '');
-      if (!sid || sid === 'guest' || sid === 'haku' || sid === 'admin') {
+      if (isLocalOnlyStudentId(sid) || sid === 'haku' || sid === 'admin') {
         return { ok: false, reason: 'invalid_student' };
       }
       this._syncLessonHubInFlight = this._syncLessonHubInFlight || {};

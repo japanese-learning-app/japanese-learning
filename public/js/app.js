@@ -6570,6 +6570,11 @@
     if (fcMobFallback) fcMobFallback.textContent = isJa ? '単元を選択' : 'Select Unit';
     const btnShuffleAllLabel = document.getElementById('btnShuffleAllLabel');
     if (btnShuffleAllLabel) btnShuffleAllLabel.textContent = isJa ? '全単元シャッフル' : 'Shuffle All';
+    const btnResumeLbl = document.getElementById('btnResumeLastDeckLabel');
+    if (btnResumeLbl) btnResumeLbl.textContent = isJa ? '続きから' : 'Resume';
+    const btnResumeMobLbl = document.getElementById('btnResumeLastDeckMobileLabel');
+    if (btnResumeMobLbl) btnResumeMobLbl.textContent = isJa ? '続き' : 'Resume';
+    if (typeof updateResumeLastDeckButton === 'function') updateResumeLastDeckButton();
     if (typeof syncFlashcardStepUI === 'function') syncFlashcardStepUI();
     if (typeof renderFolderOverview === 'function') renderFolderOverview();
 
@@ -7549,7 +7554,15 @@
 
     // Load active student session if stored
     const savedStudentId = localStorage.getItem('haku_current_student_id');
-    if (savedStudentId) {
+    if (savedStudentId === 'trial' && window.AppAuth && typeof window.AppAuth.isTrialMode === 'function' && window.AppAuth.isTrialMode()) {
+      setStudent({
+        id: 'trial',
+        name: '体験',
+        lang: (typeof window.AppAuth.getTrialLang === 'function') ? window.AppAuth.getTrialLang() : 'en',
+        passcode: '',
+        isTrial: true
+      }, { fromExternalSync: true });
+    } else if (savedStudentId) {
       const found = students.find(s => s.id === savedStudentId) || (window.AppAuth && window.AppAuth.getStudents().find(s => s.id === savedStudentId));
       if (found) {
         setStudent(found);
@@ -8829,22 +8842,35 @@
       } finally {
         _isSettingStudentInternal = false;
       }
+      const isTrialStudent = !!(student && student.id === 'trial');
       const badgeEl = document.getElementById('headerStudentBadge');
       if (badgeEl) {
-        badgeEl.textContent = isTeacher
-          ? (isDirectTeacher ? 'ハク先生' : `先生 → ${student.name}`)
-          : `Student: ${student.name}`;
+        if (isTrialStudent) {
+          badgeEl.textContent = '体験';
+          badgeEl.style.background = '#EFF7F3';
+          badgeEl.style.borderColor = '#A8CBB9';
+          badgeEl.style.color = '#205442';
+        } else {
+          badgeEl.style.background = '';
+          badgeEl.style.borderColor = '';
+          badgeEl.style.color = '';
+          badgeEl.textContent = isTeacher
+            ? (isDirectTeacher ? 'ハク先生' : `先生 → ${student.name}`)
+            : `Student: ${student.name}`;
+        }
       }
       // Update drawer student display
-      if (drawerName) drawerName.textContent = student.name;
-      if (drawerStatus) drawerStatus.textContent = isTeacher ? 'Teacher Mode' : 'Logged In';
+      if (drawerName) drawerName.textContent = isTrialStudent ? '体験' : student.name;
+      if (drawerStatus) drawerStatus.textContent = isTrialStudent ? 'Trial Mode' : (isTeacher ? 'Teacher Mode' : 'Logged In');
       if (drawerBtnLogin) drawerBtnLogin.textContent = 'Switch ID';
       if (drawerBtnLogout) drawerBtnLogout.classList.remove('hidden');
       if (btnLoginLogout) btnLoginLogout.classList.remove('hidden');
 
       // Auto-switch language based on student profile!
       // If teacher is previewing student view without picking a target student, default to English.
-      currentLang = (!isTeacher && isDirectTeacher) ? 'en' : (student.lang || 'en');
+      currentLang = isTrialStudent
+        ? (student.lang || localStorage.getItem('haku_trial_lang_v1') || 'en')
+        : ((!isTeacher && isDirectTeacher) ? 'en' : (student.lang || 'en'));
       const drawerLangSelect = document.getElementById('drawerLangSelect');
       if (drawerLangSelect) drawerLangSelect.value = currentLang;
       const cardLangSelect = document.getElementById('cardLangSelect');
@@ -8860,6 +8886,7 @@
       loadMylistForCurrentStudent();
       applyUiLanguage(currentLang);
       updateActiveDeck();
+      if (typeof updateResumeLastDeckButton === 'function') updateResumeLastDeckButton();
 
       // Authenticate with Firebase & sync latest cloud data safely (REST-first, zero Auth collision!)
       const beforeMylistJson = localStorage.getItem(`haku_mylist_${student.id}`) || '[]';
@@ -8899,7 +8926,12 @@
         _isSettingStudentInternal = false;
       }
       const badgeEl = document.getElementById('headerStudentBadge');
-      if (badgeEl) badgeEl.textContent = 'Student: Guest';
+      if (badgeEl) {
+        badgeEl.textContent = 'Student: Guest';
+        badgeEl.style.background = '';
+        badgeEl.style.borderColor = '';
+        badgeEl.style.color = '';
+      }
       if (drawerName) drawerName.textContent = 'Guest';
       if (drawerStatus) drawerStatus.textContent = 'Not logged in';
       if (drawerBtnLogin) drawerBtnLogin.textContent = 'Log In';
@@ -8925,6 +8957,7 @@
       loadMylistForCurrentStudent();
       applyUiLanguage(currentLang);
       updateActiveDeck();
+      if (typeof updateResumeLastDeckButton === 'function') updateResumeLastDeckButton();
     }
   }
 
@@ -9025,7 +9058,7 @@
   // ★ クラウド正本リセット同期 (localResetRev): サーバー側で混入浄化を実施した際、
   //    各端末の古いローカルキャッシュから混入データがクラウドへ逆流しないよう1回で正本置換する
   function applyCloudResetSnapshotForStudent(studentId, cloudData) {
-    if (!studentId || studentId === 'guest' || !cloudData || typeof cloudData !== 'object') return false;
+    if (!studentId || studentId === 'guest' || studentId === 'trial' || !cloudData || typeof cloudData !== 'object') return false;
     const cloudRev = Number(cloudData.localResetRev || 0);
     if (!cloudRev || cloudRev <= 0) return false;
     const revKey = `haku_synced_rev_${studentId}`;
@@ -9837,7 +9870,7 @@
   }
 
   async function getStudentRestIdToken(studentId, passcode) {
-    if (!studentId || studentId === 'guest') return null;
+    if (!studentId || studentId === 'guest' || studentId === 'trial') return null;
     const opts = (arguments.length > 2 && arguments[2] && typeof arguments[2] === 'object') ? arguments[2] : {};
 
     // ★ 先生ログイン中は haku@haku.local のトークン1本を最優先使用（生徒アカウントのパスワード検証クォータ消費ゼロ！）
@@ -10513,7 +10546,7 @@
 
   // Push student's mylist, folders, and mapping to Cloud Firestore with explicit auth
   async function syncStudentToCloudDirect(studentId, dataToSync) {
-    if (!studentId || studentId === 'guest') return false;
+    if (!studentId || studentId === 'guest' || studentId === 'trial') return false;
     const targetStudent = students.find(s => s.id === studentId)
       || (currentStudent && currentStudent.id === studentId ? currentStudent : null)
       || (window.AppAuth && typeof window.AppAuth.getStudents === 'function' ? window.AppAuth.getStudents().find(s => s && s.id === studentId) : null);
@@ -10692,7 +10725,7 @@
 
   // Push student's mylist, folders, and mapping to Cloud Firestore (STRICTLY ISOLATED per studentId; never reads/mutates shared globals across await)
   async function syncStudentToCloud(studentId) {
-    if (!studentId || studentId === 'guest') return;
+    if (!studentId || studentId === 'guest' || studentId === 'trial') return;
     if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '')) return;
     const targetStudent = students.find(s => s.id === studentId) || (currentStudent && currentStudent.id === studentId ? currentStudent : null);
     const passcode = targetStudent ? targetStudent.passcode : ((typeof MASTER_STUDENT_PASSCODES !== 'undefined' && MASTER_STUDENT_PASSCODES[studentId]) || '0000');
@@ -10969,7 +11002,7 @@
   // ★ REST-first (per-student independent idToken) -> zero Firebase Auth switch collision / zero PERMISSION_DENIED on rapid teacher student-switching!
   async function syncStudentFromCloud(studentId) {
     if (typeof window !== 'undefined' && window.location && /[?&](__e2e_test|__colin_parity|__audit_sid)=/.test(window.location.search || '') && !window.__HAKU_ALLOW_MOCK_CLOUD_PULL__) return false;
-    if (!studentId || studentId === 'guest') return false;
+    if (!studentId || studentId === 'guest' || studentId === 'trial') return false;
     return runWithCloudSyncLock(async () => {
       try {
         const targetStudent = students.find(s => s.id === studentId)
@@ -11724,15 +11757,33 @@
       return;
     }
 
-    let found = students.find(s => s && s.id.toLowerCase() === storedSid.toLowerCase());
-    if (!found && window.AppAuth && typeof window.AppAuth.getStudents === 'function') {
-      found = window.AppAuth.getStudents().find(s => s && s.id.toLowerCase() === storedSid.toLowerCase());
-    }
-    if (!found && (storedSid === 'haku' || storedSid === 'admin')) {
-      found = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: 'ppooiillkk' };
-    }
-    if (!found) {
-      found = { id: storedSid, name: `生徒 ${storedSid}`, lang: 'en', passcode: '' };
+    let found = null;
+    if (storedSid === 'trial') {
+      if (window.AppAuth && typeof window.AppAuth.hasTeacherSession === 'function' && window.AppAuth.hasTeacherSession()) {
+        found = {
+          id: 'trial',
+          name: '体験',
+          lang: (typeof window.AppAuth.getTrialLang === 'function') ? window.AppAuth.getTrialLang() : (localStorage.getItem('haku_trial_lang_v1') || 'en'),
+          passcode: '',
+          isTrial: true
+        };
+      } else {
+        if (currentStudent !== null || _lastEffectiveTeacherFlag !== false) {
+          setStudent(null, { fromExternalSync: true });
+        }
+        return;
+      }
+    } else {
+      found = students.find(s => s && s.id.toLowerCase() === storedSid.toLowerCase());
+      if (!found && window.AppAuth && typeof window.AppAuth.getStudents === 'function') {
+        found = window.AppAuth.getStudents().find(s => s && s.id.toLowerCase() === storedSid.toLowerCase());
+      }
+      if (!found && (storedSid === 'haku' || storedSid === 'admin')) {
+        found = { id: 'haku', name: 'ハク先生', lang: 'ja', passcode: 'ppooiillkk' };
+      }
+      if (!found) {
+        found = { id: storedSid, name: `生徒 ${storedSid}`, lang: 'en', passcode: '' };
+      }
     }
 
     const profileChanged = !!(currentStudent && found && (
@@ -11762,15 +11813,29 @@
     if (!document.hidden) syncFlashcardSessionFromAppAuth();
   });
 
+  window.addEventListener('haku-trial-reset', () => {
+    loadMylistForCurrentStudent();
+    updateMylistBadge();
+    if (currentStudent && currentStudent.id === 'trial') {
+      currentIndex = 0;
+      isCardFlipped = false;
+      if (currentNavLevel === 'study') renderCurrentCard();
+    }
+    if (typeof updateResumeLastDeckButton === 'function') updateResumeLastDeckButton();
+    if (typeof renderFolderOverview === 'function') renderFolderOverview();
+  });
+
   window.addEventListener('storage', (e) => {
     if (!e || !e.key) return;
     if (
       e.key === 'haku_current_student_id' ||
+      e.key === 'haku_trial_lang_v1' ||
       e.key === 'haku_teacher_session' ||
       e.key === 'haku_teacher_student_view_mode' ||
       e.key === 'haku_auth_sync_ts'
     ) {
       syncFlashcardSessionFromAppAuth();
+      if (typeof updateResumeLastDeckButton === 'function') updateResumeLastDeckButton();
       return;
     }
     const studentPrefix = currentStudent ? currentStudent.id : 'guest';
@@ -12522,6 +12587,7 @@
     document.getElementById('activeStudyHeader')?.classList.add('hidden');
     syncFlashcardStepUI();
     renderFolderOverview();
+    if (typeof updateResumeLastDeckButton === 'function') updateResumeLastDeckButton();
   }
 
   function makeSafeRubyWord(word, reading) {
@@ -12546,43 +12612,224 @@
     };
   }
 
-  // --- Flashcard Deck Progress Persistence (Never reset to card 1 on tab switch) ---
+  // --- Flashcard Deck Progress Persistence (Per-Student Isolated + Resume Last Deck Button FIX-277) ---
+  function getDeckProgressStorageKey() {
+    const sid = (currentStudent && currentStudent.id)
+      ? String(currentStudent.id)
+      : (localStorage.getItem('haku_current_student_id') || 'guest');
+    return `haku_deck_progress_map_${sid}`;
+  }
+
   function getDeckProgressKey() {
-    if (isSearchStudyMode) return null;
+    if (isSearchStudyMode && !isMylistStudyMode) return null;
     if (isMylistStudyMode) return 'progress_mylist_study';
+    if (currentDeckFilter === 'mine') return 'progress_custom_mine';
     if (currentDeckFilter === 'jlpt') return `progress_jlpt_${currentJlptDeckLevel || 'N5'}`;
     if (currentSection !== 'all') return `progress_section_${currentSection}`;
     if (currentFolder !== 'all') return `progress_folder_${currentFolder}`;
     return 'progress_all_curriculum';
   }
 
+  function buildCurrentDeckResumeMeta() {
+    if (isSearchStudyMode && !isMylistStudyMode) return null;
+    if (isMylistStudyMode) {
+      return { kind: 'mylist', shortBadge: '★', labelJa: 'マイリスト', labelEn: 'My List' };
+    }
+    if (currentDeckFilter === 'mine') {
+      return { kind: 'mine', shortBadge: '専用', labelJa: '専用単語帳', labelEn: 'Custom' };
+    }
+    if (currentDeckFilter === 'jlpt') {
+      const lvl = currentJlptDeckLevel || 'N5';
+      return { kind: 'jlpt', jlptLevel: lvl, shortBadge: lvl, labelJa: `JLPT ${lvl}`, labelEn: `JLPT ${lvl}` };
+    }
+    if (currentSection !== 'all') {
+      const secNum = Number(currentSection);
+      const secInfo = getCatalogSection(secNum);
+      const rawTitle = (secInfo && secInfo.title) || `単元${secNum}`;
+      const fcMatch = FOLDER_CONFIGS.find(f => f.id === currentFolder)
+        || FOLDER_CONFIGS.find(f => (secNum === 0 && f.includeZero) || (secNum >= f.range[0] && secNum <= f.range[1]));
+      return {
+        kind: 'section',
+        folderId: fcMatch ? fcMatch.id : (currentFolder !== 'all' ? currentFolder : 'folder_1'),
+        sectionNum: secNum,
+        shortBadge: secNum === 0 ? '★' : `L${secNum}`,
+        labelJa: rawTitle,
+        labelEn: getBilingualSectionTitle(secNum, rawTitle, 'en')
+      };
+    }
+    if (currentFolder !== 'all') {
+      const fc = FOLDER_CONFIGS.find(f => f.id === currentFolder);
+      const shortMap = { folder_1: 'N5①', folder_2: 'N5②', folder_3: 'N4①', folder_4: 'N4②' };
+      return {
+        kind: 'folder',
+        folderId: currentFolder,
+        shortBadge: shortMap[currentFolder] || 'ALL',
+        labelJa: fc ? fc.title : 'フォルダ',
+        labelEn: fc ? getBilingualFolderTitle(fc, 'en') : 'Folder'
+      };
+    }
+    return { kind: 'all', shortBadge: 'ALL', labelJa: '全単元', labelEn: 'All' };
+  }
+
   function saveCurrentDeckProgress() {
+    if (currentNavLevel !== 'study') return;
     const key = getDeckProgressKey();
     if (!key || !activeDeck || activeDeck.length === 0) return;
     try {
-      const raw = localStorage.getItem('haku_deck_progress_map');
+      const storageKey = getDeckProgressStorageKey();
+      const raw = localStorage.getItem(storageKey);
       const map = raw ? JSON.parse(raw) : {};
       const card = activeDeck[currentIndex];
-      map[key] = {
+      const entry = {
         index: currentIndex,
         cardId: card ? card.id : null,
         total: activeDeck.length,
         timestamp: Date.now()
       };
-      safeLocalStorageSet('haku_deck_progress_map', JSON.stringify(map));
+      map[key] = entry;
+      const meta = buildCurrentDeckResumeMeta();
+      if (meta) {
+        map.__lastDeck = {
+          ...meta,
+          key,
+          index: currentIndex,
+          cardId: card ? card.id : null,
+          total: activeDeck.length,
+          timestamp: entry.timestamp
+        };
+      }
+      safeLocalStorageSet(storageKey, JSON.stringify(map));
+      if (typeof updateResumeLastDeckButton === 'function') updateResumeLastDeckButton();
     } catch (e) {}
   }
 
   function getSavedDeckProgress(key) {
     if (!key) return null;
     try {
-      const raw = localStorage.getItem('haku_deck_progress_map');
+      const raw = localStorage.getItem(getDeckProgressStorageKey());
       if (!raw) return null;
       const map = JSON.parse(raw);
       return map[key] || null;
     } catch (e) {
       return null;
     }
+  }
+
+  function getLastDeckResumeInfo() {
+    try {
+      const raw = localStorage.getItem(getDeckProgressStorageKey());
+      if (!raw) return null;
+      const map = JSON.parse(raw);
+      const last = map && map.__lastDeck;
+      if (!last || typeof last !== 'object' || !last.kind) return null;
+      const total = Math.max(0, Number(last.total || 0));
+      if (total <= 0) return null;
+      const idx = Math.min(Math.max(0, Number(last.index || 0)), total - 1);
+      return { ...last, index: idx, total };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function updateResumeLastDeckButton() {
+    const pcBtn = document.getElementById('btnResumeLastDeck');
+    const pcChip = document.getElementById('btnResumeLastDeckChip');
+    const mobBtn = document.getElementById('btnResumeLastDeckMobile');
+    const mobChip = document.getElementById('btnResumeLastDeckMobileChip');
+    const last = getLastDeckResumeInfo();
+    const isJa = (currentLang === 'ja');
+
+    if (!last) {
+      if (pcBtn) { pcBtn.classList.add('hidden'); pcBtn.classList.remove('flex'); }
+      if (mobBtn) { mobBtn.classList.add('hidden'); mobBtn.classList.remove('flex'); }
+      return;
+    }
+
+    const posNum = last.index + 1;
+    const pcChipTxt = last.shortBadge ? `${last.shortBadge} · ${posNum}/${last.total}` : `${posNum}/${last.total}`;
+    const mobChipTxt = `${posNum}/${last.total}`;
+    const tipTitle = (isJa ? (last.labelJa || last.shortBadge || '') : (last.labelEn || last.labelJa || last.shortBadge || ''));
+    const fullTitle = isJa ? `前回の続きから再開（${tipTitle} ${posNum}/${last.total}）` : `Resume (${tipTitle} ${posNum}/${last.total})`;
+
+    if (pcBtn) {
+      pcBtn.classList.remove('hidden');
+      pcBtn.classList.add('flex');
+      pcBtn.title = fullTitle;
+    }
+    if (pcChip) pcChip.textContent = pcChipTxt;
+    if (mobBtn) {
+      mobBtn.classList.remove('hidden');
+      mobBtn.classList.add('flex');
+      mobBtn.title = fullTitle;
+    }
+    if (mobChip) mobChip.textContent = mobChipTxt;
+  }
+
+  function resumeLastStudiedDeck() {
+    const last = getLastDeckResumeInfo();
+    if (!last) {
+      showToast(currentLang === 'ja' ? 'まだ学習履歴がありません' : 'No previous session yet');
+      return;
+    }
+    if (last.kind === 'section' && last.sectionNum !== undefined && last.sectionNum !== null) {
+      const secNum = Number(last.sectionNum);
+      const fc = FOLDER_CONFIGS.find(f => f.id === last.folderId)
+        || FOLDER_CONFIGS.find(f => (secNum === 0 && f.includeZero) || (secNum >= f.range[0] && secNum <= f.range[1]))
+        || FOLDER_CONFIGS[0];
+      currentFolder = fc ? fc.id : 'folder_1';
+      activeDirectoryFolderId = currentFolder;
+      const secInfo = getCatalogSection(secNum);
+      const rawTitle = (secInfo && secInfo.title) || last.labelJa || `${secNum}. 単元${secNum}`;
+      startStudyingSection(secNum, rawTitle);
+      applyDeckIndexPersistence(false, last.cardId || null, last.index);
+      return;
+    }
+    if (last.kind === 'folder' && last.folderId) {
+      currentFolder = last.folderId;
+      activeDirectoryFolderId = last.folderId;
+      startStudyingEntireFolder();
+      applyDeckIndexPersistence(false, last.cardId || null, last.index);
+      return;
+    }
+    if (last.kind === 'jlpt') {
+      if (typeof selectJlptLevelForCards === 'function') {
+        selectJlptLevelForCards(last.jlptLevel || 'N5');
+        applyDeckIndexPersistence(false, last.cardId || null, last.index);
+      }
+      return;
+    }
+    if (last.kind === 'mine') {
+      currentDeckFilter = 'mine';
+      currentFolder = 'all';
+      currentSection = 'all';
+      currentNavLevel = 'study';
+      isMylistStudyMode = false;
+      isSearchStudyMode = false;
+      syncFlashcardStepUI();
+      updateActiveDeck(false, last.cardId || null, last.index);
+      return;
+    }
+    if (last.kind === 'mylist') {
+      const cards = getMylistCards();
+      if (cards && cards.length > 0) {
+        activeDeck = cards;
+        currentNavLevel = 'study';
+        isMylistStudyMode = true;
+        isSearchStudyMode = true;
+        switchView('flashcards');
+        syncFlashcardStepUI();
+        applyDeckIndexPersistence(false, last.cardId || null, last.index);
+        return;
+      }
+    }
+    currentDeckFilter = 'all';
+    currentFolder = 'all';
+    currentSection = 'all';
+    currentNavLevel = 'study';
+    isMylistStudyMode = false;
+    isSearchStudyMode = false;
+    syncFlashcardStepUI();
+    updateActiveDeck(false, last.cardId || null, last.index);
   }
 
   function updateActiveDeck(preserveTarget = false, targetCardId = null, targetIndex = null) {
@@ -17505,7 +17752,7 @@
       document.getElementById('viewMylist').classList.remove('hidden');
       renderMylistView();
       // Instantly pull any new data from cloud when opening My List (FIX-233: clean cloud pull re-render)
-      if (currentStudent && currentStudent.id !== 'guest') {
+      if (currentStudent && currentStudent.id !== 'guest' && currentStudent.id !== 'trial') {
         const pullSid = currentStudent.id;
         syncStudentFromCloud(pullSid).then(changed => {
           if (changed && currentStudent && currentStudent.id === pullSid) {
@@ -17818,6 +18065,14 @@
     const handleFlashcardLanguageChange = (newLang) => {
       if (!newLang) return;
       currentLang = newLang;
+      if (currentStudent && currentStudent.id === 'trial') {
+        currentStudent.lang = newLang;
+        if (window.AppAuth && typeof window.AppAuth.setTrialLang === 'function') {
+          window.AppAuth.setTrialLang(newLang, { silent: true });
+        } else {
+          try { safeLocalStorageSet('haku_trial_lang_v1', newLang); } catch (e) {}
+        }
+      }
       if (drawerLangSelect && drawerLangSelect.value !== newLang) drawerLangSelect.value = newLang;
       if (cardLangSelect && cardLangSelect.value !== newLang) cardLangSelect.value = newLang;
       if (headerLangSelect && headerLangSelect.value !== newLang) headerLangSelect.value = newLang;
@@ -18752,6 +19007,16 @@
         document.getElementById('btnShuffleAll')?.click();
       });
     }
+
+    const btnResumeLastDeckEl = document.getElementById('btnResumeLastDeck');
+    if (btnResumeLastDeckEl) {
+      btnResumeLastDeckEl.addEventListener('click', () => resumeLastStudiedDeck());
+    }
+    const btnResumeLastDeckMobEl = document.getElementById('btnResumeLastDeckMobile');
+    if (btnResumeLastDeckMobEl) {
+      btnResumeLastDeckMobEl.addEventListener('click', () => resumeLastStudiedDeck());
+    }
+    updateResumeLastDeckButton();
 
     // Teacher Dashboard & Student Manager header icon button (先生専用・押すと生徒切替＆マイリスト追加管理画面を開く)
     const userBtnEl = document.getElementById('userBtn');
@@ -21632,7 +21897,7 @@
       }
     }
     function scheduleQuietTabReturnCloudSync() {
-      if (document.hidden || !currentStudent || currentStudent.id === 'guest') return;
+      if (document.hidden || !currentStudent || currentStudent.id === 'guest' || currentStudent.id === 'trial') return;
       const now = Date.now();
       if (_tabReturnSyncInFlight || (now - _lastTabReturnSyncAt) < 15000) return;
       const sid = currentStudent.id;

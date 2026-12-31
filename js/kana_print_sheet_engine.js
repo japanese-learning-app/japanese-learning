@@ -250,9 +250,16 @@
     currentSet: "all",         // 常に全範囲まとめて一括表示・出力
     currentStyle: "model",     // "model" | "trace_full" | "trace_pair" | "test" | "blank"
 
-    init(containerId = "kana-print-studio-container") {
+    init(containerId = "kana-print-studio-container", opts = null) {
       this.containerId = containerId;
       this.currentSet = "all";
+      if (window.WritingResume && typeof window.WritingResume.load === 'function') {
+        const saved = window.WritingResume.load().kanaPdf;
+        if (saved && saved.script) this.currentType = saved.script;
+        if (saved && saved.style) this.currentStyle = saved.style;
+      }
+      if (opts && opts.script) this.currentType = opts.script;
+      if (opts && opts.style) this.currentStyle = opts.style;
       ensureStyles();
       this.render();
     },
@@ -260,6 +267,9 @@
     setType(t) {
       this.currentType = t;
       this.currentSet = "all";
+      if (window.WritingResume && typeof window.WritingResume.saveKanaPdf === 'function') {
+        window.WritingResume.saveKanaPdf(this.currentType, this.currentStyle);
+      }
       this.render();
     },
 
@@ -270,6 +280,9 @@
 
     setStyle(st) {
       this.currentStyle = st;
+      if (window.WritingResume && typeof window.WritingResume.saveKanaPdf === 'function') {
+        window.WritingResume.saveKanaPdf(this.currentType, this.currentStyle);
+      }
       this.render();
     },
 
@@ -302,14 +315,14 @@
               </div>
             </div>
 
-            <div style="border-top:1px solid #EEF2F8; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
-              <button type="button" id="btn-download-pdf" onclick="KanaPrintSheetEngine.downloadPDF()" style="width:100%; background:#283655; color:#FFFFFF; border:none; padding:9px 10px; border-radius:9px; font-weight:800; font-size:0.78rem; cursor:pointer;">
+            <div style="border-top:1px solid #EEF1F6; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
+              <button type="button" id="btn-download-pdf" onclick="KanaPrintSheetEngine.downloadPDF()" style="width:100%; background:#435E87; color:#FFFFFF; border:none; padding:9px 10px; border-radius:6px; font-weight:800; font-size:0.78rem; cursor:pointer;">
                 Download PDF (A4)
               </button>
-              <button type="button" onclick="KanaPrintSheetEngine.printSheet()" style="width:100%; background:#FFFFFF; color:#283655; border:1.5px solid #283655; padding:8px 10px; border-radius:9px; font-weight:800; font-size:0.78rem; cursor:pointer;">
+              <button type="button" onclick="KanaPrintSheetEngine.printSheet()" style="width:100%; background:#FFFFFF; color:#2F4066; border:1px solid #DCE2EC; padding:8px 10px; border-radius:6px; font-weight:800; font-size:0.78rem; cursor:pointer;">
                 Print A4
               </button>
-              <button type="button" onclick="KanaPrintSheetEngine.downloadStandaloneHTML()" style="width:100%; background:#F8FAFC; color:#52627A; border:1px solid #D9DFEA; padding:7px 10px; border-radius:9px; font-weight:700; font-size:0.75rem; cursor:pointer;">
+              <button type="button" onclick="KanaPrintSheetEngine.downloadStandaloneHTML()" style="width:100%; background:#FAFBFD; color:#647084; border:1px solid #E5E8EE; padding:7px 10px; border-radius:6px; font-weight:700; font-size:0.75rem; cursor:pointer;">
                 Save HTML
               </button>
             </div>
@@ -318,7 +331,7 @@
           <!-- Right A4 Preview -->
           <div style="min-width:0;">
             <div class="no-print kana-pdf-scroll-hint">Swipe left/right to preview full sheet</div>
-            <div id="printable-sheet-wrapper" style="width:100%; box-sizing:border-box; background:#EEF2F8; border:1px solid #D9DFEA; border-radius:12px; padding:14px 10px; overflow-x:auto; -webkit-overflow-scrolling:touch;">
+            <div id="printable-sheet-wrapper" style="width:100%; box-sizing:border-box; background:#F2F4F7; border:1.5px solid #E5E8EE; border-radius:4px; padding:14px 10px; overflow-x:auto; -webkit-overflow-scrolling:touch;">
               <div id="printable-sheet-area" style="width:100%; min-width:780px; max-width:880px; margin:0 auto;">
                 ${this.generateSheetPagesHTML()}
               </div>

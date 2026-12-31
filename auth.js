@@ -119,6 +119,9 @@
   }
 
   const STORAGE_KEY_STUDENT_ID = 'haku_current_student_id';
+  const TRIAL_STUDENT_ID = 'trial';
+  const STORAGE_KEY_TRIAL_LANG = 'haku_trial_lang_v1';
+  const STORAGE_KEY_TRIAL_PREV_STUDENT = 'haku_trial_prev_student_id';
   const STORAGE_KEY_STUDENTS_LIST = 'haku_students';
   const STORAGE_KEY_DELETED_STUDENTS = 'haku_deleted_students';
   const STORAGE_KEY_TEACHER_SESSION = 'haku_teacher_session';
@@ -387,7 +390,7 @@
       // 他タブ・戻るボタン(bfcache)・タブ切替でのログイン/生徒切替を100%リアルタイム検知
       if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
         window.addEventListener('storage', (e) => {
-          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_DELETED_STUDENTS || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_TEACHER_PREVIEW_MODE || e.key === STORAGE_KEY_AUTH_SYNC_TS || e.key === STORAGE_KEY_UI_LANG || e.key === STORAGE_KEY_TEACHER_UI_LANG) {
+          if (!e || !e.key || e.key === STORAGE_KEY_STUDENT_ID || e.key === STORAGE_KEY_TRIAL_LANG || e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_DELETED_STUDENTS || e.key === STORAGE_KEY_TEACHER_SESSION || e.key === STORAGE_KEY_TEACHER_STUDENT_VIEW || e.key === STORAGE_KEY_TEACHER_PREVIEW_MODE || e.key === STORAGE_KEY_AUTH_SYNC_TS || e.key === STORAGE_KEY_UI_LANG || e.key === STORAGE_KEY_TEACHER_UI_LANG) {
             this.syncSessionFromStorage();
             if (e && (e.key === STORAGE_KEY_STUDENTS_LIST || e.key === STORAGE_KEY_DELETED_STUDENTS)) {
               try { window.dispatchEvent(new CustomEvent('haku-roster-synced')); } catch (err) {}
@@ -480,14 +483,15 @@
     }
 
     computeSessionSnapshotKey() {
-      let sid = '', ts = '', pv = '', pm = '';
+      let sid = '', ts = '', pv = '', pm = '', tl = '';
       try {
         sid = localStorage.getItem(STORAGE_KEY_STUDENT_ID) || '';
         ts = localStorage.getItem(STORAGE_KEY_TEACHER_SESSION) || '';
         pv = localStorage.getItem(STORAGE_KEY_TEACHER_STUDENT_VIEW) || '';
         pm = localStorage.getItem(STORAGE_KEY_TEACHER_PREVIEW_MODE) || '';
+        tl = localStorage.getItem(STORAGE_KEY_TRIAL_LANG) || '';
       } catch (e) {}
-      return `${sid}|${ts}|${pv}|${pm}`;
+      return `${sid}|${ts}|${pv}|${pm}|${tl}`;
     }
 
     broadcastAuthSync() {
@@ -1651,7 +1655,7 @@
     async syncOwnProfileFromCloud(options = {}) {
       if (isCloudSyncBlocked() || this.hasTeacherSession()) return { ok: false, skipped: true };
       const cur = this.currentStudent;
-      if (!cur || !cur.id || cur.id === 'haku' || cur.id === 'admin' || cur.id === 'guest') {
+      if (!cur || !cur.id || cur.id === 'haku' || cur.id === 'admin' || cur.id === 'guest' || cur.id === TRIAL_STUDENT_ID) {
         return { ok: false, skipped: true };
       }
       const now = Date.now();
@@ -2119,7 +2123,7 @@
     }
 
     getPasscodeForStudent(studentId) {
-      if (!studentId || studentId === 'guest') return '';
+      if (!studentId || studentId === 'guest' || studentId === TRIAL_STUDENT_ID) return '';
       const lower = String(studentId).toLowerCase();
       const fromList = this.getStudents().find(s => s && String(s.id).toLowerCase() === lower);
       if (fromList && fromList.passcode) return fromList.passcode;
@@ -2127,10 +2131,123 @@
       return fromDefault ? fromDefault.passcode : '';
     }
 
+    getTrialLang() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_TRIAL_LANG);
+        if (saved && typeof saved === 'string' && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return 'en';
+    }
+
+    setTrialLang(lang, opts = {}) {
+      const next = String(lang || '').trim() || 'en';
+      try { localStorage.setItem(STORAGE_KEY_TRIAL_LANG, next); } catch (e) {}
+      if (this.currentStudent && this.currentStudent.id === TRIAL_STUDENT_ID) {
+        this.currentStudent = { ...this.currentStudent, lang: next };
+      }
+      if (!opts || !opts.silent) {
+        this.broadcastAuthSync();
+        this.notify();
+        this.updateAllHeaderUI();
+      }
+      return next;
+    }
+
+    isTrialMode() {
+      return !!(this.hasTeacherSession() && this.currentStudent && this.currentStudent.id === TRIAL_STUDENT_ID);
+    }
+
+    enterTrialMode() {
+      if (!this.hasTeacherSession()) return null;
+      const cur = this.currentStudent;
+      if (cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin' && cur.id !== 'guest' && cur.id !== TRIAL_STUDENT_ID) {
+        try { localStorage.setItem(STORAGE_KEY_TRIAL_PREV_STUDENT, String(cur.id)); } catch (e) {}
+      }
+      return this.switchTeacherTargetStudent(TRIAL_STUDENT_ID);
+    }
+
+    toggleTrialMode() {
+      if (!this.hasTeacherSession()) return null;
+      if (this.isTrialMode()) {
+        let prevId = '';
+        try { prevId = localStorage.getItem(STORAGE_KEY_TRIAL_PREV_STUDENT) || ''; } catch (e) {}
+        const roster = this.getStudents().filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin' && s.id !== TRIAL_STUDENT_ID);
+        const foundPrev = prevId ? roster.find(s => String(s.id) === String(prevId)) : null;
+        const fallback = foundPrev || roster.find(s => !s.hidden) || roster[0];
+        return this.switchTeacherTargetStudent(fallback ? fallback.id : 'haku');
+      }
+      return this.enterTrialMode();
+    }
+
+    resetTrialModeData() {
+      const trialKeys = [
+        'haku_mylist_trial',
+        'haku_mylist_folders_trial',
+        'haku_mylist_card_map_trial',
+        'haku_mylist_meta_trial',
+        'haku_mylist_word_names_trial',
+        'haku_known_trial',
+        'haku_custom_cards_trial',
+        'haku_removed_ids_trial',
+        'haku_deck_progress_map_trial',
+        'haku_last_opened_material_trial',
+        'jlpt_progress_trial',
+        'haku_lesson_reviews_trial',
+        'haku_student_diaries_trial',
+        'haku_student_homework_trial',
+        'haku_textbook_favs_trial',
+        'haku_pending_lesson_sync_trial'
+      ];
+      try {
+        for (const k of trialKeys) {
+          try { localStorage.removeItem(k); } catch (e) {}
+          if (typeof window !== 'undefined' && window.TabitoStorage && typeof window.TabitoStorage.removeItem === 'function') {
+            try { window.TabitoStorage.removeItem(k).catch(() => {}); } catch (e) {}
+          }
+        }
+        // 念のため末尾が _trial の補助キーもすべてクリア
+        const extraKeys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.endsWith('_trial')) extraKeys.push(k);
+        }
+        extraKeys.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      } catch (e) {}
+      try {
+        if (typeof window !== 'undefined' && window.UserProgress && typeof window.UserProgress.init === 'function') {
+          window.UserProgress.init();
+          if (typeof window.UserProgress.notify === 'function') window.UserProgress.notify();
+        }
+      } catch (e) {}
+      this.broadcastAuthSync();
+      this.notify();
+      this.updateAllHeaderUI();
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+        try { window.dispatchEvent(new CustomEvent('haku-trial-reset')); } catch (e) {}
+      }
+      return true;
+    }
+
     refreshCurrentStudent() {
       let studentId = localStorage.getItem(STORAGE_KEY_STUDENT_ID);
       if (studentId === 'haku' || studentId === 'admin') {
         try { localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true'); } catch (e) {}
+      }
+      // 体験モード（先生ログイン中のみ有効・既存生徒データへ一切書き込みゼロ）
+      if (studentId === TRIAL_STUDENT_ID) {
+        if (localStorage.getItem(STORAGE_KEY_TEACHER_SESSION) === 'true') {
+          this.currentStudent = {
+            id: TRIAL_STUDENT_ID,
+            name: '体験',
+            lang: this.getTrialLang(),
+            passcode: '',
+            isTrial: true
+          };
+          this.cloudAuthPromise = Promise.resolve(false);
+          return this.currentStudent;
+        }
+        studentId = null;
+        try { localStorage.removeItem(STORAGE_KEY_STUDENT_ID); } catch (e) {}
       }
       // 先生セッションが有効なのに studentId が空なら 'haku' を補完（意図しないログアウト防止）
       if ((!studentId || studentId === 'guest') && localStorage.getItem(STORAGE_KEY_TEACHER_SESSION) === 'true') {
@@ -2239,6 +2356,9 @@
     switchTeacherTargetStudent(targetStudentId) {
       if (!this.hasTeacherSession()) return null;
       const nextId = (targetStudentId && targetStudentId !== 'guest') ? String(targetStudentId).trim() : 'haku';
+      if (nextId !== TRIAL_STUDENT_ID && nextId !== 'haku' && nextId !== 'admin') {
+        try { localStorage.setItem(STORAGE_KEY_TRIAL_PREV_STUDENT, nextId); } catch (e) {}
+      }
       localStorage.setItem(STORAGE_KEY_TEACHER_SESSION, 'true');
       localStorage.setItem(STORAGE_KEY_STUDENT_ID, nextId);
       this.refreshCurrentStudent();
@@ -2246,9 +2366,11 @@
       this.notify();
       this.updateAllHeaderUI();
       if (typeof showToast === 'function' && this.currentStudent) {
-        const msg = (nextId === 'haku' || nextId === 'admin')
-          ? 'ハク先生（生徒未選択）表示に切り替えました'
-          : `全画面の授業対象を「${this.currentStudent.name} さん (${nextId})」に切り替えました`;
+        const msg = (nextId === TRIAL_STUDENT_ID)
+          ? '体験モードに切り替えました（既存生徒のデータ・続き位置には影響しません）'
+          : (nextId === 'haku' || nextId === 'admin')
+            ? 'ハク先生（生徒未選択）表示に切り替えました'
+            : `全画面の授業対象を「${this.currentStudent.name} さん (${nextId})」に切り替えました`;
         showToast(msg);
       }
       return this.currentStudent;
@@ -2669,7 +2791,7 @@
 
     isStudentOnline(studentId, nowMs) {
       const sid = normalizeStudentIdInput(studentId);
-      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return false;
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest' || sid === TRIAL_STUDENT_ID) return false;
       const map = this._presenceMap || {};
       const entry = map[sid] || map[sid.toLowerCase()];
       if (!entry || entry.online === false) return false;
@@ -2699,7 +2821,7 @@
         return;
       }
       const cur = this.currentStudent;
-      if (!cur || !cur.id || cur.id === 'haku' || cur.id === 'admin' || cur.id === 'guest') {
+      if (!cur || !cur.id || cur.id === 'haku' || cur.id === 'admin' || cur.id === 'guest' || cur.id === TRIAL_STUDENT_ID) {
         this.stopStudentPresenceHeartbeat();
         return;
       }
@@ -2736,7 +2858,7 @@
       }
       const cur = this.currentStudent;
       const sid = normalizeStudentIdInput(options.studentId || (cur && cur.id) || '');
-      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest' || typeof authFetch !== 'function') {
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest' || sid === TRIAL_STUDENT_ID || typeof authFetch !== 'function') {
         return { ok: false, skipped: 'NOT_STUDENT' };
       }
       const pin = normalizePasscodeInput(options.passcode || (cur && cur.passcode) || this.getPasscodeForStudent(sid));
@@ -3035,14 +3157,14 @@
 
     getCloudStudentSubmissionMeta(studentId) {
       const sid = normalizeStudentIdInput(studentId);
-      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return null;
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest' || sid === TRIAL_STUDENT_ID) return null;
       const map = this.getCloudSubmissionsMap();
       return map[sid] || null;
     }
 
     syncLocalSubmissionMetaForStudent(studentId, opts = {}) {
       const sid = normalizeStudentIdInput(studentId);
-      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return null;
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest' || sid === TRIAL_STUDENT_ID) return null;
       let hwList = [];
       let diaries = [];
       try { hwList = JSON.parse(localStorage.getItem('haku_student_homework_' + sid) || '[]') || []; } catch (e) {}
@@ -3116,7 +3238,7 @@
 
     getUnifiedStudentSubmissionItems(studentId) {
       const sid = normalizeStudentIdInput(studentId);
-      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest') return [];
+      if (!sid || sid === 'haku' || sid === 'admin' || sid === 'guest' || sid === TRIAL_STUDENT_ID) return [];
       const items = [];
       const localHwById = {};
       const localDyById = {};
@@ -3852,7 +3974,7 @@
         greenCount: 0,
         latestSubmittedAt: ''
       };
-      if (!studentId || studentId === 'haku' || studentId === 'admin') return empty;
+      if (!studentId || studentId === 'haku' || studentId === 'admin' || studentId === TRIAL_STUDENT_ID) return empty;
       try {
         const sid = String(studentId);
         let hwList = [];
@@ -4434,21 +4556,32 @@
       const s = this.currentStudent;
       const isTeacher = this.isTeacher();
       const hasTeacher = this.hasTeacherSession();
-      const isTargetStudent = !!(s && s.id !== 'haku' && s.id !== 'admin');
+      const isTrial = this.isTrialMode();
+      const isTargetStudent = !!(s && s.id !== 'haku' && s.id !== 'admin' && s.id !== TRIAL_STUDENT_ID);
 
       this.renderGlobalTeacherBar();
 
       // 1. フラッシュカード用バッジ (headerStudentBadge) ＆ 先生ダッシュボード管理ボタン (userBtn)
       const fcBadge = document.getElementById('headerStudentBadge');
       if (fcBadge) {
-        if (s) {
-          if (isTeacher) {
-            fcBadge.textContent = isTargetStudent ? `${s.name}` : 'ハク先生';
-          } else {
-            fcBadge.textContent = `Student: ${s.name}`;
-          }
+        if (isTrial) {
+          fcBadge.textContent = '体験';
+          fcBadge.style.background = '#EFF7F3';
+          fcBadge.style.borderColor = '#A8CBB9';
+          fcBadge.style.color = '#205442';
         } else {
-          fcBadge.textContent = 'Student: Guest';
+          fcBadge.style.background = '';
+          fcBadge.style.borderColor = '';
+          fcBadge.style.color = '';
+          if (s) {
+            if (isTeacher) {
+              fcBadge.textContent = isTargetStudent ? `${s.name}` : 'ハク先生';
+            } else {
+              fcBadge.textContent = `Student: ${s.name}`;
+            }
+          } else {
+            fcBadge.textContent = 'Student: Guest';
+          }
         }
       }
       const fcTeacherBtn = document.getElementById('userBtn');
@@ -4466,7 +4599,9 @@
       const isEnUi = this.isEnglishUi();
       const portalUserName = document.getElementById('header-user-name');
       if (portalUserName) {
-        if (s) {
+        if (isTrial) {
+          portalUserName.textContent = '体験';
+        } else if (s) {
           portalUserName.textContent = isTeacher
             ? (isTargetStudent ? `${s.name}` : 'ハク先生')
             : `${s.name}`;
@@ -4485,8 +4620,8 @@
         if (s) {
           jlptLoggedIn.style.display = 'flex';
           jlptLoggedOut.style.display = 'none';
-          if (jlptUserName) jlptUserName.textContent = isTeacher ? (isTargetStudent ? `${s.name} さん` : 'ハク先生') : (isEnUi ? s.name : `${s.name} さん`);
-          if (jlptAvatar) jlptAvatar.textContent = isTeacher ? '先' : (s.name || (isEnUi ? 'U' : 'ユ')).charAt(0).toUpperCase();
+          if (jlptUserName) jlptUserName.textContent = isTrial ? '体験' : (isTeacher ? (isTargetStudent ? `${s.name} さん` : 'ハク先生') : (isEnUi ? s.name : `${s.name} さん`));
+          if (jlptAvatar) jlptAvatar.textContent = isTrial ? '体' : (isTeacher ? '先' : (s.name || (isEnUi ? 'U' : 'ユ')).charAt(0).toUpperCase());
         } else {
           jlptLoggedIn.style.display = 'none';
           jlptLoggedOut.style.display = 'flex';
@@ -4497,7 +4632,11 @@
       // 4. 動的マウントバッジ (.unified-student-badge)
       const escBadge = (str) => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       document.querySelectorAll('.unified-student-badge').forEach(el => {
-        if (s) {
+        if (isTrial) {
+          el.innerHTML = `<span style="font-weight:700; color:#205442;">体験</span>`;
+          el.title = '体験モード中（既存生徒のデータには影響しません）';
+          el.onclick = () => this.openUserMenu();
+        } else if (s) {
           const badgeTitle = isTeacher
             ? (isTargetStudent ? `ハク先生 ➔ ${s.name}` : 'ハク先生')
             : s.name;

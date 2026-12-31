@@ -9,7 +9,300 @@
   const NS = "http://www.w3.org/2000/svg";
   const GRID = 109;
   const SPK_LINE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
-  const SPK_CIRCLE_STYLE = 'width:32px; height:32px; border-radius:50%; background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; padding:0;';
+  const SPK_CIRCLE_STYLE = 'width:32px; height:32px; border-radius:50%; background:#FAFBFD; border:1px solid #DCE2EC; color:#2F4066; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; padding:0;';
+
+  // ============================================================
+  // ライティング進捗・前回の続きからマネージャー (生徒ID別完全分離・FIX-277)
+  // ============================================================
+  window.WritingResume = {
+    STORAGE_PREFIX: 'tabito_writing_resume_v1_',
+
+    getStudentScopeId() {
+      try {
+        if (window.AppAuth && typeof window.AppAuth.getCurrentUser === 'function') {
+          const u = window.AppAuth.getCurrentUser();
+          if (u && u.id) return String(u.id).trim();
+        }
+        const sid = localStorage.getItem('haku_current_student_id');
+        if (sid && String(sid).trim()) return String(sid).trim();
+      } catch (_) {}
+      return 'guest';
+    },
+
+    getStorageKey() {
+      return this.STORAGE_PREFIX + this.getStudentScopeId();
+    },
+
+    load() {
+      try {
+        const raw = localStorage.getItem(this.getStorageKey());
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    },
+
+    save(data) {
+      try {
+        localStorage.setItem(this.getStorageKey(), JSON.stringify(data || {}));
+      } catch (_) {}
+    },
+
+    _addUnique(arr, val) {
+      const list = Array.isArray(arr) ? arr.slice() : [];
+      if (!list.includes(val)) list.push(val);
+      return list;
+    },
+
+    saveKanjiDrill(level, day, wordIndex, mode, opts) {
+      const o = opts || {};
+      const data = this.load();
+      const kd = (data.kanjiDrill && typeof data.kanjiDrill === 'object') ? data.kanjiDrill : {};
+      kd.level = level || kd.level || 'N1';
+      kd.day = parseInt(day, 10) || 1;
+      kd.wordIndex = Math.max(0, parseInt(wordIndex, 10) || 0);
+      kd.mode = (mode === 'check') ? 'check' : 'practice';
+      if (!kd.practicedByKey || typeof kd.practicedByKey !== 'object') kd.practicedByKey = {};
+      if (!kd.completedDays || typeof kd.completedDays !== 'object') kd.completedDays = {};
+      const key = `${kd.level}_${kd.day}`;
+      if (typeof o.markPracticedIdx === 'number' && o.markPracticedIdx >= 0) {
+        kd.practicedByKey[key] = this._addUnique(kd.practicedByKey[key], o.markPracticedIdx);
+        const total = parseInt(o.totalWords, 10) || 10;
+        if (kd.practicedByKey[key].length >= total) {
+          kd.completedDays[kd.level] = this._addUnique(kd.completedDays[kd.level], kd.day);
+        }
+      }
+      if (o.markDayComplete) {
+        kd.completedDays[kd.level] = this._addUnique(kd.completedDays[kd.level], kd.day);
+      }
+      data.kanjiDrill = kd;
+      data.lastActivity = {
+        tab: 'kanji_drill',
+        level: kd.level,
+        day: kd.day,
+        wordIndex: kd.wordIndex,
+        mode: kd.mode,
+        wordText: o.wordText || '',
+        totalWords: parseInt(o.totalWords, 10) || 10,
+        updatedAt: Date.now()
+      };
+      this.save(data);
+      this.renderHomeBanner();
+    },
+
+    saveDailyQuiz(level, day, indexInDay, opts) {
+      const o = opts || {};
+      const data = this.load();
+      const dq = (data.dailyQuiz && typeof data.dailyQuiz === 'object') ? data.dailyQuiz : {};
+      dq.level = level || dq.level || 'N1';
+      dq.day = parseInt(day, 10) || 1;
+      dq.indexInDay = Math.max(0, parseInt(indexInDay, 10) || 0);
+      if (!dq.solvedByKey || typeof dq.solvedByKey !== 'object') dq.solvedByKey = {};
+      if (!dq.completedDays || typeof dq.completedDays !== 'object') dq.completedDays = {};
+      const key = `${dq.level}_${dq.day}`;
+      if (typeof o.markSolvedIdx === 'number' && o.markSolvedIdx >= 0) {
+        dq.solvedByKey[key] = this._addUnique(dq.solvedByKey[key], o.markSolvedIdx);
+        const total = parseInt(o.totalQuestions, 10) || 10;
+        if (dq.solvedByKey[key].length >= total) {
+          dq.completedDays[dq.level] = this._addUnique(dq.completedDays[dq.level], dq.day);
+        }
+      }
+      if (o.markDayComplete) {
+        dq.completedDays[dq.level] = this._addUnique(dq.completedDays[dq.level], dq.day);
+      }
+      data.dailyQuiz = dq;
+      data.lastActivity = {
+        tab: 'quiz',
+        level: dq.level,
+        day: dq.day,
+        indexInDay: dq.indexInDay,
+        totalQuestions: parseInt(o.totalQuestions, 10) || 10,
+        updatedAt: Date.now()
+      };
+      this.save(data);
+      this.renderHomeBanner();
+    },
+
+    saveKana(script, category, char, romaji, markPracticed) {
+      const data = this.load();
+      const kn = (data.kana && typeof data.kana === 'object') ? data.kana : {};
+      kn.script = (script === 'katakana') ? 'katakana' : 'hiragana';
+      kn.category = category || 'seion';
+      kn.char = char || (kn.script === 'katakana' ? 'ア' : 'あ');
+      kn.romaji = romaji || 'a';
+      if (!kn.practiced || typeof kn.practiced !== 'object') kn.practiced = { hiragana: [], katakana: [] };
+      if (markPracticed && kn.char) {
+        kn.practiced[kn.script] = this._addUnique(kn.practiced[kn.script], kn.char);
+      }
+      data.kana = kn;
+      data.lastActivity = {
+        tab: 'kana',
+        script: kn.script,
+        category: kn.category,
+        char: kn.char,
+        romaji: kn.romaji,
+        updatedAt: Date.now()
+      };
+      this.save(data);
+      this.renderHomeBanner();
+    },
+
+    saveKanaQuiz(script, category, mode, extractCount) {
+      const data = this.load();
+      data.kanaQuiz = {
+        script: (script === 'katakana') ? 'katakana' : 'hiragana',
+        category: category || 'all',
+        mode: mode || 'sequential',
+        extractCount: parseInt(extractCount, 10) || 10
+      };
+      data.lastActivity = {
+        tab: 'kana_quiz',
+        script: data.kanaQuiz.script,
+        category: data.kanaQuiz.category,
+        updatedAt: Date.now()
+      };
+      this.save(data);
+      this.renderHomeBanner();
+    },
+
+    saveKanjiList(level) {
+      const data = this.load();
+      data.kanjiList = { level: level || 'N1' };
+      data.lastActivity = {
+        tab: 'list',
+        level: data.kanjiList.level,
+        updatedAt: Date.now()
+      };
+      this.save(data);
+      this.renderHomeBanner();
+    },
+
+    saveKanjiPdf(level, day) {
+      const data = this.load();
+      data.kanjiPdf = { level: level || 'N1', day: parseInt(day, 10) || 1 };
+      data.lastActivity = {
+        tab: 'kanji_pdf',
+        level: data.kanjiPdf.level,
+        day: data.kanjiPdf.day,
+        updatedAt: Date.now()
+      };
+      this.save(data);
+      this.renderHomeBanner();
+    },
+
+    saveKanaPdf(script, style) {
+      const data = this.load();
+      data.kanaPdf = {
+        script: (script === 'katakana') ? 'katakana' : 'hiragana',
+        style: style || 'model'
+      };
+      data.lastActivity = {
+        tab: 'pdf',
+        script: data.kanaPdf.script,
+        style: data.kanaPdf.style,
+        updatedAt: Date.now()
+      };
+      this.save(data);
+      this.renderHomeBanner();
+    },
+
+    isDrillWordPracticed(level, day, idx) {
+      const kd = this.load().kanjiDrill;
+      const arr = kd && kd.practicedByKey && kd.practicedByKey[`${level}_${day}`];
+      return Array.isArray(arr) && arr.includes(idx);
+    },
+
+    isDrillDayCompleted(level, day) {
+      const kd = this.load().kanjiDrill;
+      const arr = kd && kd.completedDays && kd.completedDays[level];
+      return Array.isArray(arr) && arr.includes(parseInt(day, 10));
+    },
+
+    isQuizDayCompleted(level, day) {
+      const dq = this.load().dailyQuiz;
+      const arr = dq && dq.completedDays && dq.completedDays[level];
+      return Array.isArray(arr) && arr.includes(parseInt(day, 10));
+    },
+
+    isKanaPracticed(script, char) {
+      const kn = this.load().kana;
+      const sc = (script === 'katakana') ? 'katakana' : 'hiragana';
+      const arr = kn && kn.practiced && kn.practiced[sc];
+      return Array.isArray(arr) && arr.includes(char);
+    },
+
+    formatBannerTitle(act) {
+      if (!act || !act.tab) return '';
+      const isEn = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
+      if (act.tab === 'kanji_drill') {
+        if (act.mode === 'check') {
+          return isEn
+            ? `Kanji Drill · ${act.level} Day ${act.day} (Review Check)`
+            : `Kanji Drill · ${act.level} Day ${act.day}（確認問題）`;
+        }
+        const n = (parseInt(act.wordIndex, 10) || 0) + 1;
+        const tot = parseInt(act.totalWords, 10) || 10;
+        const wPart = act.wordText ? `「${act.wordText}」` : '';
+        return isEn
+          ? `Kanji Drill · ${act.level} Day ${act.day} (${n}/${tot}${wPart})`
+          : `Kanji Drill · ${act.level} Day ${act.day}（${n} / ${tot}語目${wPart}から）`;
+      }
+      if (act.tab === 'quiz') {
+        const n = (parseInt(act.indexInDay, 10) || 0) + 1;
+        const tot = parseInt(act.totalQuestions, 10) || 10;
+        return isEn
+          ? `Daily Writing Quiz · ${act.level} Day ${act.day} (Q${n}/${tot})`
+          : `Daily Writing Quiz · ${act.level} Day ${act.day}（${n} / ${tot}問目から）`;
+      }
+      if (act.tab === 'kana') {
+        const sc = act.script === 'katakana' ? 'Katakana' : 'Hiragana';
+        return `Chart & Stroke Order · ${sc}「${act.char || 'あ'}」`;
+      }
+      if (act.tab === 'kana_quiz') {
+        const sc = act.script === 'katakana' ? 'Katakana' : 'Hiragana';
+        return `Writing Quiz · ${sc}`;
+      }
+      if (act.tab === 'list') {
+        return `JLPT Kanji List · ${act.level || 'N1'}`;
+      }
+      if (act.tab === 'kanji_pdf') {
+        return `Kanji Drill Sheets (PDF) · ${act.level || 'N1'} Day ${act.day || 1}`;
+      }
+      if (act.tab === 'pdf') {
+        const sc = act.script === 'katakana' ? 'Katakana' : 'Hiragana';
+        return `Practice Sheets (PDF) · ${sc}`;
+      }
+      return '';
+    },
+
+    renderHomeBanner() {
+      const bar = document.getElementById('writing-resume-bar');
+      const titleEl = document.getElementById('writing-resume-title');
+      const btnEl = document.getElementById('writing-resume-open-btn');
+      if (!bar || !titleEl) return;
+      const data = this.load();
+      const act = data && data.lastActivity;
+      if (!act || !act.tab) {
+        bar.style.display = 'none';
+        return;
+      }
+      const isEn = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
+      titleEl.textContent = this.formatBannerTitle(act);
+      if (btnEl) btnEl.textContent = isEn ? 'Continue →' : '続きを開く →';
+      bar.style.display = 'flex';
+    },
+
+    openLastActivity() {
+      const data = this.load();
+      const act = data && data.lastActivity;
+      if (!act || !act.tab) return;
+      if (typeof window.switchWritingTab === 'function') {
+        window.switchWritingTab(act.tab, { resume: true, activity: act });
+      }
+    }
+  };
 
   // ============================================================
   // 共通 2B 鉛筆描画エンジン（テキスト板書の2B鉛筆モードと完全同一アルゴリズム）
@@ -679,13 +972,13 @@
               <div style="display:flex; flex-direction:column; gap:2px; min-width:0; flex:1;">
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <span class="kanji-stroke-badge">${strokeLabel}</span>
-                  <span style="background:#EEF2F8; color:#283655; font-weight:800; font-size:0.75rem; padding:2px 8px; border-radius:6px; border:1px solid #D9DFEA; white-space:nowrap;">${lvlBadge}</span>
+                  <span style="background:#EEF3FA; color:#435E87; font-weight:800; font-size:0.74rem; padding:2px 9px; border-radius:999px; border:1px solid #DCE2EC; white-space:nowrap;">${lvlBadge}</span>
                 </div>
-                ${headerSubStr ? `<div style="font-size:0.78rem; color:#52627A; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${headerSubStr}</div>` : ''}
+                ${headerSubStr ? `<div style="font-size:0.78rem; color:#647084; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${headerSubStr}</div>` : ''}
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              <button id="kanji-modal-mylist-btn" type="button" onclick="KanjiEngine.toggleModalMylist()" style="background:${isSavedInMylist ? '#283655' : '#EEF2F8'}; color:${isSavedInMylist ? '#FFFFFF' : '#283655'}; border:1px solid ${isSavedInMylist ? '#283655' : '#D9DFEA'}; padding:5px 10px; border-radius:8px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+              <button id="kanji-modal-mylist-btn" type="button" onclick="KanjiEngine.toggleModalMylist()" style="background:${isSavedInMylist ? '#FFFDF3' : '#FFFFFF'}; color:${isSavedInMylist ? '#8A7132' : '#2F4066'}; border:1.5px solid ${isSavedInMylist ? '#EFE0A6' : '#DCE2EC'}; padding:5px 10px; border-radius:6px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                 ${isSavedInMylist ? '★ Saved' : '☆ My List'}
               </button>
               <button class="kanji-modal-close-btn" onclick="KanjiEngine.closeStrokeModal()" aria-label="Close" title="Close">✕</button>
@@ -695,15 +988,15 @@
           <div class="kanji-modal-body" style="padding:16px 20px 24px; display:flex; flex-direction:column; align-items:stretch; gap:16px;">
             ${kObj.dailyQuizRef ? `
               <!-- Daily Kanji Writing Quiz link banner -->
-              <div style="background:#EEF2F8; border:1.5px solid #C5D2E4; border-radius:12px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-                <div style="font-size:0.82rem; color:#283655;">
-                  <span style="font-weight:800; background:#283655; color:#FFFFFF; padding:2px 7px; border-radius:5px; margin-right:4px;">Quiz Link</span>
+              <div style="background:#FAFBFD; border:1.5px solid #E5E8EE; border-radius:4px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div style="font-size:0.82rem; color:#2F4066;">
+                  <span style="font-weight:800; background:#EEF3FA; color:#435E87; padding:2px 8px; border-radius:999px; margin-right:5px;">Quiz Link</span>
                   Featured in Daily Kanji Writing Quiz
-                  <div style="font-size:0.75rem; color:#52627A; margin-top:2px;">
+                  <div style="font-size:0.75rem; color:#647084; margin-top:2px;">
                     Target word: <span style="font-weight:700; color:#1E1F26;">${kObj.dailyQuizRef.word}</span> (${kObj.dailyQuizRef.reading})
                   </div>
                 </div>
-                <button onclick="KanjiEngine.goToDailyQuiz('${kObj.dailyQuizRef.level}', ${kObj.dailyQuizRef.day}, ${kObj.dailyQuizRef.qIndex})" style="background:#283655; color:white; border:none; border-radius:8px; padding:7px 12px; font-weight:800; font-size:0.78rem; cursor:pointer; white-space:nowrap;">
+                <button onclick="KanjiEngine.goToDailyQuiz('${kObj.dailyQuizRef.level}', ${kObj.dailyQuizRef.day}, ${kObj.dailyQuizRef.qIndex})" style="background:#435E87; color:white; border:none; border-radius:6px; padding:7px 12px; font-weight:800; font-size:0.78rem; cursor:pointer; white-space:nowrap;">
                   Go to Quiz ▶
                 </button>
               </div>
@@ -824,17 +1117,17 @@
         UserProgress.removeSavedVocab(payload.word);
         if (btn) {
           btn.textContent = '☆ My List';
-          btn.style.background = '#EEF2F8';
-          btn.style.color = '#283655';
-          btn.style.borderColor = '#D9DFEA';
+          btn.style.background = '#FFFFFF';
+          btn.style.color = '#2F4066';
+          btn.style.borderColor = '#DCE2EC';
         }
       } else {
         UserProgress.addSavedVocab(payload);
         if (btn) {
           btn.textContent = '★ Saved';
-          btn.style.background = '#283655';
-          btn.style.color = '#FFFFFF';
-          btn.style.borderColor = '#283655';
+          btn.style.background = '#FFFDF3';
+          btn.style.color = '#8A7132';
+          btn.style.borderColor = '#EFE0A6';
         }
       }
       if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
@@ -1225,24 +1518,63 @@
       return (found && found.questions) || (days[0] && days[0].questions) || [];
     },
 
-    init(containerId, level = 'N1', day = 1) {
+    init(containerId, level, day, opts) {
       this.containerId = containerId;
-      this.currentLevel = level;
-      this.currentDay = day;
-      this.currentIndexInDay = 0;
+      const saved = (window.WritingResume && window.WritingResume.load().dailyQuiz) || null;
+      const useSaved = (opts && opts.resume) || (!level && !day && saved);
+      if (useSaved && saved) {
+        this.currentLevel = saved.level || level || 'N1';
+        this.currentDay = saved.day || day || 1;
+        this.currentIndexInDay = Math.max(0, parseInt(saved.indexInDay, 10) || 0);
+      } else {
+        this.currentLevel = level || (saved && saved.level) || 'N1';
+        this.currentDay = day || (saved && saved.level === this.currentLevel ? saved.day : 1) || 1;
+        this.currentIndexInDay = (saved && saved.level === this.currentLevel && saved.day === this.currentDay && !day)
+          ? Math.max(0, parseInt(saved.indexInDay, 10) || 0)
+          : 0;
+      }
+      if (typeof window.currentWritingQuizLevel !== 'undefined') {
+        window.currentWritingQuizLevel = this.currentLevel;
+      }
+      this._syncTopLevelPills();
       this.render();
+    },
+
+    _syncTopLevelPills() {
+      const quizPanel = document.getElementById('writing-tab-quiz');
+      if (!quizPanel) return;
+      quizPanel.querySelectorAll('.quiz-top-level-bar .quiz-level-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === this.currentLevel);
+      });
+    },
+
+    _persistProgress(opts) {
+      if (!window.WritingResume) return;
+      const questions = this.getCurrentDayQuestions();
+      window.WritingResume.saveDailyQuiz(this.currentLevel, this.currentDay, this.currentIndexInDay, Object.assign({
+        totalQuestions: questions.length || 10
+      }, opts || {}));
     },
 
     setLevel(level) {
       this.currentLevel = level;
-      this.currentDay = 1;
-      this.currentIndexInDay = 0;
+      const saved = (window.WritingResume && window.WritingResume.load().dailyQuiz) || null;
+      if (saved && saved.level === level && saved.day) {
+        this.currentDay = saved.day;
+        this.currentIndexInDay = Math.max(0, parseInt(saved.indexInDay, 10) || 0);
+      } else {
+        this.currentDay = 1;
+        this.currentIndexInDay = 0;
+      }
+      this._syncTopLevelPills();
+      this._persistProgress();
       this.render();
     },
 
     setDay(day) {
       this.currentDay = day;
       this.currentIndexInDay = 0;
+      this._persistProgress();
       this.render();
       // Smooth scroll active day item in sidebar
       setTimeout(() => {
@@ -1255,6 +1587,7 @@
       const questions = this.getCurrentDayQuestions();
       if (idx >= 0 && idx < questions.length) {
         this.currentIndexInDay = idx;
+        this._persistProgress();
         this.render();
       }
     },
@@ -1293,36 +1626,43 @@
 
       container.innerHTML = `
         <div class="mainichi-quiz-layout">
-          <!-- スリム縦インデックス (Day 選択) -->
+          <!-- スリム縦インデックス (Day 選択・選択中＝薄イエロー・完了＝丸チェック・途中文字なし) -->
           <div class="mainichi-day-index-sidebar">
             <div class="mainichi-day-sidebar-title">
-              <span>Day 選択</span>
-              <span style="font-size:0.72rem; color:#64748B; font-weight:700;">全${days.length}日</span>
+              <span>${this.currentLevel} · Day 選択</span>
+              <span style="font-size:0.72rem; color:#8B95A8; font-weight:700;">全${days.length}日</span>
             </div>
             <div class="mainichi-day-list" id="mainichi-day-list">
-              ${days.map(d => `
-                <button type="button" class="mainichi-day-item ${d.day === this.currentDay ? 'active' : ''}" onclick="MainichiKanjiQuiz.setDay(${d.day})">
-                  <span>${d.label}</span>
+              ${days.map(d => {
+                const isActive = (d.day === this.currentDay);
+                const isDone = !!(window.WritingResume && window.WritingResume.isQuizDayCompleted(this.currentLevel, d.day));
+                return `
+                <button type="button" class="mainichi-day-item ${isActive ? 'active' : ''} ${isDone ? 'is-done' : ''}" onclick="MainichiKanjiQuiz.setDay(${d.day})">
+                  <span class="mainichi-day-left">
+                    <span class="mainichi-day-num-circle">${(!isActive && isDone) ? '✓' : d.day}</span>
+                    <span>${d.label}</span>
+                  </span>
                   <span class="mainichi-day-badge">${d.count || d.questions.length}</span>
                 </button>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
 
-          <!-- 右側 メインカード（シンプル1枚構成） -->
+          <!-- 右側 メインカード（③バランス版） -->
           <div class="mainichi-quiz-main">
             <div class="mainichi-quiz-card" style="margin:0; max-width:100%;">
               <!-- 問題行 -->
               <div class="mainichi-question-row" style="align-items:center; margin-bottom:14px;">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1; flex-wrap:wrap;">
-                  <span style="background:#EEF2F8; color:#283655; font-size:0.76rem; font-weight:800; padding:3px 10px; border-radius:999px; flex-shrink:0;">${this.currentIndexInDay + 1} / ${questions.length}</span>
+                  <span style="background:#EEF3FA; color:#435E87; font-size:0.76rem; font-weight:800; padding:3px 10px; border-radius:999px; flex-shrink:0;">${this.currentIndexInDay + 1} / ${questions.length}</span>
                   <div class="mainichi-sentence" style="margin:0;">${sentenceHtml}</div>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                   <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanSent)}')" title="問題文を聞く" style="${SPK_CIRCLE_STYLE}">
                     ${SPK_LINE_SVG}
                   </button>
-                  <button type="button" class="mainichi-bookmark-btn ${isSaved ? 'saved' : ''}" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存 / 解除" style="font-size:0.78rem; font-weight:800; padding:5px 11px; border-radius:8px; border:1.5px solid ${isSaved ? '#F59E0B' : '#D9DFEA'}; background:${isSaved ? '#FEF3C7' : '#FFFFFF'}; color:${isSaved ? '#92400E' : '#283655'}; white-space:nowrap;">
+                  <button type="button" class="mainichi-bookmark-btn ${isSaved ? 'saved' : ''}" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存 / 解除" style="font-size:0.78rem; font-weight:800; padding:5px 11px; border-radius:6px; border:1.5px solid ${isSaved ? '#EFE0A6' : '#DCE2EC'}; background:${isSaved ? '#FFFDF3' : '#FFFFFF'}; color:${isSaved ? '#8A7132' : '#2F4066'}; white-space:nowrap;">
                     ${isSaved ? '★ 保存済' : '☆ マイリスト'}
                   </button>
                 </div>
@@ -1336,8 +1676,8 @@
               <!-- キャンバス直下アクションバー（消去・戻す ／ 解答を見る） -->
               <div class="mainichi-canvas-toolbar" style="margin-bottom:14px;">
                 <div class="mainichi-tools-left">
-                  <button type="button" onclick="MainichiKanjiQuiz.clearCanvas()" style="background:#F8FAFC; border:1.5px solid #D9DFEA; color:#52627A; padding:7px 13px; border-radius:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">消去</button>
-                  <button type="button" onclick="MainichiKanjiQuiz.undoCanvas()" style="background:#F8FAFC; border:1.5px solid #D9DFEA; color:#52627A; padding:7px 13px; border-radius:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">1画戻す</button>
+                  <button type="button" onclick="MainichiKanjiQuiz.clearCanvas()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#647084; padding:7px 13px; border-radius:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">消去</button>
+                  <button type="button" onclick="MainichiKanjiQuiz.undoCanvas()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#647084; padding:7px 13px; border-radius:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">1画戻す</button>
                 </div>
                 <button type="button" class="mainichi-btn-answer" id="mainichi-btn-answer" onclick="MainichiKanjiQuiz.toggleAnswer()" style="margin:0;">
                   解答を見る
@@ -1345,12 +1685,12 @@
               </div>
 
               <!-- 解答展開パネル（初期非表示・シンプル構成） -->
-              <div class="mainichi-answer-panel" id="mainichi-answer-panel" style="margin:0 0 14px 0; padding:16px; background:#F8FAFC; border:1.5px solid #C5D2E4; border-radius:12px;">
+              <div class="mainichi-answer-panel" id="mainichi-answer-panel" style="margin:0 0 14px 0; padding:16px; background:#FAFBFD; border:1.5px solid #E5E8EE; border-radius:4px;">
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                   <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:10px;">
                     <span class="mainichi-ans-kanji" style="font-size:2.35rem; margin-right:0;">${escapeHtmlText(q.kanji)}</span>
-                    <span style="font-size:0.98rem; font-weight:800; color:#283655;">${escapeHtmlText(cleanWord)}（${escapeHtmlText(q.reading || '')}）</span>
-                    ${q.meaning ? `<span style="font-size:0.84rem; color:#52627A; font-weight:600;">${escapeHtmlText(q.meaning)}</span>` : ''}
+                    <span style="font-size:0.98rem; font-weight:800; color:#435E87;">${escapeHtmlText(cleanWord)}（${escapeHtmlText(q.reading || '')}）</span>
+                    ${q.meaning ? `<span style="font-size:0.84rem; color:#666D7A; font-weight:600;">${escapeHtmlText(q.meaning)}</span>` : ''}
                   </div>
                   <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                     <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanWord)}')" title="単語を聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
@@ -1363,16 +1703,16 @@
                 </div>
 
                 <!-- 例文（案1完全再現: 赤下線 ＋ 丸線アイコンスピーカー ＋ 訳 ⌄ ピル） -->
-                <div class="kdrill-example-box" id="mainichi-example-box" style="margin-bottom:12px; background:#F8FAFC; border:1px solid #D9DFEA; border-radius:10px;">
+                <div class="kdrill-example-box" id="mainichi-example-box" style="margin-bottom:12px; background:#FAFBFD; border:1px solid #E5E8EE; border-radius:4px;">
                   <div class="kdrill-example-row" onclick="document.getElementById('mainichi-example-box')?.classList.toggle('open')">
                     <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1; flex-wrap:wrap;">
-                      <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:5px; flex-shrink:0;">例文</span>
+                      <span style="background:#EEF3FA; color:#435E87; font-size:0.72rem; font-weight:800; padding:2px 9px; border-radius:999px; flex-shrink:0;">例文</span>
                       <span style="font-size:0.96rem; font-weight:700; color:#1E1F26; line-height:1.65;">${formatHighlightSentence(q)}</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                       <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(cleanSent)}');" title="例文を聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
                       ${q.translation ? `
-                      <button type="button" onclick="event.stopPropagation(); document.getElementById('mainichi-example-box')?.classList.toggle('open');" style="display:inline-flex; align-items:center; gap:4px; background:#FFFFFF; border:1px solid #C5D2E4; color:#283655; padding:5px 10px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                      <button type="button" onclick="event.stopPropagation(); document.getElementById('mainichi-example-box')?.classList.toggle('open');" style="display:inline-flex; align-items:center; gap:4px; background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; padding:5px 10px; border-radius:6px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                         <span>訳</span>
                         <svg class="kdrill-example-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                       </button>
@@ -1381,7 +1721,7 @@
                   </div>
                   ${q.translation ? `
                   <div class="kdrill-example-trans">
-                    <span style="font-size:0.72rem; font-weight:800; color:#52627A; flex-shrink:0;">訳</span>
+                    <span style="font-size:0.72rem; font-weight:800; color:#647084; flex-shrink:0;">訳</span>
                     <span style="font-size:0.86rem; color:#334155; font-weight:600; line-height:1.5;">${escapeHtmlText(q.translation)}</span>
                   </div>
                   ` : ''}
@@ -1399,7 +1739,7 @@
                 <button type="button" class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.prev()" ${isFirstQ ? 'disabled' : ''}>
                   ◀ 前の問題
                 </button>
-                <span id="mainichi-toast-msg" style="font-size:0.78rem; font-weight:700; color:#52627A;">
+                <span id="mainichi-toast-msg" style="font-size:0.78rem; font-weight:700; color:#647084;">
                   ${this.currentLevel} · Day ${this.currentDay}（${this.currentIndexInDay + 1}/${questions.length}）
                 </span>
                 <button type="button" class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.next()">
@@ -1434,7 +1774,10 @@
       this.canvasHistory = [];
       Haku2BPencil.attach(cvs, {
         baseSize: 4.8,
-        strokes: this.canvasHistory
+        strokes: this.canvasHistory,
+        onStrokeEnd: () => {
+          this._persistProgress();
+        }
       });
     },
 
@@ -1494,6 +1837,11 @@
         UserProgress.addSavedVocab(this.buildMylistPayload(q));
         if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
       }
+      const isLastInDay = (this.currentIndexInDay >= questions.length - 1);
+      this._persistProgress({
+        markSolvedIdx: this.currentIndexInDay,
+        markDayComplete: isLastInDay
+      });
       this.next();
     },
 
@@ -1509,8 +1857,8 @@
           btn.classList.remove('saved');
           btn.textContent = '☆ マイリスト';
           btn.style.background = '#FFFFFF';
-          btn.style.color = '#283655';
-          btn.style.borderColor = '#D9DFEA';
+          btn.style.color = '#2F4066';
+          btn.style.borderColor = '#DCE2EC';
         }
         if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
         this.showInlineNotice(`「${q.kanji}」をマイリストから解除しました`);
@@ -1519,9 +1867,9 @@
         if (btn) {
           btn.classList.add('saved');
           btn.textContent = '★ 保存済';
-          btn.style.background = '#FEF3C7';
-          btn.style.color = '#92400E';
-          btn.style.borderColor = '#F59E0B';
+          btn.style.background = '#FFFDF3';
+          btn.style.color = '#8A7132';
+          btn.style.borderColor = '#EFE0A6';
         }
         if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
         this.showInlineNotice(`「${q.kanji}」をマイリストに保存しました`);
@@ -1534,10 +1882,13 @@
 
       if (this.currentIndexInDay < questions.length - 1) {
         this.currentIndexInDay++;
+        this._persistProgress();
         this.render();
       } else if (this.currentDay < days.length) {
+        this._persistProgress({ markDayComplete: true });
         this.setDay(this.currentDay + 1);
       } else {
+        this._persistProgress({ markDayComplete: true });
         alert("おめでとうございます！全30日分の漢字テストを修了しました！🎊");
       }
     },
@@ -1545,11 +1896,13 @@
     prev() {
       if (this.currentIndexInDay > 0) {
         this.currentIndexInDay--;
+        this._persistProgress();
         this.render();
       } else if (this.currentDay > 1) {
         this.currentDay--;
         const prevQuestions = this.getCurrentDayQuestions();
         this.currentIndexInDay = Math.max(0, prevQuestions.length - 1);
+        this._persistProgress();
         this.render();
       }
     }
@@ -1562,9 +1915,21 @@
     currentLevel: 'N1',
     currentSearch: '',
 
-    init(containerId, level = 'N1') {
+    init(containerId, level, opts) {
       this.containerId = containerId;
-      this.currentLevel = level;
+      const savedList = (window.WritingResume && window.WritingResume.load().kanjiList) || null;
+      const savedDrill = (window.WritingResume && window.WritingResume.load().kanjiDrill) || null;
+      if ((opts && opts.resume) && savedList && savedList.level) {
+        this.currentLevel = savedList.level;
+      } else if (level) {
+        this.currentLevel = level;
+      } else if (savedList && savedList.level) {
+        this.currentLevel = savedList.level;
+      } else if (savedDrill && savedDrill.level) {
+        this.currentLevel = savedDrill.level;
+      } else {
+        this.currentLevel = 'N1';
+      }
       this.render();
     },
 
@@ -1574,6 +1939,7 @@
         btnEl.parentElement.querySelectorAll('.quiz-level-pill').forEach(b => b.classList.remove('active'));
         btnEl.classList.add('active');
       }
+      if (window.WritingResume) window.WritingResume.saveKanjiList(level);
       this.render();
     },
 
@@ -1625,19 +1991,19 @@
           <input type="text" class="kanji-list-search" placeholder="漢字・よみ・意味で検索..." value="${this.currentSearch}" oninput="KanjiListEngine.onSearch(this.value)">
         </div>
 
-        <!-- 音読み・訓読みの解説ガイド (Theme A) -->
-        <div class="kanji-list-yomi-guide" style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:0.83rem; color:#334155; line-height:1.55;">
+        <!-- 音読み・訓読みの解説ガイド (③バランス版) -->
+        <div class="kanji-list-yomi-guide" style="background:#FFFFFF; border:1.5px solid #E5E8EE; border-radius:4px; padding:12px 14px; margin-bottom:14px; font-size:0.83rem; color:#334155; line-height:1.55;">
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;">
-            <div style="background:#F8FAFC; border:1px solid #EEF2F8; border-radius:8px; padding:8px 10px;">
-              <span style="font-weight:800; color:#E11D48; background:#FFF1F3; padding:2px 7px; border-radius:5px; font-size:0.75rem;">音（音読み・カタカナ）</span>
-              <div style="font-size:0.78rem; color:#52627A; margin-top:4px;">主に2文字以上の熟語で使います（例: <strong>ニチ</strong>ようび / <strong>ガク</strong>こう）</div>
+            <div style="background:#FAFBFD; border:1px solid #EEF1F6; border-radius:4px; padding:8px 10px;">
+              <span style="font-weight:800; color:#9E425D; background:#FAECF1; padding:2px 8px; border-radius:999px; font-size:0.75rem;">音（音読み・カタカナ）</span>
+              <div style="font-size:0.78rem; color:#647084; margin-top:4px;">主に2文字以上の熟語で使います（例: <strong>ニチ</strong>ようび / <strong>ガク</strong>こう）</div>
             </div>
-            <div style="background:#F8FAFC; border:1px solid #EEF2F8; border-radius:8px; padding:8px 10px;">
-              <span style="font-weight:800; color:#283655; background:#EEF2F8; padding:2px 7px; border-radius:5px; font-size:0.75rem;">訓（訓読み・ひらがな）</span>
-              <div style="font-size:0.78rem; color:#52627A; margin-top:4px;">漢字1文字や送り仮名がつく言葉で使います（例: <strong>ひ</strong> / <strong>まな</strong>ぶ）</div>
+            <div style="background:#FAFBFD; border:1px solid #EEF1F6; border-radius:4px; padding:8px 10px;">
+              <span style="font-weight:800; color:#43587D; background:#EDF1F9; padding:2px 8px; border-radius:999px; font-size:0.75rem;">訓（訓読み・ひらがな）</span>
+              <div style="font-size:0.78rem; color:#647084; margin-top:4px;">漢字1文字や送り仮名がつく言葉で使います（例: <strong>ひ</strong> / <strong>まな</strong>ぶ）</div>
             </div>
           </div>
-          <div style="font-size:0.76rem; color:#52627A; margin-top:7px;">
+          <div style="font-size:0.76rem; color:#647084; margin-top:7px;">
             漢字をタップすると、書き順アニメーション（ローズ×濃紺）・なぞり練習・レベル別例文が見られます。
           </div>
         </div>
@@ -1750,32 +2116,65 @@
       return (found && found.questions) || (days[0] && days[0].questions) || [];
     },
 
-    init(containerId = 'kanji-drill-container', level, day) {
+    init(containerId = 'kanji-drill-container', level, day, opts) {
       this.containerId = containerId;
-      if (level && level !== this.currentLevel) {
+      const saved = (window.WritingResume && window.WritingResume.load().kanjiDrill) || null;
+      const useSaved = (opts && opts.resume) || (!level && !day && saved);
+      if (useSaved && saved) {
+        this.currentLevel = saved.level || level || 'N1';
+        this.currentDay = saved.day || day || 1;
+        this.currentWordIndex = Math.max(0, parseInt(saved.wordIndex, 10) || 0);
+        this.currentMode = (saved.mode === 'check') ? 'check' : 'practice';
+        this.isTranslationOpen = false;
+        this.checkRevealed = {};
+      } else if (level && level !== this.currentLevel) {
         this.currentLevel = level;
         this.currentDay = day || 1;
         this.currentWordIndex = 0;
+        this.currentMode = 'practice';
         this.isTranslationOpen = false;
         this.checkRevealed = {};
       } else if (day) {
         this.currentDay = day;
         this.currentWordIndex = 0;
+        this.currentMode = 'practice';
         this.isTranslationOpen = false;
         this.checkRevealed = {};
+      }
+      if (typeof window.currentWritingQuizLevel !== 'undefined') {
+        window.currentWritingQuizLevel = this.currentLevel;
       }
       this.render();
     },
 
+    _persistProgress(opts) {
+      if (!window.WritingResume) return;
+      const questions = this.getCurrentDayQuestions();
+      const q = questions[this.currentWordIndex] || null;
+      window.WritingResume.saveKanjiDrill(this.currentLevel, this.currentDay, this.currentWordIndex, this.currentMode, Object.assign({
+        wordText: q ? (q.fullWord || q.kanji || '') : '',
+        totalWords: questions.length || 10
+      }, opts || {}));
+    },
+
     setLevel(level) {
       this.currentLevel = level;
-      this.currentDay = 1;
-      this.currentWordIndex = 0;
+      const saved = (window.WritingResume && window.WritingResume.load().kanjiDrill) || null;
+      if (saved && saved.level === level && saved.day) {
+        this.currentDay = saved.day;
+        this.currentWordIndex = Math.max(0, parseInt(saved.wordIndex, 10) || 0);
+        this.currentMode = (saved.mode === 'check') ? 'check' : 'practice';
+      } else {
+        this.currentDay = 1;
+        this.currentWordIndex = 0;
+        this.currentMode = 'practice';
+      }
       this.isTranslationOpen = false;
       this.checkRevealed = {};
       if (typeof window.currentWritingQuizLevel !== 'undefined') {
         window.currentWritingQuizLevel = level;
       }
+      this._persistProgress();
       this.render();
     },
 
@@ -1785,8 +2184,10 @@
       const clamped = Math.max(1, Math.min(maxDay, parseInt(dayNum, 10) || 1));
       this.currentDay = clamped;
       this.currentWordIndex = 0;
+      this.currentMode = 'practice';
       this.isTranslationOpen = false;
       this.checkRevealed = {};
+      this._persistProgress();
       this.render();
     },
 
@@ -1796,6 +2197,7 @@
         this.currentMode = 'practice';
         this.currentWordIndex = idx;
         this.isTranslationOpen = false;
+        this._persistProgress();
         this.render();
       }
     },
@@ -1808,15 +2210,19 @@
 
     nextWord() {
       const questions = this.getCurrentDayQuestions();
+      const finishedIdx = this.currentWordIndex;
       if (this.currentWordIndex < questions.length - 1) {
+        this._persistProgress({ markPracticedIdx: finishedIdx });
         this.setWord(this.currentWordIndex + 1);
       } else {
+        this._persistProgress({ markPracticedIdx: finishedIdx, markDayComplete: true });
         this.setMode('check');
       }
     },
 
     setMode(mode) {
       this.currentMode = (mode === 'check') ? 'check' : 'practice';
+      this._persistProgress();
       this.render();
     },
 
@@ -1853,16 +2259,16 @@
         if (btn) {
           btn.textContent = '☆ マイリスト';
           btn.style.background = '#FFFFFF';
-          btn.style.color = '#283655';
-          btn.style.borderColor = '#D9DFEA';
+          btn.style.color = '#2F4066';
+          btn.style.borderColor = '#DCE2EC';
         }
       } else {
         UserProgress.addSavedVocab(this.buildMylistPayload(q));
         if (btn) {
           btn.textContent = '★ マイリスト済';
-          btn.style.background = '#FEF3C7';
-          btn.style.color = '#92400E';
-          btn.style.borderColor = '#F59E0B';
+          btn.style.background = '#FFFDF3';
+          btn.style.color = '#8A7132';
+          btn.style.borderColor = '#EFE0A6';
         }
       }
       if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
@@ -1983,7 +2389,7 @@
 
       const maxDay = days[days.length - 1].day;
       const topBarHtml = `
-        <div style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:14px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div style="background:#FFFFFF; border:1.5px solid #E5E8EE; border-radius:4px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <div class="quiz-level-pills">
               ${['N1', 'N2', 'N3', 'N4', 'N5'].map(lvl => `
@@ -1993,15 +2399,18 @@
 
             <div style="display:inline-flex; align-items:center; gap:4px;">
               <button type="button" class="kana-step-nav-btn" onclick="KanjiDrillEngine.setDay(${this.currentDay - 1})" ${this.currentDay <= 1 ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} title="前のDay">‹</button>
-              <select onchange="KanjiDrillEngine.setDay(this.value)" style="padding:6px 10px; border-radius:8px; border:1.5px solid #D9DFEA; background:#F8FAFC; color:#1E1F26; font-weight:800; font-size:0.82rem; cursor:pointer;">
-                ${days.map(d => `<option value="${d.day}" ${d.day === this.currentDay ? 'selected' : ''}>${d.label}（${d.count || d.questions.length}語）</option>`).join('')}
+              <select onchange="KanjiDrillEngine.setDay(this.value)" style="padding:6px 10px; border-radius:4px; border:1px solid #DCE2EC; background:#FFFFFF; color:#1E1F26; font-weight:800; font-size:0.82rem; cursor:pointer;">
+                ${days.map(d => {
+                  const done = !!(window.WritingResume && window.WritingResume.isDrillDayCompleted(this.currentLevel, d.day));
+                  return `<option value="${d.day}" ${d.day === this.currentDay ? 'selected' : ''}>${done ? '✓ ' : ''}${d.label}（${d.count || d.questions.length}語）</option>`;
+                }).join('')}
               </select>
               <button type="button" class="kana-step-nav-btn" onclick="KanjiDrillEngine.setDay(${this.currentDay + 1})" ${this.currentDay >= maxDay ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} title="次のDay">›</button>
             </div>
           </div>
 
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" onclick="KanjiDrillEngine.openPdfForCurrentDay()" style="background:#EEF2F8; color:#283655; border:1.5px solid #C5D2E4; padding:6px 12px; border-radius:8px; font-size:0.8rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+            <button type="button" onclick="KanjiDrillEngine.openPdfForCurrentDay()" style="background:#FAFBFD; color:#2F4066; border:1px solid #DCE2EC; padding:6px 12px; border-radius:6px; font-size:0.8rem; font-weight:800; cursor:pointer; white-space:nowrap;">
               PDFプリント →
             </button>
           </div>
@@ -2023,6 +2432,11 @@
               canvas: el,
               isCheck: el.classList.contains('kdrill-check-canvas')
             });
+            if (!el.classList.contains('kdrill-check-canvas')) {
+              this._persistProgress({ markPracticedIdx: this.currentWordIndex });
+            } else {
+              this._persistProgress();
+            }
           });
         });
       });
@@ -2036,14 +2450,18 @@
             const w = item.fullWord || item.kanji || '';
             const labelText = isCheckActive ? (item.reading || '•••') : w;
             const active = (!isCheckActive && idx === this.currentWordIndex);
+            const practiced = !!(window.WritingResume && window.WritingResume.isDrillWordPracticed(this.currentLevel, this.currentDay, idx));
+            const borderCol = active ? '#EFE0A6' : (practiced ? '#B0DCEA' : '#E5E8EE');
+            const bgCol = active ? '#FFFDF3' : (practiced ? '#E6F5F9' : '#FFFFFF');
+            const txtCol = active ? '#8A7132' : (practiced ? '#187E96' : (isCheckActive ? '#647084' : '#1E1F26'));
             return `
-              <button type="button" onclick="KanjiDrillEngine.setWord(${idx})" title="${isCheckActive ? 'クリックしてドリル練習に戻る' : ''}" style="flex-shrink:0; padding:5px 10px; border-radius:9px; border:1.5px solid ${active ? '#283655' : '#D9DFEA'}; background:${active ? '#283655' : '#FFFFFF'}; color:${active ? '#FFFFFF' : (isCheckActive ? '#52627A' : '#1E1F26')}; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.14s;">
-                <span style="font-size:0.72rem; font-weight:800; opacity:${active ? '0.85' : '0.55'};">${idx + 1}.</span>
+              <button type="button" onclick="KanjiDrillEngine.setWord(${idx})" title="${isCheckActive ? 'クリックしてドリル練習に戻る' : ''}" style="flex-shrink:0; padding:5px 11px; border-radius:999px; border:1.5px solid ${borderCol}; background:${bgCol}; color:${txtCol}; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.14s;">
+                <span style="font-size:0.72rem; font-weight:800; opacity:${active || practiced ? '1' : '0.6'};">${(!active && practiced) ? '✓' : (idx + 1) + '.'}</span>
                 <span style="font-family:'Klee One',serif; font-weight:400; font-size:${isCheckActive ? '0.88rem' : '0.94rem'};">${escapeHtmlText(labelText)}</span>
               </button>
             `;
           }).join('')}
-          <button type="button" id="kdrill-strip-check-btn" onclick="KanjiDrillEngine.setMode('check')" style="flex-shrink:0; padding:5px 13px; border-radius:9px; border:1.5px solid ${isCheckActive ? '#0F6B7D' : '#8ECDD9'}; background:${isCheckActive ? '#0F6B7D' : '#EDF7F9'}; color:${isCheckActive ? '#FFFFFF' : '#0F6B7D'}; font-size:0.84rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:all 0.14s;">
+          <button type="button" id="kdrill-strip-check-btn" onclick="KanjiDrillEngine.setMode('check')" style="flex-shrink:0; padding:5px 13px; border-radius:999px; border:1.5px solid ${isCheckActive ? '#EFE0A6' : '#8ECDD9'}; background:${isCheckActive ? '#FFFDF3' : '#EDF7F9'}; color:${isCheckActive ? '#8A7132' : '#0F6B7D'}; font-size:0.82rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:all 0.14s;">
             確認問題
           </button>
         </div>
@@ -2072,20 +2490,20 @@
               const cid = `kdrill-cvs-${rowType}-${this.currentWordIndex}-${cIdx}`;
               if (rowType === 'model') {
                 return `
-                  <div class="kdrill-sq" style="width:${sqSize}px; height:${sqSize}px; border:1.8px solid #475569; border-radius:8px;">
+                  <div class="kdrill-sq" style="width:${sqSize}px; height:${sqSize}px; border:1.5px solid #2F4066; border-radius:2px;">
                     <span style="position:relative; z-index:2; font-family:'Klee One',serif; font-weight:400; font-size:${glyphPx}px; color:#1E1F26; line-height:1;">${escapeHtmlText(ch)}</span>
                   </div>
                 `;
               } else if (rowType === 'trace') {
                 return `
-                  <div class="kdrill-sq" style="width:${sqSize}px; height:${sqSize}px; border:1.5px solid #94A3B8; border-radius:8px; overflow:hidden;">
+                  <div class="kdrill-sq" style="width:${sqSize}px; height:${sqSize}px; border:1.5px solid #CBD3DF; border-radius:2px; overflow:hidden;">
                     <span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:1; font-family:'Klee One',serif; font-weight:400; font-size:${glyphPx}px; color:rgba(30,31,38,0.22); line-height:1; pointer-events:none; user-select:none;">${escapeHtmlText(ch)}</span>
                     <canvas id="${cid}" class="kdrill-draw-canvas kdrill-row-trace" style="position:relative; z-index:2; width:${sqSize}px; height:${sqSize}px; touch-action:none; cursor:crosshair; display:block;"></canvas>
                   </div>
                 `;
               } else {
                 return `
-                  <div class="kdrill-sq" style="width:${sqSize}px; height:${sqSize}px; border:1.5px solid #94A3B8; border-radius:8px; overflow:hidden;">
+                  <div class="kdrill-sq" style="width:${sqSize}px; height:${sqSize}px; border:1.5px solid #CBD3DF; border-radius:2px; overflow:hidden;">
                     <canvas id="${cid}" class="kdrill-draw-canvas kdrill-row-blank" style="position:relative; z-index:2; width:${sqSize}px; height:${sqSize}px; touch-action:none; cursor:crosshair; display:block;"></canvas>
                   </div>
                 `;
@@ -2096,24 +2514,24 @@
       };
 
       return `
-        <div style="background:#FFFFFF; border:1.5px solid #D9DFEA; border-radius:14px; padding:18px 20px; box-shadow:0 2px 10px rgba(30,31,38,0.04);">
+        <div style="background:#FFFFFF; border:1.5px solid #E5E8EE; border-radius:4px; padding:18px 20px;">
           <!-- 熟語ヘッダー -->
-          <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid #EEF2F8;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid #EEF1F6;">
             <div style="display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0;">
-              <span style="background:#EEF2F8; color:#283655; font-size:0.74rem; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap;">${this.currentLevel} Day ${this.currentDay}・${this.currentWordIndex + 1}/${questions.length}</span>
+              <span style="background:#EEF3FA; color:#435E87; font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:999px; white-space:nowrap;">${this.currentLevel} Day ${this.currentDay}・${this.currentWordIndex + 1}/${questions.length}</span>
               <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:8px;">
                 <span style="font-family:'Klee One',serif; font-weight:400; font-size:1.95rem; color:#1E1F26; line-height:1.15;">${escapeHtmlText(wordText)}</span>
-                <span style="font-size:0.94rem; font-weight:700; color:#283655;">${escapeHtmlText(q.reading || '')}</span>
-                ${q.meaning ? `<span style="font-size:0.84rem; color:#52627A; font-weight:600;">— ${escapeHtmlText(q.meaning)}</span>` : ''}
+                <span style="font-size:0.94rem; font-weight:700; color:#435E87;">${escapeHtmlText(q.reading || '')}</span>
+                ${q.meaning ? `<span style="font-size:0.84rem; color:#666D7A; font-weight:600;">— ${escapeHtmlText(q.meaning)}</span>` : ''}
               </div>
             </div>
 
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" onclick="playGoogleTTS('${escapeJsStr(wordText)}')" title="発音を聞く" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; border-radius:8px; padding:6px 11px; font-size:0.82rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${SPK_LINE_SVG} 発音</button>
+              <button type="button" onclick="playGoogleTTS('${escapeJsStr(wordText)}')" title="発音を聞く" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#2F4066; border-radius:6px; padding:6px 11px; font-size:0.82rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">${SPK_LINE_SVG} 発音</button>
               ${kanjiChars.slice(0, 3).map(kc => `
-                <button type="button" onclick="KanjiEngine.openStrokeModal('${escapeJsStr(kc)}')" style="background:#FFFFFF; border:1px solid #C5D2E4; color:#283655; border-radius:8px; padding:6px 10px; font-size:0.8rem; font-weight:700; cursor:pointer;">「${escapeHtmlText(kc)}」の筆順</button>
+                <button type="button" onclick="KanjiEngine.openStrokeModal('${escapeJsStr(kc)}')" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; border-radius:6px; padding:6px 10px; font-size:0.8rem; font-weight:700; cursor:pointer;">「${escapeHtmlText(kc)}」の筆順</button>
               `).join('')}
-              <button type="button" id="kdrill-mylist-btn" onclick="KanjiDrillEngine.toggleMylist()" style="background:${isSaved ? '#FEF3C7' : '#FFFFFF'}; color:${isSaved ? '#92400E' : '#283655'}; border:1.5px solid ${isSaved ? '#F59E0B' : '#D9DFEA'}; border-radius:8px; padding:5px 11px; font-size:0.8rem; font-weight:800; cursor:pointer;">
+              <button type="button" id="kdrill-mylist-btn" onclick="KanjiDrillEngine.toggleMylist()" style="background:${isSaved ? '#FFFDF3' : '#FFFFFF'}; color:${isSaved ? '#8A7132' : '#2F4066'}; border:1.5px solid ${isSaved ? '#EFE0A6' : '#DCE2EC'}; border-radius:6px; padding:5px 11px; font-size:0.8rem; font-weight:800; cursor:pointer;">
                 ${isSaved ? '★ マイリスト済' : '☆ マイリスト'}
               </button>
             </div>
@@ -2123,13 +2541,13 @@
           <div class="kdrill-example-box ${this.isTranslationOpen ? 'open' : ''}" id="kdrill-example-box">
             <div class="kdrill-example-row" onclick="KanjiDrillEngine.toggleTranslation()">
               <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1; flex-wrap:wrap;">
-                <span style="background:#EEF2F8; color:#283655; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:5px; flex-shrink:0;">例文</span>
+                <span style="background:#EEF3FA; color:#435E87; font-size:0.72rem; font-weight:800; padding:2px 9px; border-radius:999px; flex-shrink:0;">例文</span>
                 <span style="font-size:0.98rem; font-weight:700; color:#1E1F26; line-height:1.65;">${formatHighlightSentence(q)}</span>
               </div>
               <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                 <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(fullSent)}');" title="例文の音声を聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
                 ${q.translation ? `
-                <button type="button" onclick="event.stopPropagation(); KanjiDrillEngine.toggleTranslation();" style="display:inline-flex; align-items:center; gap:4px; background:#FFFFFF; border:1px solid #C5D2E4; color:#283655; padding:5px 10px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                <button type="button" onclick="event.stopPropagation(); KanjiDrillEngine.toggleTranslation();" style="display:inline-flex; align-items:center; gap:4px; background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; padding:5px 10px; border-radius:6px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                   <span>訳</span>
                   <svg class="kdrill-example-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
@@ -2138,7 +2556,7 @@
             </div>
             ${q.translation ? `
             <div class="kdrill-example-trans">
-              <span style="font-size:0.72rem; font-weight:800; color:#52627A; flex-shrink:0;">訳</span>
+              <span style="font-size:0.72rem; font-weight:800; color:#647084; flex-shrink:0;">訳</span>
               <span style="font-size:0.86rem; color:#334155; font-weight:600; line-height:1.5;">${escapeHtmlText(q.translation)}</span>
             </div>
             ` : ''}
@@ -2148,42 +2566,42 @@
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
               <div style="width:106px; flex-shrink:0;">
-                <div style="font-size:0.78rem; font-weight:800; color:#283655;">1. お手本</div>
-                <div style="font-size:0.7rem; color:#64748B;">形をよく見る</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#1E1F26;">1. お手本</div>
+                <div style="font-size:0.7rem; color:#8B95A8;">形をよく見る</div>
               </div>
               ${renderRowSquares('model')}
             </div>
 
-            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:10px; border-top:1px dashed #E5EAF2;">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:10px; border-top:1px solid #F0F2F6;">
               <div style="width:106px; flex-shrink:0;">
-                <div style="font-size:0.78rem; font-weight:800; color:#283655;">2. なぞって書く</div>
-                <div style="font-size:0.7rem; color:#64748B;">うすい字をなぞる</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#1E1F26;">2. なぞって書く</div>
+                <div style="font-size:0.7rem; color:#8B95A8;">うすい字をなぞる</div>
               </div>
               ${renderRowSquares('trace')}
             </div>
 
-            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:10px; border-top:1px dashed #E5EAF2;">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:10px; border-top:1px solid #F0F2F6;">
               <div style="width:106px; flex-shrink:0;">
-                <div style="font-size:0.78rem; font-weight:800; color:#283655;">3. じぶんで書く</div>
-                <div style="font-size:0.7rem; color:#64748B;">見ないで書いてみる</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#1E1F26;">3. じぶんで書く</div>
+                <div style="font-size:0.7rem; color:#8B95A8;">見ないで書いてみる</div>
               </div>
               ${renderRowSquares('blank')}
             </div>
           </div>
 
           <!-- 下部アクションバー -->
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid #EEF2F8;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid #EEF1F6;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <button type="button" id="kdrill-undo-btn" onclick="KanjiDrillEngine.undoLastStroke()" style="background:#FFFFFF; border:1.5px solid #C5D2E4; color:#283655; padding:8px 14px; border-radius:9px; font-size:0.82rem; font-weight:800; cursor:pointer;">
+              <button type="button" id="kdrill-undo-btn" onclick="KanjiDrillEngine.undoLastStroke()" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; padding:8px 14px; border-radius:6px; font-size:0.82rem; font-weight:800; cursor:pointer;">
                 ↩ 1画戻る
               </button>
-              <button type="button" onclick="KanjiDrillEngine.clearAllCanvases()" style="background:#F8FAFC; border:1.5px solid #D9DFEA; color:#52627A; padding:8px 14px; border-radius:9px; font-size:0.82rem; font-weight:700; cursor:pointer;">
+              <button type="button" onclick="KanjiDrillEngine.clearAllCanvases()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#647084; padding:8px 14px; border-radius:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">
                 ✕ ぜんぶ消去
               </button>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <button type="button" class="mainichi-nav-btn" onclick="KanjiDrillEngine.prevWord()" ${this.currentWordIndex <= 0 ? 'disabled' : ''}>◀ 前の語</button>
-              <button type="button" onclick="KanjiDrillEngine.nextWord()" style="background:${this.currentWordIndex < questions.length - 1 ? '#283655' : '#0F6B7D'}; color:#FFFFFF; border:none; padding:9px 18px; border-radius:9px; font-size:0.84rem; font-weight:800; cursor:pointer;">
+              <button type="button" onclick="KanjiDrillEngine.nextWord()" style="background:${this.currentWordIndex < questions.length - 1 ? '#435E87' : '#0F6B7D'}; color:#FFFFFF; border:none; padding:9px 18px; border-radius:6px; font-size:0.84rem; font-weight:800; cursor:pointer;">
                 ${this.currentWordIndex < questions.length - 1 ? '次の語 ▶' : '確認問題へ →'}
               </button>
             </div>
@@ -2194,17 +2612,17 @@
 
     renderCheckMode(questions) {
       return `
-        <div id="kdrill-check-section" style="background:#FFFFFF; border:1.5px solid #D9DFEA; border-radius:14px; padding:16px 18px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #EEF2F8;">
+        <div id="kdrill-check-section" style="background:#FFFFFF; border:1.5px solid #E5E8EE; border-radius:4px; padding:16px 18px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #EEF1F6;">
             <div>
               <div style="font-weight:800; font-size:0.98rem; color:#1E1F26;">【${this.currentLevel}】Day ${this.currentDay} 確認問題（全${questions.length}問）</div>
-              <div style="font-size:0.78rem; color:#52627A; margin-top:2px;">赤線のカタカナを漢字で書いてから「答えを見る」で確認しましょう</div>
+              <div style="font-size:0.78rem; color:#647084; margin-top:2px;">赤線のカタカナを漢字で書いてから「答えを見る」で確認しましょう</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" onclick="KanjiDrillEngine.setAllCheckAnswers(true)" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:6px 11px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">すべて答えを見る</button>
-              <button type="button" onclick="KanjiDrillEngine.setAllCheckAnswers(false)" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; padding:6px 11px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">すべて隠す</button>
-              <button type="button" onclick="KanjiDrillEngine.clearAllCanvases()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; padding:6px 11px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer;">✕ ぜんぶ消去</button>
-              <button type="button" onclick="KanjiDrillEngine.openDailyQuizForCurrentDay()" style="background:#283655; color:#FFFFFF; border:none; padding:6px 12px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer;">毎日テストへ →</button>
+              <button type="button" onclick="KanjiDrillEngine.setAllCheckAnswers(true)" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#2F4066; padding:6px 11px; border-radius:6px; font-size:0.78rem; font-weight:700; cursor:pointer;">すべて答えを見る</button>
+              <button type="button" onclick="KanjiDrillEngine.setAllCheckAnswers(false)" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#647084; padding:6px 11px; border-radius:6px; font-size:0.78rem; font-weight:700; cursor:pointer;">すべて隠す</button>
+              <button type="button" onclick="KanjiDrillEngine.clearAllCanvases()" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#647084; padding:6px 11px; border-radius:6px; font-size:0.78rem; font-weight:700; cursor:pointer;">✕ ぜんぶ消去</button>
+              <button type="button" onclick="KanjiDrillEngine.openDailyQuizForCurrentDay()" style="background:#435E87; color:#FFFFFF; border:none; padding:6px 12px; border-radius:6px; font-size:0.78rem; font-weight:800; cursor:pointer;">毎日テストへ →</button>
             </div>
           </div>
 
@@ -2218,16 +2636,16 @@
               const fullSent = (q.fullSentence || '').trim();
               const isOpen = !!this.checkRevealed[idx];
               return `
-                <div style="background:#F8FAFC; border:1px solid #D9DFEA; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
+                <div style="background:#FAFBFD; border:1px solid #E5E8EE; border-radius:4px; padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
                   <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
                     <div style="font-size:1.05rem; font-weight:600; color:#1E1F26; line-height:1.55;">
-                      <span style="font-weight:800; color:#283655; margin-right:6px;">${idx + 1}.</span>${sentenceHtml}
+                      <span style="font-weight:800; color:#435E87; margin-right:6px;">${idx + 1}.</span>${sentenceHtml}
                     </div>
                     <div style="display:flex; align-items:center; gap:6px;">
                       <button type="button" onclick="playGoogleTTS('${escapeJsStr(fullSent)}')" title="聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
-                      <button type="button" onclick="KanjiDrillEngine.undoCheckStroke(${idx})" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; border-radius:7px; padding:4px 9px; font-size:0.76rem; font-weight:700; cursor:pointer;">↩ 1画戻る</button>
-                      <button type="button" onclick="KanjiDrillEngine.clearCanvasBySelector('.kdrill-check-q-${idx}')" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; border-radius:7px; padding:4px 9px; font-size:0.76rem; font-weight:700; cursor:pointer;">消去</button>
-                      <button type="button" id="kdrill-check-btn-${idx}" onclick="KanjiDrillEngine.toggleCheckAnswer(${idx})" style="background:#283655; color:#FFFFFF; border:none; border-radius:7px; padding:5px 12px; font-size:0.78rem; font-weight:800; cursor:pointer;">
+                      <button type="button" onclick="KanjiDrillEngine.undoCheckStroke(${idx})" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; border-radius:6px; padding:4px 9px; font-size:0.76rem; font-weight:700; cursor:pointer;">↩ 1画戻る</button>
+                      <button type="button" onclick="KanjiDrillEngine.clearCanvasBySelector('.kdrill-check-q-${idx}')" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#647084; border-radius:6px; padding:4px 9px; font-size:0.76rem; font-weight:700; cursor:pointer;">消去</button>
+                      <button type="button" id="kdrill-check-btn-${idx}" onclick="KanjiDrillEngine.toggleCheckAnswer(${idx})" style="background:#435E87; color:#FFFFFF; border:none; border-radius:6px; padding:5px 12px; font-size:0.78rem; font-weight:800; cursor:pointer;">
                         ${isOpen ? '答えを隠す' : '答えを見る'}
                       </button>
                     </div>
@@ -2236,20 +2654,20 @@
                   <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
                       ${targetKanjiChars.map(() => `
-                        <div class="kdrill-sq" style="width:68px; height:68px; border:1.5px solid #94A3B8; border-radius:8px; overflow:hidden; background:#FFFFFF;">
+                        <div class="kdrill-sq" style="width:68px; height:68px; border:1.5px solid #CBD3DF; border-radius:2px; overflow:hidden; background:#FFFFFF;">
                           <canvas class="kdrill-draw-canvas kdrill-check-canvas kdrill-check-q-${idx}" style="position:relative; z-index:2; width:68px; height:68px; touch-action:none; cursor:crosshair; display:block;"></canvas>
                         </div>
                       `).join('')}
                     </div>
 
-                    <div id="kdrill-check-ans-${idx}" style="display:${isOpen ? 'flex' : 'none'}; align-items:center; gap:10px; flex-wrap:wrap; background:#FFFFFF; border:1.5px solid #C5D2E4; border-radius:10px; padding:8px 14px;">
+                    <div id="kdrill-check-ans-${idx}" style="display:${isOpen ? 'flex' : 'none'}; align-items:center; gap:10px; flex-wrap:wrap; background:#FFFFFF; border:1.5px solid #E5E8EE; border-radius:4px; padding:8px 14px;">
                       <span style="font-family:'Klee One',serif; font-weight:400; font-size:1.7rem; color:#1E1F26; line-height:1;">${escapeHtmlText(q.kanji)}</span>
                       <div style="display:flex; flex-direction:column; gap:2px;">
-                        <span style="font-size:0.82rem; font-weight:800; color:#283655;">${escapeHtmlText(q.fullWord || q.kanji)}（${escapeHtmlText(q.reading || '')}）</span>
-                        ${q.meaning ? `<span style="font-size:0.76rem; color:#52627A;">${escapeHtmlText(q.meaning)}</span>` : ''}
+                        <span style="font-size:0.82rem; font-weight:800; color:#435E87;">${escapeHtmlText(q.fullWord || q.kanji)}（${escapeHtmlText(q.reading || '')}）</span>
+                        ${q.meaning ? `<span style="font-size:0.76rem; color:#647084;">${escapeHtmlText(q.meaning)}</span>` : ''}
                       </div>
                       ${extractKanjiChars(q.kanji)[0] ? `
-                        <button type="button" onclick="KanjiEngine.openStrokeModal('${escapeJsStr(extractKanjiChars(q.kanji)[0])}')" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; border-radius:7px; padding:4px 9px; font-size:0.75rem; font-weight:700; cursor:pointer;">筆順</button>
+                        <button type="button" onclick="KanjiEngine.openStrokeModal('${escapeJsStr(extractKanjiChars(q.kanji)[0])}')" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#2F4066; border-radius:6px; padding:4px 9px; font-size:0.75rem; font-weight:700; cursor:pointer;">筆順</button>
                       ` : ''}
                     </div>
                   </div>
@@ -2363,14 +2781,23 @@
       return (found && found.questions) || (days[0] && days[0].questions) || [];
     },
 
-    init(containerId = 'kanji-drill-pdf-container', level, day) {
+    init(containerId = 'kanji-drill-pdf-container', level, day, opts) {
       this.containerId = containerId;
       ensureKanjiDrillPdfStyles();
-      if (level && level !== this.currentLevel) {
+      const savedPdf = (window.WritingResume && window.WritingResume.load().kanjiPdf) || null;
+      const savedDrill = (window.WritingResume && window.WritingResume.load().kanjiDrill) || null;
+      if ((opts && opts.resume) && savedPdf) {
+        this.currentLevel = savedPdf.level || 'N1';
+        this.currentDay = savedPdf.day || 1;
+      } else if (level && level !== this.currentLevel) {
         this.currentLevel = level;
         this.currentDay = day || 1;
       } else if (day) {
         this.currentDay = day;
+      } else if (!level && !day && (savedPdf || savedDrill)) {
+        const src = savedPdf || savedDrill;
+        if (src.level) this.currentLevel = src.level;
+        if (src.day) this.currentDay = src.day;
       }
       this.render();
     },
@@ -2381,6 +2808,7 @@
       if (typeof window.currentWritingQuizLevel !== 'undefined') {
         window.currentWritingQuizLevel = level;
       }
+      if (window.WritingResume) window.WritingResume.saveKanjiPdf(this.currentLevel, this.currentDay);
       this.render();
     },
 
@@ -2388,6 +2816,7 @@
       const days = this.getDays();
       const maxDay = days.length ? days[days.length - 1].day : 1;
       this.currentDay = Math.max(1, Math.min(maxDay, parseInt(dayNum, 10) || 1));
+      if (window.WritingResume) window.WritingResume.saveKanjiPdf(this.currentLevel, this.currentDay);
       this.render();
     },
 
@@ -2416,25 +2845,25 @@
               </div>
             </div>
 
-            <div style="border-top:1px solid #EEF2F8; padding-top:10px;">
+            <div style="border-top:1px solid #EEF1F6; padding-top:10px;">
               <div class="pdf-slim-sec-title">Day 選択</div>
-              <select onchange="KanjiDrillPdfEngine.setDay(this.value)" style="width:100%; padding:7px 8px; border-radius:8px; border:1.5px solid #D9DFEA; background:#F8FAFC; color:#1E1F26; font-weight:800; font-size:0.8rem; cursor:pointer; margin-bottom:6px;">
+              <select onchange="KanjiDrillPdfEngine.setDay(this.value)" style="width:100%; padding:7px 8px; border-radius:4px; border:1px solid #DCE2EC; background:#FFFFFF; color:#1E1F26; font-weight:800; font-size:0.8rem; cursor:pointer; margin-bottom:6px;">
                 ${days.map(d => `<option value="${d.day}" ${d.day === this.currentDay ? 'selected' : ''}>${d.label} (${d.count || d.questions.length}語)</option>`).join('')}
               </select>
               <div style="display:flex; gap:4px;">
-                <button type="button" onclick="KanjiDrillPdfEngine.setDay(${this.currentDay - 1})" ${this.currentDay <= 1 ? 'disabled style="opacity:0.4; cursor:not-allowed; flex:1; padding:5px; border-radius:7px; border:1px solid #D9DFEA; background:#FFFFFF; color:#52627A; font-weight:800; font-size:0.75rem;"' : 'style="flex:1; padding:5px; border-radius:7px; border:1px solid #D9DFEA; background:#FFFFFF; color:#283655; font-weight:800; font-size:0.75rem; cursor:pointer;"'}>◀ 前</button>
-                <button type="button" onclick="KanjiDrillPdfEngine.setDay(${this.currentDay + 1})" ${this.currentDay >= maxDay ? 'disabled style="opacity:0.4; cursor:not-allowed; flex:1; padding:5px; border-radius:7px; border:1px solid #D9DFEA; background:#FFFFFF; color:#52627A; font-weight:800; font-size:0.75rem;"' : 'style="flex:1; padding:5px; border-radius:7px; border:1px solid #D9DFEA; background:#FFFFFF; color:#283655; font-weight:800; font-size:0.75rem; cursor:pointer;"'}>次 ▶</button>
+                <button type="button" onclick="KanjiDrillPdfEngine.setDay(${this.currentDay - 1})" ${this.currentDay <= 1 ? 'disabled style="opacity:0.4; cursor:not-allowed; flex:1; padding:5px; border-radius:6px; border:1px solid #E5E8EE; background:#FFFFFF; color:#647084; font-weight:800; font-size:0.75rem;"' : 'style="flex:1; padding:5px; border-radius:6px; border:1px solid #DCE2EC; background:#FFFFFF; color:#2F4066; font-weight:800; font-size:0.75rem; cursor:pointer;"'}>◀ 前</button>
+                <button type="button" onclick="KanjiDrillPdfEngine.setDay(${this.currentDay + 1})" ${this.currentDay >= maxDay ? 'disabled style="opacity:0.4; cursor:not-allowed; flex:1; padding:5px; border-radius:6px; border:1px solid #E5E8EE; background:#FFFFFF; color:#647084; font-weight:800; font-size:0.75rem;"' : 'style="flex:1; padding:5px; border-radius:6px; border:1px solid #DCE2EC; background:#FFFFFF; color:#2F4066; font-weight:800; font-size:0.75rem; cursor:pointer;"'}>次 ▶</button>
               </div>
             </div>
 
-            <div style="border-top:1px solid #EEF2F8; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
-              <button type="button" id="btn-download-kdrill-pdf" onclick="KanjiDrillPdfEngine.downloadPDF()" style="width:100%; background:#283655; color:#FFFFFF; border:none; padding:9px 10px; border-radius:9px; font-weight:800; font-size:0.8rem; cursor:pointer;">
+            <div style="border-top:1px solid #EEF1F6; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
+              <button type="button" id="btn-download-kdrill-pdf" onclick="KanjiDrillPdfEngine.downloadPDF()" style="width:100%; background:#435E87; color:#FFFFFF; border:none; padding:9px 10px; border-radius:6px; font-weight:800; font-size:0.8rem; cursor:pointer;">
                 PDF保存 (A4横)
               </button>
-              <button type="button" onclick="KanjiDrillPdfEngine.printSheet()" style="width:100%; background:#FFFFFF; color:#283655; border:1.5px solid #283655; padding:8px 10px; border-radius:9px; font-weight:800; font-size:0.8rem; cursor:pointer;">
+              <button type="button" onclick="KanjiDrillPdfEngine.printSheet()" style="width:100%; background:#FFFFFF; color:#2F4066; border:1px solid #DCE2EC; padding:8px 10px; border-radius:6px; font-weight:800; font-size:0.8rem; cursor:pointer;">
                 A4印刷
               </button>
-              <button type="button" onclick="KanjiDrillPdfEngine.downloadStandaloneHTML()" style="width:100%; background:#F8FAFC; color:#52627A; border:1px solid #D9DFEA; padding:7px 10px; border-radius:9px; font-weight:700; font-size:0.76rem; cursor:pointer;">
+              <button type="button" onclick="KanjiDrillPdfEngine.downloadStandaloneHTML()" style="width:100%; background:#FAFBFD; color:#647084; border:1px solid #E5E8EE; padding:7px 10px; border-radius:6px; font-weight:700; font-size:0.76rem; cursor:pointer;">
                 HTML保存
               </button>
             </div>
@@ -2443,7 +2872,7 @@
           <!-- 右側 A4プレビューエリア -->
           <div style="min-width:0;">
             <div class="no-print kana-pdf-scroll-hint">※ プレビューは左右にスワイプして確認できます</div>
-            <div id="kdrill-printable-wrapper" style="width:100%; box-sizing:border-box; background:#EEF2F8; border:1px solid #D9DFEA; border-radius:12px; padding:14px 10px; overflow-x:auto; -webkit-overflow-scrolling:touch;">
+            <div id="kdrill-printable-wrapper" style="width:100%; box-sizing:border-box; background:#F2F4F7; border:1.5px solid #E5E8EE; border-radius:4px; padding:14px 10px; overflow-x:auto; -webkit-overflow-scrolling:touch;">
               <div id="kdrill-printable-area" style="width:100%; min-width:780px; max-width:880px; margin:0 auto;">
                 ${this.generateDrillPagesHTML()}
               </div>

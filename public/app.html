@@ -100,8 +100,11 @@
 <script src="database/keigo_drill_all_data.js?v=6304113002" defer></script>
 <style>
 /* ============================================================
-   ライティングスタジオ 完全リニューアルスタイル (Theme A: 濃紺×墨 / アニメ②: 濃紺×ローズ)
-   フォント: Klee One (400 細め) / ホーム2区分(案1) / 左サイドバー撤廃・100%フル幅
+   ライティングスタジオ 統一デザインシステム (FIX-277)
+   - 配色: textbooks.html 統一 (#2F4066 ヘッダー / #FFFFFF 白面 / #E5E8EE 1.5px枠 / #435E87 CTA)
+   - 選択中カラー: スクショ完全一致バニライエロー (#FFFDF3 / #EFE0A6 / #8A7132)
+   - 角丸設計: ホームだけ真四角(0px) ／ 中身すべて③角丸×角しかくバランス版
+   - フォント: Klee One (400 細め) / 左サイドバー撤廃・100%フル幅
    ============================================================ */
 
 /* ---- モーダル全体（PCワイド・スマホ全画面） ---- */
@@ -113,26 +116,36 @@
   width: 96% !important;
   height: 92vh;
   max-height: 92vh !important;
-  background: #F4F6FA;
-  border-radius: 16px;
-  border: 1px solid #D9DFEA;
+  background: #FFFFFF;
+  border-radius: 4px;
+  border: 1.5px solid #E5E8EE;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(30, 31, 38, 0.22);
 }
+/* ホーム画面表示時のみモーダル外枠＆戻るボタンも真四角(0px) */
+#modal-writing .kanji-main-modal-box.is-writing-home {
+  border-radius: 0px;
+}
+#modal-writing .kanji-main-modal-box.is-writing-home .writing-header-back-btn {
+  border-radius: 0px;
+}
+#modal-writing .kanji-main-modal-box.is-writing-home .writing-header-close {
+  border-radius: 0px;
+}
 
-/* ---- ヘッダー（シンプル濃紺・英語表記＆ふりがなボタンなし） ---- */
+/* ---- ヘッダー（textbooks.html統一 #2F4066） ---- */
 .writing-studio-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: #283655;
+  background: #2F4066;
   color: #FFFFFF;
-  padding: 13px 20px;
+  padding: 12px 20px;
   flex-shrink: 0;
-  border-bottom: 1px solid #1E293B;
+  border-bottom: 2px solid #22304F;
 }
 .writing-header-left {
   display: flex;
@@ -142,27 +155,28 @@
 }
 .writing-header-back-btn {
   background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   color: #FFFFFF;
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: 5px 13px;
+  border-radius: 999px;
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 .writing-header-back-btn:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: #FFFFFF;
+  color: #2F4066;
 }
 .writing-header-title {
   color: #FFFFFF;
-  font-size: 1.06rem;
+  font-size: 1.04rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -173,7 +187,7 @@
   color: rgba(255, 255, 255, 0.85);
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 1.2rem;
   cursor: pointer;
   display: inline-flex;
@@ -183,16 +197,16 @@
   transition: background 0.15s;
 }
 .writing-header-close:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.16);
   color: #FFFFFF;
 }
 
-/* ---- ライティングホーム画面（2区分：ひらがな・カタカナ / 漢字・案1カード・サブタイトルなし） ---- */
+/* ---- ライティングホーム画面（構成1 × 真四角 0px × textbooks.html配色） ---- */
 .writing-home-screen {
   flex: 1;
   overflow-y: auto;
-  padding: 28px 26px 36px;
-  background: #F4F6FA;
+  padding: 26px 26px 38px;
+  background: #FFFFFF;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -202,30 +216,118 @@
   max-width: 880px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 30px;
   margin: auto 0;
 }
+
+/* NEXT 再開バー（履歴あり時のみ表示・ホーム真四角 0px） */
+.writing-resume-bar {
+  background: #FFFFFF;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 0px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.writing-resume-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+.writing-resume-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #EEF3FA;
+  color: #435E87;
+  border-radius: 0px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.writing-resume-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #1E1F26;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.writing-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #435E87;
+  color: #FFFFFF;
+  border: 1px solid #435E87;
+  border-radius: 0px;
+  padding: 7px 16px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.14s, border-color 0.14s;
+}
+.writing-resume-btn:hover {
+  background: #344B70;
+  border-color: #344B70;
+}
+
 .writing-home-section-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid #EEF1F6;
+}
+.writing-home-section-left {
+  display: flex;
+  align-items: center;
   gap: 9px;
-  padding-bottom: 8px;
-  margin-bottom: 12px;
-  border-bottom: 2px solid #283655;
 }
 .writing-home-section-mark {
   font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', serif;
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-weight: 400;
-  color: #283655;
+  color: #2F4066;
   line-height: 1;
 }
 .writing-home-section-title {
-  font-size: 1.06rem;
+  font-size: 1.04rem;
   font-weight: 800;
   color: #1E1F26;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
+.writing-home-tips-link {
+  background: #FAFBFD;
+  border: 1px solid #DCE2EC;
+  color: #435E87;
+  padding: 5px 12px;
+  border-radius: 0px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+.writing-home-tips-link:hover {
+  background: #EEF3FA;
+  border-color: #435E87;
+  color: #2F4066;
+}
+
 .writing-home-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -234,39 +336,79 @@
 .writing-home-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.writing-home-util-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
+
+/* 主役2カード（ホーム真四角 0px） */
 .writing-home-btn {
   width: 100%;
   background: #FFFFFF;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 13px;
-  padding: 19px 18px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 0px;
+  padding: 18px 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   text-align: left;
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background 0.15s;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 .writing-home-btn:hover {
-  background: #F8FAFD;
-  border-color: #283655;
+  background: #FFFFFF;
+  border-color: #CBD3DF;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(40, 54, 85, 0.08);
+  box-shadow: 0 8px 20px rgba(30, 35, 50, 0.06);
 }
 .writing-home-btn-left {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 14px;
   min-width: 0;
 }
+.writing-home-btn-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.writing-home-btn-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #1E1F26;
+  letter-spacing: 0.01em;
+}
+.writing-home-btn-sub {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #666D7A;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.writing-home-geo-wrap {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.writing-home-geo-wrap svg {
+  width: 46px;
+  height: 46px;
+  display: block;
+}
 .writing-home-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: #EEF2F8;
+  width: 46px;
+  height: 46px;
+  border-radius: 0px;
+  background: transparent;
   color: #283655;
   display: inline-flex;
   align-items: center;
@@ -274,45 +416,157 @@
   flex-shrink: 0;
 }
 .writing-home-icon-kana {
+  position: absolute;
+  left: 5.75px;
+  top: 8.05px;
+  width: 26.45px;
+  height: 28.75px;
   font-family: 'Klee One', 'UD Digi Kyokasho N-R', 'YuKyokasho', serif;
-  font-size: 1.5rem;
-  font-weight: 400;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #283655;
   line-height: 1;
-}
-.writing-home-btn-title {
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: #1E1F26;
-  letter-spacing: 0.02em;
+  pointer-events: none;
 }
 .writing-home-arrow {
-  color: #52627A;
+  color: #9AA4B5;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+.writing-home-btn:hover .writing-home-arrow {
+  color: #435E87;
+  transform: translateX(2px);
 }
 
-/* ---- ワークスペース（左4メニュー完全撤廃・100%フル幅） ---- */
+/* 補助スリムバー（PDF / Kanji List・ホーム真四角 0px） */
+.writing-home-util-btn {
+  width: 100%;
+  background: #FAFBFD;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 0px;
+  padding: 11px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.writing-home-util-btn:hover {
+  background: #F4F7FB;
+  border-color: #CBD3DF;
+}
+.writing-home-util-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.writing-home-util-ico {
+  color: #435E87;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.writing-home-util-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1E1F26;
+}
+.writing-home-util-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #666D7A;
+}
+.writing-home-util-arrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #435E87;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ---- ワークスペース（左4メニュー完全撤廃・100%フル幅・③バランス版） ---- */
 .writing-workspace {
   flex: 1;
   display: flex;
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  background: #F4F6FA;
+  background: #FFFFFF;
 }
+
+/* ヘッダー直下：横切替サブタブバー（選択中＝スクショ同色バニライエロー） */
+.writing-subtabs-bar {
+  background: #FAFBFD;
+  border-bottom: 1px solid #EEF1F6;
+  padding: 9px 24px;
+  flex-shrink: 0;
+}
+.writing-subtabs-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.writing-subtabs-inner::-webkit-scrollbar {
+  display: none;
+}
+.writing-subtabs-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #F2F4F7;
+  flex-shrink: 0;
+}
+.writing-subtab-btn {
+  padding: 6px 13px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #647084;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.writing-subtab-btn:hover {
+  color: #1E1F26;
+  background: rgba(255, 255, 255, 0.7);
+}
+.writing-subtab-btn.active {
+  background: #FFFDF3;
+  border-color: #EFE0A6;
+  color: #8A7132;
+}
+
 .writing-content-body {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
-  padding: 20px 26px 28px;
+  padding: 20px 26px 30px;
+  background: #FFFFFF;
 }
 
-/* ---- かな練習レイアウト（PC 2列・右370px / スマホ キャンバス最上部） ---- */
+/* ---- かな練習レイアウト（PC 2列・右412px / スマホ キャンバス最上部・③バランス版） ---- */
 .kana-studio-card {
   background: #FFFFFF;
-  border: 1px solid #D9DFEA;
-  border-radius: 14px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 18px 20px;
 }
 .kana-toolbar-row {
@@ -323,7 +577,7 @@
   gap: 10px;
   margin-bottom: 14px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #E5EAF2;
+  border-bottom: 1px solid #EEF1F6;
 }
 .kana-toolbar-group {
   display: flex;
@@ -335,26 +589,26 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  background: #F4F7FB;
-  border: 1px solid #D9DFEA;
+  background: #FAFBFD;
+  border: 1px solid #E5E8EE;
   border-radius: 999px;
   padding: 4px 5px 4px 13px;
   max-width: 100%;
   box-sizing: border-box;
 }
 .kana-quiz-cta-pc-text {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 700;
-  color: #334155;
+  color: #647084;
   white-space: nowrap;
 }
 .kana-quiz-cta-btn {
-  background: #283655;
+  background: #435E87;
   color: #FFFFFF;
   border: none;
   border-radius: 999px;
   padding: 5px 12px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
@@ -362,7 +616,7 @@
   transition: background 0.15s ease;
 }
 .kana-quiz-cta-btn:hover {
-  background: #1E293B;
+  background: #344B70;
 }
 .kana-quiz-cta-mobile {
   display: none;
@@ -370,9 +624,9 @@
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  background: #EEF2F8;
-  border: 1px solid #C5D2E4;
-  border-radius: 12px;
+  background: #FAFBFD;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 10px 14px;
   margin-bottom: 12px;
   box-sizing: border-box;
@@ -381,11 +635,11 @@
 .kana-quiz-cta-mobile-text {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #283655;
+  color: #2F4066;
   line-height: 1.35;
 }
 .kana-quiz-cta-mobile .kana-quiz-cta-btn {
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 6px 12px;
   font-size: 0.76rem;
 }
@@ -401,9 +655,9 @@
   padding-right: 4px;
 }
 .kana-stage-panel {
-  background: #F8FAFC;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 14px;
+  background: #FAFBFD;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -435,11 +689,11 @@
 }
 .kana-step-nav-btn {
   background: #FFFFFF;
-  border: 1px solid #D9DFEA;
-  color: #283655;
+  border: 1px solid #DCE2EC;
+  color: #2F4066;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
@@ -450,8 +704,8 @@
   flex-shrink: 0;
 }
 .kana-step-nav-btn:hover {
-  background: #EEF2F8;
-  border-color: #283655;
+  background: #EEF3FA;
+  border-color: #435E87;
 }
 .kana-action-nav-row {
   display: flex;
@@ -471,30 +725,29 @@
 }
 .kana-large-arrow-btn {
   background: #FFFFFF;
-  border: 1.5px solid #CBD5E1;
-  color: #283655;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  border: 1.5px solid #DCE2EC;
+  color: #2F4066;
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 3px rgba(40, 54, 85, 0.08);
   padding: 0;
 }
 .kana-large-arrow-btn:hover {
-  background: #EEF2F8;
-  border-color: #283655;
+  background: #EEF3FA;
+  border-color: #435E87;
   color: #1E1F26;
 }
 .kana-large-arrow-btn:active {
   transform: scale(0.95);
 }
 
-/* ---- かな書き取りテスト（案A: 横並び比較スタジオ） ---- */
+/* ---- かな書き取りテスト（案A: 横並び比較スタジオ・③バランス版） ---- */
 .kana-quiz-split-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -503,8 +756,8 @@
 }
 .kana-quiz-pane {
   background: #FFFFFF;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 14px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -515,14 +768,14 @@
 /* ---- スリム縦1列左インデックス PDFレイアウト（かなPDF・漢字ドリルPDF共通） ---- */
 .pdf-studio-grid {
   display: grid;
-  grid-template-columns: 164px minmax(0, 1fr);
+  grid-template-columns: 170px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
 .pdf-slim-sidebar {
   background: #FFFFFF;
-  border: 1px solid #D9DFEA;
-  border-radius: 12px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 12px 10px;
   display: flex;
   flex-direction: column;
@@ -533,7 +786,7 @@
 .pdf-slim-sec-title {
   font-size: 0.72rem;
   font-weight: 800;
-  color: #52627A;
+  color: #647084;
   padding: 0 4px 5px;
 }
 .pdf-slim-btn-col {
@@ -548,7 +801,7 @@
   color: #1E1F26;
   border: 1px solid transparent;
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -556,25 +809,21 @@
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .pdf-slim-btn:hover {
-  background: #F4F6FA;
+  background: #FAFBFD;
 }
-.pdf-slim-btn.active {
-  background: #283655;
-  color: #FFFFFF;
-  font-weight: 800;
-}
+.pdf-slim-btn.active,
 .pdf-slim-btn.active-soft {
-  background: #EEF2F8;
-  color: #283655;
-  border-color: #283655;
+  background: #FFFDF3;
+  color: #8A7132;
+  border-color: #EFE0A6;
   font-weight: 800;
 }
 
-/* ---- 漢字ドリル専用スタイル（案1 訳⌄アコーディオン・小学生ドリルマス） ---- */
+/* ---- 漢字ドリル専用スタイル（案1 訳⌄アコーディオン・小学生ドリルマス・③バランス版） ---- */
 .kdrill-example-box {
-  background: #F8FAFC;
-  border: 1px solid #D9DFEA;
-  border-radius: 10px;
+  background: #FAFBFD;
+  border: 1px solid #E5E8EE;
+  border-radius: 4px;
   overflow: hidden;
   margin-bottom: 16px;
 }
@@ -588,7 +837,7 @@
   user-select: none;
 }
 .kdrill-example-row:hover {
-  background: #F1F5FA;
+  background: #F4F7FB;
 }
 .kdrill-example-chev {
   transition: transform 0.2s ease;
@@ -600,7 +849,7 @@
   display: none;
   padding: 10px 14px;
   background: #FFFFFF;
-  border-top: 1px dashed #D9DFEA;
+  border-top: 1px dashed #E5E8EE;
   align-items: baseline;
   gap: 8px;
 }
@@ -615,6 +864,7 @@
   background: #FFFFFF;
   box-sizing: border-box;
   flex-shrink: 0;
+  border-radius: 2px;
 }
 .kdrill-sq::before {
   content: "";
@@ -635,7 +885,7 @@
   pointer-events: none;
 }
 
-/* ---- 共通レベル・セグメントピル（Theme A 濃紺） ---- */
+/* ---- 共通レベル・セグメントピル（選択中＝スクショ同色バニライエロー #FFFDF3/#EFE0A6/#8A7132） ---- */
 .quiz-top-level-bar {
   display: flex;
   align-items: center;
@@ -646,70 +896,72 @@
 }
 .quiz-level-pills {
   display: inline-flex;
-  background: #EEF2F8;
-  padding: 3px;
-  border-radius: 10px;
+  background: #F2F4F7;
+  padding: 4px;
+  border-radius: 6px;
   gap: 3px;
   flex-wrap: wrap;
-  border: 1px solid #D9DFEA;
+  border: 1px solid #E5E8EE;
 }
 .quiz-level-pill {
   background: transparent;
-  border: none;
-  padding: 6px 13px;
-  border-radius: 7px;
-  font-size: 0.83rem;
-  font-weight: 700;
-  color: #52627A;
+  border: 1px solid transparent;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.81rem;
+  font-weight: 800;
+  color: #647084;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .quiz-level-pill:hover {
   color: #1E1F26;
+  background: rgba(255, 255, 255, 0.7);
 }
 .quiz-level-pill.active {
-  background: #283655;
-  color: #FFFFFF;
-  box-shadow: 0 1px 4px rgba(40, 54, 85, 0.2);
+  background: #FFFDF3;
+  color: #8A7132;
+  border-color: #EFE0A6;
+  box-shadow: none;
 }
 
 .quiz-counter-text {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #52627A;
+  color: #647084;
 }
 
 /* ============================================================
-   1. 毎日書き取りテスト (Theme A 濃紺 × 墨 × ローズアクセント)
+   1. 毎日書き取りテスト (③バランス版 × 選択中バニライエロー × #435E87 CTA)
    ============================================================ */
 .quiz-notice-banner {
-  background: #EEF2F8;
-  border: 1px solid #D9DFEA;
-  border-radius: 8px;
+  background: #FAFBFD;
+  border: 1px solid #E5E8EE;
+  border-radius: 4px;
   padding: 8px 14px;
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  color: #283655;
+  color: #2F4066;
   margin-bottom: 16px;
 }
 .quiz-notice-badge {
-  background: #283655;
+  background: #435E87;
   color: #FFFFFF;
   font-weight: 800;
   font-size: 0.7rem;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
   letter-spacing: 0.5px;
 }
 
 .mainichi-quiz-card {
   background: #FFFFFF;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: 0 2px 10px rgba(30, 31, 38, 0.04);
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
+  padding: 20px 22px;
+  box-shadow: none;
   max-width: 760px;
   margin: 0 auto;
 }
@@ -723,8 +975,8 @@
 }
 
 .mainichi-sentence {
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-size: 1.26rem;
+  font-weight: 700;
   color: #1E1F26;
   line-height: 1.55;
 }
@@ -749,28 +1001,28 @@
   transition: all 0.15s;
 }
 .mainichi-bookmark-btn:hover, .mainichi-bookmark-btn.saved {
-  color: #E11D48;
+  color: #8A7132;
 }
 
 .mainichi-btn-answer {
-  background: #283655;
+  background: #435E87;
   border: none;
   color: #FFFFFF;
-  font-size: 0.9rem;
-  font-weight: 700;
-  padding: 9px 26px;
-  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 9px 24px;
+  border-radius: 6px;
   cursor: pointer;
   margin-bottom: 14px;
-  transition: all 0.15s;
+  transition: background 0.15s;
 }
 .mainichi-btn-answer:hover {
-  background: #1E293B;
+  background: #344B70;
 }
 
 .mainichi-canvas-frame {
-  border: 1.5px solid #94A3B8;
-  border-radius: 12px;
+  border: 1.5px solid #CBD3DF;
+  border-radius: 4px;
   background: #FFFFFF;
   position: relative;
   overflow: hidden;
@@ -820,12 +1072,12 @@
 }
 
 .mainichi-square-btn {
-  background: #F8FAFC;
-  border: 1.5px solid #D9DFEA;
-  color: #283655;
+  background: #FAFBFD;
+  border: 1px solid #DCE2EC;
+  color: #2F4066;
   width: 40px;
   height: 40px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 1.1rem;
   font-weight: bold;
   display: flex;
@@ -835,16 +1087,16 @@
   transition: all 0.15s;
 }
 .mainichi-square-btn:hover {
-  background: #EEF2F8;
+  background: #EEF3FA;
   border-color: #94A3B8;
 }
 
 .mainichi-pill-close-btn {
-  background: #F8FAFC;
-  border: 1.5px solid #D9DFEA;
-  color: #52627A;
+  background: #FAFBFD;
+  border: 1px solid #DCE2EC;
+  color: #647084;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
@@ -854,15 +1106,15 @@
   transition: all 0.15s;
 }
 .mainichi-pill-close-btn:hover {
-  background: #EEF2F8;
+  background: #EEF3FA;
   color: #1E1F26;
 }
 
 .mainichi-answer-panel {
   display: none;
-  background: #F8FAFC;
-  border: 1.5px solid #C5D2E4;
-  border-radius: 12px;
+  background: #FAFBFD;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 16px 18px;
   margin-bottom: 18px;
   animation: slideDown 0.2s ease-out;
@@ -886,23 +1138,23 @@
 }
 .mainichi-ans-reading {
   font-size: 1.05rem;
-  color: #283655;
+  color: #435E87;
   font-weight: 700;
 }
 
 .mainichi-stroke-modal-btn {
   background: #FFFFFF;
-  border: 1px solid #C5D2E4;
-  color: #283655;
-  padding: 6px 14px;
-  border-radius: 8px;
+  border: 1px solid #DCE2EC;
+  color: #2F4066;
+  padding: 6px 13px;
+  border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
 }
 .mainichi-stroke-modal-btn:hover {
-  background: #EEF2F8;
+  background: #EEF3FA;
 }
 
 .mainichi-ans-expl {
@@ -960,18 +1212,18 @@
 
 .mainichi-nav-btn {
   background: #FFFFFF;
-  border: 1.5px solid #D9DFEA;
-  color: #283655;
-  padding: 9px 18px;
-  border-radius: 8px;
+  border: 1px solid #DCE2EC;
+  color: #2F4066;
+  padding: 8px 16px;
+  border-radius: 6px;
   font-weight: 700;
   font-size: 0.84rem;
   cursor: pointer;
   transition: all 0.15s;
 }
 .mainichi-nav-btn:hover {
-  background: #EEF2F8;
-  border-color: #94A3B8;
+  background: #EEF3FA;
+  border-color: #435E87;
 }
 .mainichi-nav-btn:disabled {
   opacity: 0.4;
@@ -979,7 +1231,7 @@
 }
 
 /* ============================================================
-   2. JLPT漢字リスト（N1〜N5 左からN1順・Klee One 400）
+   2. JLPT漢字リスト（③バランス版・Klee One 400）
    ============================================================ */
 .kanji-list-toolbar {
   display: flex;
@@ -992,21 +1244,21 @@
 
 .kanji-list-search {
   padding: 8px 14px;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 10px;
-  font-size: 0.86rem;
+  border: 1px solid #DCE2EC;
+  border-radius: 4px;
+  font-size: 0.85rem;
   width: 240px;
   background: #FFFFFF;
   color: #1E1F26;
   outline: none;
 }
 .kanji-list-search:focus {
-  border-color: #283655;
+  border-color: #435E87;
 }
 
 .kanji-list-notes {
   font-size: 0.82rem;
-  color: #52627A;
+  color: #647084;
   margin-bottom: 14px;
 }
 
@@ -1018,8 +1270,8 @@
 
 .kanji-tile-card {
   background: #FFFFFF;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 12px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 10px 7px 8px;
   text-align: center;
   cursor: pointer;
@@ -1030,9 +1282,9 @@
   justify-content: space-between;
 }
 .kanji-tile-card:hover {
-  border-color: #283655;
+  border-color: #CBD3DF;
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(40, 54, 85, 0.1);
+  box-shadow: 0 6px 14px rgba(30, 35, 50, 0.06);
 }
 
 .kanji-tile-char {
@@ -1045,7 +1297,7 @@
 
 .kanji-tile-strokes {
   font-size: 0.7rem;
-  color: #64748B;
+  color: #8B95A8;
   margin-top: 2px;
 }
 
@@ -1054,20 +1306,20 @@
   font-size: 0.72rem;
   line-height: 1.38;
   text-align: left;
-  background: #F8FAFC;
+  background: #FAFBFD;
   padding: 4px 6px;
-  border-radius: 6px;
-  border: 1px solid #EEF2F8;
+  border-radius: 2px;
+  border: 1px solid #EEF1F6;
 }
 
 .kanji-badge-on {
   display: inline-block;
   font-size: 0.62rem;
   font-weight: 800;
-  color: #E11D48;
-  background: #FFF1F3;
+  color: #9E425D;
+  background: #FAECF1;
   padding: 0 4px;
-  border-radius: 3px;
+  border-radius: 999px;
   margin-right: 3px;
   line-height: 1.25;
 }
@@ -1076,10 +1328,10 @@
   display: inline-block;
   font-size: 0.62rem;
   font-weight: 800;
-  color: #283655;
-  background: #EEF2F8;
+  color: #43587D;
+  background: #EDF1F9;
   padding: 0 4px;
-  border-radius: 3px;
+  border-radius: 999px;
   margin-right: 3px;
   line-height: 1.25;
 }
@@ -1091,20 +1343,20 @@
   font-size: 0.71rem;
 }
 .kanji-yomi-line.on {
-  color: #9F1239;
+  color: #9E425D;
 }
 .kanji-yomi-line.kun {
-  color: #283655;
+  color: #43587D;
 }
 
 /* ============================================================
-   3. 筆順モーダル (Theme A 濃紺×墨 / アニメ② 濃紺×ローズ / Klee One 400)
+   3. 筆順モーダル (③バランス版 / アニメ② 濃紺×ローズ / Klee One 400)
    ============================================================ */
 .kanji-stroke-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(30, 31, 38, 0.62);
-  backdrop-filter: blur(5px);
+  background: rgba(30, 31, 38, 0.56);
+  backdrop-filter: blur(4px);
   z-index: 10000;
   display: flex;
   align-items: center;
@@ -1115,8 +1367,8 @@
 
 .kanji-modal-box {
   background: #FFFFFF;
-  border-radius: 18px;
-  border: 1px solid #D9DFEA;
+  border-radius: 4px;
+  border: 1.5px solid #E5E8EE;
   width: 100%;
   max-width: 520px;
   max-height: 92vh;
@@ -1126,9 +1378,9 @@
 }
 
 .kanji-detail-info-strip {
-  background: #F8FAFC;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 12px;
+  background: #FAFBFD;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 10px 14px;
   display: flex;
   flex-direction: column;
@@ -1143,21 +1395,21 @@
 .kanji-detail-label {
   font-size: 0.72rem;
   font-weight: 800;
-  padding: 1px 6px;
-  border-radius: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 .kanji-detail-label.on {
-  background: #FFF1F3;
-  color: #E11D48;
+  background: #FAECF1;
+  color: #9E425D;
 }
 .kanji-detail-label.kun {
-  background: #EEF2F8;
-  color: #283655;
+  background: #EDF1F9;
+  color: #43587D;
 }
 .kanji-detail-label.mean {
-  background: #F1F5F9;
+  background: #F2F4F7;
   color: #475569;
 }
 .kanji-detail-value {
@@ -1168,9 +1420,9 @@
 }
 
 .kanji-examples-section {
-  background: #F8FAFC;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 12px;
+  background: #FAFBFD;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -1182,12 +1434,12 @@
   justify-content: space-between;
   font-weight: 800;
   font-size: 0.88rem;
-  color: #283655;
+  color: #2F4066;
 }
 .kanji-example-card {
   background: #FFFFFF;
-  border: 1px solid #D9DFEA;
-  border-radius: 10px;
+  border: 1px solid #E5E8EE;
+  border-radius: 4px;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -1205,9 +1457,9 @@
   color: #1E1F26;
 }
 .kanji-example-audio-btn {
-  background: #EEF2F8;
-  border: 1px solid #D9DFEA;
-  color: #283655;
+  background: #FAFBFD;
+  border: 1px solid #DCE2EC;
+  color: #2F4066;
   font-size: 0.78rem;
   font-weight: 700;
   border-radius: 6px;
@@ -1219,8 +1471,9 @@
   transition: all 0.15s;
 }
 .kanji-example-audio-btn:hover {
-  background: #283655;
+  background: #435E87;
   color: #FFFFFF;
+  border-color: #435E87;
 }
 .kanji-example-ja {
   font-size: 0.88rem;
@@ -1229,7 +1482,7 @@
 }
 .kanji-example-en {
   font-size: 0.78rem;
-  color: #52627A;
+  color: #647084;
   line-height: 1.4;
 }
 
@@ -1244,7 +1497,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 16px 20px 12px;
-  border-bottom: 1px solid #EEF2F8;
+  border-bottom: 1px solid #EEF1F6;
   box-sizing: border-box;
 }
 .kanji-modal-title-group {
@@ -1261,27 +1514,27 @@
   line-height: 1;
 }
 .kanji-stroke-badge {
-  background: #EEF2F8;
-  color: #283655;
-  font-size: 0.82rem;
+  background: #EEF3FA;
+  color: #435E87;
+  font-size: 0.8rem;
   font-weight: 800;
-  padding: 2px 9px;
-  border-radius: 6px;
-  border: 1px solid #D9DFEA;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #DCE2EC;
 }
 .kanji-modal-close-btn {
-  background: #F4F6FA;
-  border: 1px solid #D9DFEA;
+  background: #FAFBFD;
+  border: 1px solid #DCE2EC;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  color: #52627A;
+  border-radius: 6px;
+  color: #647084;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
 }
 .kanji-modal-close-btn:hover {
-  background: #EEF2F8;
+  background: #EEF3FA;
   color: #1E1F26;
 }
 
@@ -1293,12 +1546,12 @@
   gap: 14px;
 }
 
-/* メインステージ (田字格 240px) */
+/* メインステージ (田字格 240px・③バランス版 2px) */
 .kanji-stage-box {
   width: 240px;
   height: 240px;
-  border: 2px solid #94A3B8;
-  border-radius: 14px;
+  border: 1.5px solid #CBD3DF;
+  border-radius: 2px;
   background: #FFFFFF;
   position: relative;
   overflow: hidden;
@@ -1316,36 +1569,37 @@
   flex-wrap: wrap;
 }
 .kanji-play-btn {
-  background: #283655;
+  background: #435E87;
   color: #FFFFFF;
   border: none;
   padding: 7px 16px;
-  border-radius: 9px;
+  border-radius: 6px;
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s;
 }
 .kanji-play-btn:hover {
-  background: #1E293B;
+  background: #344B70;
 }
 
 .kanji-btn-trace-mode {
-  background: #EEF2F8;
-  border: 1.5px solid #C5D2E4;
-  color: #283655;
+  background: #FFFFFF;
+  border: 1px solid #DCE2EC;
+  color: #2F4066;
   padding: 6px 14px;
-  border-radius: 9px;
+  border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
 }
 .kanji-btn-trace-mode:hover {
-  background: #E2E8F0;
+  background: #EEF3FA;
+  border-color: #435E87;
 }
 
-/* 1画ごとのコマ送りグリッド (新画ローズ #E11D48 × 既出濃紺 #283655) */
+/* 1画ごとのコマ送りグリッド */
 .kanji-step-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1361,7 +1615,7 @@
   width: 46px;
   height: 46px;
   border: 1px solid #CBD5E1;
-  border-radius: 7px;
+  border-radius: 2px;
   background: #FFFFFF;
 }
 .kanji-step-num {
@@ -1382,7 +1636,7 @@
 }
 
 /* ============================================================
-   縦インデックス ＆ まいにち10問クイズ レイアウト
+   縦インデックス ＆ まいにち10問クイズ レイアウト（選択中＝薄イエロー）
    ============================================================ */
 .mainichi-quiz-layout {
   display: flex;
@@ -1391,11 +1645,11 @@
 }
 
 .mainichi-day-index-sidebar {
-  width: 156px;
+  width: 186px;
   flex-shrink: 0;
   background: #FFFFFF;
-  border: 1px solid #D9DFEA;
-  border-radius: 12px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 12px 10px;
   display: flex;
   flex-direction: column;
@@ -1403,12 +1657,12 @@
 }
 
 .mainichi-day-sidebar-title {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  color: #283655;
+  color: #1E1F26;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #E5EAF2;
+  border-bottom: 1px solid #EEF1F6;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1427,39 +1681,75 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: #F8FAFC;
-  color: #52627A;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: #1E1F26;
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.14s;
   text-align: left;
 }
 .mainichi-day-item:hover {
-  background: #EEF2F8;
-  color: #1E1F26;
+  background: #FAFBFD;
+  border-color: #E5E8EE;
 }
 .mainichi-day-item.active {
-  background: #EEF2F8;
-  border-color: #283655;
-  color: #283655;
+  background: #FFFDF3;
+  border-color: #EFE0A6;
+  color: #8A7132;
   font-weight: 800;
+}
+.mainichi-day-item.is-done:not(.active) {
+  color: #8B95A8;
+}
+.mainichi-day-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.mainichi-day-num-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #FFFFFF;
+  color: #647084;
+  border: 1.5px solid #CBD3DF;
+  flex-shrink: 0;
+}
+.mainichi-day-item.is-done .mainichi-day-num-circle {
+  background: #229BB8;
+  border-color: #229BB8;
+  color: #FFFFFF;
+}
+.mainichi-day-item.active .mainichi-day-num-circle {
+  background: #FFFDF3;
+  border-color: #EFE0A6;
+  color: #8A7132;
 }
 
 .mainichi-day-badge {
   font-size: 0.7rem;
   font-weight: 800;
-  background: #E2E8F0;
-  color: #52627A;
+  background: #F2F4F7;
+  color: #647084;
   padding: 2px 7px;
-  border-radius: 10px;
+  border-radius: 999px;
 }
 .mainichi-day-item.active .mainichi-day-badge {
-  background: #283655;
-  color: #FFFFFF;
+  background: #FEF9E6;
+  color: #8A7132;
+  border: 1px solid #EFE0A6;
 }
 
 .mainichi-quiz-main {
@@ -1477,10 +1767,10 @@
 .mainichi-q-pill {
   width: 30px;
   height: 30px;
-  border-radius: 7px;
-  border: 1.5px solid #D9DFEA;
+  border-radius: 999px;
+  border: 1.5px solid #E5E8EE;
   background: #FFFFFF;
-  color: #52627A;
+  color: #647084;
   font-weight: 800;
   font-size: 0.8rem;
   display: flex;
@@ -1490,13 +1780,13 @@
   transition: all 0.15s;
 }
 .mainichi-q-pill:hover {
-  border-color: #283655;
-  color: #1E1F26;
+  border-color: #EFE0A6;
+  color: #8A7132;
 }
 .mainichi-q-pill.active {
-  background: #283655;
-  border-color: #283655;
-  color: #FFFFFF;
+  background: #FFFDF3;
+  border-color: #EFE0A6;
+  color: #8A7132;
 }
 
 /* ============================================================
@@ -1563,11 +1853,15 @@
   .writing-header-title {
     font-size: 0.96rem;
   }
+  .writing-subtabs-bar {
+    padding: 8px 12px;
+  }
   .writing-home-screen {
     padding: 18px 14px 28px;
   }
   .writing-home-grid-3,
-  .writing-home-grid-2 {
+  .writing-home-grid-2,
+  .writing-home-util-grid-2 {
     grid-template-columns: 1fr;
     gap: 10px;
   }
@@ -1582,7 +1876,7 @@
   }
   .kana-studio-card {
     padding: 12px !important;
-    border-radius: 12px;
+    border-radius: 4px;
   }
   .kana-stage-panel {
     padding: 12px !important;
@@ -1601,7 +1895,7 @@
   .kana-large-arrow-btn {
     width: 44px !important;
     height: 44px !important;
-    border-radius: 11px !important;
+    border-radius: 6px !important;
   }
   .kanji-stroke-modal-overlay {
     padding: 10px !important;
@@ -1660,7 +1954,7 @@ rt {
 }
 
 /* ============================================================
-   書き方のポイント (案A: 書道風 Yuji Syuku / とめ・はね・はらい図解)
+   書き方のポイント (案A: とめ・はね・はらい図解・③バランス版)
    ============================================================ */
 .writing-brush-char {
   font-family: "Klee One", "UD Digi Kyokasho N-R", "YuKyokasho", serif !important;
@@ -1669,9 +1963,9 @@ rt {
 }
 .writing-tips-home-banner {
   background: #FFFFFF;
-  border: 1.5px solid #283655;
-  border-radius: 14px;
-  padding: 13px 16px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1679,12 +1973,12 @@ rt {
   cursor: pointer;
   width: 100%;
   text-align: left;
-  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
 .writing-tips-home-banner:hover {
-  background: #F8FAFC;
+  background: #FAFBFD;
+  border-color: #CBD3DF;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(40, 54, 85, 0.1);
 }
 .writing-tips-start-tag {
   background: #FFFDF2;
@@ -1705,8 +1999,8 @@ rt {
 }
 .wtips-thh-card {
   background: #FFFFFF;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 14px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 16px 14px;
   display: flex;
   flex-direction: column;
@@ -1717,9 +2011,9 @@ rt {
 .wtips-thh-diagram {
   width: 132px;
   height: 112px;
-  background: #F8FAFC;
-  border: 1.5px solid #CBD5E1;
-  border-radius: 12px;
+  background: #FAFBFD;
+  border: 1.5px solid #CBD3DF;
+  border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1732,14 +2026,14 @@ rt {
   flex-wrap: wrap;
   margin-top: auto;
   padding-top: 9px;
-  border-top: 1px dashed #E2E8F0;
+  border-top: 1px dashed #E5E8EE;
   width: 100%;
 }
 .wtips-ex-chip {
   position: relative;
-  background: #F8FAFC;
-  border: 1px solid #D9DFEA;
-  border-radius: 10px;
+  background: #FAFBFD;
+  border: 1px solid #E5E8EE;
+  border-radius: 2px;
   width: 52px;
   height: 52px;
   display: inline-flex;
@@ -1768,14 +2062,14 @@ rt {
 }
 .wtips-card {
   background: #FFFFFF;
-  border: 1.5px solid #D9DFEA;
-  border-radius: 14px;
+  border: 1.5px solid #E5E8EE;
+  border-radius: 4px;
   padding: 15px 16px;
 }
 .wtips-sec-title {
   font-size: 0.92rem;
   font-weight: 800;
-  color: #283655;
+  color: #2F4066;
   margin-bottom: 10px;
   display: flex;
   align-items: center;
@@ -1785,7 +2079,7 @@ rt {
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  background: #283655;
+  background: #435E87;
   color: #FFFFFF;
   font-size: 0.72rem;
   font-weight: 800;
@@ -1797,8 +2091,8 @@ rt {
 .wtips-bal-box {
   width: 82px;
   height: 82px;
-  border: 1.5px solid #94A3B8;
-  border-radius: 10px;
+  border: 1.5px solid #CBD3DF;
+  border-radius: 2px;
   background: #FFFFFF;
   position: relative;
   display: flex;
@@ -7226,6 +7520,47 @@ a:focus:not(:focus-visible) {
   background: #F4FAFC;
   border-color: #18869C;
 }
+/* 体験モードON時：ペールセージ生徒名バー (FIX-277) */
+.dp-teacher-target-bar.is-trial-mode {
+  background: #EFF7F3;
+  border-color: #A8CBB9;
+}
+.dp-teacher-target-bar.is-trial-mode .dp-teacher-target-tag {
+  background: #FFFFFF;
+  color: #205442;
+  border-color: #9FC4B1;
+}
+.dp-teacher-target-bar.is-trial-mode .dp-btn-n4-white {
+  background: #FFFFFF;
+  color: #205442;
+  border-color: #A8CBB9;
+}
+.dp-teacher-target-bar.is-trial-mode .dp-btn-n4-white:hover {
+  background: #E1F1E9;
+  border-color: #205442;
+}
+.dp-trial-bar-note {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #3C6A58;
+  line-height: 1.4;
+}
+.dp-trial-bar-lang {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 2px;
+  border: 1px solid #A8CBB9;
+  background: #FFFFFF;
+  color: #205442;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.dp-trial-bar-lang:focus {
+  outline: none;
+  border-color: #205442;
+}
 .dp-btn-n4-switch {
   background: #FFFFFF;
   color: #0E5A6B;
@@ -9960,11 +10295,22 @@ body.dp-teacher-hub-fullbleed .dpth-main {
   <section id="dp-panel-teacher_students" class="dp-tab-panel">
     <div class="dp-teacher-target-bar" id="dp-students-login-bar" style="margin-bottom:14px;">
       <div class="dp-teacher-target-left">
-        <span class="dp-teacher-target-tag">ログイン</span>
+        <span id="dp-students-bar-tag" class="dp-teacher-target-tag">ログイン</span>
         <span id="dp-lessons-target-name" class="dp-teacher-target-name">未選択</span>
+        <span id="dp-students-bar-trial-note" class="dp-trial-bar-note" style="display:none;">（既存生徒のデータ・続き位置には影響しません）</span>
         <span id="dp-students-bar-hidden" class="tm-hidden-chip" style="display:none;">非表示</span>
       </div>
       <div class="dp-teacher-target-actions">
+        <select id="dp-students-bar-trial-lang" class="dp-trial-bar-lang" style="display:none;" aria-label="体験モードの表示言語" onchange="dpChangeTrialLang(this.value)">
+          <option value="en">English</option>
+          <option value="zh_TW">繁體中文 (台湾)</option>
+          <option value="zh_HK">廣東話 (香港)</option>
+          <option value="ko">한국어</option>
+          <option value="zh_CN">简体中文</option>
+          <option value="fr">Français</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button type="button" id="dp-students-bar-trial-reset" class="dp-btn-n4-white" style="display:none;" onclick="dpResetTrialModeData()">体験リセット</button>
         <a href="mypage.html?mode=lesson&tab=homework" id="dp-students-bar-hw" class="dp-n4-hw-pill" style="display:none;" title="この生徒の宿題を開く"></a>
         <!-- 先生専用復習リンク（生徒・未ログイン・一般プレビュー中は display:none 厳守） -->
         <a href="mypage.html?mode=lesson&tab=review" id="portal-header-lesson-hub" data-teacher-display="inline-flex" class="dp-btn-n4-white teacher-only-lesson-hub teacher-strict-only" style="display:none;">復習ノートを開く</a>
@@ -10959,10 +11305,10 @@ body.dp-teacher-hub-fullbleed .dpth-main {
   </div>
 </div>
 
-<!-- モーダル: ライティング（ホーム2区分・左メニュー撤廃・100%フル幅・Klee One 400） -->
+<!-- モーダル: ライティング（構成1・ホーム真四角0px／中身③バランス版・前回の続きから対応・FIX-277） -->
 <div class="app-modal-overlay" id="modal-writing" onclick="closeModalOnBg(event, 'writing')">
-  <div class="app-modal-box kanji-main-modal-box">
-    <!-- 固定ヘッダー（シンプル濃紺・英語デフォルト） -->
+  <div class="app-modal-box kanji-main-modal-box is-writing-home" id="writing-modal-box">
+    <!-- 固定ヘッダー（textbooks.html統一 #2F4066） -->
     <div class="writing-studio-header">
       <div class="writing-header-left">
         <button id="writing-header-back-btn" class="writing-header-back-btn" onclick="handleWritingBack()">
@@ -10974,20 +11320,50 @@ body.dp-teacher-hub-fullbleed .dpth-main {
       <button class="writing-header-close" onclick="closeModal('writing')" aria-label="Close">✕</button>
     </div>
 
-    <!-- ライティングホーム画面（英語デフォルト・2区分：Hiragana & Katakana / Kanji） -->
+    <!-- ライティングホーム画面（構成1 × 真四角 0px × textbooks.html配色・前回の続きからNEXTバー付き） -->
     <div id="writing-home-screen" class="writing-home-screen">
       <div class="writing-home-sections">
+        <!-- 最上部：前回の続きから再開バー（履歴がある時のみ表示・真四角 0px） -->
+        <div id="writing-resume-bar" class="writing-resume-bar" style="display:none;">
+          <div class="writing-resume-left">
+            <span class="writing-resume-badge">NEXT</span>
+            <div id="writing-resume-title" class="writing-resume-title"></div>
+          </div>
+          <button type="button" id="writing-resume-open-btn" class="writing-resume-btn" onclick="if(window.WritingResume) window.WritingResume.openLastActivity()">続きを開く →</button>
+        </div>
+
         <!-- セクション1: Hiragana & Katakana -->
         <div>
           <div class="writing-home-section-head">
-            <span class="writing-home-section-mark" aria-hidden="true">あ</span>
-            <span class="writing-home-section-title">Hiragana &amp; Katakana</span>
+            <div class="writing-home-section-left">
+              <span class="writing-home-section-mark" aria-hidden="true">あ</span>
+              <span class="writing-home-section-title">Hiragana &amp; Katakana</span>
+            </div>
+            <button type="button" class="writing-home-tips-link" id="writing-home-tips-link" onclick="openWritingTipsFrom('home')">
+              Writing Tips (Tome · Hane · Harai) →
+            </button>
           </div>
-          <div class="writing-home-grid-3">
+
+          <div class="writing-home-grid-2">
             <button type="button" class="writing-home-btn" id="writing-home-btn-kana" onclick="switchWritingTab('kana')">
               <div class="writing-home-btn-left">
-                <span class="writing-home-icon writing-home-icon-kana" aria-hidden="true">あ</span>
-                <span class="writing-home-btn-title">Chart &amp; Stroke Order</span>
+                <span class="writing-home-geo-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="14" width="46" height="50" rx="8" fill="#CEE9F6"/>
+                    <line x1="33" y1="20" x2="33" y2="58" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3"/>
+                    <line x1="16" y1="39" x2="50" y2="39" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3"/>
+                    <g transform="rotate(-35 58 50)">
+                      <rect x="52" y="28" width="11" height="30" rx="2.5" fill="#18968B"/>
+                      <rect x="52" y="24" width="11" height="6" rx="2" fill="#F5C954"/>
+                      <polygon points="52,58 63,58 57.5,67" fill="#283655"/>
+                    </g>
+                  </svg>
+                  <span class="writing-home-icon writing-home-icon-kana" aria-hidden="true">あ</span>
+                </span>
+                <div class="writing-home-btn-text">
+                  <span class="writing-home-btn-title">Chart &amp; Stroke Order</span>
+                  <span class="writing-home-btn-sub" data-wh-sub="kana">筆順アニメ・音声・なぞり練習</span>
+                </div>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -10996,43 +11372,65 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 
             <button type="button" class="writing-home-btn" id="writing-home-btn-kana-quiz" onclick="switchWritingTab('kana_quiz')">
               <div class="writing-home-btn-left">
-                <span class="writing-home-icon" aria-hidden="true">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="writing-home-geo-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="14" y="17" width="44" height="46" rx="8" fill="#E6F4FA"/>
+                    <rect x="21" y="25" width="30" height="24" rx="5" fill="#FFFFFF"/>
+                    <path d="M28 40 C31 31, 39 31, 42 40" stroke="#283655" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <rect x="22" y="54" width="18" height="3.5" rx="1.7" fill="#1C8CA6" opacity="0.6"/>
+                    <circle cx="57" cy="53" r="13" fill="#18968B"/>
+                    <path d="M51 53 L55 57 L63 48" stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
                 </span>
-                <span class="writing-home-btn-title">Writing Quiz</span>
-              </div>
-              <span class="writing-home-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </button>
-
-            <button type="button" class="writing-home-btn" id="writing-home-btn-pdf" onclick="switchWritingTab('pdf')">
-              <div class="writing-home-btn-left">
-                <span class="writing-home-icon" aria-hidden="true">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                </span>
-                <span class="writing-home-btn-title">Practice Sheets (PDF)</span>
+                <div class="writing-home-btn-text">
+                  <span class="writing-home-btn-title">Writing Quiz</span>
+                  <span class="writing-home-btn-sub" data-wh-sub="kana_quiz">手書きしてお手本と横並び比較</span>
+                </div>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
             </button>
           </div>
+
+          <button type="button" class="writing-home-util-btn" id="writing-home-btn-pdf" onclick="switchWritingTab('pdf')">
+            <span class="writing-home-util-left">
+              <span class="writing-home-util-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              </span>
+              <span class="writing-home-util-title">Practice Sheets (PDF)</span>
+              <span class="writing-home-util-sub" data-wh-sub="pdf">— A4印刷・なぞりシート</span>
+            </span>
+            <span class="writing-home-util-arrow" aria-hidden="true">→</span>
+          </button>
         </div>
 
         <!-- セクション2: Kanji -->
         <div>
           <div class="writing-home-section-head">
-            <span class="writing-home-section-mark" aria-hidden="true">漢</span>
-            <span class="writing-home-section-title">Kanji</span>
+            <div class="writing-home-section-left">
+              <span class="writing-home-section-mark" aria-hidden="true">漢</span>
+              <span class="writing-home-section-title">Kanji</span>
+            </div>
           </div>
+
           <div class="writing-home-grid-2">
             <button type="button" class="writing-home-btn" id="writing-home-btn-kanji-drill" onclick="switchWritingTab('kanji_drill')">
               <div class="writing-home-btn-left">
-                <span class="writing-home-icon" aria-hidden="true">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span class="writing-home-geo-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="12" y="20" width="27" height="44" rx="5" fill="#CEE9F6"/>
+                    <rect x="41" y="20" width="27" height="44" rx="5" fill="#1C8CA6"/>
+                    <path d="M51 20 H60 V36 L55.5 32 L51 36 Z" fill="#F5C954"/>
+                    <text x="25.5" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#283655">漢</text>
+                    <rect x="18" y="52" width="15" height="3.2" rx="1.6" fill="#1C8CA6" opacity="0.6"/>
+                    <rect x="47" y="45" width="15" height="12" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+                  </svg>
                 </span>
-                <span class="writing-home-btn-title">Kanji Drill</span>
+                <div class="writing-home-btn-text">
+                  <span class="writing-home-btn-title">Kanji Drill</span>
+                  <span class="writing-home-btn-sub" data-wh-sub="kanji_drill">お手本 → なぞる → 自分で書く（Day連動）</span>
+                </div>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -11041,48 +11439,62 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 
             <button type="button" class="writing-home-btn" id="writing-home-btn-quiz" onclick="switchWritingTab('quiz')">
               <div class="writing-home-btn-left">
-                <span class="writing-home-icon" aria-hidden="true">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="writing-home-geo-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="15" y="15" width="40" height="50" rx="7" fill="#CEE9F6"/>
+                    <rect x="23" y="25" width="20" height="4" rx="2" fill="#283655"/>
+                    <rect x="23" y="34" width="24" height="3.5" rx="1.7" fill="#1C8CA6" opacity="0.6"/>
+                    <rect x="23" y="43" width="16" height="3.5" rx="1.7" fill="#1C8CA6" opacity="0.6"/>
+                    <circle cx="53" cy="51" r="14" fill="#283655"/>
+                    <circle cx="53" cy="51" r="10.5" fill="#FFFFFF"/>
+                    <path d="M53 45 V51 L57.5 53.5" stroke="#18968B" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
                 </span>
-                <span class="writing-home-btn-title">Daily Writing Quiz</span>
-              </div>
-              <span class="writing-home-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </button>
-
-            <button type="button" class="writing-home-btn" id="writing-home-btn-kanji-pdf" onclick="switchWritingTab('kanji_pdf')">
-              <div class="writing-home-btn-left">
-                <span class="writing-home-icon" aria-hidden="true">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                </span>
-                <span class="writing-home-btn-title">Kanji Drill Sheets (PDF)</span>
-              </div>
-              <span class="writing-home-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </button>
-
-            <button type="button" class="writing-home-btn" id="writing-home-btn-list" onclick="switchWritingTab('list')">
-              <div class="writing-home-btn-left">
-                <span class="writing-home-icon" aria-hidden="true">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                </span>
-                <span class="writing-home-btn-title">JLPT Kanji List</span>
+                <div class="writing-home-btn-text">
+                  <span class="writing-home-btn-title">Daily Writing Quiz</span>
+                  <span class="writing-home-btn-sub" data-wh-sub="quiz">毎日10問の書き取り確認テスト</span>
+                </div>
               </div>
               <span class="writing-home-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
             </button>
           </div>
+
+          <div class="writing-home-util-grid-2">
+            <button type="button" class="writing-home-util-btn" id="writing-home-btn-kanji-pdf" onclick="switchWritingTab('kanji_pdf')">
+              <span class="writing-home-util-left">
+                <span class="writing-home-util-ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                </span>
+                <span class="writing-home-util-title">Kanji Drill Sheets (PDF)</span>
+              </span>
+              <span class="writing-home-util-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="writing-home-util-btn" id="writing-home-btn-list" onclick="switchWritingTab('list')">
+              <span class="writing-home-util-left">
+                <span class="writing-home-util-ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </span>
+                <span class="writing-home-util-title">JLPT Kanji List</span>
+              </span>
+              <span class="writing-home-util-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- ワークスペース（左4メニュー完全撤廃・100%フル幅表示・戻るボタンでホームへ） -->
+    <!-- ワークスペース（左4メニュー完全撤廃・上部横切替サブタブ常設・③バランス版） -->
     <div id="writing-workspace" class="writing-workspace" style="display:none;">
+      <div id="writing-subtabs-bar" class="writing-subtabs-bar">
+        <div class="writing-subtabs-inner">
+          <div id="writing-subtabs-track" class="writing-subtabs-track" role="tablist"></div>
+        </div>
+      </div>
       <div class="app-modal-body writing-content-body">
-        <!-- パネル0: 書き方のポイント（案A：とめ・はね・はらい 書道風フォント Yuji Syuku） -->
+        <!-- パネル0: 書き方のポイント（案A：とめ・はね・はらい 書道風フォント） -->
         <div id="writing-tab-tips" class="writing-tab-panel" style="display:none;">
           <div id="writing-tips-container"></div>
         </div>
@@ -11095,10 +11507,10 @@ body.dp-teacher-hub-fullbleed .dpth-main {
               <span class="writing-tips-start-tag">START HERE</span>
               <div style="min-width:0;">
                 <div style="font-weight:800; font-size:0.93rem; color:#1E1F26;">Writing Tips: Tome, Hane, Harai &amp; Basics</div>
-                <div class="wtips-desc" style="font-size:0.76rem; color:#52627A; margin-top:2px;">3 stroke endings, box balance, and handwritten vs. printed shapes</div>
+                <div class="wtips-desc" style="font-size:0.76rem; color:#647084; margin-top:2px;">3 stroke endings, box balance, and handwritten vs. printed shapes</div>
               </div>
             </div>
-            <span style="background:#283655; color:#FFFFFF; font-size:0.76rem; font-weight:800; padding:6px 13px; border-radius:8px; white-space:nowrap; flex-shrink:0;">Read Guide →</span>
+            <span style="background:#435E87; color:#FFFFFF; font-size:0.76rem; font-weight:800; padding:6px 13px; border-radius:6px; white-space:nowrap; flex-shrink:0;">Read Guide →</span>
           </button>
           <div class="kana-quiz-cta-mobile" id="kana-quiz-cta-mobile">
             <span class="kana-quiz-cta-mobile-text">Trace to practice! Ready?</span>
@@ -11132,19 +11544,19 @@ body.dp-teacher-hub-fullbleed .dpth-main {
                   <div class="kana-stage-header">
                     <div class="kana-stage-header-left">
                       <span id="kana-selected-char-badge" style="font-size:1.85rem; font-weight:400; color:#1E1F26; font-family:'Klee One', cursive, sans-serif; line-height:1;">あ</span>
-                      <span id="kana-current-romaji" style="font-size:0.86rem; font-weight:700; color:#52627A; white-space:nowrap;">[ a ]</span>
-                      <span id="kana-current-strokes-badge" style="font-size:0.72rem; font-weight:800; background:#EEF2F8; color:#283655; padding:2px 7px; border-radius:6px; border:1px solid #D9DFEA; white-space:nowrap;">3 strokes</span>
+                      <span id="kana-current-romaji" style="font-size:0.86rem; font-weight:700; color:#647084; white-space:nowrap;">[ a ]</span>
+                      <span id="kana-current-strokes-badge" style="font-size:0.72rem; font-weight:800; background:#EEF3FA; color:#435E87; padding:2px 9px; border-radius:999px; border:1px solid #DCE2EC; white-space:nowrap;">3 strokes</span>
                     </div>
                     <div class="kana-stage-header-right">
-                      <button onclick="playCurrentKanaAudio()" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:5px 8px; border-radius:8px; font-size:0.76rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:3px; white-space:nowrap;">
+                      <button onclick="playCurrentKanaAudio()" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; padding:5px 9px; border-radius:6px; font-size:0.76rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:3px; white-space:nowrap;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                         Listen
                       </button>
-                      <button type="button" id="btn-kana-auto-audio" onclick="toggleKanaAutoAudio()" aria-pressed="true" title="Toggle automatic pronunciation" style="background:#283655; border:1px solid #283655; color:#FFFFFF; padding:5px 8px; border-radius:8px; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:3px; white-space:nowrap;">
+                      <button type="button" id="btn-kana-auto-audio" onclick="toggleKanaAutoAudio()" aria-pressed="true" title="Toggle automatic pronunciation" style="background:#435E87; border:1px solid #435E87; color:#FFFFFF; padding:5px 9px; border-radius:6px; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:3px; white-space:nowrap;">
                         <svg id="kana-auto-audio-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                         <span id="kana-auto-audio-lbl">Auto: ON</span>
                       </button>
-                      <button onclick="openCurrentKanaStrokeModal()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#52627A; padding:5px 8px; border-radius:8px; font-size:0.76rem; font-weight:700; cursor:pointer; white-space:nowrap;" title="Zoom">
+                      <button onclick="openCurrentKanaStrokeModal()" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#647084; padding:5px 9px; border-radius:6px; font-size:0.76rem; font-weight:700; cursor:pointer; white-space:nowrap;" title="Zoom">
                         Zoom
                       </button>
                     </div>
@@ -11154,13 +11566,13 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 
                   <div style="display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;">
                     <div id="kana-trace-stages-wrap" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; width:100%;">
-                      <div class="kanji-stage-box" id="kana-trace-stage" style="width:228px; height:228px; border:2px solid #94A3B8; border-radius:12px; background:#FFFFFF; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(30,31,38,0.04);"></div>
-                      <div class="kanji-stage-box" id="kana-trace-stage-2" style="display:none; width:156px; height:156px; border:2px solid #94A3B8; border-radius:12px; background:#FFFFFF; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(30,31,38,0.04);"></div>
+                      <div class="kanji-stage-box" id="kana-trace-stage" style="width:228px; height:228px; border:1.5px solid #CBD3DF; border-radius:2px; background:#FFFFFF; position:relative; overflow:hidden;"></div>
+                      <div class="kanji-stage-box" id="kana-trace-stage-2" style="display:none; width:156px; height:156px; border:1.5px solid #CBD3DF; border-radius:2px; background:#FFFFFF; position:relative; overflow:hidden;"></div>
                     </div>
 
                     <div class="kanji-controls-bar" style="width:100%; justify-content:center; gap:10px; flex-wrap:wrap;">
                       <button class="kanji-play-btn" onclick="replayKanaAnimation()">▶ Replay</button>
-                      <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.82rem; color:#52627A; font-weight:700;">
+                      <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:0.82rem; color:#647084; font-weight:700;">
                         <input type="checkbox" id="kana-numbers-toggle" checked onchange="toggleKanaNumbers()"> Numbers
                       </label>
                     </div>
@@ -11172,8 +11584,8 @@ body.dp-teacher-hub-fullbleed .dpth-main {
                       <div class="kana-action-nav-center">
                         <button class="kanji-btn-trace-mode" id="btn-kana-toggle-trace" onclick="toggleKanaTraceMode()">Trace Practice</button>
                         <div id="kana-trace-draw-tools" style="display:none; gap:8px; width:100%; justify-content:center;">
-                          <button onclick="clearKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:6px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">Clear</button>
-                          <button onclick="undoKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #D9DFEA; color:#283655; padding:6px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">Undo</button>
+                          <button onclick="clearKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; padding:6px 14px; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">Clear</button>
+                          <button onclick="undoKanaTraceCanvas()" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; padding:6px 14px; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">Undo</button>
                         </div>
                       </div>
                       <button type="button" id="btn-kana-next" class="kana-large-arrow-btn" onclick="stepKanaSelection(1)" aria-label="Next" title="Next">
@@ -11182,8 +11594,8 @@ body.dp-teacher-hub-fullbleed .dpth-main {
                     </div>
                   </div>
 
-                  <div style="border-top:1px solid #E5EAF2; padding-top:10px; margin-top:2px;">
-                    <div style="font-size:0.78rem; font-weight:800; color:#52627A; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                  <div style="border-top:1px solid #EEF1F6; padding-top:10px; margin-top:2px;">
+                    <div style="font-size:0.78rem; font-weight:800; color:#647084; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
                       <span>Stroke Order</span>
                       <span style="color:#E11D48; font-weight:800;">● Current stroke</span>
                     </div>
@@ -12027,18 +12439,18 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/dictionary_data.js?v=5868232065" async fetchpriority="low"></script>
 <script src="js/smart_dictionary.js?v=1580585047"></script>
 <script src="js/data.js?v=5831841920"></script>
-<script src="auth.js?v=2201527026"></script>
+<script src="auth.js?v=3065631602"></script>
 <script src="js/tabito_platform_v2.js?v=6908764525"></script>
 <script src="js/tabito_idb_storage.js?v=3236708028"></script>
-<script src="user_progress.js?v=4964088950"></script>
+<script src="user_progress.js?v=5723179293"></script>
 <script src="js/lesson_hub.js?v=7565531384"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
 <script src="database/kanji_daily_quiz_dataset.js?v=5103782970" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
 <script src="database/jlpt_kanji_data.js?v=1646190656" defer></script>
-<script src="js/kanji_engine.js?v=3436105315" defer></script>
-<script src="js/kana_print_sheet_engine.js?v=6233711671" defer></script>
+<script src="js/kanji_engine.js?v=1390438877" defer></script>
+<script src="js/kana_print_sheet_engine.js?v=2157340192" defer></script>
 
 <script>
 
@@ -16704,9 +17116,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const homeUserEl = document.getElementById('dp-home-continue-user');
     const homeMidBtn = document.getElementById('dp-home-quick-mid');
     const authStu = (window.AppAuth && window.AppAuth.getCurrentStudent) ? window.AppAuth.getCurrentStudent() : null;
-    const hasStu = !!(authStu && authStu.id && authStu.id !== 'haku' && authStu.id !== 'admin');
+    const isTrialStu = !!(authStu && authStu.id === 'trial');
+    const hasStu = !!(authStu && authStu.id && authStu.id !== 'haku' && authStu.id !== 'admin' && !isTrialStu);
     if (homeUserEl) {
-      homeUserEl.textContent = hasStu ? `${authStu.name}さん` : (isEnUi ? 'Start from Lesson 1' : '第1課から体験');
+      homeUserEl.textContent = isTrialStu ? '体験' : (hasStu ? `${authStu.name}さん` : (isEnUi ? 'Start from Lesson 1' : '第1課から体験'));
     }
     if (homeMidBtn) {
       if (hasStu) {
@@ -16793,8 +17206,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (currentWritingView === 'home') {
       if (backLbl) backLbl.textContent = 'Home';
       if (titleEl) titleEl.textContent = 'Writing';
+      if (typeof syncWritingHomeSubtitles === 'function') syncWritingHomeSubtitles();
+      if (window.WritingResume && typeof window.WritingResume.renderHomeBanner === 'function') {
+        window.WritingResume.renderHomeBanner();
+      }
     } else {
-      if (backLbl) backLbl.textContent = 'Back';
+      if (backLbl) backLbl.textContent = 'Writing';
       if (titleEl) {
         if (currentWritingView === 'tips') {
           titleEl.textContent = (writingTipsLang === 'ja') ? WRITING_TAB_TITLES.ja.tips : WRITING_TAB_TITLES.en.tips;
@@ -16805,6 +17222,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
   window.refreshWritingLanguageUI = refreshWritingLanguageUI;
+  window.addEventListener('haku-auth-synced', () => {
+    if (window.WritingResume && typeof window.WritingResume.renderHomeBanner === 'function') {
+      window.WritingResume.renderHomeBanner();
+    }
+  });
 
   function openWritingTipsFrom(sourceView) {
     writingTipsReturnView = sourceView || 'home';
@@ -17063,7 +17485,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         </div>
 
         <div style="display:flex; justify-content:center; padding-top:2px;">
-          <button type="button" onclick="switchWritingTab('kana')" style="background:#283655; color:#FFFFFF; border:none; padding:11px 24px; border-radius:10px; font-size:0.88rem; font-weight:800; cursor:pointer;">
+          <button type="button" onclick="switchWritingTab('kana')" style="background:#435E87; color:#FFFFFF; border:none; padding:10px 24px; border-radius:6px; font-size:0.88rem; font-weight:800; cursor:pointer;">
             ${t.tryBtn}
           </button>
         </div>
@@ -17071,14 +17493,65 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     `;
   }
 
+  function renderWritingSubTabs(activeTab) {
+    const track = document.getElementById('writing-subtabs-track');
+    if (!track) return;
+    const isKanaGroup = ['kana', 'kana_quiz', 'pdf', 'tips'].includes(activeTab);
+    const tabs = isKanaGroup
+      ? [
+          { id: 'kana', label: 'Chart & Stroke Order' },
+          { id: 'kana_quiz', label: 'Writing Quiz' },
+          { id: 'pdf', label: 'Practice Sheets (PDF)' },
+          { id: 'tips', label: 'Writing Tips' }
+        ]
+      : [
+          { id: 'kanji_drill', label: 'Kanji Drill' },
+          { id: 'quiz', label: 'Daily Writing Quiz' },
+          { id: 'list', label: 'JLPT Kanji List' },
+          { id: 'kanji_pdf', label: 'Kanji Drill Sheets (PDF)' }
+        ];
+    track.innerHTML = tabs.map(tb => `
+      <button type="button" role="tab" aria-selected="${tb.id === activeTab ? 'true' : 'false'}" class="writing-subtab-btn ${tb.id === activeTab ? 'active' : ''}" onclick="switchWritingTab('${tb.id}')">${tb.label}</button>
+    `).join('');
+  }
+
+  function syncWritingHomeSubtitles() {
+    const isEn = (typeof window.dpGetLang === 'function' && window.dpGetLang() === 'en');
+    const subs = isEn
+      ? {
+          kana: 'Stroke animation, audio & tracing',
+          kana_quiz: 'Write from memory & compare side-by-side',
+          pdf: '— A4 printable tracing sheets',
+          kanji_drill: 'Model → Trace → Write (Day synced)',
+          quiz: '10-question daily handwriting check'
+        }
+      : {
+          kana: '筆順アニメ・音声・なぞり練習',
+          kana_quiz: '手書きしてお手本と横並び比較',
+          pdf: '— A4印刷・なぞりシート',
+          kanji_drill: 'お手本 → なぞる → 自分で書く（Day連動）',
+          quiz: '毎日10問の書き取り確認テスト'
+        };
+    document.querySelectorAll('#writing-home-screen [data-wh-sub]').forEach(el => {
+      const k = el.getAttribute('data-wh-sub');
+      if (subs[k]) el.textContent = subs[k];
+    });
+  }
+
   function showWritingHome() {
     if (typeof cancelKanaAutoTrace === 'function') cancelKanaAutoTrace();
     currentWritingView = 'home';
     writingTipsReturnView = 'home';
+    const boxEl = document.getElementById('writing-modal-box');
     const homeEl = document.getElementById('writing-home-screen');
     const wsEl = document.getElementById('writing-workspace');
+    if (boxEl) boxEl.classList.add('is-writing-home');
     if (homeEl) homeEl.style.display = 'flex';
     if (wsEl) wsEl.style.display = 'none';
+    syncWritingHomeSubtitles();
+    if (window.WritingResume && typeof window.WritingResume.renderHomeBanner === 'function') {
+      window.WritingResume.renderHomeBanner();
+    }
     refreshWritingLanguageUI();
   }
 
@@ -17098,16 +17571,20 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   function openKanaQuizFromPractice() {
     if (typeof cancelKanaAutoTrace === 'function') cancelKanaAutoTrace();
-    switchWritingTab('kana_quiz');
+    switchWritingTab('kana_quiz', { keepScript: true });
   }
 
-  function switchWritingTab(tabName) {
+  function switchWritingTab(tabName, opts) {
+    const o = opts || {};
     if (tabName !== 'kana' && typeof cancelKanaAutoTrace === 'function') cancelKanaAutoTrace();
     currentWritingView = tabName;
+    const boxEl = document.getElementById('writing-modal-box');
     const homeEl = document.getElementById('writing-home-screen');
     const wsEl = document.getElementById('writing-workspace');
+    if (boxEl) boxEl.classList.remove('is-writing-home');
     if (homeEl) homeEl.style.display = 'none';
     if (wsEl) wsEl.style.display = 'flex';
+    renderWritingSubTabs(tabName);
     refreshWritingLanguageUI();
 
     ['tips', 'kana', 'kana_quiz', 'pdf', 'list', 'kanji_drill', 'kanji_pdf', 'quiz'].forEach(t => {
@@ -17119,32 +17596,47 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       renderWritingTipsPage();
     } else if (tabName === 'quiz') {
       if (typeof MainichiKanjiQuiz !== 'undefined') {
-        MainichiKanjiQuiz.init('mainichi-quiz-card', currentWritingQuizLevel);
+        const hasSavedQuiz = !!(window.WritingResume && window.WritingResume.load().dailyQuiz);
+        MainichiKanjiQuiz.init('mainichi-quiz-card', (o.resume || hasSavedQuiz) ? undefined : currentWritingQuizLevel, undefined, o);
       }
     } else if (tabName === 'list') {
       if (typeof KanjiListEngine !== 'undefined') {
-        KanjiListEngine.init('jlpt-kanji-list-container', currentKanjiListLevel);
+        const hasSavedList = !!(window.WritingResume && (window.WritingResume.load().kanjiList || window.WritingResume.load().kanjiDrill));
+        KanjiListEngine.init('jlpt-kanji-list-container', (o.resume || hasSavedList) ? undefined : currentKanjiListLevel, o);
       }
     } else if (tabName === 'kana') {
       currentKanaSubMode = 'trace';
-      initKanaTab();
+      initKanaTab(o);
     } else if (tabName === 'kana_quiz') {
       currentKanaSubMode = 'quiz';
       if (typeof KanaWritingQuiz !== 'undefined') {
-        KanaWritingQuiz.currentType = currentKanaType || 'hiragana';
-        KanaWritingQuiz.init('kana-quiz-container');
+        if (o.keepScript) {
+          KanaWritingQuiz.currentType = currentKanaType || 'hiragana';
+          KanaWritingQuiz.init('kana-quiz-container', { keepScript: true });
+        } else {
+          const savedKq = (window.WritingResume && window.WritingResume.load().kanaQuiz) || null;
+          if (savedKq && savedKq.script) {
+            KanaWritingQuiz.currentType = savedKq.script;
+            KanaWritingQuiz.currentCategory = savedKq.category || 'all';
+            KanaWritingQuiz.currentMode = savedKq.mode || 'sequential';
+            KanaWritingQuiz.extractCount = savedKq.extractCount || 10;
+          } else {
+            KanaWritingQuiz.currentType = currentKanaType || 'hiragana';
+          }
+          KanaWritingQuiz.init('kana-quiz-container', o);
+        }
       }
     } else if (tabName === 'pdf') {
       if (typeof KanaPrintSheetEngine !== 'undefined') {
-        KanaPrintSheetEngine.init('kana-print-studio-container');
+        KanaPrintSheetEngine.init('kana-print-studio-container', o.activity || o);
       }
     } else if (tabName === 'kanji_drill') {
       if (typeof KanjiDrillEngine !== 'undefined') {
-        KanjiDrillEngine.init('kanji-drill-container');
+        KanjiDrillEngine.init('kanji-drill-container', undefined, undefined, o);
       }
     } else if (tabName === 'kanji_pdf') {
       if (typeof KanjiDrillPdfEngine !== 'undefined') {
-        KanjiDrillPdfEngine.init('kanji-drill-pdf-container');
+        KanjiDrillPdfEngine.init('kanji-drill-pdf-container', undefined, undefined, o);
       }
     }
   }
@@ -17191,15 +17683,15 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!btn) return;
     btn.setAttribute('aria-pressed', kanaAutoAudioEnabled ? 'true' : 'false');
     if (kanaAutoAudioEnabled) {
-      btn.style.background = '#283655';
-      btn.style.borderColor = '#283655';
+      btn.style.background = '#435E87';
+      btn.style.borderColor = '#435E87';
       btn.style.color = '#FFFFFF';
       if (lbl) lbl.textContent = 'Auto: ON';
       if (ico) ico.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
     } else {
-      btn.style.background = '#F1F5F9';
-      btn.style.borderColor = '#CBD5E1';
-      btn.style.color = '#64748B';
+      btn.style.background = '#F2F4F7';
+      btn.style.borderColor = '#DCE2EC';
+      btn.style.color = '#647084';
       if (lbl) lbl.textContent = 'Auto: OFF';
       if (ico) ico.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
     }
@@ -17246,7 +17738,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       renderKanaGridPicker();
       const first = getFirstKanaForCurrentCategory();
       const char = (type === 'hiragana') ? first.h : first.k;
-      selectKanaForTrace(char, first.r, kanaAutoAudioEnabled);
+      selectKanaForTrace(char, first.r, kanaAutoAudioEnabled, { fromUser: true });
     } else {
       cancelKanaAutoTrace();
       if (tracePanel) tracePanel.style.display = 'none';
@@ -17269,7 +17761,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const nextIdx = (curIdx === -1 ? 0 : (curIdx + delta + valid.length) % valid.length);
     const item = valid[nextIdx];
     const ch = (currentKanaType === 'hiragana') ? item.h : item.k;
-    selectKanaForTrace(ch, item.r, kanaAutoAudioEnabled);
+    selectKanaForTrace(ch, item.r, kanaAutoAudioEnabled, { fromUser: true });
   }
 
   const KANA_ALL_DATA = [
@@ -17472,15 +17964,41 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
     const first = getFirstKanaForCurrentCategory();
     const char = (currentKanaType === 'hiragana') ? first.h : first.k;
-    selectKanaForTrace(char, first.r, kanaAutoAudioEnabled);
+    selectKanaForTrace(char, first.r, kanaAutoAudioEnabled, { fromUser: true });
   }
 
-  function initKanaTab() {
+  function initKanaTab(opts) {
+    const o = opts || {};
     updateKanaAutoAudioUI();
-    renderKanaGridPicker();
-    const first = getFirstKanaForCurrentCategory();
-    const initialChar = (currentKanaType === 'hiragana') ? first.h : first.k;
-    selectKanaForTrace(initialChar, first.r, kanaAutoAudioEnabled);
+    const savedKana = (!o.skipResume && window.WritingResume && window.WritingResume.load().kana) || null;
+    if (savedKana && savedKana.char) {
+      currentKanaType = (savedKana.script === 'katakana') ? 'katakana' : 'hiragana';
+      currentKanaCategory = savedKana.category || 'seion';
+      if (currentKanaType === 'hiragana' && currentKanaCategory === 'tokushu') currentKanaCategory = 'seion';
+      document.getElementById('btn-kana-script-hira')?.classList.toggle('active', currentKanaType === 'hiragana');
+      document.getElementById('btn-kana-script-kata')?.classList.toggle('active', currentKanaType === 'katakana');
+      const pillsWrap = document.getElementById('kana-category-pills');
+      if (pillsWrap) {
+        pillsWrap.querySelectorAll('.quiz-level-pill').forEach(b => b.classList.remove('active'));
+        document.getElementById('pill-kana-' + currentKanaCategory)?.classList.add('active');
+      }
+      renderKanaGridPicker();
+      selectKanaForTrace(savedKana.char, savedKana.romaji || 'a', kanaAutoAudioEnabled, { fromUser: false });
+    } else {
+      currentKanaType = 'hiragana';
+      currentKanaCategory = 'seion';
+      document.getElementById('btn-kana-script-hira')?.classList.add('active');
+      document.getElementById('btn-kana-script-kata')?.classList.remove('active');
+      const pillsWrap = document.getElementById('kana-category-pills');
+      if (pillsWrap) {
+        pillsWrap.querySelectorAll('.quiz-level-pill').forEach(b => b.classList.remove('active'));
+        document.getElementById('pill-kana-seion')?.classList.add('active');
+      }
+      renderKanaGridPicker();
+      const first = getFirstKanaForCurrentCategory();
+      const initialChar = (currentKanaType === 'hiragana') ? first.h : first.k;
+      selectKanaForTrace(initialChar, first.r, kanaAutoAudioEnabled, { fromUser: false });
+    }
     if (currentKanaSubMode === 'quiz' && typeof KanaWritingQuiz !== 'undefined') {
       KanaWritingQuiz.init('kana-quiz-container');
     }
@@ -17493,7 +18011,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     renderKanaGridPicker();
     const first = getFirstKanaForCurrentCategory();
     const char = (type === 'hiragana') ? first.h : first.k;
-    selectKanaForTrace(char, first.r, kanaAutoAudioEnabled);
+    selectKanaForTrace(char, first.r, kanaAutoAudioEnabled, { fromUser: true });
     if (typeof KanaWritingQuiz !== 'undefined' && currentKanaSubMode === 'quiz') {
       KanaWritingQuiz.setType(type);
     }
@@ -17505,12 +18023,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
     const displayChar = (currentKanaType === 'hiragana') ? item.h : item.k;
     const isSelected = (currentSelectedKana.char === displayChar);
+    const isPracticed = !!(window.WritingResume && window.WritingResume.isKanaPracticed(currentKanaType, displayChar));
     const escapedChar = displayChar.replace(/'/g, "\\'");
     const escapedRomaji = item.r.replace(/'/g, "\\'");
     return `
-      <div onclick="selectKanaForTrace('${escapedChar}', '${escapedRomaji}')" style="background:${isSelected ? '#EEF2F8' : '#FFFFFF'}; border:${isSelected ? '2px solid #283655' : '1px solid #D9DFEA'}; border-radius:10px; padding:7px 2px; text-align:center; cursor:pointer; transition:background 0.15s, border-color 0.15s;" title="${item.r}">
-        <div style="font-size:${displayChar.length > 1 ? '1.1rem' : '1.4rem'}; font-weight:400; font-family:'Klee One', cursive, sans-serif; color:${isSelected ? '#283655' : '#1E1F26'}; line-height:1.2;">${displayChar}</div>
-        <div style="font-size:0.68rem; color:#64748B; margin-top:2px; font-weight:600;">${item.r}</div>
+      <div onclick="selectKanaForTrace('${escapedChar}', '${escapedRomaji}', null, { fromUser: true })" style="position:relative; background:${isSelected ? '#FFFDF3' : '#FFFFFF'}; border:${isSelected ? '1.5px solid #EFE0A6' : '1px solid #E5E8EE'}; border-radius:2px; padding:7px 2px; text-align:center; cursor:pointer; transition:background 0.14s, border-color 0.14s;" title="${item.r}">
+        ${isPracticed ? '<span style="position:absolute; top:3px; right:4px; width:5px; height:5px; border-radius:999px; background:#229BB8;"></span>' : ''}
+        <div style="font-size:${displayChar.length > 1 ? '1.1rem' : '1.4rem'}; font-weight:400; font-family:'Klee One', cursive, sans-serif; color:${isSelected ? '#8A7132' : '#1E1F26'}; line-height:1.2;">${displayChar}</div>
+        <div style="font-size:0.68rem; color:${isSelected ? '#8A7132' : '#8B95A8'}; margin-top:2px; font-weight:700;">${item.r}</div>
       </div>
     `;
   }
@@ -17871,10 +18391,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
   }
 
-  function selectKanaForTrace(char, romaji, shouldPlayAudio = null) {
+  function selectKanaForTrace(char, romaji, shouldPlayAudio = null, opts = null) {
     const playAudio = (shouldPlayAudio === null || typeof shouldPlayAudio === 'undefined')
       ? kanaAutoAudioEnabled
       : !!shouldPlayAudio;
+    if (opts && opts.fromUser && window.WritingResume && typeof window.WritingResume.saveKana === 'function') {
+      window.WritingResume.saveKana(currentKanaType, currentKanaCategory, char, romaji, true);
+    }
     updateKanaStrokeView(char, romaji);
     renderKanaGridPicker();
     if (playAudio) {
@@ -17961,17 +18484,20 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     setType(type) {
       this.currentType = type;
+      if (window.WritingResume) window.WritingResume.saveKanaQuiz(this.currentType, this.currentCategory, this.currentMode, this.extractCount);
       this.startQuiz();
     },
 
     setCategory(cat) {
       this.currentCategory = cat;
+      if (window.WritingResume) window.WritingResume.saveKanaQuiz(this.currentType, this.currentCategory, this.currentMode, this.extractCount);
       this.startQuiz();
     },
 
     setMode(mode, count = null) {
       this.currentMode = mode;
       if (count) this.extractCount = count;
+      if (window.WritingResume) window.WritingResume.saveKanaQuiz(this.currentType, this.currentCategory, this.currentMode, this.extractCount);
       this.startQuiz();
     },
 
@@ -18045,6 +18571,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     mark(isCorrect) {
       this.answers[this.currentIndex] = isCorrect;
+      if (window.WritingResume) window.WritingResume.saveKanaQuiz(this.currentType, this.currentCategory, this.currentMode, this.extractCount);
       if (this.currentIndex < this.questions.length - 1) {
         this.currentIndex++;
         this.isAnswerRevealed = false;
@@ -18237,10 +18764,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             </div>
           </div>
 
-          <!-- Scope / Order 設定パネル（常時表示・ワンタップ切替） -->
-          <div id="kana-quiz-settings-panel" style="background:#FFFFFF; border:1px solid #D9DFEA; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
+          <!-- Scope / Order 設定パネル（常時表示・ワンタップ切替・③バランス版） -->
+          <div id="kana-quiz-settings-panel" style="background:#FFFFFF; border:1.5px solid #E5E8EE; border-radius:4px; padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:50px;">Scope</span>
+              <span style="font-size:0.78rem; font-weight:800; color:#647084; min-width:50px;">Scope</span>
               <div class="quiz-level-pills">
                 <button class="quiz-level-pill ${this.currentCategory === 'all' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('all')">All</button>
                 <button class="quiz-level-pill ${this.currentCategory === 'seion' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('seion')">Basic</button>
@@ -18249,9 +18776,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 ${!isHira ? `<button class="quiz-level-pill ${this.currentCategory === 'tokushu' ? 'active' : ''}" onclick="KanaWritingQuiz.setCategory('tokushu')">Foreign</button>` : ''}
               </div>
             </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px dashed #E5EAF2; padding-top:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px dashed #E5E8EE; padding-top:8px;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span style="font-size:0.78rem; font-weight:800; color:#52627A; min-width:50px;">Order</span>
+                <span style="font-size:0.78rem; font-weight:800; color:#647084; min-width:50px;">Order</span>
                 <div class="quiz-level-pills">
                   <button class="quiz-level-pill ${this.currentMode === 'sequential' ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('sequential')">In Order</button>
                   <button class="quiz-level-pill ${this.currentMode === 'shuffle' ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('shuffle')">Shuffle</button>
@@ -18259,7 +18786,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                   <button class="quiz-level-pill ${this.currentMode === 'extract' && this.extractCount === 20 ? 'active' : ''}" onclick="KanaWritingQuiz.setMode('extract', 20)">20 Qs</button>
                 </div>
               </div>
-              <button onclick="KanaWritingQuiz.startQuiz()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#52627A; padding:5px 11px; border-radius:7px; font-size:0.76rem; font-weight:700; cursor:pointer;">Restart</button>
+              <button onclick="KanaWritingQuiz.startQuiz()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#647084; padding:5px 11px; border-radius:6px; font-size:0.76rem; font-weight:700; cursor:pointer;">Restart</button>
             </div>
           </div>
 
@@ -18267,25 +18794,25 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           <div class="kana-quiz-split-grid">
             <!-- 左カード：問題プロンプト＋手書きキャンバス -->
             <div class="kana-quiz-pane">
-              <div style="width:100%; display:flex; align-items:center; justify-content:space-between; background:#F8FAFC; border:1px solid #E5EAF2; border-radius:10px; padding:10px 14px;">
+              <div style="width:100%; display:flex; align-items:center; justify-content:space-between; background:#FAFBFD; border:1px solid #E5E8EE; border-radius:4px; padding:10px 14px;">
                 <div>
-                  <div style="font-size:0.74rem; font-weight:700; color:#52627A;">Write this sound in ${typeLabelEn}</div>
-                  <div style="font-size:1.9rem; font-weight:900; color:#283655; font-family:'Courier New', monospace; line-height:1.1; margin-top:2px;">
+                  <div style="font-size:0.74rem; font-weight:700; color:#647084;">Write this sound in ${typeLabelEn}</div>
+                  <div style="font-size:1.9rem; font-weight:900; color:#2F4066; font-family:'Courier New', monospace; line-height:1.1; margin-top:2px;">
                     ${q.romaji}
                   </div>
                 </div>
-                <button onclick="playGoogleTTS('${q.char}')" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:7px 12px; border-radius:8px; font-size:0.82rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+                <button onclick="playGoogleTTS('${q.char}')" style="background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; padding:7px 12px; border-radius:6px; font-size:0.82rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                   Listen
                 </button>
               </div>
 
-              <!-- 手書きキャンバス（1文字 or 2文字） -->
+              <!-- 手書きキャンバス（1文字 or 2文字・③バランス版 2px） -->
               <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; width:100%;">
                 ${[...q.char].map((sub, boxIdx) => `
                   <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                    ${q.char.length > 1 ? `<div style="font-size:0.72rem; font-weight:800; color:#52627A;">Char ${boxIdx + 1}</div>` : ''}
-                    <div style="width:${boxSize}px; height:${boxSize}px; border:2px solid #94A3B8; border-radius:12px; background:#FFFFFF; position:relative; overflow:hidden;">
+                    ${q.char.length > 1 ? `<div style="font-size:0.72rem; font-weight:800; color:#647084;">Char ${boxIdx + 1}</div>` : ''}
+                    <div style="width:${boxSize}px; height:${boxSize}px; border:1.5px solid #CBD3DF; border-radius:2px; background:#FFFFFF; position:relative; overflow:hidden;">
                       <div style="position:absolute; inset:0; pointer-events:none;">
                         <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #CBD5E1;"></div>
                         <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #CBD5E1;"></div>
@@ -18299,10 +18826,10 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               <!-- 下部アクション：Clear / Undo / Show Answer -->
               <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto;">
                 <div style="display:flex; gap:6px;">
-                  <button onclick="KanaWritingQuiz.clearCanvas()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">Clear</button>
-                  <button onclick="KanaWritingQuiz.undoCanvas()" style="background:#F8FAFC; border:1px solid #D9DFEA; color:#283655; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">Undo</button>
+                  <button onclick="KanaWritingQuiz.clearCanvas()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#2F4066; padding:8px 12px; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">Clear</button>
+                  <button onclick="KanaWritingQuiz.undoCanvas()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#2F4066; padding:8px 12px; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">Undo</button>
                 </div>
-                <button id="kana-quiz-btn-answer" onclick="KanaWritingQuiz.toggleAnswer()" style="background:#283655; color:#FFFFFF; border:none; padding:9px 18px; border-radius:9px; font-size:0.86rem; font-weight:800; cursor:pointer;">
+                <button id="kana-quiz-btn-answer" onclick="KanaWritingQuiz.toggleAnswer()" style="background:#435E87; color:#FFFFFF; border:none; padding:9px 18px; border-radius:6px; font-size:0.86rem; font-weight:800; cursor:pointer;">
                   ${this.isAnswerRevealed ? 'Hide Answer' : 'Show Answer'}
                 </button>
               </div>
@@ -18314,9 +18841,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;">
                   <div style="display:flex; align-items:baseline; gap:8px;">
                     <span style="font-size:1.75rem; font-weight:400; color:#1E1F26; font-family:'Klee One', cursive, sans-serif; line-height:1;">${q.char}</span>
-                    <span style="font-size:0.88rem; font-weight:700; color:#52627A;">[ ${q.romaji} ]</span>
+                    <span style="font-size:0.88rem; font-weight:700; color:#647084;">[ ${q.romaji} ]</span>
                   </div>
-                  <button onclick="KanaWritingQuiz.replayAnswerAnimation()" style="background:#EEF2F8; border:1px solid #D9DFEA; color:#283655; padding:5px 11px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer;">▶ Replay</button>
+                  <button onclick="KanaWritingQuiz.replayAnswerAnimation()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#2F4066; padding:5px 11px; border-radius:6px; font-size:0.78rem; font-weight:800; cursor:pointer;">▶ Replay</button>
                 </div>
 
                 <div id="kana-quiz-multichar-selector" style="display:none; gap:6px; justify-content:center; flex-wrap:wrap;"></div>
@@ -18324,8 +18851,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                 <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; width:100%;">
                   ${[...q.char].map((sub, boxIdx) => `
                     <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                      ${q.char.length > 1 ? `<div style="font-size:0.72rem; font-weight:800; color:#283655;">${boxIdx + 1}: ${sub}</div>` : ''}
-                      <div class="kanji-stage-box" id="kana-quiz-answer-stage-${boxIdx}" style="width:${boxSize}px; height:${boxSize}px; border:2px solid #94A3B8; border-radius:12px; background:#FFFFFF; position:relative; overflow:hidden;">
+                      ${q.char.length > 1 ? `<div style="font-size:0.72rem; font-weight:800; color:#2F4066;">${boxIdx + 1}: ${sub}</div>` : ''}
+                      <div class="kanji-stage-box" id="kana-quiz-answer-stage-${boxIdx}" style="width:${boxSize}px; height:${boxSize}px; border:1.5px solid #CBD3DF; border-radius:2px; background:#FFFFFF; position:relative; overflow:hidden;">
                         <div style="position:absolute; inset:0; pointer-events:none;">
                           <div style="position:absolute; top:50%; left:0; right:0; border-top:1px dashed #CBD5E1;"></div>
                           <div style="position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #CBD5E1;"></div>
@@ -18337,13 +18864,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
                 <div class="mainichi-self-check-bar" style="width:100%; margin-top:auto;">
                   <button class="btn-check-ok" onclick="KanaWritingQuiz.mark(true)">Got it (Next)</button>
-                  <button class="btn-check-ng" onclick="KanaWritingQuiz.mark(false)" style="background:#FFFFFF; color:#E11D48; border:1.5px solid #E11D48;">Try again</button>
+                  <button class="btn-check-ng" onclick="KanaWritingQuiz.mark(false)" style="background:#FFFDF2; color:#7C6A2A; border:1.5px solid #E7DDA8;">Try again</button>
                 </div>
               ` : `
                 <div style="margin:auto; text-align:center; padding:34px 16px; display:flex; flex-direction:column; align-items:center; gap:8px;">
-                  <div style="width:46px; height:46px; border-radius:12px; background:#EEF2F8; color:#283655; display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:800;">?</div>
+                  <div style="width:46px; height:46px; border-radius:999px; background:#EEF3FA; color:#435E87; display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:800;">?</div>
                   <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;"><span class="kq-dir-desktop">Write in the box on the left</span><span class="kq-dir-mobile">Write in the box above</span></div>
-                  <div style="font-size:0.8rem; color:#52627A; line-height:1.55;">When finished, tap <strong>"Show Answer"</strong> to see<br>the model and stroke order.</div>
+                  <div style="font-size:0.8rem; color:#647084; line-height:1.55;">When finished, tap <strong>"Show Answer"</strong> to see<br>the model and stroke order.</div>
                 </div>
               `}
             </div>
@@ -26490,7 +27017,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
   window.dpOpenCurrentStudentCards = function() {
     const cur = window.AppAuth && window.AppAuth.getCurrentStudent ? window.AppAuth.getCurrentStudent() : null;
-    if (cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin') {
+    if (cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin' && cur.id !== 'trial') {
       dpTouchRecentStudent(cur.id);
     }
     window.location.href = 'index.html';
@@ -28037,16 +28564,88 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }).join('');
   }
 
+  window.dpToggleTrialMode = function() {
+    if (!window.AppAuth || typeof window.AppAuth.toggleTrialMode !== 'function') return;
+    window.AppAuth.toggleTrialMode();
+    dpSyncTeacherModeUI();
+    if (dpCurrentHub === 'teacher_students') dpRenderTeacherStudentsPanel();
+    if (typeof dpShowTmToast === 'function') {
+      const isTrialNow = !!(window.AppAuth.isTrialMode && window.AppAuth.isTrialMode());
+      dpShowTmToast(isTrialNow
+        ? '体験に切り替えました（既存生徒のデータ・続き位置には影響しません）'
+        : '通常の生徒表示に戻りました');
+    }
+  };
+
+  window.dpChangeTrialLang = function(lang) {
+    if (!window.AppAuth || typeof window.AppAuth.setTrialLang !== 'function') return;
+    window.AppAuth.setTrialLang(lang);
+    dpSyncStudentsLoginBar();
+    if (dpCurrentHub === 'teacher_students') dpRenderTeacherStudentsPanel();
+  };
+
+  window.dpResetTrialModeData = function() {
+    if (!window.AppAuth || typeof window.AppAuth.resetTrialModeData !== 'function') return;
+    window.AppAuth.resetTrialModeData();
+    if (typeof updateDashboardUI === 'function') updateDashboardUI();
+    dpSyncStudentsLoginBar();
+    if (dpCurrentHub === 'teacher_students') dpRenderTeacherStudentsPanel();
+    if (typeof dpShowTmToast === 'function') {
+      dpShowTmToast('体験データをリセットしました（1枚目から始められます）');
+    }
+  };
+
   function dpSyncStudentsLoginBar() {
     const auth = window.AppAuth;
     const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
-    const isTarget = !!(cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin');
-    const lesTargetTxt = isTarget ? `${cur.name} さん` : '未選択';
+    const isTrial = !!(auth && typeof auth.isTrialMode === 'function' && auth.isTrialMode());
+    const isTarget = !!(cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin' && !isTrial);
+    const barEl = document.getElementById('dp-students-login-bar');
+    const tagEl = document.getElementById('dp-students-bar-tag');
     const lesTargetEl = document.getElementById('dp-lessons-target-name');
-    if (lesTargetEl) lesTargetEl.textContent = lesTargetTxt;
-
+    const trialNoteEl = document.getElementById('dp-students-bar-trial-note');
+    const trialLangEl = document.getElementById('dp-students-bar-trial-lang');
+    const trialResetEl = document.getElementById('dp-students-bar-trial-reset');
+    const reviewLinkEl = document.getElementById('portal-header-lesson-hub');
     const hwEl = document.getElementById('dp-students-bar-hw');
     const hiddenEl = document.getElementById('dp-students-bar-hidden');
+
+    if (barEl) barEl.classList.toggle('is-trial-mode', isTrial);
+    if (isTrial) {
+      if (tagEl) tagEl.textContent = '体験';
+      if (lesTargetEl) {
+        lesTargetEl.textContent = '';
+        lesTargetEl.style.display = 'none';
+      }
+      if (trialNoteEl) trialNoteEl.style.display = 'inline';
+      if (trialLangEl) {
+        trialLangEl.style.display = 'inline-block';
+        if (typeof auth.getTrialLang === 'function') {
+          const tLang = auth.getTrialLang();
+          if (Array.from(trialLangEl.options).some(o => o.value === tLang)) {
+            trialLangEl.value = tLang;
+          }
+        }
+      }
+      if (trialResetEl) trialResetEl.style.display = 'inline-flex';
+      if (reviewLinkEl) reviewLinkEl.style.display = 'none';
+      if (hwEl) hwEl.style.display = 'none';
+      if (hiddenEl) hiddenEl.style.display = 'none';
+      return;
+    }
+
+    if (tagEl) tagEl.textContent = 'ログイン';
+    if (lesTargetEl) {
+      lesTargetEl.style.display = '';
+      lesTargetEl.textContent = isTarget ? `${cur.name} さん` : '未選択';
+    }
+    if (trialNoteEl) trialNoteEl.style.display = 'none';
+    if (trialLangEl) trialLangEl.style.display = 'none';
+    if (trialResetEl) trialResetEl.style.display = 'none';
+    if (reviewLinkEl) {
+      const showRev = !!(auth && typeof auth.isTeacher === 'function' && auth.isTeacher());
+      reviewLinkEl.style.display = showRev ? 'inline-flex' : 'none';
+    }
     if (!isTarget) {
       if (hwEl) hwEl.style.display = 'none';
       if (hiddenEl) hiddenEl.style.display = 'none';
@@ -28075,7 +28674,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     if (!stage || !window.AppAuth || !window.AppAuth.isTeacher || !window.AppAuth.isTeacher()) return;
 
     const allStudents = (typeof window.AppAuth.getStudents === 'function' ? window.AppAuth.getStudents() : [])
-      .filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin');
+      .filter(s => s && s.id && s.id !== 'haku' && s.id !== 'admin' && s.id !== 'trial');
     const hiddenCount = allStudents.filter(s => s.hidden).length;
     const rows = dpGetFilteredTeacherStudents();
 
@@ -28087,21 +28686,24 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         cur = window.AppAuth.getCurrentStudent();
       }
     }
+    const isTrialNow = !!(cur && cur.id === 'trial');
     const curId = cur && cur.id ? String(cur.id) : '';
-    const curRecord = allStudents.find(s => String(s.id) === curId) || cur || { id: '', name: '生徒未選択', lang: 'en' };
+    const curRecord = isTrialNow
+      ? { id: 'trial', name: '体験', lang: (window.AppAuth.getTrialLang ? window.AppAuth.getTrialLang() : 'en') }
+      : (allStudents.find(s => String(s.id) === curId) || cur || { id: '', name: '生徒未選択', lang: 'en' });
     const curLm = TM_LANG_META[curRecord.lang] || TM_LANG_META.en;
-    const curNote = (curId && window.AppAuth.getTeacherStudentNote) ? window.AppAuth.getTeacherStudentNote(curId) : { memo: '' };
-    const curSub = (curId && window.AppAuth.getStudentSubmissionSummary) ? window.AppAuth.getStudentSubmissionSummary(curId) : null;
-    const curHwItems = curId ? dpGetStudentSubmittedItems(curId) : [];
+    const curNote = (!isTrialNow && curId && window.AppAuth.getTeacherStudentNote) ? window.AppAuth.getTeacherStudentNote(curId) : { memo: '' };
+    const curSub = (!isTrialNow && curId && window.AppAuth.getStudentSubmissionSummary) ? window.AppAuth.getStudentSubmissionSummary(curId) : null;
+    const curHwItems = (!isTrialNow && curId) ? dpGetStudentSubmittedItems(curId) : [];
     const curHwCount = Math.max(curSub ? (curSub.greenCount || 0) : 0, curHwItems.length);
-    const curIsOnline = curId ? dpIsStudentOnlineNow(curId) : false;
+    const curIsOnline = (!isTrialNow && curId) ? dpIsStudentOnlineNow(curId) : false;
     const sortLabel = dpStudentSortMode === 'recent' ? '最近使った順' : (dpStudentSortMode === 'name' ? '名前順' : 'ID順');
 
     dpSyncStudentsLoginBar();
 
     stage.innerHTML = `
       <div class="tm-wrap">
-        <!-- スリム1行ツールバー（シンプルな一覧切替⇔戻る・表示状態・最近使った順・新規生徒追加・ログアウト） -->
+        <!-- スリム1行ツールバー（シンプルな一覧切替⇔戻る・表示状態・最近使った順・体験モード・生徒招待・新規生徒追加・ログアウト） -->
         <div class="tm-toolbar" id="dp-teacher-student-switcher-top">
           <div class="tm-toolbar-left">
             <button type="button" id="dp-tm-layout-toggle-btn" class="tm-btn-outline ${dpTeacherLayoutMode === 'C' ? 'is-active' : ''}" onclick="dpSetTeacherLayoutMode('${dpTeacherLayoutMode === 'C' ? 'A' : 'C'}')">
@@ -28122,11 +28724,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
             </select>
             <select id="dp-teacher-student-select" class="dp-student-select" onchange="dpSwitchStudentFromPanel(this.value)" style="display:none;" aria-hidden="true">
               <option value="haku">ハク先生</option>
+              <option value="trial" ${isTrialNow ? 'selected' : ''}>体験</option>
               ${allStudents.map(s => `<option value="${dpEscapeHtml(s.id)}" ${curId === String(s.id) ? 'selected' : ''}>${dpEscapeHtml(s.name)} (${dpEscapeHtml(s.id)})</option>`).join('')}
             </select>
           </div>
 
           <div class="tm-toolbar-right">
+            <button type="button" id="dp-tm-trial-mode-btn" class="tm-btn-outline ${isTrialNow ? 'is-active' : ''}" onclick="dpToggleTrialMode()" title="初めての生徒・一回きりレッスン用（既存生徒のデータ・続き位置に影響しません）">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              <span>${isTrialNow ? '体験モード中' : '体験モード'}</span>
+            </button>
             <button type="button" id="dp-tm-cloud-invite-btn" class="tm-btn-outline" onclick="dpOpenCloudInviteTools()" title="1回限り招待リンク発行・Google講師設定">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               <span>生徒招待・クラウド設定</span>
@@ -28250,8 +28857,36 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               </div>
             </aside>
 
-            <!-- 右：純白ワークスペース（アンダーラインタブ） -->
+            <!-- 右：純白ワークスペース（通常＝アンダーラインタブ ／ 体験モード＝安全レッスン案内パネル） -->
             <section class="tm-work-pane">
+              ${isTrialNow ? `
+                <div class="tm-subband" style="background:#EFF7F3; border-bottom:1px solid #A8CBB9;">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span style="background:#FFFFFF;color:#205442;border:1px solid #9FC4B1;border-radius:2px;font-size:12px;font-weight:800;padding:2px 9px;">体験</span>
+                    <span style="font-size:12.5px;font-weight:600;color:#3C6A58;">（既存生徒のデータ・続き位置には影響しません）</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="tm-btn-outline" onclick="dpResetTrialModeData()">体験リセット</button>
+                    <button type="button" class="tm-btn-outline" onclick="dpOpenCurrentStudentCards()">${TM_ICONS.layers}<span>カードを開く</span></button>
+                  </div>
+                </div>
+                <div class="tm-work-body" id="dp-tm-trial-workspace" style="display:flex;flex-direction:column;gap:16px;">
+                  <div style="background:#F8FBF9;border:1px solid #CBE0D5;border-radius:3px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+                    <div style="font-size:14px;font-weight:800;color:#204538;">初めての生徒・一回きりのレッスン用セッションです</div>
+                    <p style="margin:0;font-size:12.5px;line-height:1.65;color:#3C6A58;">
+                      このままフラッシュカードやテキストを開いて授業ができます。カードの進捗・★マイリスト・テキストの「つづき」は体験専用領域にのみ保存され、他の生徒のデータやクラウドには一切書き込みません。
+                    </p>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
+                      <button type="button" class="tm-btn-primary" onclick="dpOpenCurrentStudentCards()">${TM_ICONS.layers}<span>フラッシュカードを開く</span></button>
+                      <a href="textbooks.html" class="tm-btn-outline">${TM_ICONS.book}<span>テキスト一覧を開く</span></a>
+                      <button type="button" class="tm-btn-outline" onclick="dpResetTrialModeData()">体験データをリセット（1枚目に戻す）</button>
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:#667085;">
+                    ※ 通常の生徒へ戻すには、左の名簿から生徒をクリックするか、上の「体験モード中」ボタンをもう一度押してください。
+                  </div>
+                </div>
+              ` : `
               <div class="tm-subband">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <h2 style="margin:0; font-size:1.1rem; font-weight:800; color:#181D27;">${dpEscapeHtml(curRecord.name)} さん</h2>
@@ -28445,12 +29080,13 @@ Advice: Explanation in ${targetLangName} why it is corrected.
                   </div>
                 `}
               </div>
+              `}
             </section>
           </div>
         `}
       </div>
     `;
-    if (dpTeacherDraftPayload) dpUpdateReviewDraftPreview(dpTeacherDraftPayload);
+    if (!isTrialNow && dpTeacherDraftPayload) dpUpdateReviewDraftPreview(dpTeacherDraftPayload);
   }
 
   function dpRenderStudentLessonNotices() {
@@ -28459,7 +29095,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const isEn = (dpLang === 'en');
     const auth = window.AppAuth;
     const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
-    const sid = (cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin') ? String(cur.id) : '';
+    const sid = (cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin' && cur.id !== 'trial') ? String(cur.id) : '';
     let pendingHw = [];
     let unreadReviews = [];
     if (sid) {
@@ -28663,8 +29299,9 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     }
 
     const cur = auth && auth.getCurrentStudent ? auth.getCurrentStudent() : null;
-    const isTarget = !!(cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin');
-    const targetTxt = isTarget ? `${cur.name} さん (ID: ${cur.id})` : '未選択（ハク先生）';
+    const isTrial = !!(auth && typeof auth.isTrialMode === 'function' && auth.isTrialMode());
+    const isTarget = !!(cur && cur.id && cur.id !== 'haku' && cur.id !== 'admin' && !isTrial);
+    const targetTxt = isTrial ? '体験（既存生徒のデータ・続き位置には影響しません）' : (isTarget ? `${cur.name} さん (ID: ${cur.id})` : '未選択（ハク先生）');
     const lesTargetTxt = isTarget ? `${cur.name} さん` : '未選択';
     const homeTargetEl = document.getElementById('dp-teacher-home-target-text');
     if (homeTargetEl) homeTargetEl.textContent = '対象生徒：' + targetTxt;
@@ -28672,7 +29309,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       dpSyncStudentsLoginBar();
     } else {
       const lesTargetEl = document.getElementById('dp-lessons-target-name');
-      if (lesTargetEl) lesTargetEl.textContent = lesTargetTxt;
+      if (lesTargetEl) lesTargetEl.textContent = isTrial ? '' : lesTargetTxt;
     }
 
     const studentPreviewName = isTarget ? cur.name : 'テスト生徒';

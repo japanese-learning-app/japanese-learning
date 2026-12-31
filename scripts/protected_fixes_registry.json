@@ -1,7 +1,7 @@
 {
   "version": "2027-01-01",
-  "min_protected_fixes": 276,
-  "min_regression_checks": 289,
+  "min_protected_fixes": 277,
+  "min_regression_checks": 290,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1660,6 +1660,12 @@
       "category": "生徒向け公開範囲制御（ビジネス敬語を生徒非公開・JLPTはフラッシュカードと文法テキストのみ公開・全26非公開ページZero-FOUCアクセスガード・先生限定プレビュー解放）",
       "requirement": "①ビジネス敬語(business_keigo.html)を生徒・ゲスト・生徒プレビューから完全非公開とし、app.html実践タブ(#dp-card-keigo)およびtextbooks.htmlカタログ(business)では準備中(dp-coming-soon/is-coming-soon・disabled/aria-disabled=true・クリック不可・再開バー除外)表示とし、openModal('keigo')も非先生を遮断すること（先生モード時は先生限定バッジ付きで利用可能）。②JLPT(app.html JLPTタブ・jlpt_practice.html・mypage.html)は『フラッシュカード(vocab_fc)』と『文法テキスト(grammar_tb)』のみ生徒公開とし、語彙穴埋め(vocab_quiz)・文法穴埋め(grammar_quiz)・読解(reading)・聴解(listening)・瞬間スピーキング・模擬試験(mock)を生徒には準備中(押下不可)にし、URL直打ち(?method=vocab_quiz/mock等)・問題検索バー(#jlpt-quiz-search-section)・マイリスト問題演習(#jlpt-mylist-practice-card)・マイページ弱点JLPT問題(#mp-jlpt-weak-card-wrap)・文法テキスト末尾の演習道場CTA(.dojo-cta-btn-clean)を生徒から完全遮断・非表示にすること。③非公開26ページ(business_keigo.htmlおよびjlpt_n1..n5_vocab_quiz/grammar_quiz/reading/listening/mock.html)すべてにZero-FOUCブートガードとjs/student_ui_i18n.js(window.TabitoAccessGate)全画面ロックオーバーレイ(#tabito-private-gate-overlay)を搭載し、生徒の直URLアクセスを確実にブロックしつつ先生モードでは全ページ通常利用可能にすること",
       "automated_check": "verify_all_regressions.py:G260 (Static/Mirror Audit across all 26 private pages, 5 grammar textbooks, app.html, textbooks.html, jlpt_practice.html, mypage.html, js/student_ui_i18n.js + PC 1280px & Mobile 390px Real Chrome E2E verifying student/guest/teacher-preview lock on Business Keigo & JLPT non-FC/TB menus, direct URL blocking on all 6 private page types, live access to JLPT flashcards & grammar textbooks with hidden quiz CTA, 0px overflow, and full teacher-mode unlock)"
+    },
+    {
+      "id": "FIX-277",
+      "category": "体験モード（生徒招待の左・同色配置＆ペールセージ生徒名バー）＋フラッシュカード生徒別続き位置分離＆バニラクリーム「続きから」ボタン",
+      "requirement": "①初めての生徒・一回きりのレッスンで他生徒の「続きから」や本番データを妨害しないよう、専用ローカルセッションID('trial'・クラウド書込/同期/プレゼンス完全遮断)による体験モードをauth.js・user_progress.js・app.html・js/app.jsへ実装すること。②体験モードボタン(#dp-tm-trial-mode-btn)はapp.html生徒管理ツールバーの「生徒招待・クラウド設定」(#dp-tm-cloud-invite-btn)の直左にのみ同色(.tm-btn-outline)で配置し、ON時は最上部の生徒名バー(#dp-students-login-bar.is-trial-mode)をペールセージ(#EFF7F3/#A8CBB9)へ切替え、左側は枠内「体験」のみ(「体験モード」文字なし)＋「（既存生徒のデータ・続き位置には影響しません）」、右側は言語切替・体験リセット・カードを開くを表示し、生徒管理再描画時も体験モードを自動上書きしないこと。③js/app.jsのフラッシュカード進捗マップを生徒ID別(haku_deck_progress_map_<studentId>)へ完全分離して直近学習デッキ(__lastDeck)を記録し、index.htmlのSelect Unitヘッダー横並び(PC:#btnShuffleAll直左 / スマホ:#btnShuffleAllMobile直左)に色③バニラクリーム(#FFFDF2/#E7DDA8/#7C6A2A)の「続きから」ボタン(#btnResumeLastDeck / #btnResumeLastDeckMobile)を配置し、既存生徒と体験モード間で続き位置・マイリストが一切混線せず1タップで前回カードへ復帰できること",
+      "automated_check": "verify_all_regressions.py:G261 (Static/Mirror Audit of auth.js, user_progress.js, app.html/public/📱, index.html, js/app.js + PC 1280px & Mobile 390px Real Chrome E2E verifying trial button placement/color next to invite button, Pale Sage bar with tag-only 体験 + safety note without 体験モード text, trial reset leaving Colin 0020 untouched, per-student isolated haku_deck_progress_map_<sid>, Vanilla Cream Resume button placement & exact card restoration, and 0px mobile overflow)"
     }
   ]
 }

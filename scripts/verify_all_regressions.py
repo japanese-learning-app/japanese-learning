@@ -30057,6 +30057,249 @@ function loadFrame(url, w, h) {
         ok_fn=lambda: ok("G260: 生徒向け公開範囲制御（ビジネス敬語生徒非公開・JLPTはフラッシュカード＆文法テキストのみ公開・他6項目＆問題検索/演習CTA遮断・全26非公開ページZero-FOUCロック・先生モード解放＆通常画面プレビュー即再ロック・PC1280/スマホ390横はみ出し0px）実Chrome E2E OK (FIX-276)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G261] 体験モード（生徒招待直左・同色配置＆ペールセージ生徒名バー）＋フラッシュカード生徒別続き位置完全分離＆バニラクリーム「続きから」ボタン＋実Chrome E2E (FIX-277)
+    # -----------------------------------------------------------------
+    g261_issues = []
+    _auth261 = read_text('auth.js')
+    _up261 = read_text('user_progress.js')
+    _app261 = read_text('app.html')
+    _idx261 = read_text('index.html')
+    _fc261 = read_text('js/app.js')
+
+    for _pair261 in (
+        ('auth.js', 'public/auth.js'),
+        ('user_progress.js', 'public/user_progress.js'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('index.html', 'public/index.html'),
+        ('js/app.js', 'public/js/app.js'),
+    ):
+        if read_text(_pair261[0]) != read_text(_pair261[1]):
+            g261_issues.append(f"{_pair261[0]} と {_pair261[1]} が不一致")
+
+    for _tok261 in ("TRIAL_STUDENT_ID = 'trial'", 'isTrialMode()', 'toggleTrialMode()', 'resetTrialModeData()', 'setTrialLang('):
+        if _tok261 not in _auth261:
+            g261_issues.append(f"auth.js に体験モード必須ロジック '{_tok261}' が欠落")
+    if 'isLocalOnlyStudentId' not in _up261 or "sid === 'trial'" not in _up261:
+        g261_issues.append("user_progress.js に 'trial' クラウド書込遮断ガード(isLocalOnlyStudentId)が欠落")
+
+    _pos_trial261 = _app261.find('id="dp-tm-trial-mode-btn"')
+    _pos_invite261 = _app261.find('id="dp-tm-cloud-invite-btn"')
+    if _pos_trial261 < 0 or _pos_invite261 < 0 or not (_pos_trial261 < _pos_invite261):
+        g261_issues.append("app.html で体験モードボタン(#dp-tm-trial-mode-btn)が生徒招待(#dp-tm-cloud-invite-btn)の直左に配置されていません")
+    for _tok261 in ('.dp-teacher-target-bar.is-trial-mode', '#EFF7F3', '#A8CBB9', 'id="dp-students-bar-trial-note"', '（既存生徒のデータ・続き位置には影響しません）', 'id="dp-students-bar-trial-reset"'):
+        if _tok261 not in _app261:
+            g261_issues.append(f"app.html にペールセージ体験バー要素 '{_tok261}' が欠落")
+
+    _pos_res_pc261 = _idx261.find('id="btnResumeLastDeck"')
+    _pos_shuf_pc261 = _idx261.find('id="btnShuffleAll"')
+    _pos_res_mob261 = _idx261.find('id="btnResumeLastDeckMobile"')
+    _pos_shuf_mob261 = _idx261.find('id="btnShuffleAllMobile"')
+    if _pos_res_pc261 < 0 or _pos_shuf_pc261 < 0 or not (_pos_res_pc261 < _pos_shuf_pc261):
+        g261_issues.append("index.html でPC「続きから」(#btnResumeLastDeck)が #btnShuffleAll の直左に配置されていません")
+    if _pos_res_mob261 < 0 or _pos_shuf_mob261 < 0 or not (_pos_res_mob261 < _pos_shuf_mob261):
+        g261_issues.append("index.html でスマホ「続きから」(#btnResumeLastDeckMobile)が #btnShuffleAllMobile の直左に配置されていません")
+    for _tok261 in ('bg-[#FFFDF2]', 'border-[#E7DDA8]', 'text-[#7C6A2A]'):
+        if _tok261 not in _idx261[_pos_res_pc261:_pos_shuf_pc261]:
+            g261_issues.append(f"index.html の「続きから」ボタンにバニラクリーム指定 '{_tok261}' が欠落")
+
+    for _tok261 in ('getDeckProgressStorageKey', 'haku_deck_progress_map_${sid}', 'updateResumeLastDeckButton', 'resumeLastStudiedDeck', "studentId === 'trial'"):
+        if _tok261 not in _fc261:
+            g261_issues.append(f"js/app.js に生徒別続き分離/体験保護ロジック '{_tok261}' が欠落")
+
+    def _e2e_run_G261(g261_issues=g261_issues):
+        import http.server as _hs261, threading as _th261, html as _html261
+        class _G261Handler(_hs261.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/__g261_e2e.html':
+                    body = r"""<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<div id="__g261_host__"></div>
+<script>
+(async () => {
+  const res = { ok: false, checks: {}, errs: [] };
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  function loadFrame(src, w, h) {
+    return new Promise((resolve, reject) => {
+      const f = document.createElement('iframe');
+      f.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;border:0;`;
+      const timer = setTimeout(() => reject(new Error('timeout:' + src)), 10000);
+      f.onload = () => { clearTimeout(timer); setTimeout(() => resolve(f), 550); };
+      f.onerror = (e) => { clearTimeout(timer); reject(e); };
+      f.src = src;
+      document.getElementById('__g261_host__').innerHTML = '';
+      document.getElementById('__g261_host__').appendChild(f);
+    });
+  }
+  try {
+    // 1) app.html PC 1280x800: Trial button placement/color + Pale Sage bar + Reset isolation
+    localStorage.clear();
+    localStorage.setItem('haku_teacher_session', 'true');
+    localStorage.setItem('haku_teacher_student_view_mode', 'false');
+    localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+    localStorage.setItem('haku_current_student_id', '0020');
+    localStorage.setItem('haku_mylist_0020', JSON.stringify(['seed_keep_colin']));
+    localStorage.setItem('haku_deck_progress_map_0020', JSON.stringify({
+      progress_section_1: { index: 3, cardId: null, total: 20, timestamp: Date.now() },
+      __lastDeck: { kind: 'section', folderId: 'folder_1', sectionNum: 1, shortBadge: 'L1', index: 3, total: 20, timestamp: Date.now() }
+    }));
+
+    let f = await loadFrame('/app.html?__e2e_test=1', 1280, 800);
+    let w = f.contentWindow, d = f.contentDocument;
+    if (w.dpOpenHub) w.dpOpenHub('teacher_students');
+    await sleep(300);
+
+    const trialBtn = d.getElementById('dp-tm-trial-mode-btn');
+    const inviteBtn = d.getElementById('dp-tm-cloud-invite-btn');
+    res.checks.trialDirectlyLeftOfInvite = !!(trialBtn && inviteBtn && trialBtn.nextElementSibling === inviteBtn);
+    res.checks.trialSameColorAsInvite = !!(trialBtn && inviteBtn && getComputedStyle(trialBtn).backgroundColor === getComputedStyle(inviteBtn).backgroundColor && getComputedStyle(trialBtn).color === getComputedStyle(inviteBtn).color);
+
+    // Click Trial Mode ON
+    trialBtn.click();
+    await sleep(250);
+    const bar = d.getElementById('dp-students-login-bar');
+    const tag = d.getElementById('dp-students-bar-tag');
+    const nameEl = d.getElementById('dp-lessons-target-name');
+    const noteEl = d.getElementById('dp-students-bar-trial-note');
+    const resetEl = d.getElementById('dp-students-bar-trial-reset');
+    const langEl = d.getElementById('dp-students-bar-trial-lang');
+    const revLink = d.getElementById('portal-header-lesson-hub');
+
+    res.checks.isTrialModeOn = !!(w.AppAuth && w.AppAuth.isTrialMode && w.AppAuth.isTrialMode() && localStorage.getItem('haku_current_student_id') === 'trial');
+    res.checks.barIsPaleSage = !!(bar && bar.classList.contains('is-trial-mode') && getComputedStyle(bar).backgroundColor === 'rgb(239, 247, 243)');
+    res.checks.tagOnlyTaiken = !!(tag && tag.textContent.trim() === '体験');
+    res.checks.noTrialModeTextInBar = !!(nameEl && getComputedStyle(nameEl).display === 'none' && !(bar.querySelector('.dp-teacher-target-left').textContent || '').includes('体験モード'));
+    res.checks.noteVisible = !!(noteEl && getComputedStyle(noteEl).display !== 'none' && noteEl.textContent.includes('既存生徒のデータ・続き位置には影響しません'));
+    res.checks.resetAndLangVisible = !!(resetEl && getComputedStyle(resetEl).display !== 'none' && langEl && getComputedStyle(langEl).display !== 'none');
+    res.checks.reviewLinkHiddenInTrial = !!(revLink && getComputedStyle(revLink).display === 'none');
+    res.checks.appPcOverflow = Math.max(0, d.documentElement.scrollWidth - w.innerWidth);
+
+    // Re-opening teacher_students must NOT overwrite trial with another student
+    if (w.dpOpenHub) w.dpOpenHub('basics');
+    await sleep(120);
+    if (w.dpOpenHub) w.dpOpenHub('teacher_students');
+    await sleep(200);
+    res.checks.trialKeptOnReopen = (localStorage.getItem('haku_current_student_id') === 'trial');
+
+    // Trial lang + Trial reset keeps Colin 0020 intact
+    localStorage.setItem('haku_deck_progress_map_trial', JSON.stringify({ __lastDeck: { kind: 'section', sectionNum: 1, index: 1, total: 10 } }));
+    localStorage.setItem('haku_mylist_trial', JSON.stringify(['trial_word_1']));
+    w.dpChangeTrialLang('zh_TW');
+    res.checks.trialLangSaved = (localStorage.getItem('haku_trial_lang_v1') === 'zh_TW');
+    w.dpResetTrialModeData();
+    await sleep(150);
+    res.checks.trialResetClearedTrialOnly = (!localStorage.getItem('haku_deck_progress_map_trial') && !localStorage.getItem('haku_mylist_trial'));
+    res.checks.trialResetPreservedColin = (JSON.parse(localStorage.getItem('haku_mylist_0020') || '[]').includes('seed_keep_colin') && JSON.parse(localStorage.getItem('haku_deck_progress_map_0020') || '{}').__lastDeck?.index === 3);
+
+    // 2) app.html Mobile 390x844 overflow check in Trial Mode
+    f = await loadFrame('/app.html?__e2e_test=1', 390, 844);
+    w = f.contentWindow; d = f.contentDocument;
+    if (w.dpOpenHub) w.dpOpenHub('teacher_students');
+    await sleep(250);
+    res.checks.appMobOverflow = Math.max(0, d.documentElement.scrollWidth - w.innerWidth);
+
+    // 3) index.html PC 1280x800: Trial Mode badge & hidden Resume -> study -> Colin untouched -> Resume restores Colin card 4
+    f = await loadFrame('/index.html?__e2e_test=1', 1280, 800);
+    w = f.contentWindow; d = f.contentDocument;
+    await sleep(400);
+    const badgeTrial = d.getElementById('headerStudentBadge');
+    const resPcTrial0 = d.getElementById('btnResumeLastDeck');
+    res.checks.fcTrialBadgeSage = !!(badgeTrial && badgeTrial.textContent.trim() === '体験' && getComputedStyle(badgeTrial).backgroundColor === 'rgb(239, 247, 243)');
+    res.checks.fcTrialInitiallyNoResume = !!(resPcTrial0 && getComputedStyle(resPcTrial0).display === 'none');
+
+    // Study first unit in Trial Mode and move to card 2
+    const firstUnitBtn = d.querySelector('#fcUnitsList button');
+    if (firstUnitBtn) firstUnitBtn.click();
+    await sleep(250);
+    const nextBtn = d.getElementById('btnNext');
+    if (nextBtn) nextBtn.click();
+    await sleep(180);
+    const backBtn = d.getElementById('btnBackToUnitDirectory');
+    if (backBtn) backBtn.click();
+    await sleep(200);
+    const trialMap = JSON.parse(localStorage.getItem('haku_deck_progress_map_trial') || '{}');
+    const colinMapAfterTrial = JSON.parse(localStorage.getItem('haku_deck_progress_map_0020') || '{}');
+    res.checks.trialAdvancedToCard2 = !!(trialMap.__lastDeck && trialMap.__lastDeck.index === 1);
+    res.checks.colinProgressUntouchedByTrial = !!(colinMapAfterTrial.__lastDeck && colinMapAfterTrial.__lastDeck.index === 3);
+
+    // Switch back to Colin (0020) and verify Vanilla Cream Resume button restores exact card 4
+    if (w.AppAuth && w.AppAuth.switchTeacherTargetStudent) w.AppAuth.switchTeacherTargetStudent('0020');
+    await sleep(350);
+    const resPcColin = d.getElementById('btnResumeLastDeck');
+    const shufPc = d.getElementById('btnShuffleAll');
+    const resChipColin = d.getElementById('btnResumeLastDeckChip');
+    res.checks.fcColinResumeVisible = !!(resPcColin && getComputedStyle(resPcColin).display !== 'none');
+    res.checks.fcColinResumeVanillaBg = !!(resPcColin && getComputedStyle(resPcColin).backgroundColor === 'rgb(255, 253, 242)');
+    res.checks.fcColinResumeLeftOfShuffle = !!(resPcColin && shufPc && resPcColin.nextElementSibling === shufPc);
+    res.checks.fcColinResumeShowsCard4 = !!(resChipColin && resChipColin.textContent.includes('4/'));
+
+    resPcColin.click();
+    await sleep(250);
+    const counterAfterResume = (d.getElementById('frontCardCounter')?.textContent || '').trim();
+    const stageVisible = !!(d.getElementById('fcStudyStage') && !d.getElementById('fcStudyStage').classList.contains('hidden'));
+    res.checks.fcResumeRestoredCard4 = !!(stageVisible && counterAfterResume.startsWith('4 /'));
+
+    // 4) index.html Mobile 390x844: Vanilla Cream mobile Resume button visible & 0px overflow
+    f = await loadFrame('/index.html?__e2e_test=1', 390, 844);
+    w = f.contentWindow; d = f.contentDocument;
+    await sleep(350);
+    const resMobColin = d.getElementById('btnResumeLastDeckMobile');
+    const shufMob = d.getElementById('btnShuffleAllMobile');
+    res.checks.fcMobResumeVisible = !!(resMobColin && getComputedStyle(resMobColin).display !== 'none');
+    res.checks.fcMobResumeVanillaBg = !!(resMobColin && getComputedStyle(resMobColin).backgroundColor === 'rgb(255, 253, 242)');
+    res.checks.fcMobResumeLeftOfAll = !!(resMobColin && shufMob && resMobColin.nextElementSibling === shufMob);
+    res.checks.fcMobOverflow = Math.max(0, d.documentElement.scrollWidth - w.innerWidth);
+
+    localStorage.clear();
+    res.ok = Object.entries(res.checks).every(([k, v]) => k.endsWith('Overflow') ? v <= 1 : v === true);
+  } catch (e) {
+    res.errs.push(String(e && e.stack ? e.stack : e));
+  }
+  const out = document.createElement('div');
+  out.id = '__g261_out__';
+  out.textContent = JSON.stringify(res);
+  document.body.appendChild(out);
+})();
+</script></body></html>""".encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                super().do_GET()
+
+        _srv261 = _hs261.ThreadingHTTPServer(('127.0.0.1', 0), _G261Handler)
+        _port261 = _srv261.server_address[1]
+        _th261.Thread(target=_srv261.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g261_') as _pd261:
+                _r261 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--window-size=1360,900',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     f'--user-data-dir={_pd261}', '--virtual-time-budget=15000', '--dump-dom',
+                     f'http://127.0.0.1:{_port261}/__g261_e2e.html'],
+                    capture_output=True, text=True, timeout=60
+                )
+            _m261 = re.search(r'<div id="__g261_out__">([\s\S]*?)</div>', _r261.stdout)
+            _res261 = json.loads(_html261.unescape(_m261.group(1))) if _m261 else None
+            if not _res261 or not _res261.get('ok'):
+                g261_issues.append(f"実Chrome E2E G261 失敗: {_res261}")
+        finally:
+            _srv261.shutdown()
+
+    _register_g_e2e(
+        'G261', tags=('portal', 'flashcards', 'auth', 'mylist'),
+        hints=('auth.js', 'user_progress.js', 'app.html', 'index.html', 'js/app.js'),
+        issues=g261_issues, run_fn=_e2e_run_G261,
+        only_if_static_ok=True,
+        fail_fn=lambda g261_issues=g261_issues: fail("G261: 体験モード（生徒招待直左・同色＆ペールセージ生徒名バー）＋フラッシュカード生徒別続き位置分離＆バニラクリーム「続きから」ボタン実Chrome E2E (FIX-277)", "; ".join(g261_issues[:5])),
+        ok_fn=lambda: ok("G261: 体験モード（生徒招待直左・同色配置＆ペールセージ生徒名バー枠内『体験』のみ＋安心注意文・体験リセット完全分離）＋フラッシュカード生徒別続き位置完全分離＆バニラクリーム「続きから」ボタン(PC/スマホ直左・前回カード4枚目即復帰・横はみ出し0px) 実Chrome E2E OK (FIX-277)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
