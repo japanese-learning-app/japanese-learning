@@ -31173,6 +31173,145 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G265: Stage 6「〜こと」全組み合わせ完全拡充（新Lesson 2: 形容詞・名詞＋こと/こと vs もの/〜ことがあります・〜ことをV ＋ 新Lesson 3: 夢・目標・仕事・Vない形＋こと/〜ことは形容詞/複合コンボ ＋ 旧L2〜8→L4〜10完全シフト・全80課同期・公式R2 Neural2音声100%整合・PC1280/スマホ390横はみ出し0px）実Chrome E2E OK (FIX-281)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G266] Stage 6 Lesson 2＆3「どんな＋こと／もの」解説・誤用防止(×どんなのこと)・例文Part 3・ドリル(L2:28問/L3:24問)・Talk About You(L2:4×10=40問)・宿題＆公式R2 Neural2音声100%整合 実Chrome E2E (FIX-282)
+    # -----------------------------------------------------------------
+    g266_issues = []
+    _l2_266 = read_text('06_Stage6/Stage6-Lesson2.html')
+    _l3_266 = read_text('06_Stage6/Stage6-Lesson3.html')
+    _man266 = set(json.loads(read_text('database/r2_tts_manifest.json')).get('hashes', []))
+    for _tok266 in (
+        'id="formula-donna-koto"', 'id="ex-l2-part3"', 'id="drill-l2-part3"', 'id="drill-grid-l2-p3"',
+        'どんなのこと', 'どんなことを', 'どんな もの', 'どんな いいこと'
+    ):
+        if _tok266 not in _l2_266:
+            g266_issues.append(f"06_Stage6/Stage6-Lesson2.html に「どんな」必須要素 '{_tok266}' がありません")
+    for _tok266_3 in ('id="drill-l3-part3"', 'id="drill-grid-l3-p3"', '健康のためにどんなことが大切ですか？', '日本でどんな楽しいことをすることができますか？'):
+        if _tok266_3 not in _l3_266:
+            g266_issues.append(f"06_Stage6/Stage6-Lesson3.html に「どんな」必須要素 '{_tok266_3}' がありません")
+    if '形容詞・名詞・どんな' not in read_text('textbooks.html') or read_text('textbooks.html') != read_text('public/textbooks.html'):
+        g266_issues.append("textbooks.html(+public) の Stage 6-2 タイトルに「どんな」反映またはミラー同期が欠落")
+    if '形容詞・名詞・どんな' not in read_text('mypage.html') or read_text('mypage.html') != read_text('public/mypage.html'):
+        g266_issues.append("mypage.html(+public) の Stage 6-2 タイトルに「どんな」反映またはミラー同期が欠落")
+    for _fp266, _ht266, _min_ex266, _min_dr266, _min_pq266 in (
+        ('06_Stage6/Stage6-Lesson2.html', _l2_266, 14, 28, 10),
+        ('06_Stage6/Stage6-Lesson3.html', _l3_266, 10, 24, 8),
+    ):
+        _ec266 = len(re.findall(r'class="example-item"', _ht266))
+        _dc266 = len(re.findall(r'class="drill-card"', _ht266))
+        if _ec266 < _min_ex266 or _dc266 < _min_dr266:
+            g266_issues.append(f"{_fp266} 件数不足: examples={_ec266}(<{_min_ex266}), drills={_dc266}(<{_min_dr266})")
+        _mld266 = re.search(r'const LESSON_DATA = (\{[^\n]+\});', _ht266)
+        _mr2_266 = re.search(r'const R2_AUDIO_MAP = (\{[^\n]+\});', _ht266)
+        if _mld266 and _mr2_266:
+            _ld266 = json.loads(_mld266.group(1))
+            _r2m266 = json.loads(_mr2_266.group(1))
+            _nojs266 = re.sub(r'<script[\s\S]*?</script>', '', _ht266)
+            _allsp266 = set(re.findall(r'data-speak="([^"]+)"', _nojs266))
+            for _pk266 in ('student', 'worker', 'life', 'travel'):
+                _pq266 = (_ld266.get('personas') or {}).get(_pk266, [])
+                _ps266 = (_ld266.get('personas_speak') or {}).get(_pk266, [])
+                if len(_pq266) < _min_pq266 or len(_ps266) != len(_pq266):
+                    g266_issues.append(f"{_fp266} Talk About You({_pk266}) 件数不足: {len(_pq266)} < {_min_pq266}")
+                _allsp266.update(_ps266)
+            _miss266 = [s for s in sorted(_allsp266) if s not in _r2m266 or _r2m266[s] not in _man266]
+            if _miss266:
+                g266_issues.append(f"{_fp266} R2音声/マニフェスト未登録あり: {_miss266[:3]}")
+
+    def _e2e_run_G266(g266_issues=g266_issues):
+        import http.server as _hs266, threading as _th266, html as _html266
+        _g266_inj = r"""<script>
+        window.__g266Errs = [];
+        window.addEventListener('error', function(e) { window.__g266Errs.push(String(e.message || e)); });
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: window.__g266Errs.slice(), steps: {}, personas: {} };
+            try {
+              out.hasDonnaFormula = !!document.getElementById('formula-donna-koto');
+              out.steps.s1 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (typeof showStep === 'function') showStep(2);
+              out.examples = document.querySelectorAll('#panel-2 .example-item').length;
+              out.exPart3 = !!document.getElementById('ex-l2-part3');
+              out.steps.s2 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (typeof showStep === 'function') showStep(3);
+              out.drills = document.querySelectorAll('#panel-3 .drill-card').length;
+              out.donnaDrills = document.querySelectorAll('#drill-grid-l2-p3 .drill-card, #drill-grid-l3-p3 .drill-card').length;
+              if (typeof revealAllDrills === 'function') revealAllDrills(true);
+              out.revealed = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+              if (typeof revealAllDrills === 'function') revealAllDrills(false);
+              out.hidden = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+              out.steps.s3 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (typeof showStep === 'function') showStep(4);
+              let missAudio = 0;
+              ['student', 'worker', 'life', 'travel'].forEach(function(pk) {
+                if (typeof setPersona === 'function') setPersona(pk);
+                const cards = document.querySelectorAll('#persona-q-list .pq-card');
+                out.personas[pk] = cards.length;
+                cards.forEach(function(c) {
+                  const sp = c.querySelector('.audio-btn')?.dataset?.speak || '';
+                  if (!sp || !R2_AUDIO_MAP[sp]) missAudio++;
+                });
+              });
+              out.missAudio = missAudio;
+              out.steps.s4 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g266_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G266Handler(_hs266.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean in ('/06_Stage6/Stage6-Lesson2.html', '/06_Stage6/Stage6-Lesson3.html'):
+                    data = read_text(clean.lstrip('/')).replace('</body>', _g266_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv266 = _hs266.ThreadingHTTPServer(('127.0.0.1', 0), _G266Handler)
+        _port266 = _srv266.server_address[1]
+        _th266.Thread(target=_srv266.serve_forever, daemon=True).start()
+        try:
+            for _u266, _req_f266, _min_e266, _min_d266, _min_dd266, _min_p266 in (
+                ('/06_Stage6/Stage6-Lesson2.html', True, 14, 28, 8, 10),
+                ('/06_Stage6/Stage6-Lesson3.html', False, 10, 24, 4, 8),
+            ):
+                for _ws266 in ('1280,800', '390,844'):
+                    with tempfile.TemporaryDirectory(prefix='chrome_g266_') as _pd266:
+                        _r266 = subprocess.run(
+                            [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws266}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                             f'--user-data-dir={_pd266}',
+                             '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                             '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port266}{_u266}?__e2e_test=1'],
+                            capture_output=True, text=True, errors='replace', timeout=30
+                        )
+                    _m266 = re.search(r'<div id="__g266_res__">([\s\S]*?)</div>', _r266.stdout)
+                    _res266 = json.loads(_html266.unescape(_m266.group(1))) if _m266 else None
+                    if (not _res266 or not _res266.get('ok') or _res266.get('errs')
+                        or (_req_f266 and (not _res266.get('hasDonnaFormula') or not _res266.get('exPart3')))
+                        or _res266.get('examples', 0) < _min_e266
+                        or _res266.get('drills', 0) < _min_d266
+                        or _res266.get('donnaDrills', 0) < _min_dd266
+                        or _res266.get('revealed') != _res266.get('drills') or _res266.get('hidden') != 0
+                        or _res266.get('missAudio', 1) != 0
+                        or any(_res266.get('personas', {}).get(k, 0) < _min_p266 for k in ('student', 'worker', 'life', 'travel'))
+                        or any(v > 2 for v in _res266.get('steps', {}).values())):
+                        g266_issues.append(f"実Chrome E2E(G266 {_u266} {_ws266}): {_res266}")
+        finally:
+            _srv266.shutdown()
+
+    _register_g_e2e(
+        'G266', tags=('textbooks',),
+        hints=('06_Stage6/Stage6-Lesson2.html', '06_Stage6/Stage6-Lesson3.html', 'textbooks.html', 'mypage.html'),
+        issues=g266_issues, run_fn=_e2e_run_G266,
+        only_if_static_ok=True,
+        fail_fn=lambda g266_issues=g266_issues: fail("G266: Stage 6 Lesson 2＆3「どんな＋こと／もの」解説・誤用防止・例文/ドリル/インタビュー/宿題拡充＋公式R2音声100%整合 実Chrome E2E (FIX-282)", "; ".join(g266_issues[:5])),
+        ok_fn=lambda: ok("G266: Stage 6 Lesson 2＆3「どんな＋こと／もの」完全組み込み（公式カード#formula-donna-koto・×どんなのこと誤用防止・L2例文14/ドリル28[Part3:8問]/4×10=40問インタビュー/宿題・L3ドリル24[Part3:4問]・公式R2 Neural2音声100%整合・PC1280/スマホ390横はみ出し0px）実Chrome E2E OK (FIX-282)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
