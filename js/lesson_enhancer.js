@@ -335,7 +335,7 @@
       '    <div class="le-na-grid">',
       '      <a class="le-na-link primary" href="' + escHtml(nextHref) + '">' + (ja ? '次のレッスンへ進む →' : 'Next Lesson →') + '</a>',
       '      <a class="le-na-link" href="' + escHtml(fcHref) + '">' + (ja ? '連動フラッシュカードで5分復習 →' : '5-Min Linked Flashcards →') + '</a>',
-      '      <a class="le-na-link" href="../textbooks.html">' + (ja ? '全78レッスン一覧を見る →' : 'View All 78 Lessons →') + '</a>',
+      '      <a class="le-na-link" href="../textbooks.html">' + (ja ? '全80レッスン一覧を見る →' : 'View All 80 Lessons →') + '</a>',
       '      <a class="le-na-link" href="../mypage.html?mode=lesson&tab=review">' + (ja ? '授業の復習ノートを見る →' : 'Open Lesson Review Notes →') + '</a>',
       '    </div>',
       '    <div id="le-teacher-guide-mini" class="le-teacher-guide-mini" style="display:none;"></div>',

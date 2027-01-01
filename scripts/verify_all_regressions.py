@@ -2513,8 +2513,8 @@ window.addEventListener('load', function() {
             if len(_stages30) != 15:
                 g30_issues.append(f"ステージ数が15ではありません ({len(_stages30)})")
             _lcnt30 = sum(len(s.get('lessons', [])) for s in _stages30)
-            if _lcnt30 != 78:
-                g30_issues.append(f"総レッスン数が78ではありません ({_lcnt30})")
+            if _lcnt30 != 80:
+                g30_issues.append(f"総レッスン数が80ではありません ({_lcnt30})")
             _cov30 = set()
             for _st30 in _stages30:
                 for _ls30 in _st30.get('lessons', []):
@@ -4086,7 +4086,8 @@ window.addEventListener('load', () => {
         '05_Stage5/Stage5-Lesson4.html', '05_Stage5/Stage5-Lesson5.html',
         '06_Stage6/Stage6-Lesson1.html', '06_Stage6/Stage6-Lesson2.html', '06_Stage6/Stage6-Lesson3.html',
         '06_Stage6/Stage6-Lesson4.html', '06_Stage6/Stage6-Lesson5.html', '06_Stage6/Stage6-Lesson6.html',
-        '06_Stage6/Stage6-Lesson7.html', '06_Stage6/Stage6-Lesson8.html',
+        '06_Stage6/Stage6-Lesson7.html', '06_Stage6/Stage6-Lesson8.html', '06_Stage6/Stage6-Lesson9.html',
+        '06_Stage6/Stage6-Lesson10.html',
     ]
     for _nf61 in _n5_expected_files:
         if not os.path.exists(os.path.join(REPO_ROOT, _nf61)):
@@ -4209,8 +4210,8 @@ window.addEventListener('load', () => {
     else:
         _st62_all = json.loads(_m62_st.group(1))
         _all_l62 = [l for s in _st62_all for l in s.get('lessons', [])]
-        if len(_all_l62) != 78:
-            g62_issues.append(f"全レッスン数が78件ではありません ({len(_all_l62)}件)")
+        if len(_all_l62) != 80:
+            g62_issues.append(f"全レッスン数が80件ではありません ({len(_all_l62)}件)")
         for _l62 in _all_l62:
             _fp62 = _l62.get('file') or ''
             if not _fp62 or not os.path.exists(os.path.join(REPO_ROOT, _fp62)):
@@ -4822,8 +4823,8 @@ window.addEventListener('load', () => {
         _txt80 = open(_lp80, encoding='utf-8').read()
         if 'const LESSON_DATA' in _txt80 and 'visual-diagram-card' in _txt80:
             _active78.append((os.path.relpath(_lp80, REPO_ROOT), _txt80))
-    if len(_active78) != 78:
-        g80_issues.append(f"新デザインレッスン数が78件ではありません ({len(_active78)}件)")
+    if len(_active78) != 80:
+        g80_issues.append(f"新デザインレッスン数が80件ではありません ({len(_active78)}件)")
     for _rel80, _txt80 in _active78:
         if '.audio-btn.spk-icon-btn' not in _txt80 or 'background: #E4F4F9;' not in _txt80:
             g80_issues.append(f"{_rel80} に S2スピーカーボタンCSS(.audio-btn.spk-icon-btn / #E4F4F9)がありません")
@@ -8420,13 +8421,13 @@ window.addEventListener('load', function(){
                 _s1c = set(_r139.get('step1Cloud') or [])
                 _s5c = set(_r139.get('step5CloudAfterStaleMylistPush') or [])
                 if not (
-                    '2 / 78' in (_r139.get('step1ProgressText') or '')
+                    '2 / 80' in (_r139.get('step1ProgressText') or '')
                     and {'1-5', '1-6'}.issubset(_s1c)
                     and _r139.get('keepaliveUsed') is True
                     and _r139.get('token0020Ok') is True
-                    and '0 / 78' in (_r139.get('step2OtherStudentText') or '')
+                    and '0 / 80' in (_r139.get('step2OtherStudentText') or '')
                     and _r139.get('step2OtherIsDone15') is False
-                    and '2 / 78' in (_r139.get('step3TeacherPullText') or '')
+                    and '2 / 80' in (_r139.get('step3TeacherPullText') or '')
                     and _r139.get('step3TeacherDom15Done') is True
                     and _r139.get('step3TeacherDom16Done') is True
                     and _r139.get('step4AfterUncheck15') is False
@@ -8622,8 +8623,8 @@ window.addEventListener('load', function(){
             g141_issues.append(f"js/lesson_enhancer.js に必須機能 '{_etok141}' が欠落")
 
     _lesson_files141 = sorted(set(re.findall(r'"file":\s*"((?:00_Pre-Stage|(?:0[1-9]|1[0-4])_Stage\d+)/[^"]+\.html)"', _tb141)))
-    if len(_lesson_files141) != 78:
-        g141_issues.append(f"textbooks.html のレッスンファイル数が78ではありません ({len(_lesson_files141)})")
+    if len(_lesson_files141) != 80:
+        g141_issues.append(f"textbooks.html のレッスンファイル数が80ではありません ({len(_lesson_files141)})")
     else:
         _miss_enh141 = [lf for lf in _lesson_files141 if 'lesson_enhancer.js' not in read_text(lf)]
         if _miss_enh141:
@@ -11062,15 +11063,15 @@ window.addEventListener('load', function(){
                     or not _res158.get('gridHidden')
                     or not _res158.get('basicVisible')
                     or _res158.get('stageCountAll') != 15
-                    or _res158.get('lessonCountAll') != 78
+                    or _res158.get('lessonCountAll') != 80
                     or _res158.get('jlptLinkCount', 99) != 0
                     or _res158.get('hasJlptGrammarText')
                     or _res158.get('overflowBasic', 99) > 2
                     or _res158.get('lessonCountPre') != 3
-                    or _res158.get('lessonCountN5') != 36
+                    or _res158.get('lessonCountN5') != 38
                     or _res158.get('lessonCountN4') != 39
-                    or _res158.get('lessonCountResetAll') != 78
-                    or not (0 < _res158.get('searchFilteredCount', 0) < 78)
+                    or _res158.get('lessonCountResetAll') != 80
+                    or not (0 < _res158.get('searchFilteredCount', 0) < 80)
                     or _res158.get('n2CatValue') != 'all'
                     or _res158.get('n2GridCards', 0) < 3
                     or not _res158.get('backToAllGridVisible')
@@ -15123,11 +15124,13 @@ window.addEventListener('load', async () => {
     g186_issues = []
     _exp186 = [
         (1, '6-1', '06_Stage6/Stage6-Lesson1.html', '辞書形', '趣味は写真を撮ることです', None, 'Stage6-Lesson2.html'),
-        (2, '6-2', '06_Stage6/Stage6-Lesson2.html', 'た形', '日本へ行ったことがあります', 'Stage6-Lesson1.html', 'Stage6-Lesson3.html'),
-        (3, '6-3', '06_Stage6/Stage6-Lesson3.html', '可能動詞', '日本語が話せます', 'Stage6-Lesson2.html', 'Stage6-Lesson4.html'),
-        (4, '6-4', '06_Stage6/Stage6-Lesson4.html', '行動の前後', '寝る前に・食べた後で', 'Stage6-Lesson3.html', 'Stage6-Lesson5.html'),
-        (5, '6-5', '06_Stage6/Stage6-Lesson5.html', '列挙', '映画を見たりします', 'Stage6-Lesson4.html', 'Stage6-Lesson6.html'),
-        (6, '6-6', '06_Stage6/Stage6-Lesson6.html', '普通形', 'あした雨だと思います', 'Stage6-Lesson5.html', 'Stage6-Lesson7.html'),
+        (2, '6-2', '06_Stage6/Stage6-Lesson2.html', '形容詞・名詞', '楽しいこと・好きなこと・日本のこと', 'Stage6-Lesson1.html', 'Stage6-Lesson3.html'),
+        (3, '6-3', '06_Stage6/Stage6-Lesson3.html', '夢・目標', '夢は〜ことです・大切なことは〜ないことです', 'Stage6-Lesson2.html', 'Stage6-Lesson4.html'),
+        (4, '6-4', '06_Stage6/Stage6-Lesson4.html', 'た形', '日本へ行ったことがあります', 'Stage6-Lesson3.html', 'Stage6-Lesson5.html'),
+        (5, '6-5', '06_Stage6/Stage6-Lesson5.html', '可能動詞', '日本語が話せます', 'Stage6-Lesson4.html', 'Stage6-Lesson6.html'),
+        (6, '6-6', '06_Stage6/Stage6-Lesson6.html', '行動の前後', '寝る前に・食べた後で', 'Stage6-Lesson5.html', 'Stage6-Lesson7.html'),
+        (7, '6-7', '06_Stage6/Stage6-Lesson7.html', '列挙', '映画を見たりします', 'Stage6-Lesson6.html', 'Stage6-Lesson8.html'),
+        (8, '6-8', '06_Stage6/Stage6-Lesson8.html', '普通形', 'あした雨だと思います', 'Stage6-Lesson7.html', 'Stage6-Lesson9.html'),
     ]
     _tb186 = read_text('textbooks.html')
     if _tb186 != read_text('public/textbooks.html'):
@@ -15137,8 +15140,8 @@ window.addEventListener('load', async () => {
         g186_issues.append("textbooks.html の STAGES JSON が取得できません")
     else:
         _st6_186 = next((s for s in json.loads(_m186_st.group(1)) if s.get('id') == 'Stage 6'), None)
-        if not _st6_186 or len(_st6_186.get('lessons', [])) < 8:
-            g186_issues.append("Stage 6 のレッスン定義が8件未満です")
+        if not _st6_186 or len(_st6_186.get('lessons', [])) < 10:
+            g186_issues.append("Stage 6 のレッスン定義が10件未満です")
         else:
             for _idx186, (_num186, _lid186, _fp186, _tb_kw186, _html_kw186, _prev186, _next186) in enumerate(_exp186):
                 _lo = _st6_186['lessons'][_idx186]
@@ -15173,7 +15176,7 @@ window.addEventListener('load', async () => {
           setTimeout(function() {
             const out = { ok: false, errs: window.__g186Errs.slice(), items: [] };
             try {
-              if (typeof state === 'object') state.lang = 'ja';
+              if (typeof state === 'object') { state.lang = 'ja'; state.expandedStages = Object.assign({}, state.expandedStages || {}, { 'Stage 6': true }); }
               if (typeof openCatalogCard === 'function') openCatalogCard('basic-n5');
               const rows = Array.from(document.querySelectorAll('.lesson-row[onclick*="06_Stage6/Stage6-Lesson"]'));
               out.items = rows.map(a => ({
@@ -15210,7 +15213,7 @@ window.addEventListener('load', async () => {
                 if clean == '/textbooks.html':
                     data = read_text('textbooks.html').replace('</body>', _g186_tb_inj + '</body>', 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
-                if clean in ('/06_Stage6/Stage6-Lesson1.html', '/06_Stage6/Stage6-Lesson2.html', '/06_Stage6/Stage6-Lesson5.html'):
+                if clean in ('/06_Stage6/Stage6-Lesson1.html', '/06_Stage6/Stage6-Lesson2.html', '/06_Stage6/Stage6-Lesson4.html', '/06_Stage6/Stage6-Lesson7.html'):
                     data = read_text(clean.lstrip('/')).replace('</body>', _g186_l_inj + '</body>', 1).encode('utf-8')
                     self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
                 super().do_GET()
@@ -15231,9 +15234,9 @@ window.addEventListener('load', async () => {
                     )
                 _m186 = re.search(r'<div id="__g186_res__">([\s\S]*?)</div>', _r186.stdout)
                 _res186 = json.loads(_html186.unescape(_m186.group(1))) if _m186 else None
-                _kws186 = ['辞書形', 'た形', '可能動詞', '行動の前後', '列挙', '普通形']
+                _kws186 = ['辞書形', '形容詞・名詞', '夢・目標', 'た形', '可能動詞', '行動の前後', '列挙', '普通形']
                 if (not _res186 or not _res186.get('ok') or _res186.get('errs')
-                    or _res186.get('overflow', 99) > 2 or len(_res186.get('items', [])) < 6):
+                    or _res186.get('overflow', 99) > 2 or len(_res186.get('items', [])) < 10):
                     g186_issues.append(f"実Chrome E2E(G186 textbooks {_ws186}): {_res186}")
                 else:
                     for _i186, _kw186 in enumerate(_kws186):
@@ -15243,7 +15246,8 @@ window.addEventListener('load', async () => {
             for _lurl186, _eprev186, _enext186 in (
                 ('/06_Stage6/Stage6-Lesson1.html', None, 'Stage6-Lesson2.html'),
                 ('/06_Stage6/Stage6-Lesson2.html', 'Stage6-Lesson1.html', 'Stage6-Lesson3.html'),
-                ('/06_Stage6/Stage6-Lesson5.html', 'Stage6-Lesson4.html', 'Stage6-Lesson6.html'),
+                ('/06_Stage6/Stage6-Lesson4.html', 'Stage6-Lesson3.html', 'Stage6-Lesson5.html'),
+                ('/06_Stage6/Stage6-Lesson7.html', 'Stage6-Lesson6.html', 'Stage6-Lesson8.html'),
             ):
                 with tempfile.TemporaryDirectory() as _pd186b:
                     _r186b = subprocess.run(
@@ -24696,11 +24700,11 @@ window.addEventListener('load', () => {
     _app234 = read_text('app.html')
     if 'const isTeacherUser = (typeof window.AppAuth.isTeacher' not in _app234:
         g234_issues.append("app.html populateLvWbStudentSelect に先生権限ガードが欠落")
-    if 'syncTopUserAvatarChip' not in _app234 or 'totalLessonsCount = 78' not in _app234:
-        g234_issues.append("app.html の右上アバター統一または78課統一が欠落")
+    if 'syncTopUserAvatarChip' not in _app234 or 'totalLessonsCount = 80' not in _app234:
+        g234_issues.append("app.html の右上アバター統一または80課統一が欠落")
     _mp234 = read_text('mypage.html')
-    if '0 / 60' in _mp234 or "' / 60'" in _mp234 or '0 / 78' not in _mp234:
-        g234_issues.append("mypage.html のレッスン分母が78課に統一されていません")
+    if '0 / 60' in _mp234 or "' / 60'" in _mp234 or '0 / 80' not in _mp234:
+        g234_issues.append("mypage.html のレッスン分母が80課に統一されていません")
     _jv234 = read_text('jlpt_vocab.html')
     if '#C4688A' in _jv234 or '--ruby-color: #64748B;' not in _jv234 or '--navy-main: #2F4066;' not in _jv234 or 'syncDynamicJlptCounts' not in _jv234:
         g234_issues.append("jlpt_vocab.html のルビ色/濃紺/動的語数同期が不完全")
@@ -29145,8 +29149,8 @@ import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
 
     # A-11 verify all 78 lesson files referenced in mypage.html STAGES_CONFIG exist on disk
     _mp_files256 = re.findall(r'file:\s*"([^"]+\.html)"', _mp256)
-    if len(_mp_files256) != 78:
-        g256_issues.append(f"mypage.html STAGES_CONFIG のレッスンファイル数が78ではありません ({len(_mp_files256)}件)")
+    if len(_mp_files256) != 80:
+        g256_issues.append(f"mypage.html STAGES_CONFIG のレッスンファイル数が80ではありません ({len(_mp_files256)}件)")
     else:
         _missing_mp256 = [fp for fp in _mp_files256 if not os.path.exists(os.path.join(REPO_ROOT, fp))]
         if _missing_mp256:
@@ -29237,7 +29241,7 @@ import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
         && pTsv.vocab[2].exampleJa.includes('日本の<ruby>本<rt>ほん</rt></ruby>')
         && pTsv.vocab[2].exampleJa.includes('<ruby>飲み会<rt>のみかい</rt></ruby>')
         && longDiffOk
-        && rmLinks.length === 78 && has14_7 && rmChecked >= 1,
+        && rmLinks.length === 80 && has14_7 && rmChecked >= 1,
       studioVis, pJsonCount: pJson && pJson.vocab.length, pTsvWords: pTsv && pTsv.vocab.map(x => x.word),
       pTsvEx2: pTsv && pTsv.vocab[2] && pTsv.vocab[2].exampleJa, longDiffOk, rmLinksLen: rmLinks.length, has14_7, rmChecked
     };
@@ -30997,6 +31001,176 @@ window.addEventListener('load', () => {
         only_if_static_ok=True,
         fail_fn=lambda g263_issues=g263_issues: fail("G263: 先生ハブKPI(STUDENTS/HOMEWORK)案A一覧＆授業宿題一覧(カラー②ライトアイスブルー/左太線なし/完了スリム履歴) 実Chrome E2E (FIX-279)", "; ".join(g263_issues[:5])),
         ok_fn=lambda: ok("G263: 先生ハブKPI案A(STUDENTS→3ボタン撤去・行クリックで生徒詳細直行／HOMEWORK→提出宿題・日記一覧＋生徒別切替＋ワンクリック確認済)＆授業宿題一覧(案1×カラー②ライトアイスブルー#EAF3FA/#B6D5EE/#1E5280・左太線なし1px均一#CEDEF2・完了スリム折りたたみ履歴・PC1280/スマホ390横はみ出し0px) 実Chrome E2E OK (FIX-279)"),
+    )
+
+    # -----------------------------------------------------------------
+    # [G265] Stage 6「〜こと」全組み合わせ完全拡充（新Lesson 2: 形容詞・名詞＋こと／こと vs もの／〜ことがあります・〜ことをV ＋ 新Lesson 3: 夢・目標・仕事・大切なことは〜ことです／Vない形＋こと／〜ことは形容詞 ＋ 旧L2〜8→L4〜10完全シフト・全80課同期・公式R2 Neural2音声100%整合）実Chrome E2E (FIX-281)
+    # -----------------------------------------------------------------
+    g265_issues = []
+    _man265 = set(json.loads(read_text('database/r2_tts_manifest.json')).get('hashes', []))
+    if read_text('database/r2_tts_manifest.js') != read_text('public/database/r2_tts_manifest.js'):
+        g265_issues.append("database/r2_tts_manifest.js と public/database/r2_tts_manifest.js が不一致です")
+    for _pair265 in (
+        ('textbooks.html', 'public/textbooks.html'),
+        ('mypage.html', 'public/mypage.html'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('teacher_dashboard.html', 'public/teacher_dashboard.html'),
+        ('js/lesson_enhancer.js', 'public/js/lesson_enhancer.js'),
+        ('prelogin_draft.html', 'public/prelogin_draft.html'),
+    ):
+        if read_text(_pair265[0]) != read_text(_pair265[1]):
+            g265_issues.append(f"{_pair265[0]} と {_pair265[1]} が不一致です")
+
+    # Verify all 10 Stage 6 lessons have unbroken prev/next chain & exact LESSON_DATA
+    for _n265 in range(1, 11):
+        _fp265 = f'06_Stage6/Stage6-Lesson{_n265}.html'
+        if not os.path.exists(os.path.join(REPO_ROOT, _fp265)):
+            g265_issues.append(f"{_fp265} が存在しません")
+            continue
+        _ht265 = read_text(_fp265)
+        _mld265 = re.search(r'const LESSON_DATA = (\{[^\n]+\});', _ht265)
+        if not _mld265:
+            g265_issues.append(f"{_fp265} に LESSON_DATA がありません")
+            continue
+        _ld265 = json.loads(_mld265.group(1))
+        _exp_prev265 = None if _n265 == 1 else f'Stage6-Lesson{_n265 - 1}.html'
+        _exp_next265 = None if _n265 == 10 else f'Stage6-Lesson{_n265 + 1}.html'
+        if (_ld265.get('num') != _n265 or _ld265.get('lesson_id') != f'6-{_n265}'
+            or _ld265.get('hw_id') != f'hw_textbook_Stage6-Lesson{_n265}'
+            or _ld265.get('prev') != _exp_prev265 or _ld265.get('next') != _exp_next265):
+            g265_issues.append(f"{_fp265} の LESSON_DATA 連番/前後リンク不一致: {_ld265.get('num')}/{_ld265.get('prev')}/{_ld265.get('next')}")
+
+    # Verify new Lesson 2 & Lesson 3 required elements, drills, personas & 100% R2 audio coverage
+    for _lnum265, _req_toks265 in (
+        (2, ('id="formula-iadj-koto"', 'id="formula-naadj-koto"', 'id="formula-noun-koto"', 'id="koto-vs-mono-box"', 'id="formula-koto-arimasu"', 'id="formula-koto-wo-verb"', 'id="drill-grid-l2-p1"', 'id="drill-grid-l2-p2"')),
+        (3, ('id="koto-expand-box"', 'id="formula-subject-koto"', 'id="formula-nai-koto"', 'id="formula-koto-wa-adj"', 'id="koto-combo-bridge"', 'id="drill-grid-l3-p1"', 'id="drill-grid-l3-p2"')),
+    ):
+        _fp265 = f'06_Stage6/Stage6-Lesson{_lnum265}.html'
+        _ht265 = read_text(_fp265)
+        for _rt265 in _req_toks265:
+            if _rt265 not in _ht265:
+                g265_issues.append(f"{_fp265} に必須要素 '{_rt265}' がありません")
+        _dcnt265 = len(re.findall(r'class="drill-card"', _ht265))
+        _ecnt265 = len(re.findall(r'class="example-item"', _ht265))
+        if _ecnt265 < 10 or _dcnt265 < 20:
+            g265_issues.append(f"{_fp265} 例文({_ecnt265})またはドリル({_dcnt265})が基準未満")
+        _mld265 = re.search(r'const LESSON_DATA = (\{[^\n]+\});', _ht265)
+        _mr2_265 = re.search(r'const R2_AUDIO_MAP = (\{[^\n]+\});', _ht265)
+        if _mld265 and _mr2_265:
+            _ld265 = json.loads(_mld265.group(1))
+            _r2m265 = json.loads(_mr2_265.group(1))
+            _nojs265 = re.sub(r'<script[\s\S]*?</script>', '', _ht265)
+            _allsp265 = set(re.findall(r'data-speak="([^"]+)"', _nojs265))
+            for _pk265 in ('student', 'worker', 'life', 'travel'):
+                _pq265 = (_ld265.get('personas') or {}).get(_pk265, [])
+                _ps265 = (_ld265.get('personas_speak') or {}).get(_pk265, [])
+                if len(_pq265) < 8 or len(_ps265) != len(_pq265):
+                    g265_issues.append(f"{_fp265} Talk About You({_pk265}) 件数不足/不一致")
+                _allsp265.update(_ps265)
+            _miss_m265 = [s for s in sorted(_allsp265) if s not in _r2m265]
+            _miss_r265 = [s for s in sorted(_allsp265) if s in _r2m265 and _r2m265[s] not in _man265]
+            if _miss_m265:
+                g265_issues.append(f"{_fp265} R2_AUDIO_MAP 未登録あり: {_miss_m265[:3]}")
+            if _miss_r265:
+                g265_issues.append(f"{_fp265} R2マニフェスト未登録あり: {_miss_r265[:3]}")
+
+    def _e2e_run_G265(g265_issues=g265_issues):
+        import http.server as _hs265, threading as _th265, html as _html265
+        _g265_l_inj = r"""<script>
+        window.__g265Errs = [];
+        window.addEventListener('error', function(e) { window.__g265Errs.push(String(e.message || e)); });
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const out = { ok: false, errs: window.__g265Errs.slice(), steps: {}, personas: {} };
+            try {
+              out.title = document.title;
+              out.steps.s1Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (typeof showStep === 'function') showStep(2);
+              out.examples = document.querySelectorAll('#panel-2 .example-item').length;
+              out.steps.s2Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (typeof showStep === 'function') showStep(3);
+              out.drills = document.querySelectorAll('#panel-3 .drill-card').length;
+              if (typeof revealAllDrills === 'function') revealAllDrills(true);
+              out.revealed = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+              if (typeof revealAllDrills === 'function') revealAllDrills(false);
+              out.hidden = document.querySelectorAll('#panel-3 .drill-card.revealed').length;
+              out.steps.s3Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (typeof showStep === 'function') showStep(4);
+              let missAudio = 0;
+              ['student', 'worker', 'life', 'travel'].forEach(function(pk) {
+                if (typeof setPersona === 'function') setPersona(pk);
+                const cards = document.querySelectorAll('#persona-q-list .pq-card');
+                out.personas[pk] = cards.length;
+                cards.forEach(function(c) {
+                  const sp = c.querySelector('.audio-btn')?.dataset?.speak || '';
+                  if (!sp || !R2_AUDIO_MAP[sp]) missAudio++;
+                });
+              });
+              out.missPersonaAudio = missAudio;
+              out.steps.s4Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              if (typeof showStep === 'function') showStep(5);
+              out.chatRows = document.querySelectorAll('#japan-chat-lines .chat-row').length;
+              out.steps.s5Overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+              const pA = document.querySelector('#pager-prev a');
+              const nA = document.querySelector('#pager-next a');
+              out.prevHref = pA ? pA.getAttribute('href') : null;
+              out.nextHref = nA ? nA.getAttribute('href') : null;
+              out.ok = true;
+            } catch (e) { out.errs.push(String(e)); }
+            const d = document.createElement('div'); d.id = '__g265_res__'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
+          }, 450);
+        });
+        </script>"""
+        class _G265Handler(_hs265.SimpleHTTPRequestHandler):
+            def translate_path(self, path):
+                return os.path.join(REPO_ROOT, path.split('?', 1)[0].lstrip('/'))
+            def do_GET(self):
+                clean = self.path.split('?', 1)[0]
+                if clean in ('/06_Stage6/Stage6-Lesson2.html', '/06_Stage6/Stage6-Lesson3.html'):
+                    data = read_text(clean.lstrip('/')).replace('</body>', _g265_l_inj + '</body>', 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data); return
+                super().do_GET()
+            def log_message(self, *args):
+                pass
+        _srv265 = _hs265.ThreadingHTTPServer(('127.0.0.1', 0), _G265Handler)
+        _port265 = _srv265.server_address[1]
+        _th265.Thread(target=_srv265.serve_forever, daemon=True).start()
+        try:
+            for _url265, _ep265, _en265 in (
+                ('/06_Stage6/Stage6-Lesson2.html', 'Stage6-Lesson1.html', 'Stage6-Lesson3.html'),
+                ('/06_Stage6/Stage6-Lesson3.html', 'Stage6-Lesson2.html', 'Stage6-Lesson4.html'),
+            ):
+                for _ws265 in ('1280,800', '390,844'):
+                    with tempfile.TemporaryDirectory(prefix='chrome_g265_') as _pd265:
+                        _r265 = subprocess.run(
+                            [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', f'--window-size={_ws265}', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                             f'--user-data-dir={_pd265}',
+                             '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1, MAP fonts.googleapis.com 127.0.0.1, MAP fonts.gstatic.com 127.0.0.1',
+                             '--virtual-time-budget=6000', '--dump-dom', f'http://127.0.0.1:{_port265}{_url265}?__e2e_test=1'],
+                            capture_output=True, text=True, errors='replace', timeout=30
+                        )
+                    _m265 = re.search(r'<div id="__g265_res__">([\s\S]*?)</div>', _r265.stdout)
+                    _res265 = json.loads(_html265.unescape(_m265.group(1))) if _m265 else None
+                    if (not _res265 or not _res265.get('ok') or _res265.get('errs')
+                        or _res265.get('examples', 0) < 10 or _res265.get('drills', 0) < 20
+                        or _res265.get('revealed') != _res265.get('drills') or _res265.get('hidden') != 0
+                        or _res265.get('chatRows', 0) < 6 or _res265.get('missPersonaAudio', 1) != 0
+                        or any(_res265.get('personas', {}).get(k, 0) < 8 for k in ('student', 'worker', 'life', 'travel'))
+                        or _ep265 not in (_res265.get('prevHref') or '')
+                        or _en265 not in (_res265.get('nextHref') or '')
+                        or any(v > 2 for v in _res265.get('steps', {}).values())):
+                        g265_issues.append(f"実Chrome E2E(G265 {_url265} {_ws265}): {_res265}")
+        finally:
+            _srv265.shutdown()
+
+    _register_g_e2e(
+        'G265', tags=('textbooks',),
+        hints=('06_Stage6/Stage6-Lesson2.html', '06_Stage6/Stage6-Lesson3.html', 'textbooks.html', 'mypage.html'),
+        issues=g265_issues, run_fn=_e2e_run_G265,
+        only_if_static_ok=True,
+        fail_fn=lambda g265_issues=g265_issues: fail("G265: Stage 6「〜こと」全組み合わせ拡充（新Lesson 2・新Lesson 3・全10課/全80課同期・公式R2音声100%整合）実Chrome E2E (FIX-281)", "; ".join(g265_issues[:5])),
+        ok_fn=lambda: ok("G265: Stage 6「〜こと」全組み合わせ完全拡充（新Lesson 2: 形容詞・名詞＋こと/こと vs もの/〜ことがあります・〜ことをV ＋ 新Lesson 3: 夢・目標・仕事・Vない形＋こと/〜ことは形容詞/複合コンボ ＋ 旧L2〜8→L4〜10完全シフト・全80課同期・公式R2 Neural2音声100%整合・PC1280/スマホ390横はみ出し0px）実Chrome E2E OK (FIX-281)"),
     )
 
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6

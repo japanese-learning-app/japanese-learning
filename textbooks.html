@@ -1071,7 +1071,7 @@
     </div>
     <div class="resume-right">
       <span class="lpb-inline">
-        <span id="lpb-text">0 / 78 Done</span>
+        <span id="lpb-text">0 / 80 Done</span>
         <span class="lpb-track"><span id="lpb-fill" class="lpb-fill" style="display:block;width:0%"></span></span>
         <span id="lpb-pct" class="lpb-pct">0%</span>
       </span>
@@ -1103,7 +1103,7 @@
         <div class="catalog-cat-wrap">
           <select id="catalog-cat-select" class="catalog-cat-select" onchange="setCatalogCategory(this.value)" aria-label="Category filter">
             <option value="all">すべての教材</option>
-            <option value="basic">基礎ステップ (78)</option>
+            <option value="basic">基礎ステップ (80)</option>
             <option value="daily">日常会話（準備中）</option>
             <option value="travel">旅行と日本生活（準備中）</option>
             <option value="discussion">ディスカッション（準備中）</option>
@@ -1136,7 +1136,7 @@
     <section class="cat-bar">
       <div class="cat-tabs" id="mat-cat-tabs">
         <button class="cat-tab active" data-cat="basic" onclick="setCategory('basic')">
-          <span id="cat-lbl-basic">基礎ステップ</span><span class="cat-cnt" id="cat-cnt-basic">78</span>
+          <span id="cat-lbl-basic">基礎ステップ</span><span class="cat-cnt" id="cat-cnt-basic">80</span>
         </button>
         <button class="cat-tab" data-cat="daily" onclick="setCategory('daily')">
           <span id="cat-lbl-daily">日常会話（Stage連動）</span><span class="cat-cnt">47</span>
@@ -2312,8 +2312,8 @@ const STAGES = [
       "en": "Stage 6: Experiences, Abilities & Plain Form (JLPT N5 Complete!)"
     },
     "desc": {
-      "ja": "辞書形・た形・可能動詞・行動の前後・たり・普通形を制覇し、末尾2レッスンの「N5語彙ブースト＆総復習」でN5をほぼ100%完全卒業！（会話重視の生徒は通常6レッスン＋総復習1レッスンでもOK）",
-      "en": "Master dictionary form, ta-form, potential verbs, before/after, 〜たり, and plain form, plus 2 N5 Vocab Boost & Review lessons for near-100% JLPT N5 mastery!"
+      "ja": "辞書形＆「〜こと」全組み合わせ（動詞・形容詞・名詞・ない形・こと vs もの）・た形・可能動詞・行動の前後・たり・普通形を制覇し、末尾2レッスンの「N5語彙ブースト＆総復習」でN5をほぼ100%完全卒業！（会話重視の生徒は通常8レッスン＋総復習1レッスンでもOK）",
+      "en": "Master dictionary form, ALL 「〜こと」 combinations (verbs, adjectives, nouns, negative & こと vs もの), ta-form, potential verbs, before/after, 〜たり, and plain form, plus 2 N5 Vocab Boost & Review lessons!"
     },
     "fc": "#44–#64 (N5完全制覇)",
     "img": "images/stage1_dialogue.jpg",
@@ -2349,6 +2349,58 @@ const STAGES = [
         "num": "Lesson 2",
         "file": "06_Stage6/Stage6-Lesson2.html",
         "title": {
+          "ja": "形容詞・名詞 ＋ こと ／ こと vs もの ／ 〜ことがあります・〜ことをV",
+          "en": "Adjectives & Nouns + こと, こと vs もの & Everyday Patterns"
+        },
+        "fc": "#24–#25 (い・な形容詞) & #57 (自然・趣味・学習)",
+        "sit": {
+          "ja": "うれしい出来事・日本トーク",
+          "en": "Good News & About Japan"
+        },
+        "japan": {
+          "ja": "「楽しいこと・好きなこと・日本のこと」や「こと vs もの」を自在に使いこなせる！",
+          "en": "Combine adjectives and nouns with こと, master こと vs もの, and share daily events!"
+        },
+        "core": "い形そのまま・な形＋な・名詞＋の＋「こと」！抽象はこと・実物はもの！",
+        "board": "楽しいこと ／ 好きなこと ／ 日本のこと ／ おいしいもの",
+        "q": {
+          "student": "最近、学校で何か楽しいことがあった？",
+          "worker": "休みの日は仕事のことを忘れますか？",
+          "life": "今日、何かいいことがありましたか？",
+          "travel": "日本のことで一番好きなことは何？"
+        }
+      },
+      {
+        "id": "6-3",
+        "num": "Lesson 3",
+        "file": "06_Stage6/Stage6-Lesson3.html",
+        "title": {
+          "ja": "夢・目標・仕事・大切なことは〜ことです ／ Vない形＋こと ／ 〜ことは形容詞",
+          "en": "Dreams, Goals, Rules (Vない形+こと) & Evaluations (〜ことは+Adj)"
+        },
+        "fc": "#54 (街・移動) & #57 (自然・趣味・学習)",
+        "sit": {
+          "ja": "夢・目標・マイルール",
+          "en": "Dreams, Goals & Rules"
+        },
+        "japan": {
+          "ja": "「夢は日本に住むことです」「大切なことは無理をしないことです」「漢字を書くことは難しいです」が言える！",
+          "en": "Share dreams, goals, negative rules (Vない形+こと), and action evaluations!"
+        },
+        "core": "趣味以外に広げる！Vない形＋こと＆「Vことは形容詞です」で「〜こと」完全制覇！",
+        "board": "夢は 日本に 住むことです ／ 大切なことは 無理を しないことです。",
+        "q": {
+          "student": "将来の夢や今年の目標は何？",
+          "worker": "仕事で一番大切なことは何ですか？",
+          "life": "健康のために大切なことは何？",
+          "travel": "日本でどんな楽しいことができますか？"
+        }
+      },
+      {
+        "id": "6-4",
+        "num": "Lesson 4",
+        "file": "06_Stage6/Stage6-Lesson4.html",
+        "title": {
           "ja": "た形 ＆ 経験 〜たことがあります",
           "en": "Ta-Form & Life Experiences (〜たことがあります)"
         },
@@ -2371,9 +2423,9 @@ const STAGES = [
         }
       },
       {
-        "id": "6-3",
-        "num": "Lesson 3",
-        "file": "06_Stage6/Stage6-Lesson3.html",
+        "id": "6-5",
+        "num": "Lesson 5",
+        "file": "06_Stage6/Stage6-Lesson5.html",
         "title": {
           "ja": "可能動詞 ＋ 見える・聞こえる ＋ 〜しか〜ない",
           "en": "Potential Verbs, Can See/Hear & \"Only\" (〜しか〜ない)"
@@ -2397,9 +2449,9 @@ const STAGES = [
         }
       },
       {
-        "id": "6-4",
-        "num": "Lesson 4",
-        "file": "06_Stage6/Stage6-Lesson4.html",
+        "id": "6-6",
+        "num": "Lesson 6",
+        "file": "06_Stage6/Stage6-Lesson6.html",
         "title": {
           "ja": "行動の前後 〜前に / 〜た後で",
           "en": "Before & After (〜前に / 〜た後で)"
@@ -2423,9 +2475,9 @@ const STAGES = [
         }
       },
       {
-        "id": "6-5",
-        "num": "Lesson 5",
-        "file": "06_Stage6/Stage6-Lesson5.html",
+        "id": "6-7",
+        "num": "Lesson 7",
+        "file": "06_Stage6/Stage6-Lesson7.html",
         "title": {
           "ja": "列挙 〜たり〜たりします ＆ 変化 〜くなります／になります",
           "en": "Listing Activities (〜たり〜たり) & Becoming (〜くなる/になる)"
@@ -2449,9 +2501,9 @@ const STAGES = [
         }
       },
       {
-        "id": "6-6",
-        "num": "Lesson 6",
-        "file": "06_Stage6/Stage6-Lesson6.html",
+        "id": "6-8",
+        "num": "Lesson 8",
+        "file": "06_Stage6/Stage6-Lesson8.html",
         "title": {
           "ja": "普通形（タメ口）＋ 〜と思います / と言いました ＋ N5卒業",
           "en": "Plain Form, Opinions (〜と思う) & Quoting (N5 Complete!)"
@@ -2475,9 +2527,9 @@ const STAGES = [
         }
       },
       {
-        "id": "6-7",
-        "num": "Lesson 7",
-        "file": "06_Stage6/Stage6-Lesson7.html",
+        "id": "6-9",
+        "num": "Lesson 9",
+        "file": "06_Stage6/Stage6-Lesson9.html",
         "title": {
           "ja": "N5総復習①：日常必須語彙ブースト＆会話総点検",
           "en": "JLPT N5 Review 1: Essential Daily Vocab Boost & Conversation Check"
@@ -2501,9 +2553,9 @@ const STAGES = [
         }
       },
       {
-        "id": "6-8",
-        "num": "Lesson 8",
-        "file": "06_Stage6/Stage6-Lesson8.html",
+        "id": "6-10",
+        "num": "Lesson 10",
+        "file": "06_Stage6/Stage6-Lesson10.html",
         "title": {
           "ja": "N5総復習②：疑問詞・動詞・形容詞総仕上げ＆N5卒業チェック！",
           "en": "JLPT N5 Review 2: Final Vocab & N5 Graduation Check!"
@@ -3699,8 +3751,8 @@ const STAGES = [
           "ja": "N5＋N4の全文法・全語彙を総動員し、日本での生活・旅行・仕事を自信を持ってこなせる！",
           "en": "Graduate JLPT N4 with confidence across daily life, travel, and Japanese workplaces!"
         },
-        "core": "全15ステージ・全78レッスン・全97デッキ(2,217語)完全制覇の卒業ステージ！",
-        "board": "N5(Pre〜Stage 6) ＋ N4(Stage 7〜14) ＝ 全78レッスン・2,217語 完全卒業！",
+        "core": "全15ステージ・全80レッスン・全97デッキ(2,217語)完全制覇の卒業ステージ！",
+        "board": "N5(Pre〜Stage 6) ＋ N4(Stage 7〜14) ＝ 全80レッスン・2,217語 完全卒業！",
         "q": {
           "student": "N3に向けた次の学習目標を日本語で語ろう！",
           "worker": "職場・面接・敬語の総合シミュレーション！",
@@ -4274,7 +4326,7 @@ function renderCatalogHome(isJa) {
   if (cSel) {
     const opts = [
       { v: 'all',        t: isJa ? 'すべての教材' : 'All Materials' },
-      { v: 'basic',      t: isJa ? '基礎ステップ (78)' : 'Basic Steps (78)' },
+      { v: 'basic',      t: isJa ? '基礎ステップ (80)' : 'Basic Steps (80)' },
       { v: 'daily',      t: isJa ? '日常会話（準備中）' : 'Daily Conversation (Coming Soon)' },
       { v: 'travel',     t: isJa ? '旅行と日本生活（準備中）' : 'Travel & Life in Japan (Coming Soon)' },
       { v: 'discussion', t: isJa ? 'ディスカッション（準備中）' : 'Discussion Topics (Coming Soon)' }
@@ -4290,7 +4342,7 @@ function renderCatalogHome(isJa) {
       const csCard = CATALOG_COURSES.find(c => c.key === state.comingSoonNoticeCat);
       const csName = csCard ? (isJa ? csCard.titleJa : csCard.titleEn) : state.comingSoonNoticeCat;
       csNoticeEl.style.display = 'flex';
-      csNoticeEl.innerHTML = `<span>${isJa ? `「${escChw(csName)}」コースは現在準備中です。公開中の基礎ステップ（全78レッスン）・JLPT文法をご利用ください。` : `"${escChw(csName)}" is Coming Soon. Explore the live Basic Steps (78 Lessons) or JLPT Grammar courses below.`}</span><button type="button" onclick="dismissComingSoonNotice()">${isJa ? '閉じる' : 'Dismiss'}</button>`;
+      csNoticeEl.innerHTML = `<span>${isJa ? `「${escChw(csName)}」コースは現在準備中です。公開中の基礎ステップ（全80レッスン）・JLPT文法をご利用ください。` : `"${escChw(csName)}" is Coming Soon. Explore the live Basic Steps (80 Lessons) or JLPT Grammar courses below.`}</span><button type="button" onclick="dismissComingSoonNotice()">${isJa ? '閉じる' : 'Dismiss'}</button>`;
     } else {
       csNoticeEl.style.display = 'none';
       csNoticeEl.innerHTML = '';
@@ -4322,7 +4374,7 @@ function renderCatalogHome(isJa) {
     const bodyHtml = built.html || `
       <div class="catalog-empty-box">
         <div>${isJa ? '一致する基礎テキストが見つかりませんでした。' : 'No matching basic lessons found.'}</div>
-        <button type="button" class="catalog-empty-btn" onclick="if(document.getElementById('catalog-search-input'))document.getElementById('catalog-search-input').value='';state.catalogLevel='all';render();">${isJa ? '全78レッスンを表示' : 'Show all 78 lessons'}</button>
+        <button type="button" class="catalog-empty-btn" onclick="if(document.getElementById('catalog-search-input'))document.getElementById('catalog-search-input').value='';state.catalogLevel='all';render();">${isJa ? '全80レッスンを表示' : 'Show all 80 lessons'}</button>
       </div>
     `;
     basicListEl.innerHTML = `
@@ -4668,7 +4720,7 @@ function render() {
     const sep = isJa ? '：' : ': ';
     const codeShort = nextInfo.stage.id === 'Pre' ? `Pre-Stage ${nextInfo.lesson.id}` : `${nextInfo.stage.code} ${nextInfo.lesson.id}`;
     document.getElementById('ui-hero-title').textContent = nextInfo.allDone
-      ? (isJa ? '全78レッスン完了！素晴らしいです！' : 'All 78 Lessons Completed!')
+      ? (isJa ? '全80レッスン完了！素晴らしいです！' : 'All 80 Lessons Completed!')
       : `${codeShort}${sep}${tObj(nextInfo.lesson.title, state.lang)}`;
     document.getElementById('ui-hero-btn-txt').textContent = u.heroBtn;
     document.getElementById('ui-hero-btn').href = lessonHref(nextInfo.lesson.file || '01_Stage1/Stage1-Lesson1.html');
@@ -4705,7 +4757,7 @@ function render() {
     if (state.jlptOnly) {
       backCtxEl.textContent = isJa ? 'JLPT 文法マスター（N3〜N1）' : 'JLPT Grammar Master (N3–N1)';
     } else if (state.cat === 'basic') {
-      backCtxEl.textContent = state.level === 'all' ? (isJa ? '基礎テキスト一覧（全78レッスン）' : 'Basic Steps (78 Lessons)') : stageLevelBadgeText(state.level, isJa);
+      backCtxEl.textContent = state.level === 'all' ? (isJa ? '基礎テキスト一覧（全80レッスン）' : 'Basic Steps (80 Lessons)') : stageLevelBadgeText(state.level, isJa);
     } else if (state.cat === 'daily') {
       backCtxEl.textContent = u.catDaily;
     } else if (state.cat === 'travel') {

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stage 6 - Lesson 2: 日本へ行ったことがあります（た形・経験）</title>
+<title>Stage 6 - Lesson 2: 楽しいこと・好きなこと・日本のこと（形容詞・名詞＋こと／こと vs もの）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -891,10 +891,11 @@
     .example-list { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
     .example-item { padding: 10px 13px !important; }
     .ex-jp { font-size: 0.98rem !important; }
-    .drill-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 9px !important; }
-    .drill-card { padding: 9px 12px !important; }
-    .drill-q { font-size: 0.86rem !important; margin-bottom: 6px !important; }
-    .drill-ans { padding: 6px 9px !important; font-size: 0.88rem !important; }
+    .drill-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+    .drill-card { padding: 6px 8px !important; }
+    .drill-q { font-size: 0.78rem !important; margin-bottom: 4px !important; line-height: 1.35 !important; }
+    .drill-ans { padding: 4px 7px !important; font-size: 0.8rem !important; }
+    .sub-part-bar { padding: 4px 10px !important; margin: 8px 0 6px !important; }
     .persona-q-list { grid-template-columns: repeat(2, 1fr) !important; gap: 9px !important; }
     .pq-card { padding: 9px 13px !important; }
     .pq-text { font-size: 0.94rem !important; }
@@ -954,6 +955,336 @@
   body.in-iframe header, body.in-iframe .mobile-rec-banner { display: none !important; }
   body.in-iframe .container { margin-top: 14px; }
 
+  /* Stage 6-1 専用：「〜こと」特大英語比喩ボックス ＆ 「〜ことです → 〜ことができます」段階分離UI (FIX-201) */
+  .part-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #F3FAF9;
+    border: 1px solid #B5DDE3;
+    border-radius: 0px;
+    padding: 9px 14px;
+    margin: 20px 0 12px;
+  }
+  .part-banner:first-of-type { margin-top: 0; }
+  .part-banner.part-dekiru {
+    background: #EFF7FB;
+    border-color: #9CD8E2;
+  }
+  .part-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--hero-dark);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 0px;
+    white-space: nowrap;
+  }
+  .part-banner.part-dekiru .part-pill { background: var(--teal-orient); }
+  .part-banner-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--hero-dark);
+  }
+  .part-banner-sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin-left: auto;
+  }
+
+  .koto-magic-hero {
+    background: var(--cream-bg);
+    border: 1.5px solid #D9CE96;
+    border-radius: 0px;
+    padding: 24px 26px;
+    margin: 0 0 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .km-kicker {
+    display: inline-block;
+    background: #8A6A16;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+  .km-headline {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: var(--hero-dark);
+    line-height: 1.36;
+    margin-bottom: 8px;
+  }
+  .km-headline .km-hl {
+    background: linear-gradient(transparent 54%, var(--yellow-marker) 54%);
+    padding: 0 5px;
+  }
+  .km-lead {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.62;
+    margin-bottom: 18px;
+  }
+  .km-eq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .km-eq-card {
+    background: #FFFFFF;
+    border: 1px solid #CFE3E7;
+    padding: 15px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .km-eq-step {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--text-sub);
+    text-transform: uppercase;
+  }
+  .km-eq-verb {
+    font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  .km-eq-verb-en {
+    font-size: 0.82rem;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+  .km-eq-plus {
+    display: inline-block;
+    margin: 2px auto;
+    background: var(--mint-bg);
+    border: 1px solid #9AD3C8;
+    color: var(--teal-deep);
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 2px 12px;
+  }
+  .km-eq-result-jp {
+    font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+    font-size: 1.24rem;
+    font-weight: 600;
+    color: var(--hero-dark);
+  }
+  .km-eq-result-jp strong {
+    background: linear-gradient(transparent 52%, var(--yellow-marker) 52%);
+    padding: 0 3px;
+  }
+  .km-eq-result-en {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--teal-orient);
+  }
+  .km-eq-tag {
+    display: inline-block;
+    margin: 2px auto 0;
+    background: var(--cyan-bg);
+    border: 1px solid #9CD8E2;
+    color: var(--teal-orient);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 9px;
+  }
+  .km-compare-box {
+    background: #FFFFFF;
+    border: 1px solid #DFD9B5;
+    padding: 15px 18px;
+  }
+  .km-compare-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #7A5600;
+    margin-bottom: 10px;
+  }
+  .km-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .km-cmp-ng {
+    background: var(--gray-bg);
+    border: 1px solid var(--gray-border);
+    padding: 11px 14px;
+  }
+  .km-cmp-ok {
+    background: var(--mint-bg);
+    border: 1px solid #8CCCB8;
+    padding: 11px 14px;
+  }
+  .km-cmp-en {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .km-cmp-jp {
+    font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+    font-size: 1.04rem;
+    font-weight: 600;
+    color: var(--hero-dark);
+    margin-bottom: 4px;
+  }
+  .km-cmp-jp strong {
+    background: linear-gradient(transparent 52%, var(--yellow-marker) 52%);
+    padding: 0 3px;
+  }
+  .km-cmp-note {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    line-height: 1.48;
+  }
+  .koto-mini-examples {
+    display: grid;
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .koto-mini-ex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1px solid #BFE0E6;
+    padding: 10px 14px;
+  }
+  .koto-mini-ex-jp {
+    font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  .koto-mini-ex-jp strong {
+    background: linear-gradient(transparent 52%, var(--yellow-marker) 52%);
+    padding: 0 3px;
+  }
+  .dekiru-bridge-box {
+    background: #F4FAFD;
+    border: 1.5px solid #9CD8E2;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .db-headline {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--hero-dark);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .db-headline .km-hl {
+    background: linear-gradient(transparent 54%, var(--yellow-marker) 54%);
+    padding: 0 4px;
+  }
+  .db-lead {
+    font-size: 0.94rem;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    line-height: 1.58;
+  }
+  .db-map-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .db-map-card {
+    background: #FFFFFF;
+    border: 1px solid #BFE0E6;
+    padding: 13px 15px;
+  }
+  .db-map-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--teal-orient);
+    background: var(--cyan-bg);
+    border: 1px solid #9CD8E2;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+  .db-map-jp {
+    font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--hero-dark);
+    margin-bottom: 4px;
+  }
+  .db-map-jp strong {
+    background: linear-gradient(transparent 52%, var(--yellow-marker) 52%);
+    padding: 0 3px;
+  }
+  .db-map-en {
+    font-size: 0.84rem;
+    color: var(--text-sub);
+    line-height: 1.48;
+  }
+  .sub-part-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #F4FBF9;
+    border: 1px solid #B5DDE3;
+    padding: 8px 14px;
+    margin: 18px 0 11px;
+  }
+  .sub-part-bar.first-bar { margin-top: 0; }
+  .sub-part-bar.dekiru-bar {
+    background: #F1F8FC;
+    border-color: #9CD8E2;
+  }
+  .sub-part-badge {
+    background: var(--hero-dark);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+  .sub-part-bar.dekiru-bar .sub-part-badge { background: var(--teal-orient); }
+  .sub-part-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--hero-dark);
+  }
+  @media screen and (max-width: 820px) {
+    .km-eq-grid, .km-compare-grid, .db-map-grid { grid-template-columns: 1fr; }
+    .koto-magic-hero { padding: 18px 16px; }
+    .km-headline { font-size: 1.18rem; }
+    .part-banner-sub { margin-left: 0; }
+  }
+  body.wb-open .km-eq-grid, body.wb-open .km-compare-grid, body.wb-open .db-map-grid { grid-template-columns: 1fr; }
+  @media print {
+    .koto-magic-hero { padding: 12px 15px !important; margin-bottom: 10px !important; }
+    .km-headline { font-size: 1.12rem !important; margin-bottom: 4px !important; }
+    .km-lead { font-size: 0.86rem !important; margin-bottom: 10px !important; }
+    .km-eq-grid { gap: 8px !important; margin-bottom: 10px !important; }
+    .km-eq-card { padding: 8px 10px !important; gap: 4px !important; }
+    .km-eq-result-jp { font-size: 1rem !important; }
+    .km-eq-result-en { font-size: 0.84rem !important; }
+    .km-compare-box { padding: 8px 12px !important; }
+    .dekiru-bridge-box { padding: 11px 14px !important; margin-bottom: 10px !important; }
+    .part-banner { padding: 5px 10px !important; margin: 8px 0 6px !important; }
+  }
+
 </style>
 </head>
 <body class="print-with-answers">
@@ -1007,7 +1338,7 @@
             <span id="ui-est" class="kicker-pill">Est. 50 min</span>
             <span id="ui-fc-pill" class="kicker-pill"></span>
           </div>
-          <h1 class="hero-h1"><ruby>日本<rt>にほん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>ったことがあります（た<ruby>形<rt>けい</rt></ruby>・<ruby>経験<rt>けいけん</rt></ruby>）</h1>
+          <h1 class="hero-h1"><ruby>楽<rt>たの</rt></ruby>しいこと・<ruby>好<rt>す</rt></ruby>きなこと・<ruby>日本<rt>にほん</rt></ruby>のこと（<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>＋こと／こと vs もの）</h1>
           <div id="ui-hero-sub" class="hero-sub"></div>
           <div class="hero-goal">
             <div id="ui-goal-head" style="font-weight:800; color:var(--teal-orient); margin-bottom:3px;">Lesson Goal</div>
@@ -1048,28 +1379,103 @@
         </button>
       </nav>
 
-      <section id="panel-1a" class="step-panel active" data-step-panel="1">
+            <section id="panel-1a" class="step-panel active" data-step-panel="1">
         <div class="section-card">
           <div class="sec-head">
             <h2 class="sec-title"><span class="sec-badge">STEP 1</span><span id="ui-sec1"></span></h2>
           </div>
-          
-        
-        <div class="formula-card">
-          <div class="formula-tag">① Ta-Form = Just Swap て→た / で→だ!</div>
-          <div class="formula-blocks"><span class="f-block hi">食べて → 食べた</span><span class="f-block hi">飲んで → 飲んだ</span><span class="f-block hi">行って → 行った</span><span class="f-block hi">来て → 来た</span></div>
-          <div class="formula-note">If you know Stage 4&#x27;s Te-form, you ALREADY know 100% of the Ta-form!</div>
-        </div>
-        <div class="formula-card">
-          <div class="formula-tag">② Have You Ever ~? (Experience)</div>
-          <div class="formula-blocks"><span class="f-block hi">[ Verb た-form ]</span><span class="f-block hi">ことが あります / ありません。</span></div>
-          <div class="formula-note">Ask: 日本へ 行ったことが ありますか？ Answer: はい、あります / いいえ、ありません (一度も ありません = never once!).</div>
-        </div>
-        <div class="formula-card">
-          <div class="formula-tag">③ Watch Past vs Life Experience!</div>
-          <div class="formula-blocks"><span class="f-block">きのう すしを 食べました (Specific past event)</span><span class="f-block hi">すしを 食べたことが あります (Life experience!)</span></div>
-          <div class="formula-note">Don&#x27;t use 〜たことがあります for yesterday&#x27;s routine—use it for memorable experiences!</div>
-        </div>
+
+          <!-- PART 1: 形容詞・名詞 ＋ こと -->
+          <div class="part-banner" id="part-adj-noun-koto">
+            <span class="part-pill">PART 1</span>
+            <span class="part-banner-title">Not Just Verbs! — Adjectives &amp; Nouns + 「こと」</span>
+            <span class="part-banner-sub">Use your Stage 3 adjectives &amp; nouns right before 「こと」!</span>
+          </div>
+
+          <div class="formula-card" id="formula-iadj-koto">
+            <div class="formula-tag">① い-Adjective + こと（い<ruby>形容詞<rt>けいようし</rt></ruby> ＋ こと）</div>
+            <div class="formula-blocks">
+              <span class="f-block hi">[ い-Adj (そのまま) ]</span>
+              <span class="f-block hi">+ <span>こと</span></span>
+              <span class="f-block"><ruby>楽<rt>たの</rt></ruby>しいこと / うれしいこと / いいこと / <ruby>難<rt>むずか</rt></ruby>しいこと</span>
+            </div>
+            <div class="formula-note">Keep the <strong>い</strong> as-is and attach <strong>こと</strong>! Means &ldquo;something fun / happy / good / difficult&rdquo; (abstract events, experiences, or points).</div>
+          </div>
+
+          <div class="formula-card" id="formula-naadj-koto">
+            <div class="formula-tag">② な-Adjective + な + こと（な<ruby>形容詞<rt>けいようし</rt></ruby> ＋ な ＋ こと）</div>
+            <div class="formula-blocks">
+              <span class="f-block hi">[ な-Adj ]</span>
+              <span class="f-block hi">+ <span>な</span> + <span>こと</span></span>
+              <span class="f-block"><ruby>好<rt>す</rt></ruby>きなこと / <ruby>大切<rt>たいせつ</rt></ruby>なこと / いろいろなこと / <ruby>特別<rt>とくべつ</rt></ruby>なこと</span>
+            </div>
+            <div class="formula-note">Since <strong>こと</strong> is a noun, always add <strong>な</strong> after a na-adjective (just like <ruby>好<rt>す</rt></ruby>きな<ruby>音楽<rt>おんがく</rt></ruby> or <ruby>静<rt>しず</rt></ruby>かな<ruby>町<rt>まち</rt></ruby>!).</div>
+          </div>
+
+          <div class="formula-card" id="formula-noun-koto">
+            <div class="formula-tag">③ Noun + の + こと（<ruby>名詞<rt>めいし</rt></ruby> ＋ の ＋ こと ＝ &ldquo;about ~&rdquo;）</div>
+            <div class="formula-blocks">
+              <span class="f-block hi">[ Noun ]</span>
+              <span class="f-block hi">+ <span>の</span> + <span>こと</span></span>
+              <span class="f-block"><ruby>日本<rt>にほん</rt></ruby>のこと / <ruby>仕事<rt>しごと</rt></ruby>のこと / <ruby>家族<rt>かぞく</rt></ruby>のこと / あなたのこと</span>
+            </div>
+            <div class="formula-note">Connect any noun with <strong>の + こと</strong> to mean <strong>&ldquo;about ~ / things about ~&rdquo;</strong> — super natural in everyday Japanese!</div>
+          </div>
+
+          <!-- 特大ビジュアル対比ボックス：こと vs もの -->
+          <div class="koto-magic-hero" id="koto-vs-mono-box">
+            <span class="km-kicker">KEY CONCEPT · 「こと」 vs 「もの」</span>
+            <div class="km-headline">「<span class="km-hl">こと</span>」 = Invisible Events &amp; Ideas ／ 「<span class="km-hl">もの</span>」 = Physical Objects!</div>
+            <div class="km-lead">
+              English uses one word &ldquo;thing&rdquo; for both, but Japanese splits them clearly! Use <strong>こと</strong> for <strong>experiences, topics, and abstract things</strong> you cannot touch, and use <strong>もの</strong> for <strong>physical items</strong> you can see, hold, buy, or eat!
+            </div>
+
+            <div class="km-eq-grid">
+              <div class="km-eq-card">
+                <span class="km-eq-step">Experience vs Food</span>
+                <div class="km-eq-result-jp"><ruby>楽<rt>たの</rt></ruby>しい<strong>こと</strong></div>
+                <div class="km-eq-result-en">fun things / experiences</div>
+                <span class="km-eq-plus">vs</span>
+                <div class="km-eq-result-jp">おいしい <strong>もの</strong></div>
+                <div class="km-eq-verb-en">delicious food (physical!)</div>
+                <span class="km-eq-tag">Event vs Item</span>
+              </div>
+              <div class="km-eq-card">
+                <span class="km-eq-step">Matter vs Wish Item</span>
+                <div class="km-eq-result-jp"><ruby>大切<rt>たいせつ</rt></ruby>な<strong>こと</strong></div>
+                <div class="km-eq-result-en">important matters</div>
+                <span class="km-eq-plus">vs</span>
+                <div class="km-eq-result-jp">ほしい <strong>もの</strong></div>
+                <div class="km-eq-verb-en">things you want to buy</div>
+                <span class="km-eq-tag">Abstract vs Object</span>
+              </div>
+              <div class="km-eq-card">
+                <span class="km-eq-step">Challenge vs Goods</span>
+                <div class="km-eq-result-jp"><ruby>新<rt>あたら</rt></ruby>しい<strong>こと</strong></div>
+                <div class="km-eq-result-en">new experiences / ideas</div>
+                <span class="km-eq-plus">vs</span>
+                <div class="km-eq-result-jp"><ruby>安<rt>やす</rt></ruby>い <strong>もの</strong></div>
+                <div class="km-eq-verb-en">cheap goods / products</div>
+                <span class="km-eq-tag">Idea vs Product</span>
+              </div>
+            </div>
+
+            <div class="km-compare-box">
+              <div class="km-compare-title">Quick Check — Can you touch or eat it?</div>
+              <div class="km-compare-grid">
+                <div class="km-cmp-ng">
+                  <div class="km-cmp-en"><span class="b-ng">✕ Unnatural</span> Using こと for food!</div>
+                  <div class="km-cmp-jp">おいしい <span class="err-mark">こと</span>を <ruby>食<rt>た</rt></ruby>べたいです。</div>
+                  <div class="km-cmp-note">Food is physical — you can see and eat it, so never use こと!</div>
+                </div>
+                <div class="km-cmp-ok">
+                  <div class="km-cmp-en"><span class="b-ok">✓ Natural</span> もの for food / こと for events!</div>
+                  <div class="km-cmp-jp">おいしい <strong>もの</strong>を <ruby>食<rt>た</rt></ruby>べて、<ruby>楽<rt>たの</rt></ruby>しい<strong>こと</strong>を します！</div>
+                  <div class="km-cmp-note">&ldquo;Eat delicious food (もの) and do fun things (こと)!&rdquo; — crystal clear!</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -1078,87 +1484,208 @@
   <!-- SLIDE 2 -->
   <div class="pdf-slide">
     <div class="pdf-slide-inner">
-      <section id="panel-1b" class="step-panel active" data-step-panel="1">
+            <section id="panel-1b" class="step-panel active" data-step-panel="1">
         <div class="section-card">
+          <!-- PART 2: すぐ使える2大文型（〜ことがあります / 〜ことを＋動詞） -->
+          <div class="part-banner part-dekiru" id="part-koto-patterns">
+            <span class="part-pill">PART 2 · PATTERNS</span>
+            <span class="part-banner-title">2 Everyday Sentence Patterns: 「〜ことが あります」 &amp; 「〜ことを ＋ Verb」</span>
+            <span class="part-banner-sub">Combine directly with Stage 1–5 grammar!</span>
+          </div>
+
+          <div class="formula-card" id="formula-koto-arimasu">
+            <div class="formula-tag">④ Something Happened / Exists（〜ことが あります / ありません）</div>
+            <div class="formula-blocks">
+              <span class="f-block hi">[ い-Adj / な-Adjな / わからない ] + <span>こと</span></span>
+              <span class="f-block hi">が <span>あります / ありました</span>。</span>
+            </div>
+            <div class="formula-note">Pair with <strong>あります / ありました</strong> to share good news (&ldquo;Something happy happened!&rdquo;) or ask &ldquo;Do you have anything you don&#x27;t understand?&rdquo; (Use <strong>は</strong> in questions/negatives: <em><ruby>何<rt>なに</rt></ruby>か わからないことは ありますか？</em>)</div>
+            <div class="koto-mini-examples">
+              <div class="koto-mini-ex">
+                <div>
+                  <div class="koto-mini-ex-jp"><ruby>昨日<rt>きのう</rt></ruby>、とても <strong>うれしいこと</strong>が ありました。</div>
+                  <div class="trans-line">Something very happy happened yesterday.</div>
+                </div>
+                <button class="audio-btn spk-icon-btn" data-speak="きのう、とてもうれしいことがありました。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+              <div class="koto-mini-ex">
+                <div>
+                  <div class="koto-mini-ex-jp"><ruby>何<rt>なに</rt></ruby>か <strong>わからないこと</strong>は ありますか？</div>
+                  <div class="trans-line">Is there anything you don&#x27;t understand?</div>
+                </div>
+                <button class="audio-btn spk-icon-btn" data-speak="何かわからないことはありますか？" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-card" id="formula-koto-wo-verb">
+            <div class="formula-tag">⑤ Verb Objects（〜ことを ＋ <ruby>話<rt>はな</rt></ruby>す・<ruby>聞<rt>き</rt></ruby>く・<ruby>知<rt>し</rt></ruby>る・<ruby>忘<rt>わす</rt></ruby>れる・<ruby>考<rt>かんが</rt></ruby>える・する）</div>
+            <div class="formula-blocks">
+              <span class="f-block hi">[ い-Adj / な-Adjな / Nの / わからない ] + <span>こと</span></span>
+              <span class="f-block hi">を + <span><ruby>動詞<rt>どうし</rt></ruby></span></span>
+            </div>
+            <div class="formula-note">Drop any <strong>〜こと</strong> phrase right before <strong>を ＋ verb</strong>! Works naturally with <strong><ruby>知<rt>し</rt></ruby>りたい</strong> (want to know), <strong><ruby>話<rt>はな</rt></ruby>す</strong> (talk), <strong><ruby>聞<rt>き</rt></ruby>く</strong> (ask), <strong><ruby>忘<rt>わす</rt></ruby>れる</strong> (forget), <strong><ruby>教<rt>おし</rt></ruby>える</strong> (tell), <strong><ruby>考<rt>かんが</rt></ruby>える</strong> (think), and <strong>する</strong> (do)!</div>
+            <div class="koto-mini-examples">
+              <div class="koto-mini-ex">
+                <div>
+                  <div class="koto-mini-ex-jp"><ruby>日本<rt>にほん</rt></ruby>の<strong>こと</strong>を もっと <ruby>知<rt>し</rt></ruby>りたいです。</div>
+                  <div class="trans-line">I want to know more about Japan.</div>
+                </div>
+                <button class="audio-btn spk-icon-btn" data-speak="日本のことをもっと知りたいです。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+              <div class="koto-mini-ex">
+                <div>
+                  <div class="koto-mini-ex-jp"><ruby>先生<rt>せんせい</rt></ruby>と いろいろな<strong>こと</strong>を <ruby>話<rt>はな</rt></ruby>しました。</div>
+                  <div class="trans-line">I talked about various things with my teacher.</div>
+                </div>
+                <button class="audio-btn spk-icon-btn" data-speak="先生といろいろなことを話しました。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+          </div>
+
           <div class="pitfall-wrap">
             <div class="visual-diagram-card">
               <div id="ui-vd-head" class="vd-head"></div>
-              
-      
-      
-      <div class="vd-three-col">
-        <div class="vd-zone">
-          <span class="vd-zone-tag">Ta-Form = Just Swap て→た / で→だ!</span>
-          <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;">食べて → 食べた 飲んで → 飲んだ 行って → 行った 来て → 来た</div>
-          <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;">わたしは <ruby>富士山<rt>ふじさん</rt></ruby>を <ruby>見<rt>み</rt></ruby>たことが あります。<br><span style="font-size:0.74rem; opacity:0.85;">I have seen Mt. Fuji before.</span></div>
-        </div>
-        <div class="vd-zone">
-          <span class="vd-zone-tag">Have You Ever ~? (Experience)</span>
-          <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;">[ Verb た-form ] ことが あります / ありません。</div>
-          <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;"><ruby>納豆<rt>なっとう</rt></ruby>を <ruby>食<rt>た</rt></ruby>べたことが ありますか？ — いいえ、<ruby>一度<rt>いちど</rt></ruby>も ありません。<br><span style="font-size:0.74rem; opacity:0.85;">Have you ever eaten natto? — No, not even once.</span></div>
-        </div>
-        <div class="vd-zone">
-          <span class="vd-zone-tag">Watch Past vs Life Experience!</span>
-          <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;">きのう すしを 食べました (Specific past event)<br>すしを 食べたことが あります (Life experience!)</div>
-          <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;"><ruby>北海道<rt>ほっかいどう</rt></ruby>へ 2<ruby>回<rt>かい</rt></ruby> <ruby>行<rt>い</rt></ruby>ったことが あります。<br><span style="font-size:0.74rem; opacity:0.85;">I have been to Hokkaido twice.</span></div>
-        </div>
-      </div>
-    </div>
+              <div class="vd-three-col">
+                <div class="vd-zone" id="vd-zone-l2-before">
+                  <span class="vd-zone-tag">① Before 「こと」 (3 Types)</span>
+                  <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;">い-Adj ＋ こと（<ruby>楽<rt>たの</rt></ruby>しいこと）<br>な-Adj ＋ <strong>な</strong> ＋ こと（<ruby>好<rt>す</rt></ruby>きなこと）<br>Noun ＋ <strong>の</strong> ＋ こと（<ruby>日本<rt>にほん</rt></ruby>のこと）</div>
+                  <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;">Never drop <strong>な</strong> or <strong>の</strong> before こと!</div>
+                </div>
+                <div class="vd-zone" id="vd-zone-l2-vs">
+                  <span class="vd-zone-tag">② こと vs もの</span>
+                  <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;"><strong>こと</strong> ＝ Abstract (events/ideas)<br><strong>もの</strong> ＝ Physical (touch/eat/buy)</div>
+                  <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;"><ruby>楽<rt>たの</rt></ruby>しい<strong>こと</strong> vs おいしい <strong>もの</strong><br><span style="font-size:0.74rem; opacity:0.85;">fun experiences vs delicious food</span></div>
+                </div>
+                <div class="vd-zone" id="vd-zone-l2-pat">
+                  <span class="vd-zone-tag">③ Everyday Combos</span>
+                  <div class="vd-zone-big" style="font-size:0.94rem; line-height:1.5;">〜ことが あります / ありました<br>〜ことを <ruby>知<rt>し</rt></ruby>る・<ruby>話<rt>はな</rt></ruby>す・<ruby>聞<rt>き</rt></ruby>く・する</div>
+                  <div class="vd-zone-ex" style="margin-top:6px; line-height:1.55;"><ruby>今日<rt>きょう</rt></ruby>、いいことが ありました！<br><span style="font-size:0.74rem; opacity:0.85;">Something good happened today!</span></div>
+                </div>
+              </div>
+            </div>
             <div style="margin-top:14px;">
               <div id="ui-pitfall-head" style="font-size:0.96rem; font-weight:800; color:var(--hero-dark); margin-bottom:8px;"></div>
               <div class="pitfall-grid">
-        <div class="pitfall-card">
-          <div class="pf-wrong"><span class="pf-badge ng">✕ Mistake</span><span><ruby>昨日<rt>きのう</rt></ruby> ラーメンを <span class='err-mark'>食べたことがあります</span>。</span></div>
-          <div class="pf-right"><span class="pf-badge ok">✓ Natural</span><span><ruby>昨日<rt>きのう</rt></ruby> ラーメンを <strong>食べました</strong>。</span></div>
-          <div class="pf-reason">Use simple past (食べました) for specific recent dates like yesterday!</div>
-        </div>
-        <div class="pitfall-card">
-          <div class="pf-wrong"><span class="pf-badge ng">✕ Mistake</span><span>すしを <span class='err-mark'>食べます</span> ことが あります。</span></div>
-          <div class="pf-right"><span class="pf-badge ok">✓ Natural</span><span>すしを <strong>食べた</strong>ことが あります。</span></div>
-          <div class="pf-reason">Always use plain Ta-form before ことがあります!</div>
-        </div>
+                <div class="pitfall-card">
+                  <div class="pf-wrong"><span class="b-ng">✕ Mistake</span><span>わたしの <span class='err-mark'><ruby>好<rt>す</rt></ruby>きこと</span>は <ruby>音楽<rt>おんがく</rt></ruby>です。</span></div>
+                  <div class="pf-right"><span class="b-ok">✓ Natural</span><span>わたしの <strong><ruby>好<rt>す</rt></ruby>きなこと</strong>は <ruby>音楽<rt>おんがく</rt></ruby>です。</span></div>
+                  <div class="pf-reason">Always keep <strong>な</strong> after na-adjectives (<ruby>好<rt>す</rt></ruby>きなこと / <ruby>大切<rt>たいせつ</rt></ruby>なこと / <ruby>特別<rt>とくべつ</rt></ruby>なこと)!</div>
+                </div>
+                <div class="pitfall-card">
+                  <div class="pf-wrong"><span class="b-ng">✕ Mistake</span><span><span class='err-mark'><ruby>日本<rt>にほん</rt></ruby>こと</span>を もっと <ruby>知<rt>し</rt></ruby>りたいです。</span></div>
+                  <div class="pf-right"><span class="b-ok">✓ Natural</span><span><strong><ruby>日本<rt>にほん</rt></ruby>のこと</strong>を もっと <ruby>知<rt>し</rt></ruby>りたいです。</span></div>
+                  <div class="pf-reason">Always put <strong>の</strong> between a noun and こと to mean &ldquo;about ~&rdquo; (<ruby>仕事<rt>しごと</rt></ruby>のこと / <ruby>家族<rt>かぞく</rt></ruby>のこと)!</div>
+                </div>
+                <div class="pitfall-card">
+                  <div class="pf-wrong"><span class="b-ng">✕ Mistake</span><span>おいしい <span class='err-mark'>こと</span>を <ruby>食<rt>た</rt></ruby>べたいです。</span></div>
+                  <div class="pf-right"><span class="b-ok">✓ Natural</span><span>おいしい <strong>もの</strong>を <ruby>食<rt>た</rt></ruby>べたいです。</span></div>
+                  <div class="pf-reason">Food is a physical thing you eat → use <strong>もの</strong>! Save <strong>こと</strong> for events, feelings, and abstract topics.</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="panel-2" class="step-panel" data-step-panel="2">
+            <section id="panel-2" class="step-panel" data-step-panel="2">
         <div class="section-card">
           <div class="sec-head">
             <h2 class="sec-title"><span class="sec-badge">STEP 2</span><span id="ui-sec2"></span></h2>
           </div>
+
+          <div class="sub-part-bar first-bar" id="ex-l2-part1">
+            <span class="sub-part-badge">PART 1</span>
+            <span class="sub-part-title">い-Adj / な-Adj / Noun + こと（<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>＋こと）</span>
+          </div>
           <div class="example-list">
-        <div class="example-item">
-          <span class="ex-num">1</span>
-          <div style="flex:1;">
-            <div class="ex-jp">わたしは <ruby>富士山<rt>ふじさん</rt></ruby>を <ruby>見<rt>み</rt></ruby>たことが あります。</div>
-            <div class="trans-line">I have seen Mt. Fuji before.</div>
+            <div class="example-item">
+              <span class="ex-num">1</span>
+              <div style="flex:1;">
+                <div class="ex-jp"><ruby>昨日<rt>きのう</rt></ruby>、とても <strong>うれしいこと</strong>が ありました。</div>
+                <div class="trans-line">Something very happy happened yesterday.</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="きのう、とてもうれしいことがありました。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="example-item">
+              <span class="ex-num">2</span>
+              <div style="flex:1;">
+                <div class="ex-jp"><ruby>日本語<rt>にほんご</rt></ruby>で いちばん <strong><ruby>難<rt>むずか</rt></ruby>しいこと</strong>は、<ruby>漢字<rt>かんじ</rt></ruby>です。</div>
+                <div class="trans-line">The most difficult thing in Japanese is kanji.</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="日本語でいちばん難しいことは、漢字です。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="example-item">
+              <span class="ex-num">3</span>
+              <div style="flex:1;">
+                <div class="ex-jp"><ruby>週末<rt>しゅうまつ</rt></ruby>に <ruby>何<rt>なに</rt></ruby>か <strong><ruby>特別<rt>とくべつ</rt></ruby>なこと</strong>を しますか？</div>
+                <div class="trans-line">Do you do anything special on weekends?</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="週末に何か特別なことをしますか？" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="example-item">
+              <span class="ex-num">4</span>
+              <div style="flex:1;">
+                <div class="ex-jp"><ruby>先生<rt>せんせい</rt></ruby>と <strong>いろいろなこと</strong>を <ruby>話<rt>はな</rt></ruby>しました。</div>
+                <div class="trans-line">I talked about various things with my teacher.</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="先生といろいろなことを話しました。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="example-item">
+              <span class="ex-num">5</span>
+              <div style="flex:1;">
+                <div class="ex-jp">わたしは <strong><ruby>日本<rt>にほん</rt></ruby>のこと</strong>を もっと <ruby>知<rt>し</rt></ruby>りたいです。</div>
+                <div class="trans-line">I want to know more about Japan.</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="わたしは日本のことをもっと知りたいです。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
           </div>
-          <button class="audio-btn spk-icon-btn" data-speak="わたしは富士山を見たことがあります。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
-        </div>
-        <div class="example-item">
-          <span class="ex-num">2</span>
-          <div style="flex:1;">
-            <div class="ex-jp"><ruby>納豆<rt>なっとう</rt></ruby>を <ruby>食<rt>た</rt></ruby>べたことが ありますか？ — いいえ、<ruby>一度<rt>いちど</rt></ruby>も ありません。</div>
-            <div class="trans-line">Have you ever eaten natto? — No, not even once.</div>
+
+          <div class="sub-part-bar dekiru-bar" id="ex-l2-part2">
+            <span class="sub-part-badge">PART 2</span>
+            <span class="sub-part-title">〜ことがあります・〜ことを＋<ruby>動詞<rt>どうし</rt></ruby>・こと vs もの</span>
           </div>
-          <button class="audio-btn spk-icon-btn" data-speak="納豆を食べたことがありますか？いいえ、一度もありません。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
-        </div>
-        <div class="example-item">
-          <span class="ex-num">3</span>
-          <div style="flex:1;">
-            <div class="ex-jp"><ruby>北海道<rt>ほっかいどう</rt></ruby>へ 2<ruby>回<rt>かい</rt></ruby> <ruby>行<rt>い</rt></ruby>ったことが あります。</div>
-            <div class="trans-line">I have been to Hokkaido twice.</div>
-          </div>
-          <button class="audio-btn spk-icon-btn" data-speak="北海道へ二回行ったことがあります。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
-        </div>
-        <div class="example-item">
-          <span class="ex-num">4</span>
-          <div style="flex:1;">
-            <div class="ex-jp"><ruby>着物<rt>きもの</rt></ruby>を <ruby>着<rt>き</rt></ruby>たことが あります。とても きれいでした！</div>
-            <div class="trans-line">I have worn a kimono before. It was very pretty!</div>
-          </div>
-          <button class="audio-btn spk-icon-btn" data-speak="着物を着たことがあります。とてもきれいでした！" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
-        </div>
+          <div class="example-list">
+            <div class="example-item">
+              <span class="ex-num">6</span>
+              <div style="flex:1;">
+                <div class="ex-jp"><ruby>今日<rt>きょう</rt></ruby>、<strong>いいこと</strong>が ありました！</div>
+                <div class="trans-line">Something good happened today!</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="きょう、いいことがありました！" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="example-item">
+              <span class="ex-num">7</span>
+              <div style="flex:1;">
+                <div class="ex-jp"><ruby>何<rt>なに</rt></ruby>か <strong>わからないこと</strong>は ありますか？</div>
+                <div class="trans-line">Is there anything you don&#x27;t understand?</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="何かわからないことはありますか？" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="example-item">
+              <span class="ex-num">8</span>
+              <div style="flex:1;">
+                <div class="ex-jp"><ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>は、<strong><ruby>仕事<rt>しごと</rt></ruby>のこと</strong>を <ruby>忘<rt>わす</rt></ruby>れます。</div>
+                <div class="trans-line">On my days off, I forget about work.</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="休みの日は、仕事のことを忘れます。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="example-item">
+              <span class="ex-num">9</span>
+              <div style="flex:1;">
+                <div class="ex-jp"><ruby>毎日<rt>まいにち</rt></ruby>、<strong><ruby>楽<rt>たの</rt></ruby>しいこと</strong>を したいです。</div>
+                <div class="trans-line">I want to do fun things every day.</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="毎日、楽しいことをしたいです。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="example-item">
+              <span class="ex-num">10</span>
+              <div style="flex:1;">
+                <div class="ex-jp">この <ruby>店<rt>みせ</rt></ruby>には <strong>おいしい もの</strong>が たくさん あります。</div>
+                <div class="trans-line">This shop has lots of delicious food. (Physical thing → もの!)</div>
+              </div>
+              <button class="audio-btn spk-icon-btn" data-speak="この店にはおいしいものがたくさんあります。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
           </div>
         </div>
       </section>
@@ -1168,7 +1695,7 @@
   <!-- SLIDE 3 -->
   <div class="pdf-slide">
     <div class="pdf-slide-inner">
-      <section id="panel-3" class="step-panel" data-step-panel="3">
+            <section id="panel-3" class="step-panel" data-step-panel="3">
         <div class="section-card">
           <div class="sec-head">
             <h2 class="sec-title"><span class="sec-badge">STEP 3</span><span id="ui-sec3"></span></h2>
@@ -1178,65 +1705,208 @@
             </div>
           </div>
           <p id="ui-drill-desc" style="font-size:0.86rem; color:var(--text-sub); margin-bottom:14px;"></p>
-          <div class="drill-grid">
-        <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q1. Have you ever been to Japan?</div>
-          <div class="drill-hint">Tap to see the Japanese answer</div>
-          <div class="drill-write-line"></div>
-          <div class="drill-ans">
-            <span class="ans-jp"><ruby>日本<rt>にほん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>ったことが ありますか？</span>
-            <button class="audio-btn spk-icon-btn" data-speak="日本へ行ったことがありますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+
+          <div class="sub-part-bar first-bar" id="drill-l2-part1">
+            <span class="sub-part-badge">PART 1</span>
+            <span class="sub-part-title">い-Adj / な-Adj / Noun + こと &amp; こと vs もの (10 Drills)</span>
           </div>
-        </div>
-        <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q2. Yes, I have (been there once).</div>
-          <div class="drill-hint">Tap to see the Japanese answer</div>
-          <div class="drill-write-line"></div>
-          <div class="drill-ans">
-            <span class="ans-jp">はい、1<ruby>回<rt>かい</rt></ruby> あります。</span>
-            <button class="audio-btn spk-icon-btn" data-speak="はい、一回あります。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+          <div class="drill-grid" id="drill-grid-l2-p1">
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q1. Something fun happened yesterday.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>昨日<rt>きのう</rt></ruby>、<ruby>楽<rt>たの</rt></ruby>しいことが ありました。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="きのう、楽しいことがありました。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q2. Did anything interesting happen?</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>何<rt>なに</rt></ruby>か おもしろいことが ありましたか？</span>
+                <button class="audio-btn spk-icon-btn" data-speak="何かおもしろいことがありましたか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q3. The most difficult thing in Japanese is kanji.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>日本語<rt>にほんご</rt></ruby>で いちばん <ruby>難<rt>むずか</rt></ruby>しいことは、<ruby>漢字<rt>かんじ</rt></ruby>です。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="日本語でいちばん難しいことは、漢字です。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q4. Do you do anything special on weekends?</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>週末<rt>しゅうまつ</rt></ruby>に <ruby>何<rt>なに</rt></ruby>か <ruby>特別<rt>とくべつ</rt></ruby>なことを しますか？</span>
+                <button class="audio-btn spk-icon-btn" data-speak="週末に何か特別なことをしますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q5. Is there anything inconvenient in this town?</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">この <ruby>町<rt>まち</rt></ruby>で <ruby>不便<rt>ふべん</rt></ruby>なことは ありますか？</span>
+                <button class="audio-btn spk-icon-btn" data-speak="この町で不便なことはありますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q6. I talked about various things with my friend.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>友<rt>とも</rt></ruby>だちと いろいろなことを <ruby>話<rt>はな</rt></ruby>しました。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="友だちといろいろなことを話しました。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q7. I want to know more about Japan.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>日本<rt>にほん</rt></ruby>のことを もっと <ruby>知<rt>し</rt></ruby>りたいです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="日本のことをもっと知りたいです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q8. Please tell me about yourself.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">あなたのことを <ruby>教<rt>おし</rt></ruby>えてください。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="あなたのことを教えてください。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q9. I talked about my family.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>家族<rt>かぞく</rt></ruby>のことを <ruby>話<rt>はな</rt></ruby>しました。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="家族のことを話しました。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q10. I want to eat delicious food. (Physical thing!)</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">おいしい ものを <ruby>食<rt>た</rt></ruby>べたいです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="おいしいものを食べたいです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q3. No, never once.</div>
-          <div class="drill-hint">Tap to see the Japanese answer</div>
-          <div class="drill-write-line"></div>
-          <div class="drill-ans">
-            <span class="ans-jp">いいえ、<ruby>一度<rt>いちど</rt></ruby>も ありません。</span>
-            <button class="audio-btn spk-icon-btn" data-speak="いいえ、一度もありません。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+
+          <div class="sub-part-bar dekiru-bar" id="drill-l2-part2">
+            <span class="sub-part-badge">PART 2</span>
+            <span class="sub-part-title">〜ことがあります &amp; 〜ことを ＋ Verb (10 Drills)</span>
           </div>
-        </div>
-        <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q4. I have eaten matcha ice cream.</div>
-          <div class="drill-hint">Tap to see the Japanese answer</div>
-          <div class="drill-write-line"></div>
-          <div class="drill-ans">
-            <span class="ans-jp"><ruby>抹茶<rt>まっちゃ</rt></ruby>アイスを <ruby>食<rt>た</rt></ruby>べたことが あります。</span>
-            <button class="audio-btn spk-icon-btn" data-speak="抹茶アイスを食べたことがあります。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
-          </div>
-        </div>
-        <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q5. I have ridden the bullet train.</div>
-          <div class="drill-hint">Tap to see the Japanese answer</div>
-          <div class="drill-write-line"></div>
-          <div class="drill-ans">
-            <span class="ans-jp"><ruby>新幹線<rt>しんかんせん</rt></ruby>に <ruby>乗<rt>の</rt></ruby>ったことが あります。</span>
-            <button class="audio-btn spk-icon-btn" data-speak="新幹線に乗ったことがあります。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
-          </div>
-        </div>
-        <div class="drill-card" onclick="this.classList.toggle('revealed')">
-          <div class="drill-q">Q6. I have never climbed Mt. Fuji.</div>
-          <div class="drill-hint">Tap to see the Japanese answer</div>
-          <div class="drill-write-line"></div>
-          <div class="drill-ans">
-            <span class="ans-jp"><ruby>富士山<rt>ふじさん</rt></ruby>に <ruby>登<rt>のぼ</rt></ruby>ったことが ありません。</span>
-            <button class="audio-btn spk-icon-btn" data-speak="富士山に登ったことがありません。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
-          </div>
-        </div>
+          <div class="drill-grid" id="drill-grid-l2-p2">
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q11. Something happy happened today!</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>今日<rt>きょう</rt></ruby>、うれしいことが ありました！</span>
+                <button class="audio-btn spk-icon-btn" data-speak="きょう、うれしいことがありました！" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q12. Something good happened!</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp">いいことが ありました！</span>
+                <button class="audio-btn spk-icon-btn" data-speak="いいことがありました！" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q13. Is there anything you don&#x27;t understand?</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>何<rt>なに</rt></ruby>か わからないことは ありますか？</span>
+                <button class="audio-btn spk-icon-btn" data-speak="何かわからないことはありますか？" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q14. I ask my teacher about things I don&#x27;t understand.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>先生<rt>せんせい</rt></ruby>に わからないことを <ruby>聞<rt>き</rt></ruby>きます。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="先生にわからないことを聞きます。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q15. On my days off, I forget about work.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>は、<ruby>仕事<rt>しごと</rt></ruby>のことを <ruby>忘<rt>わす</rt></ruby>れます。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="休みの日は、仕事のことを忘れます。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q16. I want to do fun things every day.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>毎日<rt>まいにち</rt></ruby>、<ruby>楽<rt>たの</rt></ruby>しいことを したいです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="毎日、楽しいことをしたいです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q17. Let&#x27;s do something fun!</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>楽<rt>たの</rt></ruby>しいことを しましょう！</span>
+                <button class="audio-btn spk-icon-btn" data-speak="楽しいことをしましょう！" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q18. I forgot something important!</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>大切<rt>たいせつ</rt></ruby>なことを <ruby>忘<rt>わす</rt></ruby>れました！</span>
+                <button class="audio-btn spk-icon-btn" data-speak="大切なことを忘れました！" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q19. I am thinking about the future.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>将来<rt>しょうらい</rt></ruby>のことを <ruby>考<rt>かんが</rt></ruby>えています。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="将来のことを考えています。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
+            <div class="drill-card" onclick="this.classList.toggle('revealed')">
+              <div class="drill-q">Q20. There are hard things too, but it is fun.</div>
+              <div class="drill-hint">Tap to see the Japanese answer</div>
+              <div class="drill-write-line"></div>
+              <div class="drill-ans">
+                <span class="ans-jp"><ruby>大変<rt>たいへん</rt></ruby>なことも ありますが、<ruby>楽<rt>たの</rt></ruby>しいです。</span>
+                <button class="audio-btn spk-icon-btn" data-speak="大変なこともありますが、楽しいです。" onclick="event.stopPropagation(); playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+    </div>
+  </div>
 
+  <!-- SLIDE 3B -->
+  <div class="pdf-slide">
+    <div class="pdf-slide-inner">
       <section id="panel-4" class="step-panel" data-step-panel="4">
         <div class="section-card">
           <div class="sec-head">
@@ -1270,43 +1940,63 @@
               <div id="ui-japan-badge" class="japan-badge"></div>
               <div id="japan-chat-lines">
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="小林">小林</span>
+          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">ホワイトさんは <ruby>沖縄<rt>おきなわ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>ったことが ありますか？</div>
-              <button class="audio-btn spk-icon-btn" data-speak="ホワイトさんは沖縄へ行ったことがありますか？" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              <div class="chat-jp">ブラウンさん、<ruby>最近<rt>さいきん</rt></ruby> <ruby>何<rt>なに</rt></ruby>か <strong>いいこと</strong>が ありましたか？</div>
+              <button class="audio-btn spk-icon-btn" data-speak="ブラウンさん、最近何かいいことがありましたか？" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
             </div>
-            <div class="trans-line">White, have you ever been to Okinawa?</div>
+            <div class="trans-line">Brown, did anything good happen recently?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ホワイト">ホワイト</span>
+          <span class="spk-badge spk-suzuki" data-spk="ブラウン">ブラウン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">はい、1<ruby>回<rt>かい</rt></ruby> あります！<ruby>海<rt>うみ</rt></ruby>が とても きれいでしたよ。</div>
-              <button class="audio-btn spk-icon-btn" data-speak="はい、一回あります！海がとてもきれいでしたよ。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              <div class="chat-jp">はい！<ruby>昨日<rt>きのう</rt></ruby>、<ruby>日本<rt>にほん</rt></ruby>の <ruby>友<rt>とも</rt></ruby>だちと <strong>いろいろなこと</strong>を <ruby>話<rt>はな</rt></ruby>しました。とても <strong>うれしいこと</strong>でした！</div>
+              <button class="audio-btn spk-icon-btn" data-speak="はい！きのう、日本の友だちといろいろなことを話しました。とてもうれしいことでした！" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
             </div>
-            <div class="trans-line">Yes, once! The ocean was super gorgeous.</div>
+            <div class="trans-line">Yes! Yesterday I talked about various things with my Japanese friend. It was such a happy moment!</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-tanaka" data-spk="小林">小林</span>
+          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">いいなあ！わたしは まだ <ruby>一度<rt>いちど</rt></ruby>も ありません。<ruby>行<rt>い</rt></ruby>ってみたいです！</div>
-              <button class="audio-btn spk-icon-btn" data-speak="いいなあ！わたしはまだ一度もありません。行ってみたいです！" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              <div class="chat-jp">それは いいですね！どんなことを <ruby>話<rt>はな</rt></ruby>しましたか？</div>
+              <button class="audio-btn spk-icon-btn" data-speak="それはいいですね！どんなことを話しましたか？" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
             </div>
-            <div class="trans-line">Lucky! I&#x27;ve never been even once. I&#x27;d love to go!</div>
+            <div class="trans-line">That&#x27;s wonderful! What kind of things did you talk about?</div>
           </div>
         </div>
         <div class="chat-row">
-          <span class="spk-badge spk-suzuki" data-spk="ホワイト">ホワイト</span>
+          <span class="spk-badge spk-suzuki" data-spk="ブラウン">ブラウン</span>
           <div class="chat-bubble">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div class="chat-jp">ぜひ！<ruby>沖縄<rt>おきなわ</rt></ruby>そばも おいしいですよ。</div>
-              <button class="audio-btn spk-icon-btn" data-speak="ぜひ！沖縄そばもおいしいですよ。" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+              <div class="chat-jp"><strong><ruby>日本<rt>にほん</rt></ruby>のこと</strong>や <ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>の <strong><ruby>楽<rt>たの</rt></ruby>しいこと</strong>を <ruby>話<rt>はな</rt></ruby>しました。カフェで <strong>おいしい もの</strong>も <ruby>食<rt>た</rt></ruby>べましたよ！</div>
+              <button class="audio-btn spk-icon-btn" data-speak="日本のことや休みの日の楽しいことを話しました。カフェでおいしいものも食べましたよ！" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
             </div>
-            <div class="trans-line">Definitely! Okinawa soba is delicious too.</div>
+            <div class="trans-line">We talked about Japan and fun weekend things. We also ate delicious food at a cafe!</div>
+          </div>
+        </div>
+        <div class="chat-row">
+          <span class="spk-badge spk-tanaka" data-spk="田中">田中</span>
+          <div class="chat-bubble">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div class="chat-jp"><ruby>楽<rt>たの</rt></ruby>しそうですね！<ruby>日本語<rt>にほんご</rt></ruby>の <ruby>勉強<rt>べんきょう</rt></ruby>で <ruby>何<rt>なに</rt></ruby>か <strong>わからないこと</strong>は ありますか？</div>
+              <button class="audio-btn spk-icon-btn" data-speak="楽しそうですね！日本語の勉強で何かわからないことはありますか？" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="trans-line">Sounds fun! Is there anything you don&#x27;t understand in your Japanese studies?</div>
+          </div>
+        </div>
+        <div class="chat-row">
+          <span class="spk-badge spk-suzuki" data-spk="ブラウン">ブラウン</span>
+          <div class="chat-bubble">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div class="chat-jp"><ruby>大変<rt>たいへん</rt></ruby>なことも ありますが、<ruby>先生<rt>せんせい</rt></ruby>に わからないことを <ruby>聞<rt>き</rt></ruby>きます。これからも <strong><ruby>新<rt>あたら</rt></ruby>しいこと</strong>を たくさん <ruby>知<rt>し</rt></ruby>りたいです！</div>
+              <button class="audio-btn spk-icon-btn" data-speak="大変なこともありますが、先生にわからないことを聞きます。これからも新しいことをたくさん知りたいです！" onclick="playOfficialTts(this.dataset.speak, this)" aria-label="Listen" title="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path class="wave-inner" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path class="wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+            </div>
+            <div class="trans-line">There are tough things too, so I ask my teacher what I don&#x27;t understand. I want to learn lots of new things from now on too!</div>
           </div>
         </div>
               </div>
@@ -1324,10 +2014,10 @@
               <div class="cta-card">
                 <div>
                   <div id="ui-fc-kicker" class="cta-kicker"></div>
-                  <div class="cta-title">#44–#46 Ta-Form Decks ①–③</div>
+                  <div class="cta-title">#24–#25 Adjectives &amp; #57 Nature/Hobbies/Study</div>
                   <div id="ui-fc-desc" class="cta-desc"></div>
                 </div>
-                <a id="ui-fc-btn" class="cta-btn print-hide" href="../index.html?section=44"></a>
+                <a id="ui-fc-btn" class="cta-btn print-hide" href="../index.html?section=57"></a>
               </div>
             </div>
           </div>
@@ -1544,8 +2234,8 @@
 <script>
 const R2_BASE = 'https://pub-95dd142a51f242c2916c8214162da494.r2.dev';
 const UI_ALL = {"en": {"back": "← Index", "furiOn": "Furigana: ON", "furiOff": "Furigana: OFF", "estPrefix": "Est. {d} min", "fcPrefix": "Flashcards: ", "goalHead": "Lesson Goal", "tabs": ["Grammar & Visuals", "Examples & Audio", "Speaking Drill", "Talk About You", "Real Japan Chat", "Homework"], "sec1": "Grammar Formulas & Visual Guide", "pitfallHead": "Common Mistakes vs Natural Japanese", "ngBadge": "✕ Mistake", "okBadge": "✓ Natural", "sec2": "Key Examples (Tap to listen)", "sec3": "Instant Speaking Drill (Say it aloud, then tap!)", "drillDesc": "Look at the English first and say it out loud in Japanese. Tap any card to reveal the answer and hear native Google Neural2 audio!", "showAll": "Show All Answers", "hideAll": "Hide All", "tapHint": "Tap to see the Japanese answer", "sec4": "Talk About Yourself! (Speaking Interview)", "pDesc": "Synced with your lifestyle profile — practice answering realistic questions about your own life!", "personas": {"student": "Student", "worker": "Working Adult", "life": "Daily Life", "travel": "Travel & Culture"}, "sec5": "Real Conversation in Japan!", "maskOn": "Hide Japanese to practice", "maskOff": "Show Japanese", "listen": "Listen", "sitKicker": "Linked Situation Practice (Coming Soon)", "sitBtn": "Practice This Situation →", "fcKicker": "Flashcards for This Lesson", "fcDesc": "Review the exact homework words used in this lesson with native audio and 3D flashcards.", "fcBtn": "Open Flashcards →", "prevBtn": "← Previous (Lesson {n})", "nextBtn": "Next Lesson (Lesson {n}) →", "idxBtn": "Back to Index", "doneBtn": "Stage 6 Complete! Back to Index", "okConfirm": "Got it!"}};
-const LESSON_DATA = {"num": 2, "stage_code": "Stage 6", "lesson_id": "6-2", "hw_id": "hw_textbook_Stage6-Lesson2", "rel_url": "06_Stage6/Stage6-Lesson2.html", "file": "Stage6-Lesson2.html", "next": "Stage6-Lesson3.html", "prev": "Stage6-Lesson1.html", "fc": "#44–#46 Ta-Form Decks ①–③", "title_jp": "<ruby>日本<rt>にほん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>ったことがあります（た<ruby>形<rt>けい</rt></ruby>・<ruby>経験<rt>けいけん</rt></ruby>）", "subtitle": {"ja": "た形 ＆ 経験 〜たことがあります", "en": "Ta-Form & Life Experiences (〜たことがあります)"}, "title_plain": "Stage 6 - Lesson 2: 日本へ行ったことがあります（た形・経験）", "illust": "../images/stage6_dialogue.jpg", "illust_caption": {"en": "Share your life experiences—places you've visited and foods you've tried—using Vたことがあります!"}, "goal": {"en": "Form the Ta-form (identical to Te-form: て→た / で→だ) and talk about life experiences with Vたことがあります."}, "diagram_head": {"en": "At a Glance: Te-Form → Ta-Form Instant Swap"}, "personas": {"student": ["<ruby>日本<rt>にほん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>ったことが ありますか？", "<ruby>日本語<rt>にほんご</rt></ruby>の <ruby>漫画<rt>まんが</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだことが ありますか？", "<ruby>日本料理<rt>にほんりょうり</rt></ruby>を <ruby>作<rt>つく</rt></ruby>ったことが ありますか？"], "worker": ["<ruby>海外<rt>かいがい</rt></ruby>へ <ruby>出張<rt>しゅっちょう</rt></ruby>したことが ありますか？", "<ruby>温泉<rt>おんせん</rt></ruby>に <ruby>入<rt>はい</rt></ruby>ったことが ありますか？", "<ruby>新幹線<rt>しんかんせん</rt></ruby>に <ruby>乗<rt>の</rt></ruby>ったことが ありますか？"], "life": ["<ruby>雪<rt>ゆき</rt></ruby>を <ruby>見<rt>み</rt></ruby>たことが ありますか？", "<ruby>納豆<rt>なっとう</rt></ruby>や たこやきを <ruby>食<rt>た</rt></ruby>べたことが ありますか？", "カラオケに <ruby>行<rt>い</rt></ruby>ったことが ありますか？"], "travel": ["<ruby>旅館<rt>りょかん</rt></ruby>に <ruby>泊<rt>と</rt></ruby>まったことが ありますか？", "<ruby>着物<rt>きもの</rt></ruby>や ゆかたを <ruby>着<rt>き</rt></ruby>たことが ありますか？", "まだ <ruby>行<rt>い</rt></ruby>ったことが ない ところで、どこへ <ruby>行<rt>い</rt></ruby>きたいですか？"]}, "personas_speak": {"student": ["日本へ行ったことがありますか？", "日本語の漫画を読んだことがありますか？", "日本料理を作ったことがありますか？"], "worker": ["海外へ出張したことがありますか？", "温泉に入ったことがありますか？", "新幹線に乗ったことがありますか？"], "life": ["雪を見たことがありますか？", "納豆やたこやきを食べたことがありますか？", "カラオケに行ったことがありますか？"], "travel": ["旅館に泊まったことがありますか？", "着物やゆかたを着たことがありますか？", "まだ行ったことがないところで、どこへ行きたいですか？"]}, "japan_scene": {"badge": {"en": "Scene: Sharing Travel & Food Experiences"}, "situation_name": {"en": "Asking 'Have You Ever...?'"}, "situation_desc": {"en": "Swap fun experiences about Japanese food and places using Vたことがあります."}}};
-const R2_AUDIO_MAP = {"わたしは富士山を見たことがあります。": "8e16c5ef1ad42b45_36", "納豆を食べたことがありますか？いいえ、一度もありません。": "a4cf39aad48fde51_54", "北海道へ二回行ったことがあります。": "7cd9d3b59bd0952d_33", "着物を着たことがあります。とてもきれいでした！": "d6e95bdc5fb66fe8_45", "日本へ行ったことがありますか？": "580e6c605dd52faa_2d", "はい、一回あります。": "bd0d2655a11c55f7_1e", "いいえ、一度もありません。": "b1ece075c2bdb7f4_27", "抹茶アイスを食べたことがあります。": "c7cf9d6eaf35b5fa_33", "新幹線に乗ったことがあります。": "78763db3a4815547_2d", "富士山に登ったことがありません。": "a56d2814a70f660f_30", "日本語の漫画を読んだことがありますか？": "1fcb40362564f296_39", "日本料理を作ったことがありますか？": "77250944d947aa11_33", "海外へ出張したことがありますか？": "a881143e3b49c53e_30", "温泉に入ったことがありますか？": "b4756c31e373a728_2d", "新幹線に乗ったことがありますか？": "bd0d52012640d63b_30", "雪を見たことがありますか？": "ec889fb5d7396c9e_27", "納豆やたこやきを食べたことがありますか？": "372a7581ec2f9ed7_3c", "カラオケに行ったことがありますか？": "9b2c3003d10d2aeb_33", "旅館に泊まったことがありますか？": "d219372ce9804480_30", "着物やゆかたを着たことがありますか？": "93df63efc18884a8_36", "まだ行ったことがないところで、どこへ行きたいですか？": "14827be3608c95ab_4e", "ホワイトさんは沖縄へ行ったことがありますか？": "3d10f47758c2245c_42", "はい、一回あります！海がとてもきれいでしたよ。": "aea997cbabbdf6c0_45", "いいなあ！わたしはまだ一度もありません。行ってみたいです！": "374ecf21c6ca7e11_57", "ぜひ！沖縄そばもおいしいですよ。": "57a9cef1938db561_30"};
+const LESSON_DATA = {"num": 2, "stage_code": "Stage 6", "lesson_id": "6-2", "hw_id": "hw_textbook_Stage6-Lesson2", "rel_url": "06_Stage6/Stage6-Lesson2.html", "file": "Stage6-Lesson2.html", "next": "Stage6-Lesson3.html", "prev": "Stage6-Lesson1.html", "fc": "#24–#25 Adjectives & #57 Nature/Hobbies/Study", "title_jp": "<ruby>楽<rt>たの</rt></ruby>しいこと・<ruby>好<rt>す</rt></ruby>きなこと・<ruby>日本<rt>にほん</rt></ruby>のこと（<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>＋こと／こと vs もの）", "subtitle": {"ja": "形容詞・名詞 ＋ こと ／ こと vs もの ／ 〜ことがあります・〜ことをV", "en": "Adjectives & Nouns + こと, こと vs もの & Everyday Patterns"}, "title_plain": "Stage 6 - Lesson 2: 楽しいこと・好きなこと・日本のこと（形容詞・名詞＋こと／こと vs もの）", "illust": "../images/stage6_dialogue.jpg", "illust_caption": {"en": "Combine adjectives and nouns with こと, master こと vs もの, and talk naturally about daily events!"}, "goal": {"en": "Attach い-adjectives, な-adjectives (+な), and nouns (+の) to こと, distinguish こと vs もの, and use 〜ことがあります / 〜ことをV."}, "diagram_head": {"en": "At a Glance: Adjectives & Nouns + 「こと」 + 「こと vs もの」 Map"}, "personas": {"student": ["<ruby>最近<rt>さいきん</rt></ruby>、<ruby>学校<rt>がっこう</rt></ruby>で <ruby>何<rt>なに</rt></ruby>か <ruby>楽<rt>たの</rt></ruby>しいことが ありましたか？", "<ruby>日本語<rt>にほんご</rt></ruby>の <ruby>勉強<rt>べんきょう</rt></ruby>で いちばん <ruby>難<rt>むずか</rt></ruby>しいことは <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>友<rt>とも</rt></ruby>だちと よく どんなことを <ruby>話<rt>はな</rt></ruby>しますか？", "<ruby>日本<rt>にほん</rt></ruby>のことで もっと <ruby>知<rt>し</rt></ruby>りたいことは <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>授業<rt>じゅぎょう</rt></ruby>で わからないことは だれに <ruby>聞<rt>き</rt></ruby>きますか？", "<ruby>週末<rt>しゅうまつ</rt></ruby>に <ruby>何<rt>なに</rt></ruby>か <ruby>特別<rt>とくべつ</rt></ruby>なことを しますか？", "いま <ruby>将来<rt>しょうらい</rt></ruby>のことを よく <ruby>考<rt>かんが</rt></ruby>えますか？", "いま いちばん ほしい <strong>もの</strong>は <ruby>何<rt>なん</rt></ruby>ですか？（こと vs もの）"], "worker": ["<ruby>今週<rt>こんしゅう</rt></ruby>、<ruby>仕事<rt>しごと</rt></ruby>で <ruby>何<rt>なに</rt></ruby>か うれしいことが ありましたか？", "お<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>は、<ruby>仕事<rt>しごと</rt></ruby>のことを <ruby>忘<rt>わす</rt></ruby>れますか？", "<ruby>今<rt>いま</rt></ruby>の <ruby>仕事<rt>しごと</rt></ruby>で <ruby>大変<rt>たいへん</rt></ruby>なことは <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>仕事<rt>しごと</rt></ruby>で わからないことは すぐ <ruby>先輩<rt>せんぱい</rt></ruby>や <ruby>同僚<rt>どうりょう</rt></ruby>に <ruby>聞<rt>き</rt></ruby>きますか？", "<ruby>会社<rt>かいしゃ</rt></ruby>の <ruby>人<rt>ひと</rt></ruby>と <ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>に いろいろなことを <ruby>話<rt>はな</rt></ruby>しますか？", "あなたの <ruby>仕事<rt>しごと</rt></ruby>のことを <ruby>少<rt>すこ</rt></ruby>し <ruby>教<rt>おし</rt></ruby>えてください。", "<ruby>最近<rt>さいきん</rt></ruby>、なにか <ruby>大切<rt>たいせつ</rt></ruby>なことを <ruby>忘<rt>わす</rt></ruby>れましたか？", "お<ruby>休<rt>やす</rt></ruby>みの <ruby>日<rt>ひ</rt></ruby>に どんな <ruby>楽<rt>たの</rt></ruby>しいことを しますか？"], "life": ["<ruby>今日<rt>きょう</rt></ruby>、<ruby>何<rt>なに</rt></ruby>か いいことが ありましたか？", "あなたの <ruby>町<rt>まち</rt></ruby>で <ruby>便利<rt>べんり</rt></ruby>なことと <ruby>不便<rt>ふべん</rt></ruby>なことは <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>家族<rt>かぞく</rt></ruby>と よく どんなことを <ruby>話<rt>はな</rt></ruby>しますか？", "あなたの <ruby>好<rt>す</rt></ruby>きなことは <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>何<rt>なに</rt></ruby>か おもしろいことが ありましたか？", "<ruby>毎日<rt>まいにち</rt></ruby>の <ruby>生活<rt>せいかつ</rt></ruby>で <ruby>大切<rt>たいせつ</rt></ruby>なことは <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>今年<rt>ことし</rt></ruby>、<ruby>何<rt>なに</rt></ruby>か <ruby>新<rt>あたら</rt></ruby>しいことを したいですか？", "あなたの <ruby>国<rt>くに</rt></ruby>で いちばん おいしい <strong>もの</strong>は <ruby>何<rt>なん</rt></ruby>ですか？（こと vs もの）"], "travel": ["<ruby>日本<rt>にほん</rt></ruby>のことで いちばん <ruby>好<rt>す</rt></ruby>きなことは <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>旅行<rt>りょこう</rt></ruby>で どんな <ruby>楽<rt>たの</rt></ruby>しいことを したいですか？", "<ruby>日本<rt>にほん</rt></ruby>で どんな おいしい <strong>もの</strong>を <ruby>食<rt>た</rt></ruby>べたいですか？", "<ruby>旅行<rt>りょこう</rt></ruby>の <ruby>前<rt>まえ</rt></ruby>に <ruby>大切<rt>たいせつ</rt></ruby>なことを メモしますか？", "<ruby>外国<rt>がいこく</rt></ruby>の <ruby>旅行<rt>りょこう</rt></ruby>で <ruby>大変<rt>たいへん</rt></ruby>なことは <ruby>何<rt>なん</rt></ruby>ですか？", "<ruby>旅行<rt>りょこう</rt></ruby>で わからないことは どうやって <ruby>調<rt>しら</rt></ruby>べますか？", "あなたの <ruby>国<rt>くに</rt></ruby>のことを <ruby>少<rt>すこ</rt></ruby>し <ruby>教<rt>おし</rt></ruby>えてください！", "<ruby>次<rt>つぎ</rt></ruby>の <ruby>旅行<rt>りょこう</rt></ruby>で <ruby>何<rt>なに</rt></ruby>か <ruby>特別<rt>とくべつ</rt></ruby>なことを したいですか？"]}, "personas_speak": {"student": ["最近、学校で何か楽しいことがありましたか？", "日本語の勉強でいちばん難しいことは何ですか？", "友だちとよくどんなことを話しますか？", "日本のことでもっと知りたいことは何ですか？", "授業でわからないことはだれに聞きますか？", "週末に何か特別なことをしますか？", "いま将来のことをよく考えますか？", "いまいちばんほしいものは何ですか？"], "worker": ["今週、仕事で何かうれしいことがありましたか？", "お休みの日は、仕事のことを忘れますか？", "今の仕事で大変なことは何ですか？", "仕事でわからないことはすぐ先輩や同僚に聞きますか？", "会社の人と休みの日にいろいろなことを話しますか？", "あなたの仕事のことを少し教えてください。", "最近、なにか大切なことを忘れましたか？", "お休みの日にどんな楽しいことをしますか？"], "life": ["きょう、何かいいことがありましたか？", "あなたの町で便利なことと不便なことは何ですか？", "家族とよくどんなことを話しますか？", "あなたの好きなことは何ですか？", "最近、何かおもしろいことがありましたか？", "毎日の生活で大切なことは何ですか？", "ことし、何か新しいことをしたいですか？", "あなたの国でいちばんおいしいものは何ですか？"], "travel": ["日本のことでいちばん好きなことは何ですか？", "旅行でどんな楽しいことをしたいですか？", "日本でどんなおいしいものを食べたいですか？", "旅行の前に大切なことをメモしますか？", "外国の旅行で大変なことは何ですか？", "旅行でわからないことはどうやって調べますか？", "あなたの国のことを少し教えてください！", "次の旅行で何か特別なことをしたいですか？"]}, "japan_scene": {"badge": {"en": "Scene: Catching Up with a Friend Over Coffee"}, "situation_name": {"en": "Sharing Good News & Talking About Japan"}, "situation_desc": {"en": "Use Adj/Noun + こと (いいこと・いろいろなこと・日本のこと) and こと vs もの naturally in a friendly chat!"}}};
+const R2_AUDIO_MAP = {"あなたのことを教えてください。": "130f007dd6f2ebc3_2d", "あなたの仕事のことを少し教えてください。": "473c27e135505b0f_3c", "あなたの国でいちばんおいしいものは何ですか？": "1ebedc23f01a6023_42", "あなたの国のことを少し教えてください！": "392bea5dd1079712_39", "あなたの好きなことは何ですか？": "d605ccb863799473_2d", "あなたの町で便利なことと不便なことは何ですか？": "aef308d6889021ab_45", "いいことがありました！": "0a0ee0c7822e7c5f_21", "いまいちばんほしいものは何ですか？": "c3f50ffe522c95ab_33", "いま将来のことをよく考えますか？": "bd6159228580878b_30", "おいしいものを食べたいです。": "3b57884784733220_2a", "お休みの日にどんな楽しいことをしますか？": "ed680a50571abe0b_3c", "お休みの日は、仕事のことを忘れますか？": "1957e157fa919a24_39", "きのう、とてもうれしいことがありました。": "60fe904ad330dcf0_3c", "きのう、楽しいことがありました。": "8ed6f0af255fb6fe_30", "きょう、いいことがありました！": "512c20c5e8d0098a_2d", "きょう、うれしいことがありました！": "27442a811c194720_33", "きょう、何かいいことがありましたか？": "c6ca14c2b414ee94_36", "ことし、何か新しいことをしたいですか？": "bc2f391a7ae66582_39", "この店にはおいしいものがたくさんあります。": "6e4ac891c935bde0_3f", "この町で不便なことはありますか？": "fdac1e7367911051_30", "それはいいですね！どんなことを話しましたか？": "3701a3237872bb5c_42", "はい！きのう、日本の友だちといろいろなことを話しました。とてもうれしいことでした！": "0a949c9ee5cbd870_7b", "わたしは日本のことをもっと知りたいです。": "79c21644195d847c_3c", "ブラウンさん、最近何かいいことがありましたか？": "fbfcae75ee952d97_45", "今の仕事で大変なことは何ですか？": "1089ef1ecfe0bea5_30", "今週、仕事で何かうれしいことがありましたか？": "384240a8f8cb12f4_42", "仕事でわからないことはすぐ先輩や同僚に聞きますか？": "23bd369a6e339c4b_4b", "休みの日は、仕事のことを忘れます。": "c7c310d0e9012852_33", "会社の人と休みの日にいろいろなことを話しますか？": "98336d34ed0e8b94_48", "何かおもしろいことがありましたか？": "72e05e44ccf9a06b_33", "何かわからないことはありますか？": "b6f70a6a93ad3e02_30", "先生といろいろなことを話しました。": "5c6e1ea4ae8ffa67_33", "先生にわからないことを聞きます。": "58a0b33bccb1c351_30", "友だちといろいろなことを話しました。": "b259ca4644b559b1_36", "友だちとよくどんなことを話しますか？": "76ce87f033c2f4cf_36", "外国の旅行で大変なことは何ですか？": "d90a2e483c5061b8_33", "大切なことを忘れました！": "b31fc83d3140c682_24", "大変なこともありますが、先生にわからないことを聞きます。これからも新しいことをたくさん知りたいです！": "bf18214214a0fe8c_96", "大変なこともありますが、楽しいです。": "21cc4e1080f99337_36", "家族とよくどんなことを話しますか？": "8c382f514cd4b0c0_33", "家族のことを話しました。": "41edccd9fd48c922_24", "将来のことを考えています。": "cf05f07d9dabc29b_27", "授業でわからないことはだれに聞きますか？": "9e066f539c507071_3c", "旅行でどんな楽しいことをしたいですか？": "c8d37b57b88ee59c_39", "旅行でわからないことはどうやって調べますか？": "a25830af48c8dde1_42", "旅行の前に大切なことをメモしますか？": "349953fb2862a1b2_36", "日本でどんなおいしいものを食べたいですか？": "bfe4348a7e252126_3f", "日本のことでいちばん好きなことは何ですか？": "d12934322f640601_3f", "日本のことでもっと知りたいことは何ですか？": "7d4600e5815a9a13_3f", "日本のことや休みの日の楽しいことを話しました。カフェでおいしいものも食べましたよ！": "da506de29dc86804_7b", "日本のことをもっと知りたいです。": "b36f822a277489f9_30", "日本語でいちばん難しいことは、漢字です。": "f018f505fcf61ed7_3c", "日本語の勉強でいちばん難しいことは何ですか？": "3fe7296458094797_42", "最近、なにか大切なことを忘れましたか？": "cc8f45f44f52c917_39", "最近、何かおもしろいことがありましたか？": "76831e5b3c339699_3c", "最近、学校で何か楽しいことがありましたか？": "80149f0d56ecdae6_3f", "楽しいことをしましょう！": "b185f69db707d91c_24", "楽しそうですね！日本語の勉強で何かわからないことはありますか？": "bba43bef71720d09_5d", "次の旅行で何か特別なことをしたいですか？": "49b87fcaf114d055_3c", "毎日、楽しいことをしたいです。": "5714064f71756e14_2d", "毎日の生活で大切なことは何ですか？": "9fb332d7a17847ab_33", "週末に何か特別なことをしますか？": "14efaf52b5a5d5ca_30"};
 const SPK_I18N = {"鈴木": "Suzuki", "高橋": "Takahashi", "田中": "Tanaka", "伊藤": "Ito", "渡辺": "Watanabe", "山本": "Yamamoto", "中村": "Nakamura", "小林": "Kobayashi", "加藤": "Kato", "ブラウン": "Brown", "テイラー": "Taylor", "ウィルソン": "Wilson", "デイビス": "Davis", "クラーク": "Clark", "ホワイト": "White", "マーティン": "Martin", "ガルシア": "Garcia", "パク": "Park", "リン": "Lin", "スタッフ": "Staff", "店員": "Staff", "先生": "Teacher", "薬剤師": "Pharmacist", "医師": "Doctor", "医者": "Doctor", "先輩": "Senpai", "部長": "Manager"};
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -2615,7 +3305,7 @@ function openFcModal() {
 function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('open')); }
 
 /* ===== 先生と授業している生徒向け：STEP 6 Homework（Part A自動採点 / Part B・Cトライしよう！）＆先生🟢通知エンジン ===== */
-const LESSON_HW_PACK = {"promptJa": "これまで経験したこと・まだ経験がないことを「〜たことがあります / 一度もありません」で書いてみよう！（1文からOK！）", "promptEn": "Try writing 1–3 sentences about experiences you've had or haven't had yet!", "guides": ["わたしは [場所]へ 行ったことが あります。", "[食べ物]を 食べたことが あります / ありません。", "まだ 一度も [〜]たことが ありません。"], "quiz": [{"type": "choice", "qHtml": "わたしは <ruby>北海道<rt>ほっかいどう</rt></ruby>へ（　）ことが あります。（have been）", "hintEn": "I have been to Hokkaido.", "options": ["行った", "行く", "行って"], "answer": "行った", "exp": "経験を表すときは「た形＋ことがあります（行ったことがあります）」です。"}, {"type": "choice", "qHtml": "「<ruby>飲<rt>の</rt></ruby>みます」の た<ruby>形<rt>けい</rt></ruby>はどれ？", "hintEn": "Ta-form of 飲みます?", "options": ["飲んだ", "飲いた", "飲った"], "answer": "飲んだ", "exp": "て形「飲んで」の「で」を「だ」に変えて「飲んだ」です。"}, {"type": "choice", "qHtml": "「not even once（一度も〜ない）」の正しい言い方は？", "hintEn": "No, never once.", "options": ["いいえ、一度も ありません", "いいえ、一度も あります", "いいえ、一回 ありません"], "answer": "いいえ、一度も ありません", "exp": "「一度も＋否定（ありません）」で「一度もない」を表します。"}, {"type": "order", "qHtml": "語順を並べ替えよう！", "hintEn": "Have you ever eaten natto?", "chips": ["ことがありますか？", "納豆を", "食べた"], "answer": ["納豆を", "食べた", "ことがありますか？"], "exp": "「納豆を ＋ 食べた ＋ ことがありますか？」の語順です。"}]};
+const LESSON_HW_PACK = {"promptJa": "最近あった「いいこと／うれしいこと」や、もっと知りたい「〜のこと」を日本語で書いてみよう！（1文からOK！）", "promptEn": "Try writing 1–3 sentences using Adj/Noun + こと (e.g., いいこと、いろいろなこと、日本のこと) or こと vs もの!", "guides": ["昨日、[い形] ことが ありました！", "わたしは [名詞] のことを もっと 知りたいです。", "週末に [な形な] ことを したいです。"], "quiz": [{"type": "choice", "qHtml": "わたしの（　）ことは、<ruby>旅行<rt>りょこう</rt></ruby>です。", "hintEn": "My favorite thing is travel. (な-adj + こと)", "options": ["好き", "好きな", "好きの"], "answer": "好きな", "exp": "「好き」はな形容詞なので、名詞「こと」の前では必ず「な」をつけて「好きなこと」にします！"}, {"type": "choice", "qHtml": "わたしは <ruby>日本<rt>にほん</rt></ruby>（　）ことを もっと <ruby>知<rt>し</rt></ruby>りたいです。", "hintEn": "I want to know more about Japan. (Noun + こと)", "options": ["な", "の", "を"], "answer": "の", "exp": "「名詞 ＋ の ＋ こと」で「〜について（about 〜）」という意味になります。"}, {"type": "choice", "qHtml": "この <ruby>店<rt>みせ</rt></ruby>で おいしい（　）を <ruby>食<rt>た</rt></ruby>べたいです。", "hintEn": "I want to eat delicious food here. (こと vs もの)", "options": ["こと", "もの", "ひと"], "answer": "もの", "exp": "食べられる・触れる実物には「もの」、見えない出来事や体験には「こと」を使います！"}, {"type": "order", "qHtml": "語順を並べ替えよう！", "hintEn": "Something very happy happened yesterday.", "chips": ["ありました。", "昨日、", "うれしいことが", "とても"], "answer": ["昨日、", "とても", "うれしいことが", "ありました。"], "exp": "「昨日、＋ とても ＋ うれしいことが ＋ ありました。」の語順です。"}]};
 
 let hwDraftPhotoDataUrl = '';
 let hwActiveStudentKey = '';

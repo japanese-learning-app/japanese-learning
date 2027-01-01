@@ -1,7 +1,7 @@
 {
   "version": "2027-01-01",
-  "min_protected_fixes": 280,
-  "min_regression_checks": 293,
+  "min_protected_fixes": 281,
+  "min_regression_checks": 294,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1684,6 +1684,12 @@
       "category": "書き取り・毎日漢字クイズ全バグ修正（覚えた永続保存・実日数表示・英語UI統一・R2/不気味ボイス除外TTS・かな進捗永続保存）＆先生用旧台本全削除・完全非公開化",
       "requirement": "①js/kanji_engine.js(+public/)で毎日漢字クイズの「覚えた」判定をWritingResume.masteredByKeyへ生徒ID別に永続保存し再訪時✓習得済表示＆レベル別習得数表示を行うこと。②完了メッセージのハードコード「全30日分」を撤廃し各レベルの実際の日数(days.length)を日英対応で表示すること。③isWritingUiEn()により英語モードのボタン/ラベル/PDF生成中表示を統一し、js/kana_print_sheet_engine.jsの'PDF生成中...'も'Generating PDF...'へ修正すること。④js/kanji_engine.jsのwindow.playGoogleTTSでgoogle_tts_engine.js(R2+Workers自動キャッシュ)を最優先継承し、単独実行時もR2優先・<rt>事前除去・3.5秒タイムアウト・macOS不気味ボイス完全除外を行うこと。⑤app.html(+public/+📱)のKanaWritingQuizで解答・現在位置の生徒別永続保存＆resume復元とtoggleSettings()の正常トグルを実装すること。⑥05_Stage5/Stage5_Teacher_Scripts.htmlをリポジトリから完全削除し、app.htmlおよびteacher_dashboard.htmlから旧ティーチング台本データ・リンク・ボタン・ポップアップ表示をすべて撤去して完全非公開化すること",
       "automated_check": "verify_all_regressions.py:G264 (Static/Mirror Audit confirming Stage5_Teacher_Scripts.html deletion & zero script leaks in app.html/teacher_dashboard.html + Real Chrome E2E verifying 404 on Stage5_Teacher_Scripts.html, EN UI & Learned persistence & dynamic real-days completion on MainichiKanjiQuiz, KanaWritingQuiz answer persistence & toggleSettings, and retired notice on teacher_dashboard.html?mode=script_popup)"
+    },
+    {
+      "id": "FIX-281",
+      "category": "Stage 6「〜こと」全組み合わせ完全拡充（新Lesson 2・新Lesson 3増設＆Stage 6全10課／基礎テキスト全80課完全同期＋公式R2 Neural2音声120件配信）",
+      "requirement": "①Stage 6の「〜こと」単元を全3課構成へ拡充し、既存Lesson 1（辞書形＋趣味は〜ことです／〜ことができます）に加えて、新設06_Stage6/Stage6-Lesson2.html（い形容詞＋こと・な形容詞＋な＋こと・名詞＋の＋こと・こと vs もの特大比較・〜ことがあります・〜ことを＋動詞・例文10・ドリル20・4ペルソナ×8問＝32問・6ラリー会話・STEP 6宿題）および新設06_Stage6/Stage6-Lesson3.html（夢/目標/仕事/好きなこと/大切なこと/ルールは〜ことです・Vない形＋こと・〜ことは形容詞です・Adj＋こと×V＋こと複合コンボ・×楽しいことができます落とし穴解消・例文10・ドリル20・4ペルソナ×8問＝32問・6ラリー会話・STEP 6宿題）を作成すること。②旧Stage 6 Lesson 2〜8をLesson 4〜10へ正確にシフトし、全10課のタイトル・バッジ・LESSON_DATA(num/lesson_id/hw_id/rel_url/file/prev/next)の前後リンクを途切れゼロで連結すること。③新設2課の全日本語音声（120新規フレーズ）を公式Google Cloud TTS(ja-JP-Neural2-B)でCloudflare R2へアップロードし、R2_AUDIO_MAPとdatabase/r2_tts_manifest.js(+public/)を100%整合させること。④textbooks.html・mypage.html・app.html・teacher_dashboard.html・js/lesson_enhancer.js・prelogin_draft.htmlおよび全public/・📱_日本語学習アプリ.htmlミラーを全80レッスン（N5 38課・Stage 6全10課）へ完全同期すること",
+      "automated_check": "verify_all_regressions.py:G265 (Static/Mirror/R2-Manifest Audit of Stage 6 Lessons 1-10 sequential chain, Lesson 2 & 3 required formulas/drills/personas/R2 hashes + PC 1280px & Mobile 390px Real Chrome E2E on Stage6-Lesson2.html & Stage6-Lesson3.html verifying Steps 1-5, Drill reveal/hide, 4x8 Persona audio coverage, 6-turn chat, prev/next links, and 0px overflow)"
     }
   ]
 }
