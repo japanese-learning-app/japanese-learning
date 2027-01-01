@@ -2430,6 +2430,11 @@
   let calendarInitializedHasReviews = false;
   let studioTextbookUrl = '';
   let activeHomeworkSubTab = 'tasks'; // 'tasks' | 'diary'
+  try {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('hwtab') === 'diary') {
+      activeHomeworkSubTab = 'diary';
+    }
+  } catch (e) {}
   let activeDiaryInputMode = 'photo'; // 'photo' | 'text'
   let stagedStudentDiaryPhoto = null;
   let activeQuizState = {}; // hwId -> { answers: {}, submitted: false }
@@ -2438,7 +2443,9 @@
   let hwCalMonth = new Date().getMonth() + 1;
   let hwSelectedDate = '';
   let hwSearchQuery = '';
-  let hwTaskFilter = 'all'; // 'all' | 'pending'
+  let hwTaskFilter = 'all'; // 'all' | 'pending' | 'completed'
+  let hwCompletedCollapsed = false;
+  let hwDoneExpandedIds = new Set();
   let hwDiaryFilter = 'all'; // 'all' | 'pending'
   let teacherDiarySubmitOpen = false;
   let inlineDiaryEditState = {}; // diaryId -> { correctedText, comment, stamp }
@@ -2660,6 +2667,7 @@
     download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
     chevDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
     clipboard: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>',
+    clipboardSm: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>',
     board: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
     boardSm: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
     editDoc: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
@@ -3090,6 +3098,45 @@
       .lhr-hw-card.is-done {
         background: #FAFDFB; border-color: #CBE5DA;
       }
+      .lhr-hw-hero-progress {
+        font-size: 12px; font-weight: 700; color: #8A7132; opacity: 0.88; font-variant-numeric: tabular-nums;
+      }
+      .lhr-hw-tab-pill {
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 999px; font-size: 11px; font-weight: 800; padding: 0 7px; line-height: 1.55;
+        font-variant-numeric: tabular-nums; border: 1px solid transparent;
+      }
+      .lhr-hw-tab-pill.is-todo { background: #FEF3C7; color: #8C6A1B; border-color: #EFE0A6; }
+      .lhr-hw-tab-pill.is-done { background: #EDF8F3; color: #1F6E52; border-color: #BDE3D3; }
+      .lhr-hw-tab-pill.is-pink { background: #FCF6F8; color: #946174; border-color: #E9D6DD; }
+      .lhr-hw-tab-pill.is-neutral { background: #F1F5F9; color: #475467; border-color: #DDE2EB; }
+      .lhr-hw-sec-label {
+        font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: #24527A; text-transform: uppercase;
+      }
+      .lhr-hw-card-body {
+        padding: 13px 15px;
+      }
+      .lhr-hw-card-top {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+      }
+      .lhr-hw-card-top-left {
+        display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0;
+      }
+      .lhr-hw-tag-tb {
+        background: #EFF6FB; color: #1F3B5C; border: 1px solid #C7DCEB;
+        font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 0; white-space: nowrap;
+      }
+      .lhr-hw-tag-qz {
+        background: #FFFDF3; color: #8A7132; border: 1px solid #EFE0A6;
+        font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 0; white-space: nowrap;
+      }
+      .lhr-hw-tag-dy {
+        background: #FCF6F8; color: #946174; border: 1px solid #E9D6DD;
+        font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 0; white-space: nowrap;
+      }
+      .lhr-hw-stage-lbl {
+        font-size: 11.5px; font-weight: 700; color: #475467;
+      }
       .lhr-hw-card-row {
         padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
       }
@@ -3097,13 +3144,90 @@
         display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 6px;
       }
       .lhr-hw-card-title {
-        font-size: 15px; font-weight: 800; color: #1F3B5C; margin: 0; line-height: 1.4;
+        font-size: 14.5px; font-weight: 800; color: #182430; margin: 0 0 4px; line-height: 1.4;
       }
       .lhr-hw-card-desc {
-        font-size: 12.5px; color: #475467; margin: 4px 0 0; line-height: 1.55;
+        font-size: 12.5px; color: #475467; margin: 0; line-height: 1.55;
+      }
+      .lhr-hw-card-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+        padding-top: 9px; margin-top: 11px; border-top: 1px solid #EBF2FA;
       }
       .lhr-hw-actions {
         display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex-shrink: 0;
+      }
+      /* Color ② Airy Ice Blue buttons (no heavy navy) */
+      .lhr-btn-outline.lhr-hw-ice-primary,
+      .lhr-hw-ice-primary {
+        background: #EAF3FA; color: #1E5280; border: 1px solid #B6D5EE; border-radius: 2px;
+        padding: 5px 12px; font-size: 12px; font-weight: 700; text-decoration: none;
+        display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; font-family: inherit;
+        transition: all 0.14s ease;
+      }
+      .lhr-btn-outline.lhr-hw-ice-primary:hover,
+      .lhr-hw-ice-primary:hover {
+        background: #DCEBF7; border-color: #8CBEE6; color: #163E64;
+      }
+      .lhr-hw-ice-sec {
+        background: #FFFFFF; color: #475467; border: 1px solid #D5E1EE; border-radius: 2px;
+        padding: 5px 11px; font-size: 12px; font-weight: 700; text-decoration: none;
+        display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; cursor: pointer; font-family: inherit;
+        transition: all 0.14s ease;
+      }
+      .lhr-hw-ice-sec:hover {
+        background: #F7FAFE; border-color: #B6D5EE; color: #1E5280;
+      }
+      .lhr-hw-del-icon {
+        background: none; border: none; color: #98A2B3; padding: 4px; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; border-radius: 2px;
+        transition: color 0.12s ease, background-color 0.12s ease;
+      }
+      .lhr-hw-del-icon:hover { color: #B42318; background: #FEF2F2; }
+      /* Completed History Slim List */
+      .lhr-hw-done-head {
+        width: 100%; background: #F8FAFC; border: 1px solid #DDE2EB; padding: 8px 12px;
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        cursor: pointer; font-family: inherit; color: #344054; transition: background-color 0.12s ease;
+      }
+      .lhr-hw-done-head:hover { background: #F2F6FA; }
+      .lhr-hw-done-head-lbl {
+        display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800;
+        letter-spacing: 0.04em; color: #1F6E52;
+      }
+      .lhr-hw-done-list {
+        border: 1px solid #DDE2EB; border-top: none; background: #FFFFFF;
+      }
+      .lhr-hw-card.is-done.lhr-hw-done-row {
+        background: #FFFFFF; border: none; border-bottom: 1px solid #EEF2F7; border-radius: 0;
+      }
+      .lhr-hw-card.is-done.lhr-hw-done-row:last-child { border-bottom: none; }
+      .lhr-hw-done-row-main {
+        padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      }
+      .lhr-hw-done-row-left {
+        display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1 1 220px; cursor: pointer;
+      }
+      .lhr-hw-done-check {
+        width: 20px; height: 20px; border-radius: 2px; border: 1px solid #86CFAF;
+        background: #EDF8F3; color: #1F6E52; display: inline-flex; align-items: center; justify-content: center;
+        flex-shrink: 0; cursor: pointer; padding: 0; transition: background-color 0.12s ease;
+      }
+      .lhr-hw-done-check:hover { background: #DDF2E9; }
+      .lhr-hw-done-stage {
+        font-size: 11px; font-weight: 800; color: #4A5D70; background: #F1F5F9; padding: 1px 6px; white-space: nowrap;
+      }
+      .lhr-hw-done-title {
+        font-size: 13px; font-weight: 700; color: #344054; line-height: 1.4; word-break: break-word;
+      }
+      .lhr-hw-done-row-right {
+        display: flex; align-items: center; gap: 7px; flex-shrink: 0; flex-wrap: wrap;
+      }
+      .lhr-btn-outline.lhr-hw-done-open {
+        padding: 3px 9px; font-size: 11.5px;
+      }
+      .lhr-hw-done-detail {
+        margin: 0 13px 10px 42px; padding: 7px 10px; background: #F8FAFC;
+        border-left: 2px solid #CBD5E1; font-size: 12px; color: #475467; line-height: 1.55;
       }
       .lhr-status-mint {
         background: #EDF8F3; color: #1F6E52; border: 1px solid #BDE3D3;
@@ -5063,11 +5187,160 @@
       countBadge: en ? `${monthCount} ${monthCount === 1 ? 'item' : 'items'}` : `${monthCount}件`
     });
 
+    const completedCount = hwList.filter(h => h && h.completed).length;
+
+    const splitHomeworkStageTitle = (rawTitle) => {
+      const t = String(rawTitle || '').trim();
+      const m = t.match(/^(Pre-Stage|Stage\s*\d+)\s*(?:[-–—·]\s*|\s+)(Lesson\s*\d+)\s*(?:宿題\s*[:：]|[:：—–-])\s*(.+)$/i);
+      if (m) {
+        return { stageMeta: `${m[1].replace(/\s+/g, ' ')} · ${m[2].replace(/\s+/g, ' ')}`, title: m[3].trim() };
+      }
+      return { stageMeta: '', title: t };
+    };
+
+    const renderQuizPanelHtml = (hw) => {
+      const st = activeQuizState[hw.id] || { answers: {}, submitted: !!hw.completed };
+      return `
+        <div class="lhr-quiz-panel">
+          ${hw.questions.map((qItem, qIdx) => {
+            const chosen = st.answers[qIdx];
+            return `
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; align-items:baseline; gap:8px;">
+                  <span class="lhr-word-num">Q${qIdx + 1}</span>
+                  <span style="font-size:13.5px; font-weight:700; color:#181D27;">${escapeHtml(qItem.q)}</span>
+                </div>
+                <div class="lhr-quiz-q-list">
+                  ${(qItem.choices || []).map((ch, cIdx) => {
+                    let cls = 'lhr-quiz-opt';
+                    if (chosen === cIdx) cls += ' selected';
+                    if (st.submitted) {
+                      if (cIdx === qItem.answer) cls += ' correct';
+                      else if (chosen === cIdx && chosen !== qItem.answer) cls += ' wrong';
+                    }
+                    const letter = ['A','B','C','D'][cIdx] || String(cIdx + 1);
+                    return `<button type="button" class="${cls}" onclick="window.LessonHub.selectQuizChoice('${escapeHtml(hw.id)}', ${qIdx}, ${cIdx})"><span style="font-size:11px; font-weight:800; color:#64748B; font-family:monospace;">${letter}</span><span>${escapeHtml(ch)}</span></button>`;
+                  }).join('')}
+                </div>
+                ${st.submitted && qItem.explain ? `<div style="background:#FFFDF7; border:1px solid #E8DEC0; color:#5C4618; padding:8px 12px; font-size:12.5px;"><strong>${en ? 'Note:' : '解説：'}</strong> ${escapeHtml(qItem.explain)}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+          <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px solid #E5EDF7;">
+            ${st.submitted ? `<button type="button" class="lhr-btn-ghost" onclick="window.LessonHub.resetMiniQuiz('${escapeHtml(hw.id)}')">${en ? 'Try again' : 'もう一度解く'}</button>` : ''}
+            <button type="button" class="lhr-btn-primary" onclick="window.LessonHub.submitMiniQuiz('${escapeHtml(hw.id)}')">
+              ${LH_LINE_ICONS.check}<span>${st.submitted ? (en ? 'Re-check answers' : '再採点する') : (en ? 'Check & Complete' : '答え合わせして完了にする')}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    };
+
+    const renderTodoCardHtml = (hw) => {
+      const cleanTitle = stripLeadingDecorEmoji(hw.title || (en ? 'Homework' : '宿題'));
+      const parsed = splitHomeworkStageTitle(cleanTitle);
+      const isQuiz = hw.type === 'mini_quiz' && Array.isArray(hw.questions) && hw.questions.length > 0;
+      const isTextbook = hw.type === 'textbook_homework' || !!hw.lessonUrl;
+      const tagCls = isQuiz ? 'lhr-hw-tag-qz' : (isTextbook ? 'lhr-hw-tag-tb' : 'lhr-hw-tag-dy');
+      const pillLabel = isQuiz ? 'QUIZ' : (isTextbook ? 'TEXTBOOK' : 'DIARY');
+      const descText = hw.prompt || hw.note || (isQuiz
+        ? (en ? 'Review key expressions from your lesson with a quick multiple-choice quiz.' : '授業で習った表現を4択クイズで確認できます。')
+        : (isTextbook
+            ? (en ? 'Opens the STEP 6 Homework section of this textbook lesson.' : 'クリックすると、このテキストの STEP 6（Homework）へ直接ジャンプします。')
+            : ''));
+      const isOpen = isQuiz && expandedQuizIds.has(String(hw.id));
+      const rawUrl = String(hw.lessonUrl || '').trim();
+      const safeHref = rawUrl && !/^\s*javascript:/i.test(rawUrl) ? rawUrl : 'textbooks.html';
+
+      let actionsHtml = '';
+      if (isQuiz) {
+        actionsHtml = `
+          <button type="button" class="lhr-btn-outline lhr-hw-ice-primary" onclick="window.LessonHub.toggleQuizExpand('${escapeHtml(hw.id)}')">
+            ${LH_LINE_ICONS.clipboardSm}<span>${isOpen ? (en ? 'Close quiz' : 'クイズを閉じる') : (en ? 'Start Quiz' : 'クイズを始める')}</span>
+            ${isOpen ? LH_LINE_ICONS.chevDown : LH_LINE_ICONS.arrowRight}
+          </button>`;
+      } else if (isTextbook) {
+        actionsHtml = `
+          <a href="${escapeHtml(safeHref)}" class="lhr-btn-outline lhr-hw-ice-primary">${LH_LINE_ICONS.book}<span>${en ? 'Open Homework' : 'テキストの宿題へ'}</span>${LH_LINE_ICONS.arrowRight}</a>
+          <button type="button" class="lhr-hw-ice-sec" onclick="window.LessonHub.toggleHomeworkCompleted('${escapeHtml(hw.id)}')">
+            ${LH_LINE_ICONS.check}<span>${en ? 'Mark done' : '完了にする'}</span>
+          </button>`;
+      } else {
+        actionsHtml = `
+          <button type="button" class="lhr-btn-outline lhr-hw-ice-primary" onclick="window.LessonHub.switchHomeworkSubTab('diary')">
+            ${LH_LINE_ICONS.edit}<span>${en ? 'Write Diary' : '日記を書く'}</span>${LH_LINE_ICONS.arrowRight}
+          </button>
+          <button type="button" class="lhr-hw-ice-sec" onclick="window.LessonHub.toggleHomeworkCompleted('${escapeHtml(hw.id)}')">
+            ${LH_LINE_ICONS.check}<span>${en ? 'Mark done' : '完了にする'}</span>
+          </button>`;
+      }
+
+      return `
+        <div class="lhr-hw-card lhr-hw-todo-card" data-hw-id="${escapeHtml(hw.id)}">
+          <div class="lhr-hw-card-body">
+            <div class="lhr-hw-card-top">
+              <div class="lhr-hw-card-top-left">
+                <span class="${tagCls}">${pillLabel}</span>
+                ${parsed.stageMeta ? `<span class="lhr-hw-stage-lbl">${escapeHtml(parsed.stageMeta)}</span>` : ''}
+              </div>
+              ${hw.date ? `<span class="lhr-hw-date-mono">${escapeHtml(hw.date)}</span>` : ''}
+            </div>
+            <h4 class="lhr-hw-card-title">${escapeHtml(parsed.title)}</h4>
+            ${descText ? `<p class="lhr-hw-card-desc">${escapeHtml(descText)}</p>` : ''}
+            <div class="lhr-hw-card-foot">
+              <div class="lhr-hw-actions">${actionsHtml}</div>
+              ${isTeacher ? `<button type="button" class="lhr-hw-del-icon" title="${en ? 'Delete homework' : '宿題を削除'}" onclick="window.LessonHub.deleteHomeworkItem('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.trash}</button>` : ''}
+            </div>
+          </div>
+          ${isOpen ? renderQuizPanelHtml(hw) : ''}
+        </div>
+      `;
+    };
+
+    const renderDoneSlimRowHtml = (hw) => {
+      const cleanTitle = stripLeadingDecorEmoji(hw.title || (en ? 'Homework' : '宿題'));
+      const parsed = splitHomeworkStageTitle(cleanTitle);
+      const isQuiz = hw.type === 'mini_quiz' && Array.isArray(hw.questions) && hw.questions.length > 0;
+      const isTextbook = hw.type === 'textbook_homework' || !!hw.lessonUrl;
+      const descText = hw.prompt || hw.note || '';
+      const isQuizOpen = isQuiz && expandedQuizIds.has(String(hw.id));
+      const isDetailOpen = !isQuiz && hwDoneExpandedIds.has(String(hw.id)) && !!descText;
+      const rawUrl = String(hw.lessonUrl || '').trim();
+      const safeHref = rawUrl && !/^\s*javascript:/i.test(rawUrl) ? rawUrl : 'textbooks.html';
+      const stageChip = parsed.stageMeta || (isQuiz ? 'QUIZ' : (isTextbook ? 'TEXTBOOK' : 'DIARY'));
+
+      return `
+        <div class="lhr-hw-card is-done lhr-hw-done-row" data-hw-id="${escapeHtml(hw.id)}">
+          <div class="lhr-hw-done-row-main">
+            <div class="lhr-hw-done-row-left" onclick="${isQuiz ? `window.LessonHub.toggleQuizExpand('${escapeHtml(hw.id)}')` : `window.LessonHub.toggleHwDoneRowExpand('${escapeHtml(hw.id)}')`}">
+              <button type="button" class="lhr-hw-done-check" title="${en ? 'Mark as to do' : '未完了に戻す'}" onclick="event.stopPropagation(); window.LessonHub.toggleHomeworkCompleted('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.check}</button>
+              <span class="lhr-hw-done-stage">${escapeHtml(stageChip)}</span>
+              ${isQuiz && hw.score ? `<span class="lhr-status-mint">${escapeHtml(hw.score)}</span>` : ''}
+              <span class="lhr-hw-done-title">${escapeHtml(parsed.title)}</span>
+            </div>
+            <div class="lhr-hw-done-row-right">
+              ${hw.date ? `<span class="lhr-hw-date-mono">${escapeHtml(hw.date)}</span>` : ''}
+              ${isQuiz
+                ? `<button type="button" class="lhr-btn-outline lhr-hw-done-open" onclick="window.LessonHub.toggleQuizExpand('${escapeHtml(hw.id)}')"><span>${isQuizOpen ? (en ? 'Close' : '閉じる') : (en ? 'Review' : '確認')}</span>${isQuizOpen ? LH_LINE_ICONS.chevDown : LH_LINE_ICONS.arrowRight}</button>`
+                : (isTextbook
+                    ? `<a href="${escapeHtml(safeHref)}" class="lhr-btn-outline lhr-hw-done-open"><span>${en ? 'Open' : '開く'}</span>${LH_LINE_ICONS.arrowRight}</a>`
+                    : `<button type="button" class="lhr-btn-outline lhr-hw-done-open" onclick="window.LessonHub.switchHomeworkSubTab('diary')"><span>${en ? 'Diary' : '日記'}</span>${LH_LINE_ICONS.arrowRight}</button>`)}
+              ${isTeacher ? `<button type="button" class="lhr-hw-del-icon" title="${en ? 'Delete homework' : '宿題を削除'}" onclick="window.LessonHub.deleteHomeworkItem('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.trash}</button>` : ''}
+            </div>
+          </div>
+          ${isDetailOpen ? `<div class="lhr-hw-done-detail">${escapeHtml(descText)}</div>` : ''}
+          ${isQuizOpen ? renderQuizPanelHtml(hw) : ''}
+        </div>
+      `;
+    };
+
     let bodyHtml = '';
     if (isTasks) {
       let visibleTasks = filterBySearchAndDate(hwList, false);
       if (hwTaskFilter === 'pending') {
         visibleTasks = visibleTasks.filter(h => h && !h.completed);
+      } else if (hwTaskFilter === 'completed') {
+        visibleTasks = visibleTasks.filter(h => h && !!h.completed);
       }
 
       if (hwList.length === 0) {
@@ -5090,141 +5363,44 @@
             <div class="lhr-empty-icon">${LH_LINE_ICONS.check}</div>
             <div class="lhr-empty-title">${hwTaskFilter === 'pending'
               ? (en ? 'All homework tasks are completed' : '未完了の宿題はありません')
-              : (en ? 'No homework matching this filter' : '該当する宿題はありません')}</div>
+              : (hwTaskFilter === 'completed'
+                  ? (en ? 'No completed homework yet' : '完了済みの宿題はまだありません')
+                  : (en ? 'No homework matching this filter' : '該当する宿題はありません'))}</div>
             <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
               ${hwSelectedDate ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.clearHwCalendarDate()">${en ? 'Show all dates' : '全日程を表示'}</button>` : ''}
-              ${hwTaskFilter === 'pending' ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.setHwTaskFilter('all')">${en ? 'Show all tasks' : 'すべて表示'}</button>` : ''}
+              ${hwTaskFilter !== 'all' ? `<button type="button" class="lhr-btn-outline" onclick="window.LessonHub.setHwTaskFilter('all')">${en ? 'Show all tasks' : 'すべて表示'}</button>` : ''}
             </div>
           </div>`;
       } else {
-        bodyHtml = `
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            ${visibleTasks.map(hw => {
-              const cleanTitle = stripLeadingDecorEmoji(hw.title || (en ? 'Homework' : '宿題'));
-              const isQuiz = hw.type === 'mini_quiz' && Array.isArray(hw.questions) && hw.questions.length > 0;
-              const isTextbook = hw.type === 'textbook_homework' || !!hw.lessonUrl;
-              const pillLabel = isQuiz ? 'QUIZ' : (isTextbook ? 'TEXTBOOK' : 'DIARY');
-              const doneLabel = hw.completed
-                ? (isQuiz && hw.score ? (en ? `Cleared (${hw.score})` : `クリア済（${hw.score}）`) : (en ? 'Completed' : '完了済'))
-                : (en ? 'To do' : '未完了');
-              const descText = hw.prompt || hw.note || (isQuiz
-                ? (en ? 'Review key expressions from your lesson with a quick multiple-choice quiz.' : '授業で習った表現を4択クイズで確認できます。')
-                : (isTextbook
-                    ? (en ? 'Opens the STEP 6 Homework section of this textbook lesson.' : 'クリックすると、このテキストの STEP 6（Homework）へ直接ジャンプします。')
-                    : ''));
+        const todoVisible = visibleTasks.filter(h => h && !h.completed);
+        const doneVisible = visibleTasks.filter(h => h && !!h.completed);
+        const sections = [];
 
-              if (isQuiz) {
-                const isOpen = expandedQuizIds.has(String(hw.id));
-                const st = activeQuizState[hw.id] || { answers: {}, submitted: !!hw.completed };
-                return `
-                  <div class="lhr-hw-card ${hw.completed ? 'is-done' : ''}" data-hw-id="${escapeHtml(hw.id)}">
-                    <div class="lhr-hw-card-row">
-                      <div style="min-width:0; flex:1;">
-                        <div class="lhr-hw-meta-row">
-                          <span class="lhr-pill-vocab">${pillLabel}</span>
-                          <span class="${hw.completed ? 'lhr-status-mint' : 'lhr-status-amber'}">${escapeHtml(doneLabel)}</span>
-                          ${hw.date ? `<span class="lhr-hw-date-mono">${escapeHtml(hw.date)}</span>` : ''}
-                        </div>
-                        <h4 class="lhr-hw-card-title">${escapeHtml(cleanTitle)}</h4>
-                        ${descText ? `<p class="lhr-hw-card-desc">${escapeHtml(descText)}</p>` : ''}
-                      </div>
-                      <div class="lhr-hw-actions">
-                        <button type="button" class="lhr-btn-outline" onclick="window.LessonHub.toggleQuizExpand('${escapeHtml(hw.id)}')">
-                          <span>${isOpen ? (en ? 'Close quiz' : 'クイズを閉じる') : (en ? 'Start quiz' : 'クイズを開く')}</span>
-                          ${isOpen ? LH_LINE_ICONS.chevDown : LH_LINE_ICONS.arrowRight}
-                        </button>
-                        ${isTeacher ? `<button type="button" class="lhr-btn-ghost" style="color:#B42318;padding:6px 8px;" title="宿題を削除" onclick="window.LessonHub.deleteHomeworkItem('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.trash}</button>` : ''}
-                      </div>
-                    </div>
-                    ${isOpen ? `
-                      <div class="lhr-quiz-panel">
-                        ${hw.questions.map((qItem, qIdx) => {
-                          const chosen = st.answers[qIdx];
-                          return `
-                            <div style="display:flex; flex-direction:column; gap:8px;">
-                              <div style="display:flex; align-items:baseline; gap:8px;">
-                                <span class="lhr-word-num">Q${qIdx + 1}</span>
-                                <span style="font-size:13.5px; font-weight:700; color:#181D27;">${escapeHtml(qItem.q)}</span>
-                              </div>
-                              <div class="lhr-quiz-q-list">
-                                ${(qItem.choices || []).map((ch, cIdx) => {
-                                  let cls = 'lhr-quiz-opt';
-                                  if (chosen === cIdx) cls += ' selected';
-                                  if (st.submitted) {
-                                    if (cIdx === qItem.answer) cls += ' correct';
-                                    else if (chosen === cIdx && chosen !== qItem.answer) cls += ' wrong';
-                                  }
-                                  const letter = ['A','B','C','D'][cIdx] || String(cIdx + 1);
-                                  return `<button type="button" class="${cls}" onclick="window.LessonHub.selectQuizChoice('${escapeHtml(hw.id)}', ${qIdx}, ${cIdx})"><span style="font-size:11px; font-weight:800; color:#64748B; font-family:monospace;">${letter}</span><span>${escapeHtml(ch)}</span></button>`;
-                                }).join('')}
-                              </div>
-                              ${st.submitted && qItem.explain ? `<div style="background:#FFFDF7; border:1px solid #E8DEC0; color:#5C4618; padding:8px 12px; font-size:12.5px;"><strong>${en ? 'Note:' : '解説：'}</strong> ${escapeHtml(qItem.explain)}</div>` : ''}
-                            </div>
-                          `;
-                        }).join('')}
-                        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px solid #E5EDF7;">
-                          ${st.submitted ? `<button type="button" class="lhr-btn-ghost" onclick="window.LessonHub.resetMiniQuiz('${escapeHtml(hw.id)}')">${en ? 'Try again' : 'もう一度解く'}</button>` : ''}
-                          <button type="button" class="lhr-btn-primary" onclick="window.LessonHub.submitMiniQuiz('${escapeHtml(hw.id)}')">
-                            ${LH_LINE_ICONS.check}<span>${st.submitted ? (en ? 'Re-check answers' : '再採点する') : (en ? 'Check & Complete' : '答え合わせして完了にする')}</span>
-                          </button>
-                        </div>
-                      </div>
-                    ` : ''}
-                  </div>
-                `;
-              }
+        if (todoVisible.length > 0) {
+          sections.push(`
+            <div class="lhr-hw-todo-section" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="lhr-hw-sec-label">${en ? `TO DO (${todoVisible.length})` : `今やる宿題（${todoVisible.length}件）`}</div>
+              ${todoVisible.map(renderTodoCardHtml).join('')}
+            </div>
+          `);
+        }
 
-              if (isTextbook) {
-                const rawUrl = String(hw.lessonUrl || '').trim();
-                const safeHref = rawUrl && !/^\s*javascript:/i.test(rawUrl) ? rawUrl : 'textbooks.html';
-                return `
-                  <div class="lhr-hw-card ${hw.completed ? 'is-done' : ''}" data-hw-id="${escapeHtml(hw.id)}">
-                    <div class="lhr-hw-card-row">
-                      <div style="min-width:0; flex:1;">
-                        <div class="lhr-hw-meta-row">
-                          <span class="lhr-pill-vocab">${pillLabel}</span>
-                          <span class="${hw.completed ? 'lhr-status-mint' : 'lhr-status-amber'}">${escapeHtml(doneLabel)}</span>
-                          ${hw.date ? `<span class="lhr-hw-date-mono">${escapeHtml(hw.date)}</span>` : ''}
-                        </div>
-                        <h4 class="lhr-hw-card-title">${escapeHtml(cleanTitle)}</h4>
-                        ${descText ? `<p class="lhr-hw-card-desc">${escapeHtml(descText)}</p>` : ''}
-                      </div>
-                      <div class="lhr-hw-actions">
-                        <a href="${escapeHtml(safeHref)}" class="lhr-btn-outline">${LH_LINE_ICONS.book}<span>${en ? 'Open Homework' : 'テキストの宿題へ'}</span>${LH_LINE_ICONS.arrowRight}</a>
-                        <button type="button" class="${hw.completed ? 'lhr-btn-ghost' : 'lhr-btn-primary'}" onclick="window.LessonHub.toggleHomeworkCompleted('${escapeHtml(hw.id)}')">
-                          ${LH_LINE_ICONS.check}<span>${hw.completed ? (en ? 'Done' : '完了済み') : (en ? 'Mark done' : '完了にする')}</span>
-                        </button>
-                        ${isTeacher ? `<button type="button" class="lhr-btn-ghost" style="color:#B42318;padding:6px 8px;" title="宿題を削除" onclick="window.LessonHub.deleteHomeworkItem('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.trash}</button>` : ''}
-                      </div>
-                    </div>
-                  </div>
-                `;
-              }
+        if (doneVisible.length > 0) {
+          sections.push(`
+            <div class="lhr-hw-done-section">
+              <button type="button" id="lhr-hw-done-toggle" class="lhr-hw-done-head" onclick="window.LessonHub.toggleHwCompletedSection()">
+                <span class="lhr-hw-done-head-lbl">${LH_LINE_ICONS.check}<span>${en ? `COMPLETED HISTORY (${doneVisible.length})` : `完了済みの宿題（${doneVisible.length}件）`}</span></span>
+                <span style="font-size:11.5px; color:#667085; display:inline-flex; align-items:center; gap:3px;">
+                  <span>${hwCompletedCollapsed ? (en ? 'Show' : '開く') : (en ? 'Collapse' : '折りたたむ')}</span>
+                  ${hwCompletedCollapsed ? LH_LINE_ICONS.chevRight : LH_LINE_ICONS.chevDown}
+                </span>
+              </button>
+              ${!hwCompletedCollapsed ? `<div class="lhr-hw-done-list">${doneVisible.map(renderDoneSlimRowHtml).join('')}</div>` : ''}
+            </div>
+          `);
+        }
 
-              return `
-                <div class="lhr-hw-card ${hw.completed ? 'is-done' : ''}" data-hw-id="${escapeHtml(hw.id)}">
-                  <div class="lhr-hw-card-row">
-                    <div style="min-width:0; flex:1;">
-                      <div class="lhr-hw-meta-row">
-                        <span class="lhr-pill-vocab">${pillLabel}</span>
-                        <span class="${hw.completed ? 'lhr-status-mint' : 'lhr-status-amber'}">${escapeHtml(doneLabel)}</span>
-                        ${hw.date ? `<span class="lhr-hw-date-mono">${escapeHtml(hw.date)}</span>` : ''}
-                      </div>
-                      <h4 class="lhr-hw-card-title">${escapeHtml(cleanTitle)}</h4>
-                      ${descText ? `<p class="lhr-hw-card-desc">${escapeHtml(descText)}</p>` : ''}
-                    </div>
-                    <div class="lhr-hw-actions">
-                      <button type="button" class="lhr-btn-outline" onclick="window.LessonHub.switchHomeworkSubTab('diary')">
-                        ${LH_LINE_ICONS.edit}<span>${en ? 'Write Diary' : '日記を書く'}</span>${LH_LINE_ICONS.arrowRight}
-                      </button>
-                      ${isTeacher ? `<button type="button" class="lhr-btn-ghost" style="color:#B42318;padding:6px 8px;" title="宿題を削除" onclick="window.LessonHub.deleteHomeworkItem('${escapeHtml(hw.id)}')">${LH_LINE_ICONS.trash}</button>` : ''}
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
+        bodyHtml = `<div style="display:flex; flex-direction:column; gap:16px;">${sections.join('')}</div>`;
       }
     } else {
       let visibleDiaries = filterBySearchAndDate(diaries, true);
@@ -5595,20 +5771,32 @@
             <div class="lhr-hero-left">
               <span class="lhr-hw-hero-badge">${escapeHtml(heroBadgeText)}</span>
               <h3 class="lhr-hw-hero-title">${en ? 'Homework & Diary' : '宿題・日記の提出'}</h3>
+              ${isTasks && hwList.length > 0 ? `<span class="lhr-hw-hero-progress">${completedCount}/${hwList.length} ${en ? 'completed' : '完了'}</span>` : ''}
             </div>
             ${isTeacher ? `<a href="textbooks.html" class="lhr-hw-hero-cta">${LH_LINE_ICONS.book}<span>${en ? 'Assign from Textbooks' : 'テキストから宿題を出す'}</span></a>` : ''}
           </div>
 
           <div class="lhr-nav-bar">
             <div class="lhr-u-tabs" role="tablist">
-              <button type="button" class="lhr-u-tab ${isTasks ? 'active' : ''}" onclick="window.LessonHub.switchHomeworkSubTab('tasks')">${en ? `Assigned & Quiz (${pendingCount})` : `出ている宿題・クイズ (${pendingCount})`}</button>
-              <button type="button" class="lhr-u-tab is-corr ${!isTasks ? 'active' : ''}" onclick="window.LessonHub.switchHomeworkSubTab('diary')">${en ? `Diary & Corrections (${diaries.length})` : `日記・赤ペン添削 (${diaries.length})`}</button>
+              <button type="button" class="lhr-u-tab ${isTasks ? 'active' : ''}" style="display:inline-flex;align-items:center;gap:6px;" onclick="window.LessonHub.switchHomeworkSubTab('tasks')">
+                <span>${en ? 'Assigned & Quiz' : '出ている宿題・クイズ'}</span>
+                ${pendingCount > 0
+                  ? `<span class="lhr-hw-tab-pill is-todo">${pendingCount}</span>`
+                  : (hwList.length > 0 ? `<span class="lhr-hw-tab-pill is-done">${en ? 'Done' : '済'}</span>` : '')}
+              </button>
+              <button type="button" class="lhr-u-tab is-corr ${!isTasks ? 'active' : ''}" style="display:inline-flex;align-items:center;gap:6px;" onclick="window.LessonHub.switchHomeworkSubTab('diary')">
+                <span>${en ? 'Diary & Corrections' : '日記・赤ペン添削'}</span>
+                ${pendingDiaryCount > 0
+                  ? `<span class="lhr-hw-tab-pill is-pink">${pendingDiaryCount}</span>`
+                  : (diaries.length > 0 ? `<span class="lhr-hw-tab-pill is-neutral">${diaries.length}</span>` : '')}
+              </button>
             </div>
             ${isTasks ? `
               <div class="lhr-opt-group">
                 <div class="lhr-lang-seg">
-                  <button type="button" class="lhr-lang-btn ${hwTaskFilter === 'all' ? 'active' : ''}" onclick="window.LessonHub.setHwTaskFilter('all')">${en ? 'All' : 'すべて'}</button>
-                  <button type="button" class="lhr-lang-btn ${hwTaskFilter === 'pending' ? 'active' : ''}" onclick="window.LessonHub.setHwTaskFilter('pending')">${en ? 'To do' : '未完了のみ'}</button>
+                  <button type="button" class="lhr-lang-btn ${hwTaskFilter === 'all' ? 'active' : ''}" onclick="window.LessonHub.setHwTaskFilter('all')">${en ? `All (${hwList.length})` : `すべて (${hwList.length})`}</button>
+                  <button type="button" class="lhr-lang-btn ${hwTaskFilter === 'pending' ? 'active' : ''}" onclick="window.LessonHub.setHwTaskFilter('pending')">${en ? `To do (${pendingCount})` : `未完了 (${pendingCount})`}</button>
+                  <button type="button" class="lhr-lang-btn ${hwTaskFilter === 'completed' ? 'active' : ''}" onclick="window.LessonHub.setHwTaskFilter('completed')">${en ? `Completed (${completedCount})` : `完了 (${completedCount})`}</button>
                 </div>
               </div>
             ` : `
@@ -6243,6 +6431,8 @@
       hwSelectedDate = '';
       hwCalendarInitializedKey = null;
       expandedQuizIds = new Set();
+      hwDoneExpandedIds = new Set();
+      hwCompletedCollapsed = false;
       wbSelectedDate = '';
       wbSlideIdx = 0;
       wbCalendarInitializedForStudent = null;
@@ -6279,6 +6469,8 @@
       hwSelectedDate = '';
       hwCalendarInitializedKey = null;
       expandedQuizIds = new Set();
+      hwDoneExpandedIds = new Set();
+      hwCompletedCollapsed = false;
       wbSelectedDate = '';
       wbSlideIdx = 0;
       wbCalendarInitializedForStudent = null;
@@ -7063,7 +7255,20 @@
     },
 
     setHwTaskFilter(mode) {
-      hwTaskFilter = (mode === 'pending') ? 'pending' : 'all';
+      hwTaskFilter = (mode === 'pending' || mode === 'completed') ? mode : 'all';
+      renderHomeworkSection();
+    },
+
+    toggleHwCompletedSection() {
+      hwCompletedCollapsed = !hwCompletedCollapsed;
+      renderHomeworkSection();
+    },
+
+    toggleHwDoneRowExpand(hwId) {
+      const id = String(hwId || '');
+      if (!id) return;
+      if (hwDoneExpandedIds.has(id)) hwDoneExpandedIds.delete(id);
+      else hwDoneExpandedIds.add(id);
       renderHomeworkSection();
     },
 

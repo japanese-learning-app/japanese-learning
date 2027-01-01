@@ -8646,6 +8646,126 @@ body.dp-teacher-hub-fullbleed .dpth-main {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
+.dpth-kpi-btn {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+.dpth-kpi-btn:hover {
+  border-color: var(--dpth-primary);
+  background: #FAFDFE;
+  box-shadow: 0 2px 8px rgba(36, 82, 122, 0.08);
+}
+.dpth-kpi-btn.is-hw:hover {
+  border-color: #C7A348;
+  background: #FFFDF7;
+  box-shadow: 0 2px 8px rgba(140, 106, 27, 0.09);
+}
+.dpth-kpi-btn.is-active-blue {
+  border-color: var(--dpth-primary);
+  background: #F4F9FD;
+  box-shadow: inset 0 3px 0 var(--dpth-primary);
+}
+.dpth-kpi-btn.is-active-yellow {
+  border-color: #C7A348;
+  background: #FFFDF4;
+  box-shadow: inset 0 3px 0 #C7A348;
+}
+.dpth-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.dpth-kpi-cue {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--dpth-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  white-space: nowrap;
+}
+.dpth-kpi-btn.is-active-blue .dpth-kpi-cue { color: var(--dpth-primary); }
+.dpth-kpi-btn.is-active-yellow .dpth-kpi-cue { color: var(--dpth-yellow-text); }
+.dpth-stu-row {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--dpth-hairline);
+  background: transparent;
+  padding: 11px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.12s ease;
+}
+.dpth-stu-row:last-child { border-bottom: none; }
+.dpth-stu-row:hover { background: #F4F9FD; }
+.dpth-stu-chev {
+  color: var(--dpth-muted);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color 0.12s ease, transform 0.12s ease;
+}
+.dpth-stu-row:hover .dpth-stu-chev { color: var(--dpth-primary); transform: translateX(2px); }
+.dpth-dot-online {
+  width: 8px; height: 8px; border-radius: 999px;
+  background: #22A06B; box-shadow: 0 0 0 3px rgba(34, 160, 107, 0.18);
+  display: inline-block; flex-shrink: 0;
+}
+.dpth-dot-offline {
+  width: 8px; height: 8px; border-radius: 999px;
+  background: #CBD5E1; display: inline-block; flex-shrink: 0;
+}
+.dpth-seg {
+  display: inline-flex;
+  background: var(--dpth-bg);
+  border: 1px solid var(--dpth-border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.dpth-seg-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  background: transparent;
+  color: var(--dpth-muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+.dpth-seg-btn.is-active {
+  background: #FFFFFF;
+  color: var(--dpth-primary);
+  box-shadow: 0 1px 2px rgba(24, 36, 48, 0.08);
+}
+.dpth-hw-group-box {
+  margin-top: 10px;
+  border: 1px solid var(--dpth-border);
+  border-radius: 2px;
+  background: #FAFCFE;
+}
+.dpth-hw-group-head {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--dpth-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dpth-hw-group-body {
+  padding: 0 12px;
+  background: #FFFFFF;
+}
 .dpth-dash-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -12443,7 +12563,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="js/tabito_platform_v2.js?v=6908764525"></script>
 <script src="js/tabito_idb_storage.js?v=3236708028"></script>
 <script src="user_progress.js?v=5723179293"></script>
-<script src="js/lesson_hub.js?v=7565531384"></script>
+<script src="js/lesson_hub.js?v=7160027178"></script>
 
 <script src="database/kanji_practice_sheets_data.js?v=0821247681" defer></script>
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
@@ -29471,7 +29591,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       eye: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
       check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
       chev: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
-      search: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+      search: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      clipboard: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>',
+      arrowLeft: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+      arrowRight: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+      camera: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>'
     };
 
     const CATALOG = [
@@ -29496,7 +29620,12 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     const st = {
       pcNav: 'dashboard',
       mobTab: 'home',
+      mobSubView: '',
       notifFilter: 'all',
+      stuFilter: 'active',
+      stuQuery: '',
+      hwFilter: 'unseen',
+      hwGroup: 'time',
       chatOpen: false,
       addingShortcut: false,
       addingLesson: false,
@@ -29571,7 +29700,14 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       } catch (_) {}
 
       const notifs = [];
+      const allSubmissions = [];
+      const studentRows = [];
+      const seenSubKeys = new Set();
       let pendingHw = 0;
+      const langCodeOf = (raw) => {
+        const m = { en: 'EN', zh_HK: 'HK', zh_TW: 'TW', ko: 'KR', zh_CN: 'CN', fr: 'FR', ja: 'JA' };
+        return m[String(raw || 'en')] || String(raw || 'EN').toUpperCase();
+      };
       const cloudNotifs = (auth && typeof auth.getTeacherNotifications === 'function') ? auth.getTeacherNotifications() : [];
       cloudNotifs.forEach((n) => {
         if (!n || !n.id) return;
@@ -29602,6 +29738,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       allStudents.forEach((stu) => {
         const sid = String(stu.id);
         const sName = String(stu.name || sid);
+        const sLangCode = langCodeOf(stu.lang);
+        let stuPendingCount = 0;
         try {
           const unifiedSubs = (auth && typeof auth.getUnifiedStudentSubmissionItems === 'function')
             ? auth.getUnifiedStudentSubmissionItems(sid)
@@ -29609,13 +29747,34 @@ Advice: Explanation in ${targetLangName} why it is corrected.
           unifiedSubs.forEach((it) => {
             if (!it || !it.notifId) return;
             pendingHw += 1;
+            stuPendingCount += 1;
             const isDiary = it.kind === 'diary';
             const rawTs = Number(it.rawTs || 0) || 0;
+            const tsVal = rawTs || (nowMs - 3600000);
+            seenSubKeys.add(it.notifId);
+            allSubmissions.push({
+              id: String(it.id || ''),
+              notifId: it.notifId,
+              studentId: sid,
+              studentName: sName,
+              langCode: sLangCode,
+              kind: isDiary ? 'diary' : 'hw',
+              mode: String(it.mode || (isDiary ? 'text' : (it.score ? 'quiz' : 'textbook'))),
+              title: String(it.title || (isDiary ? '日記の提出' : '宿題')),
+              snippet: isDiary
+                ? (it.mode === 'photo' ? '手書きノート写真が提出されました' : String(it.title || '').trim())
+                : (it.score ? `4択復習クイズをクリアしました（${it.score}）` : 'テキスト宿題を完了しました'),
+              score: String(it.score || ''),
+              ts: tsVal,
+              rawTs,
+              time: relTime(it.tsIso || rawTs),
+              checked: false
+            });
             notifs.push({
               id: it.notifId,
               source: 'local', kind: 'hw', unread: isLocalUnread(it.notifId, rawTs),
               rawTs,
-              ts: rawTs || (nowMs - 3600000),
+              ts: tsVal,
               time: relTime(it.tsIso || rawTs),
               studentId: sid, studentName: sName,
               badge: isDiary ? '日記提出' : '宿題提出',
@@ -29626,6 +29785,69 @@ Advice: Explanation in ${targetLangName} why it is corrected.
               actionType: 'lesson_hw'
             });
           });
+        } catch (_) {}
+        try {
+          const rawHw = localStorage.getItem('haku_student_homework_' + sid);
+          const hwArr = rawHw ? JSON.parse(rawHw) : [];
+          if (Array.isArray(hwArr)) {
+            hwArr.forEach((h) => {
+              if (!h || !h.completed || !h.teacherChecked) return;
+              const hid = String(h.id || h.date || '');
+              const nid = `hw_${sid}_${hid}`;
+              if (seenSubKeys.has(nid)) return;
+              seenSubKeys.add(nid);
+              const tsIso = String(h.completedAt || h.teacherCheckedAt || h.updatedAt || h.date || '');
+              const rawTs = Date.parse(tsIso) || 0;
+              allSubmissions.push({
+                id: hid,
+                notifId: nid,
+                studentId: sid,
+                studentName: sName,
+                langCode: sLangCode,
+                kind: 'hw',
+                mode: (h.type === 'mini_quiz' || h.score) ? 'quiz' : 'textbook',
+                title: String(h.title || '宿題'),
+                snippet: h.score ? `4択復習クイズ（${h.score}）` : '確認済みの宿題',
+                score: String(h.score || ''),
+                ts: rawTs,
+                rawTs,
+                time: relTime(tsIso || rawTs) || String(h.date || ''),
+                checked: true
+              });
+            });
+          }
+        } catch (_) {}
+        try {
+          const rawDy = localStorage.getItem('haku_student_diaries_' + sid);
+          const dyArr = rawDy ? JSON.parse(rawDy) : [];
+          if (Array.isArray(dyArr)) {
+            dyArr.forEach((dy) => {
+              if (!dy || (dy.status !== 'reviewed' && dy.status !== 'corrected')) return;
+              const did = String(dy.id || dy.date || '');
+              const nid = `dy_${sid}_${did}`;
+              if (seenSubKeys.has(nid)) return;
+              seenSubKeys.add(nid);
+              const isPhoto = dy.mode === 'photo' || !!(dy.photoDataUrl || dy.photoMediaKey);
+              const tsIso = String(dy.reviewedAt || dy.submittedAt || dy.updatedAt || dy.date || '');
+              const rawTs = Date.parse(tsIso) || 0;
+              allSubmissions.push({
+                id: did,
+                notifId: nid,
+                studentId: sid,
+                studentName: sName,
+                langCode: sLangCode,
+                kind: 'diary',
+                mode: isPhoto ? 'photo' : 'text',
+                title: String(dy.studentText || (isPhoto ? '手書きノート提出' : '日記')).trim().slice(0, 44),
+                snippet: dy.teacherComment ? `先生コメント: ${String(dy.teacherComment).slice(0, 48)}` : (isPhoto ? '赤ペン添削済みの手書きノート' : '添削済みの日記'),
+                score: '',
+                ts: rawTs,
+                rawTs,
+                time: relTime(tsIso || rawTs) || String(dy.date || ''),
+                checked: true
+              });
+            });
+          }
         } catch (_) {}
         try {
           const metaRaw = localStorage.getItem('haku_mylist_meta_' + sid);
@@ -29656,6 +29878,21 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         const lastTs = Number(recents[sid] || 0);
         const inactiveDays = lastTs > 0 ? Math.floor((nowMs - lastTs) / 86400000) : 0;
         const memo = String((notes[sid] && (notes[sid].memo || notes[sid].stage)) || '').trim();
+        const isOnline = !!(auth && typeof auth.isStudentOnline === 'function' && auth.isStudentOnline(sid));
+        studentRows.push({
+          id: sid,
+          name: sName,
+          lang: String(stu.lang || 'en'),
+          langCode: sLangCode,
+          online: isOnline,
+          unreviewedCount: stuPendingCount,
+          lastTs,
+          lastSeen: lastTs > 0 ? relTime(lastTs) : '',
+          inactiveDays,
+          memo,
+          vip: stu.inviteBillingMode === 'teacher_seat',
+          hidden: !!stu.hidden
+        });
         if (!stu.hidden && (inactiveDays >= 7 || memo)) {
           followups.push({ studentId: sid, studentName: sName, inactiveDays, memo });
         }
@@ -29672,6 +29909,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
       notifs.sort((a, b) => (b.unread - a.unread) || ((b.ts || 0) - (a.ts || 0)));
       followups.sort((a, b) => (b.inactiveDays - a.inactiveDays) || (b.memo ? 1 : 0) - (a.memo ? 1 : 0));
+      studentRows.sort((a, b) => ((b.unreviewedCount > 0) - (a.unreviewedCount > 0)) || (b.online - a.online) || ((b.lastTs || 0) - (a.lastTs || 0)) || String(a.id).localeCompare(String(b.id)));
+      allSubmissions.sort((a, b) => (Number(a.checked) - Number(b.checked)) || ((b.ts || 0) - (a.ts || 0)));
 
       let issued = [];
       try { issued = JSON.parse(localStorage.getItem(ISSUED_KEY) || '[]') || []; } catch (_) {}
@@ -29708,45 +29947,222 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const realGoogleUser = (v2 && typeof v2.getRealSignedInUser === 'function') ? v2.getRealSignedInUser() : null;
 
       return {
-        allStudents, visibleStudents, pendingHw, notifs,
+        allStudents, visibleStudents, studentRows, allSubmissions, pendingHw, notifs,
         unreadCount: notifs.filter((n) => n.unread).length,
         followups: followups.slice(0, 8),
         inviteHistory, vipUsed, realGoogleUser
       };
     }
 
-    const kpiHtml = (d) => `
-      <div class="dpth-kpi-grid" id="dp-th-kpi-grid">
-        <div class="dpth-card" style="padding:12px 14px;">
-          <div class="dpth-eyebrow">Students</div>
-          <div style="display:flex;align-items:baseline;gap:5px;margin-top:4px;flex-wrap:wrap;">
-            <span style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--dpth-primary);">${d.allStudents.length}</span>
-            <span style="font-size:11px;color:var(--dpth-muted);">名（表示${d.visibleStudents.length}）</span>
+    const kpiHtml = (d, isMob) => {
+      const stuActive = isMob ? (st.mobTab === 'home' && st.mobSubView === 'students') : (st.pcNav === 'students');
+      const hwActive = isMob ? (st.mobTab === 'home' && st.mobSubView === 'homework') : (st.pcNav === 'homework');
+      return `
+        <div class="dpth-kpi-grid" id="dp-th-kpi-grid">
+          <button type="button" id="dp-th-kpi-students" class="dpth-card dpth-kpi-btn ${stuActive ? 'is-active-blue' : ''}" style="padding:12px 14px;" onclick="window.DpTeacherMypageHub.toggleKpiView('students')">
+            <div class="dpth-kpi-top">
+              <span class="dpth-eyebrow">Students</span>
+              <span class="dpth-kpi-cue"><span>${stuActive ? '表示中' : '一覧'}</span>${ICONS.chev}</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:5px;margin-top:4px;flex-wrap:wrap;">
+              <span style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--dpth-primary);">${d.allStudents.length}</span>
+              <span style="font-size:11px;color:var(--dpth-muted);">名（表示${d.visibleStudents.length}）</span>
+            </div>
+          </button>
+          <button type="button" id="dp-th-kpi-homework" class="dpth-card dpth-kpi-btn is-hw ${hwActive ? 'is-active-yellow' : ''}" style="padding:12px 14px;" onclick="window.DpTeacherMypageHub.toggleKpiView('homework')">
+            <div class="dpth-kpi-top">
+              <span class="dpth-eyebrow">Homework</span>
+              <span class="dpth-kpi-cue"><span>${hwActive ? '表示中' : '一覧'}</span>${ICONS.chev}</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:5px;margin-top:4px;flex-wrap:wrap;">
+              <span style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--dpth-yellow-text);">${d.pendingHw}</span>
+              <span style="font-size:11px;color:var(--dpth-muted);">未確認の宿題・日記</span>
+            </div>
+          </button>
+          <div class="dpth-card" style="padding:12px 14px;">
+            <div class="dpth-eyebrow">Unread</div>
+            <div style="display:flex;align-items:baseline;gap:5px;margin-top:4px;flex-wrap:wrap;">
+              <span id="dp-th-kpi-unread" style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:${d.unreadCount ? 'var(--dpth-pink-text)' : 'var(--dpth-primary)'};">${d.unreadCount}</span>
+              <span style="font-size:11px;color:var(--dpth-muted);">新着通知</span>
+            </div>
+          </div>
+          <div class="dpth-card" style="padding:12px 14px;">
+            <div class="dpth-eyebrow">VIP Seats</div>
+            <div style="display:flex;align-items:baseline;gap:5px;margin-top:4px;flex-wrap:wrap;">
+              <span style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--dpth-primary);">${d.vipUsed}</span>
+              <span style="font-size:11px;color:var(--dpth-muted);">/ 999 席</span>
+            </div>
           </div>
         </div>
-        <div class="dpth-card" style="padding:12px 14px;">
-          <div class="dpth-eyebrow">Homework</div>
-          <div style="display:flex;align-items:baseline;gap:5px;margin-top:4px;flex-wrap:wrap;">
-            <span style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--dpth-yellow-text);">${d.pendingHw}</span>
-            <span style="font-size:11px;color:var(--dpth-muted);">未確認の宿題・日記</span>
+      `;
+    };
+
+    const studentsCardHtml = (d) => {
+      const rows = d.studentRows || [];
+      const q = String(st.stuQuery || '').trim().toLowerCase();
+      const activeCnt = rows.filter((s) => !s.hidden).length;
+      const pendingCnt = rows.filter((s) => s.unreviewedCount > 0).length;
+      const onlineCnt = rows.filter((s) => s.online).length;
+      const hiddenCnt = rows.filter((s) => s.hidden).length;
+      const filtered = rows.filter((s) => {
+        if (st.stuFilter === 'active' && s.hidden) return false;
+        if (st.stuFilter === 'hidden' && !s.hidden) return false;
+        if (st.stuFilter === 'online' && !s.online) return false;
+        if (st.stuFilter === 'pending' && s.unreviewedCount <= 0) return false;
+        if (q && !`${s.name} ${s.id} ${s.lang} ${s.langCode} ${s.memo}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const filters = [
+        ['active', `表示中 (${activeCnt})`],
+        ['pending', `提出あり (${pendingCnt})`],
+        ['online', `オンライン (${onlineCnt})`],
+        ['hidden', `非表示 (${hiddenCnt})`],
+        ['all', `すべて (${rows.length})`]
+      ];
+      return `
+        <div class="dpth-card" id="dp-th-students-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--dpth-hairline);">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="dpth-btn-ghost" style="padding:3px 9px;font-size:11px;" onclick="window.DpTeacherMypageHub.closeKpiView()">${ICONS.arrowLeft}<span>戻る</span></button>
+              <span style="font-size:14px;font-weight:800;">生徒一覧</span>
+              <span class="dpth-badge dpth-b-blue">全${rows.length}名 · 表示${activeCnt}名</span>
+            </div>
+            <span style="font-size:11px;color:var(--dpth-muted);">生徒をクリックすると詳細へ移動します</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <div style="position:relative;flex:1 1 180px;max-width:260px;">
+              <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--dpth-muted);display:inline-flex;pointer-events:none;">${ICONS.search}</span>
+              <input id="dp-th-stu-search" class="dpth-input" type="text" value="${esc(st.stuQuery)}" placeholder="名前・ID・言語で検索..." style="padding-left:30px;min-height:32px;font-size:12px;" oninput="window.DpTeacherMypageHub.setStuQuery(this.value)" />
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              ${filters.map(([k, lbl]) => `<button type="button" class="dpth-filter-chip ${st.stuFilter === k ? 'is-active' : ''}" onclick="window.DpTeacherMypageHub.setStuFilter('${k}')">${lbl}</button>`).join('')}
+            </div>
+          </div>
+          <div id="dp-th-students-list" style="border-top:1px solid var(--dpth-hairline);">
+            ${filtered.length ? filtered.map((s) => `
+              <button type="button" class="dpth-stu-row" data-stu-row-id="${esc(s.id)}" onclick="window.DpTeacherMypageHub.openStudent('${esc(s.id)}')">
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="${s.online ? 'dpth-dot-online' : 'dpth-dot-offline'}" title="${s.online ? 'オンライン中' : 'オフライン'}"></span>
+                    <span style="font-size:13px;font-weight:800;color:var(--dpth-text);">${esc(s.name)}</span>
+                    <span style="font-size:11px;color:var(--dpth-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">(${esc(s.id)})</span>
+                    <span class="dpth-badge dpth-b-blue" style="font-size:10px;padding:1px 7px;">${esc(s.langCode)}</span>
+                    ${s.vip ? '<span class="dpth-badge dpth-b-pink" style="font-size:10px;padding:1px 7px;">VIP</span>' : ''}
+                    ${s.unreviewedCount > 0 ? `<span class="dpth-badge dpth-b-yellow" style="font-size:10px;padding:1px 7px;">未確認 ${s.unreviewedCount}件</span>` : ''}
+                    ${s.inactiveDays >= 7 && !s.hidden ? `<span class="dpth-badge dpth-b-gray" style="font-size:10px;padding:1px 7px;">${s.inactiveDays}日未更新</span>` : ''}
+                    ${s.hidden ? '<span class="dpth-badge dpth-b-gray" style="font-size:10px;padding:1px 7px;">非表示</span>' : ''}
+                  </div>
+                  ${(s.lastSeen || s.memo) ? `
+                    <div style="display:flex;align-items:center;gap:10px;margin-top:3px;font-size:11.5px;color:var(--dpth-sub);flex-wrap:wrap;">
+                      ${s.lastSeen ? `<span style="color:var(--dpth-muted);">最終: ${esc(s.lastSeen)}</span>` : ''}
+                      ${s.memo ? `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px;">メモ: ${esc(s.memo)}</span>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+                <span class="dpth-stu-chev" aria-hidden="true">${ICONS.chev}</span>
+              </button>
+            `).join('') : `
+              <div style="padding:22px 8px;text-align:center;font-size:12px;color:var(--dpth-muted);">該当する生徒はいません。</div>
+            `}
           </div>
         </div>
-        <div class="dpth-card" style="padding:12px 14px;">
-          <div class="dpth-eyebrow">Unread</div>
-          <div style="display:flex;align-items:baseline;gap:5px;margin-top:4px;flex-wrap:wrap;">
-            <span id="dp-th-kpi-unread" style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:${d.unreadCount ? 'var(--dpth-pink-text)' : 'var(--dpth-primary)'};">${d.unreadCount}</span>
-            <span style="font-size:11px;color:var(--dpth-muted);">新着通知</span>
+      `;
+    };
+
+    const homeworkCardHtml = (d) => {
+      const subs = d.allSubmissions || [];
+      const unseenCnt = subs.filter((s) => !s.checked).length;
+      const filtered = subs.filter((s) => {
+        if (st.hwFilter === 'unseen') return !s.checked;
+        if (st.hwFilter === 'checked') return s.checked;
+        if (st.hwFilter === 'diary') return s.kind === 'diary';
+        if (st.hwFilter === 'hw') return s.kind === 'hw';
+        return true;
+      });
+      const filters = [
+        ['unseen', `未確認のみ (${unseenCnt})`],
+        ['all', `すべて (${subs.length})`],
+        ['diary', '日記・写真'],
+        ['hw', '宿題・クイズ'],
+        ['checked', '確認済み']
+      ];
+      const renderRow = (s) => {
+        const isDiary = s.kind === 'diary';
+        const isPhoto = s.mode === 'photo';
+        const badgeCls = isDiary ? 'dpth-b-pink' : 'dpth-b-yellow';
+        const badgeLbl = isDiary ? (isPhoto ? '手書き日記' : 'タイピング日記') : (s.mode === 'quiz' ? 'クイズ完了' : '宿題完了');
+        return `
+          <div class="dpth-row" data-hw-sub-id="${esc(s.notifId)}" style="${s.checked ? 'opacity:0.72;' : ''}">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                ${!s.checked ? `<span style="width:6px;height:6px;border-radius:999px;background:${isDiary ? 'var(--dpth-pink-dot)' : 'var(--dpth-yellow-dot)'};flex-shrink:0;"></span>` : ''}
+                <span class="dpth-badge ${badgeCls}">${isPhoto ? ICONS.camera : ''}<span>${badgeLbl}</span></span>
+                <span style="font-size:12.5px;font-weight:800;">${esc(s.studentName)} <span style="font-weight:600;color:var(--dpth-muted);font-size:11px;">(${esc(s.studentId)})</span></span>
+                ${s.time ? `<span style="font-size:11px;color:var(--dpth-muted);">· ${esc(s.time)}</span>` : ''}
+                ${s.score ? `<span class="dpth-badge dpth-b-sage">${esc(s.score)}</span>` : ''}
+                ${s.checked ? '<span class="dpth-badge dpth-b-sage">確認済</span>' : ''}
+              </div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--dpth-primary);margin-top:3px;word-break:break-word;">${esc(s.title)}</div>
+              ${s.snippet && s.snippet !== s.title ? `<div style="font-size:11.5px;color:var(--dpth-sub);margin-top:2px;word-break:break-word;">${esc(s.snippet)}</div>` : ''}
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0;">
+              <button type="button" class="dpth-btn-primary" style="padding:4px 11px;font-size:11px;" onclick="window.DpTeacherMypageHub.openSubmissionTarget('${esc(s.studentId)}','${esc(s.kind)}','${esc(s.notifId)}',${Number(s.rawTs || 0)})">
+                <span>${isDiary ? '赤ペン添削へ' : '宿題を開く'}</span>${ICONS.arrowRight}
+              </button>
+              ${(!isDiary && !s.checked) ? `
+                <button type="button" class="dpth-btn-ghost" style="padding:4px 10px;font-size:11px;" onclick="window.DpTeacherMypageHub.markSubmissionChecked('${esc(s.studentId)}','${esc(s.id)}','${esc(s.notifId)}',${Number(s.rawTs || 0)})">
+                  ${ICONS.check}<span>確認済</span>
+                </button>
+              ` : ''}
+            </div>
           </div>
-        </div>
-        <div class="dpth-card" style="padding:12px 14px;">
-          <div class="dpth-eyebrow">VIP Seats</div>
-          <div style="display:flex;align-items:baseline;gap:5px;margin-top:4px;flex-wrap:wrap;">
-            <span style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--dpth-primary);">${d.vipUsed}</span>
-            <span style="font-size:11px;color:var(--dpth-muted);">/ 999 席</span>
+        `;
+      };
+      let listHtml = '';
+      if (!filtered.length) {
+        listHtml = `<div style="padding:22px 8px;text-align:center;font-size:12px;color:var(--dpth-muted);">${st.hwFilter === 'unseen' ? '現在、未確認の宿題・日記はありません（すべて確認済みです）。' : '該当する提出はありません。'}</div>`;
+      } else if (st.hwGroup === 'student') {
+        const grp = {};
+        filtered.forEach((s) => {
+          if (!grp[s.studentId]) grp[s.studentId] = { id: s.studentId, name: s.studentName, langCode: s.langCode, items: [] };
+          grp[s.studentId].items.push(s);
+        });
+        listHtml = Object.values(grp).map((g) => `
+          <div class="dpth-hw-group-box">
+            <div class="dpth-hw-group-head">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:12.5px;font-weight:800;">${esc(g.name)}</span>
+                <span style="font-size:11px;color:var(--dpth-muted);font-family:monospace;">(${esc(g.id)})</span>
+                <span class="dpth-badge dpth-b-blue" style="font-size:10px;padding:1px 6px;">${esc(g.langCode)}</span>
+              </div>
+              <span style="font-size:11.5px;font-weight:700;color:var(--dpth-yellow-text);">${g.items.length}件</span>
+            </div>
+            <div class="dpth-hw-group-body">${g.items.map(renderRow).join('')}</div>
           </div>
+        `).join('');
+      } else {
+        listHtml = `<div style="border-top:1px solid var(--dpth-hairline);">${filtered.map(renderRow).join('')}</div>`;
+      }
+      return `
+        <div class="dpth-card" id="dp-th-homework-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--dpth-hairline);">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="dpth-btn-ghost" style="padding:3px 9px;font-size:11px;" onclick="window.DpTeacherMypageHub.closeKpiView()">${ICONS.arrowLeft}<span>戻る</span></button>
+              <span style="font-size:14px;font-weight:800;">提出された宿題・日記一覧</span>
+              <span class="dpth-badge dpth-b-yellow">未確認 ${unseenCnt}件</span>
+            </div>
+            <div class="dpth-seg">
+              <button type="button" class="dpth-seg-btn ${st.hwGroup === 'time' ? 'is-active' : ''}" onclick="window.DpTeacherMypageHub.setHwGroup('time')">新着順</button>
+              <button type="button" class="dpth-seg-btn ${st.hwGroup === 'student' ? 'is-active' : ''}" onclick="window.DpTeacherMypageHub.setHwGroup('student')">生徒別</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
+            ${filters.map(([k, lbl]) => `<button type="button" class="dpth-filter-chip ${st.hwFilter === k ? 'is-active' : ''}" onclick="window.DpTeacherMypageHub.setHwFilter('${k}')">${lbl}</button>`).join('')}
+          </div>
+          <div id="dp-th-homework-list">${listHtml}</div>
         </div>
-      </div>
-    `;
+      `;
+    };
 
     const chatRowHtml = () => `
       <div>
@@ -30006,6 +30422,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const avail = CATALOG.filter((c) => !pinnedIds.includes(c.id));
       const navs = [
         ['dashboard', 'ダッシュボード', ICONS.home, ''],
+        ['students', '生徒一覧', ICONS.users, `<span class="dpth-badge dpth-b-blue">${d.allStudents.length}</span>`],
+        ['homework', '提出宿題・日記', ICONS.clipboard, d.pendingHw > 0 ? `<span class="dpth-badge dpth-b-yellow">${d.pendingHw}</span>` : ''],
         ['notifs', '新着通知', ICONS.bell, d.unreadCount > 0 ? `<span class="dpth-badge dpth-b-pink">${d.unreadCount}</span>` : ''],
         ['chat', 'チャット', ICONS.chat, '<span class="dpth-badge dpth-b-gray" style="font-size:10px;padding:1px 6px;">準備中</span>'],
         ['schedule', '予定・フォロー', ICONS.calendar, ''],
@@ -30068,14 +30486,20 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       const showLegacyInMain = isMob ? (st.mobTab === 'tools') : (st.pcNav === 'guide');
       let bodyHtml = '';
       if (isMob) {
-        if (st.mobTab === 'home') bodyHtml = `<div class="dpth-stack">${kpiHtml(d)}${lessonsHtml()}${followupHtml(d)}</div>`;
+        if (st.mobTab === 'home') {
+          if (st.mobSubView === 'students') bodyHtml = `<div class="dpth-stack">${kpiHtml(d, true)}${studentsCardHtml(d)}</div>`;
+          else if (st.mobSubView === 'homework') bodyHtml = `<div class="dpth-stack">${kpiHtml(d, true)}${homeworkCardHtml(d)}</div>`;
+          else bodyHtml = `<div class="dpth-stack">${kpiHtml(d, true)}${lessonsHtml()}${followupHtml(d)}</div>`;
+        }
         else if (st.mobTab === 'inbox') bodyHtml = notifBoxHtml(d);
         else if (st.mobTab === 'tools') bodyHtml = `<div class="dpth-stack">${mobShortcutsHtml()}${profileSoonHtml()}<div id="dp-th-tools-slot"></div></div>`;
         else bodyHtml = cloudHtml(d);
       } else {
         if (st.pcNav === 'dashboard') {
-          bodyHtml = `<div class="dpth-stack">${kpiHtml(d)}<div class="dpth-dash-grid">${notifBoxHtml(d)}<div class="dpth-stack">${lessonsHtml()}${followupHtml(d)}</div></div></div>`;
-        } else if (st.pcNav === 'notifs') bodyHtml = notifBoxHtml(d);
+          bodyHtml = `<div class="dpth-stack">${kpiHtml(d, false)}<div class="dpth-dash-grid">${notifBoxHtml(d)}<div class="dpth-stack">${lessonsHtml()}${followupHtml(d)}</div></div></div>`;
+        } else if (st.pcNav === 'students') bodyHtml = `<div class="dpth-stack">${kpiHtml(d, false)}${studentsCardHtml(d)}</div>`;
+        else if (st.pcNav === 'homework') bodyHtml = `<div class="dpth-stack">${kpiHtml(d, false)}${homeworkCardHtml(d)}</div>`;
+        else if (st.pcNav === 'notifs') bodyHtml = notifBoxHtml(d);
         else if (st.pcNav === 'chat') { st.chatOpen = true; bodyHtml = chatRowHtml(); }
         else if (st.pcNav === 'schedule') bodyHtml = `<div class="dpth-stack">${lessonsHtml()}${followupHtml(d)}</div>`;
         else if (st.pcNav === 'guide') bodyHtml = '<div id="dp-th-tools-slot"></div>';
@@ -30126,7 +30550,58 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     window.DpTeacherMypageHub = {
       render,
       setPcNav(k) { st.pcNav = k; render(); },
-      setMobTab(t) { st.mobTab = t; render(); },
+      setMobTab(t) { st.mobTab = t; st.mobSubView = ''; render(); },
+      toggleKpiView(view) {
+        const isMob = (window.innerWidth || 1024) < 768;
+        if (isMob) {
+          st.mobTab = 'home';
+          st.mobSubView = (st.mobSubView === view) ? '' : view;
+        } else {
+          st.pcNav = (st.pcNav === view) ? 'dashboard' : view;
+        }
+        render();
+      },
+      closeKpiView() {
+        const isMob = (window.innerWidth || 1024) < 768;
+        if (isMob) st.mobSubView = '';
+        else st.pcNav = 'dashboard';
+        render();
+      },
+      setStuFilter(f) { st.stuFilter = f; render(); },
+      setStuQuery(q) {
+        const active = document.activeElement;
+        const pos = active && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+        st.stuQuery = String(q || '');
+        render();
+        const inp = document.getElementById('dp-th-stu-search');
+        if (inp) {
+          inp.focus();
+          if (pos !== null) { try { inp.setSelectionRange(pos, pos); } catch (_) {} }
+        }
+      },
+      setHwFilter(f) { st.hwFilter = f; render(); },
+      setHwGroup(g) { st.hwGroup = g; render(); },
+      openSubmissionTarget(sid, kind, nid, rawTs) {
+        if (nid && window.AppAuth && typeof window.AppAuth.markLocalTeacherNotifsRead === 'function') {
+          window.AppAuth.markLocalTeacherNotifsRead({ id: nid, rawTs: Number(rawTs || 0) });
+        }
+        dpSyncTeacherModeUI();
+        if (sid && window.AppAuth && typeof window.AppAuth.switchTeacherTargetStudent === 'function') {
+          window.AppAuth.switchTeacherTargetStudent(sid);
+        }
+        const hwTabParam = kind === 'diary' ? 'diary' : 'tasks';
+        window.location.href = `mypage.html?mode=lesson&tab=homework&hwtab=${hwTabParam}`;
+      },
+      markSubmissionChecked(sid, hwId, nid, rawTs) {
+        if (sid && window.AppAuth && typeof window.AppAuth.markStudentHomeworkChecked === 'function') {
+          window.AppAuth.markStudentHomeworkChecked(sid, hwId);
+        }
+        if (nid && window.AppAuth && typeof window.AppAuth.markLocalTeacherNotifsRead === 'function') {
+          window.AppAuth.markLocalTeacherNotifsRead({ id: nid, rawTs: Number(rawTs || 0) });
+        }
+        dpSyncTeacherModeUI();
+        render();
+      },
       setNotifFilter(f) { st.notifFilter = f; render(); },
       toggleChat() { st.chatOpen = !st.chatOpen; render(); },
       toggleAddShortcut() { st.addingShortcut = !st.addingShortcut; render(); },

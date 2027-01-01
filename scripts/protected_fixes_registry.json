@@ -1,7 +1,7 @@
 {
   "version": "2027-01-01",
-  "min_protected_fixes": 278,
-  "min_regression_checks": 291,
+  "min_protected_fixes": 279,
+  "min_regression_checks": 292,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1672,6 +1672,12 @@
       "category": "Writingスタジオ全面刷新（構成1・ホーム真四角0px／中身③角丸×角しかくバランス版・textbooks.html配色＆選択中薄イエロー#FFFDF3/#EFE0A6/#8A7132統一・不要バッジ撤去）＋生徒別「前回の続きから」(WritingResume)完全実装",
       "requirement": "①Writingホーム(#writing-home-screen)は構成1（最上部NEXT再開バー＋Kana主役2カード＆PDF補助バー＋Kanji主役2カード＆PDF/一覧補助2バー）のまま真四角(border-radius:0px)に統一し、textbooks.html準拠配色(#2F4066ヘッダー/#FFFFFF白地/#E5E8EE 1.5px枠/#435E87 CTA＋46pxジオメトリックSVGアイコン)を適用し、Pre・N5-N1・N4 Day 4・Day 3✓などの不要バッジを一切表示しないこと。②中の全画面(#writing-workspace)は③角丸×角しかくバランス版（カード/パネル4px・漢字マス2px・ボタン6px・ピル/Day丸番号/語チップ999px）へ統一し、ヘッダー直下に横切替サブタブバー(#writing-subtabs-bar)を常設し、全選択中状態(サブタブ/レベルピル/選択Day/選択語/かな選択マス/PDF左タブ)をスクショ一致の薄いバニライエロー(#FFFDF3/#EFE0A6/#8A7132)へ統一し、毎日テストの『途中』文字を表示しないこと。③js/kanji_engine.jsへ生徒ID別分離のwindow.WritingResume(tabito_writing_resume_v1_<studentId>)を実装し、漢字ドリル・毎日書き取りテスト・かな表/テスト・漢字一覧・PDFの前回位置(レベル/Day/語番号/文字)と完了マークを自動保存し、初回はNEXTバー非表示・2回目以降はホーム最上部NEXTバーから1クリックで前回の続きから正確に復元できること",
       "automated_check": "verify_all_regressions.py:G262 (Static/Mirror Audit of css/kanji_style.css, app.html/public/📱, js/kanji_engine.js, js/kana_print_sheet_engine.js + PC 1280px & Mobile 390px Real Chrome E2E verifying 0px square Home without Pre/N5-N1/N4 Day 4/Day 3 badges, balanced inner corners 4px/2px/999px, exact soft yellow rgb(255,253,243)/rgb(138,113,50) active states without 途中 text, Kanji Drill/Daily Quiz/Kana resume save & exact restore after memory reset, strict per-student isolation 0020 vs 0002, and 0px mobile overflow)"
+    },
+    {
+      "id": "FIX-279",
+      "category": "先生ハブKPI(STUDENTS→生徒一覧[3ボタン撤去・行クリック詳細直行] / HOMEWORK→提出宿題一覧)案A実装＋授業ページ宿題一覧(案1×カラー②ライトアイスブルー×左太線なし×完了スリム履歴)刷新",
+      "requirement": "①mypage.html(TeacherMypageHub)およびapp.html(DpTeacherMypageHub)の先生ダッシュボード上部KPIカード『STUDENTS』(#mp-th-kpi-students/#dp-th-kpi-students)と『HOMEWORK』(#mp-th-kpi-homework/#dp-th-kpi-homework)を案A(ハブ内ビュー切替・左レール連動・スマホホーム内切替)でクリック可能にすること。②生徒一覧(#mp-th-students-card/#dp-th-students-card)は『授業ノート』『単語』『詳細』の3ボタンを一切置かず、生徒行(.th-stu-row/.dpth-stu-row)クリックで直接その生徒の詳細画面へ遷移し、検索・フィルタ(表示中/提出あり/オンライン/非表示/すべて)を備えること。③提出された宿題・日記一覧(#mp-th-homework-card/#dp-th-homework-card)は全生徒の未確認/確認済み宿題・日記を新着順/生徒別切替・種別フィルタで一覧表示し、『赤ペン添削へ』/『宿題を開く』直通遷移とワンクリック『確認済』更新を備えること。④js/lesson_hub.js(＋public同期)の『Homework & Diary』宿題一覧を案1(TO DOカード×折りたたみ可能な完了済みスリム1行履歴)へ刷新し、TO DOカードから左横の太い線を撤去した1px均一#CEDEF2枠＋カラー②ライトアイスブルー(#EAF3FA背景/#B6D5EE枠/#1E5280文字)のメインボタン＆白枠セカンダリボタンを採用し、タブの紛らわしい(0)表記をステータスバッジへ改善すること",
+      "automated_check": "verify_all_regressions.py:G263 (Static/Mirror Audit of mypage.html, app.html/public/📱, js/lesson_hub.js + PC 1280px & Mobile 390px Real Chrome E2E across app.html Teacher Hub, mypage.html Teacher Hub, and mypage.html Lesson Homework verifying clickable STUDENTS/HOMEWORK KPI cards, student rows with zero nested 3 buttons jumping directly to student detail, homework submission list student-grouping & live check-off, and Lesson Homework Plan 1 Color ② Airy Ice Blue buttons with 1px uniform #CEDEF2 border, collapsible slim completed rows, and 0px overflow)"
     }
   ]
 }

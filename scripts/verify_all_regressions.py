@@ -30538,6 +30538,297 @@ window.addEventListener('load', () => {
         ok_fn=lambda: ok("G262: Writingスタジオ全面刷新（構成1ホーム真四角0px・不要バッジ撤去／中身③角丸×角しかくバランス4px/2px/999px＆上部横サブタブ・選択中薄イエロー#FFFDF3/#EFE0A6/#8A7132統一・途中文字なし）＋生徒別「前回の続きから」(Kanji Drill/Daily Quiz/Kana自動保存＆復元・生徒間完全分離・PC1280/スマホ390横はみ出し0px) 実Chrome E2E OK (FIX-278)"),
     )
 
+    # -----------------------------------------------------------------
+    # [G263] 先生ハブKPI(STUDENTS→生徒一覧[3ボタンなし・行クリック詳細直行] / HOMEWORK→提出宿題一覧)案A＋授業宿題一覧(案1×カラー②ライトアイスブルー×左太線なし×完了スリム履歴) 実Chrome E2E (FIX-279)
+    # -----------------------------------------------------------------
+    g263_issues = []
+    _mp263 = read_text('mypage.html')
+    _ap263 = read_text('app.html')
+    _lh263 = read_text('js/lesson_hub.js')
+    if _mp263 != read_text('public/mypage.html'):
+        g263_issues.append("mypage.html と public/mypage.html が不一致")
+    if _ap263 != read_text('public/app.html') or _ap263 != read_text('📱_日本語学習アプリ.html'):
+        g263_issues.append("app.html / public/app.html / 📱_日本語学習アプリ.html が不一致")
+    if _lh263 != read_text('public/js/lesson_hub.js'):
+        g263_issues.append("js/lesson_hub.js と public/js/lesson_hub.js が不一致")
+
+    for _tok263 in (
+        'id="mp-th-kpi-students"',
+        'id="mp-th-kpi-homework"',
+        'id="mp-th-students-card"',
+        'id="mp-th-homework-card"',
+        'class="th-stu-row"',
+        'toggleKpiView(',
+        'openSubmissionTarget(',
+        'markSubmissionChecked(',
+    ):
+        if _tok263 not in _mp263:
+            g263_issues.append(f"mypage.html に必須要素 '{_tok263}' が欠落")
+
+    for _tok263 in (
+        'id="dp-th-kpi-students"',
+        'id="dp-th-kpi-homework"',
+        'id="dp-th-students-card"',
+        'id="dp-th-homework-card"',
+        'class="dpth-stu-row"',
+        'toggleKpiView(',
+        'openSubmissionTarget(',
+        'markSubmissionChecked(',
+    ):
+        if _tok263 not in _ap263:
+            g263_issues.append(f"app.html に必須要素 '{_tok263}' が欠落")
+
+    for _tok263 in (
+        '.lhr-hw-ice-primary',
+        'background: #EAF3FA;',
+        'color: #1E5280;',
+        'border: 1px solid #B6D5EE;',
+        'lhr-hw-done-head',
+        'lhr-hw-done-row',
+        'toggleHwCompletedSection(',
+        'toggleHwDoneRowExpand(',
+        'splitHomeworkStageTitle',
+    ):
+        if _tok263 not in _lh263:
+            g263_issues.append(f"js/lesson_hub.js に宿題一覧カラー②/スリム履歴必須要素 '{_tok263}' が欠落")
+
+    def _e2e_run_G263(g263_issues=g263_issues):
+        import html as _html263, http.server as _hs263, threading as _th263
+        _g263_app_inj = r"""<script>
+window.__g263AppErrs = [];
+window.addEventListener('error', (e) => window.__g263AppErrs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g263AppErrs };
+    try {
+      localStorage.clear();
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+      localStorage.setItem('haku_teacher_student_view_mode', 'false');
+      localStorage.setItem('haku_current_student_id', '0020');
+      localStorage.setItem('haku_student_homework_0020', JSON.stringify([
+        { id: 'hw_g263_1', type: 'textbook_homework', title: 'Stage 3 - Lesson 1 宿題：い形容詞', date: '2027-01-01', completed: true, completedAt: '2027-01-01T08:00:00Z', teacherChecked: false }
+      ]));
+      localStorage.setItem('haku_student_diaries_0017', JSON.stringify([
+        { id: 'dy_g263_1', date: '2027-01-01', mode: 'text', studentText: 'きょうはカフェへいきました。', status: 'submitted', submittedAt: '2027-01-01T09:00:00Z' }
+      ]));
+      if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+      if (typeof dpOpenHub === 'function') dpOpenHub('mypage');
+      await new Promise(r => setTimeout(r, 150));
+
+      // 1) Click STUDENTS KPI -> opens in-hub student list with clickable rows and ZERO nested 3 buttons
+      const stuKpi = document.getElementById('dp-th-kpi-students');
+      stuKpi?.click();
+      await new Promise(r => setTimeout(r, 100));
+      const stuCard = document.getElementById('dp-th-students-card');
+      const stuRows = Array.from(document.querySelectorAll('#dp-th-students-list .dpth-stu-row'));
+      const noThreeBtns = stuRows.length > 0 && stuRows.every(r => r.querySelectorAll('button').length === 0 && !/授業ノート/.test(r.textContent || ''));
+      const activeStuKpi = !!document.getElementById('dp-th-kpi-students')?.classList.contains('is-active-blue');
+      const overflowStu = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      // Search filter works
+      window.DpTeacherMypageHub.setStuQuery('0020');
+      await new Promise(r => setTimeout(r, 60));
+      const searchedRows = document.querySelectorAll('#dp-th-students-list .dpth-stu-row');
+      const searchMatched0020 = searchedRows.length === 1 && searchedRows[0].getAttribute('data-stu-row-id') === '0020';
+      // Click student row -> switches directly to teacher_students detail panel for 0020
+      searchedRows[0]?.click();
+      await new Promise(r => setTimeout(r, 120));
+      const jumpedToDetail = !!(document.getElementById('dp-panel-teacher_students')?.classList.contains('is-active') && window.AppAuth?.getCurrentStudent?.()?.id === '0020');
+
+      // 2) Return to mypage hub, click HOMEWORK KPI -> opens submitted homework/diary list, group toggle & 1-click check-off
+      if (typeof dpOpenHub === 'function') dpOpenHub('mypage');
+      await new Promise(r => setTimeout(r, 100));
+      document.getElementById('dp-th-kpi-homework')?.click();
+      await new Promise(r => setTimeout(r, 100));
+      const hwCard = document.getElementById('dp-th-homework-card');
+      const activeHwKpi = !!document.getElementById('dp-th-kpi-homework')?.classList.contains('is-active-yellow');
+      const initialSubCount = document.querySelectorAll('#dp-th-homework-list [data-hw-sub-id]').length;
+      window.DpTeacherMypageHub.setHwGroup('student');
+      await new Promise(r => setTimeout(r, 60));
+      const groupedBoxCount = document.querySelectorAll('#dp-th-homework-list .dpth-hw-group-box').length;
+      window.DpTeacherMypageHub.setHwGroup('time');
+      await new Promise(r => setTimeout(r, 60));
+      const overflowHw = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      window.DpTeacherMypageHub.markSubmissionChecked('0020', 'hw_g263_1', 'hw_0020_hw_g263_1', 0);
+      await new Promise(r => setTimeout(r, 80));
+      const afterCheckSubCount = document.querySelectorAll('#dp-th-homework-list [data-hw-sub-id]').length;
+
+      out.stuListOk = !!(stuCard && activeStuKpi && noThreeBtns && searchMatched0020 && jumpedToDetail && overflowStu <= 1);
+      out.hwListOk = !!(hwCard && activeHwKpi && initialSubCount === 2 && groupedBoxCount === 2 && afterCheckSubCount === 1 && overflowHw <= 1);
+      out.ok = !!(out.errs.length === 0 && out.stuListOk && out.hwListOk);
+    } catch (e) {
+      out.errs.push(String(e && e.stack ? e.stack : e));
+    }
+    const d = document.createElement('div');
+    d.id = '__g263_app_out__';
+    d.textContent = JSON.stringify(out);
+    document.body.appendChild(d);
+  }, 260);
+});
+</script></body>"""
+
+        _g263_mp_inj = r"""<script>
+window.__g263MpErrs = [];
+window.addEventListener('error', (e) => window.__g263MpErrs.push(String(e.message || e)));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g263MpErrs };
+    try {
+      localStorage.clear();
+      localStorage.setItem('haku_teacher_session', 'true');
+      localStorage.setItem('haku_teacher_preview_mode', 'teacher');
+      localStorage.setItem('haku_teacher_student_view_mode', 'false');
+      localStorage.setItem('haku_current_student_id', '0020');
+      localStorage.setItem('haku_ui_lang', 'en');
+      localStorage.setItem('haku_student_homework_0020', JSON.stringify([
+        { id: 'hw_todo_tb', type: 'textbook_homework', lessonUrl: '03_Stage3/Stage3-Lesson2.html?step=6&hw=1', title: 'Stage 3 - Lesson 2 宿題：〜が好きです・上手です', prompt: 'Write 3 sentences!', date: '2027-01-01', completed: false },
+        { id: 'hw_todo_qz', type: 'mini_quiz', title: '復習クイズ：い形容詞', date: '2026-12-31', completed: false, questions: [{ q: '高いの否定は？', choices: ['高くない', '高いじゃない'], answer: 0 }] },
+        { id: 'hw_done_1', type: 'textbook_homework', lessonUrl: '03_Stage3/Stage3-Lesson1.html?step=6&hw=1', title: 'Stage 3 - Lesson 1 宿題：い形容詞・な形容詞', prompt: 'Write about your town.', date: '2026-12-30', completed: true, teacherChecked: false },
+        { id: 'hw_done_2', type: 'textbook_homework', lessonUrl: '02_Stage2/Stage2-Lesson2.html?step=6&hw=1', title: 'Stage 2 - Lesson 2 宿題：日付・曜日', prompt: 'Write your schedule.', date: '2026-12-15', completed: true, teacherChecked: true }
+      ]));
+      if (window.AppAuth && window.AppAuth.syncSessionFromStorage) window.AppAuth.syncSessionFromStorage();
+      if (window.LessonHub && window.LessonHub.onAuthChanged) window.LessonHub.onAuthChanged();
+      if (typeof switchMypageTab === 'function') switchMypageTab('homework');
+      await new Promise(r => setTimeout(r, 140));
+
+      // Verify Lesson Homework Plan 1 + Color ② (Airy Ice Blue) + NO thick left stripe + Collapsible Slim Completed History
+      const todoCards = Array.from(document.querySelectorAll('#sec-homework .lhr-hw-todo-card'));
+      const doneRows = Array.from(document.querySelectorAll('#sec-homework .lhr-hw-done-row'));
+      const iceBtn = document.querySelector('#sec-homework .lhr-hw-todo-card .lhr-hw-ice-primary');
+      const tab1 = document.querySelector('#sec-homework .lhr-u-tab');
+      const todoCs = todoCards[0] ? getComputedStyle(todoCards[0]) : null;
+      const btnCs = iceBtn ? getComputedStyle(iceBtn) : null;
+      const noThickLeftLine = !!(todoCs && todoCs.borderLeftWidth === '1px' && todoCs.borderLeftColor === 'rgb(206, 222, 242)');
+      const color2BtnOk = !!(btnCs && btnCs.backgroundColor === 'rgb(234, 243, 250)' && btnCs.color === 'rgb(30, 82, 128)' && btnCs.borderTopColor === 'rgb(182, 213, 238)');
+      const tabPillOk = !!(tab1 && tab1.querySelector('.lhr-hw-tab-pill.is-todo')?.textContent?.trim() === '2');
+
+      // Expand done row detail & collapse/re-expand Completed section
+      document.querySelector('#sec-homework .lhr-hw-done-row-left')?.click();
+      await new Promise(r => setTimeout(r, 50));
+      const detailExpanded = !!document.querySelector('#sec-homework .lhr-hw-done-detail');
+      document.getElementById('lhr-hw-done-toggle')?.click();
+      await new Promise(r => setTimeout(r, 50));
+      const collapsedOk = document.querySelectorAll('#sec-homework .lhr-hw-done-row').length === 0;
+      document.getElementById('lhr-hw-done-toggle')?.click();
+      await new Promise(r => setTimeout(r, 50));
+      const reexpandedOk = document.querySelectorAll('#sec-homework .lhr-hw-done-row').length === 2;
+
+      // Filter Completed only -> 0 todo cards, 2 done rows
+      window.LessonHub.setHwTaskFilter('completed');
+      await new Promise(r => setTimeout(r, 50));
+      const filterCompletedOk = document.querySelectorAll('#sec-homework .lhr-hw-todo-card').length === 0 && document.querySelectorAll('#sec-homework .lhr-hw-done-row').length === 2;
+      window.LessonHub.setHwTaskFilter('all');
+      await new Promise(r => setTimeout(r, 50));
+      const overflowLesson = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      out.hwRedesignOk = !!(todoCards.length === 2 && doneRows.length === 2 && noThickLeftLine && color2BtnOk && tabPillOk && detailExpanded && collapsedOk && reexpandedOk && filterCompletedOk && overflowLesson <= 1);
+      out.ok = !!(out.errs.length === 0 && out.hwRedesignOk);
+    } catch (e) {
+      out.errs.push(String(e && e.stack ? e.stack : e));
+    }
+    const d = document.createElement('div');
+    d.id = '__g263_mp_out__';
+    d.textContent = JSON.stringify(out);
+    document.body.appendChild(d);
+  }, 260);
+});
+</script></body>"""
+
+        _g263_mp_hub_head = r"""<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+window.__g263MpHubErrs = [];
+window.addEventListener('error', (e) => window.__g263MpHubErrs.push(String(e.message || e)));
+localStorage.clear();
+localStorage.setItem('haku_teacher_session', 'true');
+localStorage.setItem('haku_current_student_id', 'haku');
+localStorage.removeItem('haku_teacher_student_view_mode');
+localStorage.removeItem('haku_teacher_preview_mode');
+localStorage.setItem('haku_student_homework_0020', JSON.stringify([
+  { id: 'hw_mp_1', type: 'textbook_homework', title: 'Stage 3 - Lesson 1 宿題', date: '2027-01-01', completed: true, teacherChecked: false }
+]));
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const out = { ok: false, errs: window.__g263MpHubErrs };
+    try {
+      const hubActive = document.body.classList.contains('mp-teacher-hub-active');
+      document.getElementById('mp-th-kpi-students')?.click();
+      await new Promise(r => setTimeout(r, 80));
+      const rows = Array.from(document.querySelectorAll('#mp-th-students-list .th-stu-row'));
+      const stuOk = !!(hubActive && document.getElementById('mp-th-students-card') && rows.length > 0 && rows.every(r => r.querySelectorAll('button').length === 0));
+      const ov1 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      document.getElementById('mp-th-kpi-homework')?.click();
+      await new Promise(r => setTimeout(r, 80));
+      const subBefore = document.querySelectorAll('#mp-th-homework-list [data-hw-sub-id]').length;
+      window.TeacherMypageHub.markSubmissionChecked('0020', 'hw_mp_1', 'hw_0020_hw_mp_1', 0);
+      await new Promise(r => setTimeout(r, 80));
+      const subAfter = document.querySelectorAll('#mp-th-homework-list [data-hw-sub-id]').length;
+      const ov2 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      out.mpHubOk = !!(stuOk && subBefore === 1 && subAfter === 0 && ov1 <= 1 && ov2 <= 1);
+      out.debug = { hubActive, rowCnt: rows.length, subBefore, subAfter, ov1, ov2 };
+      out.ok = !!(out.errs.length === 0 && out.mpHubOk);
+    } catch (e) {
+      out.errs.push(String(e && e.stack ? e.stack : e));
+    }
+    const d = document.createElement('div');
+    d.id = '__g263_mphub_out__';
+    d.textContent = JSON.stringify(out);
+    document.body.appendChild(d);
+  }, 260);
+});
+</script>"""
+
+        class _G263Handler(_hs263.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw): super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                p = self.path.split('?')[0]
+                if p == '/__g263_app__.html':
+                    _raw = read_text('app.html').replace('</body>', _g263_app_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if p == '/__g263_mp_lesson__.html':
+                    _raw = read_text('mypage.html').replace('</body>', _g263_mp_inj, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                if p == '/__g263_mp_hub__.html':
+                    _raw = read_text('mypage.html').replace('<head>', '<head>\n' + _g263_mp_hub_head, 1).encode('utf-8')
+                    self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(_raw))); self.end_headers(); self.wfile.write(_raw); return
+                super().do_GET()
+
+        _srv263 = _hs263.ThreadingHTTPServer(('127.0.0.1', 0), _G263Handler)
+        _port263 = _srv263.server_address[1]
+        _th263.Thread(target=_srv263.serve_forever, daemon=True).start()
+        try:
+            for _lbl263, _win263 in (('PC1280', '1280,840'), ('Mob390', '390,844')):
+                for _page263, _oid263 in (
+                    (f'http://127.0.0.1:{_port263}/__g263_app__.html?__e2e_test=1', '__g263_app_out__'),
+                    (f'http://127.0.0.1:{_port263}/__g263_mp_lesson__.html?mode=lesson&tab=homework&__e2e_test=1', '__g263_mp_out__'),
+                    (f'http://127.0.0.1:{_port263}/__g263_mp_hub__.html', '__g263_mphub_out__'),
+                ):
+                    with tempfile.TemporaryDirectory(prefix=f'chrome_g263_{_lbl263}_') as _pd263:
+                        _r263 = subprocess.run(
+                            [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                             f'--window-size={_win263}',
+                             '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                             f'--user-data-dir={_pd263}', '--virtual-time-budget=8000', '--dump-dom', _page263],
+                            capture_output=True, text=True, timeout=45
+                        )
+                    _m263 = re.search(rf'<div id="{_oid263}">([\s\S]*?)</div>', _r263.stdout)
+                    _res263 = json.loads(_html263.unescape(_m263.group(1))) if _m263 else None
+                    if not _res263 or not _res263.get('ok'):
+                        g263_issues.append(f"実Chrome E2E G263({_lbl263}/{_oid263}) 失敗: {_res263}")
+        finally:
+            _srv263.shutdown()
+
+    _register_g_e2e(
+        'G263', tags=('mypage', 'portal', 'lesson_hub'),
+        hints=('mypage.html', 'app.html', 'js/lesson_hub.js'),
+        issues=g263_issues, run_fn=_e2e_run_G263,
+        only_if_static_ok=True,
+        fail_fn=lambda g263_issues=g263_issues: fail("G263: 先生ハブKPI(STUDENTS/HOMEWORK)案A一覧＆授業宿題一覧(カラー②ライトアイスブルー/左太線なし/完了スリム履歴) 実Chrome E2E (FIX-279)", "; ".join(g263_issues[:5])),
+        ok_fn=lambda: ok("G263: 先生ハブKPI案A(STUDENTS→3ボタン撤去・行クリックで生徒詳細直行／HOMEWORK→提出宿題・日記一覧＋生徒別切替＋ワンクリック確認済)＆授業宿題一覧(案1×カラー②ライトアイスブルー#EAF3FA/#B6D5EE/#1E5280・左太線なし1px均一#CEDEF2・完了スリム折りたたみ履歴・PC1280/スマホ390横はみ出し0px) 実Chrome E2E OK (FIX-279)"),
+    )
+
     # Flush all scheduled G-level Chrome E2E checks in parallel before G193 & F6
     _flush_pending_e2e(args, changed_files, changed_areas, touched_gids)
 
