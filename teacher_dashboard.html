@@ -685,7 +685,7 @@
       <div class="lock-icon">🔒</div>
       <h1 class="lock-title">先生専用ダッシュボード</h1>
       <p class="lock-desc">
-        この画面は講師専用です（生徒の進捗メモ・宿題提出の緑マーク通知・教え方カンペ台本）。<br>
+        この画面は講師専用です（生徒の進捗メモ・宿題提出の緑マーク通知・補助管理ツール）。<br>
         先生IDでログインすると表示されます。
       </p>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
@@ -707,7 +707,7 @@
               <span id="header-green-summary-text">0件の提出あり</span>
             </span>
           </h1>
-          <p class="dash-header-sub">生徒の進捗メモ・宿題/日記の提出チェック・画面共有セーフ台本・授業準備を1画面に集約</p>
+          <p class="dash-header-sub">生徒の進捗メモ・宿題/日記の提出チェック・授業準備を1画面に集約</p>
         </div>
         <div class="dash-header-actions">
           <a href="app.html?tab=teacher_students" class="hdr-chip accent">🎓 新・生徒管理＆ノート一括登録</a>
@@ -719,7 +719,7 @@
       <!-- Modern Unified Hub Migration Notice (A-8 / FIX-272) -->
       <div id="td-modern-hub-banner" style="background:#EFF5FB; border:1.5px solid #B7CEE6; border-radius:12px; padding:12px 16px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
         <div style="font-size:0.84rem; color:#1F3B5C; font-weight:700; line-height:1.5;">
-          ✨ <strong>先生用の新統合画面が稼働中です：</strong>生徒管理・復習ノート一括登録・4色通知は <code>app.html</code> の統合タブでさらに高速＆リアルタイムに管理できます（この画面は別窓カンペ台本 ＆ 補助管理用として最新同期対応済みです）。
+          ✨ <strong>先生用の新統合画面が稼働中です：</strong>生徒管理・復習ノート一括登録・4色通知は <code>app.html</code> の統合タブでさらに高速＆リアルタイムに管理できます（この画面は補助管理用として最新同期対応済みです。※旧先生用台本は全面作り直し中のため非公開にしました）。
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <a href="app.html?tab=teacher_students" class="act-btn primary">🎓 生徒管理へ</a>
@@ -744,12 +744,6 @@
           <div class="kpi-sub" id="kpi-students-sub">クリックで生徒一覧・進捗メモを表示</div>
         </button>
 
-        <button type="button" class="kpi-card" onclick="switchDashTab('scripts')">
-          <div class="kpi-label"><span>📖 先生用カンペ・台本</span></div>
-          <div class="kpi-val">全15ステージ</div>
-          <div class="kpi-sub">Pre-Stage〜Stage 14（全78課・別窓セーフ）</div>
-        </button>
-
         <button type="button" class="kpi-card" onclick="window.location.href='mypage.html?mode=lesson&tab=review'">
           <div class="kpi-label"><span>📒 授業復習 ＆ 板書アルバム</span></div>
           <div class="kpi-val" id="kpi-reviews-val">0件</div>
@@ -765,9 +759,6 @@
         <button type="button" class="tab-btn" id="dash-tab-submissions" onclick="switchDashTab('submissions')">
           <span>🟢 提出チェック ＆ 宿題配布</span>
           <span id="tab-sub-green-pill" class="tab-pill-green" style="display:none;">0</span>
-        </button>
-        <button type="button" class="tab-btn" id="dash-tab-scripts" onclick="switchDashTab('scripts')">
-          <span>📖 教え方カンペ・台本</span>
         </button>
         <button type="button" class="tab-btn" id="dash-tab-tools" onclick="switchDashTab('tools')">
           <span>⚡ 単語登録・授業ツール</span>
@@ -826,17 +817,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: Teacher Script Library -->
-      <section id="dash-panel-scripts" class="tab-panel">
-        <div class="panel-card" style="background:linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%); border-color:#99F6E4;">
-          <h2 class="panel-title" style="color:#0F766E;">📖 先生用カンペ・教え方台本ライブラリ（画面共有セーフ別窓）</h2>
-          <p style="margin:0; font-size:0.86rem; color:#334155; line-height:1.65;">
-            「🔒 別窓で開く」を押すと、画面共有しているウィンドウとは別のコンパクト画面で台本が開きます。<br>
-            各課に <strong>①導入30秒の場面・ジェスチャー ②ひとことコアイメージ ③3ステップ練習 ④よくある間違い切り返し ⑤連動フラッシュカード番号</strong> を整理しています。
-          </p>
-        </div>
-        <div id="scripts-library-container"></div>
-      </section>
+      <!-- TAB 3 (Teacher Scripts): Retired while all scripts are being rebuilt (FIX-276) -->
 
       <!-- TAB 4: Tools & Shortcuts -->
       <section id="dash-panel-tools" class="tab-panel">
@@ -865,7 +846,7 @@
             <div>
               <h3 style="margin:0 0 8px; color:var(--navy);">📘 テキスト教材 ＆ 横並び板書</h3>
               <p style="margin:0; font-size:0.84rem; color:var(--muted); line-height:1.6;">
-                Stage 1〜12のテキストを開きながら、右上に先生専用の「📖 台本（別窓）」「🖊️ 横並び板書」「✍️ 直接赤ペン」が出ます。
+                全15ステージ（78課）のテキストを開きながら、右上に先生専用の「🖊️ 横並び板書」「✍️ 直接赤ペン」が出ます。
               </p>
             </div>
             <a href="app.html" class="btn-primary">📘 総合ポータルを開く</a>
@@ -952,147 +933,8 @@
         'フリートーク / JLPT対策'
       ];
 
-      const CURRICULUM_SCRIPTS = [
-        {
-          stageNum: 0, code: 'Pre-Stage', title: '文字と日本語の基礎ルール',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 日本語の基本ルール（3文字・1拍・語順）＆ 教室フレーズ', fc: '#00・#01', file: '00_Pre-Stage/PreStage_BasicRules.html', core: '日本語は「1文字＝1拍（手拍子リズム）」。長音は2拍、小さい「っ」は1拍お休み！', intro: '手を叩きながら「お・ば・さ・ん（4拍）」vs「お・ば・あ・さ・ん（5拍）」を聞き比べて笑ってもらう。', trap: '英語のアクセント感覚で長音を短く切ってしまう ➔ 指を2本立てて伸ばすジェスチャーで直す。' },
-            { num: 2, name: 'Lesson 2: ひらがな読み入門（清音・濁音・拗音・長音・促音）', fc: '#00', file: '00_Pre-Stage/PreStage-Lesson2.html', core: '濁点（゛）・半濁点（゜）・小さい「ゃゅょ」はセットで1拍！身近なメニューから読む。', intro: '「すし・そば・うどん・ラーメン」など実物のメニュー単語を声に出して成功体験を作る。', trap: '「し・ち・つ」の混同や「びょういん（病院）vs びよういん（美容院）」の拍数ミスを楽しく確認。' },
-            { num: 3, name: 'Lesson 3: カタカナ読み入門（外来語・ソ/ン・シ/ツの見分け方）', fc: '#01', file: '00_Pre-Stage/PreStage-Lesson3.html', core: '「シ・ツ」と「ソ・ン」は書き始めの向き（横向き vs 縦向き）で一発判別！', intro: '「コーヒー・ホテル・トイレ・コンビニ」など旅行で今すぐ役立つカタカナをクイズ形式で読む。', trap: '英語のスペル発音のまま読んでしまう ➔ 日本語の母音リズム（co-fee → コー・ヒー）を体感させる。' }
-          ]
-        },
-        {
-          stageNum: 1, code: 'Stage 1', title: '出会い・身の回り・存在表現',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 〜は〜です（自己紹介・否定・疑問・も）', fc: '#03・#06・#07', file: '01_Stage1/Stage1-Lesson1.html', core: '「は」＝今から話すテーマの看板。「です」＝丁寧なニコニコ語尾。', intro: '自分を指さして「わたし は ハク です」。次に生徒を指さして名前を言ってもらうだけでOK！', trap: '「わたし は の 名前」など助詞を2つ重ねがち ➔ 「わたしの名前 は 〜です」と塊で見せる。' },
-            { num: 2, name: 'Lesson 2: これ／それ／あれ・〜の（指示詞と所有）', fc: '#02・#55', file: '01_Stage1/Stage1-Lesson2.html', core: 'これ＝自分の手元、それ＝相手の手元、あれ＝二人とも届かない遠く！', intro: 'カメラの前でペンを自分側（これ）→画面側（それ）→部屋の奥（あれ）と指さして30秒で体感。', trap: '「これ ペンです」と言ってしまう ➔ 「これ は ペンです」vs「この ペン」を並べて即対比。' },
-            { num: 3, name: 'Lesson 3: ここ／そこ／あそこ（場所・値段）', fc: '#04・#10・#55', file: '01_Stage1/Stage1-Lesson3.html', core: '場所もモノと同じ距離ルール（こ・そ・あ）。「いくらですか」はお店で最強フレーズ！', intro: '自分の部屋＝ここ、生徒の部屋＝そこ、日本＝あそこ、で指さし練習。', trap: '「トイレはどこですか」の語順が英語順になりやすい ➔ 「［場所］は どこですか？」の箱を見せる。' },
-            { num: 4, name: 'Lesson 4: 〜に〜があります／います（存在）', fc: '#05・#09・#56', file: '01_Stage1/Stage1-Lesson4.html', core: '動く生き物（人・犬・猫）＝います！動かないモノ（机・本・木）＝あります！', intro: 'スマホを持ち上げて「あります」、猫や人の絵を見せて「います」と2択スピードクイズ！', trap: '「家族があります」と言いがち ➔ 「家族は動く人だから『います』！」とニッコリ直す。' }
-          ]
-        },
-        {
-          stageNum: 2, code: 'Stage 2', title: '時間・移動・日常行動・買い物',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 時間・毎日の生活（〜ます・〜ました）', fc: '#11・#12・#14', file: '02_Stage2/Stage2-Lesson1.html', core: '過去は「ます ➔ ました」、否定は「ます ➔ ません」のたった2パターンだけ！', intro: '時計を見せて「今7時、起きます」「きのう7時、起きました」とジェスチャーで前後を示す。', trap: '「4時（よじ）・7時（しちじ）・9時（くじ）」の読み間違い ➔ この3つだけ赤丸で集中練習。' },
-            { num: 2, name: 'Lesson 2: どこへ行きますか（移動・乗り物「で」・誰と「と」）', fc: '#15・#16・#17', file: '02_Stage2/Stage2-Lesson2.html', core: '行き先＝「へ」、道具/乗り物＝「で」、パートナー＝「と」の3色マークで覚える！', intro: '「電車 で」「友達 と」「京都 へ」行きます、の3パーツを入れ替えるゲーム。', trap: '「歩いて行きます」に「で」を付けて「歩きで」と言いがち ➔ 徒歩だけは「歩いて」の1語と伝える。' },
-            { num: 3, name: 'Lesson 3: 昼ごはんを食べましょう（を・場所で・誘い）', fc: '#18・#19・#20', file: '02_Stage2/Stage2-Lesson3.html', core: '「〜ませんか」＝相手の予定を聞く優しいお誘い。「〜ましょう」＝よし行こう！のノリ。', intro: 'コーヒーを持つマネをして「カフェで コーヒーを 飲みませんか？」と誘うロールプレイ。', trap: '動作の場所「で」と存在の場所「に」の混同 ➔ アクションがある時は「で！」と一言。' },
-            { num: 4, name: 'Lesson 4: パンを一つください（助数詞・買い物）', fc: '#13・#21', file: '02_Stage2/Stage2-Lesson4.html', core: '迷ったら「ひとつ・ふたつ・みっつ」は万能！カフェでもコンビニでも全部通じる最強カード。', intro: '指で1・2・3と出しながら「コーヒーを ひとつ ください」と店員さんごっこ。', trap: '「ひとつ コーヒー」と英語順になる ➔ 「［モノ］を［数］ください」の順を口慣らし。' }
-          ]
-        },
-        {
-          stageNum: 3, code: 'Stage 3', title: '形容詞・比較・希望表現',
-          lessons: [
-            { num: 1, name: 'Lesson 1: い形容詞・な形容詞の過去形', fc: '#22・#23・#24', file: '03_Stage3/Stage3-Lesson1.html', core: '「い」で終わる＝「かった（暑かった）」。「な」＝名詞と同じ「でした（きれいでした）」。', intro: '昨日の天気を聞いて「暑かったです！」「寒くなかったです！」とリアル体験から入る。', trap: '「きれいかったです」「ゆうめいかったです」 ➔ きれい・有名は「い」で終わるけどな形容詞の要注意トリオ！' },
-            { num: 2, name: 'Lesson 2: 比較と最上級（より・どちら・一番）', fc: '#25・#57', file: '03_Stage3/Stage3-Lesson2.html', core: '2つ比べるときは「どちらが」、3つ以上の王様は「いちばん」！', intro: '「ラーメンと寿司と、どちらが好きですか？」と生徒の好みを聞いて即発話。', trap: '「AよりBは高い」の向きが逆になる ➔ 「〜のほうが」を勝者の名札として先に覚えさせる。' },
-            { num: 3, name: 'Lesson 3: 所要時間・頻度（1週間に〜回）', fc: '#26・#35', file: '03_Stage3/Stage3-Lesson3.html', core: '「［期間］に［回数］」＝スケジュール表にスタンプを押すイメージ！', intro: '「1週間に何回コーヒーを飲みますか？」と質問して答えてもらう。', trap: '「1時間」と「1時」の混同 ➔ 「間（かん）」＝ストップウォッチの長さ、と図で一発解決。' },
-            { num: 4, name: 'Lesson 4: 形容詞のつなぎ方（〜くて・〜で）', fc: '#27・#28・#29', file: '03_Stage3/Stage3-Lesson4.html', core: '「安いです＋おいしいです」を接着剤で合体！い形容詞＝「くて」、な形容詞＝「で」。', intro: '好きなお店や自分の部屋を2つの言葉で褒めてみる。', trap: '「いいです ➔ いいて」と言いがち ➔ 「いい」だけは「よくて」に変身する特別枠！' },
-            { num: 5, name: 'Lesson 5: 希望表現（〜がほしい・〜たいです）', fc: '#25・#27', file: '03_Stage3/Stage3-Lesson5.html', core: 'モノが欲しい＝「〜がほしい」、アクションしたい＝「ますを取って＋たい」！', intro: '「今、何がほしいですか？」「休みにどこへ行きたいですか？」でワクワク導入。', trap: '「友達は車を買いたいです」 ➔ 「〜たい」は自分の心の声だけ！他人には「〜たがっています」と補足。' }
-          ]
-        },
-        {
-          stageNum: 4, code: 'Stage 4', title: 'て形活用・許可・禁止・義務・授受',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 動詞て形と依頼（〜てください）', fc: '#30・#31・#32', file: '04_Stage4/Stage4-Lesson1.html', core: 'て形はリズム歌で体に入れるのが最速！「い・ち・り ➔ って／み・び・に ➔ んで」', intro: '「ここに座ってください」「ゆっくり話してください」と教室で今すぐ使えるお願いから入る。', trap: '「行きます ➔ いいて」になりやすい ➔ 「行きます ➔ 行って」だけスペシャル例外！' },
-            { num: 2, name: 'Lesson 2: 現在進行・結果の状態（〜ています）', fc: '#33・#52', file: '04_Stage4/Stage4-Lesson2.html', core: '「〜ています」は①今やってる最中 ②その状態がずっと続いている（住んでいます・結婚しています）。', intro: '水を飲むマネで「飲んでいます」、次に「日本に住んでいます」で2つの顔を見せる。', trap: '「東京に住みます」と言ってしまう ➔ 「今もずっと住んでる状態だから『住んでいます』！」' },
-            { num: 3, name: 'Lesson 3: 許可（〜てもいい）と禁止（〜てはいけません）', fc: '#08・#36〜#39', file: '04_Stage4/Stage4-Lesson3.html', core: '「〜てもいいですか」＝OKもらうボタン。「〜てはいけません」＝❌レッドカード！', intro: 'カメラを構えるマネで「写真を撮ってもいいですか？」➔ ⭕いいですよ / ❌いけません。', trap: '目上の人に「〜てはいけません」をそのまま使いがち ➔ 丁寧な断り「ちょっと…」も一言添える。' },
-            { num: 4, name: 'Lesson 4: ない形・義務（〜なければなりません）・不要', fc: '#34・#40〜#41', file: '04_Stage4/Stage4-Lesson4.html', core: '「〜なければなりません」＝絶対ミッション！「〜なくてもいいです」＝やらなくてOKで気がラク！', intro: '「明日朝6時に起きなければなりません（つらい顔）」vs「明日は起きなくてもいいです（笑顔）」。', trap: '「〜てはいけません（禁止）」と「〜なくてもいいです（不要）」を混同 ➔ ❌ダメ vs ⭕自由、で対比！' },
-            { num: 5, name: 'Lesson 5: 授受表現（あげます・もらいます・くれます）', fc: '#30〜#41', file: '04_Stage4/Stage4-Lesson5.html', core: '矢印の向きだけ！「私 ➔ 相手」はあげます、「相手 ➔ 私」はくれます（プレゼント感謝の矢印）！', intro: '画面に矢印を2本描いて、プレゼントの箱を渡す向きだけで30秒トレーニング。', trap: '「友達が私にあげました」と言いがち ➔ 自分に向かってくる矢印は100%「くれます」！' }
-          ]
-        },
-        {
-          stageNum: 5, code: 'Stage 5', title: '可能形・趣味・普通形（タメ口基礎）',
-          hasFullScript: '05_Stage5/Stage5_Teacher_Scripts.html',
-          lessons: [
-            { num: 1, name: 'Lesson 1: できること・可能形（〜ことができます／可能動詞）', fc: '#42〜#46', file: '05_Stage5/Stage5-Lesson1.html', fullScriptLesson: 1, core: '「見えます」＝目を開けたら勝手に入る👀、「見られます」＝お金・時間・チケットがあって見れる🎟️！', intro: '「料理ができますか？」「日本語が話せますか？」と生徒の特技を聞いて盛り上がる。', trap: '「日本語を話せます」より「日本語が話せます」。また「来られます（こられます）」の読みに注意。' },
-            { num: 2, name: 'Lesson 2: 趣味は〜ことです・経験・前後（前に／後で）', fc: '#29・#34・#47〜#48', file: '05_Stage5/Stage5-Lesson2.html', fullScriptLesson: 2, core: '「〜前に」は【辞書形】（まだしてない未来）、「〜後で」は【た形】（もう終わった過去）！', intro: '「寝る前に何をしますか？」「仕事が終わった後で何をしますか？」で時間軸を体感。', trap: '「食べた前に」と混ぜてしまう ➔ 「前＝まだ＝辞書形」「後＝終わった＝た形」の1行ルール！' },
-            { num: 3, name: 'Lesson 3: 普通形（タメ口）・意見（〜と思う）・伝聞', fc: '#49〜#51', file: '05_Stage5/Stage5-Lesson3.html', fullScriptLesson: 3, core: '普通形＝「友達モード」！「〜と思います」の前の箱は必ず友達モードに入れるルール。', intro: '「明日は雨が降ると思います」を「降りますと思います❌」と並べて耳で違いを感じてもらう。', trap: '名詞・な形容詞の現在肯定だけ「だ」が付く（雨だと思います／暇だと思います）の抜け漏れ注意。' }
-          ]
-        },
-        {
-          stageNum: 6, code: 'Stage 6', title: '理由「んです」・列挙・時・条件表現',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 頭が痛いんです（理由・説明の「〜んです」）', fc: '#54・#55', file: '06_Stage6/Stage6-Lesson1.html', core: '「〜んです」＝目の前の様子を見て「どうしたの？実はね…」と裏事情を説明するクッション！', intro: 'お腹を押さえるマネ ➔ 生徒「どうしたんですか？」➔ 先生「実は食べすぎたんです」。', trap: '普通の事実報告まで全部「〜んです」を付けて不自然になる ➔ 「なぜ？と聞かれた時」に絞って練習。' },
-            { num: 2, name: 'Lesson 2: 〜たり〜たりします（代表例の列挙）', fc: '#56', file: '06_Stage6/Stage6-Lesson2.html', core: 'やったこと全部じゃなく「たとえばAとかBとか、いろいろ！」とピックアップする表現。', intro: '「週末は映画を見たり、買い物したりしました」と自分のリアル週末を2つ挙げてもらう。', trap: '最後の「します／しました」を忘れて「見たり、食べたりです❌」になりやすい！' },
-            { num: 3, name: 'Lesson 3: 〜とき（辞書形とき vs た形とき）', fc: '#57', file: '06_Stage6/Stage6-Lesson3.html', core: '「行くとき」＝行く前・移動中、「行ったとき」＝着いた後！タイムラインの2点で一発理解。', intro: '飛行機の絵を描いて、乗る前＝日本へ行くとき、着いた後＝日本へ行ったとき、で比較！', trap: '過去の話でも「前」なら辞書形（日本へ行くとき、カメラを買いました）になるのが最大のコツ。' },
-            { num: 4, name: 'Lesson 4: もし〜たら・〜なら（仮定条件）', fc: '#58', file: '06_Stage6/Stage6-Lesson4.html', core: '「〜たら」＝た形＋ら、で作れる最強の万能「if」！迷ったらまず「たら」を使えばOK。', intro: '「もし1億円当たったら、何をしますか？」で笑顔で盛り上がる！', trap: '「安いたら❌」 ➔ い形容詞は過去形「安かった」＋「ら」＝「安かったら」！' }
-          ]
-        },
-        {
-          stageNum: 7, code: 'Stage 7', title: '丁寧な依頼・可能動詞・自他動詞・準備と完了',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 〜ていただけませんか・〜たらいいですか', fc: '#59', file: '07_Stage7/Stage7-Lesson1.html', core: '「〜てください（普通）」➔「〜ていただけませんか（丁寧レベルMAX）」の階段で見せる！', intro: 'ホテルや職場で頼みごとをするロールプレイ。', trap: '友達にまで「ていただけませんか」を使うと距離を感じる ➔ 相手別の使い分けを確認。' },
-            { num: 2, name: 'Lesson 2: 可能動詞への変化ルール', fc: '#59・#60', file: '07_Stage7/Stage7-Lesson2.html', core: 'Ⅰグループは「iの音 ➔ eの音」（nomimasu → nomemasu）と音で覚える！', intro: '3秒テンポ変換ゲーム（書きます→書けます、泳ぎます→泳げます）。', trap: '「見られます」と「見えます」の区別をジェスチャーで再確認。' },
-            { num: 3, name: 'Lesson 3: 〜し、〜し（理由の並列）・〜ながら', fc: '#60', file: '07_Stage7/Stage7-Lesson3.html', core: '「〜し、〜し」＝推しポイントやグチを2つ以上並べる！「〜ながら」＝2つのことを同時再生！', intro: '好きなお店を「安いし、おいしいし、駅に近いし！」と3連発で褒める練習。', trap: '「〜ながら」は後ろの動詞がメイン動作（音楽を聞きながら勉強します＝勉強がメイン）。' },
-            { num: 4, name: 'Lesson 4: 〜てしまいました（後悔・完了）・自他動詞', fc: '#61', file: '07_Stage7/Stage7-Lesson4.html', core: '「〜てしまう」の根っこは1つ＝【最後までいっちゃった・もう戻せない！】（完了＆あちゃー後悔）', intro: 'ケーキを全部食べた笑顔（完了）vs スマホを落とした困り顔（後悔）の2枚対比！', trap: '自動詞「ドアが開きます（勝手に）」vs 他動詞「ドアを開けます（人が手で）」を手ジェスチャーで区別。' },
-            { num: 5, name: 'Lesson 5: 〜ておきます（事前準備）・〜てあります', fc: '#61', file: '07_Stage7/Stage7-Lesson5.html', core: '「〜ておく」＝未来の自分のために先にやっておく！「〜てある」＝誰かがやった結果が今残っている。', intro: '「旅行の前にホテルを予約しておきます」と旅行準備リストを作る。', trap: '「〜ています（自然状態）」vs「〜てあります（誰かの意図あり）」を「窓が開いている／開けてある」で対比。' }
-          ]
-        },
-        {
-          stageNum: 8, code: 'Stage 8', title: '意向・助言・命令・禁止・指示・条件形',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 意向形（〜ようと思っています）', fc: '#62', file: '08_Stage8/Stage8-Lesson1.html', core: '「〜ようと思う」＝今決めた！「〜ようと思っている」＝前からずっと考えてる計画！', intro: '「次の休みに何をしようと思っていますか？」と予定トーク。', trap: '1グループの変換「i ➔ oう（行きます→行こう）」を音リズムで練習。' },
-            { num: 2, name: 'Lesson 2: 〜たほうがいい／〜ないほうがいい（助言）', fc: '#63', file: '08_Stage8/Stage8-Lesson2.html', core: '仲間に向けて「絶対こうした方が得だよ！」と強めに押すアドバイス。', intro: '「風邪をひきました ➔ 早く寝たほうがいいですよ」のお医者さんごっこ。', trap: '目上の人に使うと少し上から目線になる ➔ 上司には「〜たらどうですか／いかがでしょうか」と補足。' },
-            { num: 3, name: 'Lesson 3: 命令形・禁止形・標識の解説', fc: '#64', file: '08_Stage8/Stage8-Lesson3.html', core: '会話で使うより「道路標識・スポーツ応援（がんばれ！）・アニメ」を読むための形！', intro: '「止まれ」「入るな」の標識クイズで楽しく導入。', trap: '日常でうっかり使わないよう「標識・応援・緊急時用」と最初に釘を刺す。' },
-            { num: 4, name: 'Lesson 4: 〜とおりに（指示に従う）・〜あとで', fc: '#63・#64', file: '08_Stage8/Stage8-Lesson4.html', core: '「〜とおりに」＝お手本を100%コピー＆ペーストするイメージ！', intro: '「わたしが言ったとおりに言ってください」とマネっこゲーム。', trap: '名詞の後は「の＋とおりに（説明書のとおりに）」の「の」を忘れやすい。' },
-            { num: 5, name: 'Lesson 5: 条件形（〜ば）・疑問詞＋たらいいですか', fc: '#64', file: '08_Stage8/Stage8-Lesson5.html', core: '「〜ば」＝ルールや一般的な法則（押せば開きます）。相談は「どうしたらいいですか」。', intro: '「このボタンを押せばお湯が出ます」と家電の説明書イメージで導入。', trap: '「〜ば」の後ろに命令や希望は来にくい ➔ 迷ったら「〜たら」が万能と整理。' }
-          ]
-        },
-        {
-          stageNum: 9, code: 'Stage 9', title: '目標・変化・受身表現・名詞化',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 〜ように（目標）・〜ようにしています（習慣）', fc: '#65', file: '09_Stage9/Stage9-Lesson1.html', core: '「〜ようにしています」＝毎日コツコツ頑張っているマイルール！', intro: '「健康のために毎日水を2リットル飲むようにしています」と自分の習慣をシェア。', trap: '「〜ために（意志）」と「〜ように（可能・無意志）」の違いは「忘れないように／聞こえるように」の定番2個で覚える。' },
-            { num: 2, name: 'Lesson 2: 受身動詞（直接受身・被害受身）', fc: '#65・#66', file: '09_Stage9/Stage9-Lesson2.html', core: '日本語の受身は「うわっ、迷惑！😢」の気持ち（雨に降られた・足を踏まれた）が主役！', intro: '満員電車の絵を見せて「足を踏まれました…」「雨に降られました…」と共感導入。', trap: '英語にない「雨に降られた」の感覚 ➔ 「自分のせいじゃないのに被害を受けた！」で納得。' },
-            { num: 3, name: 'Lesson 3: 動詞の名詞化（〜のは・〜のが・〜のを）', fc: '#66', file: '09_Stage9/Stage9-Lesson3.html', core: '動詞の後ろに「の」を付けると、動詞が丸ごと「名詞パック」に変身！', intro: '「料理を作る の が 好きです」「鍵をかける の を 忘れました」と定番ペアで口慣らし。', trap: '「好き・上手・早い」は「のが」、「忘れる・待つ」は「のを」と後ろの動詞セットで覚える。' }
-          ]
-        },
-        {
-          stageNum: 10, code: 'Stage 10', title: '原因理由・埋め込み疑問・試行・敬意授受',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 原因・理由（〜て・〜で・〜ので）', fc: '#67', file: '10_Stage10/Stage10-Lesson1.html', core: '「〜ので」＝「〜から」の丁寧・大人バージョン！お願いや遅刻の理由に大活躍。', intro: '「電車が遅れたので、少し遅れます」とビジネス・日常メッセージ練習。', trap: '名詞・な形容詞の後は「な＋ので（雨なので／暇なので）」の「な」を忘れない！' },
-            { num: 2, name: 'Lesson 2: 〜か／〜かどうか・〜てみます', fc: '#68', file: '10_Stage10/Stage10-Lesson2.html', core: '「〜かどうか」＝Yes/Noの分かれ道。「〜てみる」＝お試しチャレンジ！', intro: '「明日晴れるかどうか分かりません」「納豆を食べてみます！」で実践。', trap: '「〜かどうか」の前に「です・ます」を入れず普通形にする練習を3回。' },
-            { num: 3, name: 'Lesson 3: いただく・くださる・やる（上下関係の授受）', fc: '#69', file: '10_Stage10/Stage10-Lesson3.html', core: 'Stage 4の3兄弟（あげる・もらう・くれる）に「目上の人バージョン」ができただけ！', intro: '社長・先生 ➔ 私＝「くださる」、私 ➔ 社長・先生からもらう＝「いただく」の2本矢印。', trap: '「やる」はペットや植物用。人に使うと乱暴なので「あげる」を使うと明確に伝える。' }
-          ]
-        },
-        {
-          stageNum: 11, code: 'Stage 11', title: '目的・様態・過度・難易・逆接',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 目的（〜ために）・用途（〜のに使う）', fc: '#70', file: '11_Stage11/Stage11-Lesson1.html', core: '「〜ために」＝ゴールに向かって一直線の強い目的！', intro: '「日本へ行くために、日本語を勉強しています」と生徒自身の夢を語ってもらう。', trap: '前後で主語が同じ（私が貯金する・私が家を買う）ときに使う。' },
-            { num: 2, name: 'Lesson 2: 様態・見かけの推量（〜そうです）', fc: '#70・#71', file: '11_Stage11/Stage11-Lesson2.html', core: '自分の目でパッと見た第一印象！「おいしそう！」「雨が降りそう！」', intro: '料理の写真を見せて「おいしそう！」、黒い雲を見せて「雨が降りそう！」と即反応。', trap: '「いい ➔ よさそう」「ない ➔ なさそう」の「さ」が入る2つだけ特別チェック！' },
-            { num: 3, name: 'Lesson 3: 過度（〜すぎる）・難易（〜やすい／にくい）', fc: '#71', file: '11_Stage11/Stage11-Lesson3.html', core: '「〜すぎる」＝メーター振り切りオーバー！「〜やすい」＝スイスイ快適！', intro: '「きのう食べすぎました」「このペンは書きやすいです」と身近なモノで練習。', trap: '「ます」を取ってくっつけるだけなので超簡単！い形容詞は「い」を取る（高すぎる）。' },
-            { num: 4, name: 'Lesson 4: 条件（〜場合は）・不満の逆接（〜のに）', fc: '#71', file: '11_Stage11/Stage11-Lesson4.html', core: '「〜のに」＝「えー！期待と違うじゃん！😢」というガッカリ・不満の感情セット！', intro: '「高いレストランなのに、おいしくなかった！」と感情を込めて言う練習。', trap: '「〜のに」の後ろに「〜ましょう／〜てください」は使えない（代わりに「〜けど」）。' }
-          ]
-        },
-        {
-          stageNum: 12, code: 'Stage 12', title: '伝聞・使役・最高敬語（尊敬語・謙譲語）',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 直後（〜たばかり）・推量（〜はず）', fc: '#72', file: '12_Stage12/Stage12-Lesson1.html', core: '「〜たばかり」＝本人の感覚で「ついさっき！」（1年前でもOK）。「〜はず」＝根拠ありの99%確信！', intro: '「先月日本に来たばかりです」「もうすぐ着くはずです」で感覚を共有。', trap: '「〜たところ（本当に秒単位の直後）」との違いは「3ヶ月前でも『ばかり』はOK！」の一言。' },
-            { num: 2, name: 'Lesson 2: 伝聞（普通形＋そうです）・〜ようだ', fc: '#73', file: '12_Stage12/Stage12-Lesson2.html', core: 'ニュースや人から聞いた噂＝「普通形＋そうです（〜によると）」。Stage 11の「おいしそう」と形で区別！', intro: '「おいしいそうです（聞いた）」vs「おいしそうです（見た）」の1文字差クイズ！', trap: '「い」が残るかどうかで意味が180度変わる鉄板ポイントを図示する。' },
-            { num: 3, name: 'Lesson 3: 使役動詞（〜せる／させる）・許可依頼', fc: '#74', file: '12_Stage12/Stage12-Lesson3.html', core: '「〜させてください」＝「私にやらせてください！」の丁寧なお願い（仕事で超頻出）。', intro: '「少し考えさせてください」「今日は早く帰らせてください」の即戦力フレーズから入る。', trap: '受身（〜られる）と使役（〜させる）が混ざりやすい ➔ まず「〜させてください」の型で定着。' },
-            { num: 4, name: 'Lesson 4: 伝聞「〜そうだ（〜によると）」＋ 根拠推量「〜ようだ / 〜みたいだ / 〜がする」', fc: '#74・#77', file: '12_Stage12/Stage12-Lesson4.html', core: 'ニュースや人から聞いた噂＝「普通形＋そうです（〜によると）」。五感の推量は「〜ようだ／みたいだ／〜がする」。', intro: '「おいしいそうです（聞いた）」vs「おいしそうです（見た）」の1文字差クイズ！', trap: '「い」が残るかどうかで意味が180度変わる鉄板ポイントを図示する。' }
-          ]
-        },
-        {
-          stageNum: 13, code: 'Stage 13', title: '視点の転換（受身形・使役形・使役受身形）',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 受身形①（直接受身：褒められた ／ 無生物・歴史の「〜によって」）', fc: '#78', file: '13_Stage13/Stage13-Lesson1.html', core: '「誰が誰にされたか」主語を自分側に寄せて話す形！作品や発明は「〜によって」を使う。', intro: '「先生に褒められました！」「この本は100年前に書かれました」と身近な話題から導入。', trap: '「〜に」と「〜によって」の使い分け ➔ 発明・建築・小説の作者は「によって」と整理。' },
-            { num: 2, name: 'Lesson 2: 受身形②（日本語ならではの「迷惑の受身」：雨に降られた・踏まれた）', fc: '#78', file: '13_Stage13/Stage13-Lesson2.html', core: '自分のせいじゃないのに困った！「うわっ、迷惑！😢」の気持ちを表す日本語特有の受身。', intro: '満員電車や傘なしの絵で「足を踏まれました」「雨に降られました」と共感トーク。', trap: '英語にない自動詞の受身（降られた・泣かれた）➔ 「被害を受けた自分の気持ち」が主語と伝える。' },
-            { num: 3, name: 'Lesson 3: 使役形（させる：子どもに野菜を食べさせる / 自由にさせる）', fc: '#79', file: '13_Stage13/Stage13-Lesson3.html', core: '使役は①強制（make: 野菜を食べさせる）②許可（let: 好きなことをさせる）の2つの顔！', intro: '「親は子どもに勉強させます（強制）」vs「好きな音楽を聞かせます（許可）」の2枚対比。', trap: '自動詞は「〜を（走らせる）」、他動詞は「〜に（食べさせる）」の助詞の選び方に注意。' },
-            { num: 4, name: 'Lesson 4: 使役受身形（待たされた）＆ 最強ビジネス許可「〜させていただけませんか」', fc: '#79', file: '13_Stage13/Stage13-Lesson4.html', core: '「〜させられた（待たされた・残業させられた）」＝仕方なくやらされた感！「〜させていただけませんか」＝超丁寧なお願い。', intro: '「1時間も待たされました…」「明日休ませていただけませんか？」の日常＆職場ロールプレイ。', trap: '五段動詞の短縮形（待たされた・飲まされた）と「〜させてください」との丁寧度差を確認。' }
-          ]
-        },
-        {
-          stageNum: 14, code: 'Stage 14', title: '大人の日本語・ビジネス敬語マスター（N4完成！）',
-          lessons: [
-            { num: 1, name: 'Lesson 1: 敬語の全体地図 ＆ 授受の敬語（くださる・いただく・差し上げる）', fc: '#80・#93', file: '14_Stage14/Stage14-Lesson1.html', core: '敬語は3つだけ：尊敬（相手↑）・謙譲（自分↓）・丁寧（です/ます）。授受の矢印を敬語版にアップデート！', intro: '上司・お客様との矢印図で「くださる（相手→私）」と「いただく（私←相手）」を一発整理。', trap: '「差し上げる」を目上の人へ直接言うと少し上から目線に響くことがあるため「お渡しする」も補足。' },
-            { num: 2, name: 'Lesson 2: 尊敬語（いらっしゃる・おっしゃる / お〜になる / お〜ください）', fc: '#80・#93', file: '14_Stage14/Stage14-Lesson2.html', core: '主語はいつも【相手（お客様・社長）】！特別動詞5個＋「お＋ます形＋になる」で9割カバー。', intro: '「いらっしゃいますか？」「どちらにお住まいですか？」の接客・ビジネス会話から導入。', trap: '自分の行動に尊敬語を使ってしまうミス ➔ 「自分の話には絶対使わない！」を合言葉に。' },
-            { num: 3, name: 'Lesson 3: 謙譲語・丁重語（参る・伺う・申す / お〜する / でございます）', fc: '#80・#93', file: '14_Stage14/Stage14-Lesson3.html', core: '主語はいつも【自分】！自分をペコリと下げて相手を立てる。「拝見する・伺う・お送りする」が最強3語。', intro: '「メールを拝見しました」「明日10時に伺います」の即戦力フレーズをロールプレイ。', trap: '二重敬語（おっしゃられる・ご覧になられる）を避け、シンプルで自然な1段階敬語を意識させる。' },
-            { num: 4, name: 'Lesson 4: ビジネス＆丁寧コミュニケーション総合ロールプレイ ＋ N4完全卒業！', fc: '#80〜#93', file: '14_Stage14/Stage14-Lesson4.html', core: '電話・メール・訪問・お断りまで、尊敬語と謙譲語を会話の中でリアルタイムに切り替える実践回！', intro: '受付・会議室案内・日程調整のミニロールプレイで「相手＝尊敬／自分＝謙譲」を体感。', trap: '「了解しました」は上司NG ➔ 「承知いたしました／かしこまりました」へ即言い換え。' },
-            { num: 5, name: 'Lesson 5: N4総復習①：暮らし・仕事・社会・気持ち語彙ブースト', fc: '#84〜#91', file: '14_Stage14/Stage14-Lesson5.html', core: 'N4必須の暮らし・仕事・社会・感情語彙をリアルな会話トピックの中でアウトプット定着！', intro: '生徒の最近の仕事や休日の出来事をN4語彙3つ以上使って話してもらう。', trap: '似ている語彙のコロケーション（経験をする／相談に乗る／間に合う）を例文でセット定着。' },
-            { num: 6, name: 'Lesson 6: N4総復習②：必須動詞・形容詞・副詞ブースト＆文法横断ドリル', fc: '#81〜#95', file: '14_Stage14/Stage14-Lesson6.html', core: '受身・使役・条件4種・授受・自他動詞をごちゃ混ぜで瞬時に使い分ける横断トレーニング！', intro: '同じ場面を「丁寧／普通／受身／使役」で言い換えるスピード変換ゲーム。', trap: '条件4種（と・たら・なら・ば）と自他動詞の助詞（が vs を）の最終弱点チェック。' },
-            { num: 7, name: 'Lesson 7: N4完全卒業テスト＆総合実戦ロールプレイ（全2,217語完全制覇！）', fc: '#81〜#96', file: '14_Stage14/Stage14-Lesson7.html', core: '全78課・2,217語の集大成！旅行・生活・職場・自由会話まで自信を持って話せる卒業ステージ！', intro: 'Pre-Stageからここまで到達した成長を一緒に称えてから、総合ロールプレイに挑戦！', trap: '細かいミスより「止まらず言い換えて伝え切る力」を最大評価してN3ステップへ繋ぐ。' }
-          ]
-        }
-      ];
+      // 旧ティーチング台本は全面作り直し中のため完全撤去・非公開化 (FIX-276)
+      const CURRICULUM_SCRIPTS = [];
 
       let currentFilter = 'all'; // 'all' | 'green'
       let showPins = false;
@@ -1163,9 +1005,8 @@
         }
       }
 
-      // ---- Compact Script Popup Mode (?mode=script_popup) ----
+      // ---- Compact Script Popup Mode (?mode=script_popup) — Retired (FIX-276) ----
       function renderScriptPopupMode() {
-        document.body.classList.add('script-popup-mode');
         const lockEl = document.getElementById('teacher-lock-screen');
         const mainEl = document.getElementById('teacher-dashboard-content');
         const popEl = document.getElementById('script-popup-container');
@@ -1179,66 +1020,18 @@
 
         if (lockEl) lockEl.style.display = 'none';
         if (mainEl) mainEl.style.display = 'none';
-        if (popEl) popEl.style.display = 'block';
-
-        const stageParam = parseInt(getQueryParam('stage') || '1', 10);
-        const lessonParam = parseInt(getQueryParam('lesson') || '1', 10);
-        const stageObj = CURRICULUM_SCRIPTS.find(s => s.stageNum === stageParam) || CURRICULUM_SCRIPTS[1];
-        const lessonObj = (stageObj.lessons || []).find(l => l.num === lessonParam) || stageObj.lessons[0];
-
-        const curStudent = (window.AppAuth && window.AppAuth.getCurrentStudent) ? window.AppAuth.getCurrentStudent() : null;
-        const activeSid = (curStudent && curStudent.id !== 'haku' && curStudent.id !== 'admin') ? curStudent.id : '';
-        const noteObj = activeSid ? window.AppAuth.getTeacherStudentNote(activeSid) : null;
-
-        popEl.innerHTML = `
-          <div class="popup-banner">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-              <span style="font-size:0.74rem; font-weight:900; background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:999px;">🔒 講師専用カンペ（画面共有しない別窓）</span>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                ${stageObj.hasFullScript ? `<a href="${escapeHtml(stageObj.hasFullScript)}" style="background:#FEF08A; color:#78350F; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:800; text-decoration:none;">📘 詳細フル台本を開く</a>` : ''}
-                <a href="teacher_dashboard.html?tab=scripts" style="background:rgba(255,255,255,0.18); color:#FFFFFF; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:800; text-decoration:none;">全ステージ一覧へ</a>
-              </div>
+        if (popEl) {
+          popEl.style.display = 'block';
+          popEl.innerHTML = `
+            <div class="panel-card" style="text-align:center; padding:32px 24px;">
+              <h2 class="panel-title" style="justify-content:center;">先生用ティーチング台本は現在非公開です</h2>
+              <p style="margin:0 0 18px; font-size:0.86rem; color:var(--muted); line-height:1.65;">
+                旧台本は全面作り直しのためすべて削除・非公開化しました。
+              </p>
+              <a href="teacher_dashboard.html" class="btn-primary">ダッシュボードに戻る</a>
             </div>
-            <h1 style="margin:0; font-size:1.15rem; font-weight:900;">${escapeHtml(stageObj.code)} — ${escapeHtml(lessonObj.name)}</h1>
-            <div style="margin-top:6px; font-size:0.8rem; opacity:0.92;">
-              🃏 連動フラッシュカード：<strong>${escapeHtml(lessonObj.fc)}</strong>
-              ${activeSid ? ` ｜ 🎓 授業中の生徒：<strong>${escapeHtml(curStudent.name)} (${escapeHtml(activeSid)})</strong>` : ''}
-            </div>
-          </div>
-
-          <div class="script-step-box">
-            <h3>💡 ① まず先生が1秒で掴む「ひとことコアイメージ」</h3>
-            <p style="font-size:0.96rem; font-weight:800; color:#0F2942;">${escapeHtml(lessonObj.core)}</p>
-          </div>
-
-          <div class="script-step-box">
-            <h3>🎬 ② 最初の30秒（場面・ジェスチャー導入）</h3>
-            <p>${escapeHtml(lessonObj.intro)}</p>
-            <p style="color:#475569; font-size:0.82rem;">※ 文法用語から入らず、まず上のミニ場面を見せて「あ、こういう時に言うんだ！」と直感で掴ませます。</p>
-          </div>
-
-          <div class="script-step-box">
-            <h3>🗣️ ③ 説明のあとの「3ステップ口慣らし」</h3>
-            <ol style="margin:4px 0 0 18px; padding:0;">
-              <li><strong>リピート（まね）</strong>：テキストの重要例文を2〜3個だけ声に出してマネしてもらう。</li>
-              <li><strong>入れ替え（1単語チェンジ）</strong>：名詞や動詞を1つだけ生徒の好きなものに変えて言ってもらう。</li>
-              <li><strong>自分の話（パーソナライズ）</strong>：「〇〇さんはどうですか？」と生徒自身のリアルな話で1文作ってもらう。</li>
-            </ol>
-          </div>
-
-          <div class="script-step-box" style="border-left-color:#D97706; border-color:#FDE68A; background:#FFFDF5;">
-            <h3 style="color:#92400E;">⚠️ ④ 生徒がつまずきやすい罠 ＆ 優しい切り返し</h3>
-            <p>${escapeHtml(lessonObj.trap)}</p>
-          </div>
-
-          ${activeSid ? `
-            <div class="script-step-box" style="border-left-color:#2563EB; border-color:#BFDBFE;">
-              <h3 style="color:#1E3A8A;">📝 ${escapeHtml(curStudent.name)} さんの授業メモ（リアルタイム保存）</h3>
-              <textarea id="popup-student-memo" class="memo-input" placeholder="つまずいた点や次回の宿題メモをすぐ記録できます..." oninput="savePopupStudentMemo('${escapeHtml(activeSid)}', this.value)">${escapeHtml(noteObj ? noteObj.memo : '')}</textarea>
-              <div id="popup-memo-saved" class="memo-saved-tag">✓ 自動保存しました</div>
-            </div>
-          ` : ''}
-        `;
+          `;
+        }
       }
 
       window.savePopupStudentMemo = function (sid, val) {
@@ -1330,17 +1123,17 @@
         renderStudentsGrid();
         renderSubmissionsTray();
         populateQuickHwStudents(students);
-        renderScriptsLibrary();
         renderAutoDictList();
       }
 
       window.switchDashTab = function (tabName) {
-        activeTab = tabName;
-        ['students', 'submissions', 'scripts', 'tools'].forEach(t => {
+        const safeTab = ['students', 'submissions', 'tools'].includes(tabName) ? tabName : 'students';
+        activeTab = safeTab;
+        ['students', 'submissions', 'tools'].forEach(t => {
           const btn = document.getElementById('dash-tab-' + t);
           const panel = document.getElementById('dash-panel-' + t);
-          if (btn) btn.classList.toggle('active', t === tabName);
-          if (panel) panel.classList.toggle('active', t === tabName);
+          if (btn) btn.classList.toggle('active', t === safeTab);
+          if (panel) panel.classList.toggle('active', t === safeTab);
         });
       };
 
@@ -1690,53 +1483,9 @@
         }
       };
 
-      // ---- TAB 3: Scripts Library ----
-      function renderScriptsLibrary() {
-        const wrap = document.getElementById('scripts-library-container');
-        if (!wrap) return;
-        const openStageParam = parseInt(getQueryParam('stage') || '1', 10);
-
-        wrap.innerHTML = CURRICULUM_SCRIPTS.map(st => `
-          <div class="stage-acc ${st.stageNum === openStageParam || st.stageNum === 5 ? 'open' : ''}" id="script-acc-${st.stageNum}">
-            <div class="stage-acc-head" onclick="this.parentElement.classList.toggle('open')">
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <span class="student-id-pill" style="background:#0F2942; color:#FFFFFF;">${escapeHtml(st.code)}</span>
-                <span>${escapeHtml(st.title)}</span>
-                ${st.hasFullScript ? '<span class="green-badge" style="padding:2px 9px; font-size:0.72rem;">詳細フル台本あり</span>' : ''}
-              </div>
-              <span style="font-size:0.82rem; color:var(--muted);">▼ 開閉</span>
-            </div>
-            <div class="stage-acc-body">
-              ${st.lessons.map(ls => `
-                <div class="lesson-script-row">
-                  <div style="min-width:0; flex:1;">
-                    <div style="font-weight:800; color:var(--navy); font-size:0.9rem;">${escapeHtml(ls.name)}</div>
-                    <div style="font-size:0.8rem; color:#0F766E; margin-top:2px;">💡 コア：${escapeHtml(ls.core)}</div>
-                    <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">🃏 連動フラッシュカード：${escapeHtml(ls.fc)}</div>
-                  </div>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button type="button" class="act-btn primary" onclick="openScriptPopupWindow(${st.stageNum}, ${ls.num})">
-                      🔒 カンペを別窓で開く
-                    </button>
-                    ${st.hasFullScript ? `
-                      <button type="button" class="act-btn green" onclick="window.open('${escapeHtml(st.hasFullScript)}', 'haku_teacher_script_full', 'width=920,height=820,noopener,noreferrer')">
-                        📘 詳細フル台本（別窓）
-                      </button>
-                    ` : ''}
-                    <a href="${escapeHtml(ls.file)}" target="_blank" rel="noopener noreferrer" class="act-btn">
-                      📄 テキスト
-                    </a>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `).join('');
-      }
-
-      window.openScriptPopupWindow = function (stageNum, lessonNum) {
-        const url = `teacher_dashboard.html?mode=script_popup&stage=${encodeURIComponent(stageNum)}&lesson=${encodeURIComponent(lessonNum)}`;
-        window.open(url, 'haku_teacher_script_popup', 'width=760,height=840,noopener,noreferrer');
+      // ---- TAB 3: Scripts Library Retired (FIX-276) ----
+      window.openScriptPopupWindow = function () {
+        return false;
       };
 
       // ---- TAB 4: Auto-Growing Dictionary Manager ----

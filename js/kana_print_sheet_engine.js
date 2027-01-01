@@ -804,7 +804,7 @@
 
         const btn = document.getElementById("btn-download-pdf");
         const origText = btn ? btn.innerHTML : "";
-        if (btn) btn.innerHTML = "PDF生成中...";
+        if (btn) btn.innerHTML = "Generating PDF...";
 
         const opt = {
           margin: [8, 10, 8, 10],

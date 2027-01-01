@@ -1,7 +1,7 @@
 {
   "version": "2027-01-01",
-  "min_protected_fixes": 279,
-  "min_regression_checks": 292,
+  "min_protected_fixes": 280,
+  "min_regression_checks": 293,
   "growth_policy": "過去の回帰テスト項目・保護台帳の減少（削除）は永久禁止。新機能・バグ修正・重要ロジック変更時は独立した新チェック(+1項目)と新FIX-0XXを追記して引き上げる。色・余白・文言など細かなUI微調整時は既存チェックの最新化または現行件数維持（減少なし）を許可し、普段の開発・コミットは --fast（全静的＋コアChrome並列10本＋変更関連E2E並列）、公開前・Push前は --full（全Chrome E2E完全並列）で検証する。",
   "description": "ユーザーがこれまでに確認・修正依頼した全項目を永久保護するためのマスター台帳。今後新しい修正を行うたびにここへ追記し、scripts/verify_all_regressions.py で毎回自動検証する。",
   "protected_fixes": [
@@ -1678,6 +1678,12 @@
       "category": "先生ハブKPI(STUDENTS→生徒一覧[3ボタン撤去・行クリック詳細直行] / HOMEWORK→提出宿題一覧)案A実装＋授業ページ宿題一覧(案1×カラー②ライトアイスブルー×左太線なし×完了スリム履歴)刷新",
       "requirement": "①mypage.html(TeacherMypageHub)およびapp.html(DpTeacherMypageHub)の先生ダッシュボード上部KPIカード『STUDENTS』(#mp-th-kpi-students/#dp-th-kpi-students)と『HOMEWORK』(#mp-th-kpi-homework/#dp-th-kpi-homework)を案A(ハブ内ビュー切替・左レール連動・スマホホーム内切替)でクリック可能にすること。②生徒一覧(#mp-th-students-card/#dp-th-students-card)は『授業ノート』『単語』『詳細』の3ボタンを一切置かず、生徒行(.th-stu-row/.dpth-stu-row)クリックで直接その生徒の詳細画面へ遷移し、検索・フィルタ(表示中/提出あり/オンライン/非表示/すべて)を備えること。③提出された宿題・日記一覧(#mp-th-homework-card/#dp-th-homework-card)は全生徒の未確認/確認済み宿題・日記を新着順/生徒別切替・種別フィルタで一覧表示し、『赤ペン添削へ』/『宿題を開く』直通遷移とワンクリック『確認済』更新を備えること。④js/lesson_hub.js(＋public同期)の『Homework & Diary』宿題一覧を案1(TO DOカード×折りたたみ可能な完了済みスリム1行履歴)へ刷新し、TO DOカードから左横の太い線を撤去した1px均一#CEDEF2枠＋カラー②ライトアイスブルー(#EAF3FA背景/#B6D5EE枠/#1E5280文字)のメインボタン＆白枠セカンダリボタンを採用し、タブの紛らわしい(0)表記をステータスバッジへ改善すること",
       "automated_check": "verify_all_regressions.py:G263 (Static/Mirror Audit of mypage.html, app.html/public/📱, js/lesson_hub.js + PC 1280px & Mobile 390px Real Chrome E2E across app.html Teacher Hub, mypage.html Teacher Hub, and mypage.html Lesson Homework verifying clickable STUDENTS/HOMEWORK KPI cards, student rows with zero nested 3 buttons jumping directly to student detail, homework submission list student-grouping & live check-off, and Lesson Homework Plan 1 Color ② Airy Ice Blue buttons with 1px uniform #CEDEF2 border, collapsible slim completed rows, and 0px overflow)"
+    },
+    {
+      "id": "FIX-280",
+      "category": "書き取り・毎日漢字クイズ全バグ修正（覚えた永続保存・実日数表示・英語UI統一・R2/不気味ボイス除外TTS・かな進捗永続保存）＆先生用旧台本全削除・完全非公開化",
+      "requirement": "①js/kanji_engine.js(+public/)で毎日漢字クイズの「覚えた」判定をWritingResume.masteredByKeyへ生徒ID別に永続保存し再訪時✓習得済表示＆レベル別習得数表示を行うこと。②完了メッセージのハードコード「全30日分」を撤廃し各レベルの実際の日数(days.length)を日英対応で表示すること。③isWritingUiEn()により英語モードのボタン/ラベル/PDF生成中表示を統一し、js/kana_print_sheet_engine.jsの'PDF生成中...'も'Generating PDF...'へ修正すること。④js/kanji_engine.jsのwindow.playGoogleTTSでgoogle_tts_engine.js(R2+Workers自動キャッシュ)を最優先継承し、単独実行時もR2優先・<rt>事前除去・3.5秒タイムアウト・macOS不気味ボイス完全除外を行うこと。⑤app.html(+public/+📱)のKanaWritingQuizで解答・現在位置の生徒別永続保存＆resume復元とtoggleSettings()の正常トグルを実装すること。⑥05_Stage5/Stage5_Teacher_Scripts.htmlをリポジトリから完全削除し、app.htmlおよびteacher_dashboard.htmlから旧ティーチング台本データ・リンク・ボタン・ポップアップ表示をすべて撤去して完全非公開化すること",
+      "automated_check": "verify_all_regressions.py:G264 (Static/Mirror Audit confirming Stage5_Teacher_Scripts.html deletion & zero script leaks in app.html/teacher_dashboard.html + Real Chrome E2E verifying 404 on Stage5_Teacher_Scripts.html, EN UI & Learned persistence & dynamic real-days completion on MainichiKanjiQuiz, KanaWritingQuiz answer persistence & toggleSettings, and retired notice on teacher_dashboard.html?mode=script_popup)"
     }
   ]
 }

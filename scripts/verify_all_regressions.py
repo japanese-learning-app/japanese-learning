@@ -1893,9 +1893,11 @@ window.addEventListener('load', function() {
         for _secret in [_LEGACY_TEACHER_TEST_CODE, _LEGACY_TEACHER_ALT_TEST_CODE]:
             if _secret in _td_r:
                 g10_issues.append(f"teacher_dashboard.html に管理者パスコード({_secret})が露出しています")
-        for _req_td in ['teacher-lock-screen', 'teacher-dashboard-content', 'data-green-submission-badge', 'saveStudentNoteField', 'openScriptPopupWindow']:
+        for _req_td in ['teacher-lock-screen', 'teacher-dashboard-content', 'data-green-submission-badge', 'saveStudentNoteField']:
             if _req_td not in _td_r:
                 g10_issues.append(f"teacher_dashboard.html に必須要素 '{_req_td}' が欠落しています")
+        if 'Stage5_Teacher_Scripts.html' in _td_r:
+            g10_issues.append("teacher_dashboard.html に削除済みの旧台本リンクが残存しています")
     for _auth_rel10 in ['auth.js', 'public/auth.js']:
         with open(os.path.join(REPO_ROOT, _auth_rel10), 'r', encoding='utf-8') as _af10:
             _at10 = _af10.read()
@@ -1909,9 +1911,8 @@ window.addEventListener('load', function() {
     for _app_rel10 in ['app.html', 'public/app.html']:
         with open(os.path.join(REPO_ROOT, _app_rel10), 'r', encoding='utf-8') as _apf10:
             _apt10 = _apf10.read()
-        for _req_ap in ['lesson-viewer-script-btn', 'openCurrentLessonScriptWindow']:
-            if _req_ap not in _apt10:
-                g10_issues.append(f"{_app_rel10} に先生専用別窓台本ボタン '{_req_ap}' が欠落しています")
+        if 'Stage5_Teacher_Scripts.html' in _apt10 or 'id="lesson-viewer-script-btn"' in _apt10:
+            g10_issues.append(f"{_app_rel10} に削除対象の旧先生用台本ボタン/リンクが残存しています")
     if args.mode != 'static' and CHROME_BIN:
         if _g10_e2e_err or not _g10_e2e_td:
             g10_issues.append(f"実Chrome E2E (teacher_dashboard.html) 失敗: {_g10_e2e_err}")
@@ -29128,7 +29129,7 @@ import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
     for _t in ('14_Stage14/Stage14-Lesson7.html', '00_Pre-Stage/PreStage_BasicRules.html', 'haku_teacher_recent_students_v1', "params.get('studio') === '1'"):
         if _t not in _mp256:
             g256_issues.append(f"mypage.html にA-7/A-11必須要素 '{_t}' が欠落")
-    for _t in ('Stage 13', 'Stage 14', 'haku_lesson_hub_hidden_v2_', 'getCloudSubmissionsMap', 'td-modern-hub-banner', 'getLocalTodayIso'):
+    for _t in ('haku_lesson_hub_hidden_v2_', 'getCloudSubmissionsMap', 'td-modern-hub-banner', 'getLocalTodayIso'):
         if _t not in _td256:
             g256_issues.append(f"teacher_dashboard.html にA-8必須要素 '{_t}' が欠落")
     if 'showToast(' in _td256:
@@ -29261,11 +29262,11 @@ import { runTabitoV2WorkerTests } from '/scripts/test_tabito_v2_worker.mjs';
     };
     fApp.remove();
 
-    // 4) teacher_dashboard.html Stage 14-4 script popup (A-8)
+    // 4) teacher_dashboard.html retired script popup check (A-8 -> FIX-276 scripts retired)
     const fTd = await loadFrame('/teacher_dashboard.html?mode=script_popup&stage=14&lesson=4');
     const tdTxt = (fTd.contentDocument.getElementById('script-popup-container') || {}).textContent || '';
     results.a8_td = {
-      ok: tdTxt.includes('Stage 14') && tdTxt.includes('ロールプレイ'),
+      ok: tdTxt.includes('非公開') && !tdTxt.includes('コアイメージ'),
       snippet: tdTxt.slice(0, 140)
     };
     fTd.remove();
@@ -29807,6 +29808,175 @@ function loadFrame(src, w, h) {
         fail("G259: 自動テスト盲点根治（生徒実カウント・エリア判定4バグ・全13タグ到達・CI対応・平文パスワード除去・pre-commit拡張・JLPT模試カバー）(FIX-275)", "; ".join(g259_issues[:5]))
     else:
         ok(f"G259: 自動テスト盲点根治（生徒17名JSC実カウント＋移行JSON40本検証・_files_to_areas全{len(_all_reg_tags259)}タグ100%到達・00_Pre-Stage/fc_langs/keigo/migrated対応・平文パスワード0件・CI Chrome自動検出・pre-commit JSON検知・JLPT模試5頁ミラー保護）OK (FIX-275)")
+
+    # -----------------------------------------------------------------
+    # [G264] 書き取り・毎日漢字クイズ全バグ修正（覚えた永続保存・実日数表示・英語UI統一・R2/不気味ボイス除外TTS・かな進捗保存＆toggleSettings）＆先生用旧台本全削除・完全非公開化 実Chrome E2E (FIX-280)
+    # -----------------------------------------------------------------
+    g264_issues = []
+    for _p264a, _p264b in (
+        ('js/kanji_engine.js', 'public/js/kanji_engine.js'),
+        ('js/kana_print_sheet_engine.js', 'public/js/kana_print_sheet_engine.js'),
+        ('app.html', 'public/app.html'),
+        ('app.html', '📱_日本語学習アプリ.html'),
+        ('teacher_dashboard.html', 'public/teacher_dashboard.html'),
+    ):
+        if read_text(_p264a) != read_text(_p264b):
+            g264_issues.append(f"ミラー不一致: {_p264a} != {_p264b}")
+
+    # Teacher scripts completely deleted / retired
+    for _del264 in ('05_Stage5/Stage5_Teacher_Scripts.html', 'public/05_Stage5/Stage5_Teacher_Scripts.html'):
+        if os.path.exists(os.path.join(REPO_ROOT, _del264)):
+            g264_issues.append(f"削除対象の先生用台本ファイルが残存: {_del264}")
+    _ap264 = read_text('app.html')
+    _td264 = read_text('teacher_dashboard.html')
+    for _ban264 in ('Stage5_Teacher_Scripts.html', 'id="lesson-viewer-script-btn"', '先生用ティーチング台本ライブラリ'):
+        if _ban264 in _ap264:
+            g264_issues.append(f"app.html に削除対象の旧台本要素 '{_ban264}' が残存")
+    for _ban264 in ('Stage5_Teacher_Scripts.html', 'id="dash-tab-scripts"', 'id="dash-panel-scripts"', 'id="scripts-library-container"'):
+        if _ban264 in _td264:
+            g264_issues.append(f"teacher_dashboard.html に削除対象の旧台本要素 '{_ban264}' が残存")
+    if 'const CURRICULUM_SCRIPTS = [];' not in _td264:
+        g264_issues.append("teacher_dashboard.html の CURRICULUM_SCRIPTS が空配列化されていません")
+
+    # Kanji/Kana engine fixes
+    _ke264 = read_text('js/kanji_engine.js')
+    for _req264 in ('isWritingUiEn', 'masteredByKey', 'isQuizQuestionMastered', 'getQuizMasteredCount', '_KANJI_CREEPY_VOICES', 'getR2OfficialTtsUrl', '_prevKanjiPlayGoogleTTS'):
+        if _req264 not in _ke264:
+            g264_issues.append(f"js/kanji_engine.js に必須修正要素 '{_req264}' が欠落")
+    if '全30日分' in _ke264:
+        g264_issues.append("js/kanji_engine.js にハードコード '全30日分' が残存しています")
+    _kp264 = read_text('js/kana_print_sheet_engine.js')
+    if 'PDF生成中...' in _kp264 or 'Generating PDF...' not in _kp264:
+        g264_issues.append("js/kana_print_sheet_engine.js の 'PDF生成中...' が英語化されていません")
+    for _req264 in ('_persistKanaQuizState', 'this.settingsOpen = !this.settingsOpen'):
+        if _req264 not in _ap264:
+            g264_issues.append(f"app.html の KanaWritingQuiz に必須修正要素 '{_req264}' が欠落")
+
+    def _e2e_run_G264(g264_issues=g264_issues):
+        import http.server as _hs264, threading as _th264, html as _html264
+        class _G264Handler(_hs264.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=REPO_ROOT, **kw)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if self.path.split('?')[0] == '/__g264_e2e.html':
+                    body = """<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"></head><body>
+<div id="__g264_out__"></div>
+<script>
+window.__E2E_BLOCK_FIRESTORE__ = true;
+function loadFrame(src) {
+  return new Promise((resolve, reject) => {
+    const f = document.createElement('iframe');
+    f.style.cssText = 'position:fixed;left:0;top:0;width:1280px;height:900px;border:0;';
+    f.src = src;
+    f.onload = () => setTimeout(() => resolve(f), 600);
+    f.onerror = reject;
+    document.body.appendChild(f);
+  });
+}
+(async () => {
+  const results = {};
+  try {
+    // 1) Verify Stage5_Teacher_Scripts.html returns 404
+    const scResp = await fetch('/05_Stage5/Stage5_Teacher_Scripts.html');
+    results.scriptFile404 = { ok: scResp.status === 404, status: scResp.status };
+
+    // 2) app.html: Kanji Daily Quiz (EN UI, Learned persistence, real days count) + KanaWritingQuiz persistence & toggleSettings
+    localStorage.clear();
+    localStorage.setItem('haku_ui_lang', 'en');
+    localStorage.setItem('haku_current_student_id', '0020');
+    const fApp = await loadFrame('/app.html');
+    const aw = fApp.contentWindow, ad = fApp.contentDocument;
+    if (typeof aw.dpSetLang === 'function') aw.dpSetLang('en', { persist: true });
+    // Ensure MainichiKanjiQuiz uses N5
+    const daysN5 = (aw.JLPT_DAILY_KANJI_DATA && aw.JLPT_DAILY_KANJI_DATA.N5 && aw.JLPT_DAILY_KANJI_DATA.N5.days) || [];
+    aw.MainichiKanjiQuiz.init('mainichi-quiz-card', 'N5', 1);
+    const ansBtnTxt = ((ad.getElementById('mainichi-btn-answer') || {}).textContent || '').trim();
+    const okBtnTxt = ((ad.querySelector('.btn-check-ok') || {}).textContent || '').trim();
+    aw.MainichiKanjiQuiz.mark(true);
+    const masteredAfter = aw.WritingResume.isQuizQuestionMastered('N5', 1, 0);
+    const masteredCnt = aw.WritingResume.getQuizMasteredCount('N5');
+    aw.MainichiKanjiQuiz.prev();
+    const hasMasteredPill = !!ad.getElementById('mainichi-mastered-pill');
+    // Jump to very last day & last question of N5 -> verify real days count (NOT 30)
+    const lastDayNum = daysN5.length;
+    aw.MainichiKanjiQuiz.setDay(lastDayNum);
+    const lastQs = aw.MainichiKanjiQuiz.getCurrentDayQuestions();
+    aw.MainichiKanjiQuiz.currentIndexInDay = Math.max(0, lastQs.length - 1);
+    aw.MainichiKanjiQuiz.next();
+    const finishMsg = (ad.getElementById('mainichi-toast-msg') || {}).textContent || '';
+    const realDaysOk = lastDayNum > 0 && lastDayNum !== 30 && finishMsg.includes(String(lastDayNum)) && !finishMsg.includes('30日');
+
+    // KanaWritingQuiz persistence & toggleSettings
+    aw.KanaWritingQuiz.init('kana-quiz-container');
+    aw.KanaWritingQuiz.mark(true);
+    const beforeReinitIdx = aw.KanaWritingQuiz.currentIndex;
+    aw.KanaWritingQuiz.init('kana-quiz-container', { resume: true });
+    const kanaRestoredOk = aw.KanaWritingQuiz.currentIndex === beforeReinitIdx && aw.KanaWritingQuiz.answers[0] === true;
+    const prevOpen = aw.KanaWritingQuiz.settingsOpen;
+    aw.KanaWritingQuiz.toggleSettings();
+    const toggledOk = aw.KanaWritingQuiz.settingsOpen === !prevOpen;
+    aw.KanaWritingQuiz.toggleSettings();
+
+    results.writing = {
+      ok: ansBtnTxt === 'Show Answer' && okBtnTxt === 'Learned' && masteredAfter && masteredCnt >= 1 && hasMasteredPill && realDaysOk && kanaRestoredOk && toggledOk,
+      ansBtnTxt, okBtnTxt, masteredAfter, masteredCnt, hasMasteredPill, lastDayNum, finishMsg, kanaRestoredOk, toggledOk
+    };
+    fApp.remove();
+
+    // 3) teacher_dashboard.html?mode=script_popup -> retired notice & zero old script content
+    localStorage.setItem('haku_teacher_session', 'true');
+    const fTd = await loadFrame('/teacher_dashboard.html?mode=script_popup&stage=5&lesson=1');
+    const tdTxt = (fTd.contentDocument.getElementById('script-popup-container') || {}).textContent || '';
+    results.tdRetired = {
+      ok: tdTxt.includes('非公開') && !tdTxt.includes('コアイメージ') && !tdTxt.includes('詳細フル台本'),
+      snippet: tdTxt.slice(0, 120)
+    };
+    fTd.remove();
+
+    const ok = !!(results.scriptFile404.ok && results.writing.ok && results.tdRetired.ok);
+    document.getElementById('__g264_out__').textContent = JSON.stringify({ ok, results });
+  } catch (e) {
+    document.getElementById('__g264_out__').textContent = JSON.stringify({ ok: false, err: String(e && (e.stack || e.message || e)), results });
+  }
+})();
+</script></body></html>""".encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                super().do_GET()
+
+        _srv264 = _hs264.ThreadingHTTPServer(('127.0.0.1', 0), _G264Handler)
+        _port264 = _srv264.server_address[1]
+        _th264.Thread(target=_srv264.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory(prefix='chrome_g264_') as _pd264:
+                _r264 = subprocess.run(
+                    [CHROME_BIN, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                     '--window-size=1360,900',
+                     '--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1, MAP identitytoolkit.googleapis.com 127.0.0.1, MAP securetoken.googleapis.com 127.0.0.1',
+                     f'--user-data-dir={_pd264}', '--virtual-time-budget=12000', '--dump-dom',
+                     f'http://127.0.0.1:{_port264}/__g264_e2e.html'],
+                    capture_output=True, text=True, timeout=60
+                )
+            _m264 = re.search(r'<div id="__g264_out__">([\s\S]*?)</div>', _r264.stdout)
+            _res264 = json.loads(_html264.unescape(_m264.group(1))) if _m264 else None
+            if not _res264 or not _res264.get('ok'):
+                g264_issues.append(f"実Chrome E2E G264 失敗: {_res264}")
+        finally:
+            _srv264.shutdown()
+
+    _register_g_e2e(
+        'G264', tags=('portal', 'teacher'),
+        hints=('js/kanji_engine.js', 'js/kana_print_sheet_engine.js', 'app.html', 'teacher_dashboard.html'),
+        issues=g264_issues, run_fn=_e2e_run_G264,
+        only_if_static_ok=True,
+        fail_fn=lambda g264_issues=g264_issues: fail("G264: 書き取り・毎日漢字クイズ全バグ修正＆旧先生用台本全削除・完全非公開化 実Chrome E2E (FIX-280)", "; ".join(g264_issues[:5])),
+        ok_fn=lambda: ok("G264: 書き取り・毎日漢字クイズ全バグ修正(覚えた永続保存・実日数表示・英語UI統一・R2/不気味ボイス除外TTS・かな進捗保存＆toggleSettings)＆旧先生用台本全削除・完全非公開化(404＆非公開表示) 実Chrome E2E OK (FIX-280)"),
+    )
 
     # -----------------------------------------------------------------
     # [G260] 生徒向け公開範囲制御（ビジネス敬語を生徒非公開・JLPTはフラッシュカードと文法テキストのみ公開・全26非公開ページZero-FOUCアクセスガード・先生限定解放）＋実Chrome E2E (FIX-276)

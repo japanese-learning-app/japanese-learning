@@ -10602,21 +10602,18 @@ body.dp-teacher-hub-fullbleed .dpth-main {
           </div>
         </div>
 
-        <!-- 2. 右上：先生用ティーチング台本ライブラリ -->
+        <!-- 2. 右上：先生用 教材クイックリンク（旧台本は全面作り直し中のため撤去・FIX-276） -->
         <div class="dp-box" style="padding:20px 22px; display:flex; flex-direction:column; gap:12px;">
           <div style="display:flex; align-items:center; gap:10px;">
             <span class="dp-cat-icon" style="background:#E6F6F5; color:#0F766E;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             </span>
             <div>
-              <div style="font-size:0.96rem; font-weight:800; color:#1E1F26;">先生用ティーチング台本ライブラリ</div>
-              <div style="font-size:0.73rem; color:#4D648D;">日英の直感解説・比喩・25分/50分進行を1クリック表示</div>
+              <div style="font-size:0.96rem; font-weight:800; color:#1E1F26;">教材クイックリンク</div>
+              <div style="font-size:0.73rem; color:#4D648D;">レベル別レッスン・ビジネス敬語へ1クリック移動（※先生用台本は作り直し中のため非公開）</div>
             </div>
           </div>
           <div style="display:flex; flex-direction:column; gap:7px;">
-            <a href="05_Stage5/Stage5_Teacher_Scripts.html" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border:1px solid #D9DFEA; border-radius:9px; background:#FAFBFD; text-decoration:none; color:#1E1F26; font-size:0.8rem; font-weight:700;">
-              <span>Stage 5 ティーチング台本（別タブで開く）</span><span style="color:#283655;">→</span>
-            </a>
             <a href="textbooks.html?cat=basic&lv=n5" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border:1px solid #D9DFEA; border-radius:9px; background:#FAFBFD; text-decoration:none; color:#1E1F26; font-size:0.8rem; font-weight:700;">
               <span>初級 N5 教材＆レッスン画面（Pre〜Stage 6）</span><span style="color:#283655;">→</span>
             </a>
@@ -10638,7 +10635,7 @@ body.dp-teacher-hub-fullbleed .dpth-main {
         <div class="dp-box" style="padding:20px 22px; display:flex; flex-direction:column; gap:11px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <div style="font-size:0.94rem; font-weight:800; color:#1E1F26;">★ よく使う教材 ＆ 授業メモ</div>
-            <a href="textbooks.html?cat=daily" style="font-size:0.74rem; font-weight:800; color:#283655; text-decoration:none;">日常会話・旅行から追加 →</a>
+            <a href="textbooks.html" style="font-size:0.74rem; font-weight:800; color:#283655; text-decoration:none;">教材トップを見る →</a>
           </div>
           <div id="dp-teacher-fav-list" style="display:flex; flex-direction:column; gap:6px; font-size:0.78rem;"></div>
           <div style="border-top:1px dashed #D9DFEA; padding-top:9px;">
@@ -11816,9 +11813,6 @@ body.dp-teacher-hub-fullbleed .dpth-main {
         <span id="lesson-viewer-title" style="font-size:0.95rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#FFFFFF;">Textbook</span>
       </div>
       <div class="lesson-viewer-header-right" style="display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;">
-        <button type="button" id="lesson-viewer-script-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#ECFDF5; color:#065F46; border-color:#6EE7B7;" onclick="openCurrentLessonScriptWindow()" title="この課の先生用カンペ・教え方台本を画面共有しない別ウィンドウで開きます（先生のみ表示）">
-          📖 台本（別窓）
-        </button>
         <button type="button" id="lesson-viewer-split-wb-btn" data-teacher-display="inline-flex" class="lesson-viewer-ctrl-btn teacher-only-lesson-hub teacher-strict-only" style="display:none; background:#FEF3C7; color:#92400E; border-color:#FDE68A;" onclick="toggleLessonViewerSplitBoard()" title="左にテキスト、右にペンタブ黒板を並べて板書します（先生ログイン中のみ表示）">
           🖊️ 横並び板書
         </button>
@@ -12569,8 +12563,8 @@ body.dp-teacher-hub-fullbleed .dpth-main {
 <script src="database/kanji_writing_quiz_data.js?v=6220171290" defer></script>
 <script src="database/kanji_daily_quiz_dataset.js?v=5103782970" defer onload="if(window._onKanjiDailyDataReady) window._onKanjiDailyDataReady();"></script>
 <script src="database/jlpt_kanji_data.js?v=1646190656" defer></script>
-<script src="js/kanji_engine.js?v=1390438877" defer></script>
-<script src="js/kana_print_sheet_engine.js?v=2157340192" defer></script>
+<script src="js/kanji_engine.js?v=7110765469" defer></script>
+<script src="js/kana_print_sheet_engine.js?v=5014638470" defer></script>
 
 <script>
 
@@ -15247,8 +15241,8 @@ Advice: Explanation in ${targetLangName} why it is corrected.
   let currentLessonViewerLessonNum = 1;
 
   function openCurrentLessonScriptWindow() {
-    const url = `teacher_dashboard.html?mode=script_popup&stage=${encodeURIComponent(currentLessonViewerStageNum)}&lesson=${encodeURIComponent(currentLessonViewerLessonNum)}`;
-    window.open(url, 'haku_teacher_script_popup', 'width=760,height=840,noopener,noreferrer');
+    // 旧先生用台本は全面作り直し中のため非公開化 (FIX-276)
+    return false;
   }
 
   function syncLessonViewerHeaderFromIframe() {
@@ -18552,9 +18546,40 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     isDrawing: false,
     isCompleted: false,
 
-    init(containerId = 'kana-quiz-container') {
+    init(containerId = 'kana-quiz-container', opts = null) {
       this.containerId = containerId;
+      const saved = (window.WritingResume && window.WritingResume.load().kanaQuiz) || null;
+      const shouldRestore = !!(saved && Array.isArray(saved.questionChars) && saved.questionChars.length > 0 && saved.script === this.currentType && saved.category === this.currentCategory && saved.mode === this.currentMode && Number(saved.extractCount || 10) === Number(this.extractCount || 10) && (!opts || opts.resume !== false));
+      if (shouldRestore) {
+        const poolMap = new Map();
+        KANA_ALL_DATA.filter(x => x.h && x.k && x.cat !== 'blank').forEach(item => {
+          const ch = (this.currentType === 'hiragana') ? item.h : item.k;
+          poolMap.set(ch, { char: ch, romaji: item.r, category: item.cat, h: item.h, k: item.k });
+        });
+        const restored = saved.questionChars.map(ch => poolMap.get(ch)).filter(Boolean);
+        if (restored.length > 0) {
+          this.questions = restored;
+          this.currentIndex = Math.min(Math.max(0, parseInt(saved.currentIndex, 10) || 0), restored.length - 1);
+          this.answers = (saved.answers && typeof saved.answers === 'object') ? { ...saved.answers } : {};
+          this.isAnswerRevealed = false;
+          this.canvasStrokesByBox = [[], []];
+          this.lastTouchedBox = 0;
+          this.isCompleted = !!saved.isCompleted;
+          this.render();
+          return;
+        }
+      }
       this.startQuiz();
+    },
+
+    _persistKanaQuizState() {
+      if (!window.WritingResume) return;
+      window.WritingResume.saveKanaQuiz(this.currentType, this.currentCategory, this.currentMode, this.extractCount, {
+        currentIndex: this.currentIndex,
+        answers: this.answers,
+        questionChars: this.questions.map(q => q.char),
+        isCompleted: this.isCompleted
+      });
     },
 
     startQuiz() {
@@ -18598,6 +18623,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
       this.canvasStrokesByBox = [[], []];
       this.lastTouchedBox = 0;
       this.isCompleted = false;
+      this._persistKanaQuizState();
 
       this.render();
     },
@@ -18691,15 +18717,16 @@ Advice: Explanation in ${targetLangName} why it is corrected.
 
     mark(isCorrect) {
       this.answers[this.currentIndex] = isCorrect;
-      if (window.WritingResume) window.WritingResume.saveKanaQuiz(this.currentType, this.currentCategory, this.currentMode, this.extractCount);
       if (this.currentIndex < this.questions.length - 1) {
         this.currentIndex++;
         this.isAnswerRevealed = false;
         this.canvasStrokesByBox = [[], []];
         this.lastTouchedBox = 0;
+        this._persistKanaQuizState();
         this.render();
       } else {
         this.isCompleted = true;
+        this._persistKanaQuizState();
         this.render();
       }
     },
@@ -18710,6 +18737,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         this.isAnswerRevealed = false;
         this.canvasStrokesByBox = [[], []];
         this.lastTouchedBox = 0;
+        this._persistKanaQuizState();
         this.render();
       }
     },
@@ -18720,9 +18748,11 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         this.isAnswerRevealed = false;
         this.canvasStrokesByBox = [[], []];
         this.lastTouchedBox = 0;
+        this._persistKanaQuizState();
         this.render();
       } else {
         this.isCompleted = true;
+        this._persistKanaQuizState();
         this.render();
       }
     },
@@ -18733,6 +18763,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         this.isAnswerRevealed = false;
         this.canvasStrokesByBox = [[], []];
         this.lastTouchedBox = 0;
+        this._persistKanaQuizState();
         this.render();
       }
     },
@@ -18763,7 +18794,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
     settingsOpen: true,
 
     toggleSettings() {
-      this.settingsOpen = true;
+      this.settingsOpen = !this.settingsOpen;
       this.render();
     },
 
@@ -30427,7 +30458,7 @@ Advice: Explanation in ${targetLangName} why it is corrected.
         ['notifs', '新着通知', ICONS.bell, d.unreadCount > 0 ? `<span class="dpth-badge dpth-b-pink">${d.unreadCount}</span>` : ''],
         ['chat', 'チャット', ICONS.chat, '<span class="dpth-badge dpth-b-gray" style="font-size:10px;padding:1px 6px;">準備中</span>'],
         ['schedule', '予定・フォロー', ICONS.calendar, ''],
-        ['guide', '指導ナビ・台本', ICONS.map, ''],
+        ['guide', '指導ナビ・教材', ICONS.map, ''],
         ['profile', '講師プロフィール', ICONS.user, '<span class="dpth-badge dpth-b-gray" style="font-size:10px;padding:1px 6px;">準備中</span>'],
         ['settings', 'クラウド・設定', ICONS.settings, '']
       ];

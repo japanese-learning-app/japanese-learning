@@ -10,6 +10,20 @@
   const GRID = 109;
   const SPK_LINE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
   const SPK_CIRCLE_STYLE = 'width:32px; height:32px; border-radius:50%; background:#FAFBFD; border:1px solid #DCE2EC; color:#2F4066; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; padding:0;';
+  const _prevKanjiPlayGoogleTTS = (typeof window.playGoogleTTS === 'function') ? window.playGoogleTTS : null;
+
+  function isWritingUiEn() {
+    try {
+      if (typeof window.dpGetLang === 'function') return window.dpGetLang() === 'en';
+      if (window.AppAuth && typeof window.AppAuth.getUiLang === 'function') return window.AppAuth.getUiLang() === 'en';
+      if (localStorage.getItem('haku_teacher_session') === 'true' && localStorage.getItem('haku_teacher_student_view_mode') !== 'true') {
+        return localStorage.getItem('haku_teacher_ui_lang') === 'en';
+      }
+      return localStorage.getItem('haku_ui_lang') !== 'ja';
+    } catch (_) {
+      return false;
+    }
+  }
 
   // ============================================================
   // ライティング進捗・前回の続きからマネージャー (生徒ID別完全分離・FIX-277)
@@ -100,6 +114,8 @@
       dq.day = parseInt(day, 10) || 1;
       dq.indexInDay = Math.max(0, parseInt(indexInDay, 10) || 0);
       if (!dq.solvedByKey || typeof dq.solvedByKey !== 'object') dq.solvedByKey = {};
+      if (!dq.masteredByKey || typeof dq.masteredByKey !== 'object') dq.masteredByKey = {};
+      if (!dq.reviewByKey || typeof dq.reviewByKey !== 'object') dq.reviewByKey = {};
       if (!dq.completedDays || typeof dq.completedDays !== 'object') dq.completedDays = {};
       const key = `${dq.level}_${dq.day}`;
       if (typeof o.markSolvedIdx === 'number' && o.markSolvedIdx >= 0) {
@@ -107,6 +123,18 @@
         const total = parseInt(o.totalQuestions, 10) || 10;
         if (dq.solvedByKey[key].length >= total) {
           dq.completedDays[dq.level] = this._addUnique(dq.completedDays[dq.level], dq.day);
+        }
+      }
+      if (typeof o.markMasteredIdx === 'number' && o.markMasteredIdx >= 0) {
+        dq.masteredByKey[key] = this._addUnique(dq.masteredByKey[key], o.markMasteredIdx);
+        if (Array.isArray(dq.reviewByKey[key])) {
+          dq.reviewByKey[key] = dq.reviewByKey[key].filter(x => x !== o.markMasteredIdx);
+        }
+      }
+      if (typeof o.markReviewIdx === 'number' && o.markReviewIdx >= 0) {
+        dq.reviewByKey[key] = this._addUnique(dq.reviewByKey[key], o.markReviewIdx);
+        if (Array.isArray(dq.masteredByKey[key])) {
+          dq.masteredByKey[key] = dq.masteredByKey[key].filter(x => x !== o.markReviewIdx);
         }
       }
       if (o.markDayComplete) {
@@ -123,6 +151,24 @@
       };
       this.save(data);
       this.renderHomeBanner();
+    },
+
+    isQuizQuestionMastered(level, day, idx) {
+      const dq = this.load().dailyQuiz;
+      const arr = dq && dq.masteredByKey && dq.masteredByKey[`${level}_${day}`];
+      return Array.isArray(arr) && arr.includes(idx);
+    },
+
+    getQuizMasteredCount(level) {
+      const dq = this.load().dailyQuiz;
+      const map = dq && dq.masteredByKey;
+      if (!map || typeof map !== 'object') return 0;
+      const prefix = `${level}_`;
+      let total = 0;
+      Object.keys(map).forEach(k => {
+        if (k.startsWith(prefix) && Array.isArray(map[k])) total += map[k].length;
+      });
+      return total;
     },
 
     saveKana(script, category, char, romaji, markPracticed) {
@@ -149,14 +195,26 @@
       this.renderHomeBanner();
     },
 
-    saveKanaQuiz(script, category, mode, extractCount) {
+    saveKanaQuiz(script, category, mode, extractCount, extra) {
       const data = this.load();
-      data.kanaQuiz = {
+      const prev = (data.kanaQuiz && typeof data.kanaQuiz === 'object') ? data.kanaQuiz : {};
+      const next = {
         script: (script === 'katakana') ? 'katakana' : 'hiragana',
         category: category || 'all',
         mode: mode || 'sequential',
         extractCount: parseInt(extractCount, 10) || 10
       };
+      if (extra && typeof extra === 'object') {
+        if (typeof extra.currentIndex === 'number') next.currentIndex = Math.max(0, extra.currentIndex);
+        if (extra.answers && typeof extra.answers === 'object') next.answers = extra.answers;
+        if (Array.isArray(extra.questionChars)) next.questionChars = extra.questionChars;
+        if (typeof extra.isCompleted === 'boolean') next.isCompleted = extra.isCompleted;
+      } else if (prev.script === next.script && prev.category === next.category && prev.mode === next.mode && prev.extractCount === next.extractCount) {
+        if (typeof prev.currentIndex === 'number') next.currentIndex = prev.currentIndex;
+        if (prev.answers && typeof prev.answers === 'object') next.answers = prev.answers;
+        if (Array.isArray(prev.questionChars)) next.questionChars = prev.questionChars;
+      }
+      data.kanaQuiz = next;
       data.lastActivity = {
         tab: 'kana_quiz',
         script: data.kanaQuiz.script,
@@ -1598,9 +1656,10 @@
 
       const days = this.getDays();
       const questions = this.getCurrentDayQuestions();
+      const isEn = isWritingUiEn();
 
       if (days.length === 0 || questions.length === 0) {
-        container.innerHTML = '<div style="padding:36px; text-align:center; color:#52627A; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:14px;">テストデータを読み込み中です...</div>';
+        container.innerHTML = `<div style="padding:36px; text-align:center; color:#52627A; background:#FFFFFF; border:1px solid #D9DFEA; border-radius:14px;">${isEn ? 'Loading quiz data...' : 'テストデータを読み込み中です...'}</div>`;
         registerDailyDataWaiter(() => this.render());
         return;
       }
@@ -1622,6 +1681,8 @@
       const cleanSent = (q.fullSentence || q.questionSentence.replace(/{|}/g, '')).replace(/[\r\n]+/g, ' ');
       const cleanWord = (q.fullWord || q.kanji || '').replace(/[\r\n]+/g, ' ');
       const isSaved = (typeof UserProgress !== 'undefined' && UserProgress.isVocabSaved) ? UserProgress.isVocabSaved(q.kanji) : false;
+      const isMastered = !!(window.WritingResume && typeof window.WritingResume.isQuizQuestionMastered === 'function' && window.WritingResume.isQuizQuestionMastered(this.currentLevel, this.currentDay, this.currentIndexInDay));
+      const masteredCount = (window.WritingResume && typeof window.WritingResume.getQuizMasteredCount === 'function') ? window.WritingResume.getQuizMasteredCount(this.currentLevel) : 0;
       const kanjiChars = extractKanjiChars(q.kanji || '');
 
       container.innerHTML = `
@@ -1629,8 +1690,8 @@
           <!-- スリム縦インデックス (Day 選択・選択中＝薄イエロー・完了＝丸チェック・途中文字なし) -->
           <div class="mainichi-day-index-sidebar">
             <div class="mainichi-day-sidebar-title">
-              <span>${this.currentLevel} · Day 選択</span>
-              <span style="font-size:0.72rem; color:#8B95A8; font-weight:700;">全${days.length}日</span>
+              <span>${this.currentLevel} · ${isEn ? 'Days' : 'Day 選択'}</span>
+              <span style="font-size:0.72rem; color:#8B95A8; font-weight:700;">${isEn ? `${days.length} Days` : `全${days.length}日`}${masteredCount > 0 ? (isEn ? ` · ✓ ${masteredCount}` : ` · 習得${masteredCount}`) : ''}</span>
             </div>
             <div class="mainichi-day-list" id="mainichi-day-list">
               ${days.map(d => {
@@ -1656,14 +1717,15 @@
               <div class="mainichi-question-row" style="align-items:center; margin-bottom:14px;">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1; flex-wrap:wrap;">
                   <span style="background:#EEF3FA; color:#435E87; font-size:0.76rem; font-weight:800; padding:3px 10px; border-radius:999px; flex-shrink:0;">${this.currentIndexInDay + 1} / ${questions.length}</span>
+                  ${isMastered ? `<span id="mainichi-mastered-pill" style="background:#EDF7F9; color:#0F6B7D; border:1px solid #8ECDD9; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:999px; flex-shrink:0;">${isEn ? '✓ Learned' : '✓ 覚えた'}</span>` : ''}
                   <div class="mainichi-sentence" style="margin:0;">${sentenceHtml}</div>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                  <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanSent)}')" title="問題文を聞く" style="${SPK_CIRCLE_STYLE}">
+                  <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanSent)}')" title="${isEn ? 'Listen to sentence' : '問題文を聞く'}" style="${SPK_CIRCLE_STYLE}">
                     ${SPK_LINE_SVG}
                   </button>
-                  <button type="button" class="mainichi-bookmark-btn ${isSaved ? 'saved' : ''}" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="マイリストに保存 / 解除" style="font-size:0.78rem; font-weight:800; padding:5px 11px; border-radius:6px; border:1.5px solid ${isSaved ? '#EFE0A6' : '#DCE2EC'}; background:${isSaved ? '#FFFDF3' : '#FFFFFF'}; color:${isSaved ? '#8A7132' : '#2F4066'}; white-space:nowrap;">
-                    ${isSaved ? '★ 保存済' : '☆ マイリスト'}
+                  <button type="button" class="mainichi-bookmark-btn ${isSaved ? 'saved' : ''}" id="btn-quiz-bookmark" onclick="MainichiKanjiQuiz.toggleBookmark()" title="${isEn ? 'Save / Remove from My List' : 'マイリストに保存 / 解除'}" style="font-size:0.78rem; font-weight:800; padding:5px 11px; border-radius:6px; border:1.5px solid ${isSaved ? '#EFE0A6' : '#DCE2EC'}; background:${isSaved ? '#FFFDF3' : '#FFFFFF'}; color:${isSaved ? '#8A7132' : '#2F4066'}; white-space:nowrap;">
+                    ${isSaved ? (isEn ? '★ Saved' : '★ 保存済') : (isEn ? '☆ My List' : '☆ マイリスト')}
                   </button>
                 </div>
               </div>
@@ -1676,11 +1738,11 @@
               <!-- キャンバス直下アクションバー（消去・戻す ／ 解答を見る） -->
               <div class="mainichi-canvas-toolbar" style="margin-bottom:14px;">
                 <div class="mainichi-tools-left">
-                  <button type="button" onclick="MainichiKanjiQuiz.clearCanvas()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#647084; padding:7px 13px; border-radius:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">消去</button>
-                  <button type="button" onclick="MainichiKanjiQuiz.undoCanvas()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#647084; padding:7px 13px; border-radius:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">1画戻す</button>
+                  <button type="button" onclick="MainichiKanjiQuiz.clearCanvas()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#647084; padding:7px 13px; border-radius:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">${isEn ? 'Clear' : '消去'}</button>
+                  <button type="button" onclick="MainichiKanjiQuiz.undoCanvas()" style="background:#FAFBFD; border:1px solid #DCE2EC; color:#647084; padding:7px 13px; border-radius:6px; font-size:0.82rem; font-weight:700; cursor:pointer;">${isEn ? 'Undo Stroke' : '1画戻す'}</button>
                 </div>
                 <button type="button" class="mainichi-btn-answer" id="mainichi-btn-answer" onclick="MainichiKanjiQuiz.toggleAnswer()" style="margin:0;">
-                  解答を見る
+                  ${isEn ? 'Show Answer' : '解答を見る'}
                 </button>
               </div>
 
@@ -1693,10 +1755,10 @@
                     ${q.meaning ? `<span style="font-size:0.84rem; color:#666D7A; font-weight:600;">${escapeHtmlText(q.meaning)}</span>` : ''}
                   </div>
                   <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanWord)}')" title="単語を聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
+                    <button type="button" onclick="playGoogleTTS('${escapeJsStr(cleanWord)}')" title="${isEn ? 'Listen to word' : '単語を聞く'}" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
                     ${kanjiChars.slice(0, 2).map(kc => `
                       <button type="button" class="mainichi-stroke-modal-btn" onclick="KanjiEngine.openStrokeModal('${escapeJsStr(kc)}')">
-                        「${escapeHtmlText(kc)}」の筆順
+                        ${isEn ? `Strokes: ${escapeHtmlText(kc)}` : `「${escapeHtmlText(kc)}」の筆順`}
                       </button>
                     `).join('')}
                   </div>
@@ -1706,14 +1768,14 @@
                 <div class="kdrill-example-box" id="mainichi-example-box" style="margin-bottom:12px; background:#FAFBFD; border:1px solid #E5E8EE; border-radius:4px;">
                   <div class="kdrill-example-row" onclick="document.getElementById('mainichi-example-box')?.classList.toggle('open')">
                     <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1; flex-wrap:wrap;">
-                      <span style="background:#EEF3FA; color:#435E87; font-size:0.72rem; font-weight:800; padding:2px 9px; border-radius:999px; flex-shrink:0;">例文</span>
+                      <span style="background:#EEF3FA; color:#435E87; font-size:0.72rem; font-weight:800; padding:2px 9px; border-radius:999px; flex-shrink:0;">${isEn ? 'Ex' : '例文'}</span>
                       <span style="font-size:0.96rem; font-weight:700; color:#1E1F26; line-height:1.65;">${formatHighlightSentence(q)}</span>
                     </div>
                     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                      <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(cleanSent)}');" title="例文を聞く" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
+                      <button type="button" onclick="event.stopPropagation(); playGoogleTTS('${escapeJsStr(cleanSent)}');" title="${isEn ? 'Listen to example' : '例文を聞く'}" style="${SPK_CIRCLE_STYLE}">${SPK_LINE_SVG}</button>
                       ${q.translation ? `
                       <button type="button" onclick="event.stopPropagation(); document.getElementById('mainichi-example-box')?.classList.toggle('open');" style="display:inline-flex; align-items:center; gap:4px; background:#FFFFFF; border:1px solid #DCE2EC; color:#2F4066; padding:5px 10px; border-radius:6px; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                        <span>訳</span>
+                        <span>${isEn ? 'Trans' : '訳'}</span>
                         <svg class="kdrill-example-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                       </button>
                       ` : ''}
@@ -1721,7 +1783,7 @@
                   </div>
                   ${q.translation ? `
                   <div class="kdrill-example-trans">
-                    <span style="font-size:0.72rem; font-weight:800; color:#647084; flex-shrink:0;">訳</span>
+                    <span style="font-size:0.72rem; font-weight:800; color:#647084; flex-shrink:0;">${isEn ? 'Trans' : '訳'}</span>
                     <span style="font-size:0.86rem; color:#334155; font-weight:600; line-height:1.5;">${escapeHtmlText(q.translation)}</span>
                   </div>
                   ` : ''}
@@ -1729,21 +1791,21 @@
 
                 <!-- 自己採点（案1統一2ボタン：あとで復習 / 覚えた） -->
                 <div class="mainichi-self-check-bar">
-                  <button type="button" class="btn-check-ng" onclick="MainichiKanjiQuiz.mark(false)">あとで復習</button>
-                  <button type="button" class="btn-check-ok" onclick="MainichiKanjiQuiz.mark(true)">覚えた</button>
+                  <button type="button" class="btn-check-ng" onclick="MainichiKanjiQuiz.mark(false)">${isEn ? 'Review later' : 'あとで復習'}</button>
+                  <button type="button" class="btn-check-ok" onclick="MainichiKanjiQuiz.mark(true)">${isEn ? 'Learned' : '覚えた'}</button>
                 </div>
               </div>
 
               <!-- 控えめな前後ナビ -->
               <div class="mainichi-nav-bar" style="align-items:center; padding-top:4px;">
                 <button type="button" class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.prev()" ${isFirstQ ? 'disabled' : ''}>
-                  ◀ 前の問題
+                  ${isEn ? '◀ Prev' : '◀ 前の問題'}
                 </button>
                 <span id="mainichi-toast-msg" style="font-size:0.78rem; font-weight:700; color:#647084;">
                   ${this.currentLevel} · Day ${this.currentDay}（${this.currentIndexInDay + 1}/${questions.length}）
                 </span>
                 <button type="button" class="mainichi-nav-btn" onclick="MainichiKanjiQuiz.next()">
-                  ${isLastQInDay ? (isLastDay ? '修了' : 'Day ' + (this.currentDay + 1) + ' へ ▶') : '次の問題 ▶'}
+                  ${isLastQInDay ? (isLastDay ? (isEn ? 'Finish' : '修了') : (isEn ? `Day ${this.currentDay + 1} ▶` : 'Day ' + (this.currentDay + 1) + ' へ ▶')) : (isEn ? 'Next ▶' : '次の問題 ▶')}
                 </button>
               </div>
             </div>
@@ -1799,16 +1861,18 @@
       const panel = document.getElementById('mainichi-answer-panel');
       const btn = document.getElementById('mainichi-btn-answer');
       if (!panel) return;
+      const isEn = isWritingUiEn();
       const isNone = (panel.style.display === 'none' || !panel.style.display);
       panel.style.display = isNone ? 'block' : 'none';
-      if (btn) btn.textContent = isNone ? '解答を隠す' : '解答を見る';
+      if (btn) btn.textContent = isNone ? (isEn ? 'Hide Answer' : '解答を隠す') : (isEn ? 'Show Answer' : '解答を見る');
     },
 
     hideAnswer() {
       const panel = document.getElementById('mainichi-answer-panel');
       const btn = document.getElementById('mainichi-btn-answer');
+      const isEn = isWritingUiEn();
       if (panel) panel.style.display = 'none';
-      if (btn) btn.textContent = '解答を見る';
+      if (btn) btn.textContent = isEn ? 'Show Answer' : '解答を見る';
     },
 
     buildMylistPayload(q) {
@@ -1840,6 +1904,8 @@
       const isLastInDay = (this.currentIndexInDay >= questions.length - 1);
       this._persistProgress({
         markSolvedIdx: this.currentIndexInDay,
+        markMasteredIdx: isCorrect ? this.currentIndexInDay : undefined,
+        markReviewIdx: !isCorrect ? this.currentIndexInDay : undefined,
         markDayComplete: isLastInDay
       });
       this.next();
@@ -1849,30 +1915,31 @@
       const questions = this.getCurrentDayQuestions();
       const q = questions[this.currentIndexInDay];
       if (!q || typeof UserProgress === 'undefined') return;
+      const isEn = isWritingUiEn();
       const btn = document.getElementById('btn-quiz-bookmark');
       const isSaved = UserProgress.isVocabSaved ? UserProgress.isVocabSaved(q.kanji) : false;
       if (isSaved) {
         UserProgress.removeSavedVocab(q.kanji);
         if (btn) {
           btn.classList.remove('saved');
-          btn.textContent = '☆ マイリスト';
+          btn.textContent = isEn ? '☆ My List' : '☆ マイリスト';
           btn.style.background = '#FFFFFF';
           btn.style.color = '#2F4066';
           btn.style.borderColor = '#DCE2EC';
         }
         if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
-        this.showInlineNotice(`「${q.kanji}」をマイリストから解除しました`);
+        this.showInlineNotice(isEn ? `Removed "${q.kanji}" from My List` : `「${q.kanji}」をマイリストから解除しました`);
       } else {
         UserProgress.addSavedVocab(this.buildMylistPayload(q));
         if (btn) {
           btn.classList.add('saved');
-          btn.textContent = '★ 保存済';
+          btn.textContent = isEn ? '★ Saved' : '★ 保存済';
           btn.style.background = '#FFFDF3';
           btn.style.color = '#8A7132';
           btn.style.borderColor = '#EFE0A6';
         }
         if (typeof updateUnifiedMylistTabCounts === 'function') updateUnifiedMylistTabCounts();
-        this.showInlineNotice(`「${q.kanji}」をマイリストに保存しました`);
+        this.showInlineNotice(isEn ? `Saved "${q.kanji}" to My List` : `「${q.kanji}」をマイリストに保存しました`);
       }
     },
 
@@ -1889,7 +1956,14 @@
         this.setDay(this.currentDay + 1);
       } else {
         this._persistProgress({ markDayComplete: true });
-        alert("おめでとうございます！全30日分の漢字テストを修了しました！🎊");
+        const totalDays = days.length || 1;
+        const isEn = isWritingUiEn();
+        this.render();
+        this.showInlineNotice(
+          isEn
+            ? `Congratulations! Completed all ${totalDays} days of ${this.currentLevel} Kanji Quiz!`
+            : `おめでとうございます！${this.currentLevel} 全${totalDays}日分の漢字テストを修了しました！`
+        );
       }
     },
 
@@ -3121,7 +3195,7 @@
         if (!element) return;
         const btn = document.getElementById('btn-download-kdrill-pdf');
         const origText = btn ? btn.innerHTML : '';
-        if (btn) btn.innerHTML = 'PDF生成中...';
+        if (btn) btn.innerHTML = isWritingUiEn() ? 'Generating PDF...' : 'PDF生成中...';
 
         const opt = {
           margin: [8, 10, 8, 10],
@@ -3180,30 +3254,99 @@
     }
   };
 
-  // Google TTS Player (Google Translate TTS API)
+  // Official R2 Neural2 + Safe Japanese TTS Player (never overwrites google_tts_engine.js / filters macOS creepy voices FIX-276)
+  const _KANJI_CREEPY_VOICES = /albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|good news|grandma|grandpa|jester|organ|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i;
+  let _kanjiActiveAudio = null;
+
+  function _speakSafeJaFallback(cleanText) {
+    try {
+      if (!('speechSynthesis' in window) || !cleanText) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(cleanText);
+      u.lang = 'ja-JP';
+      u.rate = 0.9;
+      const voices = (typeof window.speechSynthesis.getVoices === 'function') ? window.speechSynthesis.getVoices() : [];
+      const jaVoices = voices.filter(v => v && /^ja/i.test(String(v.lang || '')) && !_KANJI_CREEPY_VOICES.test(String(v.name || '')));
+      const preferred = jaVoices.find(v => /kyoko|o-ren|google|haruka|ayumi|nanami|keita/i.test(String(v.name || ''))) || jaVoices[0] || null;
+      if (preferred) u.voice = preferred;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
   window.playGoogleTTS = function(text) {
     if (!text) return;
+    const clean = String(text)
+      .replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, '')
+      .replace(/<rp[^>]*>[\s\S]*?<\/rp>/gi, '')
+      .replace(/<[^>]+>/g, '')
+      .trim();
+    if (!clean) return;
+
+    // 1. Prefer unified js/google_tts_engine.js (R2 audio.tabitojapanese.com + Workers /api/tts auto-cache)
+    if (_prevKanjiPlayGoogleTTS && window.TabitoAutoTts) {
+      try {
+        _prevKanjiPlayGoogleTTS(clean);
+        return;
+      } catch (_) {}
+    }
+
+    // 2. Direct R2 Official Neural2 audio first -> fallback translate_tts -> safe Japanese voice (zero creepy voices)
     try {
-      const clean = text.trim();
-      const encoded = encodeURIComponent(clean);
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encoded}`;
-      const audio = new Audio(url);
-      audio.play().catch(err => {
-        console.warn("Google TTS direct playback prevented, falling back:", err);
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(clean);
-          u.lang = 'ja-JP';
-          u.rate = 0.88;
-          window.speechSynthesis.speak(u);
-        }
-      });
-    } catch (e) {
-      if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'ja-JP';
-        window.speechSynthesis.speak(u);
+      if (_kanjiActiveAudio) {
+        try { _kanjiActiveAudio.pause(); } catch (_) {}
+        _kanjiActiveAudio = null;
       }
+      const urls = [];
+      if (typeof window.getR2OfficialTtsUrl === 'function') {
+        const r2Primary = window.getR2OfficialTtsUrl(clean);
+        if (r2Primary) urls.push(r2Primary);
+      }
+      if (typeof window.getR2OfficialTtsFallbackUrl === 'function') {
+        const r2Fb = window.getR2OfficialTtsFallbackUrl(clean);
+        if (r2Fb && !urls.includes(r2Fb)) urls.push(r2Fb);
+      }
+      urls.push(`https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(clean)}`);
+
+      let idx = 0;
+      const playNext = () => {
+        if (idx >= urls.length) {
+          _speakSafeJaFallback(clean);
+          return;
+        }
+        const url = urls[idx++];
+        let settled = false;
+        const audio = new Audio(url);
+        _kanjiActiveAudio = audio;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            try { audio.pause(); } catch (_) {}
+            playNext();
+          }
+        }, 3500);
+        audio.onplaying = () => { clearTimeout(timer); };
+        audio.onended = () => { settled = true; clearTimeout(timer); };
+        audio.onerror = () => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            playNext();
+          }
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              playNext();
+            }
+          });
+        }
+      };
+      playNext();
+    } catch (_) {
+      _speakSafeJaFallback(clean);
     }
   };
 })();
